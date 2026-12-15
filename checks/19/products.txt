@@ -1,0 +1,11 @@
+two variables 3 pivots 9 Smith [(0, 3), (2, 3), (4, 3)]
+two variables 5 pivots 25 Smith [(0, 5), (4, 5), (8, 5), (12, 5), (16, 5)]
+two variables 7 pivots 49 Smith [(0, 7), (6, 7), (12, 7), (18, 7), (24, 7), (30, 7), (36, 7)]
+Lagrangian pairs 3 1 4 10 profiles [(0, 1), (1, 0)]
+Lagrangian pairs 3 2 40 820 profiles [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (2, 0)]
+Lagrangian pairs 5 2 156 12246 profiles [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (2, 0)]
+invariant lattice 3 1 intersection 1 product 6 generated 7 socle 2
+invariant lattice 5 1 intersection 1 product 15 generated 19 socle 2
+invariant lattice 3 2 intersection 1 product 45 generated 61 socle 3
+invariant lattice 5 2 intersection 1 product 325 generated 469 socle 3
+invariant lattice 3 3 intersection 1 product 378 generated 547 socle 4

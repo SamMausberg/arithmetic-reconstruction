@@ -1,0 +1,768 @@
+\input{notation}
+\section{Horn inequalities for the weights}\label{sec:horn}
+Work over a discrete valuation ring $R$ with residue field $l$
+of characteristic $p>0$. Let $X\xrightarrow f Y\xrightarrow g Z$ be
+homomorphisms of finite flat group schemes of common order $m$,
+both isomorphisms on the generic fibre. Write $n=v_p(m)$ and
+\[
+                 a=d(f),\qquad b=d(g),\qquad c=d(gf)
+\]
+for the weights of Theorem~\ref{weights}, padded on the left
+with zeros to length $n$. The pullbacks on functions already
+solve a matrix product problem of size $m$, with lists of
+\emph{digit sums} of $a,b,c$. We want matrices of size $n$
+with lists $a,b,c$ themselves.
+
+\begin{theorem}\label{commhorn}
+The lists $a,b,c$ are the Smith exponent lists of two nonsingular integral $n\times n$ matrices and their product. Equivalently, they satisfy the Horn inequalities and the sum equality.
+
+More strongly, the entire path $w(t)$ from $a$ to $c$ in Theorem~\ref{weightcomposition} satisfies \eqref{foldrank} below. There are at most $\#\{i<j:b_i<b_j\}$ breaks. This bound is sharp for each multiplicity pattern of $b$ after a common dilation.
+After one integer dilation, over any discrete valuation ring, it is
+the Smith list in a fixed ambient lattice of the ordinary interpolation between two rank-$n$ lattices, at every rational time after clearing that time's denominator. The endpoint lists in the ambient lattice are the dilates of $a,c$, and the relative list is the dilate of $b$.
+
+Conversely, every such matrix triple occurs for commutative groups of order $m$ over a sufficiently ramified mixed-characteristic base. Their generic fibres may be taken split.
+\end{theorem}
+
+The equivalence is Fulton's Theorem~7 \cite{fultonhorn}. To apply his convention reverse each list, writing $\alpha_i=a_{n+1-i}$ and similarly for $\beta,\gamma$. Besides equality of the total sums, the test is
+\[
+              \sum_{k\in K}\gamma_k
+                 \le \sum_{i\in I}\alpha_i+\sum_{j\in J}\beta_j
+             \qquad ((I,J,K)\in T^n_r,\ 1\le r<n),
+\]
+where the sets $T^n_r$ are given recursively in \cite[(8)--(9)]{fultonhorn}. Equivalently, $\alpha,\beta,\gamma$ are the eigenvalue lists of two Hermitian matrices and their sum \cite[Thm.~1]{fultonhorn}. Thus the Hermitian sum problem, restricted to nonnegative integral spectra, gives an exact test for realizability.
+
+For example $a=b=(0,1,4)$ and $c=(3,3,4)$ satisfy Theorem~\ref{weightcomposition}. Indeed $c-a=(3,2,0)$ is a convex combination of $(4,1,0)$ and $(1,4,0)$. But the singleton inequality $c_1\le a_2+b_2$ fails. Theorem~\ref{firstcomposite} already detects this particular failure.
+
+For $n=0$ the lists are empty. Otherwise we prove the path assertion first. For the analogous folding and lifting of geodesics already in a Euclidean building compare Kapovich and Millson \cite[Theorems~4.16 and~6.5]{km:buildings}. Here the question is whether folding survives the change from $m$ exponents to $n$ weights.
+
+\subsection{Slopes at a break}
+Let $u_i,v_i$ be the left and right slopes of $w_i$ at a break $t$. We shall use the inequalities
+\begin{equation}\label{foldrank}
+ \#\{i\le k:u_i\le y\}\le \#\{i\le k:v_i\le y\}
+                       \qquad(1\le k\le n,\ y\ge0).
+\end{equation}
+Thus among the first $k$ weights the number of slopes below any fixed bound can only increase at a break. First consider the analogous comparison for the full Smith list. In the matrix $U\diag(\pi^{t a_i'})$ of \S\ref{symm} the $a_i'$ are the $m$ Smith exponents of $g^*$. The break is rational since the minor valuations are affine with integral coefficients. After ramification we can take Smith bases at the break.
+
+\begin{lemma}\label{pivotcomparison}
+Fix $x\ge0$. In the reduced source at the break, project the columns onto the source Smith coordinates of exponent at most $x$. Of the full exponents at most $x$, the number with right slope at most $y$ is the rank of the projected columns with $a_i'\le y$. The number with left slope at most $y$ is the dimension of the projected space minus the rank of the projected columns with $a_i'>y$.
+\end{lemma}
+\begin{proof}
+Let $q$ be the dimension of the projected space. A set of $q$ columns supports a minor of least valuation precisely when their projections form a basis. Indeed, write the matrix as an invertible row factor, a Smith diagonal and an invertible column factor. The row factor preserves the ideal of minors on the given columns. By the strict gap after $q$, only the first $q$ rows of the diagonal times the column factor can give the minimum. For $q=0,m$ the assertion is immediate.
+
+The first $q$ pivot columns on either adjacent interval support a minimizing minor there, since its determinant is the product of those pivots up to sign. By continuity they still do so at the break. The one-sided derivatives of the minimum of the minor valuations show that these bases have least total slope on the right and greatest total slope on the left. A least-sum basis contains as many columns with slope at most $y$ as their rank allows. Otherwise one can exchange a column of greater slope for a missing independent one. Applying the same argument to the greatest sum proves the second assertion.
+\end{proof}
+
+\subsection{Construction of a pair of lattices}
+We next show that \eqref{foldrank} at all breaks suffices in any length.
+Choose $N$ clearing the break times. Work over any discrete valuation ring. Inside an ambient lattice start with $M_0$ of exponents $Na$. At each break $t$ we maintain a basis $e_i$ of $M_t$ with
+\[
+ e_i=\pi^{Nw_i(t)}E_i,\qquad
+ \im(M_t\cap\pi^{Nty}M_0\to\bar M_t)=
+               \langle\bar e_i:u_i\ge y\rangle
+\]
+for an ambient basis $E_i$ and each incoming slope $y$. The relative exponents in $M_0$ are $Nt b$. Scaling the initial basis by the first slopes times $Nt$ gives the first segment.
+
+For the next segment of length $h$, change basis by a lower triangular invertible matrix $Z$ with unit minors
+\[
+               Z_{\{i:u_i\le y\},\{i:v_i\le y\}} .
+\]
+In fact $Z$ can be integral with all these determinants $\pm1$.
+This is the tableau criterion for Bruhat order (compare
+Bj\"orner and Brenti \cite{bruhat:tableau})
+in a form that also counts breaks. Refine ties in each list in
+index order. The inequalities persist, since after taking $r$ terms
+of a tie the prefix count is the smaller of the final count and
+the initial count plus $r$.
+
+If $u$ is increasing then $v=u$ and $Z=1$ works. Otherwise
+sort one adjacent descent of $u$ and sort the same two places
+of $v$. This preserves \eqref{foldrank}. Only one prefix changes,
+and its new count is the smaller of its two neighbours' counts
+after adding one to the earlier neighbour. Induct on inversions.
+To undo the sort, add a multiple of the first of the two rows to
+the second, then exchange them. If $v$ had a descent, choose the
+multiple to clear the entry below the diagonal before exchanging,
+and exchange the columns too. Otherwise make that entry one, then
+after exchanging rows clear the new upper entry by adding a
+multiple of the first column to the second. All pivots are $\pm1$.
+The selected determinants survive up to sign, since whenever the
+changed row or column is selected, the one added to it is selected
+too (in the corresponding sorted order).
+
+Triangularity preserves the ambient basis condition. Scaling the new
+columns by $\pi^{Nhv_i}$ gives that condition at $t+h$.
+
+In Smith coordinates relative to $M_0$ the old basis change $P$ is block lower triangular on reduction by the flag condition, sorting by $u$. Hence $PZ$ in row order $u$ and column order $v$ has invertible leading blocks at all slope boundaries. Block elimination gives
+\[
+ \diag(\pi^{Nt u_i})\, LDU\,\diag(\pi^{Nhv_i})
+\]
+for the new basis in $M_0$, with unit block lower and upper factors and invertible block diagonal $D$. Moving $L$ left and $U$ right across the diagonals gives integral invertible factors. The right one reduces to the identity since its off-block entries acquire $\pi^{Nh(v_j-v_i)}$. This proves the relative list and flag at $t+h$, also with any shorter positive rational length over the appropriate extension.
+
+Thus the path is a single interpolation. Indeed the relative list between times $s<t$ is $(t-s)Nb$ by applying the same argument starting at $s$ (the first segment initializes the new flag). Proposition~\ref{intermediate}, whose uniqueness proof uses only the full exponents, now identifies each lattice from the endpoints. The three integral lists $Na,Nb,Nc$ satisfy the matrix Horn inequalities. Divide by $N$ and apply Fulton \cite[Thm.~7]{fultonhorn}.
+
+\subsection{The comparison on the cotangent space}
+Use the orders $A\subset B\subset C$ of \S\ref{symm}. At an interior break consider the reduction $H$ of the moving order between $A$ and $B$. It is the Hopf algebra $\gr_V\bar B$ with grading $G$ by column slopes (Proposition~\ref{intermediate}). Write
+\[
+                           E=H/H_0^+H .
+\]
+This is the associated graded of the coordinate algebra of the special kernel of $g$ in Theorem~\ref{gradedweights}. The difficulty in passing from Lemma~\ref{pivotcomparison} to \eqref{foldrank} is that a single weight can contribute to many Smith exponents. When Frobenius kills the graded kernel, the cotangent space counts each weight just once.
+
+\begin{lemma}\label{heightcomparison}
+If every element of $E^+$ has zero $p$th power, then \eqref{foldrank} holds at every interior break.
+\end{lemma}
+\begin{proof}
+Clear denominators at the break and extend the residue field to its algebraic closure. Write $w_i$ for the weight values there. We use nonnegative integral cutoffs $x,y$ in the rescaled degrees. In $H$ put $T^0=H$ and let $T^{x+1}$ be the span of the reduced source Smith vectors of exponent greater than $x$ for the inclusion into $C$. Thus $T^j$ comes from the elements of the moving order divisible by the $j$th power of the new uniformizer in $C$. It is a decreasing Hopf filtration, by multiplication and the tensor Smith basis. Write $T_+^j,T_-^j$ for the spans of the highest and lowest $G$-parts of elements of $T^j$, respectively. These are again Hopf filtrations. Indeed they are obtained by taking associated gradeds for opposite degree flags. A basis adapted simultaneously to $T$ and either flag gives a tensor basis computing the induced filtrations on the tensor product.
+
+The bigraded Hilbert series of $\gr_{T_+}H$ records the full exponents and their right slopes. In fact the number of exponents at most $x$ with right slope at most $y$ is the rank of the projection of $H_{G\le y}$ into $H/T^{x+1}$ by Lemma~\ref{pivotcomparison}. This is the dimension in degrees at most $y$ of $H/T_+^{x+1}$, since taking highest parts preserves intersections with $H_{G\le y}$. For the left slopes the same lemma gives the dimension of $H/T^{x+1}$ less the rank of the projection of $H_{G>y}$. This gives $H/T_-^{x+1}$ instead.
+
+By the digit formula on the adjacent intervals, the corresponding pairs of weights are $(w_i,v_i)$ for $+$ and $(w_i,u_i)$ for $-$. Indeed the matching of full exponents with digit sums is affine, so it holds for values and slopes together. Uniqueness for pairs follows by replacing a bidegree $(r,s)$ by $r+Ms$ with $M$ greater than the full range of first degrees.
+
+Pass from $H$ to $D=Q(E)$ by killing $H_0^+H$ and then products of positive degrees, working in the augmentation ideal. We need only one direction of compatibility. For \emph{either} extreme, the image of an extreme term is zero or the corresponding extreme of the image.
+
+Here are the dimensions that make this useful. For $S=T_+$ or $T_-$ with induced quotient filtrations,
+\[
+        \gr E=\gr H/(\gr H_0)^+\gr H,\qquad
+        \gr D=Q(\gr E).
+\]
+In the first formula the natural surjection to $\gr E$ is an isomorphism by faithful flatness and equality of dimensions. The bigraded algebra $\gr H$ splits over its $G$-degree zero part $\gr H_0$ by Theorem~\ref{weights}. Thus the quotient discards just the pairs of slope zero. In the second formula $Q(\gr E)$ surjects onto $\gr D$ since initial products map to zero. Both dimensions are $\log_p\dim E$. Indeed $E$ and $\gr E$ have nilpotent augmentation ideals killed elementwise by the $p$th power, so the digit basis argument of Theorem~\ref{gradedweights} applies to both. For $\gr E$ it works with both gradings at once. Thus the pairs with positive slope are exactly the bidegrees of $\gr D$.
+
+Let $D^{x+1}$ be the image of $T^{x+1}$ in $D$, with $x\ge0$ so that $T^{x+1}$ is in the augmentation ideal. The two extreme images in $D$ lie in the respective extremes of $D^{x+1}$. For the highest parts we need equality. For this, the filtration $T$ on $H_0$ has the same dimensions as $T_+|H_0$ since highest parts preserve intersection with $H_0$. The natural quotient $\gr_T H/(\gr_T H_0)^+\gr_T H\to\gr_T E$ is again an isomorphism by dimension. Its series is the ratio of the two series. Indeed after residue extension translation identifies all closed fibres with the identity fibre, preserving grades since points kill positive degrees. Lift a homogeneous fibre basis over each local factor and use freeness. Hence $\gr_T E$ has the same one-variable series as $\gr_{T_+} E$, so the same holds for $D$ by digit uniqueness. In particular the highest image exhausts the highest parts of $D^{x+1}$.
+
+Counting slopes greater than $y\ge0$ gives
+\[
+\begin{aligned}
+  \#\{i:w_i>x,\ v_i>y\}
+      &=\dim_l\operatorname{pr}_{G>y}D^{x+1},\\
+  \#\{i:w_i>x,\ u_i>y\}
+      &\le\dim_l(D^{x+1}\cap D_{G>y}).
+\end{aligned}
+\]
+The projection contains the intersection. The two lists have equal marginals, so the counts for $w_i\le x$ and slope at most $y$ compare in the same direction. This proves \eqref{foldrank} at the ends of blocks of equal weights. In a block, left slopes decrease weakly and right slopes increase weakly. The endpoint inequalities thus suffice inside as well.
+\end{proof}
+
+\subsection{Approximation by kernels killed by Frobenius}
+We can arrange the preceding hypothesis by changing only the intermediate order. In particular the composite does not change.
+
+\begin{lemma}\label{approximation}
+For a Hopf order inclusion $A\subset B$ as above, there are orders $A\subset B'\subset B$ after finite ramified extensions for which the special kernel of $\Spec B'\to\Spec A$ is killed by Frobenius and the index of $B'\subset B$ is arbitrarily small in the original valuation.
+\end{lemma}
+\begin{proof}
+Let $H=\gr_V\bar B$ with grading $G$, as above. In the graded dual $L=H^\vee$ let $J$ be the ideal of positive degrees. It is a nilpotent Hopf ideal. Its powers give a decreasing Hopf filtration, dual to the increasing filtration
+\[
+                    F_r H=(J^{r+1})^\perp .
+\]
+This filtration respects $G$, and $F_0H=H_0$.
+
+In $\gr_F H=(\gr_J L)^\vee$ every functional of positive $G$-degree has zero $p$th power. Indeed $\gr_J L$ is cocommutative and generated by its parts of $J$-degrees zero and one. Evaluate the $p$th power on a product of such generators. Products in degree zero give zero. Otherwise single out a factor of $J$-degree one. In its iterated coproduct into $p$ slots exactly one slot has degree one. Group the terms according to the position of this slot. The resulting $p$ summands are cyclically permuted. The iterated coproducts of the other factors are invariant under that permutation. Pairing with the $p$-fold tensor of the functional therefore gives $p$ equal contributions. This argument does not require multiplication in $L$ to be commutative.
+
+Take Smith bases $\pi^{g_i}e_i$ of $A$ and $e_i$ of $B$. Within each block of equal $g_i$ change basis so the corresponding homogeneous basis of $H$ is adapted to $F$, with degrees $\lambda_i$. This is possible by lifting the changes of residue basis. We have $0\le\lambda_i\le g_i$, since $J^r$ has $G$-degrees at least $r$. For rational $0<\epsilon<1$ and sufficiently small rational $0<\delta<1-\epsilon$, set
+\[
+                  B'=\sum_i R'\pi^{\epsilon g_i+\delta\lambda_i}e_i
+\]
+over an extension clearing the denominators. This gives the desired inclusions.
+
+To see that $B'$ is a Hopf order, first set $\delta=0$. For each nonzero structure coefficient of a Hopf operation its valuation is affine in $\epsilon$ and nonnegative on $[0,1]$. At an interior point the valuation is positive unless identically zero. The positive valuations remain positive for sufficiently small $\delta$. The other coefficients reduce to the structure coefficients of $H$. Their changes of valuation are nonnegative by compatibility of $F$ with the operations. For example a multiplication coefficient from $i,j$ to $k$ acquires $\delta(\lambda_i+\lambda_j-\lambda_k)$, and a coproduct coefficient in the opposite direction acquires the negative of this quantity. Only terms of equal total $F$-degree survive. Thus $\bar B'=\gr_F H$ after residue extension.
+
+The image of $A$ in $\bar B'$ is exactly $H_0$, since $\epsilon g_i+\delta\lambda_i<g_i$ whenever $g_i>0$. Killing its augmentation ideal leaves a quotient whose augmentation elements have zero $p$th powers, by the calculation above. Finally the normalized index is $\sum_i(\epsilon g_i+\delta\lambda_i)$, which can be made arbitrarily small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{commhorn}]
+Use the $B'$ of Lemma~\ref{approximation}. Its graded kernel still has zero $p$th powers in positive degrees. Hence Lemma~\ref{heightcomparison} gives \eqref{foldrank} for its path. In the common basis used to construct $B'$, interpolation towards $A$ scales each column by an extra $(1-t)(\epsilon g_i+\delta\lambda_i)$ in valuation. Thus the new moving order is contained in the old one with index tending uniformly to zero. By Theorem~\ref{weightcomposition} the new weights dominate the old ones, and their total excess is this index times $2/(m(p-1))$. The paths converge uniformly, and the slope lists converge to $b$ by the same comparison of $A\subset B'\subset B$.
+
+Every genuine break decreases the inversion count of the slopes.
+Indeed the simultaneous sorting above removes one inversion from
+$u$ and at most one from $v$, with equality at every step only
+if the original lists agreed. Pass to a subsequence with fixed number of pieces, fixed slope permutations and convergent break times. The limiting segments of positive length give $w$. At merged breaks the inequalities compose, and ties in the limiting slopes cause no difficulty since one tests only between distinct limiting values. Thus \eqref{foldrank} holds on the original path. Apply the lattice construction and the converse after
+Theorem~\ref{weightcomposition}. For sharpness take diagonal
+lattices with the slopes in decreasing order and generic increasing
+rational intercepts in an interval shorter than the least positive
+slope difference. Every unequal pair crosses once at its own time.
+Clear denominators and apply the same converse. For constant slopes
+there are no breaks.
+\end{proof}
+
+\Needspace{5\baselineskip}\subsection{Successive composites}
+\begin{corollary}\label{hornchain}
+Prescribe nondecreasing lists of $n$ nonnegative integers for each map in a finite chain of generic isomorphisms of order $m$ and for each composite starting at the first group. Take the initial list to be zero for the identity. These data are realizable, allowing the base to vary, if and only if at each step the previous composite, the next map and the new composite satisfy the Horn inequalities and the sum equality.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorem~\ref{commhorn}. If $n=0$ take a chain of identities. Otherwise choose all the matrix triples over one sufficiently ramified ring by Fulton \cite[Thm.~7]{fultonhorn}. Suppose the matrix product so far is $P$ and the next prescribed triple is realized by $U,V,UV$. Since $P$ and $U$ have the same Smith list, write $P=SUT$ with $S,T$ integral invertible. Use $T^{-1}V$ for the next matrix. The new product is $SUV$. Starting with the identity realizes every specified list. Apply the construction following Theorem~\ref{weightcomposition} to the nested column lattices of all these products, using the largest exponent of the final product as the common bound.
+\end{proof}
+
+\subsection{A filtration on Witt covectors}
+When the groups are commutative there is an intrinsic interpretation of the weights before the approximation of Lemma~\ref{approximation}. They are the filtration degrees, counted with length, of the unipotent Dieudonn\'e module of the special fibre on applying Proposition~\ref{filteredwitt} below to the Smith filtration $V$ of Theorem~\ref{weights}. One adds the multiplicative contribution in degree zero.
+
+For the graded theory of connected commutative and cocommutative Hopf algebras see Schoeller's equivalence as stated in Bauer \cite[Thm.~2.1]{bauergraded}. Here we need compatibility with passage to the associated graded, allowing a nontrivial part in degree zero.
+
+For this calculation let $l$ be perfect of characteristic $p$ and $K$ a
+finite-dimensional commutative and cocommutative Hopf algebra over
+$l$. Use the unipotent Dieudonn\'e module
+\[
+    D(K)=\varinjlim_s\operatorname{Hom}(\Spec K,W_s),
+\]
+where the maps are group homomorphisms to the additive Witt groups
+and the transition is Verschiebung. We use $W_s$ of length $s+1$, with coordinates indexed from $-s$ to $0$. A scalar $a\in W(l)$ acts by Witt multiplication by $\sigma^{-s}(a)$, where $\sigma$ denotes Witt Frobenius. This makes the action compatible with adjoining a leading zero, since $aV(b)=V(\sigma(a)b)$ \cite[\S5.3, p.~2541]{wittgroups}.
+
+Write $H=\Spec K$. Over a perfect field $H^D$ is the product of its identity component and its reduced subgroup. Indeed products of reduced finite schemes stay reduced, and after extension to an algebraic closure translation identifies each component with the identity component. Dually $H$ splits into a unipotent group and a group of multiplicative type. The latter contributes nothing to $D$. Geometrically its algebra has a basis of group-like elements, hence no nonzero primitive, which rules out a first nonzero Witt coordinate.
+
+Let $p^h$ be the $p$-part of the number of geometric group-like elements of $K$. Then $D$ is exact in the Hopf algebra variable and
+\[
+ \len_{W(l)}D(K)=v_p(\dim_l K)-h .
+\]
+Indeed formation of the two factors is functorial and preserves exact sequences by the product splitting. The order of the multiplicative factor is the number of geometric characters. The other factor has $p$-power order by applying the digit argument to the augmentation grading of the connected dual. Now use Fontaine's exactness and length theorem for that factor, with his comparison to finite-support covectors \cite[I.7.7, III.1.2--1.5 and III.5.3]{font14}. Compare \cite[(1.5), Thm.~6.2]{wittgroups} over an algebraically closed field.
+
+Let $P$ be an exhaustive increasing Hopf filtration of $K$ in nonnegative integral degrees. Give a Witt covector $x=(\ldots,x_{-1},x_0)$
+of finite support in $D(K)$ degree at most $r$ when
+\[
+               x_{-i}\in P_{\lfloor r/p^i\rfloor}K
+                           \qquad(i\ge0).
+\]
+
+\begin{proposition}\label{filteredwitt}
+These covectors form a filtration by $W(l)$-submodules. Taking initial components gives a natural isomorphism of graded $W(l)$-modules
+\[
+                      \gr_P D(K)\simeq D(\gr_P K).
+\]
+For each $r>0$ the length of the component of degree $r$ is the multiplicity of $r$ in the weight list of $\gr_P K$. The multiplicity of zero in the padded list is the length in degree zero plus $h$.
+\end{proposition}
+\begin{proof}
+Component $-i$ of Witt addition is homogeneous of weight $p^{-i}$ for coordinate weights $p^{-j}$. Witt multiplication is homogeneous of this weight separately in each input. Both statements follow by induction in the ghost coordinates. Thus the stated bounds are stable under addition and scalar multiplication.
+
+In degree $r$ take the initial form of $x_{-i}$ in degree $r/p^i$, taking zero if $p^i\nmid r$. The component of that degree in the coproduct identity for $x_{-i}$ is precisely the Witt addition identity for the initial forms. This gives a linear map with kernel the previous step. Its images in distinct degrees are independent, since the leftmost nonzero coordinates in a sum of covectors of distinct degrees cannot cancel.
+
+For a graded algebra these homogeneous covectors span $D$. Subtract the highest initial covector and induct on the degree. Thus taking initial forms embeds $\gr_P D(K)$ into $D(\gr_P K)$. After scalar extension to an algebraic closure a group-like element of exact filtration degree $d$ has tensor square of exact total degree $2d$, so $d=0$. Hence $K$ and $\gr_P K$ have the same geometric group-like elements. The length formula makes the injection an isomorphism.
+
+Split off degree zero in $\gr_P K$ as in Theorem~\ref{weights}.
+In the remaining factor an element of least positive degree is
+primitive. Its last nonzero $p$th power $x$, say of degree $d$,
+generates the coordinate algebra of $\alpha_p$. Quotient by $(x)$
+and repeat. Graded freeness over $l[x]$ removes one $F_d$ at each
+step, and exactness gives length one in degree $d$ since
+$D(\alpha_p)$ is generated by the primitive coordinate in position
+zero. The length formula gives the correction $h$ in degree zero.
+\end{proof}
+
+% primitives
+\section{One module at each vertex}\label{Mc:sec:small}
+Theorem~\ref{commhorn} supplies matrices for a pair of arrows. In a diagram one needs a single module at each vertex. In particular the same change of basis must work for every arrow meeting that vertex. We first give two settings in which the modules come from the groups themselves.
+
+For a matrix $M$ let $\mathcal D(M)$ be the sorted list of all digit sums of the exponents of its nonzero Smith entries. A unit entry contributes the exponent zero. An empty list of exponents gives the one-term list $(0)$ of digit sums. For groups killed by $p$ the constructions below attach to a group of order $p^n$ a free module of rank $n$ with
+\begin{equation}\label{smallequality}
+     \text{exponents of the nonzero Smith entries of } f^*
+                    =\mathcal D(M(f)).
+\end{equation}
+Thus a matrix of rank $r$ gives $p^r$ nonzero entries on functions, even if the generic rank changes. The two constructions are contravariant.
+
+\subsection{Primitives in equal characteristic}
+Suppose $\operatorname{char} R=p$. For a coordinate algebra $A$ write
+\[
+       P(A)=\{x\in A:\Delta x=x\otimes1+1\otimes x\},\qquad F(x)=x^p .
+\]
+We recall the description by modules with semilinear Frobenius. For the lattice description see Koch \cite[\S\S3--4]{koch}. We give the basis argument because it also calculates the elementary divisors.
+
+\begin{proposition}\label{primitivecase}
+On finite flat groups whose generic coordinate algebras are generated by primitives, $G\mapsto(P(\OO(G)),F)$ is an anti-equivalence with finite free $R$-modules endowed with an additive $p$-semilinear map. The underlying linear maps satisfy \eqref{smallequality}.
+\end{proposition}
+\begin{proof}
+Over a field use the independence of digit monomials in independent
+primitives proved after Theorem~\ref{gradedweights}.
+The kernel defining $P(A)$ is saturated and commutes with localization. For a basis of $P(A)$, the digit monomials span generically since $p$th powers are primitive. They are independent on reduction by the same argument, so they form an integral basis. This proves that the inverse construction on a module $L$ is the spectrum of
+\[
+             \Sym_R(L)/(x^p-F(x):x\in L),
+\]
+with the elements of $L$ primitive. Indeed in this presentation replacing $x_i^p$ by $F(x_i)$ lowers total degree. Two possible reductions on distinct variables agree after replacing both powers, so induction gives a unique normal form. The reduced coproduct calculation excludes any further primitives. Maps in either direction of the equivalence are therefore determined on the indicated generators.
+
+Choose Smith bases of the map on primitives. A monomial involving a killed basis vector maps to zero. Each other digit monomial maps to the corresponding one times the product of the diagonal entries with those digits as powers. This proves \eqref{smallequality}.
+\end{proof}
+
+Starting with an arbitrary diagram of free modules and putting $F=0$ realizes the opposite diagram on products of $\alpha_p$. For a finite set of lattices in one marked space we can even prescribe the constant generic group $\F_p^n$. Use the coordinate functions on it, for which $F$ is coordinatewise $p$th power. If all lattices lie between $\pi^N R^n$ and $\pi^{-N}R^n$, multiplying them all by $\pi^s$ makes them $F$-stable as soon as $p(s-N)\ge s+N$. This preserves all relative positions.
+
+The semilinear map matters in the inverse problem. On one free generator the choices $F(x)=0$ and $F(x)=x$ give $\alpha_p$ and the constant group of order $p$. The underlying modules, even with the identity arrow, cannot distinguish them.
+
+\subsubsection{Lifting a whole family with nilpotent Frobenius}
+Over $l[[\pi]]$ with $l$ perfect take finitely many lattices stable under the same nilpotent semilinear $F$, with arrows given by inclusions. Suppose the generic space has a basis of strings $z,Fz,\ldots,F^{b-1}z$ ending in $F^bz=0$. After extending residue scalars, the opposite diagram lifts to split mixed characteristic with any prescribed finite precision, preserving the lists and coincidences of kernel ideals. Without the basis assumption this holds after one common ramification of $p$-power degree, which scales the lists accordingly.
+
+Indeed over the perfect closure a string basis exists. In $\ker F$ choose a basis adapted to the images of $F^j$ intersected with it. Lift each vector back through the largest possible power and use all its iterates. They are independent by applying the largest power still nonzero on a proposed relation, and span by summing the rank drops. The finitely many coordinates descend to $l((\pi^{1/p^h}))$ for some $h$.
+
+Rescale the initial vectors by large negative powers of the uniformizer, and take their iterates again, to enclose all lattices in the span of this basis. Its Hopf algebra $B$ is a tensor product of primitive truncated lines with relations $z^{p^b}=0$. The orders contain $\pi^N B$ for some common $N$. To apply \S\ref{transport15} choose $K$ exceeding $2N$ by the required precision. For each line use the constant additive group of $\F_{p^b}$ with generator $Z=\pi^s[x]$ for the label $x$. Its relation $Z^{p^b}=\pi^{s(p^b-1)}Z$ gives the required power relation. Use the cyclic calculation
+preceding Proposition~\ref{threeweights} with $w_i=p^{i-1}s$.
+Only the last carry costs anything. Each mixed term needs a carry,
+so the generator is primitive modulo $\pi^K$ as soon as
+\[
+         s(p^b-1)\ge K,\qquad v(p)\ge K+s(p^b-1).
+\]
+Use a Witt ring containing the labels and adjoin an appropriate root of $p$. Tensor and transfer. In Example~\ref{hiddenpower} there is no ramification loss. The first string starts at $x_1$, passes through a multiple of $y$ and ends at a multiple of $x_4$, and $x_2$ supplies the remaining string.
+
+% projections
+\subsection{Recovering an entire diagram from one-dimensional tests}
+Fix $L=R^n$, $n\ge1$, and let the vertices of a diagram be unknown
+lattices $\pi^N L\subseteq M\subseteq L$, $N\ge1$, with inclusions
+as arrows. Ask a primitive form $f\in L^\vee$ for the integer
+$r_M(f)$ defined by $f(M)=\pi^{r_M(f)}R$. In characteristic $p$
+this is the single padded weight obtained by following the map
+$\alpha_p\to\alpha_p^n$ for $f$ by the map for $M\subseteq L$
+in Proposition~\ref{primitivecase} with $F=0$.
+
+Only the class of $f$ modulo $\pi^N$ up to units matters. Over a
+binary residue field, two variables at depth four give $24$ classes.
+If we can choose the next form after hearing the answer, six tests
+always suffice. Both numbers are sharp. Compare Theorem~\ref{questions24}.
+There an addition gives one bit. Here a single answer can reveal
+several successive digits of a direction.
+
+\begin{proposition}[Fixed and adaptive tests]\label{proberecovery}
+The measurements determine the marked diagram. Every class is
+necessary for a fixed list valid for all lattices. For residue field
+of size $q$, put $[a]_q=(q^a-1)/(q-1)$. The minimum numbers of tests
+for one lattice, in the worst case, are
+\[
+  [n]_q q^{(N-1)(n-1)}\quad\text{for a fixed list},\qquad
+  [n]_q+(N-1)(q^{n-1}-1)\quad\text{for an adaptive list}.
+\]
+\end{proposition}
+\begin{proof}
+Smith coordinates alone suffice in
+\begin{equation}\label{probeintersection}
+ M=\bigcap_f\{x\in L:f(x)\in\pi^{r_M(f)}R\}.
+\end{equation}
+This also tests proposed data. Recompute the answers from the
+intersections and check the inclusions.
+
+\emph{One congruence.}
+Take $M=\{x:g(x)\in\pi^t R\}$ for primitive $g$ and $0\le t\le N$.
+Then $r_M(f)$ is the greatest $j\le t$ at which $f,g$ agree up to
+units modulo $\pi^j$. Indeed take $g$ as first coordinate.
+The classes form a tree with $[n]_q$ children of the root and
+$q^{n-1}$ children of every other nonterminal vertex, by normalizing
+one unit coordinate to one. A query names a leaf and reports how far
+its path agrees with the path to the unknown vertex. Only that leaf
+distinguishes it from its parent. This proves the fixed bound, even
+for infinite residue field as regards necessity.
+
+An adversary can wait for the last untested child of the root before
+choosing that branch, since until then the root itself remains
+possible. Return depth one on that query. For $n>1$ this excludes one
+child of the new vertex. Again wait for the last untested child, then
+return depth two, and continue. This costs $[n]_q$ queries at the root
+and $q^{n-1}-1$ at each subsequent step. For $n=1$ one query suffices.
+
+\emph{An arbitrary lattice.}
+Put $W_j=\{f\in L^\vee:f(M)\subseteq\pi^jR\}$, starting with
+$W_0=L^\vee$. At step $j$ find the subspace
+\[
+ U=W_j/\pi W_{j-1}\subseteq V=W_{j-1}/\pi W_{j-1}
+\]
+of dimension $b$ in dimension $n$. This determines $W_j$ and, at
+$j=N$, gives \eqref{probeintersection} by elementary divisors.
+The space $F$ of classes represented by divisible forms meets $U$
+only at zero, since $\pi f\in W_j$ implies $f\in W_{j-1}$.
+Thus reduction modulo $\pi$ on $L^\vee$ identifies $U$ with the
+reduction of $W_j$.
+
+Write $a=\dim V/F$, initially $n$ and thereafter the previous $b$.
+List a basis of $F$ first, then $a$ vectors lifting a basis of $V/F$.
+After step one use the actual forms found in the preceding step.
+Their answers are free. Test lines outside $F$ for membership in
+$U$ by asking whether the answer is at least $j$. Proceed in order
+of increasing last nonzero index, grouping normalized vectors by
+coset of $F$ and taking the basis vector first at each index. At the first success $x$, finish by testing lines
+modulo $\langle x\rangle$, skipping those already decided. Untested
+basis vectors still give distinct untested lines there, since their
+last indices are larger.
+Successful forms supply a basis of $U$ by selection.
+
+Here is the count including the free answers. If $b=0$ it is
+$[n]_q-[n-a]_q$. Otherwise the first success comes by dimension
+$n-b+1$, so at most $c=[n-b+1]_q-[n-a]_q-1$ failures precede it.
+At most $q^{n-a}-1$ failures project into the image of $F$,
+since after scaling they lie in $x+F$. Every other projected
+line accounts for at most $q$ failures. Thus the count is at most
+\[
+  1+(1-1/q)c+(q^{n-a}-1)/q+[n-1]_q-[n-a]_q
+       = q^{n-b}+[n-1]_q-[n-a]_q.
+\]
+Set $g(0)=0$ and $g(b)=[n-1]_q-[n-b]_q$ for $b>0$.
+This saves $q^{n-1}-q^{n-b}=(q-1)g(b)$ when $b>0$. Thus the first step
+costs at most $[n]_q-g(b)$. At later steps subtract the $a$ free
+answers to get at most $q^{n-1}-1+g(a)-g(b)$, also when $a=0$.
+The $g$ terms cancel between successive steps.
+\end{proof}
+
+% kisin
+\subsection{Breuil modules of finite flat groups}
+Let $R$ be complete with perfect residue field $l$ of characteristic $p$. We allow both characteristics. Fix $\pi$ and put $W=W(l)$, $\mathfrak S=W[[u]]$. For a commutative finite flat group $G$ of $p$-power order write $M(G)$ for Lau's covariant Breuil module of $G^D$. This makes $M$ contravariant. Recall that $M(G)$ is killed by a power of $p$, that $u$ acts injectively, and that
+\[
+                    \len_W(M(G)/uM(G))=\log_p|G|.
+\]
+When $pG=0$ this is simply the rank of the free $l[[u]]$-module $M(G)$.
+
+\begin{theorem}\label{kisinsmith}
+Let $f:X\to Y$ be a homomorphism of these groups. In $\cok(M(Y)\to M(X))$ take the submodule $C$ killed by powers of $u$. For every $j\ge1$,
+\begin{equation}\label{breuillayers}
+           \#\{i:d_i(f)\ge j\}=\len_W(u^{j-1}C/u^jC).
+\end{equation}
+In particular, for groups killed by $p$ the nonzero Smith entries of $M(f)$ have exponents equal to the weights of $f$, padded with zeros to length $\log_p\rk_R f^*$. The matrices in \eqref{smallequality} then work simultaneously for all arrows and composites.
+\end{theorem}
+
+For instance, a map between groups of order $2^{12}$ killed by two admits a $12\times12$ matrix in place of a $4096\times4096$ matrix. If we allow groups killed by four, the layer formula still holds. Theorem~\ref{nochain} rules out simultaneous free matrices of size twelve in this case.
+
+Here is the idea of the proof. On an arrow of order $p$ the weight counts strict steps in a longest factorization. A flag with factors of order $p$ gives the sum of the weights. To separate the summands, we first read the exponents modulo a large integer $D$ as characters of a cyclic group. We then compare two interpolations, one on functions and one on Breuil modules. Each constrains the other, and together they remove the ambiguity modulo $D$.
+
+\subsubsection{Lau's equivalence and change of base}
+Write $R=\mathfrak S/(E)$, with $u$ mapping to $\pi$. Take the Eisenstein polynomial scaled to have constant term $p$ in mixed characteristic and $E=p$ in equal characteristic. Let $\sigma$ act by Witt Frobenius on $W$ and by $u\mapsto u^p$. The description we use is Lau's exact equivalence \cite[Remark~6.3, Theorem~6.6 and Corollaries~6.7--6.8]{d18lau}, composed with Cartier duality. Its objects are finitely generated $\mathfrak S$-modules killed by a power of $p$, with $u$ injective, and two linear maps
+\begin{equation}\label{heightcondition}
+    \Phi:\sigma^*M\longrightarrow M,\qquad
+    \Psi:M\longrightarrow\sigma^*M,\qquad
+    \Phi\Psi=E\,\id,\quad \Psi\Phi=E\,\id .
+\end{equation}
+Morphisms commute with both maps. The condition on $u$ is equivalent to projective dimension at most one for these torsion modules. Indeed a resolution of length one gives positive depth for a nonzero module, excluding finite length submodules. Conversely the kernel of a free presentation reduces modulo $u$ to a submodule of a free $W$-module, hence is free by lifting a basis and applying Nakayama's lemma to the relations.
+
+We specify the base changes used below. An unramified extension extends the Witt coefficients. For $\varpi^D=\pi$ use $u\mapsto v^D$, where $v$ is the new variable. A deck transformation $\varpi\mapsto\zeta\varpi$ for a Teichm\"uller $D$th root of unity acts by $v\mapsto\zeta v$. Indeed these substitutions commute with Frobenius and respect $E$, using $E(v^D)$ for the new ring. They give maps of the frames in \cite[\S6]{d18lau}. For the comparison map $\kappa$ there, first check the substitutions on the lift to $W(\mathfrak S)$ by its ghost components $\sigma^i$. Here $\mathfrak S$ is $p$-torsion free. Then reduce to $W(R)$. The display functor commutes with base change \cite[Theorems~3.19 and~4.9, Corollary~5.5]{d18lau}. This proves compatibility for windows, hence for cokernels of isogenies by the construction of \cite[proof of Theorem~8.5]{d18frames} used in \cite[Corollary~6.8]{d18lau}. More explicitly, in a normal decomposition the window submodule has the form $L\oplus ET$. Its scalar extension still embeds, since the image of $E$ remains a non-zero-divisor \cite[Lemma~2.9]{d18frames}. To compare two isogeny presentations embed the group diagonally in the product of the two ambient $p$-divisible groups. Each projection induces an isomorphism on the corresponding cokernels, since on the extra factor the isogeny is the identity. Applying the same argument to a graph checks compatibility with arrows. For $u\mapsto0$ the base changed isogeny is still an isogeny and cokernels commute with scalar extension. Thus $M(G)/uM(G)$ corresponds to the special fibre over $l$.
+
+Here is a direct check of the length normalization. Extend $l$ to an algebraic closure. The simple groups have order $p$ by the flag argument below. In the field version of \eqref{heightcondition} every simple module is killed by $p$, by considering multiplication by $p$. We have a vector space with a Frobenius-semilinear $F$ and an inverse-Frobenius-semilinear $V$ with $FV=VF=0$. Their kernels are stable, so each operator is either zero or bijective. A bijective $F$ or $V^{-1}$ has a fixed line. Indeed the fixed vector equations in dimension $r$ are $x^{[p]}=Ux$ for $U$ invertible. They have $p^r$ solutions by the digit basis calculation of Proposition~\ref{primitivecase} and the invertible Jacobian $-U$. Thus every simple module has dimension one. Exactness gives the length assertion, which is unchanged by extending the Witt coefficients.
+
+\subsubsection{Reading the weights on successive layers}
+Suppose first that $f$ is a generic isomorphism of order $p^n$. Its module map is injective. Indeed $f$ is both a monomorphism and an epimorphism in the category, since arrows agree if they agree generically. The ordinary module kernel is again an object of \eqref{heightcondition} by flatness of $\sigma$. The quotient of the ordinary cokernel by its $u$-power torsion is also an object. To see this, the torsion is preserved by $\Phi$ and $\Psi$ in the respective modules, since $\sigma^*$ is flat and commutes with inverting $u$. Categorical injectivity and surjectivity now give
+\[
+             A=M(Y)\subset B=M(X),\qquad C=B/A
+                    \quad\text{of finite length}.
+\]
+Write $\lambda(A,B)$ for the nondecreasing list of length $n$ defined by the right side of \eqref{breuillayers}, padding with zeros. The lengths decrease weakly by multiplication by $u$. They are at most $n$ since $C/uC$ is a quotient of $B/uB$. The sum of the list is $\len_W C$. Under $u=v^D$ the entries multiply by $D$. The $v$-layers repeat each $u$-layer $D$ times by the basis $1,v,\ldots,v^{D-1}$. Unramified extension does not change the lengths.
+
+For later use filter $A/uA$ by the images of $J_i=A\cap u^iB$. The length of the $i$th image for $i\ge1$ is the number of entries of $\lambda$ at least $i$. Indeed division by $u$ identifies this image with $C[u]\cap u^{i-1}C$, the kernel of $u:u^{i-1}C\to u^iC$. Its length equals $\len_W(u^{i-1}C/u^iC)$.
+
+\subsubsection{Reduction to quotients of prime order}
+In order $p$ the one padded weight $d$ is the greatest number of strict steps in a factorization through models of the same generic group. Additivity gives the upper bound. For $d>0$ the full exponents are $0,d,\ldots,(p-1)d$. Interpolation at $j/d$ gives actual orders over $R$ because the rescaled exponents are integral. This realizes the bound. On the module side $A,B$ are lines over $l[[u]]$, since the groups are killed by $p$. Every intervening lattice is allowed. In scaled bases the valuations of the nonzero coefficients of both maps in \eqref{heightcondition} are affine in the scaling exponent and nonnegative at the endpoints. All intermediate groups have order $p$ and the composite is generically invertible. Thus the same maximum is the sole entry of $\lambda$.
+
+After unramified extensions and adjoining roots of $\pi$ of degree prime to $p$, the generic group admits a flag with factors of order $p$. It suffices to treat groups killed by $p$ by first filtering the generic group by kernels of powers of $p$. For an \'etale factor take a finite Galois splitting field and the subfield fixed by a Sylow $p$-subgroup. Its degree is prime to $p$. For a uniformizer $\rho$ there, write $\pi=a\rho^D$. A further unramified extension supplies a $D$th root of the unit $a$ by Hensel's lemma. This gives the indicated base change, taking the maximal unramified subextension first. The remaining action factors through a $p$-group, which has a full invariant flag on an $\F_p$-space by counting fixed vectors and inducting.
+
+In characteristic $p$ a disconnected group has a nontrivial \'etale quotient, its group of components. If its Cartier dual is disconnected, use the dual of such a quotient. If both are connected, their coordinate algebras are local. A nonzero linear functional on the cotangent space of the dual, extended by zero on constants, gives a primitive function on the group. It is nilpotent. Its last nonzero $p$-power gives a quotient $\alpha_p$. Induction gives the flag.
+
+Take flat closures of the same generic flag on both sides. Exactness and the snake lemma add the lengths of the successive cokernels. On groups $S$ adds on the same flag by the extension argument in Theorem~\ref{contactlaw}. Hence $\sum\lambda_i=S(f)$. Both lists scale under the preliminary extensions, so it suffices to compare them after this reduction.
+
+\subsection{The two lists modulo a ramification index}
+Fix the flag just constructed. Choose $D$ prime to $p$. Extend residue scalars if necessary to contain all $D$th roots of unity, and put $\varpi^D=\pi$. Consider a factorization
+\[
+                       X\longrightarrow Z\longrightarrow Y
+\]
+over this extension by generic isomorphisms. Suppose the cyclic deck group acts semilinearly on $Z$, compatibly with the actions on the endpoints and the two arrows. Use integral exponents in the new uniformizer. Let $a(Z)$ be the full Smith list of $\OO(Z)\subset\OO(X)$ and let $b(Z)$ be the sorted digit sums of $\lambda(M(Z),M(X))$.
+
+\begin{lemma}\label{tamecomparison}
+The lists have equal sums, and $a(Z)\equiv b(Z)\pmod D$ as multisets of residues, including multiplicities.
+\end{lemma}
+\begin{proof}
+The equality of sums follows from the flag calculation, as each digit has mean $(p-1)/2$. Let $\tau(\varpi)=\zeta\varpi$ generate the action. The descent map $Z\to\tau^* Z$ induces maps from the scalar extensions to the original objects both on functions and on $M$, so the convention for characters is the same. For a stable lattice $L$ in a descended lattice $L_0$, filter its reduction by the images of $L\cap\varpi^j L_0$. If $x$ belongs to this intersection, then $\tau x-\zeta^j x$ lies in $L\cap\varpi^{j+1}L_0$, by division by $\varpi^j$. Thus the $j$th piece has character exponent $j$ and dimension the multiplicity of Smith exponent $j$. The argument holds for Breuil modules with $v$ in place of $\varpi$ and lengths over the new Witt ring in place of dimensions, by the calculation with $J_i$. The cyclic character projectors are integral since $D$ is a unit.
+
+The generic flag gives deck-stable flags on $X$ and $Z$. The order-$p$ factors on the source descend. For each such arrow of weight $d$, the line calculation gives character exponent $d$ on the reduced module of its target. The exponents on functions are $0,d,\ldots,(p-1)d$ by Theorem~\ref{weights}.
+
+Reduction of Breuil modules modulo $v$ remains exact on the flag by $v$-regularity. It takes unions of characters counted with length. On functions every extension takes pairwise sums of characters. Indeed all special geometric points of $Z$ and its flag subgroups are fixed. Each lifts from the corresponding special source because the finite map is surjective by generic surjectivity and flatness of the target. Work over an algebraic closure of the residue field. Translation by a point above any quotient point identifies its fibre equivariantly with the identity fibre. On each local factor of the quotient lift an eigenbasis of the fibre to eigenvectors by averaging. Faithful flatness and Nakayama's lemma give a free basis there. This proves the assertion about pairwise sums. Induction gives precisely the digit sums of the module characters.
+\end{proof}
+
+\subsection{Interpolation without a Smith basis}
+In a module killed by $p^r$ the two lattices need not admit diagonal bases. Intersections with powers of $u$ give a replacement.
+
+\begin{lemma}\label{modulepath}
+For $A\subset B$ as above, put $u=v^D$ and denote scalar extension by a prime. There is a deck-stable chain
+\[
+           B'=I_0\supseteq I_1\supseteq\cdots\supseteq I_D=A',
+           \qquad \lambda(I_q,B')=q\lambda(A,B)
+\]
+of Breuil modules. Also $\lambda(A',I_q)=(D-q)\lambda(A,B)$.
+\end{lemma}
+\begin{proof}
+Put $J_i=A\cap u^iB$ and $c=D-q$. Inside $B'$ set
+\[
+                        I_q=\sum_{i\ge0}v^{-ci}J_i'.
+\]
+Each summand lies in $v^{qi}B'$. Eventually $J_i=u^iB$, which proves the endpoint assertions and makes the sum finite after discarding redundant terms. The submodules are nested, deck-stable and $v$-torsion free.
+
+We check the two operators. For $\Phi$ use $\Phi(\sigma^*J_i)\subseteq J_{pi}$ and $\sigma(v^{-ci})=v^{-pci}$. For $\Psi$ use
+\[
+     \Psi(J_i)\subseteq \sigma^*A\cap u^i\sigma^*B
+       =\bigoplus_{a=0}^{p-1}u^a\otimes J_{\lceil(i-a)/p\rceil}.
+\]
+The equality uses $1,u,\ldots,u^{p-1}$ as a basis over the Frobenius image and $u$-regularity. With $j=\lceil(i-a)/p\rceil$, the corresponding term after scaling lies in $\sigma^*I_q$ because
+\[
+                     Da-ci+pcj\ \ge\ (D-c)a\ \ge\ 0 .
+\]
+The identities in \eqref{heightcondition} restrict from $B'$.
+
+Read the coefficient on $1$ in the basis $1,v,\ldots,v^{D-1}$.
+For $0<q<D$ and $t\ge1$ the images modulo $v$ in $B'$ and $A'$
+respectively are
+\[
+ \begin{aligned}
+ v^{-t}I_q\cap B'&\longmapsto
+        (u^{-h}A\cap B)\bmod uB, & h&=\lfloor t/q\rfloor,\\
+ v^t I_q\cap A'&\longmapsto J_k\bmod uA, & k&=\lceil t/c\rceil .
+ \end{aligned}
+\]
+For the first line the $i$th summand contributes
+$u^m J_i$ with $m=\lceil(-t-ci)/D\rceil$.
+If $i\le h$ then $m\ge-h$, and if $i>h$ then $m+i>0$,
+so the latter terms vanish modulo $uB$. The $h$th summand already
+gives the asserted image. For the second line take
+$m=\lceil(t-ci)/D\rceil$. For $i<k$ we have $m>0$, while for
+$i\ge k$ we have $m+i\ge k$ and equality at $i=k$.
+Thus after intersecting with $A$ the surviving image is exactly
+as claimed. The second line reads the tails of $(D-q)\lambda$ by
+the calculation with $J_i$. The first reads the complementary
+counts for $q\lambda$, since $B/(A:u^h)$ identifies with
+$u^h(B/A)$, taking the colon inside $B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{kisinsmith}]
+For a generic isomorphism write $a$ for its full Smith list
+and $b$ for the sorted digit sums of its module list. Both sum
+to $B_0$. We will only use this sum and the characters in
+Lemma~\ref{tamecomparison}.
+
+Interpolate on functions by Proposition~\ref{intermediate}.
+At $t=q/D\in[0,1]$ with $p\nmid D$ the full list, in the
+original valuation, is $ta$. Let $z(t)$ be the sorted module
+digit sums in the same units. Both lists are independent of the
+chosen denominator by base change to a common multiple.
+Nested quotients surject on each layer, so every $z_i$ is
+nondecreasing. Since $\sum z_i(t)=tB_0$, each coordinate is
+$B_0$-Lipschitz and extends to the real interval. Now
+\[
+        z(0)=0,\quad z(1)=b,\qquad
+        z(t)\equiv ta\pmod 1\quad\text{as multisets}.
+\]
+The congruence holds on a dense set by Lemma~\ref{tamecomparison},
+hence everywhere. Thus each coordinate follows one of the finitely
+many lines $ta_j+k$ meeting the box $[0,1]\times[0,B_0]$,
+$k\in\Z$. Between crossings the slopes are a permutation of $a$.
+It follows that $b$ is a convex combination of permutations of $a$.
+
+Interpolate instead by Lemma~\ref{modulepath}. Its formula commutes
+with passage to common multiples. The equivalence transfers the
+deck action and the intermediate maps are generic isomorphisms
+by their composite and common order. The same argument for the
+full Smith exponents gives the reverse convex combination.
+Both lists therefore have the same Euclidean norm. Strict convexity
+of the squared norm forces constant slopes on both paths.
+Since the lists are sorted, $a=b$.
+
+Theorem~\ref{weights} gives \eqref{breuillayers} for generic isomorphisms. For an arbitrary map use the flat closures of the generic kernel and image as in \S\ref{symm}. By exactness the two outer maps on modules are a surjection and an injection with $u$-torsion-free quotient. Thus the $u$-power torsion in the cokernel is exactly the cokernel for the middle arrow. If the groups are killed by $p$, these outer maps split as maps of free $l[[u]]$-modules, proving also the assertion about Smith entries.
+\end{proof}
+
+\subsection{Invariants of the reduced presentation}
+Every $M=M(G)$ above admits a presentation
+\[
+          0\longrightarrow\mathfrak S^r
+            \xrightarrow{P}\mathfrak S^r\longrightarrow M\longrightarrow0,
+   \qquad r=\dim_l M/(p,u)M\le\log_p|G|.
+\]
+Take minimal generators and use the freeness of the relation module proved above. Its rank is $r$ since $M[1/p]=0$. Maps can be lifted to matrices on generators, with equality tested modulo the target relations. Thus one can begin with presentations, the two operators in \eqref{heightcondition} and compatible arrows. The equivalence recovers the diagram up to isomorphism. Omitting the relations would require equality on the free modules themselves.
+
+For example, a chain of generic isomorphisms gives exact sequences
+\[
+       0\longrightarrow C_g\longrightarrow C_{gf}
+                         \longrightarrow C_f\longrightarrow0
+\]
+from nested modules. For groups killed by $p$ this is the usual sequence of torsion modules over $l[[u]]$. In this case the matrix inequalities of Theorem~\ref{commhorn} apply directly. In general it is the lengths of the $u$-layers that enter \eqref{breuillayers}. The size bound concerns the presentation once given. Constructing it efficiently from a Hopf multiplication table is a separate question.
+
+For groups killed by $p$ we can now give a converse for \emph{arbitrary} diagrams if we allow equal characteristic. Over complete valuation rings with fixed perfect residue field $l$, a diagram of prescribed orders, generic ranks and lists occurs if and only if the opposite diagram occurs on finite free $l[[u]]$-modules, with orders and ranks replaced by their logarithms to base $p$ and lists padded to these ranks. Necessity is Theorem~\ref{kisinsmith}. For sufficiency use Proposition~\ref{primitivecase} with $F=0$ on every module. All specified relations between composites hold. This constructs one realization of the numerical data. To recover the original groups one needs the operators as well.
+
+% smallgraded
+\subsection{Comparison of the associated graded filtrations}
+For a generic isomorphism $X\to Y$, retain $A=M(Y)\subset B=M(X)$ and put
+\[
+       P_i=\im\bigl(\{x\in B:u^ix\in A\}\longrightarrow B/uB\bigr)
+       \quad(i\ge0),\qquad P_{-1}=0.
+\]
+Let $V$ be the Smith filtration on $\OO(X_l)$ of Theorem~\ref{weights}. Use $M_l$ for the same contravariant equivalence over the residue field.
+
+\begin{proposition}\label{gradedcomparison}
+Under the equivalence the intermediate order at $q/D$ corresponds to $I_q$ of Lemma~\ref{modulepath}. There is an isomorphism
+\[
+        \gr_P(B/uB)\ \simeq\
+          M_l\bigl(\Spec(\gr_V\OO(X_l))\bigr)
+\]
+of $W$-modules with the two operators of \eqref{heightcondition} at $u=0$. On the left $\Phi$ multiplies degrees by $p$ and $\Psi$ divides them by $p$, with zero image when the result is nonintegral.
+\end{proposition}
+\begin{proof}
+The two lists of Lemma~\ref{modulepath} give the asserted order by Theorem~\ref{kisinsmith} and Proposition~\ref{intermediate}.
+
+Take $q=1$ and $D>1$. Send the class in degree $i$ represented by $x$ to $v^ix\bmod vI_1$. Lower degrees give zero. If we change $x$ by $uy$, then $u^{i+1}y\in A$ and the change is $v^{D-1}(v^{i+1}y)\in vI_1$. The images generate by the definition of $I_1$. Both sides have length $n$, so the map is an isomorphism. Proposition~\ref{intermediate} identifies the special fibre.
+
+The rule for $\Phi$ follows from $\sigma(v)=v^p$. Write $\Psi(x)=\sum_{a=0}^{p-1}u^a\otimes x_a$. Since $u^ix\in A$, we have $u^jx_a\in A$ for $j=\lfloor(i+a)/p\rfloor$. In $\Psi(v^ix)$ write the second factor as $v^jx_a\in I_1$. The exponent remaining on the first factor is
+\[
+                   i+Da-pj=((i+a)\bmod p)+(D-1)a.
+\]
+Only $a=0$ and $p\mid i$ can survive. This is the asserted rule on initial forms.
+\end{proof}
+
+\subsection{Sources of the inequalities}
+Here is a direct way to see the Littlewood--Richardson rule in a pair of arrows. It also explains why the test can hold on every triangle of a diagram. The proof follows Green's construction over a discrete valuation ring, recalled in \cite[pp.~221, 230, 240]{fultonhorn}. It uses only lengths and multiplication by one element.
+
+For a finite length $\mathfrak S$-module $T$, write $\lambda(T)$ for the partition in decreasing order whose transpose has $j$th part $\len_W(u^{j-1}T/u^jT)$. Take any exact sequence
+\[
+                           0\to A\to B\to C\to0 .
+\]
+In the preceding example these are the three relative cokernels. Set $B_i=B/u^iA$ and $\nu^i=\lambda(B_i)^{\rm t}$, so $\nu^0=\lambda(C)^{\rm t}$. The kernel $K_i=u^{i-1}A/u^iA$ of $B_i\to B_{i-1}$ is killed by $u$. The surjections $B_i\to B_{i-1}\to uB_i$ therefore give
+\[
+                 \nu^i_j\ge\nu^{i-1}_j\ge\nu^i_{j+1}.
+\]
+Fill the added horizontal strip with $i$. Its size is $\lambda(A)^{\rm t}_i$. The number of its boxes in rows $1,\ldots,r$ is
+$\len_W(K_i/(K_i\cap u^rB_i))$ by taking the quotient modulo $u^r$. Multiplication by $u$ maps $K_i$ onto $K_{i+1}$ and takes the intersection at depth $r-1$ into that at depth $r$. Thus the number of $i+1$ in the first $r$ rows is at most the number of $i$ in the first $r-1$ rows. This is the word condition.
+
+We have constructed a Littlewood--Richardson tableau with outer shape $\lambda(B)^{\rm t}$, inner shape $\lambda(C)^{\rm t}$ and content $\lambda(A)^{\rm t}$. Transposing all three partitions preserves the coefficient. The classical matrix criterion now gives the inequalities of Theorem~\ref{commhorn} in this case. The elementary step is the surjection on successive kernels. The equivalence of the tableau and inequality tests is part of the classical theorem.
+
+% allchains
+\section{A chain with no simultaneous matrix realization}\label{sec:allchains}
+Corollary~\ref{hornchain} prescribes the adjacent lists in a chain of generic isomorphisms and all lists from its first vertex. Requiring the list of every consecutive product changes the answer.
+
+\begin{theorem}\label{nochain}
+Over $\F_2[[\pi]]$ there is a chain of six generic isomorphisms of commutative groups of order $2^{12}$, killed by $4$, for which no chain of $12\times12$ matrices over any discrete valuation ring has the same lists on all consecutive products.
+Yet after deleting \emph{any one} vertex, all lists between the
+remaining vertices are simultaneously realizable by
+$12\times12$ matrices over $\F_4[[\pi]]$.
+\end{theorem}
+
+Each vertex records a point on a line of the Fano plane. A segment tests two incidences. The least exponent of one block tests the point at the first end against the line at the other. The greatest exponent tests the reverse incidence. One of the tests will measure the rank of doubling.
+
+\subsection{Seven flags from the Fano plane}
+Over $\Z/4$ write $E_1,E_2,E_3$ for the axes and use the same symbols for their basis vectors. Write $E_{ij}=E_i+E_j$ for the coordinate planes. Let
+\[
+         A=(1,1,0),\quad D=(1,0,1),\quad H=(0,1,1),\quad L=(1,1,1)
+\]
+also denote the points they span. At vertex $i$ mark a point $T_i$ inside a plane $S_i$. The last row gives the equations $q_i$ of the planes.
+\[
+\begin{array}{c|ccccccc}
+ i&1&2&3&4&5&6&7\\ \hline
+ T_i&E_1&E_2&E_3&A&D&H&L\\
+ S_i&E_{13}&E_{23}&A+E_3&E_{12}&D+H&H+E_1&D+E_2\\
+ q_i&y&x&x-y&z&z-x-y&y-z&x-z
+\end{array}
+\]
+Among $q_j(T_i)$ there are $28$ units, $20$ zeros and just one value $-2$, at $(4,5)$. Modulo two the last value vanishes. This is the Fano plane.
+
+\begin{lemma}\label{incidenceobstruction}
+Let $V$ have dimension $3h$ over a field, with subspaces $V_{T_i},W_{S_j}$ of arbitrary dimensions. Suppose the rank of $V_{T_i}\to V/W_{S_j}$ is $h$ for the units in the table and zero for the zeros. Then the remaining rank is either zero or $h$.
+\end{lemma}
+\begin{proof}
+Inside each $V_{E_i}$ choose an $h$-space projecting injectively modulo the opposite plane. The three spaces have direct sum $V$, by applying these projections. Each coordinate plane contains the other two chosen summands and has codimension at least $h$, so equals their sum. Intersecting the coordinate planes shows that the spaces $V_{E_i}$ themselves are the chosen summands. Denote them by $V_i$.
+
+The space $V_A$ lies in $V_1\oplus V_2$ and has dimension at least $h$. Its sum with $V_3$ lies in $W_{A+E_3}$, of dimension at most $2h$, forcing equality in both bounds. Its two coordinate projections have rank $h$. Thus $V_A$ is the graph of an isomorphism $a:V_1\to V_2$. Likewise $V_D,V_H$ are graphs of isomorphisms $d:V_1\to V_3$ and $h':V_2\to V_3$. The three planes obtained by adding the missing axes all contain $V_L$, which projects onto $V_1$. Hence $d=h'a$.
+
+Finally $W_{D+H}=V_D+V_H$ by dimension. It is the kernel of $(x,y,z)\mapsto z-dx-h'y$. Restricting to $V_A$ gives $-2d$, of rank zero or $h$.
+\end{proof}
+
+\subsection{The six-arrow diagram}
+Over $R=\F_2[[\pi]]$ put $P=\Spec R[t,s]/(t^4,s^4)$ with addition
+\[
+        (t,s)+(t',s')=(t+t',s+s'+tt').
+\]
+Bilinearity of the cross term gives associativity. The inverse is $(t,s+t^2)$ and the fourth powers vanish on the sum. Doubling sends $(t,s)$ to $(0,t^2)$, with image of order two. The map $\rho(t,s)=(\pi t,\pi^2s)$ is a generic isomorphism commuting with integer multiplication.
+
+Choose a basis over $\Z/4$ at each vertex whose first vector spans $T_i$ and whose first two span $S_i$. Regard the basis matrix $C_i$ as an automorphism of $P^3$ by integer multiplication. Put
+\[
+             D_0=\diag(\rho^2,\rho,1).
+\]
+Use a copy of $P^3$ at each vertex. For $i<j$, $b=7(j-i)$, prescribe the map
+\[
+                \rho^b D_0 C_j^{-1}C_i D_0^{-1}
+\]
+where $\rho^b$ acts on all three coordinates. These maps are integral since $b\ge7$, and compose by cancellation. It therefore suffices to take the six adjacent arrows. The Smith lists are independent of the adapted bases. Indeed a basis change is upper triangular modulo four, and its conjugate by $D_0$ and the conjugate of its inverse are integral.
+
+The list from $i$ to $j$ consists of three consecutive blocks
+\[
+                     U+b,\qquad V+2b,\qquad W+4b.
+\]
+Here $W=4U$. Except on the last row, $V$ repeats each entry of $2U$ twice.
+\begin{center}\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$q_j(T_i)$&$q_i(T_j)$&Number&$U$&$V$\\
+\midrule
+unit&unit&7&$-2,0,2$&$-4,-4,0,0,4,4$\\
+zero&unit&5&$-1,-1,2$&$-2,-2,-2,-2,4,4$\\
+unit&zero&8&$-2,1,1$&$-4,-4,2,2,2,2$\\
+$-2$&unit&1&$-1,-1,2$&$-4,-2,-2,0,4,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indeed the square-free products of $t,t^2,s,s^2$ form a basis on $P$, with weights $1,2,2,4$ for one application of $\rho$. In the first three rows the two flags admit a common basis up to permutation. For two units take the two points and a generator of the intersection of the planes. For one zero take the two points and a third vector completing the flag plane of the point incident to both planes. Independence follows on reduction. Subtracting the two assigned exponents $2,1,0$ on each basis vector gives exactly $U$.
+
+For the last row choose input basis $(A,E_2,D)$ and output basis $(D,A+2E_2,E_2)$. Indeed $A+2E_2=D-H$ over $\Z/4$. On triples the map becomes
+\[
+        (x,y,z)\longmapsto
+         (\rho^{b+2}z,\ \rho^{b-1}x,\ [2]\rho^{b-2}x+\rho^{b-1}y).
+\]
+Write $x=(u,v),y=(w,l)$, and denote the last two output pairs by $(t_1,s_1),(t_2,s_2)$. Their pullbacks are
+\[
+       \pi^{b-1}u,\quad \pi^{2b-2}v,\quad
+       \pi^{b-1}w,\quad \pi^{2b-4}u^2+\pi^{2b-2}l .
+\]
+Among the eight binary generators replace $t_1^2$ by $t_1^2-\pi^2s_2$. Its pullback is now $-\pi^{2b}l$, and $s_2^2$ pulls back to $\pi^{4b-4}l^2$. The square-free products still form a basis on the output by reduction. After division by the indicated powers on the input they reduce to the square-free products of $u,u^2,v,v^2,w,w^2,l,l^2$, up to order. This proves the last row.
+
+\subsection{Incidences determined by a segment}
+\begin{proof}[Proof of Theorem~\ref{nochain}]
+Each row has strict gaps after positions three and nine once the shifts are added. The sums through these cuts are $3b,15b$ on every segment, so they add under concatenation.
+
+Suppose there is a matrix realization. In the domain of the total product take the flag of the first three and first nine Smith vectors. Transport the rational subspaces along the chain and intersect with each lattice. For either rank $k$, the determinant valuation on these saturated sublattices over any segment is at least the sum of the first $k$ exponents by the ideal of minors. Equality holds for the entire chain. Since the bounds add, it holds on every segment.
+
+For a segment with Smith diagonal $\diag(D_1,D_2)$ cut after $k$, the first $k$ rows of a basis of the incoming sublattice in Smith coordinates must form an invertible block. Only these rows can attain the minimum by the strict gap. Write the basis as $\binom{I}{X}$. Its image is
+\[
+                  \binom{I}{D_2XD_1^{-1}}D_1 .
+\]
+The graph matrix is integral by the ordering of the exponents, and its columns with the identity block span the outgoing saturation. Restriction and quotient have Smith blocks $D_1,D_2$. Apply the argument first at rank nine and then at rank three inside it. The middle quotient gives a single chain of $6\times6$ matrices with lists $V+2b$.
+
+Let $\varpi$ be the matrix uniformizer. Divide each of the six arrows by $\varpi^{14}$ over the fraction field. Identify the rational spaces by these normalized arrows and denote the seven lattices by $L_i$. Across the identity of the rational space the map from $L_i$ to $L_j$ has relative exponents $V$ for $i<j$ and the negated exponents in the reverse direction. All lie between $-4$ and $4$. Thus
+\[
+                  M=\sum_i L_i,\qquad \varpi^4 M\subseteq\bigcap_i L_i .
+\]
+In $M/\varpi M$ take the image of $L_i$ for $V_{T_i}$ and the kernel of multiplication by $\varpi^4$ into $L_j/\varpi L_j$ for $W_{S_j}$. The rank from $V_{T_i}$ modulo $W_{S_j}$ counts the exponents $-4$ from $L_i$ to $L_j$. In the reverse direction it counts the entries $4$ in the same row. On the diagonal it is zero. The table gives ranks $2,0,1$ for units, zeros and the exception. This contradicts Lemma~\ref{incidenceobstruction} with $h=2$.
+
+\emph{Delete a vertex.}
+For a flag table over a field use the same maps with scalar
+multiplication by $\pi$ in place of $\rho$. The common-basis
+calculation gives the three entries $U+b$ on the binary Fano
+table. Use three such chains at scales $1,2,4$, replacing $\pi$
+by its indicated power. We need just one further chain at scale
+two. At $(4,5)$ it must change the zero incidence to a unit,
+since
+\[
+    (-4,-2,-2,0,4,4)=(-2,-2,4)\sqcup(-4,0,4).
+\]
+If vertex $4$ or $5$ was deleted use the binary table again.
+
+Otherwise let $i$ be the omitted vertex. Keep the axes and $L$
+fixed. The line $S_i$ is one of the six lines through an axis.
+In the normalized matrix of Theorem~\ref{obsfanolist}, change
+just the parameter for that line from zero to
+$\theta\in\F_4\setminus\F_2$. Each previously nonzero triple
+determinant stays nonzero, being affine with constant one over
+$\F_2$. The only triples that lose collinearity are $S_i$ and
+$S_5$, since their determinants both become $\theta$.
+Use the surviving lines and take the new $S_5$ through $D,H$.
+Only the required incidence changes among retained flags.
+The four chains have precisely the desired lists on taking
+their direct sum. All segments use their original shifts,
+so this includes composites across the deleted vertex.
+\end{proof}
+
+Every triple passes the Horn test by Theorem~\ref{commhorn}. The obstruction is that all pairs must use the same seven lattices.
+
+\subsection{A lift with split generic fibre}
+\begin{corollary}\label{liftchain}
+The lists of Theorem~\ref{nochain} also occur in mixed characteristic with common split generic group $(\Z/4)^6$.
+\end{corollary}
+\begin{proof}
+The largest full Smith exponent is at most $27\cdot42=1134$ by summing the twelve weights. Choose $K>1134$, $k=\F_4$ and $R=W(k)[\pi]$ with $\pi^{30K}=2$. Then $R/\pi^K=k[\pi]/(\pi^K)$.
+
+Use the group $\Gamma$ of pairs in $k^2$ with the law of $P$. Its order is sixteen, it is killed by four and its doubling image has order four. Hence $\Gamma\simeq(\Z/4)^2$. For $K\le a\le K+44$ take the order on $\Gamma$ generated by $X=\pi^a[t],Y=\pi^{2a}[s]$, with Teichm\"uller lifts. The relations
+\[
+                  X^4=\pi^{3a}X,\qquad Y^4=\pi^{6a}Y
+\]
+give a basis of monomials with exponents below four by interpolation. The right sides vanish modulo $\pi^K$.
+
+At vertex $i$ use coordinates in the basis $C_i$ on $\Gamma^3$ with scales $K+7(i-1)+d$ for $d=2,1,0$ respectively. Use the generic identities for every arrow. The group operations and coordinate changes over $\Z/4$ have homogeneous formulas in characteristic two with weights one and two. On the Teichm\"uller grid their true lifted values differ from integral lifts of these formulas by twice an integral polynomial of degree at most three per variable, by unit Vandermonde interpolation over $W(k)$. Substitution costs at most $3(3+6)(K+44)$ powers of $\pi$, since there are at most three input pairs. The error therefore vanishes modulo $\pi^K$. The homogeneous terms are integral at equal scales, giving Hopf orders reducing to the law of $P$ to this precision. They are also integral across arrows since every output scale exceeds every input scale.
+
+In particular the map from $i$ to $j$ reduces to the displayed formula with $C_j^{-1}C_i$, since the common shift cancels and the scale differences give the powers of $\rho$. This applies to all segments. As every exponent is below $K$, reduction determines all the lists.
+\end{proof}
+
+% positions

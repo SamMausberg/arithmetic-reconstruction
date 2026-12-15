@@ -1,0 +1,7 @@
+Quartic x^4 - 26766 minimum 9
+Primes from 5 to 1296: 208 largest first witness (t, p): (28, 463)
+Quartic x^4 - 520218 minimum 9
+Fifth-power test mod 28901 at 2, 3, 5, 7: [1, 25362, 1, 1]
+Primes from 5 to 1296: 208 largest first witness (t, p): (31, 229)
+Cubic forms checked for smooth unit representatives: 40923
+Determinant and factor checks in degrees 4 through 11: 272

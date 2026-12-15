@@ -1,0 +1,697 @@
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Br}{\operatorname{Br}}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\newcommand{\Sha}{\text{\fontencoding{U}\fontfamily{wncy}\upshape\selectfont\char"58}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ind}{\operatorname{ind}}
+
+\section{Minimum index and the local determinant condition}
+
+For the pure octic fields in Theorem~\ref{thm-octic-index} the
+minimum index is bounded by $16$. How far can the index grow
+at a fixed degree if every local test succeeds?
+
+Let $K$ be a number field of degree $n$. Suppose that for each prime $p$
+some $\theta_p$ has powers forming a basis of $\OO_K\otimes\Z_p$
+over $\Z_p$. Can we choose one algebraic
+integer $\theta$ whose powers span a lattice of bounded index in
+$\OO_K$? Could we at least bound the primes dividing that index?
+We allow the bound to depend on the degree and prescribe the same
+determinant for all the local bases.
+
+In an oriented integral basis write
+\[
+ f_K(\theta)=\det(1,\theta,\ldots,\theta^{n-1}),
+ \qquad m(K)=\min_{f_K(\theta)\ne0,\ \theta\in\OO_K}|f_K(\theta)|.
+\]
+The determinant is unchanged on adding a scalar to $\theta$. It is a
+form of degree $N=\binom n2$ on $\OO_K/\Z$. Its absolute value,
+when nonzero, is $[\OO_K:\Z[\theta]]$. We call $m(K)$ the
+\emph{minimum index}. Following Alp\"oge, Bhargava and Shnidman
+\cite[Definition~3]{abs}, we say there is \emph{no local obstruction}
+if one orientation makes $f_K=1$ soluble over every $\Z_p$.
+
+\begin{theorem}\label{thm:all}
+For each $n\ge3$ and each $B\ge1$, infinitely many degree $n$ fields
+have no local obstruction, yet the index of every monogenic order
+has a prime factor larger than $B$. In particular $m(K)>B$.
+\end{theorem}
+
+Smith \cite[Theorem~1.1 and Remark~2.3]{h-smith} constructs fields in
+every such degree with arbitrarily large minimum index and no common
+index divisor. The distinction is visible at the prime $q$ of his
+Proposition~2.1. The unit values there lie outside the subgroup of
+$d$th powers modulo $q$, which contains both $1$ and $-1$.
+Alp\"oge, Bhargava and Shnidman proved a positive proportion result
+for $B=1$ in degrees three and four
+\cite[Theorem~1]{abs} and \cite[Theorem~1]{absq}.
+
+In degree three we can prescribe many determinants at once.
+Write $E^u$ for the elliptic curve $y^2=4x^3+u$ and
+$\Sha(E^u)$ for its Tate--Shafarevich group.
+
+\begin{theorem}\label{thm:cubic}
+Let $J\subset\Z\setminus\{0\}$ be finite and nonempty, and let $r\ge1$.
+For a positive lower proportion of integers $D$ of either given sign,
+there are $r$ pairwise nonisomorphic cubic fields $K_i$ of discriminant
+$D$ with the following properties. For every $j\in J$,
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item each $f_{K_i}$ represents $j$ over every $\Z_p$,
+\item the plane cubics $f_{K_i}(x,y)=jz^3$, $1\le i\le r$, give
+linearly independent classes in $\Sha(E^{j^2D})[3]$.
+\end{enumerate}
+In particular, a positive lower proportion of cubic fields of either
+signature, ordered by absolute discriminant, represent every $j\in J$
+locally and none over $\Q$.
+\end{theorem}
+
+Independence holds separately for each $j$, with the same fields.
+A nonzero torsor class excludes rational points. The field proportion
+then follows from the linear upper bound \cite[Theorem~3]{bst}.
+In degrees three and four Theorem~\ref{thm:all} holds for a positive
+lower proportion in every signature. Indeed, up to sign and an
+$N$th power, every integer supported on primes $\le B$ belongs to
+the finite list
+\[
+ J_B=\Big\{\prod_{p\le B}p^{e_p}:0\le e_p<N\Big\}.
+\]
+Use Theorem~\ref{thm:cubic} or Theorem~\ref{thm:quartic} below to
+exclude this list over $\Q$. Homogeneity then excludes every such
+index. Equivalently, the ring of integers has no power basis
+even after inverting all primes $\le B$. In degree three the same
+fields represent every nonzero integer supported on those primes
+over every $\Z_p$. Indeed, multiply the vectors for $J_B$ by
+integers. The independence statement also persists, since multiplying
+$j$ by a cube gives isomorphic curves.
+
+\begin{theorem}\label{thm:pure}
+Let $n\ge4$, $k=\lfloor n/2\rfloor$ and $R=\prod_{p\mid n}p$.
+There is a positive-density set of primes $b$ with the following
+property. For each $H\ge b^k$, a positive-density set of primes $q$
+gives fields
+\[
+ K=\Q(\alpha),\qquad \alpha^n=Rq b^2,
+ \qquad \alpha>0
+\]
+with no local obstruction and
+\[
+ m(K)=[\OO_K:\Z[\alpha]]=b^k.
+\]
+Every nonzero index is divisible by $b^k$ or by a prime $>H$.
+A single class in $\Br_1(\{f_K\ne0\}_{\Q})$ gives an integral
+Brauer--Manin obstruction on all locally soluble levels $f_K=j$
+with $j\ne0$ violating this alternative.
+\end{theorem}
+
+Thus the minimum stays $b^k$ on inverting every prime $\le H$
+except $b$. Clearing denominators changes the index only at inverted
+primes. Take $b>B$ for Theorem~\ref{thm:all}.
+Densities here are relative to the primes. Varying $q$ changes the
+ramified primes. The factor $b^2$ is important. For squarefree
+radicands Nguyen-Dang \cite[Theorem~1.1]{ng} proves that those with
+radical index greater than one and no local obstruction have density
+zero.
+
+In the cubic descent of \cite{abs} we will keep all divisors of a
+conductor and compare square roots of field counts. In the pure fields
+we use products of conjugate differences. In odd degree two residue
+characters detect a cyclotomic unit invisible in the full determinant.
+
+\section{Several cubic equations at once}\label{loc:minindex21-5}
+
+Fix $J$ and a sign. Choose $t$ distinct primes greater than $7$,
+congruent to $2$ modulo $3$ and dividing no member of $J$. Write $M$
+for their product. Let $d$ run through squarefree integers of the
+given sign such that
+\[
+ d\equiv5\pmod8,\qquad
+ \left(\frac{d}{p}\right)=-1
+ \quad\text{for every odd prime }p\mid 21M\prod_{j\in J}j .
+\]
+This family of fundamental discriminants has positive density by
+the squarefree sieve. For $m\mid M$ write $D_m=dm^2$ and let $N_m$
+count cubic fields of discriminant $D_m$.
+
+\begin{lemma}\label{lem:local}
+For every field counted by $N_m$, the index form represents every
+$j\in J$ over every $\Z_p$.
+\end{lemma}
+\begin{proof}
+Write $f$ for its binary cubic index form. Its discriminant is
+$D_m$ and its factorization at an unramified prime gives the splitting
+type \cite[\S2]{abs}. At primes dividing $42\prod_{j\in J}j$ the
+type is $(12)$, since those primes are inert in $\Q(\sqrt d)$.
+If $p\mid j$, lift the simple root of $f$ modulo $p$ to a solution
+of $f=j$. Henceforth $j$ is a unit.
+
+At $2$ and $5$, and at every prime dividing $M$, all units are cubes.
+The form has a unit value, by type $(12)$ at $2$ and by primitivity
+and degree at the other primes. At $3$ the reduction is equivalent to
+$c y(x^2+y^2)$ with $c\ne0$. Both signs of $(1,1)$ give smooth
+unit values, covering both residues. At $p\mid d$ the reduction has
+a double and a simple root since $v_p(D_m)=1$. A multiple of $x^2y$
+represents every unit smoothly.
+
+At the remaining unramified primes the projective cubic
+$f(x,y)=jz^3$ has good reduction. The Hasse--Weil lower bound
+$p+1-2\sqrt p$ exceeds the number of points at infinity, which is one
+at $7$ and at most three for $p\ge11$. Lift an affine point.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Put $F=\Q(\sqrt d)$ and $h=\#\Cl(F)[3]$. Then
+\[
+ N_1=(h-1)/2,\qquad
+ N_m\le h\,2^{\omega(m)},\qquad
+ \sum_{m\mid M}N_m\ge(3^{t-1}-1)/2,
+\]
+where $\omega(m)$ counts the distinct prime factors of $m$.
+\end{lemma}
+\begin{proof}
+Let $G$ be the class group of $\Z+M\OO_F$. The nonzero characters
+$G\to\F_3$, up to sign, correspond to the fields counted in the sum
+\cite[Proposition~35 and proof]{bv}. In the ring class sequence
+\[
+ \OO_F^\times\longrightarrow
+ \prod_{p\mid M}\F_{p^2}^\times/\F_p^\times
+ \longrightarrow G\longrightarrow\Cl(F)\longrightarrow1,
+\]
+the conductor of a character is the product of the primes at which
+its local restriction is nonzero. Indeed conjugation inverts ideal
+classes, so the corresponding cubic extension of $F$ has Galois
+group $S_3$ over $\Q$. Each nontrivial local restriction gives
+tame inertia of order three, contributing $p^2$ to the discriminant of
+the cubic field. Thus a character of conductor $m$ gives $D_m$.
+
+The local groups are cyclic of order $p+1$, divisible by three. Each
+admits two nonzero restrictions, and a tuple has at most
+$h$ lifts. The trivial tuple has exactly $h$ lifts. This proves the
+first two assertions. The units impose at most one relation modulo
+cubes since $d\ne-3$. Hence the image of the local product in $G$
+has $3$-rank at least $t-1$, and so does $G$, by taking subgroups
+killed by three. This gives the last inequality.
+\end{proof}
+
+\subsection{Choosing the same fields on every curve}\label{loc:minindex21-8}
+For $m\mid M$ put
+\[
+ S_{m,j}=\#\Sel_2(E^{j^2D_m}),\qquad
+ Y_m=\sum_{j\in J}S_{m,j},\qquad C=9\cdot3^{r-1}.
+\]
+It suffices that $N_m>C Y_m^2$. For $K$ counted by $N_m$,
+the form $g(x,y)=j^{-1}f_K(x,jy)$ has discriminant $u=j^2D_m$, and $g=z^3$ gives the desired curve
+over $\Q$. We use the $3$-isogeny $\phi:E^u\to E^{-27u}$.
+By binary cubic descent \mbox{\cite[\S3.2]{abs}},
+$g$ gives a class, up to sign, in $H^1(\Q,E^u[\phi])$. Its image in
+$H^1(\Q,E^u)$ is the class of the curve. Lemma~\ref{lem:local}
+and real solubility put this image in $\Sha(E^u)[3]$.
+Before taking this image, distinct fields give distinct lines.
+Indeed, restriction to $K$ kills the class of $g$ because $g$
+becomes reducible, whereas the form from a different cubic field
+stays irreducible \cite[Lemma~15]{abs}.
+
+The kernel on passage to $H^1(\Q,E^u)$ is
+$E^{-27u}(\Q)/\phi E^u(\Q)$. It is killed by three, so its order
+is at most
+\[
+ 9\cdot 3^{\rk E^u(\Q)}
+ \le 9\,S_{m,j}^2.
+\]
+Isogenous curves have the same rank and $2^{\rk E^u(\Q)}\le
+S_{m,j}$. Choose fields successively. At each step, for each $j$,
+the previous images span at most $3^{r-1}$ classes. The number of
+fields excluded by any of the spans is at most
+$C\sum_j S_{m,j}^2\le C Y_m^2$, proving the claim.
+
+\subsection{Finding a discriminant}
+For fixed $m,j$, the integers $j^2m^2d$ form a large congruence
+family, since only squarefreeness is imposed at all sufficiently
+large primes. Thus $\operatorname{avg}_{d} S_{m,j}=3$ by
+\cite[Definition~12 and Theorem~13]{abs}.
+By addition and Markov's inequality, a positive lower proportion
+of $d$ satisfy both
+\[
+ Y_1\le 24|J|,\qquad \sum_{m\mid M}Y_m\le24|J|\,2^t .
+\]
+Suppose $N_m\le C Y_m^2$ for all $m$. Then
+$h=1+2N_1\le1+2C(24|J|)^2$. By Lemma~\ref{lem:count},
+\[
+ \frac{3^{t-1}-1}{2}
+ \le\sum_{m\mid M} N_m
+ \le\sqrt{h\,2^t}\sum_{m\mid M}\sqrt{N_m}
+ \le 24|J|\sqrt{hC}\,(2\sqrt2)^t .
+\]
+Since $2\sqrt2<3$, choose $t$ in advance so large that this is
+impossible. All averages are then over fixed families.
+Finally $D_m$ determines its squarefree part $d$ and
+$|D_m|\le M^2 |d|$. The chosen discriminants have positive lower
+density. This proves Theorem~\ref{thm:cubic}.
+
+\section{Quartics of all signatures}
+
+To control the signature of a quartic lift we need units of specified
+signs. We will bound the proportion of cubic fields lost in descent.
+
+\begin{theorem}\label{thm:quartic}
+Fix $B\ge1$. Among quartic fields of each signature, ordered by
+absolute discriminant, a positive lower proportion have Galois
+closure of group $S_4$, have no local obstruction, and represent
+no integer $j$ with $0<|j|\le B$ by their index form over $\Q$.
+\end{theorem}
+
+\begin{proof}
+For any cubic discriminant $D$, let $B(D)$ count the cubic fields
+of that discriminant whose index form represents some $j$ over
+$\Q$ with $1\le j\le8B$. The kernel bound in \S\ref{loc:minindex21-8} gives
+\begin{equation}\label{eq:miss}
+ \sqrt{B(D)}\le 3\sum_{1\le j\le8B}\#\Sel_2(E^{j^2D}).
+\end{equation}
+Indeed a rational point puts the covering class in the kernel,
+whether or not other fields of discriminant $D$ satisfy any local
+conditions. Thus the average of $\sqrt{B(D)}$ is $O_B(1)$ in
+any large congruence family, uniformly in the choice of family
+for the limiting upper bound. Multiplying the parameter by $j^2$
+preserves largeness, as only primes dividing $j$ need extra
+conditions.
+
+Take $M$ as in \S\ref{loc:minindex21-5}. For fundamental discriminants $d$ with
+Kronecker symbols $(d/p)=1$ at $p\mid30M$ and $(d/7)\ne1$,
+put $D_m=-27d(30m)^2$ for $m\mid M$.
+
+By \mbox{\cite[\S4, Lemma~14 and Proposition~16]{absq}}, a cubic field $K$ of discriminant $D_m$ and a choice of nontrivial
+norm-one unit square class give an $S_4$-quartic field $L$ with no
+local obstruction. Its cubic resolvent ring $P\subset\OO_K$ has index
+$e\in\{1,2,8\}$ and $\disc L=e^2D_m$. By
+\cite[Proposition~7]{absq} the quartic index form is $f_P$ evaluated
+on two quadratic forms. In compatible orientations $f_K=e f_P$
+on $P$. Thus it suffices to discard the fields counted by $B(D_m)$,
+since the cubic form is odd. Distinct $K$ yield distinct $L$ by
+the cubic resolvent.
+
+For $d>0$ take $m=M$. On a subset of lower relative density at
+least $1/2$ among these $d$, there are $3\cdot2^{t+2}$ fields of
+discriminant $D_M$ by \cite[Proposition~23 and \S3.4]{abs}.
+By \eqref{eq:miss}, for sufficiently large fixed $t$ a positive
+proportion of these $d$ retain at least one field. Each has a
+nontrivial norm-one unit square class by Dirichlet's unit theorem.
+This gives the signature with two real places.
+
+Suppose $d<0$. Put $F=\Q(\sqrt d)$, $h=\#\Cl(F)[3]$ and let $h_M$
+be the corresponding size after quotienting the class group by the
+classes of primes above $M$. By \cite[Theorem~18]{absq}, their averages
+over $d$ are $2$ and $1+3^{-t}$. If $N_m$ counts fields of discriminant
+$D_m$, then
+\[
+ N_m\le4h\,2^{\omega(m)},\qquad
+ \sum_{m\mid M}N_m\le4\cdot3^t h_M,
+ \qquad\text{with equality in the sum if }h_M=1 .
+\]
+Indeed, by the bijection in the proof of \cite[Proposition~22]{abs},
+one chooses a prime above each prime dividing $30m$, then a cube
+root of the product class in $\Cl(F)$, modulo simultaneous conjugation.
+Fix the three choices over $30$. Across all $m$ the other choices,
+including omission, form $\F_3^t$ and map linearly to
+$\Cl(F)/3\Cl(F)$. The image has size $h/h_M$. Thus the required
+fiber is empty or has size $3^t h_M/h$. Each successful choice has
+$h$ cube roots, and conjugation acts freely.
+
+Order this collection by $|d|$. Its mean count per $d$ has lower
+limit at least $4\cdot3^t(1-3^{-t})$. On $h>32$ the contribution
+to the mean has upper limit at most $4\cdot3^t(2/32+3^{-t})$, by
+averaging $1$ and $h_M-1$ separately there. On $h\le32$,
+\[
+ B(D_m)\le \sqrt{128\cdot2^{\omega(m)}}\,\sqrt{B(D_m)}.
+\]
+Thus by \eqref{eq:miss} the mean discarded count there, summed over
+$m$, is $O_B((1+\sqrt2)^t)$. For large fixed $t$ less than a quarter
+of the collection is discarded.
+
+For fixed $m$ the original family of totally real cubic fields
+is acceptable. The prescribed symbols and discriminant valuations
+at primes dividing $210M$, including $2$ and $3$, are local conditions.
+Elsewhere only total ramification is excluded. Ordering by $|d|$
+rescales the discriminant.
+By Bhargava and Varma \cite[Corollaries~9--10 and following
+paragraph]{bvunit}, at least half have a totally positive nonsquare
+unit and at least three quarters have a unit of mixed signature.
+For the first assertion, failure to realize all signatures gives a
+nontrivial kernel on the eight unit square classes. In the second
+case adjust the sign to have norm one. These two choices give
+respectively totally real and totally complex quartic fields
+\cite[\S6]{absq}. Both proportions remain positive after the discard.
+
+Finally $D_m$ determines $d$ and $m$, and $|\disc L|\le64\cdot27(30M)^2|d|$.
+Since our $d$ have positive density, we obtain linearly many
+fields per signature. Apply \cite[Theorems~1 and~4]{bh}.
+\end{proof}
+
+\section{Local bases in the pure fields}
+
+For Theorem~\ref{thm:pure} we need a uniform bound at unramified primes.
+
+\begin{lemma}\label{lem:large}
+If $p>N^4$ is unramified in $K$, then $f_K$ represents every
+$p$-adic unit.
+\end{lemma}
+\begin{proof}
+Over $\overline{\F}_p$ the reduction of $f_K$ is a nonzero multiple
+of the Vandermonde product in the $n$ coordinates of the split
+algebra. Its $N$ linear factors $L_i$ are pairwise nonproportional.
+Choose $x$ over $\F_p$ off their hyperplanes, then $y$ over $\F_p$
+such that the ratios $L_i(y)/L_i(x)$ are distinct. At either step
+we exclude at most $\max(N,\binom N2)$ proper hyperplanes, each
+containing at most $p^{n-1}$ rational vectors.
+
+Thus $f_K(sx+ty)$ is squarefree as a binary form. For
+$u\in\F_p^\times$ the projective plane curve
+$f_K(sx+ty)=u w^N$ is smooth, by the simple roots at infinity
+and $p\nmid N$. It is geometrically integral by B\'ezout. Its
+number of rational points is at least
+$p+1-(N-1)(N-2)\sqrt p>N$. Some point is affine and it lifts
+to any prescribed lift of $u$ by scaling, since $p\nmid N$.
+\end{proof}
+
+\subsection{Two local power bases}
+Put $a=Rq$, $k=\lfloor n/2\rfloor$, $I=b^k$, and write $f=f_K$,
+oriented by $f(\alpha)>0$. For now take distinct primes $b,q>N^4$.
+The polynomial $X^n-ab^2$ is Eisenstein at every prime of $a$.
+In particular $[K:\Q]=n$, and $\alpha$ gives an integral power basis
+away from $b$, by the polynomial discriminant.
+
+For $n=2k$ put $z=\alpha^k/b$, so $z^2=a$. At $b$ this quadratic
+algebra is unramified and $X^k-bz$ is Eisenstein on each factor.
+Consequently
+\[
+ \OO_K=\Z[z,\alpha],\qquad f(\alpha)=I .
+\]
+Indeed the basis $\alpha^i,z\alpha^i$ for $0\le i<k$ divides the
+last $k$ powers of $\alpha$ by $b$. In particular
+$\OO_{\Q(z)}=\Z[z]$, also clear from $a\equiv2\pmod4$.
+We obtain
+\begin{equation}\label{eq:evenb}
+ f(\alpha+z)\equiv(4a)^{k(k-1)/2}\pmod b.
+\end{equation}
+Work over the unramified extension of $\Q_b$ containing $z$.
+Divide the Vandermonde determinant for $\alpha+z$
+by that for $\alpha$. Differences inside either block over $z$ or
+$-z$ do not change. Taking the first block minus the second, the
+product of the cross differences for $\alpha$ is
+$(2bz)^k$, by evaluating $X^k+bz$ at the roots of $X^k-bz$.
+For $\alpha+z$ their product reduces to $(2z)^{k^2}$.
+Multiplication by $I$ gives \eqref{eq:evenb}.
+
+For $n=2k+1$ put $v=k+1$ and
+\[
+ \beta=\alpha^v/b,\qquad \beta^n=a^v b,\qquad \alpha=\beta^2/a .
+\]
+Thus $\beta$ gives a power basis at $b$. The two polynomial
+discriminants give $f(\alpha)=I$ and
+\begin{equation}\label{eq:oddb}
+ f(\beta)=\epsilon a^{k^2},
+ \qquad \epsilon=\operatorname{sgn}(i\mapsto vi\bmod n).
+\end{equation}
+Indeed, writing $\alpha_i=\zeta_n^i\alpha$ with
+$\zeta_n=\exp(2\pi i/n)$, the ratio of Vandermonde determinants
+is $\epsilon(\alpha^{v-1}/b)^N$. In both parities the field
+discriminant has absolute value
+$n^n a^{n-1} b^{2(n-1)-2k}$.
+
+\subsection{A common choice of local conditions}
+Take
+\[
+ M_0=2N\prod_{p\le N^4}p^{2v_p(N)+1},
+ \qquad T=\Q\bigl(\mu_{M_0},R^{1/N},(4R)^{1/N}\bigr).
+\]
+Require $b$ to split completely in $T$. Write $C_b$ for the
+subfield of $\Q(\mu_b)$ of degree $N$, and require
+\begin{equation}\label{eq:qchoice}
+ q>\max(H,2I^{n-1}),\qquad q\text{ split completely in }
+ T_b=\Q(\mu_N,b^{1/N})C_b .
+\end{equation}
+Both choices have positive density by Chebotarev. We will refine
+the Frobenius conditions separately in each parity.
+
+We check $f=1$. At $p\le N^4$ the congruence on $b$ makes $b$
+an $N$th power in $\Z_p^\times$ by Hensel's lemma at $1$.
+At $q$ the same holds by \eqref{eq:qchoice}. Scale $\alpha$ at
+all these primes. At $b$, splitting in $C_b$ makes $q$ an $N$th
+power modulo $b$, and $b\equiv1\pmod{2N}$ absorbs either sign.
+Thus \eqref{eq:evenb} or \eqref{eq:oddb} gives an $N$th power
+unit at $b$, again permitting scaling. Lemma~\ref{lem:large}
+covers every remaining prime. Over $\R$ scale $\alpha$.
+
+\section{The relative index in even degree}
+
+Consider the integer polynomial
+\[
+ A(\theta)=\Nm_{\Q(z)/\Q}
+ \det_{\Q(z)}(1,\theta,\ldots,\theta^{k-1}),
+\]
+where the relative determinant uses $1,\alpha,\ldots,\alpha^{k-1}$
+as basis. For a primitive element $\theta$, its absolute value is
+$[\OO_K:\OO_{\Q(z)}[\theta]]$. In a splitting field
+$A$ is the product of the ratios
+\begin{equation}\label{eq:ratios}
+ \frac{\theta_i-\theta_j}{\alpha_i-\alpha_j}
+\end{equation}
+over pairs in the same block, whereas $f/I$ is the product over
+all pairs. Here subscripts denote corresponding conjugates.
+Thus $A$ divides $f$ over $\Q$. Since $A(\alpha)=1$, Gauss's
+lemma gives $f=AC$ with $C$ an integer polynomial.
+
+At $q$ write $\theta=P(\alpha)$ with $P\in\Z_q[X]$ and put
+$u=P'(0)$. All conjugates of $\alpha$ reduce to zero. The divided
+differences \eqref{eq:ratios} therefore all reduce to $u$. Counting
+pairs gives
+\[
+ A\equiv u^{k(k-1)},\qquad C\equiv Iu^{k^2},
+ \qquad C^{k-1}\equiv I^{k-1} A^k\pmod q.
+\]
+One can compare factors this way without expanding the index form.
+For an octic congruence obtained by explicit factorization see
+Ga\'al and Remete \cite[Case~8.3]{gr}.
+
+Suppose $0<|f(\theta)|\le I$ for $\theta\in\OO_K$. Both factors
+have absolute value at most $I$. By \eqref{eq:qchoice} the last
+congruence is an equality. Since $k-1$ and $k$ are coprime,
+taking valuations gives, for some integer $t\ge1$,
+\[
+ |A|=t^{k-1},\qquad |C|=I t^k,\qquad |f(\theta)|=I t^{n-1}.
+\]
+This proves minimality. The same description holds up to any
+bound $L$ with $L^{k-1}+I^{k-1}L^k<q$.
+
+\subsection{Excluding indices with small prime factors}
+To control indices of unbounded size, use a character in place of
+the estimate. Fix a prime $\ell>2k(k-1)$ and require $b>\ell$.
+Given $H$, put
+\[
+ F=\Q\bigl(\mu_{N\ell},p^{1/\ell}:p\le H\text{ prime},\ p\ne b\bigr).
+\]
+Since $b$ is unramified in $F$, it is not an $\ell$th power there,
+by valuations. It remains a nonpower in $FT_b$, by taking norms,
+since $[FT_b:F]$ divides $N^2$. Thus we may require $q$ to split
+in $FT_b$ with $b$ a non-$\ell$th power modulo $q$. Chebotarev
+again gives positive density.
+
+Suppose $j=AC\ne0$ has all prime factors $\le H$. The congruence
+for $A,C$ holds in $\F_q^\times$. Modulo $\ell$th powers only
+the factors of $b$ survive, so with $x=v_b(A)$ and $y=v_b(C)$
+we have
+\begin{equation}\label{eq:exponents}
+ (k-1)y\equiv k(k-1)+kx\pmod\ell.
+\end{equation}
+If $x+y<k$, the right side is strictly larger than the left and
+both are at most $2k(k-1)<\ell$. Hence $b^k\mid j$.
+
+\begin{example}
+Take $\alpha^4=520218=2\cdot28901\cdot3^2$ and $q=28901$.
+The same integral basis gives $f(\alpha)=9$. Modulo $q$,
+raising $2,3,5,7$ to the power $(q-1)/5$ gives $1,25362,1,1$.
+Thus \eqref{eq:exponents} gives $y\equiv2+2x\pmod5$ whenever
+all prime factors of the index are at most $9$. The minimum
+is $9$, even on inverting $2,5,7$.
+
+Here $z=\alpha^2/3$ and the two-block calculation gives
+$f(\alpha+t z)=9+8q\,t^4$. At $2$ and $q$ scale
+$\alpha$ using a cube root of $3$. At $3$ lift $t=1$ to obtain
+$f=1$. For each prime $5\le p\le1296$, some $0\le t\le31$
+makes the displayed value raised to $(p-1)/\gcd(6,p-1)$ equal
+to $1$ modulo $p$. This finite test gives a sixth power unit,
+so scaling works again. Lemma~\ref{lem:large} covers the other primes.
+\end{example}
+
+\section{A cyclotomic factor in odd degree}
+
+Let $n=2k+1\ge5$, $\zeta=\zeta_n$, and $E=\Q(\zeta)^+$.
+A product over consecutive conjugates replaces the relative
+determinant. Define
+\begin{equation}\label{eq:orbit}
+ A(\theta)=b\prod_{i\bmod n}
+ \frac{\theta_{i+1}-\theta_i}{\alpha_{i+1}-\alpha_i},
+ \qquad
+ U=\left(\frac{1-\zeta^v}{1-\zeta}\right)^n .
+\end{equation}
+The quotient is a cyclotomic unit since $(v,n)=1$. Its $n$th power is real.
+
+\begin{lemma}\label{lem:orbit}
+The coefficients of $A$ lie in $\OO_E$ in integral coordinates
+on $\OO_K$. Its norm divides $f$ in the integer polynomial ring.
+Moreover
+\[
+ A(\alpha)=b,\qquad A(\beta)=a^k U .
+\]
+\end{lemma}
+\begin{proof}
+Every automorphism fixing $E$ sends the subscripts to
+$i\mapsto c\pm i$, preserving the product. Its conjugates over
+$\Q$ take steps $s\in(\Z/n\Z)^\times/\{\pm1\}$ in place of
+step one. They use disjoint sets of unordered pairs. Thus
+$\Nm_{E/\Q}A$ divides $f$ over $\Q$, even for composite $n$.
+
+The second value follows from
+$b^{1-n}\prod_i\alpha_i^{v-1}=a^k$.
+Away from $b$, express a general $\theta$ as a polynomial in
+$\alpha$ with integral linear forms as coefficients, locally.
+Every divided difference then has integral coefficients. At $b$
+use $\beta$ in the denominators instead of $\alpha$. This gives
+$A/A(\beta)$ with integral coefficients there. Finally the two
+displayed values have coprime norms, so the norm polynomial is
+primitive and Gauss's lemma applies.
+\end{proof}
+
+Let $\tau$ be the automorphism of $E$ induced by $\zeta\mapsto\zeta^2$,
+and put $W=U/\tau U$. Since $2v\equiv1\pmod n$,
+$U=(1+\zeta^v)^{-n}$. In our chosen embedding
+$|1+\zeta^v|=2\sin(\pi/(2n))$ and
+$|1+\zeta|=2\cos(\pi/n)$. Thus $W$ is a unit of infinite order.
+For $n=3$ we would have $W=1$.
+
+\subsection{Two reductions of one unit}
+If $b\mid f(\theta)$ for a local integral $\theta=P(\beta)$, then
+$b\mid P'(0)$ since $f(\beta)$ is a unit and all divided differences
+reduce to $P'(0)$. Each divided difference then has $b$-adic valuation
+at least $1/n$, with $v_b(b)=1$, since every conjugate of $\beta$
+does. Hence
+\begin{equation}\label{eq:jump}
+ b\mid f(\theta)\quad\Longrightarrow\quad
+ b^{N/n}=b^k\mid f(\theta).
+\end{equation}
+In particular a level $j$ violating the alternative in
+Theorem~\ref{thm:pure} but locally represented at $b$ is prime to $b$.
+
+Let $S$ consist of the primes of $E$ above rational primes $\le H$,
+except those over $b$. For integral $\theta$ at such a level,
+Lemma~\ref{lem:orbit} and \eqref{eq:jump} give
+\[
+ D(\theta)=A(\theta)/\tau A(\theta)\in
+ \Gamma:=\OO_{E,S}^{\times}.
+\]
+At $q$, expressing $\theta=P(\alpha)$, we have
+$A(\theta)\equiv b P'(0)^n$ at every prime over $q$.
+At $b$, expressing $\theta=Q(\beta)$, the corresponding reduction
+is $a^k U Q'(0)^n$. The derivative in each formula is a rational
+residue common to all conjugate factors. Both are nonzero since
+$f(\theta)$ is a unit at these primes. Consequently
+\begin{equation}\label{eq:twored}
+ D(\theta)\equiv W\pmod{\mathfrak b},
+ \qquad D(\theta)\equiv1\pmod{\mathfrak q}
+ \qquad(\mathfrak b\mid b,\ \mathfrak q\mid q).
+\end{equation}
+Each reduction holds for local points separately.
+
+\subsection{Matching two characters}
+Choose a prime $\ell>[T:\Q]+N$ for which $W$ is not an $\ell$th
+power in $E$. Such primes exist by finite generation of the unit
+group. Put $E'=E(\mu_{N\ell})$. The degree $[TE':E]$ is prime to
+$\ell$, so $W$ remains a nonpower in $TE'$ by taking norms.
+Require $b$ to split in $TE'$ but to have nontrivial Frobenius on
+$W^{1/\ell}$ at a chosen prime above it. Chebotarev applied in the
+normal closure supplies a positive-density set of such $b>\ell$.
+In particular the residue of $W$ is not an $\ell$th power at the
+chosen prime $\mathfrak b$ of $E$.
+
+Only now form $S$ and $\Gamma$. By the $S$-unit theorem
+$L=E'(\Gamma^{1/\ell})$ is finite, and Galois over $\Q$ by
+stability of $S$. It is unramified at $b$ since $b\ne\ell$ and
+every element of $\Gamma$ is a unit there. Let
+$\sigma\in\operatorname{Gal}(L/E')$ be a Frobenius at $b$ above
+the chosen prime. As $[E'T_b:E']$ divides $N^2$ and
+$[L:E']$ is an $\ell$-power, these extensions are linearly disjoint
+over $E'$.
+Thus we may choose $q$ as in \eqref{eq:qchoice} splitting completely
+in $E'T_b$ and inducing $\sigma$ on $L$ at a chosen prime. Again
+Chebotarev gives positive density.
+
+At the chosen primes over $b$ and $q$, the $\ell$th power residue
+characters agree on all $\gamma\in\Gamma$. Indeed both equal
+$\sigma(\gamma^{1/\ell})/\gamma^{1/\ell}$ under the respective
+identifications with $\mu_\ell$. Equation~\eqref{eq:twored} would
+therefore make the residue of $W$ an $\ell$th power at
+$\mathfrak b$. This proves the index alternative in odd degree.
+
+\section{One obstruction for infinitely many levels}
+
+On $X=\{f\ne0\}_{\Q}$ all the preceding factors are invertible
+over their fields of definition. Fix a nonzero $j$ supported on
+primes $\le H$ with $v_b(j)<k$, and a family of solutions of $f=j$
+over $\R$ and every $\Z_p$. Such levels include $j=2^{mN}$
+for every $m\ge0$, by scaling local solutions at $1$.
+
+For a finite order idèle class character $\chi$ of a number
+field $F$ and an invertible function $g$ on $X_F$, corestrict
+the cyclic algebra $(\chi,g)$ to obtain a class in $\Br_1 X$. With compatible
+reciprocity conventions its total invariant on the family is
+$\sum_w\chi_w(g(\theta_{p(w)}))$, over all places $w$ of $F$
+above places $p(w)$ of $\Q$. This is local reciprocity for cyclic
+algebras and compatibility of the invariant with corestriction,
+as in \cite[proof of Proposition~2.4]{wx}. We show that this sum is
+nonzero for every $j$, whereas reciprocity forces it to vanish on
+integral points.
+
+\subsection{The cyclotomic character in even degree}
+Take $F=\Q$, $g=A$, and an order $\ell$ character of
+$\operatorname{Gal}(\Q(\mu_q)/\Q)$. It is trivial at infinity,
+unramified outside $q$, and on $q$-adic units has kernel the
+$\ell$th power residues. Put
+$t=\prod_{p\ne q}p^{v_p(A(\theta_p))}$, a positive divisor of
+$|j|$ since $f=AC$ over $\Z$.
+By reciprocity we may divide all values of $A$ by $t$ without
+changing the sum. Only $q$ can now contribute. A zero contribution
+there would make $A(\theta_q)/t$ and hence $C(\theta_q)/(j/t)$
+an $\ell$th power modulo $q$. But then \eqref{eq:exponents} holds
+with $x=v_b(t)$ and $y=v_b(j/t)$, impossible since $x+y<k$.
+
+\subsection{Pairing residue characters in odd degree}
+Take $F=E$ and $g=D$. View $\mu_\ell$ additively in $\Q/\Z$.
+On units at $\mathfrak b$ use the first residue character above,
+and at $\mathfrak q$ the negative of the second. They extend
+jointly to an idèle class character $\chi$ trivial at $S$ and
+at infinity, unramified away from $\mathfrak b,\mathfrak q$.
+
+Indeed, take the ray class group of modulus
+$\mathfrak b\mathfrak q$ and quotient by the classes of primes in
+$S$. In the map from the two residue unit groups to this finite
+group, the kernel is the image of the $S$-units. This follows
+directly by allowing a principal ideal supported in $S$ in the
+ray class sequence. Our pair of characters kills the kernel by the
+choice of Frobenius. Extend the resulting character of the image
+to the finite group, using divisibility of $\Q/\Z$.
+
+Outside $S$ the values of $D$ are units at every finite place by
+Lemma~\ref{lem:orbit} and \eqref{eq:jump}. Thus only the two
+selected primes can contribute. By \eqref{eq:twored} the sum is
+the nonzero value of the first character on $W$.
+
+Both arguments allow arbitrary rational local points at any inverted
+primes $\le H$ distinct from $b$. Indeed, the characters are trivial
+there. In even degree this follows because each such prime is an
+$\ell$th power modulo $q$, and one omits those primes from $t$.
+Thus the same obstruction works after localization. This completes
+the proof of Theorem~\ref{thm:pure}.

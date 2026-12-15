@@ -1,0 +1,6 @@
+symmetric order 2: 64 targets
+symmetric order 3: 4096 targets
+symmetric and symplectic, four to seven blocks: 256 seeded targets
+derivative ranks within factors: 3 6 10
+derivative ranks between factors: 4 6 8 12
+full hyperbolic plane: primitive scalar needs exactly three cubes

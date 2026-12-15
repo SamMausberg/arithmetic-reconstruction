@@ -1,0 +1,5 @@
+the 30-dimensional pair uses the single transposition (1,2)
+Hom dimensions = [[1, 0], [0, 1]]
+switch 0 all 651 two-row tests and 2^18 forms, rank-one points = []
+switch 1 all 651 two-row tests and 2^18 forms, rank-one points = [(2, 4), (4, 2), (6, 2), (6, 4)]
+binary trace code, m = 64, t = 16, dimension = 1088, 20 row spaces, 100 ranks passed

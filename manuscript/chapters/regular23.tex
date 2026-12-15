@@ -1,0 +1,538 @@
+\newcommand{\Mod}{\mathrm{MOD}}
+\newcommand{\Thr}{\mathrm{THR}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\noindent
+A word is divided between two players, one letter at a time, in any prescribed manner. They must decide whether it belongs to a given regular language. The letters are independent and uniform. How much can the players gain by communicating, say, $\sqrt n$ bits instead of a large constant?
+
+For any fixed improvement there are only two possibilities. Either a constant suffices or a linear number is necessary on some division of the letters. The dividing error can lie strictly between zero and one half. For example, on words of odd length over $\{0,1\}$, accept if the first bit is zero or if
+\[
+                         x_2x_3+x_4x_5+\cdots+x_{n-1}x_n
+\]
+is even. The dividing error is $1/4$. Send the first bit. If it is zero,
+accept. Otherwise a fair guess gives error exactly $1/4$. Always
+guessing even does at least as well, since each independent pair
+has even product with probability $3/4$. On the division separating each pair, an improvement by a fixed amount gives a protocol with positive advantage for inner product.
+
+We give a finite calculation of the dividing error. It works separately on residue classes of the length. All asymptotic assertions below refer to one such class. The division giving the lower bound repeats a fixed pattern. The players know the division, and the cost is the maximum number of bits exchanged. Error is averaged over the word and any coins of the protocol.
+
+\begin{theorem}
+From a finite automaton one can compute a period and, for each residue class, a rational $E\in[0,1/2]$ with the following properties.
+\begin{enumerate}
+\item For every division, deterministic simultaneous messages of total length $O(\log(2/\epsilon))$ give error at most $E+\epsilon$ for $0<\epsilon\le1$.
+\item For one periodic division, every protocol of cost $c$, even with public randomness, has error at least $E-O(2^{c/2-\delta n})$ for some $\delta>0$.
+\item On that division a bounded-depth circuit of AND and OR gates on arbitrary rectangles, of size $2^{(\log n)^{O(1)}}$, has error at least $E-o(1)$.
+\end{enumerate}
+\end{theorem}
+
+A rectangle is a product of a set of inputs to one player and a set of inputs to the other. Part~3 concerns the circuit model of the communication polynomial hierarchy. Part~1 also gives the matching upper bound in this model, by listing pairs of messages.
+
+There is a second calculation, depending on a prime $p$. Encode a letter by its list of indicators. A threshold gate tests a real linear inequality in these bits. A $\Mod_m$ gate accepts when an integer linear combination of its inputs with a constant term is zero modulo $m$. All coefficients are unrestricted. The circuit $\Mod_m\circ\Thr$ has one such gate above thresholds. We use $\AC^0[p]$ for bounded-depth circuits of AND, OR and $\Mod_p$ gates, allowing negations.
+
+\begin{theorem}
+For each prime $p$ we compute a rational $E_p\le E$.
+\begin{enumerate}
+\item Every quasipolynomial-size $\AC^0[p]$ circuit above thresholds has error at least $E_p-o(1)$. One $\Mod_p$ gate above polynomially many thresholds attains $E_p+o(1)$.
+\item For each $m\ge2$ a finite test decides between two possibilities for $\Mod_m\circ\Thr$. In one case, size $n^{O(1)}2^{O(\lambda)}$ suffices at error $2^{-\lambda}$ for every $\lambda\ge1$. In the other, small fixed error requires size $2^{\Omega(\sqrt n)}$. For a prime power $m$ in the latter case, error $2^{-\lambda}$ requires size $2^{\Omega(\sqrt{n\lambda})}$ for $\lambda_0\le\lambda\le n$.
+\end{enumerate}
+\end{theorem}
+
+If thresholds are replaced throughout by conjunctions, a different calculation applies. In \S\ref{without} we give the full lower bound $2^{\Omega(\sqrt{n\lambda})}$ in the hard case for every $m$, by an elementary argument.
+
+The slot occupied by a letter matters. At the two ends, a short piece usually determines all the information stored there. In the middle we are left with a product in a finite group. Some part of the product can be computed by adding contributions from individual letters. The players exchange these sums. To see why there is no further gain at sublinear cost, we shall sample a random word conditional on the missing group coordinate. Each player must be able to sample his own letters without knowing the other input.
+
+Tesson and Th\'erien \cite[Theorems~7--10]{tt} classify the worst-case communication complexity of regular languages in several models. In their model (\S3, p.~12) the players supply alternate slots and may put the empty word in a slot. Here the division of the positions is public and every position carries an independent uniform letter. Their Lemma~9 uses a commutator to encode the product of two bits. To control the limiting error, we must also control the distribution of the words produced by such an encoding.
+
+The lower bounds for thresholds and rectangles use the rectangle formula of OpenAI \cite[Theorems~2.1--2.2]{ff} through the rigidity estimate of Williams \cite[Theorem~1]{rw}. We specify the input in \S\ref{spectral}. Kominers and Thaler \cite[Theorems~1.1--1.2]{kt} and Williams \cite[Theorem~3]{rw} use character tables to separate inner product from the communication polynomial hierarchy. For inner product modulo two Williams \cite[Theorem~8]{rw} treats one odd composite modulus above thresholds. For exact computation of modular inner product with bounded integer weights, Tomar \cite[Theorem~M]{tom} obtains an exponential lower bound for coprime moduli without the spectral input.
+
+\section{Computing the errors from the transition monoid}\label{calculation}
+
+Let $\phi(w)$ be the action of a word on the states of a deterministic complete automaton, acting on the right. Choose $b>0$ so that
+\[
+                   S=\phi(\Sigma^b)=\phi(\Sigma^{2b}).
+\]
+Such a $b$ exists by eventual periodicity of the powers of the set of letter actions. Thus $S$ is a semigroup and every one of its elements has a representative of length $b$. Write $n=kb+t$ with $0\le t<b$. Read the first $k$ blocks in $S$ and keep the suffix $v\in\Sigma^t$.
+
+\subsection{The two ends of a word and the permutation between them}
+Let $I$ consist of the elements of $S$ of smallest image size. Multiplication on either side keeps a member of $I$ in $I$. Fix an idempotent $e\in I$, obtained by taking a power. Then $G=eSe$ is a group with identity $e$. Indeed each member permutes the image of $e$ and is determined by that permutation.
+
+Every $s\in I$ has unique coordinates
+\[
+                       s=i g j,\qquad
+ g=ese,\quad i=se g^{-1},\quad j=g^{-1}es.
+\]
+The formula follows since $e$ is injective on the image of $s$, and $se g^{-1}es$ takes values in that image and agrees with $s$ after applying $e$. Write $L,R$ for the ranges of $i,j$. We have
+\[
+                 ei=e,\quad ie=i,\quad ej=j,\quad je=e.
+\]
+These identities recover the coordinates from any product $i g j$ with $i\in L$, $g\in G$, $j\in R$, so all triples occur. In particular $ji'\in G$ and multiplication is given by
+\begin{equation}\label{mult}
+                     (i g j)(i' g' j')=i\,g(ji')g'\,j'.
+\end{equation}
+The left coordinate, once defined, persists on appending any blocks. Indeed $(i g j)s=i g (js)$ and $js\in I$ has left coordinate $e$. The right coordinate persists on prepending blocks.
+
+For each $i,j,v$ let
+\[
+           A_{ijv}=\{g\in G:\text{the action }i g j\,\phi(v)
+                          \text{ takes the initial state to a final state}\}.
+\]
+These are the only sets of group elements needed in the test.
+
+\subsection{The contribution of one letter to the abelian quotient}
+Write $f(u)=e\phi(u)e$ for $|u|=b$. Let $H$ be the subgroup of $G$ generated by the following elements.
+\begin{enumerate}
+\item All commutators in $G$.
+\item All $ji$ with $j\in R$, $i\in L$.
+\item For every cut of a block into two nonempty pieces, all
+\begin{equation}\label{RW:mixed}
+                  f(x_0y)^{-1} f(xy) f(xy_0)^{-1} f(x_0y_0),
+\end{equation}
+where $x,x_0$ have the first length and $y,y_0$ the second.
+\end{enumerate}
+The last condition prevents treating two letters in the same block as though one player always held both. For example, a block of length two might contribute the product of its bits modulo two.
+
+Since $H$ contains the commutators it is normal and $G/H$ is abelian. The map $s\mapsto ese\bmod H$ is a homomorphism on $S$. In fact $es$ has coordinates $(e,ese,j)$ and $s'e$ has coordinates $(i,es'e,e)$, so the extra factor in $ess'e$ is $ji$. Moreover, modulo $H$ the contribution of a block is a constant plus a sum of functions of its individual letters. In additive notation \eqref{RW:mixed} says that changing a suffix has an effect independent of the prefix. Split off the last letter and proceed by induction with that letter fixed.
+
+For a prime $p$ put
+\[
+              N_p=\langle h\in H:\text{the order of }h
+                                       \text{ is prime to }p\rangle.
+\]
+This is normal in $G$, and $H/N_p$ is a $p$-group. Indeed the prime-to-$p$ part of each cyclic subgroup has been removed.
+
+\subsection{Computing the two limiting errors}
+On an infinite sequence of independent uniform blocks, stop at the first block in $I$. Let $\alpha_i$ be the probability that the product up to that block has left coordinate $i$. Reading from the right gives probabilities $\beta_j$ for the right coordinate. These are positive rational numbers, obtained by solving finite absorbing chains. The stopping times have geometric tails since every member of $I$ has positive probability.
+
+Except for an event of probability $2^{-\Omega(n)}$, the product of the $k$ blocks is in $I$. Its coordinates satisfy
+\begin{equation}\label{RW:law}
+            \Pr(i,g,j,v)=\frac{\alpha_i\beta_j}{|G|\,|\Sigma|^t}
+                             +O(2^{-\delta n}).
+\end{equation}
+To see this, find the two stopping blocks in the outer thirds. In the middle third write the block law as a mixture with a fixed positive weight on a uniform element of $G$. This is possible since every element of $S$ occurs. Except with exponentially small probability at least one such choice occurs. Leave the first such group element unexposed. In the full product its group coordinate is multiplied on the left and right by fixed elements of $G$, which makes $g$ uniform.
+
+For $N\triangleleft G$ define
+\begin{equation}\label{error}
+ \mathcal E(N)=\frac1{|G|\,|\Sigma|^t}
+   \sum_{i,j,v}\alpha_i\beta_j
+        \sum_{B\in G/N}\min\{|A_{ijv}\cap B|,\ |B\setminus A_{ijv}|\}.
+\end{equation}
+This is the limiting error when given $i,j,v$ and the coset $gN$ and making the better guess in each coset. In the two theorems take
+\[
+                           E=\mathcal E(H),\qquad E_p=\mathcal E(N_p).
+\]
+The polynomial-size case for a zero test modulo $m$ occurs exactly when, for every $A=A_{ijv}$,
+\begin{equation}\label{criterion}
+                              A=\bigcap_{p\mid m} A N_p .
+\end{equation}
+On each $H$-coset this is a Cartesian product test. Indeed
+$H\to\prod_{p\mid m} H/N_p$ is onto. Its image projects onto
+each factor, so its order is divisible by their relatively prime
+orders. Thus within a fixed coset one may recombine the projections
+of accepted products arbitrarily and take every lift exactly when
+\eqref{criterion} holds.
+
+\section{Recovering the visible information}\label{RW:recover}
+
+The simultaneous protocol sends the letters in the first and last $D$ blocks and the suffix, as well as each player's share of the sum in $G/H$. The ends suffice if both contain a member of $I$. By \eqref{RW:law} and the geometric tails, taking $D=C\log(2/\epsilon)$ rounded up gives error at most $E+\epsilon$. When $2D\ge k$ one may send the whole word.
+
+A modular circuit can also recover the part of the group coordinate in $H/N_p$. We give the construction because it is important that no second layer of threshold gates be needed.
+
+\begin{lemma}\label{upper}
+For any prescribed Boolean function of $(i,j,v,gN_p)$ there is a sum of $n^{O(1)}2^{O(\lambda)}$ thresholds with coefficients in $\F_p$ which equals the prescribed value except on a set of probability at most $2^{-\lambda}$. The exceptional set includes the words on which the coordinates are undefined. Here $1\le\lambda\le c n$ for some $c>0$. If every block belongs to $I$, polynomial size suffices everywhere.
+\end{lemma}
+
+\begin{proof}
+Write $s_1,\ldots,s_k$ for the blocks in $S$. Take $D=C(\lambda+\log n)$ rounded up. Except with probability at most $2^{-\lambda}$ every interval of $D$ blocks contains a member of $I$, by a union bound. Choose $c$ small so $D\le k$ for large $n$. When $S=I$ take $D=1$.
+
+Start with $j_0=e$ and factor
+\[
+                       j_{a-1}s_a=c_a j_a,\qquad
+                       c_a=j_{a-1}s_a e\in G,\quad j_a\in R .
+\]
+The product $c_1\cdots c_k$ equals $e s_1\cdots s_k e$. A block in $I$ fixes $j_a$ independently of $j_{a-1}$ by \eqref{mult}. Hence each $c_a$ is determined by at most $D+1$ consecutive blocks, using the true start for short prefixes. The two end coordinates are read from the two end intervals.
+
+Work now in $G/N_p$. Choose a representative $u_a$ of the coset of $c_1\cdots c_a$ modulo $H/N_p$, taking $u_0=1$. Then
+\[
+                gN_p=d_1\cdots d_k u_k,\qquad
+                d_a=u_{a-1} c_a u_a^{-1}\in K=H/N_p,
+\]
+with bars on elements of the quotient suppressed. Each $u_a$ is obtained from the abelian sum of letter contributions up to that point.
+
+In the group algebra $\F_p[K]$ any product of $|K|$ differences $h-1$, $h\in K$, vanishes. For $K\ne1$ take a central element $z$ of order $p$, available by the class equation. By induction, a product of $|K|/p$ differences lies in the kernel of the map to the group algebra of $K/\langle z\rangle$. This kernel is the ideal generated by $z-1$, as one sees by grouping the basis by cosets. Its $p$th power is zero. The trivial group starts the induction.
+
+Expand the ordered product
+\[
+                         \prod_{a=1}^k \bigl(1+(d_a-1)\bigr).
+\]
+Only terms involving fewer than $|K|$ positions survive. For fixed end data and $u_k$, the desired Boolean function extends linearly from the group basis of $\F_p[K]$. Thus we need polynomially many terms, each depending on a bounded number of windows and abelian prefix sums.
+
+List the possible words on these windows, at a cost $2^{O(D)}$. For the prefix sums, list the counts of the letters by position within a block on each of the specified prefixes. There are polynomially many lists since their length is bounded. Each combined choice is tested by a constant number of integer linear equalities. One equality suffices for all the specified letters, by counting matches. Pack the equalities into one in a base larger than twice the largest absolute discrepancy. A single equality is a difference of two thresholds.
+\end{proof}
+
+Apply the lemma to the better guess in each $N_p$-coset, taking $\lambda$ of order $\log n$. Testing its complement for zero attains $E_p+o(1)$. For \eqref{criterion}, form for each $p\mid m$ the indicator of $g\notin A_{ijv}N_p$. Lift its coefficients to integers, multiply by $m/p$, and add the sums. Modulo the exact power of $p$ dividing $m$, only its own summand survives, and vanishing tests the desired condition. The windows can be chosen in common. For $\lambda>cn$ list the words to get an exact circuit of size $2^{O(\lambda)}$.
+
+\section{Sampling a word with a prescribed product}\label{coupling}
+
+Consider two group coordinates $g$ and $g\gamma$, with $\gamma\in H$. We shall make the coordinate depend on an inner product, while leaving the rest of the word distributed as in \eqref{RW:law}. Conditioning on the result of the product is harmless. Conditioning on a particular long spelling of it would lose the lower bound.
+
+Fix an element $\gamma\in H$ of order $q>1$. A word depending on two inputs is called local for a division of its positions if the first player can write his letters from his input and the second can do the same. Randomness, when present, is public and independent of the inputs.
+
+\begin{lemma}\label{RW:local}
+For bits $a,b'$ there is a local word of a fixed number of blocks with action $\gamma^{ab'}$.
+\end{lemma}
+
+\begin{proof}
+For a commutator use $u^{-a}w^{-b'}u^a w^{b'}$, each factor represented by one block. For $ji$ use two blocks, choosing $j$ or $e$ by the first bit and $i$ or $e$ by the second. For \eqref{RW:mixed} choose $x$ or $x_0$ and $y$ or $y_0$ by the respective bits. The expression is $e$ when either bit vanishes. The middle factor $f(xy)$ is realized by the three blocks spelling $e$, $xy$, $e$, with the middle block divided at the given cut. All other factors are known to one player each. Concatenate these words for products and use positive powers for inverses.
+\end{proof}
+
+We first hide the two inputs in a bounded word. Write $C_q=\Z/q\Z$. There are laws $\nu_z$ on words of a common length with action $\gamma^z$ such that for every public $d\in C_q$ and private $x,y\in C_q$ one can sample $\nu_{xy+d}$ locally. Indeed take $q$ pairs of sets of $q$ slots each, indexed by $u\in C_q$. The first player takes the first set of pair $x$. In pair $u$ the second takes $r_u$ slots in the first set and $q-r_u$ in the second, where $r_u$ represents $uy+d$ in $[0,q-1]$. The set sizes are $q$ and $q^2$, and the intersection has size $r_x$. Permute all $2q^2$ slots uniformly in common. The law of the pair now depends only on $r_x$. In each slot spell the word of Lemma~\ref{RW:local} for the two membership bits. Its position pattern is the same in every slot.
+
+\begin{lemma}\label{sample}
+There is one periodic division of the letters with the following property. For each nonidentity $\gamma\in H$ of order $q$, fix $i,j,v,g$ as in \S\ref{calculation}. For some $l=\Omega(n)$ and every public $d\in C_q$, inputs $x,y\in C_q^l$ allow a local random word of length $n$ in the fibre
+\begin{equation}\label{RW:fibre}
+                         (i,\,g\gamma^{d+\ip{x}{y}},\,j,\,v).
+\end{equation}
+The law depends only on $d+\ip{x}{y}$. Its total variation distance from the uniform law on the fibre is $2^{-\Omega(n)}$, and its probability of any event is at most twice the uniform conditional probability there.
+\end{lemma}
+
+\begin{proof}
+We describe a sampling procedure for the original uniform word, with some extra random choices. All mixture weights used below are positive constants. This follows simply because every word of a prescribed bounded length has positive probability under the uniform law. Thus one may use any fixed law on such words with a sufficiently small probability, and the normalized remainder otherwise.
+
+In the first third of the blocks use a mixture with a uniform group element $U$ as one component. Keep the first occurrence of this component. In the last third keep the last occurrence of $e$. If either is missing declare failure. The left and right coordinates of the product are now determined by the prefix before $U$ and the suffix after this $e$.
+
+In the middle third take disjoint intervals of a fixed number of blocks. With a fixed positive probability make an interval active. In an active interval use a word of law $\nu_z$ followed by a block for a uniform element $B$ of $G$, where $z$ is uniform on $C_q$, independently of $B$. The remaining component of the mixture gives the inactive intervals. All choices for disjoint intervals are independent. To have one division for all $\gamma$, place one such interval for each $\gamma$ in a fixed repeating pattern, using only its own intervals for the present construction. Spellings of public blocks can be made under any division.
+
+Expose the positions of these choices and the ordinary letters. There are $r$ active intervals. The group coordinate has the form
+\begin{equation}\label{RW:chain}
+            L_0 U D_0\gamma^{z_1}B_1D_1\cdots\gamma^{z_r}B_rD_r .
+\end{equation}
+Here $L_0,D_0,\ldots,D_r$ are fixed group elements. Between group elements any intervening product $s$ can be replaced by $ese$. The $e$ kept on the right fixes the right coordinate even as the active intervals vary.
+
+If the group is noncommutative, the intervening factors can conjugate each power of $\gamma$ differently. To avoid this problem read \eqref{RW:chain} backwards. Suppose the part already read, strictly after $D_a$, has the form $T\gamma^w$, where $w$ is the sum of the exponents set aside so far. Start with $T=e$ and $w=0$. Expose $B_a$ and set $V=B_aD_aT$. If $V=e$, set aside $z_a$ without reading it and take the new $T=e$. Otherwise expose $z_a$ and take the new $T=\gamma^{z_a} V$. In both cases the asserted form is preserved. Figure~\ref{fig:sample} shows why a later factor need not be the identity by itself.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.23cm,y=1cm]
+\node at (0,0) {$L_0 U D_0$};
+\foreach \x/\j in {1/1,3/2,5/3}{
+   \node at (\x,0) {$\gamma^{z_{\j}}$};
+   \node at (\x+1,0) {$B_{\j}D_{\j}$};
+}
+\draw[decorate,decoration={brace,amplitude=4pt}] (1.57,.27)--(4.43,.27)
+       node[midway,above=5pt] {$e$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (5.57,.27)--(6.43,.27)
+       node[midway,above=5pt] {$e$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (3.58,-.27)--(4.42,-.27)
+       node[midway,below=5pt] {$\ne e$};
+\draw[->] (1,-.22) to[out=-90,in=160] (2.29,-1.10);
+\draw[->] (5,-.22) to[out=-90,in=20] (3.67,-1.10);
+\node at (3,-1.17) {$\gamma^{z_1+z_3}$};
+\end{tikzpicture}
+\caption{Three active intervals, read from the right. If $B_3D_3=e$ and $B_2D_2\ne e$, keep $z_3$ hidden and read $z_2$. In the case shown $B_1D_1\gamma^{z_2}B_2D_2=e$, so $z_1$ also stays hidden.}
+\label{fig:sample}
+\end{figure}
+
+At each step the conditional probability of setting aside the exponent is $1/|G|$, because $B_a$ is fresh and uniform. Thus except with probability $2^{-\Omega(n)}$ at least $l=\lfloor c_0 n\rfloor$ exponents are set aside, for a sufficiently small $c_0>0$. Declare failure otherwise. Expose any surplus exponents and absorb their sum into $T$. The unexposed variables are a uniform $U$ and $l$ independent uniform residues. The coordinate is
+\[
+                          L_0 U D_0 T\,\gamma^{\sum_{a=1}^l z_a}.
+\]
+
+Condition on success and on the requested end coordinates and suffix. These choices can be made publicly. The remaining group coordinate is uniform even given the exposed data, so conditioning it to be $g\gamma^h$ does not change those data. The exact conditional law is obtained by choosing $c$ uniformly in $C_q$, taking $U$ so that $L_0 U D_0 T=g\gamma^c$, and taking the residues uniformly subject to $\sum z_a=h-c$. Indeed before solving for $U$ the residues remain independent and uniform under the conditioning.
+
+For $h=d+\ip{x}{y}$ choose public shifts $d_a$ uniformly with sum $d-c$ and sample the $a$th remaining word from $\nu_{x_a y_a+d_a}$ by the preceding construction. This realizes precisely the conditional law. By \eqref{RW:law} each fibre has probability bounded below, so the conditional probability of failure is $2^{-\Omega(n)}$. Removing it gives both claims.
+\end{proof}
+
+\section{Bounding the advantage of a protocol}\label{protocol}
+
+Let $V$ be any Boolean test on the periodic division of Lemma~\ref{sample}. Fix $i,j,v,g,\gamma$ and write $a_h$ for the probability of acceptance on the law constructed there when the exponent is $h\in C_q$. The true probabilities on the fibres differ by $2^{-\Omega(n)}$.
+
+Take a nontrivial complex character $\chi$ of $C_q$, of order $s$. Put
+\[
+                  \widehat a(\chi)=\frac1q\sum_h\overline{\chi(h)}a_h .
+\]
+Average the acceptance bit over the public randomness of the construction with $d$ uniform, weighting it by $\overline{\chi(d)}$. At $(x,y)$ this gives
+\[
+                  \widehat a(\chi)\,\chi(\ip{x}{y}).
+\]
+Restrict each coordinate of $x,y$ to $0,\ldots,s-1$. The matrix of the character on this box has order $M=s^l$ and orthogonal rows of squared length $M$. Its normalized correlation with a rectangle of relative area
+$\alpha$ is at most $\sqrt{\alpha/M}$ by Cauchy--Schwarz.
+
+If the test has cost $c$, each fixing of the coins gives a disjoint union of at most $2^c$ accepting rectangles. Indeed a fixed transcript imposes separate conditions on the two inputs. Their areas sum to at most one. Cauchy--Schwarz again gives
+\[
+                         |\widehat a(\chi)|\le\sqrt{2^c/M}.
+\]
+Fourier inversion shows that the fibre probabilities differ by $O(2^{c/2-\delta n})$ along every such orbit. Since every element of $H$ is available, the same applies throughout each coset of $H$.
+
+In a coset where the test accepts with the same probability everywhere, randomization cannot improve on the more frequent answer. Replacing the probabilities by a common one incurs at most their oscillation in error. Summing with \eqref{RW:law} gives the lower bound $E-O(2^{c/2-\delta n})$. This proves the ordinary communication assertions without any rank estimate over a finite field.
+
+\section{A rank bound on the conditional probabilities}\label{spectral}
+
+We use the following result of Williams \cite[Theorem~1]{rw}. For a character table of order $M$ of a finite abelian group, over a splitting field of characteristic prime to $M$, changing at most $2^{-u}M^2$ entries leaves rank $r$ satisfying
+\begin{equation}\label{rigidity}
+               \log r>\tfrac17\sqrt{u\log M},\qquad
+                                  16\le u\le\log M .
+\end{equation}
+Logs are binary. This is the sole external lower bound in the rest of the chapter. The reliance on the spectral results of \cite{ff} is precisely through \eqref{rigidity}.
+
+A Boolean test of rank $r$ over $\F_p$ is one whose matrix on the chosen division has that rank. We also allow a random test, with the rank bound required for each outcome. For fixed public coins a local change of inputs only selects and repeats rows and columns. It cannot increase rank.
+
+\begin{lemma}\label{relative}
+Let $p\nmid q$. For a random Boolean test of rank at most $r\ge1$ over $\F_p$, let $a=\max_h a_h$, $b'=\min_h a_h$ for the sampled laws of Lemma~\ref{sample}. If $a>0$, then
+\[
+                     \frac{a-b'}a\le C\frac{\log(2r/a)}{\sqrt n}.
+\]
+The constant depends only on the automaton and $p$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\eta=(a-b')/a>0$. We use the amplification argument of Williams \cite[Lemma~3.1 and \S9]{rw}, first making a rare event visible. For fixed $x,y,d$ take $L=\lfloor1/a\rfloor$ independent samples, including fresh coins of the test. Test a uniform $\F_p$-linear combination of the bits for being nonzero by raising to the power $p-1$. Its rank is at most $(Lr)^{p-1}$, since ranks multiply as an upper bound under entrywise products. The new probabilities are
+\[
+                      b_h=(1-1/p)(1-(1-a_h)^L).
+\]
+Their range has length at least $c\eta$ for an absolute $c>0$. Indeed $La\ge1/2$, and for $L\ge2$ we have $(1-a)^{L-1}\ge(1-1/L)^{L-1}\ge1/\mathrm e$.
+
+Choose a threshold halfway across a gap of length at least $c\eta/(q-1)$ between consecutive distinct values of $b_h$. It separates a nonconstant indicator $J$ on $C_q$. With $O_q(\eta^{-2})$ fresh trials, thresholding the sample mean recovers $J(h)$ with error at most $2^{-18}/q$ by the bounded independent summand inequality. By Lemma~\ref{RW:count} below, a random polynomial in these trials suffices with the same additional error, using degree and logarithmic sparsity $O_{p,q}(1/\eta)$. Thus $J(d+\ip{x}{y})$ has a random approximation of rank at most
+\begin{equation}\label{amplifiedrank}
+                         2^{O_{p,q}(\log(2r/a)/\eta)}.
+\end{equation}
+
+Over a splitting field of characteristic $p$, some nontrivial character $\chi$ has $\sum_h \chi(-h) J(h)\ne0$. Indeed $p\nmid q$, so the character matrix is invertible. Form the sum of all $q$ translates with coefficients $\chi(-d)$ and divide by this nonzero constant. The result agrees with $\chi(\ip{x}{y})$ at each input with probability at least $1-2^{-16}$. Restrict to the box for the order of $\chi$ as in \S\ref{protocol}. This gives a full character table of order $M\ge2^l$. Fixing the randomness by averaging, \eqref{rigidity} at $u=16$ and \eqref{amplifiedrank} give the result.
+\end{proof}
+
+Let $u_g$ denote the true acceptance probability in the fibre $(i,g,j,v)$. Chaining a bounded number of elements of order prime to $p$ yields
+\begin{equation}\label{relativebound}
+           u_g\le(1+\epsilon)u_{g'}+C r\,2^{-c\epsilon\sqrt n}
+                   \quad(gN_p=g'N_p,\quad 0<\epsilon\le1).
+\end{equation}
+Indeed on one orbit either $\eta$ is at most a sufficiently small multiple of $\epsilon$, or Lemma~\ref{relative} bounds $a$ by the last term. The errors from conditioning in Lemma~\ref{sample} are exponentially smaller. In particular when $\log(2r)=o(\sqrt n)$ all probabilities on one coset agree to $o(1)$, including when the common probability tends to zero.
+
+For small errors we can use \eqref{rigidity} directly. Suppose $A_{ijv}$ is not a union of $N_p$-cosets. Along a product of generators of $N_p$ the membership bit must change at some step. Hence $J(h)=[g\gamma^h\in A_{ijv}]$ is nonconstant for some $\gamma$ of order prime to $p$. If a random matrix of rank at most $r$ agrees with the language except with probability $2^{-\lambda}$ on uniform words, each of the $q$ sampled laws has error $O(2^{-\lambda})$ by \eqref{RW:law} and the last assertion of Lemma~\ref{sample}. Form the same sum of translates as in the proof. Taking $u=\min\{\lambda-O(1),\log M\}$ gives
+\begin{equation}\label{RW:small}
+                   \log(2r)\ge c\sqrt{n\lambda},
+                         \qquad \lambda_0\le\lambda\le n .
+\end{equation}
+Here the approximating matrix need not be Boolean. In particular this estimate applies to a single deterministic low-rank matrix obtained by changing entries of the language matrix.
+
+\section{Thresholds and modular tests}\label{circuit}
+
+We include the rank conversion to specify the role of unrestricted real weights. The arguments are the comparison hashing and digit interpolation of \cite[Lemma~6.1 and \S9]{rw}.
+
+\begin{lemma}\label{convert}
+For a fixed division, a circuit of size $s$ with $d$ layers of AND, OR and $\Mod_p$ above thresholds has a Boolean random matrix over $\F_p$ with error at most $\nu$ at each word and
+\[
+                     \log(2r)=O_{d,p}\bigl(\log^{d+1}(2ns/\nu)\bigr)
+\]
+for its rank bound $r$. The same holds with rectangle inputs. If a single additional test modulo a fixed power of $p$ is put on top, only the constant changes.
+\end{lemma}
+
+\begin{proof}
+Write a threshold as $[u(x)\ge w(y)]$ and replace the values on both sides by their labels in a common ordering. The labels have $O(n)$ bits. Test equality or take the first different bit, testing equality of the preceding prefixes. Hash the prefixes by a public random map to $O(ns/\nu)$ buckets. Equality of hashes has rank bounded by the number of buckets, and the conditions on a pair of individual bits are a rectangle. The sum of the tests is correct except with probability $O(\nu/s)$ by a union bound. Raising to the power $p-1$ ensures a bit even on failure. The rank is polynomial in $ns/\nu$. A rectangle already has rank at most one.
+
+An OR is the nonvanishing of at least one of $O(\log(2s/\nu))$ independent uniform linear forms in its inputs, with error $O(\nu/s)$. Indeed a nonzero vector survives one form with probability $1-1/p$. Use the power $p-1$ for each form and multiply the complementary bits. AND follows by complementation, and $\Mod_p$ is exact. Choose the individual errors below $\nu/s$, so their sum is at most $\nu$. If the preceding rank bound is $R$, the new bound is $(2s(1+R))^{O_p(\log(2s/\nu))}$.
+
+For a top test modulo $p^a$ reduce the coefficients modulo $p^a$ and repeat the input bits accordingly. Include ones for the constant. If $w$ is their sum, the indicators of $w\bmod p^a$ are linear combinations over $\F_p$ of $\binom wj$, $0\le j<p^a$. In fact modulo $z^{p^a}$ the polynomial $(1+z)^w$ depends only on that residue, and the first $p^a$ powers form a basis. The coefficients are elementary symmetric polynomials in the bits. This last test therefore costs only bounded degree.
+\end{proof}
+
+Take $\nu=1/n$. For quasipolynomial size and fixed depth, Lemma~\ref{convert} gives $\log(2r)=o(\sqrt n)$. By \eqref{relativebound} the conditional probabilities differ by $o(1)$ on every $N_p$-coset. The more frequent answer in each coset gives the lower bound $E_p-o(1)$ as before. For AND and OR on rectangles choose a prime not dividing $|G|$. Then $N_p=H$, proving the last part of the first theorem.
+
+For the composite modulus, write $V_p$ for failure of the congruence modulo the exact power of $p$ dividing $m$. Rejection is $\bigvee_{p\mid m} V_p$. Suppose $g\in(\bigcap A N_p)\setminus A$ for some $A=A_{ijv}$. For each $p$ choose $g_p\in A$ with $g_pN_p=gN_p$. At small enough fixed error the conditional rejection probability at $g$ is at least $3/4$ and at each $g_p$ it is at most $1/(4\omega(m))$, where $\omega(m)$ counts distinct prime divisors. This follows from the positive masses in \eqref{RW:law}. For some $p$ the probabilities of $V_p$ at $g,g_p$ therefore differ by at least $1/(2\omega(m))$. Applying Lemma~\ref{convert} with $d=0$ and sufficiently small constant $\nu$, then \eqref{relativebound}, gives $\log(2s)=\Omega(\sqrt n)$.
+
+If $m$ is a prime power there is just one predicate. Take $\nu=2^{-\lambda}$ in Lemma~\ref{convert}. By \eqref{RW:small}, increasing $\lambda_0$ if needed,
+\[
+                       \log(2ns)+\lambda\ge c\sqrt{n\lambda}.
+\]
+For $\lambda\le c' n$ with sufficiently small $c'$ we absorb $\lambda$ on the right. Larger $\lambda\le n$ follow by monotonicity. This proves the second theorem.
+
+\subsection*{A consequence for one-sided error}
+Suppose that no word of the language is ever rejected by a circuit of size $s$ of the form $\Mod_m\circ\Thr$. Then for every $g\in\bigcap A N_p$ its conditional rejection probability is at most
+\begin{equation}\label{oneside}
+                            (2ns)^C\,2^{-c\sqrt n}.
+\end{equation}
+Indeed $V_p$ vanishes on the whole fibre at $g_p$. Use $\epsilon=1$ in \eqref{relativebound} with the random test given by Lemma~\ref{convert}. Its conditional probability at $g_p$ is at most $\nu$, and its rank is at most $(2ns/\nu)^C$. Taking $\nu=2^{-\delta\sqrt n}$ for small enough $\delta>0$ and summing proves \eqref{oneside}. 
+When $S=I$, this gives the exact limiting error at polynomial
+size under the no-rejection condition on accepted words. In
+\eqref{error} replace the inner sum by
+\[
+             \left|\left(\bigcap_{p\mid m} A_{ijv}N_p\right)
+                                      \setminus A_{ijv}\right|.
+\]
+Indeed the intersection contains $A_{ijv}$, and the construction
+after Lemma~\ref{upper} accepts exactly the intersection on every
+word. Different primes may have different accepted witnesses.
+
+\section{When the bottom gates are conjunctions}\label{without}
+
+An arbitrary threshold can see the sum of a contribution from each letter. A short conjunction only sees a few letters. This changes the subgroup in the answer and also gives a stronger lower bound at small error.
+
+\begin{theorem}\label{elementary}
+Put $K_p=\langle g\in G:p\nmid\operatorname{ord}(g)\rangle$. The optimum limiting error for quasipolynomial-size $\AC^0[p]$ circuits on the letter indicators is $\mathcal E(K_p)$. A single $\Mod_p$ gate above polynomially many conjunctions of literals attains it.
+
+For a single $\Mod_m$ gate above conjunctions of literals the test is
+\begin{equation}\label{andtest}
+                         A=\bigcap_{p\mid m} A K_p
+                                \qquad(A=A_{ijv}).
+\end{equation}
+If it holds, size $n^{O(1)}2^{O(\lambda)}$ suffices at error $2^{-\lambda}$ for all $\lambda\ge1$. If it fails, size $2^{\Omega(\sqrt{n\lambda})}$ is necessary for $\lambda_0\le\lambda\le n$, with no restriction on the prime divisors of $m$.
+\end{theorem}
+
+This result uses no spectral estimate. The upper bound follows from Lemma~\ref{upper} with a simplification. Now $G/K_p$ itself is a $p$-group. Use the truncated product directly on the $c_a$, without the representatives $u_a$. Every surviving term is a function of a bounded number of short windows and the suffix. Listing their letters gives conjunctions. Combine the prime tests as before.
+
+For the lower bound we first isolate the interpolation argument. Degree on $C_q^l$ is measured by the least $D$ for which the function is a sum of functions each depending on at most $D$ coordinates.
+
+\begin{lemma}\label{foursupport}
+Fix $q\ge2$ prime to $p$. Let $P$ be a function of degree at most $D$ on $C_q^l$ over a field of characteristic $p$, with support $S_P$. Write $F_h=\{z:\sum_a z_a=h\}$. For $0\le D\le c_q l$ and large $l$,
+\begin{equation}\label{supportbound}
+              |S_P\cap F_h|\ \ge\
+                    2^{-C_q'(1+D^2/l)} |S_P|\qquad(h\in C_q).
+\end{equation}
+For $D=o(\sqrt l)$ the stronger estimate
+\[
+ |S_P\cap F_h|
+   =\left(\frac1q+O_q(D/\sqrt l)\right)|S_P|
+\]
+holds uniformly, even for rare events.
+\end{lemma}
+
+\begin{proof}
+Extend the field to contain a primitive $q$th root of unity. Index the characters by words $u\in C_q^l$ and write $n_j(u)$ for the number of occurrences of $j$. Take
+\[
+                 B=\{u:n_0(u)>n_j(u)+2D\text{ for every }j\ne0\}.
+\]
+Every point within Hamming distance $D$ of $B$ still has zero as its unique most frequent symbol. Hence no two distinct points of this neighbourhood differ by a constant word. Restriction to $F_h$ is injective on the span of their characters. Indeed on eliminating the last coordinate, two characters agree up to a scalar exactly when their frequencies differ by a constant word.
+
+Choose $|B|$ evaluation points on which the characters of $B$ form a basis. Their translates have the same property, since translation multiplies each character by a nonzero scalar. Some translate $T$ therefore contains at least $|B|\,|S_P|/q^l$ points of $S_P$. If $|S_P\cap F_h|<|S_P\cap T|$, choose a nonzero linear combination $Q$ of the characters of $B$ that vanishes on $T\setminus S_P$ and on $S_P\cap F_h$. There are fewer equations than coefficients. Then $PQ$ is nonzero at some point of $T$ and vanishes on $F_h$. But the Fourier support of $P$ lies in the ball of radius $D$ about zero. The support in frequency of $PQ$ is in the neighbourhood just considered, a contradiction.
+
+For the sharper estimate assume $D\ge1$, since a constant
+is immediate. Two specified counts differ by at most $2D$ with
+probability $O_q(D/\sqrt l)$. Indeed their sum exceeds $l/q$
+except with exponentially small probability, and given the sum
+the split is a fair binomial with largest atom $O_q(1/\sqrt l)$.
+By symmetry $|B|/q^l\ge1/q-O_q(D/\sqrt l)$. Sum over the other
+fibres for the upper bound.
+
+Finally $|B|/q^l\ge2^{-C_q'(1+D^2/l)}$. For clarity, under a uniform choice of $u$ take $n_0$ in the interval
+\[
+                [l/q+3D+C\sqrt l,\ l/q+3D+(C+1)\sqrt l].
+\]
+For fixed large $C$ and sufficiently small $c_q$, Stirling's inequalities give probability at least $l^{-1/2}2^{-O_q(1+D^2/l)}$ for each integer in the interval. Indeed the binomial relative entropy has a double zero at $1/q$ and bounded second derivative on the proportions in question. Given $n_0$, each other count has mean at most $l/q$ and variance at most $l$. With probability at least $1/2$ they are all below $n_0-2D$ by Chebyshev's inequality. Sum over the interval.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{elementary}]
+Use the sampling argument of Lemma~\ref{sample} with any $\gamma\in G$ of order $q>1$. There is now only one input $z\in C_q^l$, and we ask for group coordinate $g\gamma^{\sum z_a}$. No division of a word is required. In an active interval use a single block spelling $\gamma^u$, followed by the uniform block $B$. For the retained exponents take $u_a=z_a+d_a$, with the shifts uniform subject to sum $-c$ in the notation of that proof. Each letter depends on at most one input coordinate for every fixing of the public randomness.
+
+Let $P$ be a Boolean polynomial over $\F_p$ in the letter indicators of degree $D$. Let $u_g$ be its acceptance probability in the true fibre at $g$, with $i,j,v$ fixed. For $p\nmid q$ the sampled probabilities at $g$ and $g\gamma$ are related by Lemma~\ref{foursupport}. Indeed for fixed coins the pulled-back polynomial has degree at most $D$ on $C_q^l$. Apply \eqref{supportbound} at one sum, bounding the total support below by the support at the other sum. Average over the coins. Since the fibres of the sum have equal size, and $l=\Omega(n)$, this gives
+\[
+          u_{g\gamma}\ \ge\
+              2^{-O(1+D^2/n)} u_g-O(2^{-\delta n}).
+\]
+The estimate holds as well for a random Boolean polynomial with the same degree bound. Chaining a bounded number of these inequalities gives
+\begin{equation}\label{chaincost}
+          u_{g'}\ge 2^{-C(1+D^2/n)} u_g-O(2^{-\delta n})
+                 \qquad(gK_p=g'K_p,\quad D\le c n).
+\end{equation}
+
+For the statement about $\AC^0[p]$, a circuit of quasipolynomial size has a Boolean probabilistic polynomial of degree $(\log n)^{O(1)}$ with pointwise error $1/n$, by the random linear forms in Lemma~\ref{convert}. Apply the second estimate of Lemma~\ref{foursupport} directly
+to each fixing of the random bits. The rates on any two fibres
+of a generator differ by $O(D/\sqrt n)+2^{-\Omega(n)}$ for
+degree $D=o(\sqrt n)$. A bounded number of steps suffices on
+each coset. Thus the true rates agree to $o(1)$, and
+\eqref{error} proves the claim.
+
+Finally suppose \eqref{andtest} fails and a circuit of size $s$ has error at most $2^{-\lambda}$. Discard every conjunction involving more than $d$ distinct letters, after deleting tautological conditions. Each discarded term was nonzero with probability at most $(1-1/|\Sigma|)^d$, since it required a proper subset of the alphabet at each of those positions. Every remaining term is a polynomial of degree at most $d$, by writing each condition as a sum of letter indicators. For each prime power $p^a$ exactly dividing $m$, the failed congruence is a Boolean polynomial of degree at most $(p^a-1)d$ over $\F_p$. Use \eqref{chaincost} on it.
+
+Choose $g\in(\bigcap A K_p)\setminus A$ and $g_p\in A$ in its $K_p$-coset. Unless the modified circuit already has constant error, at $g$ one failed congruence has probability at least $1/(2\omega(m))$. At the corresponding $g_p$ its probability contributes to the error. By \eqref{RW:law} and \eqref{chaincost},
+\[
+              2^{-\lambda}+s(1-1/|\Sigma|)^d
+                     \ge 2^{-C'(1+d^2/n)}-O(2^{-\delta n}).
+\]
+Take $d=\lfloor\eta\sqrt{n\lambda}\rfloor$ with $\eta>0$ sufficiently small. Then $C'\eta^2\lambda$ is at most $\lambda/2$, at most $\delta n/2$, and at most half the exponent saved by the discarded terms, since $\lambda\le n$. Increasing $\lambda_0$ absorbs the constants and proves the lower bound.
+\end{proof}
+
+\Needspace{5\baselineskip}\section{Examples from finite groups and modular counting}
+
+\subsection{Products in a finite group}
+Let the letters be all elements of a finite group $G$ and accept a word when its product lies in $A$. We may take $b=1$, so $H=G'$ is the commutator subgroup. There are no exceptional words in Lemma~\ref{upper}. Thus \eqref{criterion} distinguishes exact polynomial size from size $2^{\Omega(\sqrt n)}$ even at small fixed error.
+
+In particular, for the identity test the polynomial case occurs precisely when
+\[
+        G'\text{ is nilpotent and every prime dividing }|G'|
+                              \text{ divides }m.
+\]
+Indeed $\bigcap_{p\mid m}N_p=1$ embeds $G'$ into a direct product of the $p$-groups $G'/N_p$. Conversely a finite nilpotent group is the product of its Sylow subgroups, and the projections onto the indicated factors separate its elements.
+
+There is a single binary regular language for which $E=E_p=1/2$ for every prime $p$. Use the two letters $(123)$ and $(12345)$ in the alternating group $A_5$, and accept any fixed thirty products. The letters generate $A_5$, since conjugating gives the consecutive three-cycles. All sufficiently large block lengths represent every element, by padding with identity words of lengths three and five. Here $H=G=A_5$ by simplicity, and $N_p=G$ for every $p$. For any fixed $m$ and size $2^{o(\sqrt n)}$, a single $\Mod_m$ gate above thresholds has error at least
+\[
+                               \frac1{2\omega(m)}-o(1).
+\]
+Indeed each local rejection probability is constant to $o(1)$ over the group. Its average on rejected products is therefore at most the overall rejection rate on accepted products plus $o(1)$. Sum over the primes and use the limiting masses $1/2,1/2$.
+
+\subsection{Counting intersecting pairs}
+Fix $m,q\ge2$. Test whether $\sum_{a=1}^k x_a y_a\bmod q$ belongs to $A\subseteq C_q$ on $2k$ independent uniform bits. Put $q_p=p^{v_p(q)}$ and
+\[
+              A^*=\{z\in C_q:z\bmod q_p\in A\bmod q_p
+                                             \text{ for every }p\mid m\}.
+\]
+If $A=A^*$, polynomial size suffices exactly in $\Mod_m\circ\Thr$. Otherwise the minimum size at sufficiently small fixed error is
+\[
+                                  2^{\Theta(\sqrt k)}.
+\]
+For $m$ a prime power it is $2^{\Theta(\sqrt{k\lambda})}$ at error $2^{-\lambda}$, $\lambda_0\le\lambda\le k$. For example, accepting the residues $0,1$ modulo six gives $A^*=\{0,1,3,4\}$ when the top gate tests divisibility by six.
+
+Here is the direct specialization, avoiding any calculation of the automaton. Keep the two bits of every pair separate. For $p\mid m$ with $q_p<q$, use the sampling construction for powers of the increment $q_p$ in $C_q$. The basic word of Lemma~\ref{RW:local} is $q_p$ copies of the private pair. Thus a marked interval can contribute $q_p z$ for a uniform $z\bmod q/q_p$. Use the first successful mark among linearly many candidate intervals in the first third to supply a uniform $U\in C_q$ in \eqref{RW:chain}. Failure has exponentially small probability. These laws occur with fixed positive mixture weights since every pair word has positive probability. There is no conjugation and one sets aside every available exponent. Consequently \eqref{relativebound} applies within each residue modulo $q_p$, and \eqref{RW:small} applies when $A$ is nonconstant there. Each residue has limiting mass $1/q$, by the uniform choice of $U$. The proof of the lower bounds in \S\ref{circuit} applies verbatim.
+
+For $A=A^*$, use the binomial indicators of the sum modulo $q_p$ in characteristic $p$ and combine the exact tests as in \S\ref{RW:recover}. For arbitrary $A$, use Lemma~\ref{RW:count} in any characteristic $p\mid m$ and multiply the resulting rejection polynomial by $m/p$ after lifting its coefficients. Each monomial in the pair products is one conjunction and hence one threshold. Fix the coins by averaging. This proves the upper bounds.
+
+The error dependence for a composite modulus with more than one prime divisor remains open in the hard case. A rejection can be witnessed by different primes on different words of a single fibre. The argument finds one prime with a gap in its rejection probabilities. To use \eqref{RW:small} one would need a prime with small error throughout the relevant fibres.
+
+\subsection{The rank at the other end of the range}
+At fixed $\lambda$, the lower bound \eqref{RW:small} concerns changes to a positive fraction of the matrix. In fact we can arrange that the very matrices witnessing this bound have rank much smaller than their order before we change any entry.
+
+Choose the repeating pattern in Lemma~\ref{sample} with an extra unused block belonging entirely to the first player. By adding further unused blocks and distributing the remaining positions, make the period even and the division balanced. The extra positions in the sampling proof are ordinary letters. There are still linearly many available intervals. For each full period let $D$ be the number of possible first-player words and $M=|\Sigma|^b$ the number of choices in the reserved block. We may assume $M\ge2$.
+
+In that block change the row basis to include the sum $U_0$ of one representative word for each $g\in G$. In the linear extension of the action, this is the formal sum of the elements of $G$. For every intervening product $s$ of whole blocks, including the empty product,
+\[
+                            U_0 s U_0=|G|\,U_0 .
+\]
+Indeed $s$ may be replaced by $ese$. Thus two occurrences of $U_0$ remove the dependence on the intervening letters. For a row which is a linear combination there, the sum of its coefficients enters only as a scalar.
+
+With $a$ full periods, rows with at most one occurrence of $U_0$ span a space of dimension $O((a+1)(D-D/M)^a)$. For the rest fix the first and last occurrences. Only the outer periods, with no further $U_0$, and the bounded parts at the two ends matter. Summing over the two positions gives rank
+\[
+                   O\bigl((a+1)^2(D-D/M)^a\bigr)
+                         \le (D^a)^{1-\delta}
+\]
+for large $a$, with some $\delta>0$. The same argument works in every characteristic. On complete periods the matrix has order $D^a$, and a final incomplete period changes the dimensions by bounded factors. This choice of division cannot yield rigidity at half rank. The argument makes no assertion about divisions without a reserved block.
+
+\section{Counting sparse intersections}\label{counting}
+
+We give the counting argument used in \S\ref{spectral} and in the last example. The distinction between degree and the number of monomials is useful when the event being amplified is rare.
+
+\begin{lemma}\label{RW:count}
+Over $\F_p$, every Boolean function of the weight of $k$ bits has a random polynomial with error at most $2^{-\lambda}$ at each input, of degree and logarithmic sparsity $O_p(\sqrt{k\lambda})$, for $\lambda\ge1$.
+\end{lemma}
+
+\begin{proof}
+We produce all weight indicators at once, with the same bound on the logarithm of the total number of monomials. Each choice of coins gives the indicators of one guess. From several lists of indicators one can form the indicators of any function of the guesses by summing products. Degrees and logarithms of the joint sparsities then add.
+
+Say a nonnegative integer function $B$ has bound $L$ when for each $d$ the polynomials $\binom Bs$ for $0\le s\le d$, reduced modulo $p$, use together at most $2^{Ld}$ monomials of degree at most $Ld$. A bit has bound one. Suppose $B_1,\ldots,B_K$ have bound $L$, and $\sum B_i=pV+u$, $0\le u<p$. Through degree $d$ in $z$, expanding
+\[
+                    \prod_i(1+z)^{B_i}=(1+z^p)^V(1+z)^u
+\]
+uses at most $\binom{K+d}d 2^{Ld}\le(K+1)^d2^{Ld}$ monomials of degree at most $Ld$ in the inputs. Coefficients of $z^{ps}$ give $\binom Vs$, and degrees below $p$ give $\binom us$. Thus $V$ has bound $p(L+\log(K+1))$ and $u$ has bound $L+\log(K+1)$.
+
+Fix a large $K$ depending on $p$ and take $k=K^j$, padding with zeros. Induct on $j$ for the sum $T$ of $k$ functions with values in $[0,p-1]$ and bound $L\ge1$, with cost $CL\sqrt{k\lambda}$ in each measure. A single function is read by the binomial indicators modulo $p$. For the induction step group the functions in $K$'s, pass the quotients up the tree and put the remainders aside. With final quotient $B$ and sum $R_i$ of the $k/K^{i+1}$ remainders formed at level $i+1$, we have
+\[
+                    T=p^jB+\sum_{i=0}^{j-1}p^i R_i.
+\]
+Put $D=1+p\log(K+1)/(p-1)$. The successive bounds just proved give $p^j DL$ for $B$ and $p^i DL$ for each summand of $R_i$.
+
+Sample $k/K$ terms of $T$ uniformly with replacement and let $S$ be their sum. With $W=2p\sqrt{Kk\lambda}$, the bounded independent summand inequality gives $\Pr(|KS-T|>W)\le2^{-\lambda-2}$. Compute $S$ recursively with error $2^{-\lambda-2}$, and $R_i$ with error $2^{-\lambda-i-3}$. Let $P$ be the least power of $p$ with $p^jP>2W$. Read $B\bmod P$ exactly by binomial indicators at cost $p^j DL(P-1)\le2pDLW$. Thus we have a guess for $T\bmod p^jP$. Choose the unique possible value within $W$ of the guessed $KS$, defaulting to zero if none exists. The errors sum to at most $2^{-\lambda}$.
+
+Dividing the recursive costs by $CL\sqrt{k\lambda}$ gives at most
+\[
+                   \sqrt{3/K}+\frac D{\sqrt K}
+                       \sum_{i\ge0}(p/\sqrt K)^i\sqrt{i+4}.
+\]
+Choose $K$ so this is at most $1/2$, and then $C$ to absorb the cost of the last interpolation. This proves the induction.
+\end{proof}

@@ -1,0 +1,3 @@
+N = 2..7, 2 <= h <= N, 1 <= s <= h/2, p = 2,3,5,7
+Single orders, pair intersections, mixtures verified: 320 344 1064
+Outside the stable range the binomial test can fail at N = 2.

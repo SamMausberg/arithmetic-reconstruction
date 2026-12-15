@@ -1,0 +1,4 @@
+Diagonal supports through four rows: 4165
+Two-exit restrictions checked: 8088
+Matching inputs compared with direct search: 1858
+Positive instances: 1213

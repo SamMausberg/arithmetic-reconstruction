@@ -1,0 +1,303 @@
+\section{A frame of idempotents}\label{fw:sec:frame}
+
+We want to impose $c=ba$ on three unknown isomorphisms by
+specifying only the nonedges of a graph. The main difficulty is
+to force an isomorphism in the first place. For this we use the
+same $25$ matrices each time.
+
+Call a pair \emph{forbidden} if it is a nonedge. Every distinct
+pair left unspecified is an edge. A fit of rank at most $r$ is
+equivalent to a family of maps
+\[
+ Q_v:k^N\longrightarrow k^r,\qquad P_v:k^r\longrightarrow k^N,\qquad
+ P_vQ_v=I_N,\qquad P_v Q_w=0\ \text{on forbidden pairs}.
+\]
+Both orders of the last product must vanish. Indeed a rank
+factorization gives these maps, and the block matrix $(P_vQ_w)_{v,w}$
+is a fit \cite[Proposition~5]{bc}. We can therefore work with rank-$N$
+idempotents $Q_vP_v$ on $k^r$ that annihilate one another in both
+orders on forbidden pairs. To recover the factors choose a basis
+of each image. Pairwise annihilating idempotents sum to a projection
+onto the direct sum of their images. If their ranks add to $r$, they
+sum to the identity.
+
+\subsection{Recovering an isomorphism from zero products}
+For the moment work in dimension three. Write $e_i$ for the unit
+columns, $e_i^*$ for their duals and $\omega=e_1^*+e_2^*+e_3^*$.
+For distinct $i,j,k$ in $\{1,2,3\}$ take the labels
+\begin{equation}\label{fw:eq:labels}
+\begin{array}{lll}
+ P_i=e_i e_i^*, & R_{ij}=e_i(e_i^*+e_j^*),&
+ C_{ij}=(e_i-e_j)e_i^*,\\
+ B_i=e_i\omega,& T_{ij}=(e_i-e_j)(e_i^*+e_k^*),&
+ U=(e_1+e_2-e_3)\omega .
+\end{array}
+\end{equation}
+Here $P_i$ is a label. Its realization will be denoted by $p(P_i)$.
+Forbid a pair exactly when both products vanish over $\Z$. This gives
+$3+6+6+3+6+1=25$ vertices and $64$ nonedges. The graph is fixed
+before we choose the field.
+
+\begin{lemma}[The frame]\label{fw:lem:frame}
+Suppose each label $X$ has a rank-$m$ idempotent $p(X)$ on $k^{3m}$
+with both forbidden products zero. In the splitting into $W_i=\im p(P_i)$
+the diagonal blocks of $p(U)$ are $I,I,-I$. The intersection of
+$\ker p(U)$ with any two axes $W_i\oplus W_j$ is the graph of
+an isomorphism $W_i\to W_j$. Every prescribed isomorphism on one
+such pair occurs.
+\end{lemma}
+\begin{proof}
+The nine $P_i,R_{ij}$ are a basis over $\Z$ of the integer matrices,
+since $R_{ij}-P_i=e_i e_j^*$. Extend the assignments on them linearly
+over $k$ to a map $\mathcal L$. Each of the following triples
+consists of mutually forbidden labels.
+\begin{equation}\label{fw:eq:contexts}
+ (P_k,R_{ij},C_{ji}),\quad
+ (B_i,C_{ji},C_{ki}),\quad
+ (T_{ij},B_j,C_{ki}),\quad
+ (U,T_{31},T_{32}).
+\end{equation}
+Their sums are $I$ both in the scalar model and in the realization.
+Since $\mathcal L(I)=I$, using the triples in this order gives
+$p(X)=\mathcal L(X)$ for every label.
+
+Put $D_{ij}=\mathcal L(e_i e_j^*)$. The labels $R_{ij},P_i$ each
+annihilate both $R_{kj},P_k$. Also $B_i,R_{ik}$ each annihilate
+both $T_{ki},C_{ki}$. Taking the two products of differences yields
+\[
+ D_{ij}D_{kj}=0,\qquad D_{ij}(D_{kj}-D_{ij})=0.
+\]
+Indeed $B_i-R_{ik}=e_i e_j^*$ and $T_{ki}-C_{ki}=(e_k-e_i)e_j^*$.
+It follows that $D_{ij}^2=0$. Idempotence of $p(P_i)+D_{ij}$ implies
+\[
+ p(P_i)D_{ij}+D_{ij}p(P_i)=D_{ij}.
+\]
+Compressing to $W_i$, then to its complement, gives zero diagonal
+blocks in every characteristic. The remaining axis $W_k$ annihilates
+$D_{ij}$ on both sides. Thus expanding $\mathcal L(U)$ proves
+the stated diagonal formula.
+
+Factor $p(U)=QL$ through $k^m$ with $LQ=I$. The components satisfy
+$Q_i L_i=\pm I$ on $W_i$. They are square, hence invertible. On
+two axes the equation $L_iw_i+L_jw_j=0$ gives $w_j=-L_j^{-1}L_iw_i$.
+Conversely take the scalar model tensored with $I_m$ and conjugate
+the whole family by independent changes of basis on the three
+axes. This allows any one prescribed isomorphism.
+\end{proof}
+
+\subsection{How the frame changes with the rank}
+Write $|X|=\rk X$ when measuring errors. We use
+\[
+ \big||X|-|Y|\big|\le |X-Y|,\qquad
+ |AB-A'B'|\le |A-A'|+|B-B'|.
+\]
+Restriction and composition on either side cannot increase rank.
+A square map of nullity $t$ is within rank $t$ of an isomorphism.
+Map its kernel bijectively onto a complement of its image and
+leave it unchanged on a complement of the kernel.
+
+\begin{lemma}[Quantitative version]\label{fw:lem:frameapprox}
+In dimension $3m+d$ retain the same ranks and forbidden products.
+Let $S=\sum p(P_i)$ and $K=\ker S$. Use the splitting $W_1\oplus W_2\oplus W_3\oplus K$.
+For $p(U)=QL$ as above there are isomorphisms $\widetilde L_i:W_i\to k^m$
+with
+\[
+ |L_i-\widetilde L_i|\le94d .
+\]
+If $Z$ has image in $W_i\oplus W_j\oplus K$ and $p(U)Z=0$, then
+\begin{equation}\label{fw:eq:wireerr}
+ |Z_j-X_{ji}Z_i|\le189d,\qquad X_{ji}=-\widetilde L_j^{-1}\widetilde L_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each triple in \eqref{fw:eq:contexts} sums to a projection of
+corank $d$, so its sum differs from $S$ by rank at most $2d$.
+The map $\mathcal L$ now satisfies $\mathcal L(I)=S$.
+For $C,B,T,U$ in order the errors $|p(X)-\mathcal L(X)|$ are at most
+\[
+  2d,\qquad 2d+2(2d)=6d,\qquad
+  2d+6d+2d=10d,\qquad 2d+2(10d)=22d .
+\]
+
+The first product of differences is still zero. The second has
+rank error at most $(6+10+2)d=18d$, whence $|D_{ij}^2|\le18d$.
+Idempotence now gives
+\[
+ p(P_i)D_{ij}+D_{ij}p(P_i)-D_{ij}=-D_{ij}^2.
+\]
+Every diagonal compression of $D_{ij}$ has rank at most $18d$,
+and the axis with index outside $\{i,j\}$ has zero compression.
+The diagonal of $p(U)$ on a given axis therefore agrees with its
+prescribed sign times $I$ up to rank $(22+4\cdot18)d=94d$. This
+bounds the nullity of $L_i$ and gives the correction. The equation
+$LZ=0$ has a contribution of rank at most $d$ from $K$. Correcting
+$L_i,L_j$ and solving gives \eqref{fw:eq:wireerr}.
+\end{proof}
+
+\subsection{Encoding a product}\label{fw:subsec:graph}
+Fix $s\ge1$. Take $4s$ mutually forbidden vertices, the
+\emph{anchors}, and arrange them in four groups. Each anchor
+gives a slot of dimension $N$. A group of $s$ slots gives an axis
+$W_i$ of dimension $sN$, $0\le i\le3$. At rank $4sN$ these axes
+give a direct sum decomposition. We keep $W_3$ for use in the frames.
+
+A letter on $ij\in\{01,12,02\}$ is to represent an isomorphism
+$W_i\to W_j$. For each letter take a separate copy of
+\eqref{fw:eq:labels}, ordering the axes as follows.
+\[
+\begin{array}{c|ccc}
+  ij & \multicolumn{3}{c}{\text{frame order}}\\ \hline
+ 01,12 & W_i&W_3&W_j\\
+ 02    & W_i&W_j&W_3
+\end{array}
+\]
+Replace each label by $s$ mutually forbidden vertices and each
+forbidden pair by all pairs between the corresponding groups.
+For the three coordinate labels use the anchors already present.
+Forbid each new vertex to every anchor outside these axes.
+Call the vertices at $U$ the \emph{selectors}. The same prescription
+works for smaller matched groups of slots. All exterior anchors
+are again forbidden. We specify explicitly whenever we reuse a frame.
+
+A test $(a,b,c)$ for $a$ on $01$, $b$ on $12$ and $c$ on $02$
+has $s$ new mutually forbidden vertices. Forbid each to every
+anchor of $W_3$ and to every selector of the three letters. There
+are no other requirements on these vertices. At rank $4sN$ their
+joint image is an $sN$-space contained in
+\begin{equation}\label{fw:eq:trigraph}
+ \{(u,au,cu,0): cu=bau\}.
+\end{equation}
+This follows by applying Lemma \ref{fw:lem:frame} to each copy.
+Exterior anchors kill its rows and columns outside the three indicated
+axes, and the $s$ projections at one label sum to a rank-$sN$
+idempotent. Thus the test forces $c=ba$.
+
+\illustration{product-restriction}{Projection to $W_0$ identifies
+the space in \eqref{fw:eq:trigraph} with $\ker(c-ba)$. Its dimension
+is $sN-\rk(c-ba)$, so the $s$ test vertices fit on the axes only
+if the two paths agree everywhere.}
+
+For the converse choose coordinates on each axis. For any invertible
+letter $x$ we can realize $p(U)=Q_xP_x$ on the axes $i,j,3$ in
+that order by
+\begin{equation}\label{fw:eq:model}
+\begin{array}{c|cc}
+ ij & Q_x(y) & P_x(w)\\ \hline
+ 01,12 &(y,xy,y)&w_i-x^{-1}w_j+w_3\\
+ 02 &(y,-xy,y)&w_i-x^{-1}w_j-w_3 .
+\end{array}
+\end{equation}
+Use the scalar model with changes of basis $(I,I,-x)$ in the first
+frame order and $(I,-x,-I)$ in the second. A correct test has
+column and row factors
+\begin{equation}\label{fw:eq:testmodel}
+ X=\begin{pmatrix}I\\a\\c\\0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}I&-a^{-1}&c^{-1}&0\end{pmatrix}.
+\end{equation}
+Here $YX=I-I+I=I$ in every characteristic. Each selector row
+kills $X$ and $Y$ kills each selector column. Splitting the internal
+coordinates into $s$ groups of $N$ gives the required factors for
+the individual vertices.
+
+Even when $c\ne ba$, only the two products with the $b$ selector
+can fail. They have ranks at most $|c-ba|$, by
+\[
+ a-b^{-1}c=b^{-1}(ba-c),\qquad
+ c^{-1}b-a^{-1}=c^{-1}(ba-c)a^{-1}.
+\]
+One could set the offending blocks to zero and add up their ranks.
+We can do better by using the same auxiliary space for every test.
+
+\subsubsection{Restrictions on slots}
+A letter may be the direct sum of maps between prescribed equal-sized
+groups of slots. Use one smaller frame per matched pair of groups
+and the same number of auxiliary slots in each frame. All of their
+selectors participate in the test. The auxiliary slots may be
+reused across separate frames since the tests are zero on $W_3$.
+A reference letter on $01$ or $12$ identifies its source and target.
+Make it match individual slots in order whenever coordinates matter.
+Reusing a reference frame for a fixed slot forces its map to be
+the identity in reference coordinates. Matching singleton slots
+in a different order forces a permutation of the slots, with arbitrary
+invertible maps inside the matched pairs.
+
+\begin{lemma}[Products with small excess]\label{fw:lem:approx}
+In any fitting of rank $4sN+d$ one can choose invertible maps
+for all letters, obeying the slot restrictions, so that every
+tested product satisfies
+\[
+ |c-ba|\le (567s+1)d.
+\]
+Conversely, suppose we have such letters and every tested
+product has error of rank at most $t$. The graph has a fit of rank
+at most $4sN+2t$, independently of the number of tests.
+\end{lemma}
+\begin{proof}
+Choose coordinates using all anchors, leaving $d$ dimensions.
+Each smaller frame is supported in its three indicated groups
+and the spare space by annihilation of the other anchors. Use
+Lemma \ref{fw:lem:frameapprox} separately on each and make the
+same choices for a repeated frame. For a column matrix $Z$ of
+a test, the auxiliary component is zero, and the three discrepancies
+\[
+ Z_1-aZ_0,\qquad Z_2-bZ_1,\qquad Z_2-cZ_0
+\]
+each have rank at most $189sd$ by \eqref{fw:eq:wireerr}. Intersect
+their three kernels with the kernel of the spare component.
+The resulting space has codimension at most $(567s+1)d$. On it,
+$Z_0$ is injective, since all the other components are determined
+by $Z_0$ and the full column map is injective. Moreover
+$(c-ba)Z_0=0$ there. Hence $c-ba$ has nullity at least
+$sN-(567s+1)d$, as required.
+The converse follows from the next calculation.
+\end{proof}
+
+\subsection{The cost of keeping the selectors fixed}\label{fw:sec:fixedselectors}
+
+Use the factors in \eqref{fw:eq:model} on $W_0\oplus\cdots\oplus W_3$,
+extending them by zero on a space $D$. We are free to choose the
+test factors. For each test put
+\[
+       T=c^{-1}ba-I,\qquad K=\ker T,\quad J=\im T .
+\]
+Thus $\rk T=\rk(c-ba)$. On the four axes the allowable columns
+and rows have the forms
+\[
+     (u,au,cu,0)^{\mathsf T},\quad u\in K,\qquad
+     (\ell,-\ell a^{-1},\ell c^{-1},0),\quad \ell J=0 .
+\]
+Indeed the auxiliary anchors force the last components to vanish.
+The $a,c$ selectors determine the middle two components, and the
+$b$ selector gives the two restrictions. The same equations hold
+slot by slot. The row evaluated on the column gives $\ell u$.
+
+\begin{proposition}\label{fw:prop:selectorcost}
+With these fixed factors all the tests can be realized if and
+only if for each test
+\[
+             \dim D\ \ge\ \rk T+\dim(K\cap J).
+\]
+In particular a single space of dimension twice the largest
+error rank suffices.
+\end{proposition}
+
+\begin{proof}
+The pairing of $K$ with the annihilator of $J$ has radical $K\cap J$
+on the column side. Its rank is
+$\dim K-\dim(K\cap J)=sN-\rk T-\dim(K\cap J)$.
+On the extra space we have the full pairing of $D$ with its dual.
+We need $sN$ columns and $sN$ rows pairing to the identity.
+Such families exist precisely when the sum of the two ranks is
+at least $sN$. Explicitly, take a complement $W$ of $K\cap J$
+in $K$, extend a basis of $W$ by a basis of $J$, and complete
+to a basis of $W_0$. The duals of the first vectors vanish on $J$.
+Use basis vectors of $D$ and their duals for the missing pairs.
+Split the pairs into $s$ groups of size $N$. No products between
+different tests are prescribed, so we can use the same $D$ every time.
+\end{proof}
+
+For example, if $c^{-1}ba$ is a transposition, $T$ has rank one
+and $T^2=-2T$. In characteristic different from two we have
+$K\cap J=0$. In characteristic two the image lies in the kernel,
+so these fixed selectors require two extra coordinates. The next
+example attains the lower bound of one by changing the selectors.

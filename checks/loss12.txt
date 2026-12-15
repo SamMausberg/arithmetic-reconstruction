@@ -1,0 +1,4 @@
+d=2, 27 points per part: 144 entries, 36 induced classes, 60 full runs of size two
+d=3, 27 points per part: 384 entries, 336 induced classes, 48 full runs of size two
+Two runs, 9 marks, 189 vertices per part, 396 possible triples
+128 pinned counts and 16 unpinned sums agree, with 72 perfect matchings across all 16 free tables

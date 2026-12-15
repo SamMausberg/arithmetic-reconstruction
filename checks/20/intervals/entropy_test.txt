@@ -1,0 +1,2 @@
+1228500 deterministic cases on F2^2, with exact attainment for every interval triple.
+4000 seeded examples with shared randomness, both cyclic orders, exact integer arithmetic.

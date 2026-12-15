@@ -1,0 +1,7 @@
+Two-fold C5 auxiliary commutator, exact determinant = 1
+Tree averaging coefficients verified for 3 <= K <= 79.
+All 3 nonempty labeled graphs K=2 passed at four block shapes.
+All 63 nonempty labeled graphs K=3 passed at four block shapes.
+All 4095 nonempty labeled graphs K=4 passed at four block shapes.
+Targeted cyclic, mixed-component and odd-cycle networks passed.
+{'networks': 16709, 'odd-cycle': 24, 'loop': 5424, 'tree loop': 7408, 'mixed': 20, 'parity only': 11273, 'decoding checks': 66706, 'chord checks': 8050}

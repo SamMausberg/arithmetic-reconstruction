@@ -1,0 +1,5 @@
+r4 d=2, 32640 affine flats, maxima 2/2 2/2 10/2
+r4 d=4, 3108960 affine flats, maxima 20/8 18/8 72/8
+r4 d=6, 777240 affine flats, maxima 144/32 136/32 448/32
+r4 d=8, 510 affine flats, maxima 1024/128 1024/128 3328/128
+r3 checked all 256 h at 3 random nonnegative integer mass vectors each

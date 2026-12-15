@@ -1,0 +1,357 @@
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\GIP}{\mathrm{GIP}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\w}{\mathrm w}
+
+\noindent
+A matrix may have high rank for two quite different reasons. Its entries may have been chosen badly, or no choice of the nonzero entries may bring the rank down. Consider the matrix
+\[
+                 \IP_n(x,y)=x\cdot y\bmod 2,\qquad x,y\in\F_2^n .
+\]
+Over the complex numbers its rank is $2^n-1$. To retain just the zeros, split the coordinates into two parts and subtract the signs of the two partial inner products. The difference vanishes precisely where the signs agree. The two ranks now add to about $2\sqrt{2^n}$. Can one save a further power by a more judicious choice of entries?
+
+There is a convenient way to use the zeros. Multiplication by the sign $(-1)^{x\cdot y}$ acts as minus the identity on \emph{every} matrix supported on the ones. On a dense matrix this forces one of two ranks to be large.
+
+\begin{theorem}
+Let $G$ be a finite abelian group of order $N$, and let $F=(y(x))_{x\in G,\,y\in\widehat G}$ be its character table over a splitting field of characteristic prime to $N$, or of characteristic zero. For every $G$ by $\widehat G$ matrix $A$ over this field,
+\begin{equation}\label{area}
+           |\supp A|\ \le\ N\,\rk A\,\rk(F\circ A).
+\end{equation}
+The constant is sharp.
+\end{theorem}
+
+For the inner product example, $N=2^n$ and the ones occupy $N(N-1)/2$ positions. Thus the rank is at least $\sqrt{(N-1)/2}$, whatever the nonzero entries.
+
+The proof counts how many random rows it takes to span one prescribed row. The mean waiting time, summed over all rows, is particularly simple. We shall use a second argument for subspaces in \S\ref{CT:blocks}.
+
+\section{Spanning a row}
+
+Write $D_z$ for the diagonal operator with entries $y(z)$, $y\in\widehat G$. We apply it to vectors with coordinates indexed by $\widehat G$. For $Z\subseteq G$, $Y\subseteq\widehat G$ we have
+\begin{equation}\label{rectangle}
+                    \rk F[Z,Y]\ \ge\ |Z||Y|/N .
+\end{equation}
+Indeed $F$ is invertible by character orthogonality. Choose a basis of $|Y|$ rows of $F[G,Y]$. Every translate is again a basis, since translation just rescales the columns. A uniform translate has $|Z||Y|/N$ members in $Z$ on average.
+
+\begin{lemma}\label{waiting}
+Let $X_x$, $x\in G$, be subspaces of a finite-dimensional vector space. For independent uniform $t_1,t_2,\dots$ in $G$, put $W_k=\sum_{j=1}^k X_{t_j}$ and
+\[
+       p_x(k)=\E\big[\dim X_x-\dim(X_x\cap W_k)\big].
+\]
+Then $\sum_{x\in G}\sum_{k\ge0}p_x(k)=N\dim\sum_x X_x$.
+\end{lemma}
+\begin{proof}
+The expected gain from $W_k$ to $W_{k+1}$ is $N^{-1}\sum_x p_x(k)$. Sum over $k$. All the indices eventually occur with probability one, and the dimensions are bounded.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Let $v_x$ be row $x$ of $A$. Write $r=\rk A$, $s=\rk(F\circ A)$ and $U=\row(F\circ A)$. We may suppose $s>0$. For $X_x$ the span of $v_x$, $p_x(k)$ is the probability that $k$ sampled rows fail to span $v_x$.
+
+Fix a nonzero $v_x$, with support $Y$ of size $w_x$. After sampling $t_1,\dots,t_k$, let $Z$ be the set of shifts $z$ for which
+\[
+                    v_x\in\operatorname{span}\{v_{z+t_1},\dots,v_{z+t_k}\}.
+\]
+The point of shifting \emph{all} the sampled rows by the same amount is that
+\[
+               D_zv_x\in\sum_{j=1}^k D_{-t_j}U\qquad(z\in Z).
+\]
+Indeed $D_{z+t_j}v_{z+t_j}\in U$. The space on the right is independent of $z$ and has dimension at most $ks$. The vectors on the left have rank $\rk F[Z,Y]$ since the column multipliers on $Y$ are nonzero. Thus
+\[
+           ks\ \ge\ |Z|w_x/N,\qquad
+           ks\ \ge\ (1-p_x(k))w_x ,
+\]
+where the second inequality follows by taking expectations. Summing the positive part of $1-ks/w_x$ over $k\ge0$ gives at least its integral $w_x/(2s)$. Lemma~\ref{waiting} now gives $|\supp A|\le 2Nrs$.
+
+Apply the last estimate to $A^{\otimes m}$ and the character table $F^{\otimes m}$ of $G^m$. All quantities except the factor $2$ are raised to the $m$th power. Taking $m$th roots proves \eqref{area}. The all-ones matrix gives equality.
+\end{proof}
+
+\section{Generalized inner product}
+
+For a Boolean tensor $T$, let $\sr_K(T)$ be the smallest tensor rank over $K$ among tensors with precisely the support of $T$. Tensor rank counts summands, each the product of one function of each input. For $k\ge 2$ players with $n\ge1$ bits each, put
+\[
+           \GIP_{n,k}(x_1,\ldots,x_k)
+            =\sum_{j=1}^n\prod_{i=1}^k x_{ij}\pmod 2 .
+\]
+We regard the result as a bit. In this section $N=2^n$, $a=\lfloor n/2\rfloor$ and $b=n-a$.
+
+\begin{theorem}\label{gip}
+Over any field $K$ of characteristic different from two,
+\begin{align*}
+       \sqrt{(N-1)/2} &\le \sr_K(\GIP_{n,k})\le 2^a+2^b-2,\\
+       \sqrt{(N+1)/2} &\le \sr_K(1-\GIP_{n,k})\le 2^a+2^b .
+\end{align*}
+In characteristic two the two support ranks are $n$ and $n+1$, respectively.
+\end{theorem}
+\begin{proof}
+Fix all but two strings to the all-ones string. A pure tensor restricts to a matrix of rank at most one. In characteristic different from two the sign matrix $F$ of the slice is a character table. On a matrix supported on one colour it acts by a scalar, so \eqref{area} gives the lower bounds.
+
+Partition $[n]$ into $L,R$ of sizes $a,b$ and put
+\[
+               P_S=\prod_{j\in S}\left(1-2\prod_{i=1}^k x_{ij}\right).
+\]
+The two witnesses are $P_L-P_R$ and $P_L+P_R$. Expansion gives one pure tensor per subset, with cancellation of the two constant terms in the difference.
+
+In characteristic two the defining sum and that sum plus one give the upper bounds. In the two-player slice the unit vectors give a diagonal submatrix of size $n$ for the first pattern. For the second, take row indices $0,e_1,\ldots,e_n$ and column indices $\mathbf1,\mathbf1-e_1,\ldots,\mathbf1-e_n$. Below the first row this gives a zero column followed by a diagonal pattern. The first entry of the first row is nonzero.
+\end{proof}
+
+Over $\mathbb C$ this support rank is the nondeterministic rank. Villagra, Nakanishi, Yamashita and Nakashima \cite[\S5, Lemma~15]{vnyn} give the lower bound $(k-1)2^{n-1}+1$. Already for $k=2$, $n=4$ it gives $9$, whereas the difference above has rank at most $6$. On page~7 the proof identifies the rank of the two-player slice with that of its Boolean pattern. The latter rank is indeed $N-1$ in characteristic zero. To see it, write the pattern as $(J-F)/2$, where $J$ is all ones, and use invertibility of $F$ and the zero row. The identification fails when the entries on the support may vary.
+
+The displayed indices on pages~2 and~6 of \cite{vnyn}, read literally, give the parity of the $k$ whole-string products instead. This reading has support rank at most two over $\mathbb C$, by expanding only the outer difference in $1-\prod_{i=1}^k(1-2\prod_{j=1}^n x_{ij})$. The slice on page~7 uses the coordinatewise convention of Theorem~\ref{gip}.
+
+For two players, de Wolf's theorem \cite[Theorem~3.3]{dw} gives the nondeterministic quantum communication cost as $\lceil\log_2\sr_{\mathbb C}(T)\rceil+1$. Acceptance has positive probability exactly on the ones. Thus for either colour of $\IP_n$ this cost is $n/2+O(1)$ qubits. We use no multiparty analogue of this theorem.
+
+For comparison, a fooling set on the ones has size at most $n^2$. Indeed the Boolean submatrix $B$ on the corresponding rows and columns, put in matching order, has $B\circ B^\top=I$, and $\rk_{\F_2}B\le n$. Here and below $\rk(B\circ C)\le\rk B\,\rk C$ by expanding both matrices into rank-one summands. The fooling set lower bounds of \cite{kdw} therefore see only logarithmically many bits in this example.
+
+\subsection{How many witnesses?}
+
+Suppose we can present any one of $m$ matrices to certify that $\IP_n=c$. The nonzero entries of each must lie on this colour, and together they must cover it. The matrices may have different coefficient fields of characteristic different from two.
+
+\begin{corollary}\label{CT:cover}
+If the ranks are $r_1,\dots,r_m$ then
+\[
+                      \sum_i r_i^2\ \ge\ (N+(-1)^c)/2 .
+\]
+With a bound $r_i\le r$, $r\ge1$, the least possible $m$ is $\Theta(\max\{1,N/r^2\})$ with absolute constants.
+\end{corollary}
+\begin{proof}
+Sum \eqref{area} over the witnesses. For the converse, use individual rows for $r<4$. Otherwise keep $t=\min\{n,2\lfloor\log_2(r/2)\rfloor\}$ coordinates free and use one witness for each fixed prefix of $x$ of length $n-t$. On these rows the prefix contributes a sign depending on $y$ alone. Multiply one of the two partial signs on the free coordinates by it and take the required sum or difference. Set the other rows to zero. The rank is at most $2^{\lfloor t/2\rfloor}+2^{\lceil t/2\rceil}\le r$, and there are $2^{n-t}$ witnesses.
+\end{proof}
+
+\subsection{Extremal patterns}
+
+Among all Boolean matrices of binary rank at most $n$, the largest possible support rank over $K$ equals $\sr_K(\IP_n)$. Indeed a binary rank factorization writes each entry as $x_i\cdot y_j$. Selecting and repeating the corresponding rows and columns of a witness for $\IP_n$ can only decrease its rank.
+
+The same order of magnitude occurs for directed graph minrank. A matrix \emph{fits} a digraph if its diagonal entries are nonzero and its off-diagonal nonzeros are arcs. Write $\mr_K$ for the minimum rank of a fitting matrix, as in \cite[\S1]{fa:ls}. Let $H_n$ have vertices $(x,y)$ with $x\cdot y=1$ in $\F_2^n$, and an arc from $(x,y)$ to a distinct $(x',y')$ whenever $x\cdot y'=1$.
+
+\begin{proposition}
+We have $\mr_{\F_2}(H_n)=n$. For every field $K$ of characteristic different from two,
+\[
+       \sqrt{(N-1)/2}\ \le\ \mr_K(H_n)
+                   \ \le\ \sr_K(\IP_n)\ \le\ 2^a+2^b-2 .
+\]
+The same upper bound holds for every digraph of binary minrank at most $n$.
+\end{proposition}
+\begin{proof}
+The dot products fit $H_n$, and the pairs $(e_i,e_i)$ are independent. The upper bound follows by replacing the support of a binary fitting matrix as above.
+
+For the lower bound take any fitting matrix $M$ for $H_n$. Group its rows by $x$ and columns by $y'$. Combine each group into one row or column using distinct indeterminates as coefficients over a rational function field. The resulting matrix vanishes for $x\cdot y'=0$. If $x\cdot y'=1$ the diagonal entry at $(x,y')$ contributes a monomial occurring just once. Thus we have the whole support of $\IP_n$ without increasing the rank. Apply Theorem~\ref{gip} in the extension field.
+\end{proof}
+
+\subsection{Testing multiplication in a group}
+
+A change of variables gives an application in which the product being tested need not be commutative. Fix a finite group $H$, $h\in H$ and a coefficient field $K$. Consider the matrix with rows $(a_1,\ldots,a_m)$ and columns $(b_1,\ldots,b_m)$ in $H^m$. A witness for $h$ may be nonzero only where
+\[
+                           a_1 b_1\cdots a_m b_m=h .
+\]
+
+\begin{proposition}\label{interleaved}
+Suppose the commutator subgroup of $H$ contains an element $\gamma$ of order $q>1$ invertible in $K$. There is an integer $L$ depending only on $H,\gamma$ such that every witness nonzero on a fraction $\delta$ of the indicated fibre has rank at least
+\[
+                   \sqrt{\delta q^{\lfloor(m-1)/L\rfloor}/q}.
+\]
+\end{proposition}
+\begin{proof}
+A fixed number $L$ of alternating pairs suffices to produce $\gamma^{uv}$, where $u,v\in\Z/q$ are private to the two players. Indeed for each pair of possible values $u_0,v_0$ write $\gamma^{u_0v_0}$ as a product of commutators. In every commutator $aba^{-1}b^{-1}$ replace $a$ by the identity unless $u=u_0$, and $b$ by the identity unless $v=v_0$. Concatenation gives the assertion.
+
+With $\ell=\lfloor(m-1)/L\rfloor$ such blocks, an initial $h$ and identity padding, the product is $h\gamma^{x\cdot y}$ on $(\Z/q)^\ell$ by $(\Z/q)^\ell$. To sample the original fibre, replace letter $g_i$ by $s_{i-1}^{-1}g_i s_i$ with $s_0=s_{2m}=1$ and the intermediate $s_i$ uniform and independent. For fixed letters this is uniform among strings of the same product, since the intermediate elements are uniquely recovered in order. For fixed choices of the $s_i$ the substitution is local to the two players and cannot increase rank.
+
+For each $x$, the fraction of $y$ for which $x\cdot y=0$ is at least $1/q$, by the kernel formula for a homomorphism. Averaging therefore gives a choice for which the restricted witness has density at least $\delta/q$. It is supported on the zero fibre, so multiplication by the character table $(\omega^{x\cdot y})$ fixes it. Here $\omega$ is a primitive $q$th root of unity in a splitting field, and extending the field does not change rank. Apply \eqref{area}.
+\end{proof}
+
+\section{A bound along a permutation}\label{CT:blocks}
+
+The support of a matrix selected by a sequence of tests may be very thin. We shall only be able to keep a matching. A bound for a matching also applies when the entries are matrices and their ranks play the part of multiplicities.
+
+Let $A$ now have blocks $A_{xy}$, with arbitrary row and column block sizes. Multiplication by $F$ scales the \emph{whole} block $A_{xy}$ by $y(x)$. Fix a bijection $\sigma:G\to\widehat G$ and put
+\[
+         D=\sum_x\rk A_{x,\sigma(x)},\qquad
+         R=\rk A,\qquad S=\rk(F\circ A).
+\]
+\begin{theorem}\label{CT:diagonal}
+In the setting of the opening theorem,
+\begin{equation}\label{ds}
+                         D^2\le N R S .
+\end{equation}
+\end{theorem}
+
+Let $D_x$ multiply block $y$ by $y(x)$. Write $V=\bigoplus_y V_y$ for the space of row vectors, with one summand for each block column. Call a subspace $E$ graded if it is the direct sum of subspaces $E_y\subseteq V_y$. These are precisely the subspaces invariant under all the $D_x$, since the character average $N^{-1}\sum_x y(x)^{-1}D_x$ is the projection $\pi_y$ to $V_y$. Graded subspaces and their quotients inherit the same action. For subspaces $U,W\subseteq V$ set
+\[
+                 I(U,W)=\sum_{x\in G}\dim(D_x U\cap W).
+\]
+
+\begin{lemma}\label{graded}
+Let a finite group $G$ act by invertible semilinear maps $D_x$ on a
+finite dimensional space. Write $N=|G|$. If $\dim(U\cap E)\le\rho\dim E$
+for every invariant subspace $E$, then
+\[
+          \sum_{x\in G}\dim(D_xU\cap W)\le N\rho\dim W
+\]
+for every subspace $W$. Conversely, testing the inequality on invariant
+$W$ gives exactly the hypothesis.
+\end{lemma}
+\begin{proof}
+Subtract the right side. The largest maximizer is invariant by
+Lemma~\ref{largest:fixed}, since each $D_z$ permutes the terms.
+On an invariant space the left side is $N\dim(U\cap W)$.
+\end{proof}
+
+For the character table it suffices, then, to check the graded
+subspaces. For Frobenius it will suffice to check spaces with
+a basis over the ground field (Lemma~\ref{fp:orbit}).
+
+\begin{proof}[Proof of Theorem~\ref{CT:diagonal}]
+Assume $D>0$. In block column $y$ keep just a maximal independent set of columns of its matched block, deleting the other columns from the entire matrix. Now $\dim V=D$. Write $U,W$ for the row spaces of the two trimmed matrices $A,F\circ A$. For $y=\sigma(x)$ the rows of block row $x$ of $F\circ A$ belong to $D_xU\cap W$ and project onto $V_y$. This property survives every graded quotient, with $U,W$ replaced by their images. Thus
+\begin{equation}\label{surjective}
+                         \dim V\le I(U,W)
+\end{equation}
+also holds on each such quotient.
+
+Among nonzero graded quotients, including the space itself, choose one maximizing $d/\sqrt{rs}$, where $d$ is its dimension and $r,s$ are the dimensions of the images of $U,W$. Both are positive by \eqref{surjective}. Only finitely many triples of dimensions are possible. Use $V,U,W$ for these new spaces. For any graded $E\subseteq V$, comparison with the further quotient by $E$ and the arithmetic--geometric mean inequality give
+\begin{equation}\label{CT:balance}
+   \frac{\dim(U\cap E)}r+\frac{\dim(W\cap E)}s
+                              \le \frac{2\dim E}{d}.
+\end{equation}
+Indeed the geometric mean of $1-\dim(U\cap E)/r$ and $1-\dim(W\cap E)/s$ is at least $1-\dim E/d$.
+
+Construct a filtration $0=E_0\subsetneq E_1\subsetneq\cdots\subsetneq E_m=V$ by graded subspaces. At step $i$ choose $E_i$ maximizing
+\[
+       \rho_i=\frac{\dim(U\cap E_i)-\dim(U\cap E_{i-1})}
+                         {\dim E_i-\dim E_{i-1}}
+\]
+over graded strict extensions of $E_{i-1}$. The $\rho_i$ are nonincreasing, since a larger next slope would increase the average over the two steps. Their weighted mean is $r/d$. Consequently
+\[
+       \dim(U\cap E_i)\ge r\dim E_i/d,\qquad
+       \dim(W\cap E_i)\le s\dim E_i/d ,
+\]
+the second inequality by \eqref{CT:balance}.
+
+Write $U_i,W_i$ for the images of $U\cap E_i,W\cap E_i$ in $E_i/E_{i-1}$. By the choice of $E_i$, the space $U_i$ satisfies the hypothesis of Lemma~\ref{graded} with $\rho=\rho_i$. To check this, take the inverse image in $E_i$ of any graded subspace in the quotient. Moreover the $i$th piece of $D_xU\cap W$ embeds in $D_x U_i\cap W_i$, since the filtration is invariant. Hence, setting $\rho_{m+1}=0$,
+\begin{align*}
+ d&\le I(U,W)\le\sum_i I(U_i,W_i)\le N\sum_i\rho_i\dim W_i\\
+  &=N\sum_i(\rho_i-\rho_{i+1})\dim(W\cap E_i)\\
+  &\le \frac{Ns}d\sum_i(\rho_i-\rho_{i+1})\dim E_i
+   =\frac{Nrs}d .
+\end{align*}
+The original ratio $D/\sqrt{RS}$ is at most the maximizing $d/\sqrt{rs}$ since trimming could only lower the ranks. This proves \eqref{ds}.
+\end{proof}
+
+\begin{corollary}\label{blockarea}
+For arbitrary blocks we have
+\[
+                    \sum_{x,y}(\rk A_{xy})^2\le NRS.
+\]
+Equality can hold here and in \eqref{ds} at once. Take every block
+equal to the same identity matrix.
+\end{corollary}
+\begin{proof}
+Use the filtration above on the original row spaces $U,W$, without
+trimming or taking a maximizing quotient. Write $T_x=D_xU\cap W$,
+$t_{xj}=\dim(T_x\cap E_j)-\dim(T_x\cap E_{j-1})$ and
+$p_{xyj}=\dim\pi_y(T_x\cap E_j)$. Then
+\[
+ p_{xym}\ge\rk A_{xy},\quad
+ p_{xyj}-p_{xy,j-1}\le t_{xj},\quad
+ \sum_y p_{xyj}\le\dim E_j.
+\]
+The first inequality uses the rows of block row $x$ and the last
+uses grading. Thus the increase of $\sum_y p_{xyj}^2$ at step $j$
+is at most $2t_{xj}\dim E_j$. As above,
+$\sum_x t_{xj}\le N\rho_j\dim W_j$, and decreasing slopes give
+$\rho_j\dim E_j\le R$. Summing gives $2NRS$.
+Tensor powers remove the two, since the sum of squared ranks
+also multiplies.
+\end{proof}
+
+There is a shorter argument if we only seek
+$\sum_{x,y}\rk A_{xy}\le NRS$. Keep the filtration and the spaces
+$T_x$ of the last proof. For $T_x\ne0$ take the first
+$j$ with $T_x\subseteq E_j$. Since $E_j$ is graded,
+$\sum_y\rk A_{xy}\le\sum_y\dim\pi_y T_x\le\dim E_j$.
+The image of $T_x$ in $E_j/E_{j-1}$ is nonzero and lies in
+$D_xU_j\cap W_j$. Thus at most $N\rho_j\dim W_j$ rows of
+blocks have this first index $j$. Their contribution is at most
+$NR\dim W_j$. Sum over $j$.
+
+Here is a case in which block sizes cannot simply be ignored. Let $H$ have as vertices the odd-weight strings in $\F_2^n$, with distinct vertices adjacent when $x\cdot y=1$. A block matrix fitting $H$ has $I_b$ on the diagonal and zero blocks on the nonedges. Bukh and Cox \cite[\S2]{bc} discuss the infimum of $\rk A/b$ over such matrices as the fractional Haemers bound.
+
+\begin{corollary}
+The fractional Haemers bound of $H$ is $n$ in characteristic two and at least $2^{n/2}/2$ in every other characteristic.
+\end{corollary}
+\begin{proof}
+The coordinate vectors are independent vertices, and the binary dot product fits $H$. In any other characteristic extend a fitting matrix by zero blocks to all strings. We have $F\circ A=-A$ and $D=bN/2$ for the identity matching. Apply \eqref{ds}.
+\end{proof}
+
+\section{Adaptive tests}\label{trees}
+
+At each node a decision tree asks whether $Q(x,y)=0$ for a matrix $Q$ of rank at most $r$ over a common field $K$. The two subtrees may ask entirely different questions. There is no restriction on how the matrices are described. G\"o\"os, Harms, Imbach and Sokolov \cite[Lemma~2.3]{ghis} use the precedence of a nonzero answer to bound real sign rank in this model. Over a general field we can give an answer precedence by assigning it a lower power of an indeterminate.
+
+\begin{theorem}\label{CT:adaptive}
+If $\operatorname{char}K\ne2$, a tree computing $\IP_n$ exactly has depth $d$ satisfying
+\[
+                         d\log_2(1+r)\ \ge\ n/2 .
+\]
+For $r\ge2$ the least depth is $\Theta(\max\{1,n/\log_2(1+r)\})$.
+\end{theorem}
+
+\begin{proof}
+List the leaves in depth-first order, visiting the nonzero branch first. For leaf $j$ let $B_j$ be the entrywise product of just those $Q$'s at which its path takes a nonzero answer. The empty product is the all-ones matrix. At each input the first $j$ with $B_j(x,y)\ne0$ is the leaf reached. Every earlier path diverged at a nonzero branch whose test actually vanished. By induction on the tree,
+\[
+                  \sum_j\rk B_j\le (1+r)^d .
+\]
+The nonzero branch costs a factor $r$, the zero branch one.
+For different rank bounds $r_v$ at the nodes, the same induction
+gives $\max_{\text{paths }P}\prod_{v\in P}(1+r_v)$ instead.
+Thus the conclusion also holds with the maximum path sum of
+$\log_2(1+r_v)$ on the left.
+
+Write $c_j$ for the output bit of leaf $j$. Over $K(t)$ set
+\[
+           A(t)=\sum_j t^jB_j,\qquad C(t)=\sum_j(-1)^{c_j}t^jB_j .
+\]
+The least degrees $w_{xy}$ are the same in both matrices and finite everywhere. At that degree the coefficient of $C(t)$ is $(-1)^{x\cdot y}$ times the coefficient of $A(t)$.
+
+We need a single coefficient matrix with a nonzero matching. Choose a bijection $\sigma$ minimizing $\sum_x w_{x,\sigma(x)}$. There are integers $u_x,v_y$ with
+\[
+                u_x+v_y\le w_{xy},\qquad
+                u_x+v_{\sigma(x)}=w_{x,\sigma(x)} .
+\]
+Indeed give edge $z\to x$ the length $w_{x,\sigma(z)}-w_{z,\sigma(z)}$. A negative cycle would improve the matching. Take shortest path distances $u_x$ from an extra source with zero-length edges to all vertices, and put $v_{\sigma(z)}=w_{z,\sigma(z)}-u_z$.
+
+Multiply row $x$ by $t^{-u_x}$ and column $y$ by $t^{-v_y}$ in both matrices. All entries are now polynomials. Evaluation at zero cannot increase rank, by the minors. The results are $A_0$ and $F\circ A_0$, with $A_0$ nonzero along the whole matching. Theorem~\ref{CT:diagonal} gives
+\[
+                    N^2\le N(1+r)^{2d},
+\]
+as desired.
+
+For the upper bound partition the coordinates into groups of $\lfloor\log_2 r\rfloor$ bits or fewer. The inner product bit on each group has rank at most $r$ by counting rows. Ask these questions and add their answers modulo two.
+\end{proof}
+
+For $r\ge4$ set $a=\lfloor\log_2(r/2)\rfloor$. Split the coordinates into groups of at most $2a$ bits. The difference of the two partial signs in Theorem~\ref{gip} tests the parity of each group with rank at most $2^{a+1}\le r$. Thus the least depth satisfies
+\[
+       \frac{n}{2\log_2(1+r)}\le d\le
+                    \left\lceil\frac n{2\lfloor\log_2(r/2)\rfloor}\right\rceil .
+\]
+
+For $r=1$ the lower bound still has the right order. One can ask each coordinate product separately. If matrices of different characteristics are permitted along a path, the products in the proof no longer have their stated meaning.
+
+\subsection{Approximate inner product tests over finite fields}
+
+Over a fixed finite field of odd order the approximate question has a different answer. Define the cost of a tree as $d\log_2(1+r)$ and allow both $d$ and $r$ to vary. For random trees the bounds $d,r$ are required at every choice of the random coins.
+
+\begin{proposition}\label{approx}
+Fix an odd prime power $q$. For $16\le\lambda\le n$, the least cost of computing $\IP_n$ over $\F_q$ with error at most $2^{-\lambda}$ is $\Theta_q(\sqrt{n\lambda})$. This holds both for deterministic trees on uniform inputs and for randomized trees with the error bound at each input. A single question suffices for the upper bound.
+\end{proposition}
+\begin{proof}
+We use Williams's character-table rigidity estimate \cite[Theorem~1]{rw}, which uses the rectangle estimate of \cite{ff}. It gives $\log_2\rk B>\sqrt{n\lambda}/7$ if $B$ agrees with $F$ except on a fraction $2^{-\lambda}$ of its entries. Fix coins by averaging. A query $Q$ has nonzero indicator $Q^{\circ(q-1)}$ of rank at most $r^{q-1}$. If the two subtrees give sign matrices $C_0,C_1$, the sign at the node is
+\[
+                      C_0+Q^{\circ(q-1)}\circ(C_1-C_0).
+\]
+The sign at the root thus has rank at most $(1+2r^{q-1})^d$. Apply the estimate.
+
+Conversely the sparse counting lemma of \S\ref{counting} gives a random polynomial over the prime subfield in the $n$ bits $x_i y_i$ which returns their parity with pointwise error at most $2^{-\lambda}$ and has at most $2^{O_q(\sqrt{n\lambda})}$ monomials. Every monomial separates into a function of $x$ times one of $y$. Test this polynomial for nonvanishing. For uniform inputs fix its coins by averaging.
+\end{proof}
+
+The finite-field argument pays for the order of the field when it computes a nonzero indicator. The exact argument avoids that cost. In exchange it needs agreement at every input, since the matching selected by the least degrees may lie entirely among a small set of errors.

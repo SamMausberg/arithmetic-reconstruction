@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  restrict/.style={->,shorten <=2.7pt,shorten >=2.7pt}]
+\draw[black!45,densely dotted] (3.7,-.15)--(3.7,-1.36) (7.3,-1.19)--(7.3,-1.36);
+\foreach \x/\y in {0/0,3.7/0,7.3/.7,7.3/-.7,10/.7}{\node[markpoint] at (\x,\y){};}
+\node[above] at (0,0){$H_a$};
+\node[above left=-.2pt] at (3.7,0){$H_b$};
+\node[above] at (7.3,.7){$K_{b+N}$};
+\node[below] at (7.3,-.7){$H_{b+N}$};
+\node[above] at (10,.7){$K$};
+\draw[restrict] (10,.7)--(7.3,.7);
+\draw[restrict] (7.3,.7) .. controls (5.8,.7) and (4.4,.7) .. (3.7,0);
+\draw[restrict] (7.3,-.7) .. controls (5.8,-.7) and (4.4,-.7) .. (3.7,0);
+\draw[restrict] (3.7,0)--(0,0);
+\draw[<->] (3.7,-1.36)--node[below]{loss of $N$ digits}(7.3,-1.36);
+\end{tikzpicture}

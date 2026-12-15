@@ -1,0 +1,222 @@
+\section{The rank ratio of a linear map}\label{fw:sec:operators}
+A graph fit of size $d$ need not be optimal at size $N>d$.
+We can arrange for the problem at level $N$ to remember the
+best ratio among \emph{all} sizes $d\le N$. The idea is to
+replace the prescribed denominator by the rank of an input
+block.
+
+Let $F\colon M_s(k)\to M_t(k)$ be linear, $s,t>0$, and write $F_N=F\otimes\id_{M_N(k)}$.
+For $X\ne0$ put
+\[
+ v_F(X)=\frac{\rk F_N(X)}{\rk X},\qquad
+ V_N(F)=\{v_F(X):0\ne X\in M_s(M_N(k))\},\quad
+ V(F)=\bigcup_{N>0}V_N(F).
+\]
+Let $\delta(F)=\inf V(F)$. Write $\chi(F)=\rk C_F$, where
+$C_F$ is the coefficient matrix
+\[
+                    (C_F)_{(a,i),(b,j)}=F(E_{ij})_{ab}.
+\]
+The upper endpoint is a complete rank inequality in the sense
+of \cite{HL}. The choice of denominator has a different effect
+at the lower endpoint.
+
+\begin{proposition}\label{fw:prop:ratios}
+The set $V(F)$ consists of the rationals strictly between
+$\delta(F)$ and $\chi(F)$, the upper endpoint $\chi(F)$, and
+possibly the lower endpoint. We have $\delta(F)>0$ exactly
+when $F$ is injective. If $s=t$, the lower endpoint is attained
+at a level at most $s$. It is $1/\chi(F^{-1})$ in the invertible
+case and zero otherwise.
+For another such map $G$,
+\[
+ V(F\otimes G)=V(F)V(G)=\{xy:x\in V(F),\ y\in V(G)\}.
+\]
+In particular, both endpoints multiply. For injective maps, the
+lower endpoint of the product is attained if and only if both
+lower endpoints are attained.
+\end{proposition}
+\begin{proof}
+An input of rank one has blocks $u_i v_j^{\mathsf T}$.
+Its image is obtained from $C_F$ by multiplying on the left
+and right by block copies of the matrices with columns $u_i$
+and rows $v_j^{\mathsf T}$, respectively. Decompose an arbitrary
+input into rank-one terms to get the upper bound. At level
+$s$ take $u_i=v_i=e_i$. The input $(E_{ij})_{ij}$ has rank
+one and the output is $C_F$.
+
+Suppose $a/b<x<c/d$, with $x$ rational and the two outer
+ratios witnessed by the indicated output and input ranks.
+Choose positive integers $m,n$ satisfying
+$(a-xb)m+(c-xd)n=0$. Direct sum on the auxiliary spaces, with
+multiplicities $m,n$, gives the value $x$.
+
+A nonzero kernel gives zero at level one. A linear left inverse
+$L$ bounds every ratio below by $1/\chi(L)$. For a bijection,
+take a maximizing input for $F^{-1}$ and use its image under the
+amplified inverse as input for $F$.
+
+Tensoring two witnesses multiplies their ratios. Conversely apply
+first one map and then the other, moving the unused indices to
+the auxiliary space at each step. If the intermediate result is
+nonzero the two ratios telescope. If it is zero, the first set
+already contains zero. Positivity for injections now gives the
+attainment assertion.
+\end{proof}
+
+\subsection{Encoding the running minimum}
+Call $F$ a \emph{selector} if each output entry equals either
+zero or a specified input entry. Repetitions are allowed. Such
+a map works unchanged over any field. Its amplification just makes
+the same choices of blocks.
+
+\begin{theorem}\label{fw:thm:selector}
+For any graph $G$ on $n$ vertices there is a selector $F$ such
+that, over every field and for all $N\ge1$,
+\[
+ \min V_N(F)=n+1+\min_{1\le d\le N}\frac{r_d(G;k)}d .
+\]
+In particular $\delta(F)=n+1+\hf(G;k)$, and the least levels at
+which the two problems attain, or first beat a given threshold
+after translation, agree.
+\end{theorem}
+\begin{proof}
+Put $c=n+1$. Index the input by two distinguished symbols $0,1$
+and the ordered vertex pairs. At level $N$ read
+\[
+ Z=X_{00},\qquad W=X_{11},\qquad A_{ij}=X_{1,(i,j)}.
+\]
+Form $P$ with diagonal blocks $Z$, edge blocks $A_{ij}$ and all
+other blocks zero. Let $R$ have one block row $[Z\ W\ (A_{ij})_{ij}]$
+and zeroes elsewhere, and let $E$ be the input with the displayed
+entries erased. In particular $X_{10}$ is retained in $E$. Use
+the output
+\[
+ \bigl(P\oplus(R\oplus E)^{\oplus c}\bigr)^{\oplus2}.
+\]
+Write $r=\rk Z$, $s=\rk R$, $e=\rk E$. We have $r\le s\le N$ and
+$\rk X\le r+s+e$ by separating the erased entries in the two rows.
+If $r>0$, choose $L,B$ with $LZB=I_r$. Compressing every block
+of $P$ by $L,B$ gives a fit at size $r$. Put $\alpha=r_r(G;k)/r\le n$.
+The lower bound follows from
+\[
+ 2(\alpha r+c(s+e))-(c+\alpha)(r+s+e)
+       =(c-\alpha)(s+e-r)\ge0 .
+\]
+If $r=0$ the ratio is at least $2c>c+r_1(G;k)$.
+
+Conversely let $A$ be any fit of size $d$. Set $Z=W=I_d$ and $E=0$,
+and use all its blocks $A_{ij}$ in the indicated positions. The
+input and output ranks are $2d$ and $2(\rk A+cd)$. Zero padding
+inside every block preserves both ranks at any larger level.
+\end{proof}
+
+\subsection{Rational channels with an equal-marginal test}\label{fw:sec:channel}
+Work over $\C$. A channel is a completely positive trace-preserving
+linear map. At level $N$ consider the nonzero differences of
+density matrices with the same partial trace on the $N$-dimensional
+auxiliary system. Call these the \emph{equal-marginal tests}.
+We divide by the rank of the difference. Compare the minimum
+output rank on individual states \cite{Cubitt}.
+
+\begin{theorem}\label{fw:thm:channels}
+There is a channel with rational coefficients in matrix units
+whose minimum rank ratios are those of
+Theorem~\ref{fw:thm:selector} at every level. The minima stay the
+same for any restriction of the inputs that retains all
+equal-marginal tests. In particular one such channel has a
+Liouville infimum strictly below every finite-level minimum.
+Every nonnegative real algebraic number occurs as an infimum
+up to addition of a nonnegative integer.
+\end{theorem}
+\begin{proof}
+For a selector $F\colon M_s\to M_t$ let $m=t^2$, $q=m+t+1$. On the doubled input write
+\[
+ H=\begin{pmatrix}P&X\\ Y^*&Q\end{pmatrix},
+ \qquad D=\diag(P,Q).
+\]
+For each output position $(a,b)$ at which $F$ selects $(i,j)$
+let $L_{ab}$ send the left coordinate $i$ to the left coordinate
+$a$ and the right coordinate $j$ to the right coordinate $b$,
+killing the remaining coordinates. At a zero position take $L_{ab}=0$.
+Set $B_{ab}=I-L_{ab}^*L_{ab}$. Define
+\[
+ \Phi(H)=\frac1{m+q}
+ \left[
+  \left(\sum_{a,b}L_{ab}HL_{ab}^*\right)\oplus
+  \left(\sum_{a,b}B_{ab}DB_{ab}^*\right)\oplus D^{\oplus q}
+ \right].
+\]
+Compression to diagonal blocks, conjugation by rectangular matrices
+and direct sum are completely positive. The complementary projections
+$L_{ab}^*L_{ab}$ and $B_{ab}$ are diagonal, so each index pair
+contributes exactly $\operatorname{tr}H$ across the first two
+sums. This proves trace preservation. All coefficients are rational.
+
+Use the same symbols after amplification. The first sum has off-diagonal
+blocks $F_N(X)$ and $F_N(Y)^*$. Its diagonal part has rank at
+most $m\rk D$. Consequently
+\begin{align*}
+ \rk \Phi_N(H)&\ge \rk F_N(X)+\rk F_N(Y)+(t+1)\rk D,\\
+ \rk H&\le \rk X+\rk Y+\rk D .
+\end{align*}
+Since an identity input gives a selector ratio at most $t$, these
+inequalities bound every channel ratio below by $\min V_N(F)$.
+
+For the reverse bound take $Y=X\ne0$, $D=0$. This gives exactly
+$v_F(X)$. Up to a positive scalar this input is the difference
+of the two matrices
+\[
+ \binom{X}{I}\binom{X}{I}^{\!*}\qquad\text{and}\qquad
+ \binom{-X}{I}\binom{-X}{I}^{\!*}.
+\]
+The two positive matrices have identical diagonal blocks, hence
+the same positive trace and the same auxiliary marginal.
+Normalize by that trace. This realizes every selector ratio on
+an equal-marginal test. The endpoint examples follow from the
+graph constructions. Integer translation preserves the
+Liouville property.
+\end{proof}
+
+\subsection{Tensor powers of a channel}
+
+The intermediate matrix in the product argument for
+Proposition~\ref{fw:prop:ratios} need not have zero partial trace.
+Nevertheless one unrestricted endpoint determines the rate for
+tensor powers. Write $\delta_0(\Phi)$ for the infimum on
+equal-marginal tests, over all levels.
+
+\begin{proposition}\label{fw:prop:regchannel}
+For channels $\Phi,\Psi$ with input dimensions at least two,
+\[
+ \begin{aligned}
+ \delta(\Phi)\delta(\Psi)&\le\delta_0(\Phi\otimes\Psi)\\
+   &\le\min\{\delta_0(\Phi)\delta(\Psi),\delta(\Phi)\delta_0(\Psi)\}.
+ \end{aligned}
+\]
+In particular $\lim_{n\to\infty}\delta_0(\Phi^{\otimes n})^{1/n}
+=\delta(\Phi)$. For the channels of Theorem~\ref{fw:thm:channels}
+we have $\delta_0(\Phi^{\otimes n})=\delta(\Phi)^n$ at every $n$.
+\end{proposition}
+\begin{proof}
+The lower bound follows by dropping the restriction. For the
+upper bound, a nonzero Hermitian matrix with zero partial
+trace is a positive multiple of an equal-marginal test. Take
+its positive and negative parts and normalize them by their
+common trace. Moreover any unrestricted input $Y$ can be made
+Hermitian without changing its ratio. Double the auxiliary
+space and take
+\[
+                       \begin{pmatrix}0&Y\\Y^*&0\end{pmatrix}.
+\]
+Both ranks double since a channel preserves adjoints. Tensor
+this input with an equal-marginal test for the other channel.
+The tensor has zero partial trace because one factor does.
+Taking infima gives both upper bounds. In particular
+\[
+    \delta(\Phi)^n\le\delta_0(\Phi^{\otimes n})
+          \le\delta_0(\Phi)\delta(\Phi)^{n-1}\qquad (n\ge2).
+\]
+Taking roots proves the limit, including the case
+$\delta(\Phi)=0$.
+\end{proof}

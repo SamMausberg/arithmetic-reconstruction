@@ -1,0 +1,5 @@
+1 1128 residue comparisons passed
+2 66000 residue comparisons passed
+3 2400 residue comparisons passed
+4 24024 residue comparisons passed
+5 593816 residue comparisons passed

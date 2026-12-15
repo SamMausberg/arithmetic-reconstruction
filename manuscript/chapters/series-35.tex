@@ -1,0 +1,973 @@
+\input{notation}
+\section{Joint realizability of observations}\label{sec:jointcost13}
+
+Suppose every single and pairwise observation of three events has value one. For probabilities the singleton values already force the intersection of all three to have probability one. If the readings are matrix coefficients in a field, the seven patterns other than $111$ can reproduce the table. They do so with coefficient $+1$ on patterns of even weight and $-1$ on patterns of odd weight. All seven are needed. Finally, the missing pattern itself might be realizable, but only on a space of large dimension. In that case one must compare two costs.
+
+\subsection{Completing the multiplication table of a linear functional}
+
+Take a unital algebra $A$ over $k$ and prescribe $\ell$ on a
+subspace $U$ containing $1$, with $\ell(1)=1$. By
+Proposition~\ref{witnessrank}, a realization $\ell(u)=\phi(uv)$
+on a module of dimension at most $d$ amounts to completing the
+table $\lambda(ab)$ in \eqref{contextform13} to rank at most $d$.
+The constraint is that all columns must use the same extension
+$\lambda$ of $\ell$.
+
+A rank of one has two uses. For two spaces of observations with a common unit, the table between them has rank one exactly when $\lambda(ab)=\lambda(a)\lambda(b)$ for all the indicated pairs. This follows from the row and column at $1$. For functions of separate random variables this is independence, provided we test all indicator functions. With both spaces equal to $A$ it says that $\lambda$ is an algebra homomorphism. Finding \emph{some} such extension can therefore impose every multiplication in a calculation. For example, over $\F_2$ require $xy=z$ for an AND gate and $1+x=z$ for a NOT gate, then require the output to be one. Each homomorphism to $\F_2$ determines an accepting computation and conversely.
+
+\subsection{A table of intersections}
+
+Write $I=[n]$ and suppose we can ask the questions $e_i$ in $A$, where the $e_i$ are central idempotents. A pattern is a subset $Z$ of questions answered yes. Put
+\[
+  e_S=\prod_{i\in S}e_i,\quad
+  p_Z=e_Z\prod_{i\notin Z}(1-e_i),\qquad
+  d_Z=\min\{\dim_k V: V\ne0,\ p_ZV=V\}.
+\]
+Use $e_\varnothing=1$ and $\min\varnothing=\infty$. The $p_Z$ are orthogonal and sum to one. Thus every module decomposes as $\bigoplus_Z p_ZV$. This is where centrality enters. Without it the pieces need not be submodules.
+
+\begin{theorem}\label{costsum13}
+Prescribe readings $w(S)$ on a family $\mathcal D\subseteq 2^I$ including $\varnothing$, with $w(\varnothing)=1$.
+\begin{enumerate}
+\item For readings $\phi(e_Sv)$ in $k$ the least dimension is exactly
+\begin{equation}\label{weightedcost13}
+  \min_{c}\ \sum_{Z:c_Z\ne0}d_Z,\qquad
+        \sum_{Z\supseteq S}c_Z=w(S)\quad(S\in\mathcal D).
+\end{equation}
+\item For readings $\dim(e_S V)/\dim V$ the possible tables are given by the same equations over the rationals with $c_Z\ge0$ and $c_Z=0$ where $d_Z=\infty$. Their closure consists of the tables obtained by allowing real probabilities with the same support restriction.
+\item For a complete table over any field the matrix $H_{S,T}=w(S\cup T)$ has rank exactly the number of nonzero $c_Z$. Over the reals its positive and negative indices are the counts of positive and negative $c_Z$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use $e_S=\sum_{Z\supseteq S}p_Z$. For the first assertion take $c_Z=\phi(p_Zv)$. Each nonzero coefficient requires its own summand of dimension at least $d_Z$. Conversely choose a least module for each required summand, take any nonzero vector there and prescribe the value $c_Z$ of the linear form on it. Take direct sums.
+
+For the second assertion take $c_Z=\dim(p_ZV)/\dim V$. To realize rational masses, clear denominators and multiply all counts by a common multiple of the finite costs used. Copies of least modules then give exactly these dimensions. Rational points are dense in the finite simplex and its image is compact.
+
+For the last assertion put $L_{S,Z}=[S\subseteq Z]$. With subsets ordered by cardinality this matrix is unit triangular, and
+\begin{equation}\label{congruence13}
+                        H=L\diag(c_Z)L^{\mathsf T}.
+\end{equation}
+This proves both statements.
+\end{proof}
+
+Thus the positivity test is the finite Boolean case of the M\"obius criterion for positive definite functions on semilattices \cite[Theorem~2.5]{semilaw13}. A complete real table with $w(\varnothing)=1$ describes events precisely when $H$ is positive semidefinite, if all patterns are allowed. Its rank then counts the fewest outcomes of any finite probability space giving those events. For instance a table of $n$ independent nonconstant bits has a description by $n$ parameters, but its multiplication table has rank $2^n$. Across any partition of the bits the rectangular table has rank one. These are different questions about the same entries.
+
+The same matrix $L$ also measures the cost of changing the data.
+It is the $n$-fold tensor power of the two by two upper triangular
+matrix with three ones. By Theorem~\ref{product15}, applying $L$ or $L^{-1}$ to $2^n$ independent entries
+takes $2^n n^{1/2+o(1)}$ linear gates as $n$ grows. This cost is
+present even if no rank or positivity question is asked.
+
+\subsection{Which events hold in every finite module?}
+
+An event is now a sum of pattern idempotents. Conjunction, negation and disjunction are $ef$, $1-e$ and $e+f-ef$. Dimension gives a probability on every nonzero module. Indeed any nonzero nonnegative weight on finite vector spaces invariant under isomorphism and additive on direct sums is a constant times dimension, by decomposition into lines. Dividing by the weight of $V$ fixes the scale. The choice of which module to observe remains free.
+
+An event is necessary in finite modules precisely when it has probability one in \emph{every} such model. If it misses a possible pattern, a least module for that pattern witnesses probability zero. More generally fix observations but forget some coordinates. In each nonempty fibre of possible patterns an event can be true when that fibre meets the event, and must be true when the fibre lies in it. For a projection $\pi$ of sets the two operations are
+\[
+  \exists_\pi E=\pi(E),\qquad
+  \forall_\pi E=(\pi(E^{\mathrm c}))^{\mathrm c},
+\]
+with complements in the possible sets. They are characterized by
+\[
+ \exists_\pi E\subseteq D\ \Longleftrightarrow\ E\subseteq\pi^{-1}D,
+ \qquad
+ \pi^{-1}D\subseteq E\ \Longleftrightarrow\ D\subseteq\forall_\pi E .
+\]
+For finitely many possible patterns, if any exist, one may use a single law of full support, by taking direct sums. In an infinite product of fair bits the complement of the all-zero sequence has probability one and misses a possible sequence. A closed event of probability one under a full-support law still contains every point, since its complement is open.
+
+For a fixed model the information in imposing $e$ is
+\[
+             I_V(e)=\log_2\dim V-\log_2\dim eV ,
+\]
+infinite if $eV=0$. Thus $I_V(ef)=I_V(e)+I_{eV}(f)$ when $eV\ne0$. Weakening an axiom decreases this cost, with equality exactly when the extra patterns have zero mass. Splitting $e$ into disjoint cases $e_j$ gives $2^{-I_V(e)}=\sum_j2^{-I_V(e_j)}$. Replacing $e$ by $f$ changes the cost by $\log_2(\dim eV/\dim fV)$ when both dimensions are positive. The difference $I_V(e)+I_V(f)-I_V(ef)$ has the sign of $\Pr(ef)-\Pr(e)\Pr(f)$ when all three probabilities are positive. Both signs occur.
+
+\subsection{The deficit of a missing pattern}
+
+Let $B$ be a finitely presented unital $k$-algebra and let $h$ be the least dimension of a nonzero finite-dimensional $B$-module, possibly infinity. Make the pattern $I$ cost $h$ and every other pattern cost one. This has a short presentation. Introduce the central idempotents $e_i$, set $e=e_I$, require $ex=x$ on each generator of $B$, and replace $1$ by $e$ in its relations. Indeed the component at $e$ is $B$ and each other component is $k$. One extra product at a time defines $e$ with linear overhead.
+
+\begin{theorem}\label{price13}
+Let $\mathcal D$ be a nonempty proper downward closed family of subsets of $I$, and let $r$ be the smallest cardinality of a missing set. Require the reading one for every member.
+\begin{enumerate}
+\item For linear readings over any field the least dimension is
+\[
+                               \min(h,2^r-1).
+\]
+\item For dimension probabilities take $\mathcal D=\{S:|S|\le d\}$ with $1\le d<n$, and require every reading to be at least $1-\epsilon$, $0\le\epsilon<1$. The least dimension is
+\[
+                \begin{cases}
+                      h,&\epsilon<d/n,\\
+                      \min(h,\lceil d/\epsilon\rceil),&\epsilon\ge d/n .
+                \end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A nonzero component at $I$ costs at least $h$ and that component alone suffices when available. To avoid it in the first problem subtract the point mass at $I$ from a putative solution $c$ of \eqref{weightedcost13}. The difference $b$ is nonzero and its moments
+\[
+                       m(S)=\sum_{Z\supseteq S}b_Z
+\]
+vanish on $\mathcal D$. Choose $S$ of least size with $m(S)\ne0$, possible by triangularity. For every $U\subseteq S$ inclusion and exclusion give
+\[
+    \sum_{Z:Z\cap S=U}b_Z
+         =\sum_{U\subseteq T\subseteq S}(-1)^{|T|-|U|}m(T)
+         =(-1)^{|S|-|U|}m(S)\ne0.
+\]
+The $2^{|S|}$ disjoint fibres must all be occupied. At most one of them was supplied by the point mass.
+
+Conversely choose a missing set $R$ of size $r$. Give $I\setminus T$ mass $(-1)^{|T|}$ for $T\subseteq R$ and all other patterns zero. For each tested $S$ choose $i\in R\setminus S$. Toggling $i$ pairs the terms of its moment with opposite signs. Subtract this array from the point mass at $I$. Exactly $2^r-1$ terms remain and all are cheap.
+
+For the probability assertion, if $I$ is absent, choose one failed index in each occupied pattern. A random $d$-set contains it with probability $d/n$. Hence some test fails with probability at least $d/n$. In dimension $m$ there are $m$ units of mass $1/m$, counting multiplicities. A $d$-set can hit the chosen indices of at least $\min(d,m)$ of them. Thus $m>d$ and $m\ge d/\epsilon$ are necessary for $\epsilon>0$. When $\epsilon\ge d/n$, take $\lceil d/\epsilon\rceil$ distinct indices and use the patterns each missing just one of these, once each. At most $d$ fail any test.
+\end{proof}
+
+\subsection{Equality in the support bound}\label{altcube13}
+The argument just given describes every nonzero relation on the
+Boolean cube supported on $2^r$ points and vanishing on monomials
+of degree below $r$. A smallest set $S$ with nonzero moment has
+size $r$. Above each assignment to $S$ there is one point,
+with coefficient proportional to $(-1)^{|x|}$, where $|x|$ is
+its weight on $S$. Every remaining coordinate $y(x)$ is affine.
+Indeed, a term $x_T$ of highest degree at least two in its multilinear
+expansion would give $y x_{S\setminus T}$ nonzero alternating sum.
+
+If $c_I=0$ and exactly $2^r-1$ coefficients are used in
+\eqref{weightedcost13}, the point mass supplies the last point,
+with $b_I=-1$. Hence $y(\mathbf1)=1$. Comparing mixed terms in
+$y^2=y$ shows that outside characteristic two each $y$ is constant
+one or a copy of one bit. In characteristic two any affine Boolean
+coordinate fixing $\mathbf1$ is allowed. In both cases the exact further condition is that
+no tested set of coordinates has linear parts spanning rank $r$.
+Indeed its all-ones fibre must have zero alternating sum. In the
+first case this requires a free bit, in the second a positive-dimensional
+binary affine fibre. This also proves sufficiency.
+
+For comparison see the minimum-volume trades of \cite[pp.~1--2]{trades13}
+and the interpolation proof of Lemma~\ref{lem:support}. Two probability laws supported on fewer
+than $2^{r-1}$ patterns each agree if their tested moments agree, by
+applying the same support bound to their difference. At equality the
+two parities on a missing face give distinct laws. On a smallest set
+witnessing any difference the marginal discrepancies alternate with
+constant absolute value.
+
+\subsection{Undecidability of limiting feasibility}
+
+Take all proper subsets as tests, described by the rule $|S|<n$. Every smaller collection of switches can be made simultaneously true in dimension one. Let $a_n$ be the least dimension for the linear readings. The theorem gives
+\[
+                         a_n=\min(h,2^n-1).
+\]
+We can compute each $a_n$ over a fixed finite field by enumerating matrices up to that bound. In the following statements the input specifies the presentation and the test rule. An explicit table would already have exponentially many entries.
+
+\begin{corollary}\label{profilecost13}
+Over $\F_2$, for $n\ge2$ deciding $a_n=1$ is $\mathrm{NP}$-complete even with the promise that $a_n$ is $1$ or $2^n-1$. It is undecidable whether $(a_n)$ eventually becomes constant. There is no computable bound, in terms of the presentation, on the first index of constancy when such an index exists.
+\end{corollary}
+\begin{proof}
+Use a commutative Boolean algebra presentation for an accepting computation, imposing $x^2=x$ on the wire variables and the gate equations. In any nonzero module the commuting idempotents split it into simultaneous eigenspaces. A nonzero one gives an accepting assignment. Conversely an assignment gives a one-dimensional module. In general a one-dimensional representation is certified by the images of the generators.
+
+For the last two assertions use a finitely presented group and a word $w$. In its group algebra adjoin four generators with the relation
+\[
+                  B_1(w-1)C_1+B_2(w-1)C_2=1 .
+\]
+A finite-dimensional nonzero module gives a finite quotient of the group in which $w$ survives. Conversely in the regular representation of such a quotient, left multiplication by $w$ has cycles of length at least two. Thus $w-1$ has rank at least half the dimension, as in \cite[Lemma~3.7]{kyexact}. Split the identity into two coordinate projections each of rank at most this rank. Each projection factors through $w-1$ by change of bases, giving the four matrices. An algorithm for eventual constancy would decide for each generator whether it survives in some finite quotient, contradicting Bridson and Wilton \cite[Theorem~A]{bridsonwilton}. A computable bound on the start of the plateau would allow us to compare two successive terms there.
+\end{proof}
+
+The delay can be large even for fields. Over $\F_2$ impose $z_1^2+z_1+1=0$ and $z_{i+1}^3=z_i$ up to $z_j$. Eliminating earlier variables gives precisely the polynomial for primitive $3^j$th roots. The order of $2$ modulo $3^j$ is $2\cdot3^{j-1}$, since $4-1$ has 3-adic valuation one and each cubing increases the valuation by one, while a power prime to three leaves it unchanged. Frobenius thus acts transitively on the roots. The algebra is a field and $h=2\cdot3^{j-1}$.
+
+Theorem~\ref{blockequivalence} realizes the modules over $\F_p$ in a star of finite flat groups over one fixed ring, with $\dim V$ one third of the logarithm to base $p$ of the order at each vertex. A rank is read by counting zero weights on one additional path. Thus the dimension probabilities are path readings. Linear readings also specify a vector and a covector on the module. For the undecidable question only existence of the module is needed.
+
+% fieldlaw13
+\section{Rank data and intersection probabilities}\label{sec:fieldlaw13}
+
+Three two-dimensional subspaces in a four-dimensional space meet in the same line, two at a time and all together. Dividing the dimensions by four gives consistent intersection probabilities. Give probability $1/4$ to each of the three outcomes in which just one event occurs, and $1/4$ to the outcome in which all occur. Add a fourth such subspace and the same prescription would give total mass at least $5/4$.
+
+Here this question arises for subspaces with a group law. Let $G$ be a finite commutative group scheme of $p$-power order over a field $l$ of characteristic $p$. For a finite family of subgroups $K_i$, $i\in I$, let $U_i=\OO(G/K_i)$ inside $\OO(G)$. Write $K_S=\sum_{i\in S}K_i$. For a real number $s>0$ ask for events $A_i$ on one probability space with
+\begin{equation}\label{raisepower13}
+  \Pr\Big(\bigcap_{i\in S}A_i\Big)
+   =w_s(S):=\left(\frac{\dim_l\bigcap_{i\in S}U_i}{|G|}\right)^s
+   = |K_S|^{-s}\qquad(S\subseteq I).
+\end{equation}
+The last equality follows by taking invariants. For integral $s$, taking tensor powers of the spaces gives precisely these normalized dimensions. We allow the probability space to depend on the family.
+
+\begin{theorem}\label{recoverfield13}
+Over $l=\F_{p^a}$, the exponents working for every family are exactly
+\[
+                         a,\,2a,\,3a,\,\ldots .
+\]
+Over an infinite $l$ no positive exponent works for every family. If we allow $l$ to vary but limit the family to $N$ subgroups, the sharp condition is $N\le p^s+1$.
+
+All three answers remain the same when the $K_i$ must be special kernels of maps from one marked finite flat model over $l[[\pi]]$ to other models of its generic fibre.
+\end{theorem}
+
+\begin{proof}
+\emph{A source of probabilities.}
+Let $q=p^a$. By classical Dieudonn\'e theory \cite[Theorem~2]{dieulaw13} the contravariant module $M(G)$ is exact in $G$ and has Witt length $\log_p|G|$. Hence its underlying set has size $|G|^a$. Draw an element uniformly. Let $A_i$ be the event that its restriction to $M(K_i)$ vanishes. Simultaneous vanishing is vanishing on $K_S$, since $\prod_{i\in S}K_i\to K_S$ is surjective as a map of flat sheaves. Restriction onto $M(K_S)$ is surjective. Thus we get \eqref{raisepower13} for $s=a$. Requiring the same vanishing on $b$ independent draws gives $s=ab$.
+
+\emph{Gaps in the range.}
+Take $G=\alpha_p^d$ and use as kernels all the lines of $\F_q^d$, each giving a copy of $\alpha_p$. Their sums have orders $p^{r(S)}$, where $r(S)$ is ordinary linear rank. Put $x=p^s$. By inclusion and exclusion, the probability that none occurs must be
+\begin{equation}\label{avoidall13}
+       \sum_{S\subseteq I}(-1)^{|S|}x^{-r(S)}
+                =\prod_{j=0}^{d-1}(1-q^j/x).
+\end{equation}
+For $x=q^b$ both sides count the fraction of injective linear maps $\F_q^d\to\F_q^b$. On the left exclude maps killing a line. On the right choose the images of the basis in order. Positivity agrees with the projective case of the critical theorem of Crapo and Rota, recalled by Oxley \cite[Theorem~6.1]{critical13}. Infinitely many $b$ prove the polynomial identity in $1/x$. If $q^b<x<q^{b+1}$ with $b\ge0$, take $d=b+2$. Just the last factor is negative.
+
+\emph{A bound independent of the field.}
+Let $x=p^s$. The mass at the outcome with exactly the successes $S$ is forced to be
+\begin{equation}\label{atomformula13}
+        c_s(S)=\sum_{J\subseteq I\setminus S}(-1)^{|J|}w_s(S\cup J).
+\end{equation}
+These masses sum to one and recover every prescribed intersection by summing over supersets. We prove nonnegativity by induction on $|I|\le x+1$, starting with the empty family. For $S\ne\varnothing$, divide by $w_s(S)$ and pass to $G/K_S$ with the remaining subgroups replaced by their images. This gives the mass at no successes in a smaller family.
+
+It remains to bound the total mass of the nonempty outcomes. A trivial subgroup makes the empty mass zero by cancellation. Otherwise fix one index $i$. Count first the outcomes containing $i$, then for each $j\ne i$ those containing $j$ but missing $i$. Since $|K_i+K_j|\le |K_i||K_j|$, this gives the upper bound
+\[
+ w_s(\{i\})+\sum_{j\ne i}\big(w_s(\{j\})-w_s(\{i,j\})\big)
+ \le u+(|I|-1)(1-u)/x\le1,\qquad u=w_s(\{i\}).
+\]
+Keep the penultimate expression. For $2\le N=|I|\le x+1$ nonzero
+subgroups, $u\le1/x$ gives
+\[
+           c_s(\varnothing)\ge(1-1/x)(1-(N-1)/x).
+\]
+Equality holds precisely for distinct order-$p$ subgroups in one
+subgroup of order $p^2$. Indeed, if $|K_j|>p$, take $i\ne j$.
+The $j$th summand loses at least $(1-1/x)(1/x-1/x^2)$.
+Coincident order-$p$ subgroups lose $(1-1/x)/x$.
+For distinct order-$p$ subgroups, any three generating order $p^3$
+give overcount at least $1/x^2-1/x^3$ by taking one as $i$ and
+counting successes at the other two but not at $i$.
+These exhaust the alternatives. Indeed, once two distinct
+order-$p$ subgroups have been chosen, an order-$p$ subgroup outside
+their sum would increase its order from $p^2$ to $p^3$.
+Conversely, inside one subgroup of order $p^2$ every distinct
+pair generates it. Any two successes then force all the others
+up to a null set, so there is no overcount.
+Thus $N$ distinct lines in a plane force union probability
+$N/x-(N-1)/x^2$, exceeding one for $N>x+1$.
+An infinite field supplies arbitrarily many lines.
+
+Finally any line used here is a special kernel. On $\alpha_p^d$ over $l[[\pi]]$, choose coordinates along that line and a complement. Multiply the first coordinate by $\pi$ and leave the rest alone. The map is an isomorphism generically, giving the required marking.
+\end{proof}
+
+\subsection{Observations on a finite group}
+
+The gaps in Theorem~\ref{recoverfield13} have a more precise explanation. Fix $l=\F_{p^a}$ and one $G$. There are only finitely many subgroup schemes, since they give ideals in a finite ring. Say that $s$ works for $G$ if \eqref{raisepower13} holds for their full list.
+
+For each simple subquotient $D$ up to isomorphism put
+\[
+  Q_D=|\End D|,\qquad b_D=\log_{|D|}Q_D,\qquad
+  m_D=\max\{r:D^r\text{ is a subquotient of }G\}.
+\]
+Here simplicity means that the only subgroups are zero and the whole group. A nonzero endomorphism of $D$ is invertible, so its endomorphism ring is a finite division ring.
+
+\begin{theorem}\label{singlelaw13}
+An exponent $s>0$ works for every finite family in $G$ if and only if for each $D$ one has
+\begin{equation}\label{stepslaw13}
+              s/b_D\ \text{is an integer}\qquad\text{or}\qquad s/b_D\ge m_D-1.
+\end{equation}
+In particular, among \emph{all} groups of order $p^n$ over $\F_{p^a}$, the exponents working uniformly are the positive multiples of $a$ together with all $s>0$ such that $s\ge a(n-1)$. Testing just $\alpha_p^n$ already forces this answer.
+\end{theorem}
+\begin{proof}
+If $s$ works for $G$, it works for every subquotient. Restrict the list to pass to a subgroup. To divide by $H$, condition on $A_H$, of probability $|H|^{-s}$, and take inverse images of the subgroups in the quotient. The conditional probabilities have exactly the required values.
+
+For $D^r$ the simple subgroups correspond to lines over $\End D$ in $\operatorname{Hom}(D,D^r)$. Indeed any simple subgroup projects isomorphically to some factor, and two maps onto the same simple subgroup differ by an automorphism. Row reduction over the division ring shows that lines of rank $j$ generate a copy of $D^j$. Formula~\eqref{avoidall13} with $x=|D|^s$ and $q=Q_D$ therefore gives
+\[
+                      \prod_{j=0}^{r-1}(1-Q_D^j |D|^{-s})
+\]
+for avoiding every simple subgroup. Apply this for $1\le r\le m_D$. If \eqref{stepslaw13} fails, the product first becomes negative at $r=\lfloor s/b_D\rfloor+2$.
+
+For sufficiency invert the equations
+\begin{equation}\label{containlaw13}
+                \sum_{L\supseteq H}\nu(L)=|H|^{-s}
+\end{equation}
+on the subgroup lattice, starting at $G$. These define signed masses of total one. We claim that
+\begin{equation}\label{localsocle13}
+ \nu(H)=|H|^{-s}
+   \prod_D\prod_{j=0}^{r_D(H)-1}(1-Q_D^j|D|^{-s}),
+\end{equation}
+where $\prod_D D^{r_D(H)}$ is the sum of the simple subgroups of $G/H$. For this description, successively add a simple subgroup outside the sum so far. Its intersection with that sum is zero. The procedure stops by order, and every simple subgroup projects only to factors of its own type.
+
+Among the $L$ containing $H$, the one equal to $H$ is characterized by avoiding every simple subgroup in $G/H$. Indeed a nonzero finite group here contains a minimal nonzero subgroup. Use inclusion and exclusion with \eqref{containlaw13}. Different types contribute independently to the order of a sum, and the calculation for $D^r$ gives each factor of \eqref{localsocle13}. By \eqref{stepslaw13} and $r_D(H)\le m_D$ all products are nonnegative. Draw $L$ with law $\nu$ and use the events $K_i\subseteq L$.
+
+Finally $Q_D\le |D|^a$ since $\End D$ acts faithfully on the nonzero Dieudonn\'e module, freely on each nonzero vector for the action of its units. Also $m_D\le n$. Hence $s\ge a(n-1)$ suffices. For $D=\alpha_p$ we have $Q_D=p^a$, since the primitive polynomials in $l[t]/(t^p)$ are precisely the scalar multiples of $t$. This proves sharpness by $G=D^n$, and Theorem~\ref{recoverfield13} supplies every multiple of $a$.
+\end{proof}
+
+Already at order $p^2$ the least exponent valid for all groups recovers $[l:\F_p]$. With the group fixed, the same measurement for $D^2$ recovers the order of the endomorphism ring of a simple object from the orders of sums of subgroups. In fact $a/b_D$ is an integer. It is the dimension of the Dieudonn\'e module of $D$ over the opposite endomorphism division ring.
+
+\subsection{A probabilistic representation without common coordinates}
+
+Consider $\alpha_2^2$ over $\F_2$. For its three lines the three invariant subalgebras in $\F_2[x,y]/(x^2,y^2)$ are spanned respectively by $1$ and one of $x,y,x+y$. These are the three subspaces at the start of this section. They admit a probability law, yet they cannot be spanned by subsets of one basis. Their sum has dimension three, whereas three coordinate planes with these intersections would span four dimensions. The obstruction persists in every positive integral tensor power. Indeed
+\[
+       U_1\cap(U_2+U_3)\ne (U_1\cap U_2)+(U_1\cap U_3).
+\]
+In the tensor powers use $x\otimes1\otimes\cdots\otimes1$ on the left and evaluate every factor after the first at the identity to exclude membership on the right.
+
+There is one particularly strong equality. The events in \eqref{raisepower13} are independent if and only if $|K_I|=\prod_i |K_i|$. Even the equality for the full intersection suffices, since the kernel of addition must then be trivial. For special kernels of a family of marked models, this equality lifts all the way to the integral lattices.
+
+Theorem~\ref{graphsigns} constructs the basis. The factorization \eqref{cubetensor} is what permits the lift.
+
+The example explains why existence of a joint law alone cannot replace the equality.
+
+\subsection{Subgroup lattices and joint probabilities}
+
+For a finite subgroup lattice the signed masses in \eqref{containlaw13} have a unique interpretation. Almost surely, success at $K$ implies success at every subgroup of $K$, and success at both $H$ and $K$ implies success at $H+K$. These assertions follow by equality of the prescribed probabilities, and finitely many null sets can be removed together. Thus there is a largest successful subgroup. Its law must be $\nu$. Independent draws at exponents $s,t$ give by intersection the law at $s+t$.
+
+Formula~\eqref{localsocle13} also determines support. For admissible $s$, a subgroup $H$ has positive mass precisely when
+\[
+                   r_D(H)\le \lceil s/b_D\rceil\qquad\text{for all }D .
+\]
+For nonintegral $s/b_D$ the inequality follows already from admissibility. For integral $s/b_D$ the next factor vanishes. In particular, above every cutoff $b_D(m_D-1)$, a pattern $S$ on any subfamily is possible exactly when
+\[
+                       K_i\subseteq K_S\ \Longrightarrow\ i\in S .
+\]
+Necessity follows by taking sums, and for sufficiency choose $H=K_S$.
+
+There is a fixed-group version over infinite fields as well. We include the details because they identify the obstruction to giving every basis vector a simultaneous interpretation.
+
+\begin{proposition}\label{infinitefield13}
+Over an infinite field $l$ of characteristic $p$ no positive exponent works for all finite families in $G$ if $\alpha_p^2$ is a subquotient of $G$. Otherwise the subgroup lattice is finite and the criterion \eqref{stepslaw13} holds with the factor for $\alpha_p$ omitted.
+\end{proposition}
+\begin{proof}
+A simple object $D$ is \'etale, the Cartier dual of an \'etale group, or $\alpha_p$. Indeed a disconnected group has a nontrivial \'etale component quotient. If $D$ and its dual are both connected, a nonzero cotangent functional on $\OO(D^D)$ at the identity, extended by zero on constants, gives a nonzero primitive element of $\OO(D)$. The last nonzero $p$th power in its sequence of iterates gives a nonzero map to $\alpha_p$. Simplicity and the absence of proper nonzero subgroups of $\alpha_p$ give the assertion. The latter fact follows from the coefficient of $t\otimes t^{j-1}$ in the coproduct of $t^j$ for $1<j<p$.
+
+For \'etale $D$ its endomorphisms act faithfully on a finite set of geometric points. Duality gives finiteness in the second case as well. In a finite length object the sum of simple subgroups splits as in Theorem~\ref{singlelaw13}. Thus unless $\alpha_p^2$ occurs in a subquotient, every subquotient has only finitely many simple subgroups. Induct on order. Every nonzero subgroup contains one of the finitely many simple subgroups, and the subgroups containing it correspond to subgroups of a smaller quotient. Formula~\eqref{localsocle13} now applies with the factor for a single $\alpha_p$ equal to $1-p^{-s}$. If $\alpha_p^2$ occurs, conditioning and the plane example of Theorem~\ref{recoverfield13} give the obstruction using finitely many lines.
+\end{proof}
+
+\subsection{Distributivity and common coordinates}
+
+Let $U$ be the largest subgroup of $G$ whose Cartier dual is connected. Sums preserve the property, since their duals embed in products of connected finite groups. Subgroups inherit it since their duals are quotients. Finite length therefore gives $U$.
+
+Theorem~\ref{flaglift13} identifies the subgroups of $U$ with the possible special kernels. Every finite list can use the same constant lift.
+
+For each such subgroup put $V_H=\OO(G/H)$.
+
+A finite distributive lattice of subspaces admits a common coordinate basis \cite[Prop.~A.3]{subspace13}. Here we must compare two different lattices. The map $H\mapsto V_H$ takes sums to intersections, but $V_{H\cap K}$ can strictly contain $V_H+V_K$. For example, on $\alpha_2^2$ the two axes give $1,x$ and $1,y$, missing $xy$.
+
+\begin{theorem}\label{unify13}
+The following conditions on $G$ are equivalent.
+\begin{enumerate}
+\item Every finite family of possible special kernels has the joint probabilities \eqref{raisepower13} for \emph{every} real $s>0$.
+\item No subquotient of $U$ is $D^2$ for a simple group scheme $D$.
+\item The subgroup lattice of $U$ is distributive.
+\item All the $V_H$, $H\subseteq U$, are spanned by subsets of one basis of $\OO(G)$.
+\item For some positive integer $r$, the subspaces $V_H^{\otimes r}$ are spanned by subsets of one basis of $\OO(G)^{\otimes r}$.
+\end{enumerate}
+
+The basis assertion has a stronger form. For \emph{any finite list} $K_i\subseteq U$, the $V_{K_i}$ have a common coordinate basis, in some or equivalently every positive tensor power, precisely when the $K_i$ generate a distributive lattice. No intersections need be listed. Equivalently the list admits a simultaneous lift from the constant source with all orders diagonal in one basis. One can even lift the generated lattice, with independently prescribed positive Hopf filtrations on its successive factors up to dilation.
+\end{theorem}
+
+\begin{proof}
+For $S\subseteq I$ put $Q_S=G/K_S$. An element of $M_S$ is a compatible tuple in the $Q_T$ for $T\supsetneq S$, with all natural projections respected. Equivalently, give the immediate successors and check agreement on each pairwise union. Put
+\[
+ B_S=\ker(Q_S\longrightarrow M_S),\qquad
+ D_S=\operatorname{coker}(Q_S\longrightarrow M_S).
+\]
+Thus $B_I=Q_I$. Lifts throughout are local for the faithfully flat topology. We prove
+\[
+ \text{distributive}\quad\Longleftrightarrow\quad
+ D_S=0\ \text{for all }S\quad\Longleftrightarrow\quad
+ \text{common coordinates}.
+\]
+
+\emph{Gluing.} For abelian groups the forward implication is the generalized Chinese remainder theorem \cite[Corollary~5]{maszczyk}. Indeed, to add a congruence modulo $H$ to a partial solution modulo the $H_j$, the discrepancy lies in
+$\bigcap_j(H+H_j)=H+\bigcap_j H_j$.
+Correct the solution by the second summand.
+
+Conversely build a compatible tuple from large sets downwards. Each new entry has a free choice up to translation by $B_S$. For a lower ideal $A$ of subsets, the tuples zero outside $A$ therefore form a subgroup $F_A$ of $G$ of order $\prod_{S\in A}|B_S|$. Here a full tuple is determined by its empty entry. Intersections preserve the subscripts, so the order formula gives $F_A+F_C=F_{A\cup C}$. These subgroups include $K_i$, by taking all sets missing $i$.
+
+In fact even without surjectivity
+\[
+                    |G|\le\prod_{S\subseteq I}|B_S|
+\]
+with equality precisely in this case. In any order placing supersets first, record the images of $G$ in successive prefixes. Each new kernel embeds in $B_S$. In case of equality all these maps are onto $B_S$, and induction from the top then extends every compatible prefix. To test $M_S$ take the strict supersets of $S$ first.
+
+\emph{A product basis.} Write $R(H)=\OO(H)^*=\OO(H^D)$ with convolution product. Suppose all lifts exist. In $R(G)$ take lifts of a basis of $R(B_S)$ from distributions on $F_{\{T:T\subseteq S\}}$. Indeed this subgroup maps onto $B_S$ by the same extension procedure. Choose the unit and elements of augmentation zero, keeping these properties on lifting. Products of one choice per $S$ form a basis.
+
+To see this, pass through the prefixes above. At each step the new group is an extension of the previous one by $B_S$. Except at the first step, $B_S$ embeds in $(K_S+K_i)/K_S$ for $i\notin S$, so $R(B_S)$ is local. By Cartier duality the new algebra is finite free over $R(B_S)$, with the old algebra as residue fibre. Any lifts of the preceding basis are therefore a module basis. The first step just uses $R(Q_I)$.
+
+Projection to $R(Q_{\{i\}})$ kills any product with a nonunit choice at an $S$ missing $i$. Exactly $\prod_{S\ni i}|B_S|=|Q_{\{i\}}|$ products remain, by assembling just the sets containing $i$. They form a basis by surjectivity. The dual basis thus works for all $V_{K_i}$.
+
+\emph{Lifting the basis.}
+In fact the entire distributive lattice lifts. On each $B_S$ for
+$S\ne I$ independently choose any positive Hopf filtration on functions
+(degree zero consists of constants). Equivalently take its dual
+decreasing filtration on $R(B_S)$, annihilating all degrees strictly
+below the index. Powers of the augmentation ideal give one choice
+by locality. Choose the product basis above adapted on each factor,
+with the unit in degree zero. Write $d_S$ for the filtration degree
+of the chosen factor and $h_S$ for its greatest possible value.
+A lower ideal $A$ of proper subsets prescribes the weight
+\begin{equation}\label{scale15}
+              w_A=\sum_{S\in A}c_S d_S,\qquad
+ c_T>2c_S h_S\quad(T\subsetneq S\subsetneq I),
+\end{equation}
+where the $c_S$ are positive integers chosen from larger sets down.
+
+Multiply each product vector by $\pi^{-w_A}$ over $l[[\pi]]$.
+This gives a Hopf order on the dual side. Here is the verification.
+For each $S$ the products indexed by subsets of $S$ form a basis on
+$F_{\downarrow S}$, by inclusion and order. Passage from this subgroup
+to $B_S$ discards exactly the products involving a nonunit at a strict
+subset. To multiply two factors at $S$, expand their product in that
+basis. Terms surviving on $B_S$ have at least the required weight by
+filtered multiplication. Any discarded term already pays for both
+inputs by \eqref{scale15} if $S\in A$, and otherwise there is nothing
+to pay. Repeating downwards puts all products in the order. The same
+argument in two tensor factors treats the coproduct, and in one the
+antipode. The counit kills every scaled nonunit.
+
+Dualize back. The target order in the dual basis has exponents $w_A$,
+so reduction from the constant source has kernel $F_A$. Indeed the
+unscaled coordinates are exactly the functions on $G/F_A$, by the
+projection argument above. These targets reverse sums and intersections
+into meets and joins. On the dual side the orders for $A,C$ generate
+the order for $A\cup C$, since every scaled factor occurs in one of
+them. The order for $A\cap C$ is a common lower bound and has the
+determinant of the meet by $w_A+w_C=w_{A\cup C}+w_{A\cap C}$
+and the opposite sides identity
+of Theorem~\ref{graphsigns}.
+
+Thus a uniform basis index gives independent degrees on the factors.
+Shared factors account exactly for dependence between subgroups.
+Conversely a simultaneous diagonal basis including the source reduces
+to common coordinates for the invariant spaces.
+
+\emph{Detecting a missing lift.} Take $S$ maximal with $D_S\ne0$. Pass to $Q_S$ and the remaining indices, so $S=\varnothing$. This just intersects the original spaces with $V_{K_S}$. Write $M=M_\varnothing$, $P=\operatorname{im}(G\to M)$ and $D=M/P$. The product basis still works on $M$, omitting the empty entry. In particular
+\[
+ \bigcap_i\ker\big(R(M)\to R(Q_{\{i\}})\big)
+                 \ \subseteq\ (\ker\varepsilon_{R(M)})^2 .
+\]
+Indeed each product killed everywhere must have at least two nonunit choices, since every index set used is nonempty.
+
+The dual of $D$ is connected. Subtract a common lift of the $Q_I$ coordinate, so that $D$ is a quotient of a subgroup of $\prod_i K_I/K_i$. Hence $D$ has a nonzero primitive function, by the cotangent argument above. Its pullback to $M$ kills the square of the augmentation ideal. By the inclusion it is a sum of functions from the individual quotients. This sum vanishes on $G$.
+
+In common coordinates any such relation is a sum of pairwise cancellations, by collecting the coefficients of each basis vector. Every pairwise cancellation holds on $M$ already, since the two spaces intersect in $\OO(Q_{\{i,j\}})$. This contradicts the nonzero primitive. Replacing $G,K_i$ by their $r$-fold products replaces each $D_S$ by $D_S^r$ and takes precisely the required tensor powers.
+
+\emph{The full lattice.} A failure of distributivity always gives a diamond. If $(X+Y)\cap Z$ exceeds $(X\cap Z)+(Y\cap Z)$, divide by the sum of the three pairwise intersections. By modularity the images are pairwise disjoint and $C=Z\cap(X+Y)$ in the quotient is nonzero. Its projections $X\cap(C+Y),Y\cap(C+X)$ are isomorphic copies of $C$. Together with $C$ they are the axes and diagonal in $C^2$. The preimages are lattice expressions in $X,Y,Z$. Taking a simple subgroup gives (2) $\Rightarrow$ (3), and the converse follows from the same diamond.
+
+Condition on success at the bottom of a diamond. For $x=|C|^s$ the three middle events have union of probability $3/x-2/x^2$, impossible for $1<x<2$. Conversely, in any finite distributive sublattice containing zero, the covers $H_i$ of $H$ are independent modulo $H$, by distributing intersection over their sum. Inversion as in \eqref{containlaw13} gives
+\begin{equation}\label{covermass13}
+                 \nu_s(H)=|H|^{-s}\prod_i(1-|H_i/H|^{-s}).
+\end{equation}
+Indeed one must avoid just the covers. All masses are positive, and a complement to $\sum_i V_{H_i}$ in $V_H$ has dimension $|G|\nu_1(H)$ by the common basis. The distributive full lattice is finite by the argument of Proposition~\ref{infinitefield13}. This proves the five equivalences.
+\end{proof}
+
+\emph{A quadratic test on the original list.}
+No closure assumption is needed. Start with $A_d=G$ for $d\ge0$,
+$A_{-1}=0$. For each $K_i$ simultaneously replace the steps by
+\[
+                     A'_d=(A_d\cap K_i)+A_{d-1}\qquad(d\ge0).
+\]
+With $\ell(H)=\log_p|H|$, the basis and lifting test is exactly
+\begin{equation}\label{quickrank15}
+ \sum_{d=0}^{|I|-1}(2d+1)\ell(G/A_d)
+       =\sum_{i,j\in I}\ell\big(G/(K_i+K_j)\big).
+\end{equation}
+Apply Theorem~\ref{merge15} to the flags entering $K_i$ at zero and $G$ at one.
+After $j$ updates all steps from $j$ on equal $G$.
+Thus quadratically many subgroup operations and order measurements
+suffice. This does not bound the cost of one such operation.
+
+\emph{The size of the obstruction.} Suppose $|I|\ge2$, all nonempty levels lift and all proper sublists generate distributive lattices. With $M,P,D$ as above the relations among the $V_{K_i}$ modulo pairwise cancellations form precisely
+\[
+                  \OO(Q_I)\otimes_l\operatorname{Hom}(D,\mathbb G_a).
+\]
+Indeed on $M$ the spaces have a common basis, so this relation space is the sum of the individual function spaces on $M$ restricted to functions vanishing on $P$. It contains the displayed space by the primitive argument and multiplication by common functions.
+
+Conversely let $f$ be such a sum vanishing on $P$. Write $N_i$ for the subgroup of $M$ supported on singleton coordinate $i$ alone. It maps onto $D$, since the other coordinates lift together. For $y\in M$ choose $u\in N_i$ with $y-u\in P$. If $v$ comes from $K_i$, translating by $u$ and by $v$ affects disjoint summands. Hence
+\[
+ f(y+v)-f(y)=f(y-u+v)-f(y-u)=0 .
+\]
+Thus $f$ descends to $Q_I\times D$. Indeed the two projections together are onto, using $P$ for the first and $N_i$ for the second, and their joint kernel is the image of $K_I$. Taking increments in two distinct $N_i$ gives the same zero mixed difference. Since each maps onto $D$ with zero common coordinate, this says precisely that $f$ is additive in $D$. These identities hold on points over every test algebra, with lifts taken faithfully flat locally.
+
+\subsection{Minimal failures of simultaneous splitting}\label{firstobs15}
+
+Work in $U$, with $Q_S=U/K_S$ and $D_S$ as in the proof of
+Theorem~\ref{unify13}. Put $m(U)=\max_E m_E(U)$ as in
+Theorem~\ref{singlelaw13}, or zero for $U=0$.
+For $k$ kernels indexed by $I$ set
+\[
+ L_t=\sum_{|T|=t}\bigcap_{i\notin T}K_i,\qquad
+ H_t=\bigcap_{|T|=t+1}K_T \qquad (0\le t\le k).
+\]
+
+For vector spaces Klyachko proved the dimension-plus-one bound
+and classified the indecomposable arrangements for which every proper
+subfamily splits \cite[Theorems~6.1.2 and~6.4.1]{kly}. In finite
+length the ambient filtration may fail to split. The exterior powers
+occur instead on the following subquotients.
+
+\begin{theorem}\label{layers15}
+If $m(U)\le1$ every list passes the basis test. Otherwise the largest
+minimal failure has $m(U)+1$ members. In fact if each deletion of
+one member passes, then
+\begin{equation}\label{witness15}
+ H_t/L_t\simeq D_S^{\binom{k-1}{t}}
+           \qquad (|S|=t-1,\ 1\le t\le k-1).
+\end{equation}
+On this quotient the entire arrangement has the exterior description
+\eqref{exterior15} below for $1\le t\le k-2$. The intervening quotients
+are coordinate. The same statements apply to distributivity of
+submodule lattices generated by lists in a finite length module,
+with composition length in place of log order.
+\end{theorem}
+
+For nonzero modules $m(U)+1$ is also the least $\omega\ge2$ in
+the $\omega$-distributivity law of
+Brodskii and Wisbauer \cite[Corollary~3.7]{brodskii:thick}.
+
+\begin{proof}
+With $U$ as ambient object the update in \eqref{quickrank15} gives
+$L_t\subseteq A_t\subseteq H_t$ by induction, separating sets that
+contain the last index from those that do not.
+For a distributive list all three agree, since a join-irreducible
+enters at the number of kernels missing it.
+
+Order $I$. Form the complex $C^r=\bigoplus_{|T|=r}Q_T$ with
+quotient maps carrying sign $[R:T]=(-1)^{j-1}$ when $R$ omits
+the $j$th member of $T$. Write $C(R)$ for the subcomplex supported
+on supersets of $R$. It is the complex of the remaining list modulo
+$K_R$, shifted by $|R|$, up to signs.
+
+A distributive list has no positive cohomology. Indeed quotienting
+by $C(\{e\})$ gives the deletion of $e$. Induct on the list size
+using the exact sequence in cohomology. In degree one the connecting
+map is onto by distributivity,
+\[
+ \bigcap_{i\ne e}K_i\longrightarrow
+                 \bigcap_{i\ne e}\frac{K_i+K_e}{K_e} .
+\]
+Under our deletion hypothesis, $C(R)/C(R\cup\{e\})$ for $e\notin R$
+is still a shifted distributive list. Thus at degree $t>|R|+1$
+the inclusion induces an isomorphism. Iterating gives
+\[
+ D_R\simeq H^t(C(R))\simeq H^t(C)\qquad (|R|=t-1).
+\]
+The first map sends a compatible tuple to its entries multiplied
+by $[R:T]$. 
+For a $t$-set $T$ write
+\[
+ N_T=\bigcap_{i\notin T}\frac{K_T+K_i}{K_T},\qquad
+ F_T=\operatorname{im}\Big(\bigcap_{i\notin T}K_i\longrightarrow Q_T\Big).
+\]
+Then $N_T$ is the group of cocycles supported on slot $T$.
+For $j\in T$ put $R=T\setminus\{j\}$. Projecting the compatible
+tuples over $R$ away from slot $T$, the other entries lift together
+by distributivity after deleting $j$. Thus this slot alone maps
+onto $D_R$. Its kernel is the image in $Q_T$ of
+$\bigcap_{i\notin T}(K_R+K_i)=K_R+\bigcap_{i\notin T}K_i$
+by the same deletion. In particular taking the cohomology class
+identifies $N_T/F_T$ with $D=H^t(C)$.
+
+Delete one index $e$, leaving $J$. Prescribe arbitrary entries in
+$N_T$ at all $t$-sets in $J$, with zero entries above them.
+Gluing downwards realizes them in $U$, necessarily in $H_t$ since
+each entry vanishes modulo $K_T+K_e$. Thus $H_t$ maps onto their
+product with kernel $H^J_{t-1}=L^J_{t-1}\subseteq L_t$,
+where superscript $J$ denotes deletion. Each summand of $L_t$
+supplies $F_T$ in its own slot alone, or zero for $e\in T$.
+This proves \eqref{witness15}.
+
+\emph{The simultaneous description.}
+For $1\le t\le k-2$ put $W=\ker(\Z^I\xrightarrow{\sum}\Z)$.
+In these coordinates, under one isomorphism,
+\begin{equation}\label{exterior15}
+ H_t/L_t\simeq\bigwedge^t W\otimes D,\qquad
+ \frac{(K_i\cap H_t)+L_t}{L_t}
+ \simeq\bigwedge^t(W\cap\{x_i=0\})\otimes D .
+\end{equation}
+Tensoring a free integral lattice with $D$ means taking copies
+of $D$ with integer matrices as maps. Indeed the slots of a lift
+satisfy $\sum_{T\supset R}[R:T]x_T=0$ in $D$, since this is the
+class of a coboundary from $Q_R$. These relations suffice. The slots
+avoiding any fixed $f$ are free by \eqref{witness15}, and every
+other slot is forced by removing $f$. This is the kernel of
+contraction by the sum map, as splitting off one coordinate shows.
+The induced $K_i$ just sets the slots containing $i$ to zero,
+since gluing after deletion of $f\ne i$ can keep every entry
+containing $i$ zero. Exterior duality gives the example below
+with $V=W^*=\Z^I/\Z(1,\ldots,1)$ and the coordinate classes,
+up to changing one sign.
+
+The intervening layers are coordinate since
+$H_{t-1}\subseteq H^J_{t-1}=L^J_{t-1}\subseteq L_t$ for a deletion
+$J$, with $H_{-1}=0$. Projection to all $Q_T$ with $|T|=t$ identifies
+$L_t/H_{t-1}$ with the product of the images of $\bigcap_{i\notin T}K_i$
+in $Q_T$. Each summand supplies just its own slot, and the induced
+$K_i$ occupies exactly the slots avoiding $i$. No splitting of the
+ambient filtration is asserted.
+
+For a minimal failing list choose $S$ with $D_S\ne0$.
+Then $t=|S|+1\le k-2$ since two compatible congruences always lift.
+For any simple factor
+$E$ of $D_S$ this gives $E^{\binom{k-1}{t}}$ as a subquotient, so
+$m(U)\ge\binom{k-1}{t}\ge k-1$.
+Conversely, when $m(U)\ge2$, lift the axes and their diagonal from a subquotient
+$E^{m(U)}$ by taking inverse images. The diagonal meets each axis
+trivially in the quotient but lies in their sum, whereas any proper
+sublist extends to a coordinate system.
+\end{proof}
+
+The binomial bound is sharp for every $1\le t\le k-2$. For the $k$ vectors
+$v_i$ take a basis of a $(k-1)$-space $V$ and its sum. Put $a=k-1-t$.
+In $\bigwedge^a V$ use the subspaces
+$v_i\wedge\bigwedge^{a-1}V$ as kernels in
+$\alpha_p^{\binom{k-1}{t}}$. Every deletion is coordinate.
+Here $Q_S$ corresponds to $\bigwedge^a(V/\langle v_i:i\in S\rangle)$.
+For $|S|=t-1$ the remaining $a+2$ directions in dimension $a+1$
+give hyperplanes with those normals by exterior multiplication.
+Thus the matching map has rank $a+1$ into $a+2$ lines and its
+cokernel is a line. Above this level every successor is zero.
+Below it every $N_{S\cup\{j\}}$ is zero, since no degree $a$
+monomial contains every member of a basis of size greater than $a$.
+
+In particular the uniform bound is $1+\log_p|G|$, attained in
+$\alpha_p^n$ for $n\ge2$. The same uniform bound controls
+diagonalization of given integral models
+by Theorem~\ref{flats15}.
+
+Here we have instead classified the lists for which such models exist.
+
+\emph{The quadratic statistic.}
+Under the same deletion hypothesis write $\lambda_t=\ell(D_S)$ for
+$|S|=t-1$. For $k\ge3$ the left side of \eqref{quickrank15} minus
+the right side is independent of the order and equals
+\begin{equation}\label{quickloss15}
+  2\sum_{t=1}^{k-2}\binom{k-3}{t-1}\lambda_t
+  \ \le\ \frac{2\lfloor(k-1)^2/4\rfloor}{(k-1)(k-2)}\,\ell(U).
+\end{equation}
+We may use $U$ in place of $G$, since $G/U$ contributes
+$k^2\ell(G/U)$ to both sides.
+
+Take $e$ last and put $J=I\setminus\{e\}$. Then
+$A_t=L^J_{t-1}+(L^J_t\cap K_e)$. Since $L^J_{t-1}\subseteq L_t$
+and $H_t\subseteq L^J_t$, the image of $A_t$ on $H_t/L_t$ is
+exactly the induced $K_e$. By deleting an index other than $e$ in
+\eqref{exterior15}, this is a coordinate summand. For $|S|=t-1$,
+\[
+ A_t/L_t\simeq D_S^{\binom{k-2}{t}},\qquad
+ H_t/A_t\simeq D_S^{\binom{k-2}{t-1}}.
+\]
+
+Now apply the quotient formula in the proof of
+Theorem~\ref{merge15}.
+
+Only the last update can contribute. Write $q:U\to U/K_e$ and
+use primes for the projected list on $J$. Half the loss is the sum
+of lengths of $A'_d/qL^J_d$. At $d=0$ this is the single slot
+$N_{\{e\}}/F_{\{e\}}\simeq H^1(C)$. For $d>0$ we have
+$qL^J_d=L'_d$, since each defining intersection omits another
+index and hence commutes with projection. Every deletion of the
+projected list is distributive, being an image of a distributive
+lattice containing $K_e$. Its matching defects are the original
+ones at sets containing $e$. Thus the formula for $A_t/L_t$ just
+proved, now on $k-1$ indices, gives in all relevant degrees
+\[
+         A'_d/qL^J_d\simeq H^{d+1}(C)^{\binom{k-3}{d}}
+                       \qquad(0\le d\le k-3).
+\]
+Higher steps agree by \eqref{witness15} and the two-congruence
+case. This proves \eqref{quickloss15}.
+Dividing by the multiplicity $\binom{k-1}t$
+gives $2t(k-1-t)/((k-1)(k-2))$. Maximizing this ratio proves the
+bound, attained by the middle exterior example.
+
+Only two runs are needed to read every $\lambda_t$.
+End them with distinct $e,f$, obtaining steps $A_t(e),A_t(f)$.
+Delete a third index. The two coordinate summands differ on
+$\binom{k-3}{t-1}$ slots each way. Hence the discrepancy is
+\[
+ \sum_{t=1}^{k-2}
+ \ell\big((A_t(e)+A_t(f))/(A_t(e)\cap A_t(f))\big),
+\]
+and the $t$th term is exactly $2\binom{k-3}{t-1}\lambda_t$.
+
+Without the deletion hypothesis the size of the discrepancy can depend
+on the order. In three dimensions use
+$P=\langle x,z\rangle$, $D=\langle x+y\rangle$,
+$Y=\langle y\rangle$, $X=\langle x\rangle$ in a basis $x,y,z$.
+The step dimensions for $P,D,Y,X$ are $0,0,2,3,3$, and for
+$D,Y,P,X$ they are $0,1,1,3,3$. Thus the losses are two and four.
+Even agreement of all final flags can conceal a failure.
+For four distinct lines in a plane the first two updates give
+$0,M,M$, the third gives $0,K_{\rm third},M,M$, and the fourth
+gives $0,0,M,M,M$ in every order. The loss is four.
+
+We now return to the original quotients of $G$.
+
+For three subgroups $X,Y,Z$ the hypotheses are automatic and
+\[
+                 D\simeq\frac{(X+Y)\cap Z}{(X\cap Z)+(Y\cap Z)}.
+\]
+Indeed match the first two entries, leaving a discrepancy in $((X+Z)\cap(Y+Z))/Z$ modulo the image of $X\cap Y$. Writing a representative as $x+z=y+z'$ sends it to $x-y$ in the displayed quotient, with exactly that kernel. In tensor power $r$ the dimension of the defect is $r|Q_I|^r\dim_l\operatorname{Hom}(D,\mathbb G_a)$.
+
+For arbitrary subgroups, work over an algebraic closure and intersect each subgroup with the part having connected dual. Distributivity of these intersections is the exact basis test. Indeed on the dual side each component is a translate of the identity component by its unique reduced point. This splits the group and its subgroups compatibly. Dualizing back gives a product with a diagonalizable group. In its character basis the invariant spaces split into blocks, each carrying a sublist of the restricted problem. The trivial character carries the whole list. Distributivity of the subspace lattice passes to blocks and descends to the original field, since sums and intersections commute with scalar extension. A finite distributive family then has a common basis \cite[Prop.~A.3]{subspace13}.
+
+The restriction to possible special kernels in the original test is essential. The character basis of $\mu_p^2$ is adapted to the invariants under every subgroup, although its subgroup lattice contains a diamond. Its only possible special kernel is trivial. Theorem~\ref{unify13} concerns simultaneous coordinates at degree zero. The independent degrees at integral level require the stronger equality of intersection probabilities.
+
+\subsection{Families of kernels}
+
+Suppose we can vary the exponent but cannot ask for more subgroups. Put $\rho(S)=\log_p|K_S|$. The following calculation applies to any nonnegative integer table $\rho$ vanishing at the empty set. It relates the coverage criterion of Chakrabarty and Huang \cite[Theorem~1.1]{cover13} to the finite random union model of Forsstr\"om, Gantert and Steif \cite[\S1]{poisson13}. In the latter model we take the union of the \emph{failures}.
+
+\begin{proposition}\label{switch13}
+If $p^{-s\rho(S)}$ gives joint probabilities for arbitrarily small $s>0$, it does so for every $s>0$. This happens precisely when there are finite sets $B_i$ with
+\[
+                \rho(S)=\Big|\bigcup_{i\in S}B_i\Big|.
+\]
+For any such table, the pattern requiring successes on $S$ and failures on $F$ has positive probability precisely when
+\[
+               \rho(S\cup\{i\})>\rho(S)\qquad (i\in F).
+\]
+Thus at most $1+|F|$ rank queries suffice, even if the sets $B_i$ are unknown.
+\end{proposition}
+\begin{proof}
+Write $q=p^{-s}$ and view the exact masses in \eqref{atomformula13} as polynomials $c_Z(q)$. For $Z\ne I$ they vanish at $1$ and are nonnegative along a sequence approaching $1$ from the left. Hence $a_{I\setminus Z}=-c_Z'(1)$ is a nonnegative integer. Differentiate the identities $\sum_{Z\supseteq S}c_Z(q)=q^{\rho(S)}$ and $\sum_Z c_Z(q)=1$ at $1$. Subtracting gives
+\[
+                 \rho(S)=\sum_{T:T\cap S\ne\varnothing}a_T.
+\]
+Take $a_T$ elements belonging to precisely the sets indexed by $T$. Conversely let each element survive independently with probability $q$, and declare success at $i$ if all elements of $B_i$ survive. We can retain exactly the union for $S$. This permits every required failure precisely under the displayed strict inequalities.
+\end{proof}
+
+For a list generating a distributive lattice after each deletion, even the ambiguity of
+this test is measured by the same defects. For $T\subsetneq I$
+the required multiplicity $a_{I\setminus T}$ is
+\[
+ \sum_{R\supseteq T}(-1)^{|R|-|T|}\ell(Q_R)
+   =\ell(F_T)+\sum_{t\ge|T|}(-1)^{t-|T|}\lambda_t,
+\]
+taking $\lambda_t=0$ outside $1\le t\le k-2$. Indeed use
+$Q_R=U/K_R$ and take the Euler characteristic of $C(T)$.
+The cohomology at the lowest degree $|T|$ is $N_T$, with $N_\varnothing=F_\varnothing$.
+All higher groups agree with those of $C$ by deletion.
+
+\emph{Exactly what a table permits.}
+Prescribe the ambient length and all labelled sum ranks.
+Write $b_T$ for the alternating sum above, including
+$b_I=\ell(Q_I)$, and put
+$g_s=\sum_{t\ge s}(-1)^{t-s}\lambda_t$.
+Thus $g_0=-g_1$ and $\lambda_t=g_t+g_{t+1}$.
+For lists distributive after each deletion, the possible nonnegative
+integral profiles $(\lambda_1,\ldots,\lambda_{k-2})$, allowing the
+group to vary, are precisely those satisfying
+\begin{equation}\label{profiles15}
+                        b_T\ge g_{|T|}\qquad(T\subseteq I).
+\end{equation}
+Indeed take $\lambda_t$ copies of each exterior example and
+$b_T-g_{|T|}$ ordinary slots of type $T$, where $K_i$ occupies a
+slot if $i\notin T$. Use copies of $\alpha_p$ throughout. Each
+exterior example exhausts its length on its one obstructed layer,
+so contributes no ordinary slots. All deletions are coordinate and
+inversion recovers the required ranks.
+
+Put $m_s=\min_{|T|=s} b_T$ for $1\le s\le k-2$. Whenever the table
+is realizable under the deletion hypothesis, all $g_s$ in this
+range can be raised simultaneously to $m_s$. This only increases
+the $\lambda_t$ and decreases $g_0$. Thus the maximum discrepancy
+in \eqref{quickrank15} is
+\[
+                    2\sum_{s=1}^{k-2}\binom{k-2}{s-1}m_s
+\]
+by \eqref{quickloss15} and Pascal's identity.
+
+If every power gives a law, all $b_T$ are nonnegative. A failure
+requires some $m_s\ge1$, costing at least $\binom ks\ge k$
+units of length. The maximum above is at most
+$2\lfloor k^2/4\rfloor\ell(U)/(k(k-1))$ for $k\ge3$,
+by comparing coefficients with $\sum b_T=\ell(U)$.
+Taking $b_T=[|T|=s]$ with $s=1$ or $s=\lfloor k/2\rfloor$
+attains the respective bounds. At $s=1$ the example consists
+of $k$ hyperplanes in dimension $k-1$ with normals a basis and
+their sum, enlarged by one common line.
+
+Now prescribe the intersection ranks as well.
+After any deletion the sum table already forces them, by ordinary
+inclusion and exclusion. The full intersection requires
+$\ell(F_\varnothing)=b_\varnothing$, hence $g_1=0$. Thus set
+$m_1=0$ in the maximum for a nonnegative table.
+For $k=3$ no failure remains. For $k\ge4$ the least ambient length
+of a failure is now $\binom k2$, attained at $b_T=[|T|=2]$.
+Indeed for $b_T=[|T|=s]$, $2\le s\le k-2$, take the direct sum
+of the exterior examples at $s-1,s$. Every deletion of $e$ even
+gives an isomorphism to the corresponding deletion of the coordinate
+family. The first block supplies the slots containing $e$ by adjoining
+it to the indices, the second those avoiding it.
+
+For the binary lines of \S\ref{sec:logiclaw13} this test is particularly simple. Remove repetitions. A coverage representation of a line gives it a singleton, and distinct lines have distinct singletons. Thus all powers work precisely for an independent list. In a minimally dependent list every proper sublist passes. This already gives obstructions of unbounded size.
+
+\subsection{Storage for separate queries}
+
+Over a finite field ask each reader for the restriction of a linear
+functional to $U_i^{\otimes r}$, using $\dim(U_i)^r$ field symbols.
+Write $E_r$ for minimum storage beyond the dimension of the joint
+answer, allowing adaptive readers and arbitrary encoding.
+If the $U_i$ have no common basis, put
+\[
+ h=\min\{\log_p|K_J|:(U_i)_{i\in J}\text{ has no common basis}\}.
+\]
+Then $E_r=\Theta(r^t(|G|/p^h)^r)$ for a computable $1\le t\le |I|-2$
+by \eqref{raisepower13} and Theorem~\ref{growrate}. The common line of constants
+keeps the original obstruction as a direct summand in every power.
+Indeed evaluation at the identity splits each $U_i$ into constants
+and the functions vanishing there. Taking the constant summand in
+all but one tensor position exhibits the original list as a summand.
+
+Suppose now every deletion generates a distributive lattice of kernels.
+Write $k=|I|$, $c=|Q_I|$. Choose a largest $S$ with $D_S\ne0$ in
+the gluing test for $G$, and set
+\[
+ a=k-2-|S|,\qquad u=\dim_l\operatorname{Hom}(D_S,\mathbb G_a).
+\]
+Then $h=\log_p|K_I|$ and $t=\lfloor(k-2)/a\rfloor$.
+If $a$ divides $k-2$, the leading coefficient is explicit:
+\[
+       E_r=\binom rt u^t c^r+O(r^{t-1}c^r).
+\]
+For $S=\varnothing$ the exact answer is $E_r=ru c^r$ at every power.
+
+Indeed in the polynomial $P$ of Theorem~\ref{mul18} for the $U_i$, degree zero
+has coefficient $c$. Intersect with $U_S=\OO(G/K_S)$ and drop the
+labels in $S$. A coordinate axis stays coordinate. Each exterior
+block of degree $j$ becomes the same exterior power on the remaining
+labels, or zero, by imposing the equations $x_i=0$ for $i\in S$.
+Thus the dimension of relations modulo pairwise relations in this
+list is $[z^a]P$, since first homology is degree $k-|S|-2$ in
+the complementary indexing of Theorem~\ref{mul18}. The calculation of the size
+of a missing lift above gives $[z^a]P=cu$. It applies because all
+higher levels lift and all proper sublists glue after passing to
+$G/K_S$. Larger sets give zero, so this is the first positive degree.
+
+In $P^r$ only terms using at most $t$ nonconstant factors survive
+truncation. A surviving degree $j$ counts exterior summands, each
+giving a fixed positive defect in the distributivity tests of
+Theorem~\ref{adaptive18}. These defects add on copies, and separate
+storage on the summands gives the matching upper order.
+When $at=k-2$ all leading summands are circuits, one extra cell
+each by the pairwise count in \S\ref{pairrule19}. All other noncoordinate
+summands have lower order, and none remain if $S=\varnothing$.
+
+\subsection{A sufficient family of kernel tests}
+
+\begin{theorem}\label{fourkernels13}
+Start with finitely many possible kernels and close them and $0$ under sums and intersections. Call the resulting lattice $\mathcal L$. Conditions (1), (3), (4) and (5) of Theorem~\ref{unify13} remain equivalent when restricted to $\mathcal L$. In (1) it suffices to test subfamilies of at most four members of $\mathcal L$ at one fixed $s>0$ with $|G|^s<4$.
+\end{theorem}
+\begin{proof}
+In the distributive case every expression is a sum of intersections of generators, so the lattice is finite. Apply \eqref{covermass13} and the finite-list assertion of Theorem~\ref{unify13}. Otherwise take the bottom and three middle terms of the diamond constructed in that proof. Since $|C|^2\le|G|$, the conditional union exceeds one. Even for an infinite generated lattice the three middle terms already preclude common coordinates in any tensor power.
+\end{proof}
+
+\subsection{The criterion on the original family}
+
+A list closed under intersections may be much shorter than the lattice it generates. In this case there is no need to construct the lattice.
+
+\begin{theorem}\label{meet13}
+Let $(K_i)$ be a finite list of possible special kernels closed under pairwise intersections. The following conditions are equivalent.
+\begin{enumerate}
+\item The table of this list admits joint probabilities for arbitrarily small positive exponents.
+\item The lattice generated by these subgroups and $0$ is distributive.
+\item The invariant spaces of the list are coordinate in one basis.
+\item Their tensor powers are coordinate in one basis for some common positive integer exponent.
+\end{enumerate}
+Equivalently, for all subsets $A,B$ of the list one has
+\begin{equation}\label{crossmeet13}
+       K_A\cap K_B=\sum_{i\in A,\,j\in B}(K_i\cap K_j).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{scalar13}
+For each distinct listed subgroup $H$ put
+\[
+ D_H=\sum_{\substack{J\ \mathrm{listed}\\J\subsetneq H}}J,
+ \qquad d_H=\log_p|H/D_H|.
+\]
+Then $\rho(I)\le\sum_H d_H$, with equality precisely under the conditions of Theorem~\ref{meet13}. Given the inclusion order, at most $2|I|+1$ sum ranks suffice to test all of them.
+\end{corollary}
+\begin{proof}[Proof of Theorem~\ref{meet13} and Corollary~\ref{scalar13}]
+For a lower ideal $A$ of the list put $L_A=\sum_{H\in A}H$.
+Adding $H$ in inclusion order increases the rank by at most $d_H$.
+In the distributive case it gives exactly $d_H$ since all intersections
+with earlier members occur among the predecessors. Conversely equality
+of totals gives $\log_p|L_A|=\sum_{H\in A}d_H$ for every $A$, by
+starting there. The subgroup order formula now forces
+$L_A\cap L_B=L_{A\cap B}$. Thus the sums form a distributive lattice
+and \eqref{crossmeet13} holds. Conversely that identity makes the sums
+closed under intersection and distributes intersection over sums.
+The rank count uses two queries per $H$ and one for the total.
+
+Theorem~\ref{unify13} gives the basis assertions. Equality gives a law
+at every exponent by Proposition~\ref{switch13}, assigning $d_H$
+elements to precisely the kernels containing $H$. To prove necessity
+we find the sharp threshold for \emph{one} experiment.
+
+Put $n=\log_p|G|$ and $x=p^s>1$. For $n\ge2$ split $n+1=a+b+c$
+as evenly as possible. A law at $s$ forces equality for every such list
+of ambient rank $n$ precisely in the range
+\begin{equation}\label{balanced15}
+                      (x^a-1)(x^b-1)(x^c-1)<x-1 .
+\end{equation}
+For $n\le1$ equality is automatic.
+
+Indeed choose a minimal lower ideal with positive rank loss $\delta$.
+It has at least three maximal members. For one this follows from the
+definition of $d_H$, and for two from the order formula applied to
+them and their listed intersection. Condition on success at all
+nonmaximal members. On the maxima, with increments $h_i=d_{H_i}$,
+the law is independent with probabilities $x^{-h_i}$ on every proper
+sublist, while the full intersection is multiplied by $x^\delta$.
+Hence $\delta\le\min h_i$ and $\sum h_i\le n+\delta$.
+Dividing the mass of failure on exactly $J$ by $x^{-\sum h_i}$ gives
+\[
+                  \prod_{i\in J}(x^{h_i}-1)+(-1)^{|J|}(x^\delta-1).
+\]
+Take any three failures. The product divided by $x^\delta-1$
+can only increase if we decrease $\delta$ and the largest of the
+three exponents together until $\delta=1$, since
+$(x^{j-1}-1)/(x^j-1)$ increases in $j$. Enlarge to total $n+1$
+and balance, using concavity of $\log(x^t-1)$. This contradicts
+\eqref{balanced15}, which holds near one. In particular it holds
+for $1/x>1-1/n^2$, since the balanced ratio is at most
+$abc(x-1)^2x^{n-2}<3(n+1)^3/(27(n^2-1)^2)\le1$.
+
+For sharpness start with three different lines in a plane in $\alpha_p^n$.
+Give them disjoint additional coordinate spaces of dimensions
+$a-1,b-1,c-1$ and include zero. The loss is one. In the displayed
+mass formula only three failures can give a negative value, proving
+the converse.
+\end{proof}
+
+Thus the boundary has $x-1\sim3\sqrt3\,n^{-3/2}$, by substituting
+$x=1+u n^{-3/2}$ for fixed $u>0$ into the increasing ratio.
+For an antichain with only zero intersections the equality is just
+independence. After the rank test, one specified pattern still takes
+at most $1+|F|$ further rank queries to test for positivity.
+Its actual mass can be much harder to calculate.
+
+\subsection{The four-observation obstruction}
+
+Take $G=\alpha_2^3$ over $\F_2$ with coordinates $x,y,z$. Let $J$ be the $z$-axis and take the three planes through it defined by $x=0$, $y=0$, $x+y=0$. Together with $0,J,G$ they form a nondistributive lattice. Every triple other than the three planes lies in a distributive sublattice. For the planes themselves, $\rho$ takes the successive values $0,2,3,3$ according to the number of planes. These are the union sizes of the three pairs of a three-element set. Hence every triple passes at every exponent.
+
+Nevertheless the invariant spaces of the three planes are spanned respectively by $1$ and one of $x,y,x+y$. Their pairwise intersections consist of constants. Modulo constants the three lines are dependent. They cannot be coordinate, even after taking tensor powers, by Theorem~\ref{unify13}. The three planes $x=0$, $y=0$, $z=0$ have exactly the same table and do have a common basis.
+
+Add the observation $J$. For $q=2^{-s}$ the mass of success at $J$ and failure at all three planes must be
+\[
+                    q-3q^2+2q^3=q(1-q)(1-2q).
+\]
+It is negative for $0<s<1$. Thus four tests are necessary in Theorem~\ref{fourkernels13}, and the intersection hypothesis is essential for the probability criterion in Theorem~\ref{meet13}. The strict bound $|G|^s<4$ in Theorem~\ref{fourkernels13} is sharp as well. In $\alpha_2^2$ at $s=1$ the law exists on the entire subgroup lattice by Theorem~\ref{recoverfield13}, although the three lines violate distributivity.
+
+\subsection{Counting under the rank equality}
+
+\begin{proposition}\label{easycount13}
+Even for coordinate kernels in $\alpha_2^N$ passing Corollary~\ref{scalar13}, one positive probability at exponent one suffices to recover the number of accepting inputs of a given Boolean circuit by polynomial-time construction and decoding. For each fixed $0<\epsilon<1$, estimating the negative binary logarithm of such a probability within $N^{1-\epsilon}$ is $\mathrm{NP}$-hard. Only kernels of rank at most two in the underlying vector space are needed.
+\end{proposition}
+\begin{proof}
+For a simple graph take zero, the coordinate axes and the coordinate planes on its edges. This list is closed under intersection. Only the axes contribute to the rank sum, one each. At exponent one the successful axes form a uniform subset. Require failure on every edge plane and leave the axes unspecified. The probability is the number of independent sets divided by the number of subsets. It is always positive.
+
+Start with a graph on $n\ge1$ vertices. Replace each vertex by $b$ nonadjacent copies and each edge by all edges between the two groups. With $N=nb$ and $B=2^b-1$, the probability becomes
+\[
+              P=2^{-N}\sum_{j=0}^n i_j B^j ,
+\]
+where $i_j$ counts the independent sets of size $j$ in the original graph. Each used group permits $B$ nonempty choices. For $b=n+1$, all $i_j<B$, so read them as digits of the integer $2^NP$.
+
+To count accepting computations, make one clique for each wire, gate and output requirement of a binary circuit. Its vertices list the permitted assignments on that part, with both choices for a free wire. Join inconsistent choices across cliques. An independent set meeting every clique gives a consistent accepting computation, uniquely determined by its input. Thus the coefficient at the number of cliques is the required count.
+
+Finally if $\alpha$ is the independence number then
+\[
+             \alpha(b-1)\le N+\log_2 P\le \alpha b+n .
+\]
+Choose $b$ polynomial in $n$ so large that $n+(nb)^{1-\epsilon}<b/2$. Rounding after division by $b$ recovers $\alpha$, and hence decides whether the circuit accepts any input.
+\end{proof}
+
+% joint13

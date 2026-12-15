@@ -1,0 +1,229 @@
+\newcommand{\pr}{\mathbb P}
+\newcommand{\trace}{\operatorname{Tr}}
+
+\noindent
+Over $\F_2$ there are $31$ ways to restrict a code of length five to a
+hyperplane, up to choice of coordinates on the hyperplane. A two-dimensional
+maximum rank distance code which is not Gabidulin can become Gabidulin on
+at most one of them. If it did so on two, their intersection would already
+have dimension three. On that intersection the code and its Frobenius
+conjugate together need at least three rows. These same rows then suffice
+on the sum, which is the whole space.
+
+Zullo \cite[\S6]{zullo-mrd} asks whether random puncturing preserves
+inequivalence to a Gabidulin code with high probability.
+We give the exact worst case. Write $E=\F_{q^m}$, and take
+$m\ge N\ge n$. A code $C\subseteq E^N$ of dimension $k$ over $E$
+has \emph{maximum rank distance} (MRD) if the coordinates of each
+nonzero word span an $\F_q$-space of dimension at least $N-k+1$.
+For $\gcd(s,m)=1$, a \emph{Gabidulin code of step $s$} has generator
+rows $g,g^{[s]},\ldots,g^{[(k-1)s]}$, where $[i]$ raises each entry
+to the $q^i$ power and the entries of $g$ are independent over $\F_q$.
+Step one gives ordinary Gabidulin codes. We use the usual semilinear
+rank isometries \cite[Lemma 2.10]{fph}. Scalar multiplication, a field
+automorphism and a base-field change of coordinates all preserve the
+family at each fixed step.
+
+\begin{theorem}
+Let $2\le k\le n-2$. Suppose $C$ is MRD and is not Gabidulin of step $s$.
+Choose $A$ uniformly among the full column rank matrices in $\F_q^{N\times n}$.
+Then
+\[
+ \pr\{ CA\ \text{is Gabidulin of step }s\}
+ \le \frac{q^{N-n}-1}{q^N-1}<q^{-n}.
+\]
+For $n<N$ equality in the first bound holds precisely when
+$C+C^{[s]}$ has dimension $k+2$ and contains a word of rank one.
+The bound is attained for step one over $\F_{q^{2N}}$.
+\end{theorem}
+
+Thus for fixed $q,k,n$ the worst probability tends to $q^{-n}$ as $N$ grows.
+The answer to the high probability question in this regime is negative.
+For growing $n$ the probability goes to zero uniformly. At $n=k+1$ every
+puncturing is Gabidulin \cite[Theorem 5.1]{fph}.
+
+\section{Why two exceptional hyperplanes force an exceptional sum}
+
+Regard a word as a linear form on $\F_q^N$ with values in $E$.
+Puncturing is restriction to the column space $V$ of $A$,
+a uniform $n$-space since each has the same number of ordered bases.
+On any $V$ of dimension at least $k$ the restriction stays MRD
+of dimension $k$. Indeed each nonzero word has kernel of dimension at most $k-1$,
+and this remains true on restriction.
+
+Put $D=C+C^{[s]}$ and $r(V)=\dim_E(D|_V)$. We have
+\begin{equation}\label{gp:sub}
+ r(V+W)+r(V\cap W)\le r(V)+r(W).
+\end{equation}
+This is the projection argument in the proof of Theorem~\ref{merge15}.
+If $B$ generates $D$ and $V_E$ denotes extension of scalars, then
+$r(V)=\dim_E BV_E$. The difference between the two sides is exactly
+the dimension of
+\[
+                (BV_E\cap BW_E)/B(V\cap W)_E .
+\]
+Here extension of scalars commutes with intersection.
+
+On every space of dimension at least $k+1$ we have $r(V)\ge k+1$.
+Otherwise $C|_V$ equals its $[s]$-conjugate, since restriction in a
+base-field basis commutes with conjugation. Uniqueness of reduced row echelon form
+then gives a basis over the fixed field $\F_q$, contradicting the rank bound of two.
+Call $V$ \emph{exceptional} if $r(V)=k+1$.
+By the criterion of Horlemann-Trautmann and Marshall
+\cite[Theorem 4.8]{fph}, this is equivalent to $C|_V$ being Gabidulin
+of step $s$. In particular the whole space is not exceptional.
+
+\begin{lemma}\label{gp:one}
+In a nonexceptional $(n+1)$-space at most one hyperplane is exceptional.
+Each exceptional space $V$ lies in a largest exceptional space $F(V)$.
+\end{lemma}
+\begin{proof}
+Two distinct hyperplanes intersect in dimension $n-1\ge k+1$.
+If both are exceptional, \eqref{gp:sub} makes their sum exceptional.
+For the second assertion take
+$F(V)=\{x\in\F_q^N:Bx\in BV_E\}$. Its image spans exactly
+$BV_E$. Any exceptional extension of $V$ has the same image span
+by equality of dimensions, so is contained in $F(V)$.
+\end{proof}
+
+\begin{proof}[Proof of the bound]
+Suppose $n<N$. Write $g,b$ for the numbers of exceptional and other
+$n$-spaces, respectively. Count flags $V<U$ with $\dim V=n$ and $\dim U=n+1$.
+Each exceptional $V$ has at least
+\[
+                 \frac{q^N-q^{N-1}}{q^{n+1}-q^n}
+\]
+nonexceptional extensions $U$. Indeed append any vector outside the
+proper space $F(V)$, counting each resulting $U$ once per vector of $U\setminus V$.
+
+In each such $U$, Lemma~\ref{gp:one} leaves exactly
+$(q^{n+1}-1)/(q-1)-1$ other hyperplanes, all nonexceptional.
+Each of these occurs in at most $(q^N-q^n)/(q^{n+1}-q^n)$ extensions.
+Hence
+\[
+ g\,(q^N-q^{N-1})\bigg(\frac{q^{n+1}-1}{q-1}-1\bigg)
+                 \le b\,(q^N-q^n).
+\]
+Cancelling gives $g/(g+b)\le(q^{N-n}-1)/(q^N-1)$.
+When $n=N$ the assertion is immediate.
+
+Equality for $n<N$ forces $g>0$ and $\dim F(V)=N-1$ for each exceptional
+$V$. Conversely, if an exceptional hyperplane $H$ exists, its $n$-spaces are all
+exceptional. No other $n$-space can be exceptional since its intersection with
+$H$ has dimension $n-1$ and \eqref{gp:sub} would give $r(\F_q^N)\le k+1$.
+The proportion inside $H$ is
+\[
+                \prod_{i=0}^{n-1}\frac{q^{N-1}-q^i}{q^N-q^i}
+                  =\frac{q^{N-n}-1}{q^N-1}.
+\]
+Restriction to $H$ drops the dimension of $D$ by at most one,
+with a drop exactly when $D$ contains a nonzero multiple of a base-field
+form defining $H$. These multiples, as $H$ varies, are precisely the rank-one words.
+\end{proof}
+
+\section{Adding a trace}\label{loc:puncturing23-3}
+
+Let $L=\F_{q^N}\subset E=\F_{q^{2N}}$ and choose $t\in E\setminus L$.
+Identify $\F_q^N$ with $L$, and set
+\[
+             e_j(x)=x^{q^j},\qquad T(x)=\trace_{L/\F_q}(x).
+\]
+The $e_j$ for $0\le j<N$ are independent over $E$, by the polynomial
+root bound, and $T=\sum_{j=0}^{N-1}e_j$. Take
+\[
+             C=\langle e_0,\ldots,e_{k-2},\,e_{k-1}+tT\rangle_E .
+\]
+On any $k$ independent inputs the evaluation determinant is affine in $t$
+over $L$. Its constant term is nonzero, since a nonzero combination of
+$e_0,\ldots,e_{k-1}$ has at most $q^{k-1}$ roots and its roots form a
+base-field subspace. Thus the determinant never vanishes, proving that
+$C$ is MRD.
+
+The conjugate $C^{[1]}$ supplies $e_{k-1}$, so $C+C^{[1]}$ contains
+$T$, and then $e_k$. It is exactly
+$\langle e_0,\ldots,e_k,T\rangle_E$, of dimension $k+2$ since $N\ge k+2$.
+The hyperplane $\ker T$ therefore gives equality. The same construction
+works for any step coprime to $2N$ on replacing $e_j$ by $e_{js}$.
+The constant determinant is then nonzero by \cite[Theorem 2.8]{fph}.
+
+\subsection{Allowing the step to vary}
+A code outside all generalized Gabidulin families has probability at
+most $\varphi(m)q^{-n}$ of entering any of them, by summing over steps.
+Even for this interpretation the fixed-$n$ answer remains negative.
+For $N\ge2k+1$ the step-one construction just given starts outside
+\emph{every} family.
+
+Indeed, work modulo $N$ on the subscripts of the $e_j$. For a unit
+$s$ modulo $2N$, the two intervals $I=\{0,\ldots,k-1\}$ and $I+s$
+miss some common index, so $T$ is independent of the rows indexed by their
+union. Project away $T$. The projection is injective on each code,
+and the projected intersection has dimension at most $|I\cap(I+s)|$.
+This is at most $k-2$ except for $s\equiv\pm1\bmod N$.
+In these two cases order the intervals so that one starts a position
+later. Its last position is outside the earlier interval. A common word
+therefore has coefficient zero on the later last row, hence coefficient
+zero on $T$. The earlier last row must then also have coefficient zero,
+since both twists are nonzero. This removes one of the $k-1$ positions
+in the overlap. Thus $\dim_E(C\cap C^{[s]})\le k-2$ for every step.
+
+For a different direction, Csajb\'ok and Siciliano \cite{gpc} construct
+puncturings of generalized twisted Gabidulin codes inequivalent to all
+generalized Gabidulin codes. Here a single trace hyperplane forces a
+positive limiting probability of equivalence.
+
+\section{Which puncturing probabilities can persist?}\label{gp:limits}
+
+For fixed $q,k,n$ let $N$ grow and allow both $m$ and the code to vary.
+The upper bound tends to $q^{-n}$. Could the probability tend to
+$\tfrac12 q^{-n}$, for instance over $\F_2$? There is a gap below the
+maximum.
+
+\begin{theorem}
+For the ordinary Gabidulin family the possible limiting probabilities are
+exactly
+\[
+                       0,\ q^{-n},\ q^{-2n},\ q^{-3n},\ldots .
+\]
+Every positive limit is attained with $m=2N$.
+\end{theorem}
+\begin{proof}
+Every $(k+1)$-space $W$ is exceptional, because its rank is between
+$k+1$ and its dimension. It therefore determines a unique maximal
+exceptional space $F(W)$ by the same construction as in Lemma~\ref{gp:one}.
+Distinct maximal spaces intersect in dimension at most $k$.
+
+Expose the columns of $A$ in order, and let $W$ be the span of the first
+$k+1$. The puncturing is exceptional exactly when the remaining columns
+stay in $F(W)$. Conditional on $W$, with $f=\dim F(W)$, this has probability
+zero if $f<n$, and otherwise
+\[
+         \prod_{i=k+1}^{n-1}\frac{q^f-q^i}{q^N-q^i}
+                       \le q^{-(N-f)(n-k-1)} .
+\]
+Let $F_*$ be a largest maximal space by dimension and let $c$ be
+its codimension. This estimate gives $q^{-c(n-k-1)}$ as an upper bound
+on the total probability. For $F(W)\ne F_*$ we have $f\le k+c$, since
+$\dim(F(W)\cap F_*)\le k$. Consequently, for fixed $c$ the other spaces
+together contribute at most $q^{-(N-k-c)(n-k-1)}$. The contribution from
+$F_*$ itself is
+\[
+       \pr\{\operatorname{im}A\subseteq F_*\}
+          =\prod_{i=0}^{n-1}\frac{q^{N-c}-q^i}{q^N-q^i}
+          \longrightarrow q^{-cn}.
+\]
+Any positive limit thus forces $c$ bounded, and passing to a constant
+subsequence gives the asserted list.
+
+To realize it, replace $T$ in \S\ref{loc:puncturing23-3} by any base-field linear map $L\to L$
+of rank $c$, where $1\le c\le(N-k)/2$. The determinant argument still
+proves the MRD property. The space $D$ now has generators
+\[
+                    e_0,\ldots,e_{k-1},\ T,\ e_k+t^q T^{[1]} .
+\]
+On $\ker T$ the first $k$ and the last are independent by the root bound,
+since $N-c\ge k+1$. The row $T$ vanishes there and is nonzero on every
+strict enlargement. Thus $\ker T$ is maximal exceptional and the code itself
+is not Gabidulin. Every other maximal space has dimension at most $k+c\le N-c$.
+Taking $c$ fixed realizes $q^{-cn}$. Taking $c=\lfloor(N-k)/2\rfloor$
+realizes zero.
+\end{proof}

@@ -1,0 +1,7 @@
+F_2: 120 seeded samples, recovered multilinear evaluation in every case
+F_3: 120 seeded samples, recovered multilinear evaluation in every case
+F_5: 120 seeded samples, recovered multilinear evaluation in every case
+F_7: 120 seeded samples, recovered multilinear evaluation in every case
+All 1024 simple graphs on 5 labels, 32 selections each: signed sum equals independence indicator
+2 vertices: the promised values agree on all graphs of at most 2 edges
+3 vertices: the promised values agree on all graphs of at most 3 edges

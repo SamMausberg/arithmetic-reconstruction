@@ -1,0 +1,5 @@
+I: substitution pivots and covering costs, q <= 25 and d <= 34, 232 additional cases
+IV: checked H(t^2)=H(t)^2 on 129 scalar-compatible expansions
+VI: 3200 cyclic group and number-of-points tests
+VIII: 168 character comparisons, 7 plane stabilizers, no fixed points
+XIII-XIV: 20 sums of cyclotomic contacts

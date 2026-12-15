@@ -1,0 +1,8 @@
+6.3 2 ranks 64 8 index 256 first multiplicities 16 8
+6.3 3 ranks 729 27 index 3645 first multiplicities 54 27
+6.3 5 ranks 15625 125 index 156250 first multiplicities 250 125
+6.3 7 ranks 117649 343 index 1764735 first multiplicities 686 343
+6.3 11 ranks 1771561 1331 index 44289025 first multiplicities 2662 1331
+6.3 13 ranks 4826809 2197 index 144804270 first multiplicities 4394 2197
+earlier 16-weight example t 6561 ideal rows equal, weights and index [([100, 100, 113, 113, 114, 114, 115, 117], 5813046), ([100, 100, 113, 113, 114, 114, 116, 116], 5813046)]
+earlier 16-weight example s 6561 ideal rows equal, weights and index [([100, 100, 113, 113, 114, 114, 115, 117], 5813046), ([100, 100, 113, 113, 114, 114, 116, 116], 5813046)]

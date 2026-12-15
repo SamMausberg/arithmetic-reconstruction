@@ -1,0 +1,748 @@
+\newcommand{\db}{d_{\rm b}}
+\newcommand{\Ham}{d_{\rm H}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\EX}{\mathrm{EXP}}
+\newcommand{\NE}{\mathrm{NEXP}}
+\newcommand{\PS}{\mathrm{PSPACE}}
+\newcommand{\PP}{\mathrm{P/poly}}
+\newcommand{\SAT}{\text{\rm SAT}}
+
+\noindent
+Suppose that for each pair of addresses $i,j$ we may choose a
+pair $(a,b)$ in a prescribed relation $R_{ij}$. A solution by two
+independent players is a pair of functions $a=f(i)$, $b=g(j)$.
+This restriction can be imposed by a distance. Store the pairs
+$(i,a)$ and $(j,b)$ in separate registers. If one address changes
+and at most one register may change, the other register is fixed.
+Connectivity along each fibre forces the two functions.
+We realize this distance as the rank distance between optimal bases.
+
+\section{Rank distance and dependence on the addresses}
+
+A question is a binary string $b$. It specifies which disjoint
+transpositions of a fixed ambient basis to apply to the second
+of two lists of binary subspaces. Each list separately admits a
+common coordinate basis. The cost of an unordered basis for
+the combined list is the sum, over its members $K$, of
+\[
+       \min_{J\text{ spanned by a subset of the basis}}
+       \big(\dim K+\dim J-2\dim(K\cap J)\big).
+\]
+An answer is a basis of minimum cost. In the budget problem
+an answer may be any basis of cost at most the supplied $B$.
+The two definitions agree in our constructions. For column matrices $F,G$
+the distance is $\db(F,G)=\min_P\rk(F-GP)$ over permutation
+matrices $P$. A \emph{section} chooses one answer $F_b$ for each
+question. It is \emph{stable} if
+\[
+                        \db(F_b,F_{b'})\le \Ham(b,b')
+\]
+for Hamming distance $\Ham$. It suffices to check cube edges.
+All matrices, lists and switches are explicit even when we
+do not list the questions.
+
+\begin{theorem}\label{fifteen}
+From a formula with three literals per clause we can construct
+such lists and switches. The same holds for a formula specified
+by a circuit giving the three signed variable addresses at a
+clause address. The construction takes polynomial time in the
+description supplied.
+\begin{enumerate}
+\item Every question has the same known optimum cost and exactly
+fifteen answers. At any question we can list them all in polynomial
+time in the description. The fifteen-point metric is always the
+same. Even across questions the diameter is at most two.
+\item At every edge each answer has exactly three neighbours at
+distance one over the other endpoint. The direction of the
+rank-one change can be specified from the switched bit alone.
+\item Stable sections are in bijection with satisfying assignments.
+To read any variable requires just one value of the section.
+To compute one value of the section requires at most three
+variable readings and polynomial additional time.
+\item Deleting any one label leaves the same isomorphism type
+of labelled configuration at all settings.
+\end{enumerate}
+\end{theorem}
+
+We count a basis once, even when several repairs attain its cost.
+The table of all answers admits a short description independently
+of satisfiability. In particular the set of answers changes by
+at most one in Hausdorff distance on each edge. Any selection
+whatsoever has Lipschitz constant at most two. The optimum
+constant is exactly one or two.
+
+\subsection{The two-register identity}\label{selection:registers}
+
+Write the question as $(i,j)$, with two nonempty binary address
+blocks. Let $R_{ij}$ be nonempty sets of pairs $(a,b)$ of
+colours. Use the following distance on all occurrences of answers,
+retaining the two addresses:
+\begin{equation}\label{F15:price}
+ d\big((i,a;j,b),(i',a';j',b')\big)
+   =\mathbf1_{\{(i,a)\ne(i',a')\}}+
+    \mathbf1_{\{(j,b)\ne(j',b')\}} .
+\end{equation}
+Theorem~\ref{metric} realizes this distance exactly by
+$\db$, whenever the acceptance test $(a,b)\in R_{ij}$ has the
+following form. Each side may compute arbitrary local circuit
+bits on its own address and colour. The joint test is a disjoint
+union of events, each a conjunction of prescribed bits or
+equalities of bits. Disjointness is required only on actual
+local evaluations. All explicit tables have this form. We will
+give polynomial descriptions for the long tables we use.
+
+\begin{proposition}\label{section}
+There is a bijection
+\[
+ \{\text{stable sections}\}\ \longleftrightarrow\
+   \{(f,g):\ (f(i),g(j))\in R_{ij}\text{ for all }i,j\}.
+\]
+For $k$ registers the corresponding bijection uses one section
+query to read an individual function and at most $k$ function
+queries for one section value, with polynomial additional work.
+\end{proposition}
+\begin{proof}
+Changing a bit in $i$ forces the first summand of
+\eqref{F15:price} to be one. The second must vanish. Since the
+cube on $i$ is connected, the second colour depends just on $j$.
+Interchange the roles. Conversely two such functions give a
+section whose distances on edges are one. To read either
+function fix the other address arbitrarily. For several registers
+hold one address fixed and vary the others, one bit at a time.
+\end{proof}
+
+Dependence restrictions are familiar from dependency quantified
+Boolean formulas. Compare the two-address colouring test of
+Chen, Huang, Lu and Tan \cite[eqs.~(2)--(4)]{chen}.
+Here there is no syntactic restriction on the algorithm choosing
+a basis. It may see all the bits and all the lists.
+
+\subsection{Monodromy on a square}
+
+Suppose $R_{ij}$ specifies $b=\pi_{ij}(a)$ for permutations
+of a fixed palette. Every edge has a unique continuation from
+each answer. Around the rectangle
+$(0,0),(i,0),(i,j),(0,j),(0,0)$ the first colour undergoes
+\begin{equation}\label{loop}
+                  \pi_{0j}^{-1}\pi_{ij}\pi_{i0}^{-1}\pi_{00}.
+\end{equation}
+Here a side of the rectangle can be any path changing only
+one address. A starting colour extends to a stable section
+exactly when all these permutations fix it. Indeed set
+$g(j)=\pi_{0j}(a)$ and $f(i)=\pi_{i0}^{-1}\pi_{00}(a)$.
+The remaining equations are precisely the fixed-point tests.
+This gives a polynomial algorithm on explicit tables.
+
+\begin{figure}[htb]\centering
+\input{figures/loop17}
+\caption{A transposition at $11$ and the identity at the other
+three addresses. One trip around the square interchanges the
+two answers over $00$. The two lifts concatenate to an eight-cycle.}
+
+\label{fig:loop}
+\end{figure}
+
+Taking every permutation on the two coordinate axes to be the
+identity allows arbitrary permutations in \eqref{loop} at the
+remaining pairs. Two loops can act by $(12)$ and $(23)$ on three
+colours. Each has a fixed point, but their actions do not commute
+and there is no common fixed point. In Figure~\ref{fig:loop}
+even a single square fails. One may realize the loop by linear
+interpolation along edges of the graphs, obtaining an ordinary
+covering of graphs. There is no assertion about continuous
+paths in the discrete set of binary subspaces.
+
+\section{Two complementary tables on five colours}\label{templates}
+
+Take five colours on each side, partitioned into $A$ of size
+two and $D$ of size three. Our tables come from just one relation
+$G$ by independently permuting the rows and columns \emph{at each
+address pair}. A colour itself is chosen once at its address.
+Put
+\[
+          G=(A\times D)\cup(D\times A)\cup\{(z,z):z\in D\}.
+\]
+Every row and column has degree three. In the complementary
+relation $H$ the degrees are two. Their bipartite graphs are
+drawn as matrices in Figure~\ref{fig:tables}.
+This local freedom to permute is also present in correspondence
+homomorphisms \cite[\S1]{feder}. Our question graph for the two
+functions is complete bipartite.
+
+\begin{figure}[htb]\centering
+\input{figures/palettes17}
+\caption{One table and its complement. Each dot is an answer.
+The outlined rectangles can impose no restriction on a binary
+variable and a three-way choice on the left, or two binary
+variables on the right. A different choice of rows and columns
+can exclude one pair.}
+\label{fig:tables}
+\end{figure}
+
+At degree $d$ there are $5d$ answers and, over an adjacent
+question, exactly $d$ possible continuations of each one.
+Indeed, the colour at the unchanged address must stay fixed.
+All the metrics at individual questions agree by
+\eqref{F15:price}. This gives the numbers in Theorem~\ref{fifteen}.
+
+\begin{lemma}\label{pins}
+For either relation there is a fixed square array of tables
+with the all-zero pair of functions as its unique solution.
+Adjoining these rows and columns allows any nonempty lists of
+size at most $d$ at the other addresses, without multiplicity.
+\end{lemma}
+\begin{proof}
+Designate one colour as zero. At each pair of an $s$ by $s$
+array, choose independent uniform row and column permutations
+conditioned on allowing $(0,0)$. If just one colour changes, the
+probability of exclusion is $(5-d)/4$. If both change, it is
+$\epsilon=3(5-d)/16$, since deleting the selected row and
+column removes $2(5-d)$ of the $5(5-d)$ missing pairs.
+Thus $\epsilon$ works as a lower bound in both cases.
+Changing $h$ of the $2s$ colours touches at least $hs/2$ pairs.
+The expected number of surviving alternatives is at most
+\[
+      \sum_{h=1}^{2s}\binom{2s}{h}4^h(1-\epsilon)^{hs/2}
+       =\big(1+4(1-\epsilon)^{s/2}\big)^{2s}-1 .
+\]
+This tends to zero. Fix the first successful array by finite
+search with $s\ge5$. Against a pinned zero, any set of $d$
+colours is possible. Intersect such sets to leave just the
+desired list, excluding one unwanted colour at a time.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fifteen}]
+Give each Boolean variable six left copies with lists $\{0,1\}$.
+One right address for the variable, also binary, forces all
+six equal to it by forbidding the swapped matching on each pair
+of active lists. Give each clause a right address with three
+colours, here denoted $1,2,3$. Its colour must be the index
+of the \emph{first} true literal.
+
+There are six ways to violate this last instruction. For each
+$1\le r\le k\le3$ forbid choosing $k$ when literal $r$ is
+false if $r=k$, or true if $r<k$. Use the left copy indexed
+by $(r,k)$ of the variable in literal $r$. This specifies one
+forbidden pair of active colours on that edge. Even a repeated
+variable creates no collision. In particular all choices
+of auxiliary colours are forced by a satisfying assignment,
+and an unsatisfied clause leaves no choice.
+Figure~\ref{fig:clause} shows the six tests.
+
+\begin{figure}[htb]\centering
+\input{figures/clause17}
+\caption{The exclusions for a clause with three literals.
+At a filled dot the indicated truth value forbids the column.
+For $(0,1,1)$, grey rows apply. The first and third columns
+are excluded. Each dot has its own variable copy, so no edge
+has to forbid two pairs.}
+\label{fig:clause}
+\end{figure}
+
+Here are all the required restrictions of $G$, writing
+$D=\{1,2,3\}$. The rows $A$ against columns $D$ give every pair.
+Rows $1,2$ against columns $A\cup\{1\}$ give every pair
+except $(2,1)$. Rows $1,2$ against columns $1,2$ force equality.
+Permute to place these submatrices on the active lists.
+A copy with no test on an edge uses the first restriction,
+shortened as necessary. Use Lemma~\ref{pins} to
+enforce the lists. Pad the address sets to powers of two with
+singleton lists. Extra padded variables of the formula, if
+any, must also be fixed. They are distinct from unused variables
+of the given formula, whose free choices we retain.
+
+It remains to give the local circuits and events in the succinct
+case. Encode the address type and copy index in a constant number
+of leading bits. The right circuit knows the clause and its signs,
+or the variable at a binary address. For any fixed pair of types
+and left copy index, at most one address comparison determines
+the edge rule. This compares the left variable name to the
+right variable name or to the name at the specified literal.
+Partition the comparison into equality and the position of the
+first differing bit, with its orientation. Each case is a
+conjunction of bit tests. Split further by the constant many
+local types, signs as needed, list types and proposed colours.
+Use a fixed relabelling for each restriction. Keep the cases
+in which the colours are allowed. Pinned and padding addresses
+need only the type and list data, with the constant pinned
+indices included in the type. Unused binary encodings of colours
+are never allowed. This is a polynomial disjoint list of events.
+
+Apply Theorem~\ref{metric} and Proposition~\ref{section}.
+For a variable value, read any one of its copies at a question
+with arbitrary opposite address. Conversely at most two variable
+values determine a clause colour and one determines a variable
+copy. Test the first two clause literals. If both are false, the
+third must be true. The same rule works for repeated literals.
+Then evaluate the two circuits and write out the basis.
+\end{proof}
+
+\section{Complexity of simultaneous selection}
+
+We use polynomial-time many-one reductions. A \emph{succinct}
+formula has variable and clause sets indexed by all words of
+two specified lengths. The circuit has explicit input and
+output pins and returns three signed variable names per clause. Repetition permits shorter clauses. In the
+explicit version the description contains the full formula.
+
+\begin{theorem}\label{cost}
+Deciding whether a stable section exists at a given budget is
+$\NP$-complete with all questions listed and $\NE$-complete
+with just the switches given. Hardness in both cases holds with
+all four properties of Theorem~\ref{fifteen}, even with an
+algorithm supplied for listing the answers. Counting stable
+sections in the explicit budget problem is $\#\mathrm P$-complete
+under parsimonious reductions.
+\end{theorem}
+\begin{proof}
+A table of bases can be checked by comparing across each edge.
+A basis can be tested at the budget in polynomial time without
+guessing a repair (\S\ref{testbasis}). To test rank distance at
+most one, try all possible nonzero differences of a column from
+each basis. For each difference $w$, compare the multisets of
+columns modulo $\langle w\rangle$. A match gives a permutation for which
+all differences lie on that line. Every successful permutation
+of positive cost gives one of the tried $w$. Also test equality.
+With sorted bases this verification counts the table just once.
+The table has polynomial size when questions are listed and
+at most singly exponential size otherwise. On the promised
+instances the budget equals the optimum.
+
+For explicit formulas, padding the two sets of addresses to
+powers of two increases each by less than a factor of two.
+There are polynomially many questions. Now use the bijection of
+Theorem~\ref{fifteen} and the usual parsimonious circuit encoding
+of Boolean verification. For each gate include clauses for its
+equivalence to the prescribed operation. Extra gate bits are
+then unique.
+
+For succinct hardness we recall the tableau argument to make
+clear which bits can be read. Compare the truth-table version
+of succinct satisfiability in \cite[Theorem~2.2]{tour}.
+A computation of time $T=2^{p(n)}$ with a fixed tape alphabet
+can be represented on a rectangular grid of side lengths
+$O(T)$ after increasing $p$ if necessary. Mark the head and
+state in the symbol at its cell. Give each time step a fixed
+number of choice bits. Given these bits and the current row,
+the next symbol at each cell is a fixed function of that cell
+and its two neighbours. An illegal choice enters a rejecting
+state. Include end markers beyond the reachable region, and
+arrange that the machine returns its result to a designated
+cell and then waits. This uses at most a constant multiple of
+the original time.
+
+Use fixed Boolean circuits for these updates and clauses for
+each gate equivalence. Fix the first row by unit clauses and
+require the accepting result. A clause address consists of a
+time, a tape position and a bounded local index, with separate
+types for initial, final and boundary conditions. The three
+variable addresses require only arithmetic on $O(p(n))$ bits
+and a lookup in the original input. Unused variable slots are
+set to zero by their own clauses. Pad the clause set by
+tautologies. This gives a polynomial-size, polynomial-time
+constructible addressing circuit, and satisfiability is
+equivalent to acceptance. Apply Theorem~\ref{fifteen}.
+\end{proof}
+
+Even without a supplied budget, the succinct \emph{optimum}
+problem is in $\NE$. One may enumerate all bases and repairs
+at each question in deterministic singly exponential time to
+compute its optimum before checking the guessed table.
+We make no analogous membership assertion for general explicit
+instances with unknown optima.
+
+\begin{corollary}\label{unique}
+For every language in $\EX$ there is a polynomial-time construction
+on input $x$ giving a family as in Theorem~\ref{fifteen} with
+a \emph{unique} stable section. From the value of that section
+at one specified question one can decide whether $x$ belongs to
+the language in polynomial additional time.
+\end{corollary}
+\begin{proof}
+Use the deterministic tableau, with no choice bits and no
+requirement on the last result. Every symbol, gate and padding
+bit is fixed, success or failure. Read the output variable.
+\end{proof}
+
+Thus even a promise of unique global solvability cannot give
+a uniform polynomial-time evaluation algorithm. The deterministic
+time hierarchy gives $\mathrm P\ne\EX$. This conclusion does
+not charge for printing a long answer. It concerns one polynomial-size
+basis. There is also a version with a single family at each
+input length. Lay out the deterministic tableaux for all inputs
+of that length side by side, using the input as an additional
+address field. The circuit initializes each tableau from that
+field. The query for $x$ reads the result in its tableau.
+
+\subsection{Restrictions to proper faces}
+
+Fixing a single bit may remove the whole obstruction. For $n=2^s$ with $s\ge1$ take the clauses
+\[
+    x_0,\qquad x_r\Rightarrow x_{r+1}\ (0\le r<n-1),
+    \qquad \neg x_{n-1}.
+\]
+Repeat literals to fill a clause, using three copies of the
+same literal at each endpoint. These $n+1$ clauses are jointly
+impossible. Omitting any one leaves a solution, constant for an
+endpoint omission and with one change at an omitted implication.
+
+\begin{proposition}\label{faces}
+There are families of description size polynomial in $s$ as in
+Theorem~\ref{fifteen} with no stable section, although every
+proper face has one. Every set of fewer than $2^s+1$ individual
+questions also admits a stable choice.
+\end{proposition}
+\begin{proof}
+Put the two endpoint clauses at antipodal right addresses.
+Put the left copies indexed by $(1,1)$ of their variables at
+antipodal left addresses. This needs only a bounded number of
+address interchanges in the local circuits. A face fixing a
+right bit omits an endpoint clause. On a face fixing a left
+bit one of the two specified copies is absent. Violate just
+that endpoint clause and give it selector colour one. The only
+test that can forbid this choice is on the missing copy.
+All remaining colours can be chosen as in the construction.
+The functions on the remaining addresses give stability by
+\eqref{F15:price}. Finally fewer than $n+1$ questions miss at
+least one essential clause address. Omit that clause and
+restrict its satisfying functions to the given questions.
+\end{proof}
+
+There is a corresponding lower bound if one query reveals one
+whole relation $R_{ij}$. Replace any one essential clause by a
+tautology, changing entries only at that right address. On the
+original input an algorithm correct with probability at least
+$2/3$ on all these tables must visit each essential address
+with probability at least $1/3$. Couple its random choices on
+the two inputs. Until it visits that address the transcripts
+coincide. Thus the expected number of queries is at least
+$(n+1)/3$. This concerns access to the tables. A circuit or
+a subspace list exposes additional information.
+
+\subsection{Certificates of failure and changes of representation}
+
+There are two different questions about short proofs. For
+explicit questions the existence of polynomially bounded
+certificates, verifiable in polynomial time, of \emph{nonexistence}
+for all the promised instances is equivalent to
+$\NP=\mathrm{coNP}$. Pull back such certificates along
+Theorem~\ref{fifteen} for one direction and use membership
+of the budget language for the other.
+
+For the succinct problem neither side has such certificates,
+even on the constructed inputs. Otherwise $\NE\subseteq\NP$
+or $\mathrm{coNEXP}\subseteq\NP$. The second inclusion would
+also give $\mathrm{coNP}\subseteq\NP$, hence the first inclusion
+by complementation. Both contradict the nondeterministic time
+hierarchy. This argument allows \emph{any} one fixed polynomial-time
+checker, including a future one. It places no bound on the length
+of proofs that a proposed checker needs on an individual input.
+
+A different issue is the size of a circuit evaluating a section.
+Allow one circuit per instance with the whole question as input.
+The output is the basis in a fixed binary encoding.
+
+\begin{theorem}\label{circuits}
+The following statements are equivalent.
+\begin{enumerate}
+\item $\NE\subseteq\PP$.
+\item A single polynomial bounds the size of some stable section
+circuit on every solvable succinct budget instance.
+\item Such a bound holds just for the fifteen-answer instances
+constructed in Theorem~\ref{fifteen}.
+\end{enumerate}
+In item 2 the circuits can even be chosen by input length,
+taking the instance as an additional input.
+\end{theorem}
+\begin{proof}
+The exponential verifier for the full table in Theorem~\ref{cost}
+can use a witness of length a fixed power of two at each instance
+length, writing the table in canonical order and requiring zero
+padding. Apply the easy witness equivalence of Williams
+\cite[Definitions~3.1--3.3 and Theorem~3.1]{will} with
+$\mathcal C=\PP$, including its oblivious version.
+A circuit gives any indexed witness bit. Copy it polynomially
+many times and compute indices to obtain one basis.
+This gives 2 from 1, and 2 implies 3.
+
+Conversely, start with any exponential-time verifier with
+an exponentially long witness. Use the tableau construction with
+the witness in a separate part of the initial tape left free.
+Encode a permitted varying length by additional bits and pad
+the unused part with zeros. On a yes input the section in 3
+gives a circuit for every addressed witness bit, by the single
+query in Theorem~\ref{fifteen}. Hardwire the length of that
+witness when necessary. Composition has polynomial size.
+This works for every good verifier in the cited theorem,
+which now gives 1.
+\end{proof}
+
+\begin{corollary}\label{tension}
+If $\mathrm P=\NP$, there is no polynomial bound in item 3.
+\end{corollary}
+\begin{proof}
+Guess a polynomial-size section circuit. Failure has a short
+witness, a question or an edge, by the checks in
+Theorem~\ref{cost}. Under $\mathrm P=\NP$ the guesses and the
+universal check together are decidable in polynomial time.
+A polynomial bound in 3 would put $\NE$ in $\mathrm P$.
+\end{proof}
+
+This gives a caution about the direction of an implication. A proof that
+stable sections require large circuits would be consistent with
+$\mathrm P=\NP$. A polynomial bound for them all would
+\emph{separate} the classes. Finding one improving
+move in \S\ref{warm} in polynomial time on all inputs with
+the stated guarantee would equate them.
+
+These statements are invariant under uniform polynomial-time
+changes of representation with polynomial-time access to the
+claimed answer, by composition. For the circuit statements one
+can instead use polynomial-size access circuits. A compressed
+string from which the answer takes exponential time to extract
+has a different guarantee. Without a cost for encoding or decoding,
+even the bit being decided can be placed in the input.
+
+\subsection{Circuit lower bounds for a unique stable section}
+
+The conditional lower bound in Corollary~\ref{tension} can be made
+quantitative. We can even fix the family in advance and
+guarantee its unique solvability. Throughout, size measures
+an ordinary Boolean circuit with bounded fan-in, including the
+cost of writing its outputs.
+
+\begin{theorem}\label{dichotomy}
+On input $1^n$ one can construct in polynomial time an instance $A_n$ of
+the fifteen-answer problem with $\Theta(n)$ switches,
+description length polynomial in $n$ and a unique stable
+section. Let $s(n)$ be the minimum circuit size for that section.
+\begin{enumerate}
+\item If $\mathrm P=\NP$, then for some $\epsilon>0$,
+$s(n)\ge 2^{\epsilon n}$ for infinitely many $n$.
+\item Even a deterministic quasipolynomial-time algorithm for the promised
+one-direction search of \S\ref{warm} implies
+$s(n)\ge 2^{n^\epsilon}$ infinitely often for some $\epsilon>0$.
+\end{enumerate}
+Consequently polynomial-size section circuits just for this
+one sequence would rule out every such search algorithm.
+\end{theorem}
+\begin{proof}
+By the deterministic time hierarchy choose a language decidable
+in time $2^n$ but outside time $2^{\lceil n/2\rceil}$
+\cite{hierarchy}. Use the last construction of
+Corollary~\ref{unique}, with one deterministic computation for
+each $n$-bit input. A fixed polynomial slowdown for the tableau
+still leaves time and space at most $2^{O(n)}$. The time,
+position and input fields use $O(n)$ bits and the input field
+alone needs $n$. All disjoint switches correspond to address
+bits. Given $x$ of length $n$, one designated query reads the
+result bit for $x$.
+
+Here is a way to decide that bit \emph{without} being given
+the circuit. For a bound $s$ written in unary ask
+\[
+   \exists C,\quad |C|\le s,\qquad
+   \forall u,\quad C\text{ passes the local test at }u.
+\]
+The index $u$ specifies a question or an edge. Use the checks
+of Theorem~\ref{cost}. Also ask the same question with the
+desired result bit constrained to be one. As soon as the first
+answer is yes the second is correct, by uniqueness. Double $s$
+starting at one. No advice about $s(n)$ is needed.
+
+Under $\mathrm P=\NP$ both tests are polynomial-time in $n+s$.
+Indeed testing for a failing index is in $\NP$, then the
+outer circuit guess is another $\NP$ test. Thus the total time
+is at most $(n+s(n)+2)^c$ for a fixed $c$. If $s(n)<2^{\epsilon n}$
+eventually, with $\epsilon$ sufficiently small, this contradicts
+the choice of language.
+
+For the second assertion, a promised search algorithm with a
+quasipolynomial bound on solvable inputs decides circuit
+satisfiability in quasipolynomial time. Build the instance of \S\ref{warm}, run up to the bound and verify the proposed
+move. Failure to return a valid move in time certifies a no
+instance. Use this decision algorithm first on the circuit
+for a failing index. The resulting deterministic computation,
+with the candidate $C$ left as input, can itself be written
+as a circuit in time polynomial in its time bound. Use the
+decision algorithm again on its negation, with the output
+condition if needed, to make the outer guess. Two such
+uses and the doubling search take time at most
+$2^{(\log_2(n+s(n)+2))^c}$ after increasing $c$. Take $\epsilon<1/c$ to get the contradiction.
+\end{proof}
+
+There is no restriction here on how the section circuits are
+designed. For a different description language, count its length
+together with a circuit for accessing one answer. Hardwiring the
+description and composing with the access circuit gives the
+same lower bound. In the first assertion the scale in the
+number of switches is sharp up to a constant in the exponent,
+by writing the whole table.
+
+The proof uses two standard simulations and a hierarchy theorem.
+What the construction supplies is the fixed, locally enumerable
+family to which they apply. An unconditional lower bound on
+$s(n)$ alone would not decide $\mathrm P$ versus $\NP$.
+
+\section{Two continuations per edge}\label{F15:small}
+
+Here we are given the relations in \eqref{F15:price} or a circuit
+to evaluate them. A subspace presentation need not exhibit its
+two registers. We first give the bound in the model where they
+are known, and then explain how to read them from distances.
+
+\begin{theorem}\label{palette}
+Suppose each row and column of each relation contains at most
+two allowed entries. Existence of a stable section is decidable
+in polynomial time on explicit tables and in polynomial space
+on circuit tables of fixed palette size. For $H$ with arbitrary
+local row and column permutations the circuit version is
+$\mathrm{PSPACE}$-complete. Hardness holds already for relations
+specified by the disjoint events of \S\ref{selection:registers}.
+\end{theorem}
+\begin{proof}
+Guess the answer at one fixed question $(i_0,j_0)$ and check
+it. Against $j_0$ every first address now has at most two
+values, and similarly against $i_0$ on the other side.
+Keep the guessed entries fixed. Empty lists reject the guess.
+One Boolean variable per address suffices. Each forbidden
+pair gives a clause of size at most two.
+
+For a circuit array the implication graph can be searched in
+polynomial space. Each vertex has a polynomial-length name.
+A path need never exceed the number of vertices. Recursively
+test possible midpoints, trying them in sequence and halving
+the length bound. Contradiction means that some literal and
+its negation reach each other. Otherwise a reverse topological
+order of the strongly connected components gives a consistent
+assignment, taking the first of each complementary pair as true.
+
+For hardness require a Boolean value at each vertex of a directed
+graph, true at the source, false at the target, with
+$x_u\Rightarrow x_v$ on each arc. A solution is equivalent to
+nonreachability. On a graph given by a circuit for adjacency,
+this is $\PS$-hard by taking the configurations of a halting
+polynomial-space decider and making its rejecting configurations
+lead to a common target. Use a clause slot for every ordered pair,
+putting a tautology on nonedges. Use repeated literals for the
+source and target. This gives a succinct two-literal formula.
+
+Repeat Theorem~\ref{fifteen} with three copies per variable and a
+binary first-true choice. In $H$, take $A$ against $A$ to allow
+all pairs, rows $1,2$ against columns $2,3$ to exclude a single
+pair, and rows $a,1$ against columns $a,2$ for a matching,
+where $a\in A$. Apply Lemma~\ref{pins} at $d=2$.
+\end{proof}
+
+\subsection{Reconstruction of the addresses}
+
+Suppose we are given only the lists of answers over the explicit
+cube and the promise of \eqref{F15:price} for some partition into
+two nonempty blocks. Even this partition can be found when
+testing existence. Join two distinct bit positions $s,t$ if
+there is a pair of answers at distance one over $0$ and
+$e_s+e_t$. Such an edge cannot cross the hidden partition.
+If a stable section exists, varying within one block leaves
+the opposite register unchanged, so every within-block edge
+is present. Reject unless the graph is two nonempty cliques.
+Then they give the original partition up to exchange. For
+$G,H$ the graph always has this form by full projection.
+
+For fixed $i$, answers over distinct $j$ have equal first
+colour exactly when their distance is one. Mark an occurrence
+unusable if at some other $j$ it has no such neighbour.
+Do the same on the opposite side. Among the remaining
+occurrences at the same $(i,j)$, first colours agree exactly
+when there is a common neighbour over any other $j'$, using
+the \emph{original} lists. The relevant colours were present
+there before removal. We recover both sets of colour names
+up to independent permutations at the addresses. Each stable
+section survives and each recovered solution still works in
+the original lists.
+
+In particular suppose only that each answer has at most two
+continuations across every edge. A surviving first colour
+appears at a neighbouring question over the same first
+address. Its occurrence there has at most two partners at
+the original question. This bounds row size by two, and
+likewise for columns. Theorem~\ref{palette} now applies.
+
+\subsection{Counting consistent selections}
+
+The same metric recovery works for $G$ since its rows and
+columns are nonempty. Let $N$ be the \emph{sum} of the numbers
+of addresses in the two blocks. Assuming the bounded-width counting bound stated in
+\cite[Theorem~1]{cr:ethc}, Theorem~\ref{fifteen}'s explicit problem,
+given the lists or their enumeration algorithm, permits
+deterministic counting in
+\[
+        2^{O(N\log\log N/\sqrt{\log N})}
+\]
+time plus polynomial work in the explicit input.
+Indeed take five Boolean variables at each address. Require
+at least one with a single clause and at most one with pairwise
+exclusions. Each forbidden colour pair costs just one more
+binary clause. Thus $5N$ variables and $O(N^2)$ clauses of
+width at most five suffice, with no multiplicity. Fixing colours
+one at a time and counting completions also finds a stable
+section within this bound. That bound is subexponential in $N$.
+For a circuit presentation $N$ itself can be exponential.
+
+Even for $H$, counting is $\#\mathrm P$-complete under a single
+polynomial-time metric reduction. To see this, build a graph
+with a two-clique for each Boolean variable and a three-clique
+for each clause of an explicit three-literal formula. Join
+selector $k$ in a clause to each variable choice violating any
+of its first-true tests. Independent sets choosing one vertex
+per clique correspond bijectively to satisfying assignments.
+For $v$ vertices replace each by $v+1$ independent twins and
+each edge by all cross edges. The number of independent sets
+becomes $\sum_j a_j(2^{v+1}-1)^j$, where $a_j$ counts those of
+size $j$ before replacement. Read the desired digit without
+carries. Finally independent sets are the solutions of the
+two-literal clauses $\neg x_u\lor\neg x_v$ for the edges.
+Use the parsimonious $H$ construction, retaining isolated
+vertices.
+
+\subsection{A rectangle obstruction for two palettes}
+
+For any fixed bipartite relation on equally large palettes,
+provided it has neither a full $2$ by $3$ nor a full $3$ by $2$
+rectangle, we get a quasipolynomial algorithm on explicit
+relabelled tables and polynomial space on circuit tables.
+Write $N$ for the total number of addresses, $q$ for the
+palette size. Use current colour lists, at first the entire
+palette. If a side consists of singletons, test every opposite
+address separately.
+
+For a list of size at least three, call one of its values
+popular if it forbids at least one remaining colour at
+a $1/q$ fraction or more of the nonsingleton addresses opposite.
+Some value is popular since no product of the list with an
+opposite nonsingleton list is entirely allowed.
+Branch by fixing any one popular value from any such list
+and deleting what it forbids opposite, or discard \emph{all}
+current popular values at once. Reject empty lists. These
+branches cover all solutions. In the last branch every list
+of size at least three shrinks. On a fixing branch the opposite
+potential $\sum (|\text{list}|-1)$ drops by a fraction at least
+$1/(q(q-1))$. Both potentials are nonincreasing. The depth
+is $O_q(\log N)$, since there are at most $q$ simultaneous
+discards before all lists are binary. Finish by the preceding
+implication test. Branching costs $O_q(N)$ per level.
+
+On circuit inputs replay the branch history to recover each list.
+At a simultaneous discard enumerate opposite addresses and recover
+their previous lists to test popularity. Only the boundedly many
+discard stages require nested counts, so this takes polynomial space
+including the final reachability test.
+
+Forbidding a perfect matching at each pair gives correspondence
+colouring on a complete bipartite graph.
+Four colours admit no such free rectangle. Five suffice since
+$2+3\le5$. Using inactive colours extends any partial matching between
+active lists of sizes two and three to a forbidden permutation without
+adding active pairs. The pinning proof at degree four now gives twenty
+answers with four continuations. The complementary pair $G,H$ reduces
+this to three continuations, just one above the algorithmic case.

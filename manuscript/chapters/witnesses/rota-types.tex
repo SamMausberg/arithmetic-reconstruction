@@ -1,0 +1,247 @@
+\section{Repeated bases and simultaneous rank tests}\label{fw:sec:types}
+Write $A_u$ for a basis used in $a_u$ of the $n$ rows, so
+$\sum_u a_u=n=r(M)$. Give distinct types different labels,
+using parallel copies for overlaps. To order the rows of
+type $u$ it suffices to prescribe $a_u$ distinct labels of
+$A_u$ in each column, using each label $a_u$ times. Indeed
+the incidence graph of labels against columns is regular
+bipartite of degree $a_u$. Its decomposition into perfect
+matchings gives the rows.
+
+\begin{theorem}[Dense repetitions]\label{fw:thm:repeats}
+Let $k\ge100$ be an integer. For $t+1$ types suppose that
+\[
+ n\ge (k^{2+20t})^{100},\qquad
+ ka_u\ge n\quad\text{for every type}.
+\]
+The rows can be ordered to give $n$ rainbow bases. Moreover,
+choose any type to be the last. Given the multiplicities and
+all the other bases, one can order all the other rows before
+learning the last basis, even if it repeats a known one.
+\end{theorem}
+
+\begin{theorem}[Four types]\label{fw:thm:fourtypes}
+For $n=4m$, $m\ge2$, any four bases with nonnegative multiplicities
+summing to $n$, each at most $2m$, admit the rearrangement.
+\end{theorem}
+
+We first recall Lin's contraction test for completing a
+family of sets by copies of a given basis
+\cite[Lemma~2.1]{LinThree}. We shall impose the test for
+\emph{every} finite set $F$, so as to leave the basis
+unspecified. Put $\rho(X)=r(X\cup F)-r(F)$ and $q=n-r(F)$.
+Say that slots $P_j$ \emph{cover} $s$ if
+$\sum_j\rho(P_j)\ge sq$ for all such $F$. For example,
+using every point of a basis $s$ times suffices, by
+counting occurrences of a projected basis.
+
+Suppose $p$ slots of size $n-l$ cover $p-w$, where $pl=nw$.
+Then any basis $D$ repeated $w$ times will complete them.
+The empty test forces independence. For $F\subseteq D$ we have
+\[
+ \sum_j r_{M/P_j}(F)\ge p(|F|-n+l)+(p-w)(n-|F|)=w|F|.
+\]
+For any subset of the $w$ parallel copies of $D$, take $F$
+to be the set of its underlying labels. The right side bounds
+its size. Matroid union therefore partitions the copies among
+the contractions. All the slots are filled, by counting.
+
+We shall also use multiple symmetric exchange. Given bases
+$A,B$ and $X\subseteq A$, partition a labelled copy of $B$
+between $M/(A\setminus X)$ and $M/X$. For $T\subseteq B$
+the two ranks sum to at least $r(T)=|T|$ by submodularity
+applied to $T\cup(A\setminus X)$ and $T\cup X$. Thus the
+partition exists, and both parts have full rank in their
+contractions. The first part can be exchanged with $X$.
+
+\subsection{Templates with a margin}
+Write $d$ for the final multiplicity and $s=n-d$. We may assume
+$t\ge1$ and $n\le 2^{k^4}$. For the second reduction choose the
+least $K\ge k$ satisfying that bound in place of $k$. If $K>k$,
+then $t\le K-1$ and
+$K^{100(2+20t)}\le 2^{100(K-1)(2+20t)}\le 2^{(K-1)^4}<n$.
+Put $p_u=a_u/s$ and $S=k^{20}$.
+
+For any positive integer weights $z_u$ with sum $S$, construct
+$H\le S^t$ bases, called templates, from the first $t$ types.
+Every label of type $u$ occurs $Hz_u/S$ times, and every template
+contains $nz_u/S$ labels of this type up to an error of $t$. Start
+with the first basis. If the weights processed have sum $R$, replace
+each existing basis by $R+w$ slots on introducing weight $w$.
+Deal $R$ copies of each old label cyclically through these slots,
+restarting separately for each type. Within each type the sizes
+differ by at most one. The slots cover $R$. Complete by $w$ copies
+of the new basis by matroid union, using the same rank calculation
+as above with the actual slot sizes in place of $n-l$ (their sum
+is $Rn$). Each old error grows by at most one and the new error
+is bounded by the number of earlier types. This proves the assertion
+by induction.
+
+Take $b_u=\lfloor Sp_u\rfloor-1$, $r=S-\sum b_u$ and $\lambda_v=(Sp_v-b_v)/r$.
+We have $t\le r\le 2t$, $\lambda_v\ge1/(2t)$, $\sum\lambda_v=1$.
+For each $v$ use $z_u=b_u+r\,1_{u=v}$ and give each of the $H_v$
+resulting bases weight $w_i=s\lambda_v/H_v$. Number the $h\le kS^t$
+templates $M_i$. Then
+\[
+ \sum_iw_i=s,\quad \sum_{i:x\in M_i}w_i=a_u\quad(x\in A_u),\quad
+ \big||M_i\cap A_u|-np_u\big|\le 2kn/S+k .
+\]
+In particular $|M_i\cap A_u|\ge a_u+n/(2k^2)$ since $dp_u\ge n/k^2$.
+Round $w_i$ at each occurrence of $x$ to an integer $f_{ix}$ and
+$nw_i/s$ to a number of columns $N_i$. Use floors and ceilings
+preserving the respective totals $a_u$ for each point and $n$
+for the columns. The bounds $n\ge(kh)^{100}$ and $1/k\le s/n\le1-1/k$
+give
+\[
+ N_i\ge n/(3kh),\qquad N_i/(2k)\le f_{ix}\le N_i(1-1/(2k)).
+\]
+
+\subsection{Transfers between templates}
+The imbalance $\Delta_{iu}=\sum_{x\in M_i\cap A_u}f_{ix}-N_i a_u$
+sums to zero over $i$. The estimate above gives
+\[
+ |\Delta_{iu}|\le 2n+w_i(2kn/S+k)\le nN_i/k^{17}.
+\]
+For each type transport the excess to the deficits. Subdivide
+each ordered shipment into units of size $L=\lfloor n/(4k^2)\rfloor$
+plus a possible remainder. The number $g_i$ of incident shipments
+after subdivision satisfies
+$g_i\le 2k(h+8N_i/k^{15})\le N_i/k^{12}$,
+using $n\le 8k^2L$ and $N_i\ge k^{90}h^{90}$.
+
+Use one distinct recipient column for each shipment $i\to j$ of
+size $l$. Select $l$ labels $X$ of this type from $M_i$. Multiple
+symmetric exchange supplies $Y\subseteq M_j$ such that both
+$W=(M_j\setminus Y)\cup X$ and $W'=(M_i\setminus X)\cup Y$ are
+bases, distinguishing parallel copies in the two templates. Include
+$X$ and fill all remaining quotas from $M_j\setminus Y$. This
+works by the margin above and $a_u\ge L$. Subtract each use from
+the count in its source template. Each occurrence loses at most
+$g_i$ uses. Among ordinary columns still to be filled the totals
+per type are now exact, and both the remaining uses and unused
+places per occurrence are at least $N_i/(3k)$. We may therefore
+prescribe arbitrary quota subsets of $M_i$ in $R_i=\lfloor N_i/(10k)\rfloor$
+ordinary columns. In the others deal the required copies cyclically
+by type, continuing the cycle from point to point. No point occurs
+twice in a column.
+
+\subsection{A sorting argument uniform in the contraction}
+For every projected rank on the labelled set for which \emph{every original basis of the restriction}
+spans, fix a projected basis $D_i$ in $M=M_i$. Write $E_i=M\setminus D_i$,
+$t_i=\rho(E_i)$,
+\[
+ \delta(P)=\rho(P)-|P\cap D_i|,\qquad c(S')=\rho(S')+\rho(M\setminus S')-q .
+\]
+Choose $k^4$ subsets $S_j$ of $M$ separating its labels by distinct binary words. We claim
+\begin{equation}\label{fw:eq:sort}
+ t_i\le 2\sum_j c(S_j).
+\end{equation}
+Give each label the rank increment at its position in a total
+order. Moving $S'$ stably to the front increases increments on
+$S'$ weakly and decreases the others weakly by submodularity.
+The gain on $S'$ is at most $c(S')$, since the initial sum there
+was at least $q-\rho(M\setminus S')$. Thus the sum on any specified
+set changes by at most $c(S')$. Start two orders with $E_i$ respectively
+first and last. Its sums start at $t_i$ and zero. Stable sorting
+by the successive binary coordinates gives identical final orders.
+This proves \eqref{fw:eq:sort}.
+
+To charge the cut $S',Y=M\setminus S'$, split both parts into
+$8k^2$ pieces of size at most $L$, allowing empty pieces. For
+every ordered pair of opposite pieces $X,Z$ prescribe a column
+containing $X$ and avoiding $Z$, possible by the margins. Its
+excess $\delta$ is at least
+\[
+ G(X,Z)=\rho(X\cup(D_i\setminus Z))-|D_i\setminus Z|,
+\]
+by adding the missing elements of $D_i\setminus Z$. This function
+vanishes when either input is empty and is separately submodular.
+For the second variable complementation interchanges meet and
+join, and the subtracted function is modular. Separate subadditivity
+shows that the excesses sum to at least $G(S',Y)+G(Y,S')=c(S')$.
+Use both orientations and repeat the entire family of masks $2b_i'$
+times, where $b_i'=2g_i+h$. This costs at most $4b_i' k^4(8k^2)^2\le R_i$
+slots, since $k^{12}b_i'\le3N_i$ and $k\ge100$. Hence these ordinary
+columns earn at least $b_i't_i$ excess simultaneously for every
+projection.
+
+\paragraph{Summing the projected ranks.}
+Credit each occurrence in its source $D_i$. The fractional total
+is $sq$. In rounding, the errors cancel on any point all of whose
+occurrences are credited. Each remaining point belongs to the
+span of the union of the $E_i$, of projected rank at most $t_*=\sum_i t_i$.
+At most $t_*$ credited labels per template can contribute errors.
+The integer credit is therefore at least $sq-ht_*$. For a transfer
+between $i,j$, every subset of the two templates has rank at most
+its credit plus $t_i+t_j$. Apply this first to $W'$ to bound the
+credits of $W$ above by $q+t_i+t_j$, then to $W\setminus P$ to
+bound the rank of the transfer column $P$ below by its credit
+minus $2(t_i+t_j)$. We conclude
+\[
+ \sum_P\rho(P)\ge sq+\sum_i t_i(b_i'-2g_i-h)=sq.
+\]
+The construction used no projected basis to choose a column. It
+passes all tests at once. Applying the completion criterion and
+the incidence matchings proves Theorem~\ref{fw:thm:repeats}.
+
+\subsection{Four types without a lower density bound}
+We adapt Lin's use of paired unions and intersections for three
+types \cite[\S\S2--4]{LinThree}. An incidence system of $p$ slots with $gt$ occurrences per slot and $t$ per
+point has nested subsystems with $gu$ per slot and $u$ per point
+for $0\le u\le t$. Split each slot into $g$ degree-$t$ vertices
+and keep $u$ perfect matchings. Also, if paired slots have basis
+unions and their intersections cover $v$, submodularity makes
+the $2p$ slots cover $p+v$.
+
+Write the four multiplicities in a chosen order as $a,b,c,d$. Suppose first that
+\begin{equation}\label{fw:eq:mixed}
+ \lceil a/2\rceil\le u\le\min(a,m),\qquad
+ \lceil b/2\rceil\le v\le\min(b,m),\qquad u+v=2m-c .
+\end{equation}
+Split $A,B$ into halves $A_i,B_i$ so $A_i\cup B_i$ are bases,
+by multiple symmetric exchange. In $m$ slots for each $i$, make
+nested systems $I\subseteq V$ on these halves with frequencies
+$(a-u,b-v)$ and $(u,v)$ respectively, each slot taking twice the
+corresponding frequencies. For $u\ge v$ the projected rank sum
+of $V$ in group $i$ is at least $vq+(u-v)\rho(A_i)$ by choosing
+a projected basis maximizing its intersection with $A_i$. The
+halves together span. Interchanging the roles if needed, $V$ covers
+$u+v$, and independently $I$ covers $a+b-u-v=2m-d$. Complete $V$
+by $2c$ entries of $C$ per slot. Duplicate $I$ in each slot and
+split all remaining entries evenly by type to make two columns.
+Their intersections are $I$, giving cover $4m-d$ as required for
+$D$.
+
+If $a+c\le d$, put $b'=b-(2m-d)$. Make $2m$ bases with quotas
+$2(a,b',c)$ and frequencies $(a,b',c)$. To justify this step more
+generally, for $x+y+z=2m$ in rank $2sm$ seek quotas $s(x,y,z)$
+and frequencies $(x,y,z)$. Reorder so $x\le z\le y$. In $m$ slots
+on $Y$ use nested frequencies $m-x,m-z$, with slot sizes $2s$
+times the frequencies. Complete the larger slots with $X$, then
+duplicate the smaller parts and split the rest equally. Cover
+$m+(m-z)$ permits completion by $Z$. Now use $s=2$. Select a nested
+subsystem of the $B$ parts of frequency $2m-d\le b'$, duplicate
+it and split the remainder equally. Its cover suffices for $D$.
+
+To check when these constructions apply, start with $a\le b\le c\le d$.
+When $d\ge a+b$ the second construction applies with middle types
+exchanged. Otherwise if $c<d$ use \eqref{fw:eq:mixed} as written.
+The lower endpoints sum to at most $2m-c$ by $c<d$ and integrality,
+and $2m-c\le\min(a+b,a+m,2m)$ by $d\le2m$ and $4m<2a+2b+c\le2a+4c$.
+If $b<c=d$ use $(a,c,b,d)$, where $2m-b\le a+m$ follows from $4m<3(a+b)$.
+If $a<b=c=d$ use $(b,c,a,d)$ with $b,c\ge m$.
+
+In the remaining equal case construct groups of four columns.
+Choose one free type $T$ among the first three. Take a basis $V$
+half from each other type and split it into $J_1,J_2$, each using
+$m$ of each type. Split $T=Y_1\sqcup Y_2$ so $J_i\cup Y_i$ are
+bases, and bisect each $Y_i$. Adjoin each half to $J_i$ in a separate
+column. The four columns cover three, since their paired intersections
+partition $V$. Two such groups use every point twice by taking
+the same free type and complementary mixed bases. Three groups
+use every point three times by rotating the free type and partitioning
+$A,B,C$ into three half-mixed bases on the three pairs. To obtain
+that partition, mix $A,B$ by exchange, keep one mixed basis and
+complete the two halves of the other by splitting $C$ by exchange.
+Every $m\ge2$ is a sum of twos and threes. Thus the $m$ groups
+cover $3m$, proving the theorem.

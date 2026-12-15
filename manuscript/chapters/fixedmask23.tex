@@ -1,0 +1,225 @@
+\noindent
+Write $b=n-r$. A pattern $T$ is a set of entries we may change.
+An equation for $T$ vanishes identically on matrices of rank
+at most $r$ plus matrices supported in $T$. Work over an
+algebraically closed field. Let $\delta(F)$ be the rank of
+the coefficient matrix of $F(X+Y)$, with monomials in $X$
+indexing the rows and those in $Y$ the columns.
+
+\begin{theorem}
+If $r,b\ge\epsilon n$, there is a fixed $T$ of size $b^2-1$
+such that every nonzero equation for $T$ has at least
+$2^{\Omega_\epsilon(n^4)}$ terms in any affine coordinates.
+\end{theorem}
+
+For a single monomial of high degree the expansion after translation
+can have many terms. We first force a large $\delta$, then use the
+rank condition to count the terms of the original polynomial. The device
+of weighted triangles from Lemma~\ref{eq:many} gives independent
+choices of missing entries. We use it twice. One copy provides
+a scalar of many possible orders, and the other chooses which
+pair of variables the scalar will multiply.
+
+\section{Two triangular blocks in the pivot}
+
+Put $h=\lfloor\min(r,b)/70\rfloor$. Write the corrected matrix
+as $\left(\begin{smallmatrix}P&V\\U&R\end{smallmatrix}\right)$
+with $P$ of order $r$. We keep as many measurements in
+$R=UP^{-1}V$ as entries changed in $P,U,V$, and one extra
+answer $z$. The other entries of $R$ are changed. This fixes
+the cost at $b^2-1$.
+
+For an integer $H$, use a block of $P$ of the form
+\[
+  \begin{pmatrix}I&X&0\\0&I&Y\\0&0&I\end{pmatrix},
+  \qquad
+  \begin{pmatrix}I&-X&XY\\0&I&-Y\\0&0&I\end{pmatrix}
+        \quad\text{for its inverse}.
+\]
+The three diagonal blocks have order $3H$. Index $X,Y$ by
+three classes of $H$ vertices each, labelled $1,\ldots,H$.
+Include the arrows $i\to j\to k\to i$ through the classes
+in cyclic order for each $i-2j+k=0$. Call these the chosen
+triangles. Each included arrow belongs to just one chosen
+triangle. Give the three types of arrow weights
+\[
+         w_e=i^2-4ij+2j^2,\qquad
+         2j^2-4jk+k^2,\qquad 2ki ,
+\]
+respectively. Around any triangle the sum is $(i-2j+k)^2$.
+
+Change $X,Y$ on the included arrows, leaving other entries
+zero. Take rows of $U$ and columns of $V$ given on the block by
+\[
+    \begin{pmatrix}I&0&0\\I&I&0\end{pmatrix},
+       \qquad
+    \begin{pmatrix}0&0\\0&I\\I&I\end{pmatrix}.
+\]
+The corresponding diagonal blocks of $R$ are $XY$ and
+$I-X-Y+XY$. Keep the entries on reversed arrows in the first
+and on arrows in the second. For a parameter $t$ write
+$X_e=t^{Nw_e}x_e$, $Y_e=t^{Nw_e}y_e$. By prescribing the
+two readings for $e$ to be $t^{-Nw_e}d_e$ and $-t^{Nw_e}$
+we impose
+\begin{equation}\label{fm:local}
+  \sum_{e,f,g\ {\rm cyclic}}t^{N(w_e+w_f+w_g)}x_fy_g=d_e,
+           \qquad x_e+y_e=1 .
+\end{equation}
+Take $d_e$ of positive order or zero. At $t=0$ every chosen
+triangle independently admits all its $x$ equal to zero or
+all equal to one. Both solutions are simple. The linearized
+first equations give every $dx_f=0$ in the first case and
+every $dy_g=0$ in the second. Hence all choices lift to power
+series by solving successively with this same Jacobian.
+
+\section{A multiplier of many orders}
+
+Use $H=6h$. The first-to-second arrows include every
+$(i,j)$ with $1\le i\le3h$, $2h<j\le3h$. Put
+\[
+ j_v=2h+v,\qquad \pi_l(v)=2(h-l)+v\quad(1\le l,v\le h).
+\]
+Mark the $h^2$ arrows $(\pi_l(v),j_v)$. Assign them distinct
+numbers $a_f$ from $1,2,4,\ldots,2^{h^2-1}$, and take
+$N=2^{3h^2}$. In \eqref{fm:local} put $d_e=t^{a_f}$ when
+$f$ following $e$ in its chosen triangle is marked. Put
+$d_e=0$ otherwise. Choose either branch independently on the
+marked triangles and the all-one branch on the rest.
+The order of a marked $X_f$ is $Nw_f$ or $Nw_f+a_f$.
+Indeed on the zero branch $y_g$ is a unit and all unchosen
+triangles in the equation have order at least $N$.
+Unmarked first-to-second arrows have order $Nw_f$.
+
+Use $h$ further rows of $U$. Row $l$ has changed entries
+$u_{li}$ on the first block at $i=\pi_l(v)$, and zeros
+elsewhere on the three blocks. Use $h$ common columns of
+$V$ equal to $(0,-e_{j_v},0)$. Prescribe
+\[
+   \sum_i u_{li} X_{i,j_v}=t^{Nw_{0,j_v}},\qquad
+         w_{0,j}=2j^2-100h^3 .
+\]
+In every relevant determinant the unique term of least order
+pairs the indices in increasing order. This follows by strict
+rearrangement for $-4ij$, since the shifts together are less
+than $N$. With $A_l=u_{l,\pi_l(h)}$, Cramer's rule replaces
+the last row of the coefficient array by row zero, which
+moves to the front. Thus
+\[
+  \operatorname{ord}_t A_l=
+    N\sum_{v=1}^h(w_{\pi_l(v-1),j_v}-w_{\pi_l(v),j_v})
+          -\sum_{f\text{ shifted in row }l}a_f ,
+              \qquad \pi_l(0)=0 .
+\]
+In the last sum we mean marked denominators in system $l$
+on the zero branch. The numerator uses none of them, even
+from other systems, since for a given $v$ the row numbers
+have opposite parity. All the orders are negative.
+
+Reserve five further identity coordinates $C,A,B,0,F$ in
+$P$. Change row $l$ at coordinate $C$ to $p_l$. Use an
+initial column $e_C$ and then columns with first-block part
+$e_{\pi_l(h)}$ and changed $C$ entry $s_l$. Keep products
+one with the preceding and current columns. They give
+\[
+          p_ls_{l-1}=1,\qquad A_l+p_ls_l=1,\qquad s_0=1,
+\]
+since the preceding first-block unit vector is outside the
+row's support. Hence $c=s_h=\prod_l(1-A_l)$ has
+$K=2^{h^2}$ distinct orders by binary expansion.
+
+\section{Selecting two measurements by specialization}
+
+Use a second block with $H=h$, parameter $u$ in place of
+$t$, $N=1$ and $d_e=0$. For each first-to-second arrow
+$(i,j)$ take a pair of indeterminates $\lambda_{ij},\mu_{ij}$.
+There are $m=\lceil h^2/2\rceil$ pairs. We read
+\[
+        a=\sum x_{ij}(u)\lambda_{ij},\qquad
+        b'=\sum x_{ij}(u)\mu_{ij}.
+\]
+Here is an explicit arrangement. For $a$ use $2h-1$ steps.
+At odd step $k=2i-1$ the row has $e_i$ on the first block
+and the column has $(u^{-w_{ij}}\lambda_{ij})_j$ on the second,
+zero off the arrows. Even steps have no block entries.
+At each step add $e_A+v_ke_0$ to the row and
+$w_ke_A-e_0$ to the column, changing $v_k,w_k$.
+Use initial column $-e_0$. Prescribe zero in each row against
+the preceding column and its own. The even steps prevent
+cross terms, so $v_k=w_{k-1}$ and $w_k-v_k$ is the required
+row sum at odd steps and zero otherwise. Here $w_0=0$.
+The last $w_k$ is $a$. Repeat with $B,\mu$ for $b'$.
+
+Add $-e_B$ to the last multiplier column, $-e_F$ to the
+last $A$ column and $e_F$ to the last $B$ column. These do
+not affect previous measurements. A final row
+$e_C+e_A+\alpha e_B+\beta e_F$ changes $\alpha,\beta$.
+Prescribing zero against the first two of these three columns
+gives $\alpha=c$, $\beta=a$. The remaining product is
+\[
+                     z=a+c b'.
+\]
+All unmentioned entries may be zero, with the rest of the
+pivot an identity. The copies occupy $63h$ pivot coordinates
+and $42h$ measurement rows and columns. The extra coordinates
+number five and the extra rows and columns each number at
+most $6h+1$. The pattern has been fixed throughout.
+
+\section{Counting the terms}
+
+Let $F$ be any nonzero equation for this pattern. Perturb all
+original entries except the pairs and $z$ by $\tau$ times
+separate indeterminates, including prescribed measurements,
+pivot entries and positions allowed to change. Take the first
+nonzero coefficient in $\tau$ of the substituted $F$. It
+exists since the remaining variables occupy distinct entries
+with nonzero scalar multipliers. Every branch lifts in $\tau$
+over the iterated Laurent field, since the triangle equations
+have invertible Jacobian and all subsequent systems have
+nonzero successive pivots. The pivot stays invertible. Thus
+the coefficient vanishes on the displayed answer for each
+branch. Now take its first nonzero coefficient in $u$.
+Since the $x_{ij}(u)$ may have any binary constant terms,
+the result vanishes under $z=\lambda_i+c\mu_i$ for each
+pair $i$ separately, with all the others free.
+
+Divide out the largest common power of $z$ and set $z=0$.
+This gives a nonzero polynomial vanishing under
+$\lambda_i=-c\mu_i$ for every $i$ and each multiplier.
+Indeed division preserves each preceding identity since
+$\lambda_i+c\mu_i$ is a nonzero polynomial. Scale the two
+members of each pair together and take an extreme nonzero
+component $G$ homogeneous in each pair. These identities
+persist. None of the operations increases $\delta$, since
+affine substitution preserves separated sums for $F(X+Y)$
+and initial coefficients are limits after scalar rescaling.
+The division and specialization in $z$ take precisely its
+lowest coefficient.
+
+In the coefficient matrix of $G(\lambda,\mu)$ the exponents
+of $\lambda$ determine the complementary exponents of $\mu$.
+Hence $\delta(F)$ is at least the number of terms of
+$G(\lambda,\mathbf1)$. This number is at least $(K+1)^m$.
+Indeed evaluations of any $K$ different powers at the $K$
+values $-c$ are independent, by strict rearrangement of
+orders in the determinant. Expanding in the first variable
+therefore requires more than $K$ nonzero coefficients. Each
+of them satisfies every remaining identity. Induct on the
+number of variables.
+
+To pass from $\delta$ to terms use this pattern on the leading
+square of order $n-1$ at rank $r-1$. Leave the last row and
+column untouched. Apply the initial-form argument in the proof
+of Theorem~\ref{dense-list}. At a general rank-one $X$, the first
+form $Q$ of $F(X+Z)$ factors through the normal projection.
+The leading square is complementary to the tangent space, so
+the restriction there is nonzero. Adding $X$ spends only one
+rank. Thus the restriction is an equation for the smaller
+pattern. In any affine coordinates the translation bound
+\cite[Lemma~3.2]{fm:bs} gives at least $\delta(Q)\ge(K+1)^m$
+terms, with $h$ computed on that square.
+
+The same pattern works against any finite list of equations
+covering the repairable matrices, even in different bases.
+One member must vanish on the whole set, the image of the
+irreducible parameter space $(U,V,E)\mapsto UV+E$ with $E$
+supported on the pattern.

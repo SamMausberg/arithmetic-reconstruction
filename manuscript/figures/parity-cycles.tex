@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.18cm,y=1.40cm,inner sep=2pt]
+\foreach \d/\lab in {0/{A^2},5.85/{TAT^{-1}}}{
+ \begin{scope}[shift={(\d,0)}]
+ \node at (1.5,-.91) {$\lab$};
+ \foreach \i/\p/\q in {0/0/7,1/2/5,2/4/3,3/6/1}{
+   \node (p\i) at (\i,1) {$\p$};
+   \node (q\i) at (\i,0) {$\q$};}
+ \foreach \i/\j in {0/1,1/2,2/3}{
+   \draw[->,black!66] (p\i)--(p\j);
+   \draw[->,black!66] (q\j)--(q\i);}
+ \ifdim\d pt=0pt
+  \draw[->,line width=.8pt] (p3) to[out=135,in=45] (p0);
+  \draw[->,line width=.8pt] (q0) to[out=-45,in=-135] (q3);
+ \else
+  \draw[->,line width=.8pt] (p3) to[out=-35,in=35] (q3);
+  \draw[->,line width=.8pt] (q0) to[out=145,in=-145] (p0);
+ \fi
+ \end{scope}}
+\end{tikzpicture}

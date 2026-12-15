@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+    v/.style={circle,draw,fill=white,minimum size=6.6mm,inner sep=1pt,font=\small},
+    sep/.style={densely dashed,thin}]
+\foreach \xx/\first/\second/\third/\name in {0/0/1/0/First report,4.35/0/0/1/Second report,8.7/00/10/01/Both reports}{
+\begin{scope}[xshift=\xx cm]
+\coordinate (a) at (0,1.34);
+\coordinate (b) at (-1,0);
+\coordinate (c) at (1,0);
+\draw[sep] (a)--(b)--(c)--cycle;
+\ifnum\first=\third \draw[very thick] (a)--(c);\fi
+\ifnum\first=\second \draw[very thick] (a)--(b);\fi
+\node[v] at (a) {$\first$};
+\node[v] at (b) {$\second$};
+\node[v] at (c) {$\third$};
+\node[font=\small] at (0,-.69) {\name};
+\end{scope}}
+\end{tikzpicture}

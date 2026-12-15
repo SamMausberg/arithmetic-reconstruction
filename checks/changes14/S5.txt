@@ -1,0 +1,7 @@
+Proposition 4.6, (4.3), mathematical typography normalized.
+∣x₁∣ = ∣x₂∣ > 4
+x₁² = t₁, x₂² = t₂
+x₁x₂ = t₁ + t₂
+Section 4.1, p. 7, and Proposition 4.6, p. 10.
+tᵢ = 2^(eᵢ−1)xᵢ
+The following ring gives rise to a group (G, ◦) ≅ G

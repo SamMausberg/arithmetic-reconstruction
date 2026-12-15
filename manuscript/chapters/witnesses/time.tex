@@ -1,0 +1,319 @@
+\section{Finite computations and transcendental limits}\label{fw:sec:time}
+
+A computation produces a sequence of digits
+$\epsilon_0,\epsilon_1,\ldots$ in $\{0,1\}$. We construct a rank
+problem of limiting value
+\[
+                  1-\sum_{j\ge0}\epsilon_j4^{-j-1}.
+\]
+The sum is easy to approximate. To attain it one must account
+for every nonzero digit, and a finite matrix can account for
+only a finite initial segment.
+
+\begin{theorem}[Complexity of attainment]\label{fw:thm:sigma}
+Fix a field $k$. For finite graphs the question whether the
+fractional Haemers bound is attained is $\Sigma^0_2$-complete.
+The same holds for partial matrices with integer entries and for
+integer polynomial matrices. On one effective family, independent
+of $k$, the value is either rational and attained or transcendental
+and unattained. On this family the values are uniformly computable
+to arbitrary additive precision. In particular rationality and
+algebraicity are $\Sigma^0_2$-hard.
+\end{theorem}
+Here $\Sigma^0_2$ means that the positive instances are described
+by an existential integer quantifier followed by a universal integer
+quantifier and a decidable predicate. Hardness refers to computable
+many-one reductions. The proof also gives hardness for the coordinate
+costs of \eqref{fw:eq:coordcost}.
+
+\subsection{Why attainment has two quantifiers}
+For integer input fix the characteristic and let $K$ be an
+algebraic closure of the prime field. At fixed size a rank upper
+bound is a finite system of polynomial equations obtained by
+vanishing of minors. We can search simultaneously for a solution
+in $K$ and for a polynomial combination of the equations equal
+to $1$. The field of algebraic numbers and the algebraic closure
+of each finite prime field have effective presentations. The
+weak Nullstellensatz ensures that one search succeeds. Thus the
+normalized minima over $K$ form a computable sequence $q_N$ of
+rationals.
+
+A solution over $k$ rules out a certificate of inconsistency,
+so there is a solution over $K$. Conversely the entries of a
+solution over $K$ generate a finite extension of the prime field.
+Replacing each entry by its multiplication matrix multiplies
+both the rank and the block size by the degree. We obtain a
+solution over the prime field, hence over $k$. This proves
+invariance of the infimum and of its attainment. The minimum
+at a \emph{given} size can change. Thus attainment is expressed by
+\[
+                   \exists N\ge1\ \forall M\ge1\quad q_N\le q_M.
+\]
+This proves membership for all three problems.
+
+\subsection{How many digits can a matrix see?}
+Consider a synchronous program starting with zero registers. At
+time $j$ a register update branches on zero tests of old registers.
+A leaf may use $0,1,j$, a register, its increment or its truncated
+decrement. Hence every value $a_i(j)$ lies in $[0,j]$. Emit $\epsilon_j=1$
+when the two distinguished registers $c,d$ are zero, and zero
+otherwise. Put
+\[
+ b_k=\sum_{j<k}\epsilon_j4^{-j-1},\qquad \gamma=\sup_k b_k .
+\]
+Here and below $\epsilon_j$ is the digit before the update
+from time $j$ to time $j+1$.
+
+\begin{proposition}\label{fw:prop:prefix}
+From the program construct an integer polynomial matrix. At block
+size $N$ its minimum rank is at least $N-W_0$, where
+\[
+ H_j^*=\lfloor N/2^{j+1}\rfloor,\qquad
+ W_j=\left\lfloor(\epsilon_j H_j^*+W_{j+1})/2\right\rfloor
+\]
+with zero tail when $H_j^*=0$. Equality holds over every infinite
+field, and over finite fields with $|k|>l+1$ if $N\le2^l$. Over
+every field the normalized infimum is $1-\gamma$, attained exactly
+for eventually silent output.
+\end{proposition}
+
+\begin{proof}
+Use two families of subspaces. The first records the states of
+the computation, with room for two copies of each state in its
+predecessor. The second counts emitting states, with the same
+factor of two at each step. These two factors account for the
+base four.
+
+\emph{The equations.}
+Variables act on a common $N$-space. Write $D^{[2]}=\diag(D,D)$.
+Use row maps $S,U$ from two copies to one, column maps $S',J$
+in the reverse direction, and two-by-two block maps $R,M$, with
+rows $R_1,R_2$ for $R$. All other letters are individual square
+matrices. Put
+\begin{align*}
+ Z'Z&=I,& VF&=A,& PV(H-I)&=0,&Y(H-I)&=A-P,\\
+ S'S&=P^{[2]},& JU&=(A-P)^{[2]},& AU&=U,& HU&=U(Z'H)^{[2]}.
+\end{align*}
+In addition impose $U=FUV^{[2]}(H-I)^{[2]}$.
+For each register impose
+\[
+ X_iP=P,\qquad B_iV(X_i-I)=0,\qquad C_i(X_i-I)=I-B_i,\qquad
+ X_i^{[2]}J=J\mathcal U_i .
+\]
+Translate the leaves $0,1,j$ to $I,Z,H$, and the three operations
+on register $i$ to $X_i,ZX_i,B_i+Z'X_i(I-B_i)$. A branch testing
+$i$ uses $U_{\rm zero}B_i+U_{\rm positive}(I-B_i)$ for its translated
+expression. The output equations are
+\begin{gather*}
+ MR=D^{[2]},\quad AR_1=R_1,\quad B_cR_1=B_dR_1=R_1,\quad DR_2=R_2,\\
+ HR_1=R_1L^{[2]},\quad LR_2=ZR_2L^{[2]},\quad FR_1=R_1T^{[2]},\quad
+ TR_2=R_2(T(ZL-I))^{[2]} .
+\end{gather*}
+Require $PV,B_iV,U,FUV^{[2]},J,T,R$ to intertwine $Z$, using its
+two-copy version on each doubled side. Separate all residuals
+into single blocks and stack them to make $\mathcal E$. The objective
+is the block diagonal sum of $(D-I,L-I,T-I)^{\mathsf t}$ and 24
+copies of $\mathcal E$. In particular the penalty is independent
+of program length.
+
+\emph{Following a computation.}
+Set $w_j(z)=\prod_{1\le i\le j}(z^i-1)$, $m_j=(j+1)^2$, $G=\ker\mathcal E$,
+$\delta=\operatorname{codim}G$. The space $G[m]=\bigcap_{0\le i<m} Z^{-i}G$
+has codimension at most $m\delta$, where the inverse symbol denotes
+preimage. Intertwining $Z$ on $G$ permits moving any polynomial
+of degree at most $m$ through the map on $G[m]$ by telescoping.
+In particular $\deg w_{j+1}\le m_j$.
+
+Define the clock space $V_j$ by $Ax=x,Hx=Z^jx,Fx=w_j(Z)x$, and
+the reader space $V'_j$ by replacing $A,H,F$ with $D,L,T$. Within
+$V_j$ define the good space $G_j$ by membership in $G[m_j]$ and
+$X_ix=Z^{a_i(j)}x$ for every register. Define $V_j^+$ by adding
+$B_cx=B_dx=x$ to the clock conditions. Denote their dimensions
+by
+\[
+ h_j=\dim V_j,\quad v_j=\dim V'_j,\quad d_j=h_j-\dim G_j,\quad t_j=\dim V_j^+ .
+\]
+On $V_0\cap G$ the equations $Y(H-I)=A-P$ and $X_iP=P$
+give $Px=x$ and $X_ix=x$. Thus $d_0\le\delta$. The map $S$
+is injective on two copies of this subspace by the equation
+for $S'S$, so $2h_0\le N+2\delta$.
+
+On $V_{j+1}\cap G[m_{j+1}]$ we have
+\[
+ Px=PVw_{j+1}(Z)x=w_j(Z)PV(H-I)x=0.
+\]
+Here $VFx=Ax=x$, and moving $PV$ through $w_j$ on
+$(Z^{j+1}-I)x$ is valid since the total degree is at most
+$m_{j+1}$. Likewise, if $a_i(j)>0$, divide $w_j(z)$ by
+$z^{a_i(j)}-1$ and move $B_iV$ through the quotient. The
+factor $B_iV(X_i-I)$ then gives $B_ix=0$ on $G_j$.
+When $a_i(j)=0$, the equation for $C_i$ gives $B_ix=x$.
+Thus one polynomial tests all the nonzero registers at that
+time, irrespective of the characteristic.
+
+Now $U$ embeds two copies of $V_{j+1}\cap G[m_{j+1}]$ into $V_j$
+with left inverse $J$. The time equation uses $Z'Z=I$. The product
+equation follows on an input pair $u$ from
+\[
+ w_j(Z)Uu=w_j(Z)FUV^{[2]}(H-I)^{[2]}u
+       =FUV^{[2]}w_{j+1}(Z)^{[2]}u=FUu .
+\]
+Suppose the output lies in $G_j$. The branch tests just proved
+select the right update. A decrement at a positive value uses
+$Z'Zx=x$ on the required translates of the vector, and a
+decrement at zero leaves the label $I$ unchanged. Since
+$a_i(j+1)\le j+1\le m_j$, moving the resulting powers through
+$J$ puts both inputs in $G_{j+1}$. Intersecting the image with
+$G_j$ costs at most $d_j$ dimensions. Consequently
+\[
+ 2h_{j+1}\le h_j+2m_{j+1}\delta,\qquad
+ 2d_{j+1}\le d_j+2m_{j+1}\delta .
+\]
+A zero digit implies $V_j^+\cap G_j=0$ and $t_j\le d_j$. Always
+$t_j\le h_j$. Finally $R$ embeds two copies of $V'_j\cap G[m_j]$
+into $V_j^+\oplus V'_{j+1}$. For the second product label, moving
+$T$ through $Z^{j+1}$ in $T(ZL-I)x$ gives $w_{j+1}(Z)x$, then
+move the product through $R$. Hence $2v_j\le t_j+v_{j+1}+2m_j\delta$.
+
+\emph{Keeping the integer parts.}
+Put $c_j=2m_j-1$, $a_j^*=4j^2+16j+23$. Then
+\[
+ c_j+2m_{j+1}\le2c_{j+1},\qquad c_j+a_{j+1}^*+2m_j=2a_j^* .
+\]
+Forward induction gives $h_j\le H_j^*+c_j\delta$ and $d_j\le c_j\delta$,
+including the floors. Thus $t_j\le\epsilon_jH_j^*+c_j\delta$.
+If $v_j-W_j-a_j^*\delta$ were positive it would stay positive
+at the next step, since the floor costs at most one after multiplication
+by two. From the zero tail onwards the excess would at least double,
+impossible since $v_j\le N$. The cost $N-v_0+24\delta$ is therefore
+at least $N-W_0+\delta$.
+
+\emph{Realizing the widths.}
+Choose $z\ne0$ with $z^i\ne1$ for $1\le i\le l$ and take $Z=zI$.
+Give a coordinate basis disjoint clock levels of widths $H_j^*$
+and independently give the same basis reader levels of widths
+$W_j$. The inequalities defining these widths permit coordinate
+injections $S,U,R$ with partial inverses. Pack the two starting
+copies in the ambient space, two copies of each positive clock
+level in its predecessor, and two copies of each reader level
+in the corresponding emitting clock level plus the next reader
+level. Take $A,P,D$ to project onto the clock, its initial level
+and the reader. On clock level $j$ assign
+\[
+ H=z^j,\quad F=w_j(z),\quad X_i=z^{a_i(j)},\quad B_i=1_{\{a_i(j)=0\}}.
+\]
+Off the clock put $H=X_i=B_i=1,F=0$. On reader levels put $L=z^j,T=w_j(z)$
+and off them $L=1,T=0$. Use pointwise partial inverses $V,Y,C_i$
+of $F,H-I,X_i-I$, with zero on zero entries. The equation for
+$U$ uses exactly $w_j(z)(z^{j+1}-1)=w_{j+1}(z)$. All residuals
+vanish. The scalar exists by avoiding finitely many roots in an
+infinite field, or using a generator in the finite case stated.
+
+At size $4^k$ we may instead stop after the levels $j<k$.
+Use clock and reader widths
+\[
+        4^k2^{-j-1},\qquad
+        2^j\sum_{j\le t<k}\epsilon_t4^{k-t-1}.
+\]
+They satisfy the two packing inequalities with a zero tail.
+This realizes $1-b_k$, using an extension if necessary and
+then restriction of scalars. Conversely, for $N\le 2^l$,
+unwinding the recursion gives $W_0/N\le b_l$. Every finite
+witness misses $1-\gamma$ if there are infinitely many ones,
+even when $\gamma$ is rational.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{From machines to graphs}
+\begin{proof}[Proof of Theorem~\ref{fw:thm:sigma}]
+Non-totality of a program is $\Sigma^0_2$-complete. It asserts
+that some input never halts. Conversely, for a decidable $P$,
+the condition $\exists a\,\forall t\,P(e,a,t)$ is non-totality
+of the program which on input $a$ searches for a failing $t$.
+
+Simulate the given program on inputs $a=0,1,\ldots$ in succession.
+After each halt emit one pulse, increment $a$ and start the next
+simulation. A counter program with increments and conditional
+decrements suffices \cite[Theorem~14.1-1]{Minsky}. Its finite
+control can be stored by zero--one registers, one per instruction,
+with all zero indicating initialization. At a step the old flags
+select an instruction and its zero test selects the next flag.
+A fixed initial code can be loaded by a finite chain of increments.
+Equivalently one may test halting by stage $s$, increase $s$ on
+failure and reset it upon success. These bounded tests are
+primitive recursive. The two output registers are set to zero
+for just one step on success. The compulsory initial pulse
+does not affect eventual silence. Thus the digits are eventually
+zero exactly for non-total programs.
+
+For large gaps use four further registers, initially zero. Update $(a,b,s,r)$ by
+\[
+ (j,r,j,r+1)\quad(a=b=0),\qquad
+ (s,b-1,s,r)\quad(a=0<b),\qquad
+ (a-1,b,s,r)\quad(a>0).
+\]
+Here decrements occur only for positive registers. Write
+$u=a+(s+1)b$ and $v=r+1$. Then
+\[
+ u'=u-1+(j+1)v\mathbf1_{\{u=0\}},\qquad
+ v'=v+\mathbf1_{\{u=0\}}.
+\]
+At $j=m!-1$ we have $u=0$ and $v=m$ for $m\ge1$.
+Indeed the next wait has length $m\cdot m!$. Advance the
+simulation only at these times, keeping a separate counter
+for its own time. Report a pulse one tick later and clear it
+on the following tick.
+
+If there are infinitely many pulses, for each integer $d>0$
+there are arbitrarily large $k$ with no pulse on $[k,kd)$.
+Take $k=m!+1$ and then $m$ large. Thus
+\[
+          0<\gamma-b_k<4^{-kd},\qquad 4^k b_k\in\Z .
+\]
+If $\gamma$ were algebraic of degree $s$, a nonzero value of
+its minimal integer polynomial at $b_k$ would have absolute
+value at least $4^{-ks}$. The derivative is bounded on $[0,1]$,
+so $d>s$ gives a contradiction. The approximants converge to
+$\gamma$ from below and eventually avoid every other root.
+Hence $\gamma$ is Liouville.
+
+Theorem~\ref{fw:thm:trans} gives a graph of value
+$B+1-\gamma$, with $B$ an effectively given integer.
+The approximants $B+1-b_k$ are primitive recursive rationals
+with error at most $4^{-k}/3$. On this family attainment,
+rationality and algebraicity all agree with non-totality.
+The same reductions work for the partial matrix and polynomial
+rank problems.
+\end{proof}
+
+For an explicit transcendental example emit at $j=m!-1$
+for all $m\ge1$. If $L_4=\sum_{m\ge0}4^{-m!}$, the polynomial
+value is $5/4-L_4$. The two occurrences of $1$ among the
+factorials explain the correction by $1/4$.
+
+\begin{corollary}[Size of a first witness]\label{fw:cor:growth}
+No total limit-computable function of a graph code or of its vertex
+count bounds the least attaining size on the attaining instances.
+\end{corollary}
+\begin{proof}
+If $j$ is the last pulse, the reduced denominator of
+$B+1-\gamma$ is $4^{j+1}$ since the last digit is one.
+It divides every attaining size. Over an infinite field the
+construction at $k=j+1$ attains at this size.
+
+Suppose $g(e,t)$ converges by eventual equality on every input
+$e$ and its limit bounds the last pulse whenever the program
+is eventually silent. Then totality would be equivalent to
+\[
+        \exists j,s\ \forall t\quad
+        \epsilon_j(e)=1\ \text{ and }\ g(e,s+t)<j .
+\]
+This would put a $\Pi^0_2$-complete problem in $\Sigma^0_2$
+\cite[Lemma~3.6.2 and Corollary~4.2.3]{Soare}. Composing a
+proposed size bound with the graph construction gives such a
+$g$. This also rules out total bounds computed with a halting
+oracle. Simulate the terminating oracle computation for $t$
+steps with the stage-$t$ approximation to the oracle and a
+default answer on timeout. The finitely many queries on the
+true computation path eventually stabilize.
+\end{proof}

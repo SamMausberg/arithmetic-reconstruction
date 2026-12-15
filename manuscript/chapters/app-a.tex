@@ -1,0 +1,755 @@
+\begingroup
+\newcommand{\GG}{\mathcal G}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\dist}{\operatorname{Dist}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GLn}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\bigone}{1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lie}{\operatorname{Lie}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ssharp}{\mathsf s}
+
+\section{Equations for subgroups and isogenies}\label{app13}
+\subsection{A test for a subgroup}\label{p13-sec1}
+Let $c$ be a nonzero field-valued function on a finite group $G$. Consider the equations
+\begin{equation}\label{p13-finite}
+                     c_g(c_h-c_{gh})=0\qquad (g,h\in G).
+\end{equation}
+Every element of the support preserves the function by left translation. Thus the support is a subgroup and the function is constant there. No division by the subgroup order occurs.
+
+An elliptic curve in characteristic $p$ can have just one geometric point of $p$-torsion. To distinguish subgroups in that case we use a functional on the coordinate ring. It can detect $t^2$ even when $t$ vanishes at every point.
+
+\subsubsection{The subgroup equations on distributions}
+Let $G$ be a finite locally free group scheme over $S$. Write $A$ for its algebra of functions pushed down to $S$, and $H=A^\vee$ for the dual vector bundle. Elements of $H$ will be called distributions. For finite schemes this term means all linear functionals on functions. A map of finite schemes pushes distributions forward by precomposition with pullback. Define
+\[
+           \ssharp:G\times G\longrightarrow G\times G,
+                \qquad (g,h)\longmapsto(g,gh).
+\]
+For two projective distributions use the equation
+\begin{equation}\label{p13-shear}
+       \ssharp_*(u\otimes v)=u\otimes v .
+\end{equation}
+We take projective space to parametrize line subbundles, with locally free quotient. In a formula $u$ or $v$ denotes a local generator. Both sides scale in the same way.
+
+\begin{theorem}\label{p13-1}\label{p13-group}
+The closed subscheme of $\PP(H)$ cut out by \eqref{p13-shear} with $v=u$ represents finite locally free closed subgroups of $G$ of all ranks. The subgroup $K$ gives the line of left translation-invariant distributions on $K$, pushed forward to $G$. Conversely its ideal is
+\begin{equation}\label{p13-kernel}
+            I_K=\{f\in A:u(fh)=0\ \text{for every }h\in A\}.
+\end{equation}
+Its rank is the rank of the pairing $(f,h)\mapsto u(fh)$. For two solutions $u_K,u_L$, equation \eqref{p13-shear} in that order is equivalent to $K\subseteq L$. All these assertions commute with arbitrary base change.
+\end{theorem}
+
+The assertion about rank refers to the rank of $K$ over $S$. Each fixed rank gives an open and closed piece. In particular \eqref{p13-shear} gives equations for a flag by applying the same test to each successive pair. We make no claim about generators for the saturated homogeneous ideal of an individual piece.
+
+\illustration{shear}{Left multiplication by $g$ preserves the second distribution precisely when $g$ belongs to its translation stabilizer. The bilinear equation imposes this on the first subgroup, including its infinitesimal directions.}
+
+\subsubsection{Recovering a subgroup from operators}
+The Hopf algebra of functions supplies the subgroup and incidence equations. A theta representation gives a second description in terms of endomorphisms. For the invariant tensors attached to subgroups, commuting contractions detect isotropy. Conversely, for an arbitrary invariant tensor, commutation together with symmetry in the inputs recovers a Lagrangian subgroup. Theorem~\ref{p13-theta} requires no rank hypothesis on the contractions.
+
+For an elliptic curve $E$ take $V=H^0(E,\OO_E(N[0]))$ in the second description. Degree-$N$ isogenies out of $E$, up to isomorphism of the target, are the solutions of the tensor equations in $\PP(\End(V)\otimes\End(V))$. Equation \eqref{p13-shear} presents the same problem in projective dimension $N^2-1$ after restriction to the rank-$N$ piece. The construction starts with the theta action or with $E[N]$ as a group scheme. An abstract vector space of dimension $N$ alone would not specify an elliptic curve.
+
+\subsubsection{From coideal subalgebras over a field to families of subgroups}
+The algebraic identity behind \eqref{p13-shear} is Kasprzak's equation for an element of integral type \cite[Definition 2.11]{13-kas}. Over fields the classification by left coideal subalgebras is his Theorem 3.16. We use that result and Skryabin's Frobenius theorem \cite{13-skr}. The issue over rings is that the image of a matrix can fail to be a vector bundle even if its rank on geometric points never changes. Section~\ref{p13-relative} proves the required splitting and the assertion for incidence.
+
+One of the Frobenius--separability equations of Caenepeel, Ion and Militaru \cite{13-cim} appears in \S\ref{p13-thetaSec}. For finite Heisenberg groups over $\mathbb C$, Prasad and Vemuri \cite{13-pv} classify maximal invariant commutative algebras. The moduli of isogenies and its degree are classical \cite{13-km}. Our purpose is to identify the solution functors of these equations, in particular over rings with nilpotents. The distinction can be checked by hand in \S\ref{p13-ss}.
+
+\subsection{Coideal subalgebras over a base scheme}\label{p13-sec2}\label{p13-relative}
+Let $H$ now be any finite locally free Hopf algebra over $S$, with comultiplication $\Delta$ and counit $\eps$. A left coideal subalgebra is a unital subalgebra $B$ satisfying $\Delta B\subseteq H\otimes B$. We require $B$ to be a subbundle, locally a direct summand as a module. In this section tensor products are over the base.
+
+\begin{theorem}\label{p13-2}\label{p13-hopf}
+The scheme of left coideal subalgebra subbundles of $H$ is isomorphic to the closed subscheme of $\PP(H)$ defined by
+\begin{equation}\label{p13-integral}
+              \Delta(u)(1\otimes u)=u\otimes u .
+\end{equation}
+The inverse maps take $B$ to its line of left integrals and $[u]$ to
+\[
+ B_u=\im\bigl\{H^\vee\longrightarrow H,\quad
+                 \ell\longmapsto(\ell\otimes\id)\Delta(u)\bigr\}.
+\]
+For two solutions, the incidence $B_u\subseteq B_v$ is equivalent to
+\begin{equation}\label{p13-incidence}
+                 \Delta(u)(1\otimes v)=u\otimes v .
+\end{equation}
+\end{theorem}
+
+\subsubsection{A linear algebra lemma}
+Over $R=k[\epsilon]/(\epsilon^2)$ the image of the matrix $(\epsilon)$ vanishes on the residue field but is nonzero over $R$. The following extra information prevents this difficulty.
+
+\begin{lemma}\label{p13-3}\label{p13-split}
+For a complex $P\xrightarrow{F}Q\xrightarrow{D}U$ of finite locally free modules, suppose that on every residue field $\im F=\ker D$ at the middle term. Then the complex is locally split exact at $Q$. The equality holds after any base change.
+\end{lemma}
+\begin{proof}
+At a point choose columns of $F$ forming a basis of the image on the residue field. Complete the lifted columns to a local basis of $Q$. On the span of the extra basis vectors $D$ has a left inverse locally, by a minor which is a unit. It vanishes on the chosen columns, since $DF=0$ over the original ring. Thus the chosen columns span both the image and the kernel. The two splittings remain splittings after tensoring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p13-hopf}]
+Work locally with a generator $u$ and set
+\[
+       F_u(\ell)=(\ell\otimes\id)\Delta(u),\qquad
+       D_u(a)=\Delta(a)(1\otimes u)-a\otimes u .
+\]
+Coassociativity gives $D_uF_u=0$. Indeed applying $\Delta\otimes\id$ to \eqref{p13-integral} gives
+\[
+  (\id\otimes\Delta)\Delta(u)(1\otimes1\otimes u)
+                              =\Delta(u)\otimes u,
+\]
+and we contract the first factor.
+
+Over a residue field the image is exactly the kernel. Here is the precise use of \cite[Remark 2.13, Theorems 2.14 and 3.16]{13-kas}. The image is Kasprzak's $V_u$. The kernel lies in his $A_u$, defined by allowing an arbitrary first factor on the right of $D_u(a)=0$ in place of $a$. Since a finite-dimensional Hopf algebra is weakly finite and has bijective antipode, those theorems give $A_u=V_u$. Together with the complex above this proves equality. Lemma~\ref{p13-split} now applies.
+
+The kernel is a unital algebra. For two of its elements $a,b$ compute
+\[
+      \Delta(ab)(1\otimes u)=\Delta(a)(b\otimes u)
+             =\Delta(a)(1\otimes u)(b\otimes1)=ab\otimes u .
+\]
+The image is a left coideal by coassociativity. The counit gives $u=F_u(\eps)$ and $au=\eps(a)u$ for $a\in B_u$. Thus $u$ is a left integral in $B_u$.
+
+Conversely let $B$ be a left coideal subalgebra subbundle. Locally choose a linear functional $\lambda$ on $B$ making $(x,y)\mapsto\lambda(xy)$ perfect. This is possible by lifting a Frobenius functional from the residue field, using \cite{13-skr} there and shrinking where the determinant is invertible. Let $u$ correspond to $\eps|_B$ under $b\mapsto(x\mapsto\lambda(xb))$. Then
+\[
+           \lambda(xau)=\eps(xa)=\eps(a)\lambda(xu).
+\]
+Consequently $au=\eps(a)u$. Conversely a left integral $b$ satisfies $\lambda(xb)=\eps(x)\lambda(b)$, so $b=\lambda(b)u$. Since $\lambda(u)=1$, this is a line subbundle. The calculation persists after arbitrary base change.
+
+Now $\Delta(u)\in H\otimes B$ gives \eqref{p13-integral}. More generally $B\subseteq\ker D_u$ by the coideal property and the integral identity. As $\im F_u\subseteq B$ the two constructions are inverse. Finally $D_v F_u=0$ is equivalent to \eqref{p13-incidence}, by applying $\Delta\otimes\id$ in one direction and the counit on the first factor in the other. This proves the assertion on incidence. All constructions are local and independent of the choices of generators.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p13-group}]
+Take $H=A^\vee$ with convolution product dual to the group law and $\Delta$ dual to multiplication of functions. Then \eqref{p13-incidence} evaluated against $f\otimes h$ reads
+\[
+          (u\otimes v)\bigl(f(g)h(gg')\bigr)=u(f)v(h).
+\]
+This is \eqref{p13-shear}. Since $H$ is cocommutative, a left coideal subbundle which is a unital algebra is a sub-bialgebra. Indeed $(H\otimes B)\cap (B\otimes H)=B\otimes B$ by local splitting. Its dual defines a closed submonoid $K$ of $G$.
+
+The shear preserves $K\times K$. Its restriction is a closed immersion into $K\times K$, being the restriction of an isomorphism to a closed subscheme with image there. On functions this is a surjection of vector bundles of the same rank and hence an isomorphism. Applying the inverse to $(g,1)$ gives the inverse of $g$ in $K$. Thus $K$ is a subgroup, and conversely every finite locally free closed subgroup gives such a subbundle by duality. The kernel in \eqref{p13-kernel} is the annihilator of $\im F_u$ by duality. The left integral identity expresses left translation invariance, including translations over all base algebras.
+\end{proof}
+
+\subsection{Inclusion and duality in the same coordinates}\label{p13-sec3}
+The preceding coordinates can be used for more than flags. We give two operations that preserve their meaning over rings in which the order of the group is zero.
+
+\begin{proposition}\label{p13-4}\label{p13-mapping}
+For a homomorphism $f:G\to G'$ and subgroups $K\le G$, $L\le G'$, the condition $f(K)\subseteq L$, meaning factorization of $f|_K$ through $L$, is the bilinear equation
+\[
+    (\ssharp_f)_*(u_K\otimes u_L)=u_K\otimes u_L,
+    \qquad \ssharp_f(g,h)=(g,f(g)h).
+\]
+\end{proposition}
+\begin{proof}
+On dual Hopf algebras the equation reads
+$(\id\otimes f_*)\Delta(u_K)(1\otimes u_L)=u_K\otimes u_L$.
+Exactly as for \eqref{p13-incidence}, apply comultiplication to the first factor and contract it. This gives $f_*(B_{u_K})\subseteq\ker D_{u_L}$, with the converse by the counit. Here $f_*$ preserves both multiplication and comultiplication. By Theorem~\ref{p13-hopf} this is precisely inclusion of the distributions on $K$ in those supported on $L$ after pushforward, which by duality gives the required factorization.
+\end{proof}
+
+Suppose now that $G$ is commutative. Write $K^\perp\subseteq G^D$ for the annihilator under Cartier duality. We use the usual exactness of Cartier duality for finite locally free commutative groups, so $K^\perp=(G/K)^D$. The Fourier transform
+\[
+                   \widehat u(\chi)=u_g(\chi(g))
+\]
+is the canonical identification of distributions on $G$ with functions on $G^D$. The following form of finite Fourier duality avoids a normalization by group order.
+
+\begin{proposition}\label{p13-5}\label{p13-fourier}
+Choose locally a generator $m$ of the invariant distributions on $G^D$. The projective linear isomorphism
+\[
+            [u]\longmapsto [\,h\mapsto m(h\widehat u)\,]
+\]
+is independent of this choice and takes $[u_K]$ to $[u_{K^\perp}]$.
+\end{proposition}
+\begin{proof}
+The map from functions to distributions defined by $m$ is invertible by \eqref{p13-kernel} for the whole group. Left invariance on $K$ gives
+\[
+                      (\chi(k)-1)\widehat u_K(\chi)=0
+                         \qquad(k\in K)
+\]
+as a scheme identity in $k,\chi$. The coefficients in $k$ of $\chi(k)-1$ generate the ideal of $K^\perp$. The transformed distribution therefore factors through $K^\perp$. Moreover $\widehat u_K$ is invariant under translation by $K^\perp$ since multiplication by a character trivial on $K$ does not change its restriction. The same invariance holds for $m$, so the distribution is invariant. It generates the integral line since the linear map is locally invertible.
+\end{proof}
+
+Thus a perfect alternating pairing identifies orthogonal complementation with a projective linear operation on the subgroup scheme. Its fixed subfunctor consists of the subgroups equal to their orthogonal complement. We next obtain a second description of precisely this subfunctor, using operators in a representation.
+
+\subsection{Invariant tensors for a theta group}\label{p13-sec4}\label{p13-thetaSec}
+Suppose $G$ is commutative of rank $n^2$. Use additive notation. A theta group here is a central extension
+\[
+               1\longrightarrow\Gm\longrightarrow\GG
+                     \longrightarrow G\longrightarrow 1
+\]
+whose commutator $e:G\times G\to\Gm$ identifies $G$ with its Cartier dual $G^D$. Let $V$ be a locally free representation of rank $n$ on which the central scalar acts by itself. We assume such a $V$ is given. Write $A_V=\End(V)$ and $\tau(x\otimes y)=y\otimes x$. Conjugation on $A_V$ factors through $G$.
+
+For $T\in A_V\otimes A_V$ the first contractions are
+\[
+                 a_\ell=(\id\otimes\ell)T,\qquad \ell\in A_V^\vee .
+\]
+Equivalently take $x\mapsto(\id\otimes\eta)T(x\otimes y)$ for all $y\in V$ and $\eta\in V^\vee$. This is the polarized operation used in the cubic criterion of Section~\ref{app10}. In characteristic two we keep the two inputs separate.
+
+\begin{theorem}\label{p13-6}\label{p13-theta}
+Inside $\PP(A_V\otimes A_V)$ impose the equations
+\begin{equation}\label{p13-cubics}
+        T\text{ is invariant under diagonal conjugation},\qquad
+        T\tau=T,\qquad [a_\ell,a_m]=0\quad\text{for all }\ell,m .
+\end{equation}
+Invariance is a linear coaction identity for the group scheme. Locally it is imposed on a generator of the line, with trivial character. The resulting scheme represents the Lagrangian subgroups of $G$, namely the finite locally free isotropic subgroups of rank $n$. The contractions span a subbundle of rank $n$ automatically. One can replace $T\tau=T$ by $[T\tau]=[T]$. If diagonal conjugation too is required only to preserve the line, the scheme is $G\times\Lag(G)$. All identifications are natural under base change.
+\end{theorem}
+
+\subsubsection{Distributions on the anti-diagonal}
+Let $\mathcal L$ be the line bundle on $G$ of functions on $\GG$ homogeneous of weight one along the central fibres. Write $P$ for its direct image on $S$. Matrix coefficients give a map $A_V^\vee\to P$, and the dual map is an isomorphism of algebras
+\begin{equation}\label{p13-matrix}
+                         P^\vee \ \simeq\ A_V ,
+\end{equation}
+where multiplication on the left is convolution using the extension. This follows from the matrix coefficient argument of \S\ref{theta} on geometric fibres and the determinant test on the two bundles of rank $n^2$.
+
+In formulas let $U_g$ be the operator of a lift of $g$. Such lifts are local for the faithfully flat topology. For a distribution $u$ on $G$ put
+\begin{equation}\label{p13-embedding}
+                 T(u)=u_g\bigl(U_g\otimes U_g^{-1}\bigr).
+\end{equation}
+The expression inside parentheses is independent of the lift. The subscript means that the functional is applied to every matrix entry as a regular function on $G$.
+
+\begin{lemma}\label{p13-7}\label{p13-anti}
+Formula \eqref{p13-embedding} identifies $H$ with the invariant subbundle of $A_V\otimes A_V$. This identification commutes with base change. For distributions $u,v$, the equation
+\begin{equation}\label{p13-fs}
+                T(u)_{12} T(v)_{23}= T(v)_{13}T(u)_{12}
+\end{equation}
+is equivalent to $\ssharp_*(v\otimes u)=v\otimes u$. Here the indices indicate the two factors acted on in $V^{\otimes3}$.
+\end{lemma}
+\begin{proof}
+Under \eqref{p13-matrix} the two-factor tensor space is the dual of sections of $\mathcal L\boxtimes\mathcal L$ on $G^2$. Diagonal conjugation multiplies the operator at $(g,h)$ by $e(x,g+h)$. Invariance means annihilating the multiples of the coefficients in $x$ of $e(x,g+h)-1$. These coefficients generate the ideal of $g+h=0$. Indeed $e$ identifies $G$ with $G^D$, and equality of the universal character with $1$ is defined by equality of all its coefficients in a local basis of functions. On this anti-diagonal the lift and its inverse trivialize the tensor product of the two line bundles. Restriction to it is surjective on sections since the schemes are finite over $S$. Dualizing gives exactly \eqref{p13-embedding}.
+
+For the left side of \eqref{p13-fs} the three operator factors at $g,h$ are
+\[
+                     U_g\otimes U_g^{-1}U_h\otimes U_h^{-1}.
+\]
+They give a trivialization over the closed immersion $(g,h)\mapsto(g,h-g,-h)$. The resulting map from distributions on $G^2$ into $A_V^{\otimes3}$ is injective by the same restriction argument. On the right the factors at $h,b$ are $U_h U_b\otimes U_b^{-1}\otimes U_h^{-1}$. Setting $g=h+b$ and choosing $U_g=U_h U_b$ identifies these displays. Thus the equality says that the joint distribution of $(h,b)$ given by $v\otimes u$ is preserved by $(h,b)\mapsto(h,h+b)$. This proves the lemma without any pointwise density assumption.
+\end{proof}
+
+\subsubsection{Fourier transform as exchange of the inputs}
+Write $\tau=T(m)$ by Lemma~\ref{p13-anti}. Then $m$ generates the invariant distributions on $G$. Indeed
+\[
+             (U_g\otimes1)\tau(1\otimes U_g^{-1})=\tau
+\]
+translates $m$ by $g$ in \eqref{p13-embedding}, and $\tau$ is primitive. In contrast, conjugating $\tau$ by $U_g\otimes1$ multiplies $m$ by the function $e(g,-)$. The resulting operator is $(U_g\otimes U_g^{-1})\tau$. Applying $u$ in $g$ therefore gives
+\[
+           T(u)\tau=T(\widehat u\,m),\qquad
+            [T(u_K)\tau]=[T(u_{K^\perp})]
+\]
+by Proposition~\ref{p13-fourier}, identifying $x$ with $e(-,x)$. These identities hold on universal lifts, so require no density of geometric points.
+
+\subsubsection{The image of a contraction}
+For a subgroup $K$ let $B_K\subset A_V$ be the image under \eqref{p13-matrix} of the dual of sections of $\mathcal L|_K$. This is a subalgebra of rank $|K|$, where vertical bars denote rank over the base. An element can be viewed as a distribution supported on $K$ with the indicated line bundle coefficients.
+
+\begin{lemma}\label{p13-8}\label{p13-legs}
+For the integral line $[u_K]$ of Theorem~\ref{p13-group}, the spaces of contractions on either side of $T(u_K)$ are both $B_K$. For subgroups $K,L$, the algebras $B_K,B_L$ commute with one another exactly when $e|_{K\times L}=1$.
+\end{lemma}
+\begin{proof}
+The dual pairing defined by the tensor on the two sets of matrix coefficients consists of restriction to $K$, inversion in the second entry and then multiplication followed by $u_K$. The two line bundles on $K$ so paired are inverse to each other. The pairing on functions is perfect by \eqref{p13-kernel} and Theorem~\ref{p13-hopf}. Locally this also proves perfection for the two line bundles. For example, over a local base the coordinate ring of the finite scheme $K$ is semilocal, so an invertible module over it is free. Both restriction maps are surjective. This proves the assertion on contractions.
+
+For the second assertion use the full centralizer identity
+\begin{equation}\label{p13-central}
+         \{c\in A_V:cb=bc\text{ for every }b\in B_K\}= B_{K^\perp}.
+\end{equation}
+As in Proposition~\ref{Mb:product}, commuting with the universal lift over $K$ means killing sections multiplied by the coefficients of $e(k,g)-1$ in $k\in K$. They generate the ideal of $K^\perp$ over any base. Hence commutation with $B_L$ means $L\subseteq K^\perp$ by dual restriction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p13-theta}]
+First impose diagonal invariance and allow $T\tau=aT$ for a unit $a$. Work with a local generator $T=\sum_i a_i\otimes b_i$ using a basis $b_i$ of $A_V$. If $c$ commutes with all the first contractions, then
+\begin{equation}\label{p13-slide}
+          (c\otimes1)T=T(c\otimes1)=T(1\otimes c).
+\end{equation}
+Indeed $aT(c\otimes1)=(c\otimes1)T\tau=T\tau(1\otimes c)=aT(1\otimes c)$. In particular \eqref{p13-slide} holds with $c=a_i$ by the commutation equations. Tensor with $b_i$ in the third slot and sum. We obtain
+\[
+                             T_{12}T_{23}=T_{13}T_{12}.
+\]
+Thus Lemma~\ref{p13-anti} and Theorem~\ref{p13-group} give a finite locally free subgroup $K$. The exchange formula now gives $K=K^\perp$, by injectivity of the two parametrizations. Its rank is $n$. Equivalently, \eqref{p13-slide} makes the entire centralizer commutative here. Indeed $(cd\otimes1)T=T(c\otimes d)=(dc\otimes1)T$ for two centralizing operators, and a contraction gives $1\in B_K$.
+
+Conversely suppose $K$ is Lagrangian and write $T=T(u_K)$. Then $B=B_K$ is commutative, and $T\in B\otimes B$. The last assertion follows from Lemma~\ref{p13-legs} and the subbundle property. Equation \eqref{p13-fs} with both distributions equal gives
+\begin{equation}\label{p13-move}
+                       T(1\otimes b)=(b\otimes1)T
+                       \qquad(b\in B)
+\end{equation}
+by contracting the third slot. We explain why this implies $T\tau=T$, even at a nonreduced subgroup.
+
+Locally $V$ is free of rank one over $B$. Pass to a residue
+field. The tensor gives $B^\vee\simeq B$ by
+Lemma~\ref{p13-legs}, $B$-linearly by \eqref{p13-move}.
+Thus each local factor has simple socle, dual to its residue field.
+By faithfulness choose in each summand of $V$ a vector on which
+that socle acts nontrivially. As in \eqref{soclefree} the sum
+gives an injection $B\to V$, hence an isomorphism by dimension.
+Lift the vector locally by the determinant criterion.
+
+Choose such a generator $v$. Since $B$ is commutative, \eqref{p13-move} shows that $T(bv\otimes cv)$ depends only on $bc$. This proves input symmetry. Invariance follows from Lemma~\ref{p13-anti}. Finally, if conjugation preserves just the tensor line, it acts there by a character $e(-,s)$ for a unique $s\in G$. Left multiplication by $1\otimes U_s^{-1}$ cancels that character, preserving the first contraction space and input symmetry. It is independent of the local lift projectively. Multiplication by $1\otimes U_s$ gives the inverse. These constructions commute with base change.
+\end{proof}
+
+\subsubsection{Trace normalization}
+Over a geometric point, let $T$ represent a Lagrangian $K$. Invariance makes $(\operatorname{tr}\otimes1)T$ a scalar operator, by \eqref{p13-matrix}. The scalar is nonzero exactly when $B_K$ is \'etale. Indeed a nonzero scalar permits the normalization of Section~\ref{app10}. Its projection proof makes $B_K$ diagonal. Conversely the regular representation of a split algebra has a rank-one idempotent of trace one, and the contractions span $B_K$.
+
+This is also equivalent to $K^D$ being \'etale. A point of $\Spec B_K$ evaluates the universal lifts on $K$ by scalars, multiplicatively and with central weight one, by the definition of convolution. Conversely such a character gives an algebra map by linearity on distributions. Two characters differ by a character of $K$, over every test algebra. A point exists over the algebraically closed field since the algebra is finite, nonzero and commutative. Choosing it identifies $\Spec B_K$ with $K^D$. Thus the trace equation selects precisely those Lagrangians whose dual is \'etale. Theorem~\ref{trace} measures the failure integrally.
+
+\subsubsection{Intersections under specialization}
+Over a discrete valuation ring $R$, let $J$ be the schematic intersection of a nonempty finite family of finite locally free subgroups $K_i$. Write $P_J$ for the sections of $\mathcal L|_J$. For every $R$-algebra $C$,
+\[
+          \bigcap_i(B_{K_i}\otimes C)=\operatorname{Hom}_R(P_J,C)
+                         \quad\text{inside }A_V\otimes C .
+\]
+Indeed the distributions on the left kill all the restriction kernels in $P$, since each restriction splits over $R$. The quotient by their sum is $P_J$ by the ideal formula for a scheme intersection.
+
+Write $P_J\simeq R^h\oplus\bigoplus_i R/\pi^{c_i}$ with $c_i>0$. For $C=R/\pi^j$ denote the common space by $E_j$. A map out of $R/\pi^{c_i}$ sends $1$ into $\pi^{\max(0,j+t-c_i)}$ at level $j+t$. Reducing to level $j$ gives
+\begin{equation}\label{survival15}
+ \operatorname{length}\operatorname{im}(E_{j+t}\to E_j)
+   = hj+\sum_i\min(j,\max(c_i-t,0))
+   =\sum_{v=t}^{t+j-1}\left(h+\#\{i:c_i>v\}\right).
+\end{equation}
+At $t=0$ this gives $\ell_j=\operatorname{length}E_j$, with $\ell_j-\ell_{j-1}-h$ counting exponents at least $j$. There is no jump on reduction precisely when $J$ is flat, since $\mathcal L|_J$ is invertible.
+
+At any fixed $j$, denote the observed length by $F(t)$. Its eventual value is $hj$, and telescoping gives
+\[
+          \#\{i:c_i>t\}=\sum_{s\ge0}(F(t+sj)-F(t+sj+1)).
+\]
+Thus observing survival into any one level recovers the entire list. The argument applies to $\operatorname{Hom}_R(M,R/\pi^j)$ for every finite $R$-module $M$.
+
+\subsubsection{Intersection orders in the superspecial case}
+Work over the splitting ring of Lemma~\ref{coord} in dimension $g$, with a perfect alternating pairing and a theta representation. For any nonempty family $K_i$ let
+\[
+       p^{c+b}=\dim E_1,\qquad
+       p^c=\dim\operatorname{im}(E_p\longrightarrow E_1).
+\]
+These dimensions determine both the module of functions on the schematic intersection $J$ and the nonzero Smith entries of the multiplication map $\mu^\perp$ for the operator spaces $B_{K_i^\perp}$. More precisely,
+\begin{align*}
+ \OO(J)&\simeq R^{p^c}\oplus (R/\lambda^{p-1})^{p^{c+b}-p^c},\\
+ P_{\mu^\perp}(T)&=p^{2g-c-b}
+             \left(\sum_{j=0}^{p-1}T^{(p-1)j}\right)^b .
+\end{align*}
+Conversely the two values of this polynomial at $1$ and $0$ recover the two dimensions.
+
+Indeed, for at least two subgroups $J$ is the kernel of
+\[
+   \prod_i K_i\longrightarrow G^{g(l-1)},\qquad
+          (x_1,\ldots,x_l)\longmapsto(x_i-x_1)_{2\le i\le l},
+\]
+where $G$ is the elliptic factor of Lemma~\ref{coord}. This is a sum of subgroup inclusions, one along the negative diagonal and the others on the coordinate axes. By Corollary~\ref{contact} every torsion exponent of $\OO(J)$ equals $p-1$. A single subgroup has no such torsion. The formula for the image in $E_1$ now identifies the two dimensions as the special and generic orders of $J$, respectively. On each fibre, the sum of the orthogonals is the annihilator of $J$. Its order is $p^{2g}$ divided by the order of $J$. Apply Proposition~\ref{Mb:product} and Theorem~\ref{smith}. For Lagrangians the original operator spaces serve in both measurements.
+
+\paragraph{An example with several torsion exponents.}
+Let $q=p^m$, $R=\Z_p[\zeta_q]$, $\pi=\zeta_q-1$. In $\mu_q\times\Z/q\Z$ the graphs $x\mapsto1$ and $x\mapsto\zeta_q^x$ agree at zero. At $0<x<q$ their intersection is cut out by $\zeta_q^x-1$, of valuation $p^{v_p(x)}$ by the cyclotomic Eisenstein equation. Hence $h=1$, and the exponent $p^a$ occurs $\varphi(p^{m-a})$ times for $0\le a<m$. Their sum is $m\varphi(q)$. Because the image of the difference map $\Z/q\Z\to\mu_q$ on the special fibre is cut out by one equation, these intersection lengths already determine every elementary divisor of the cyclic Fourier matrix by Theorem~\ref{kernelmaximum}. Section~\ref{app14} identifies this sum with the exact conductor exponent of the algebra of all graphs. For $m=1$ the common dimension jumps from one to $p$. The lattice of Section~\ref{app12} preserves dimensions for a finite group action, a different requirement from extending the specified group scheme.
+
+\illustration{collision}{Two graphs for $p=3$. The three labelled sections in each graph are indexed by the constant factor. On the left only the sections over zero coincide. On the right each of the two other pairs also meets, contributing one copy of the residue field to the intersection algebra.}
+
+\subsubsection{A check in characteristic zero}
+In a simultaneous eigenbasis for a constant Lagrangian $K$ over $\mathbb C$, take the uniform distribution with mass $1/|K|$ at each point. On $e_i\otimes e_j$ the operator \eqref{p13-embedding} averages the ratio of two eigencharacters. The answer is $1$ for $i=j$ and $0$ otherwise. Contracting the second output with $\eta$ therefore gives $x_i y_i\eta_i$ in coordinate $i$. This is exactly the trilinear operation studied in Sections~\ref{app10}, \ref{app11} and~\ref{app12}. For a constant subgroup in residue characteristic dividing $|K|$ the integral line still exists, although uniform mass $1/|K|$ is undefined. For a general Lagrangian it is the \'etaleness of the dual that decides trace normalization.
+
+\subsection{Isogenies out of a fixed elliptic curve}\label{p13-sec5}\label{p13-ell}
+Let $q:E\to S$ be an elliptic curve with origin $0$. For $N\ge2$ put
+\[
+                  \mathcal M=\OO_E(N[0]),\qquad V=q_*\mathcal M .
+\]
+The latter is locally free of rank $N$ and commutes with base change by Riemann--Roch and cohomology and base change. The theta group of $\mathcal M$ is the central extension of $E[N]$ given by translations together with isomorphisms of the translated line bundle with $\mathcal M$. Use the weight-one convention on sections. Its commutator is perfect, by the usual theta pairing for the polarization $[N]$ \cite[Chapter VIII]{13-thetaRef}. Equivalently these statements can be checked on geometric fibres, where the commutator is the Weil pairing up to inversion.
+
+\begin{corollary}\label{p13-9}\label{p13-iso}
+The projective scheme \eqref{p13-cubics} for this action represents degree-$N$ isogenies out of $E$ up to isomorphism of the target. It is finite locally free of degree
+\[
+                          \sigma_1(N)=\sum_{a\mid N}a .
+\]
+It also has a presentation in the bundle of projective dimension $N^2-1$ by the rank-$N$ piece of \eqref{p13-shear} for $G=E[N]$.
+\end{corollary}
+\begin{proof}
+Kernels identify the isogeny problem with finite locally free subgroups of rank $N$ in $E[N]$. This uses the quotient by a finite locally free subgroup and the dual isogeny. Katz and Mazur prove that this problem is finite flat over the moduli stack of elliptic curves \cite[Theorem 6.8.1]{13-km}.
+
+Every such subgroup is isotropic, including over nonreduced bases. Indeed on the universal isogeny problem the condition is closed and holds after inverting $N$. There it can be checked on the constant groups after an \'etale cover. An index-$N$ sublattice in $\Z^2$ has determinants divisible by $N$, so the alternating pairing on $(\Z/N)^2$ restricts trivially. The universal base is flat over $\Z$ by the cited theorem and flatness of the elliptic stack. Equality of the two morphisms on the universal subgroup squared therefore extends across $N$, since its functions have no $N$-torsion. Pull back to the given base. Theorem~\ref{p13-theta} applies.
+
+The degree follows on the characteristic-zero fibre by counting index-$N$ sublattices of $\Z^2$. In triangular form the positive diagonal entries are $a,N/a$ and there are $a$ choices of the remaining entry. Flatness gives the same degree on every fibre.
+\end{proof}
+
+For composite $N$ this includes noncyclic kernels. At $N=p^2$, for example, multiplication by $p$ gives an extra kernel beyond the cyclic subgroups in characteristic zero.
+
+\subsubsection{Equations for chains of isogenies}
+Fix successive degrees $n_1,\ldots,n_r$ and put $N_j=\prod_{a\le j}n_a$, $N=N_r$. Work throughout in $H=\OO(E[N])^\vee$, with direct image to the base understood. Take solutions $u_1,\ldots,u_r$ of \eqref{p13-integral} of ranks $N_1,\ldots,N_r$ and impose
+\[
+          \Delta(u_j)(1\otimes u_{j+1})=u_j\otimes u_{j+1}
+                   \quad(1\le j<r).
+\]
+They represent chains of the specified isogenies up to compatible isomorphisms. Indeed the successive composite kernels $K_j$ form a flag in $E[N]$. Conversely the flag yields the maps $E/K_{j-1}\to E/K_j$, starting with $K_0=0$. The quotient by $K_j/K_{j-1}$ identifies the target canonically. Composing successive arrows amounts to forgetting the intermediate distribution. This describes the source and the composition of the correspondence. It does not supply coordinates for the target curve without taking the quotient.
+
+\illustration{chain}{Two successive isogenies. Both distributions live on the original torsion scheme. The curved arrow keeps only the second one, which represents the composite.}
+
+\subsection{A supersingular calculation in characteristic two}\label{p13-sec6}\label{p13-ss}
+Let $E$ be the curve $y^2+y=x^3$ over an algebraically closed field $k$ of characteristic two. We compute the quadratic scheme for degree two directly. At the origin take $t=x/y$. The tangent formula gives
+$[2](x,y)=(x^4,y^4+1)$ on the affine chart. Thus the kernel is supported at the origin and $[2]^*t$ starts with $t^4$. Its coordinate algebra and coproduct are
+\begin{equation}\label{p13-ell2}
+       A=k[t]/(t^4),\qquad
+       \Delta_A(t)=x+y+x^2y^2,\qquad x=t\otimes1,\quad y=1\otimes t.
+\end{equation}
+Here $x,y$ on the right are local variables. For the coproduct, the automorphism multiplying the affine $x$-coordinate by a primitive cube root of unity forces total degrees congruent to $1$ modulo $3$. The degree-four term of the formal group law is symmetric and has no pure powers. Associativity forces the coefficient of $x^3y+xy^3$ to vanish, by comparing $x^2yz$ in three variables. Substitution of the same parameter in both slots then fixes the coefficient of $x^2y^2$ to be $1$. Higher terms vanish in the truncated ring.
+
+There is only one geometric subgroup of rank two, with ideal $(t^2)$. Its invariant distribution picks out the coefficient of $t$. Hence the chart $u(t)=1$ contains the full rank-two fibre. Write
+\[
+                      (u(1),u(t),u(t^2),u(t^3))=(a,1,c,d).
+\]
+For $0\le i,j<4$ evaluate \eqref{p13-shear} on $x^iy^j$. The nonzero differences, omitting repetitions, are
+\[
+                  a+c^2,\quad ac,\quad ad,\quad ac+cd,\quad
+                  c^2+d,\quad cd .
+\]
+Their ideal is $(a+c^2,d+c^2,c^3)$, since $ac+c(a+c^2)=c^3$. Conversely substitution of $a=d=c^2$ and $c^3=0$ kills every difference. This chart has one point, so all of it belongs to the rank-two piece. We obtain
+\[
+                       \Spec k[c]/(c^3).
+\]
+The distinction is visible over $k[\epsilon]/(\epsilon^3)$. Setting $c=\epsilon$ gives a family with $a=d=\epsilon^2$ which cannot extend to $k[\epsilon]/(\epsilon^4)$ with the same first derivative. Counting geometric solutions would lose both the deformation and the obstruction.
+
+\subsection{Liftable solutions}\label{p13-sec7}
+We finish with a contrast between a torsion scheme of an elliptic curve and a different model of the same abstract group in characteristic zero. This also gives an explicit bound on how long a spurious solution can persist. Fix an odd prime $p$. Take $R$ to be the ring of integers of $\mathbb Q_p(\zeta_p,t)$ with $t^2=\zeta_p-1$. Write $\rho=t^{p-1}$. Then $t$ is a uniformizer and $p$ is a unit times $\rho^2$.
+
+Let $F$ be the finite locally free group scheme with coordinate ring
+\begin{equation}\label{p13-ot}
+              R[X]\Big/\left(\frac{(1+tX)^p-1}{t^p}\right),
+                \qquad X\longmapsto X\otimes1+1\otimes X+tX\otimes X .
+\end{equation}
+The polynomial is monic and integral. The group identities follow on the generic fibre and hence over $R$ by freeness. This is a group of order $p$ of the kind classified by Tate and Oort \cite{13-ot}. The generic fibre is split of order $p$ and the special fibre is $\alpha_p$, the additive group with coordinate $X^p=0$.
+
+\begin{proposition}\label{p13-10}\label{p13-threshold}
+In the subgroup scheme of $F^{r+s}$ consider subgroups whose projection to the first $r$ factors is an isomorphism. This open chart in the rank-$p^r$ piece of Theorem~\ref{p13-group} has ring
+\[
+             R[a_{ij}:1\le i\le s,\ 1\le j\le r]/
+                 \bigl(\rho(a_{ij}^p-a_{ij}):i,j\bigr).
+\]
+The closure of its generic fibre is the disjoint union of the $p^{rs}$ sections with Teichm\"uller entries. Over an unramified extension of $R$, every residue matrix lifts modulo $t^{p-1}$. It lifts modulo $t^p$ if and only if all its entries belong to $\F_p$.
+\end{proposition}
+
+\begin{proof}
+Projection being an isomorphism is open by the determinant test. A subgroup in the chart is the graph of a homomorphism $F^r\to F^s$, hence is given by $rs$ endomorphisms of $F$. We compute this last functor over arbitrary $R$-algebras to retain the torsion in its equations.
+
+The points $X_j=(\zeta_p^j-1)/t$ satisfy $X_j/t\equiv j\bmod t$. By Lemma~\ref{cyclic} this is the model $C_1$. Indeed the least valuation of a nonzero difference between integral function values at distinct labels is one, which reads off the exponent. Take $Y(X_j)=t[j]$ with Teichm\"uller lifts. Then
+\[
+      Y^p=\rho Y,\qquad
+      \Delta Y=Y\otimes1+1\otimes Y+
+            \rho\sum_{i=1}^{p-1}b_i Y^i\otimes Y^{p-i},\quad b_i\in R .
+\]
+The addition coefficients in that lemma are divisible by $p$ before scaling. Scaling costs $t^{p-1}=\rho$, leaving the indicated factor. Equivalently $Y$ is the weight-one projection of $X$ divided by a unit, since the projected value at $X_1$ is $t$ times a unit.
+
+Every group endomorphism commutes with multiplication by $u$ and so sends $Y$ to $aY$. The weight-one summand remains free on $Y$ after any base change, since $p$ is odd and differences of distinct Teichm\"uller units are units. The power relation forces $\rho(a^p-a)=0$, and the displayed coproduct proves sufficiency. Inverting $t$ and contracting the ideal back to $R$ gives the equations $a_{ij}^p-a_{ij}=0$, since the resulting quotient is free over $R$. The distinct roots give the asserted sections. The lifting statements follow on reducing the equations modulo the indicated powers.
+\end{proof}
+
+For $r=s=1$ one sees a whole affine line of subgroup solutions on this chart in the special fibre. Only the $p$ prime-field points come from the generic fibre there. For an elliptic curve the degree-$p$ problem remains finite by Corollary~\ref{p13-iso}, even in the supersingular case. Section~\ref{p13-ss} illustrates how a multiplicity can arise. Even for the same size of generic group, the choice of integral model is essential.
+
+\subsubsection{The same chart for the tensor equations}
+In the square case $r=s$ the Lagrangian chart of Theorem~\ref{p13-theta} is obtained by imposing $a_{ij}=a_{ji}$. We verify the pairing, since checking symmetry on the generic fibre alone would miss the torsion in Proposition~\ref{p13-threshold}.
+
+Lemma~\ref{cyclic} already gives the symmetric self-duality of $C_1$ since $v_t(\zeta_p-1)=2$. In coordinates $g=1+tX$ the Hopf pairing $(g^j,g^l)=\zeta_p^{jl}$ has $(X^a,X^b)\equiv\delta_{ab}a!\bmod t$ for $0\le a,b<p$. Indeed taking $a$ differences in $j$ gives $(\zeta_p^l-1)^a$, divisible by $t^{2a}$. By symmetry the double difference is also divisible by $t^{2b}$. After division by $t^{a+b}$ only the diagonal survives, with the $a$th difference of $l^a$ at zero.
+
+Multiplication by each $u\in\F_p^\times$ is self-adjoint, as can be checked before reduction. The distinct weights make the powers $Y^i$ pairwise orthogonal. The only repeated weight is that of $1$ and $Y^{p-1}$, and these pair to zero by the counit. Every endomorphism $Y\mapsto aY$ acts diagonally and is therefore self-adjoint over every base. Under the standard alternating pairing on $F^r\times(F^r)^D$, the graph is isotropic exactly when the map equals its transpose. This proves the assertion. The standard theta action is the Heisenberg action on functions on $F^r$, by translations and characters \cite[\S8.29]{13-thetaRef}.
+
+The commuting contraction equations therefore have the same lifting threshold. For instance a slope in $\F_{p^2}\setminus\F_p$ in dimension one passes all tests modulo $t^{p-1}$ and fails modulo $t^p$, after the unramified quadratic extension. This concerns the group in \eqref{p13-ot}, without identifying it with torsion of an elliptic curve.
+
+Here the threshold uses the coproduct of $Y$. Section~\ref{app14} gives a uniform bound from ramification and exponent.
+
+\small
+\par\endgroup
+
+\begingroup
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\len}{\operatorname{length}}
+
+\section{Lifting a subgroup from finite precision}\label{app14}
+\subsection{The lifting bound}\label{p14-sec1}
+Suppose $p$ is odd and $A$ is an abelian scheme over $\Z_p$. A subgroup of $A[p]$ over $\F_p$ that lifts to $\Z/p^2\Z$ lifts uniquely to $\Z_p$. There can be many lifts to $\Z/p^2\Z$, only one of which continues indefinitely. This distinction between extending a subgroup and extending a particular choice of lift is essential.
+
+Let $R$ be a complete discrete valuation ring with fraction field of characteristic zero and residue field $k$ of characteristic $p$. Write $\pi$ for a uniformizer, normalize $v(\pi)=1$, and put
+\[
+ e=v(p),\qquad N=ne,\qquad a=\left\lfloor\frac e{p-1}\right\rfloor+1 .
+\]
+Fix $n\ge1$ and a commutative finite locally free group scheme $G/R$ killed by $p^n$. All subgroups are closed and finite locally free. For a commutative finite free $R$-algebra $B$ write $B_j=B/\pi^jB$. Put $S=\Sub_r(G)$, the scheme of subgroups of order $r$.
+
+\begin{theorem}\label{p14-1}\label{p14-thm:lifting}
+For every $b\ge a$, reduction induces a bijection
+\[
+ S(B)\ \xrightarrow{\ \sim\ }\ \im\big(S(B_{b+N})\longrightarrow S(B_b)\big).
+\]
+In particular each point at depth $m\ge a+N$ agrees with a unique integral point through depth $m-N$.
+\end{theorem}
+The precision depends only on the exponent and the ramification. It is independent of the order of $G$, the rank of $B$ and the dimension of any ambient abelian variety. Allowing the coefficient algebra to vary is essential for recovering the equations of a closure. Tests with $B=R$ alone can miss entire components, as Section~\ref{app15} illustrates.
+
+\illustration{correction}{An integral solution is determined by its restriction to $B_a$. A solution at $B_{b+N}$ certifies that the indicated point at $B_b$ comes from such a solution. The two points above it need not agree.}
+
+\subsubsection{Approximation and deformation of isogenies}
+Greenberg's approximation theorem \cite{14-greenberg} gives bounds for a fixed finite type scheme over a henselian discrete valuation ring. Vasiu and Zink \cite[Theorem 1]{d18vz} bound the defect of a map that is an isomorphism on the generic fibre. To start with a subgroup over a truncated base, factor an isogeny through its quotient. Raynaud's embedding theorem and the Grothendieck--Messing deformation theorem are the two inputs. The latter turns the problem into a pair of inclusions of modules. We will need both inclusions to count solutions, although one suffices to estimate the precision lost.
+
+\subsection{Two inclusions of Hodge submodules}\label{p14-sec2}
+We use covariant Dieudonn\'e crystals. For a $p$-divisible group $X$ the Hodge submodule $F_X$ fits in the sequence
+\[
+ 0\longrightarrow \omega_{X^\vee}\longrightarrow D_X
+ \longrightarrow \Lie X\longrightarrow0 ,
+ \qquad F_X=\omega_{X^\vee}.
+\]
+Here $\vee$ denotes Cartier duality, and $\omega$ denotes invariant differentials. In evaluating a crystal over a thickening we specify a filtration only when a lift has been chosen.
+
+By Raynaud's theorem \cite[Theorem 4.65]{14-raynaud}, applied over the local base $R$, embed $G$ in an abelian scheme. Passing to $p$-divisible groups in the quotient isogeny gives an isogeny $f:X\to Z$ with kernel $G$. We may base change it to $B$. The algebra $B$ is a product of complete local rings. We work on one factor at a time.
+
+Fix $H_a\in S(B_a)$. Over $B_a$ form
+\[
+ X_a\xrightarrow{u}Y_a=X_a/H_a\xrightarrow{v} Z_a ,
+ \qquad vu=f_a .
+\]
+For $j\ge a$ the ideal $\pi^aB_j$ has nilpotent divided powers, induced by $x\mapsto x^l/l!$ on $\pi^a B$. Indeed
+\[
+ al-e\,v_p(l!)\ \ge\ a+(l-1)\big(a-e/(p-1)\big).
+\]
+The same estimate for products of divided powers gives nilpotence. The formula descends since the divided powers of $\pi^j B$ lie in $\pi^jB$. This explains the strict inequality in the choice of $a$, including at $p=2$.
+
+Evaluate the crystals of $X_a,Y_a,Z_a$ on these thickenings and take inverse limits. This gives finite free $B$-modules and maps
+\[
+ D_X\xrightarrow{U}D_Y\xrightarrow{V}D_Z,\qquad VU=D(f).
+\]
+The given $X,Z$ supply direct summands $F_X,F_Z$. All three groups have the same dimension and height. The maps $U,V$ become invertible after inverting $p$, and $p^n U^{-1}$ and $p^n V^{-1}$ are integral. Indeed $[p^n]$ factors through each quotient isogeny. Also $D(f)$ identifies $F_X[1/p]$ with $F_Z[1/p]$, by applying the same observation to $f$ over $B$.
+
+\begin{lemma}\label{p14-2}\label{p14-lemma:gm}
+Subgroups over $B_j$ reducing to $H_a$ correspond bijectively to direct summands $L_j\subset D_Y\otimes B_j$ lifting $F_{Y_a}$ and satisfying
+\begin{equation}\label{p14-eq:inc}
+                 U F_X\subset L_j,\qquad V L_j\subset F_Z
+                 \pmod{\pi^j}.
+\end{equation}
+The bijection is compatible with reduction.
+\end{lemma}
+
+\begin{proof}
+A subgroup supplies the factorization by its quotient. In the other direction the Grothendieck--Messing theorem \cite[Ch.~V]{14-messing}, \cite[Theorem 4.1.5 and Remarks 4.1.6]{14-conrad} lifts the middle group from $L_j$ and the two maps from \eqref{p14-eq:inc}. Uniqueness of a lift of a homomorphism gives the prescribed composite $f_j$.
+
+We include a flatness argument. Let $w:Z\to X$ satisfy $wf=fw=[p^n]$, with the identity objects understood. Write $\tilde u,\tilde v$ for the lifts. Then $\tilde u w\tilde v=[p^n]$ on the middle group by uniqueness, since this holds over $B_a$. Thus $\tilde u$ and $u'=w\tilde v$ are inverse up to $[p^n]$. Both are epimorphisms for the fppf topology, with finite kernels.
+
+Put $T=\ker u'$. The map $X_j[p^n]\to T$ induced by $\tilde u$ is finite and on the special fibre is faithfully flat of degree $r$, by the quotient theorem over a field. Here $X_j=X\otimes B_j$. Write $s$ for the order of the special fibre of $T$. Its algebra is generated by $s$ elements as a $B_j$-module. The algebra of $X_j[p^n]$ is generated by $r$ elements over that of $T$, by Nakayama's lemma and freeness over the semilocal special fibre of $T$. The resulting surjections
+\[
+ B_j^{rs}\longrightarrow \OO(T)^r\longrightarrow\OO(X_j[p^n])
+\]
+compose to an isomorphism, since the end modules are free of rank $rs$. Pulling back along the identity of $T$ proves flatness of $\ker\tilde u$ of rank $r$. This kernel lies in $G_j$, and its quotient recovers the lifted factorization. This proves the assertion.
+\end{proof}
+
+\subsection{Correcting the last digits}\label{p14-sec3}
+\begin{proof}[Proof of Theorem~\ref{p14-thm:lifting}]
+A compatible family of subgroups at all depths is an integral subgroup. Indeed the corresponding quotients of the fixed finite free Hopf algebra have compatible bases after lifting a basis over the residue field. Their limit is a free quotient, and the Hopf conditions hold by separatedness.
+
+The only possible integral middle filtration is
+\begin{equation}\label{p14-eq:sat}
+ L_*=D_Y\cap U(F_X[1/p])\quad\text{in }D_Y[1/p].
+\end{equation}
+Indeed the two inclusions force equality after inverting $p$, and a direct summand is saturated for $p$. This proves uniqueness above $H_a$. The issue is whether the intersection is a summand and reduces to the required filtration. The ring $B$ may have zero divisors.
+
+Given $L_m$ with $m=b+N$, lift a basis and a complement to decompose $D_Y=L\oplus W$. Write
+\[
+ U|_{F_X}=\binom{A}{C},\qquad
+ \operatorname{pr}_{F_X}\circ(p^n U^{-1})=(P\ \ Q)
+\]
+using any splitting on $D_X$. The first block $A$ is square. The left inclusion gives $C\in\pi^m\Hom(F_X,W)$, and
+\[
+ PA+QC=p^n I,\qquad PA=p^n(I-QC/p^n).
+\]
+The parenthesis is invertible since $m>N$. Hence $A$ is invertible over $B[1/p]$ by determinants, and $p^n A^{-1}=(I-QC/p^n)^{-1}P$ is integral. It follows that
+\begin{equation}\label{p14-eq:graph}
+       T=CA^{-1}\ \in\ \pi^b\Hom(L,W).
+\end{equation}
+Now \eqref{p14-eq:sat} is the graph of $T$ over $L$. Its reduction modulo $\pi^b$ agrees with $L_m$ at that depth. Both inclusions in \eqref{p14-eq:inc} hold integrally for $L_*$, the second by saturation of $F_Z$. Applying Lemma~\ref{p14-lemma:gm} at all depths and passing to the limit proves existence. The reverse inclusion in the image statement is immediate.
+\end{proof}
+
+\subsubsection{Maps, flags and pairings}
+An integral morphism of two finite flat groups killed by $p^n$ is determined by its reduction at depth $a$. Indeed apply the theorem to its graph. A corrected graph is still a graph since the first projection is an isomorphism modulo $\pi$, hence an isomorphism by the determinant test on finite free algebras. Thus the same image formula holds for homomorphisms.
+
+For flags we also need uniqueness for maps between groups defined over $B$ itself. The corrected subgroups need not descend to $R$. Here is a direct argument. For a finite locally free commutative group over $B$, let $I$ be the augmentation ideal. For $x\in I$,
+\[
+                  [p]^*x-px\in pI^2+I^p .
+\]
+Indeed expand the iterated coproduct in $p$ slots using the splitting $B\oplus I$. The terms with one occupied slot give $px$ on the diagonal. For two through $p-1$ occupied slots the subsets form free orbits under cyclic permutation. Within each orbit the diagonal restrictions agree by commutativity of the group. The term with all slots occupied belongs to $I^p$ on the diagonal.
+
+Suppose a nonzero map $\phi$ reduces to zero at depth $a$. Let $b\ge a$ be the largest integer for which the pullback of the target augmentation ideal lies in $\pi^b$ times the source algebra. Since $pb>b+e$ and $2b+e>b+e$, the displayed identity makes this integer exactly $b+e$ for $[p]\phi$. Here multiplication by $p$ raises the valuation by exactly $e$ by freeness over $R$. Iteration contradicts $[p^n]\phi=0$.
+
+Suppose a diagram requires $h(K)\subset K'$ for a given map $h:G\to G'$. Correct both subgroups. The composite $K\to G'\to G'/K'$ vanishes at depth $a$ and hence vanishes integrally by this argument. This handles flags as well. For a perfect alternating pairing into $\mu_{p^n}$ the formation of the annihilator commutes with base change by Cartier duality. If the original subgroup equals its annihilator, the corrected subgroup does too, by uniqueness. Consequently Theorem~\ref{p14-thm:lifting} holds unchanged for each of these moduli problems. In particular it applies to the Lagrangian subgroups of $A[p^n]$ for any principally polarized abelian scheme $A/R$.
+
+\subsection{The number of approximate solutions}\label{p14-sec4}
+Return to $S=\Sub_r(G)$ without a pairing condition. Write $K^D$ for the Cartier dual of a finite group. For $K\in S(R)$ set
+\[
+       M_K=\omega_{K^D}\otimes_R\omega_{G/K},\qquad
+       w_K=\len_R M_K .
+\]
+These modules are killed by $p^n$. The next calculation describes exactly the freedom to change the last digits.
+
+\begin{theorem}\label{p14-3}\label{p14-thm:count}
+For $j\ge a$, the fibre of $S(R_j)\to S(R_a)$ over $K_a$ is in bijection with $\Hom_R(M_K,\pi^aR_j)$. The relative cotangent module of $S$ pulled back to $K$ is isomorphic to $M_K$. If $|k|=q$ and $M_K\simeq\bigoplus_i R/\pi^{d_i}$, the fibre has size $q^{\sum_i\min(d_i,j-a)}$. In particular
+\[
+              |S(R_j)|=\sum_{K\in S(R)}q^{w_K}
+              \qquad(j\ge a+N).
+\]
+\end{theorem}
+
+\begin{proof}
+Use the actual quotient $Y=X/K$ to choose the reference filtration $F_Y$. Split $D_Y=F_Y\oplus\Lie Y$. Every lifting of the filtration at depth $a$ is a graph with entries in $\pi^a R_j$. Put
+\[
+             A=U|_{F_X}:F_X\to F_Y,\qquad
+             D=\Lie(v):\Lie Y\to\Lie Z .
+\]
+The two conditions on a graph $T$ are exactly
+\[
+                   TA=0,\qquad DT=0.
+\]
+Indeed $U F_X$ already lies in $F_Y$, and the projection of $V$ to $\Lie Z$ vanishes there. Pairing $T$ against linear forms on $\Lie Y$ turns these conditions into a map from $\cok A\otimes\cok D^{\mathsf t}$ to $\pi^a R_j$.
+The conormal sequences for $u^\vee$ and $v$ identify the two cokernels with $\omega_{K^D}$ and $\omega_{G/K}$ respectively. One may take these sequences on the abelian schemes in the original factorization, since their invariant differentials agree with those of their $p$-divisible groups.
+
+For the cotangent assertion take a finite length $R$-module $I$ killed by $\pi^j$ and use the split thickening $R_j\oplus I\to R_j$ with zero higher divided powers on $I$. With the constant lift as reference the same graph calculation gives $\Hom_R(M_K,I)$, naturally in $I$. By the universal property of differentials this identifies the two representing modules modulo $\pi^j$ for every $j$, hence over $R$ by completeness. Finally count the possible images of each cyclic generator. For $j\ge a+N$ the fibres above integral points exhaust the set by Theorem~\ref{p14-thm:lifting}, and $d_i\le N$.
+\end{proof}
+
+\subsubsection{Local loss of precision}
+Assume $k$ is finite. Let $C_j$ be the fibre above $K_a$ and omit zero summands in the list of $d_i$. The graphs identify $C_j$ with $\operatorname{Hom}_R(M_K,R_{j-a})$ compatibly in $j$, by division by $\pi^a$. Thus in cyclic coordinates $C_j\simeq\prod_i \pi^{\max(a,j-d_i)}R_j$. Equation~\eqref{survival15} gives
+\begin{equation}\label{p14-transition}
+ \log_q|\im(C_{j+t}\to C_j)|
+       =\sum_i\min\{j-a,\max(d_i-t,0)\}.
+\end{equation}
+At any fixed $j>a$ this recovers the list by telescoping. For $j\ge a+N$ a single difference from $t$ to $t+1$ counts the $d_i>t$. The least extra precision forcing agreement with $K$ at any $j>a$ is $\max_i d_i$, zero for an empty list. The size of $C_j$ alone at high precision gives only the sum.
+
+\illustration{digits}{At $j\ge a+3$ the heights give the logarithm in \eqref{p14-transition}. The two cotangent modules have the same length. The second extra digit separates them.}
+
+\subsubsection{The polarized case}
+There is a smaller module for the Lagrangian problem. Suppose $G=X[p^n]$ for the $p$-divisible group of a principally polarized abelian scheme, and let $K$ be an integral Lagrangian. In Theorem~\ref{p14-thm:count} and \eqref{p14-transition}, for the scheme of Lagrangians replace $M_K$ by
+\begin{equation}\label{p14-symmodule}
+                          \Sym^2_R\omega_{K^D}.
+\end{equation}
+
+To see this, factor $[p^n]$ as $X\xrightarrow{u}Y\xrightarrow{v}X$. Dualizing in reverse order, using the principal polarization on the outside, replaces the kernel $K$ by $K^\perp$. Indeed $\ker v=G/K$ and its dual in $G^D$ is the annihilator of $K$. The same calculation applies to every truncated factorization. At our reference point the two factorizations therefore have a unique identification of the middle terms. It is the principal self-duality of the quotient, with pullback $p^n$ times the original polarization. On crystals the resulting pairing is perfect and alternating. One can check alternation after inverting $p$ by the pullback formula, since $D_Y$ is free over $R$.
+
+Crystalline duality identifies the filtration for a dual lift with the annihilator of the original filtration \cite[\S5]{14-bm}. Thus under Lemma~\ref{p14-lemma:gm} the operation of taking the orthogonal subgroup sends the middle filtration to its perpendicular. Choose a Lagrangian complement to $F_Y$ in $D_Y$, identifying it with $F_Y^\vee$. Such a complement is obtained by lifting a dual basis and cancelling the strictly upper triangular entries of its alternating pairing by adding vectors of $F_Y$. This works also at two.
+
+The graph of $T:F_Y\to F_Y^\vee$ is its own perpendicular exactly when the associated bilinear form is symmetric. Moreover $v$ is adjoint to $u$, so $D$ in the proof of Theorem~\ref{p14-thm:count} is the dual of $A$ under these pairings. For a symmetric form the two equations therefore both say that the form vanishes on $\im A$ in either argument. Such forms are
+\[
+          \Hom_R(\Sym^2_R(\cok A),\pi^aR_j).
+\]
+The same proof over the square-zero thickening used there identifies the cotangent module. This proves \eqref{p14-symmodule}. In particular if $\omega_{K^D}$ has exponents $h_1,\ldots,h_l$, the list for the Lagrangian problem is $\min(h_i,h_j)$ for $i\le j$. This uses a quotient by the symmetry relations, without dividing by two.
+
+\begin{corollary}\label{p14-4}
+Over a finite residue field, fix \emph{any} $j>a$. The sizes of the images in \eqref{p14-transition} for $t\ge0$ determine $\omega_{K^D}$ up to isomorphism in the Lagrangian problem.
+\end{corollary}
+\begin{proof}
+The passage to the symmetric square loses no information about
+the cyclic lengths. If $m_t$ of the $h_i$ exceed $t$, then
+$\binom{m_t+1}{2}$ exponents of \eqref{p14-symmodule} do. Recover the latter counts as above, invert the triangular numbers and difference. This works also at two.
+\end{proof}
+
+At the first target depth $j=a+1$ the logarithm itself is $\binom{m_t+1}{2}$. Summing the recovered $m_t$ gives $\len_R\omega_{K^D}$. Whenever the theta representation of Section~\ref{theta} is given, this length is exactly the valuation of the partial trace of its primitive tensor. For two generically complementary Lagrangians, these two independent counts therefore determine the largest elementary divisor of the product map.
+
+For example, at odd $p$ use the splitting ring of Lemma~\ref{coord} and a Lagrangian with $r=\dim_k W(L)$. In the notation of Section~\ref{model}, its closure is $G^r\times H^{g-2r}$. The first factor is self-dual and its cotangent exponent is $p^2-1$. The line $H$ has parameter of valuation one, and $v(\zeta_p-1)=p+1$. Its dual therefore has parameter of valuation $p$ by Lemma~\ref{cyclic}, giving exponent $p(p-1)$. The sum of the exponents is $gp(p-1)-r(p-1)^2$, as in \eqref{onetensor}. Here even the first count determines the entire list. There are $g-r$ positive exponents. Consequently
+\[
+    \dim_k\bigl(M_K/\pi M_K\bigr)=\binom{g-r+1}{2},
+         \qquad M_K=\Sym^2_R\omega_{K^D}
+\]
+for the Lagrangian problem, with $k$ now denoting the residue field of the splitting ring. This is the dimension of the tangent space of the full special Lagrangian scheme at the reduction of $K$. It recovers $r$ for fixed $g$, hence the elementary divisors of $\omega_{K^D}$ and the partial trace valuation. By Theorem~\ref{p16-special} it also determines the isomorphism type of the local factor of the flat closure over the original unramified ring with algebraically closed residue field. The tangent space used here is that of the full scheme before taking the closure. Over a finite residue field its dimension is $\log_q|C_{a+1}|$ by Theorem~\ref{p14-thm:count}.
+
+\subsubsection{Unramified extensions}
+Let $R^{(f)}$ be the unramified extension of degree $f$, with $k$ finite. In the geometric generic fibre of $S$ take the inertia-fixed points and their Frobenius orbits $O$. Let $l_O$ be the size of the orbit and $w_O$ the length just computed over $R^{(l_O)}$ at any member. Properness extends each rational point uniquely, and unramified base change preserves lengths. Thus for $j\ge a+N$,
+\[
+ \exp\left(\sum_{f\ge1}|S(R^{(f)}_j)|\frac{t^f}{f}\right)
+             =\prod_O(1-q^{l_Ow_O}t^{l_O})^{-1}.
+\]
+Indeed an orbit contributes $l_O q^{fw_O}$ precisely when $l_O\mid f$. The series determines the multiset of pairs $(l_O,w_O)$. The moduli of the poles separate the different weights. For each weight the multiplicities at primitive roots of unity after rescaling count the orbit lengths divisible by each order. Descending subtraction recovers the lengths.
+
+\subsection{Recovering the flat closure}\label{p14-sec5}
+Let $S$ now denote any of the subgroup or flag schemes above, allowing the indicated pairings. They are projective. The Hopf conditions cut out a closed subscheme of a Grassmannian of quotients, and inclusions and isotropy are closed conditions. In characteristic zero the groups become constant after a finite extension, so the generic fibre is finite \'etale. Write $D$ for its geometric cardinality and $Z\subset S$ for its schematic closure. We treat $D>0$, since otherwise $Z$ is empty.
+
+The scheme $Z$ is finite free of rank $D$. It is flat by the definition of schematic closure over a discrete valuation ring. After a finite splitting extension it is the schematic union of the $D$ sections given by properness. Indeed closure commutes with this flat base change, as is seen by taking the kernel of localization at $\pi$ on affine charts. The union is proper and quasi-finite, hence finite. Finiteness descends.
+
+\begin{theorem}\label{p14-5}\label{p14-thm:closure}
+For $s\ge1$ set $b=\max(s,a)$. Then $Z_s$ is the smallest closed subscheme of $S_s$ through which all the points in the following images factor.
+\[
+  S(B_{b+N})\longrightarrow S(B_s),
+  \qquad B\ \text{finite free over }R,\quad 1\le\rk_R B\le D .
+\]
+In particular this prescription determines the ideal of $Z_s$ on every affine open by intersecting the kernels of the corresponding evaluations there, using restrictions to inverse images of the open.
+\end{theorem}
+\begin{proof}
+By correction every displayed point comes from an integral $B$-point. Such a point factors through $Z$, since $B$ is torsion free and its generic fibre maps to $Z$. Conversely take $B=\OO(Z)$. The inclusion $Z\to S$ gives one of the tests after reduction. At depth $s$ that test is the entire inclusion $Z_s\to S_s$. Any closed subscheme through which it factors contains $Z_s$.
+\end{proof}
+
+\subsubsection{Dimension of a detecting test algebra}
+The bound $D$ in Theorem~\ref{p14-thm:closure} can sometimes be lowered by using several smaller algebras. The least possible bound is independent of $s$. To see this write $C=\OO(Z)$ and factor $C[1/\pi]=\prod_i K_i$ into fields. For a subset $I$ let $C_I$ be the image of $C$ in $\prod_{i\in I}K_i$ and put $d_I=\sum_{i\in I}[K_i:\operatorname{Frac}(R)]$.
+
+A rank bound $d$ suffices precisely when the map
+\[
+             C/\pi C\longrightarrow
+                 \prod_{0<d_I\le d} C_I/\pi C_I
+\]
+is injective. Indeed every corrected point gives a map $C\to B$. Its image on the generic fibre is a product of some $K_i$, of total degree at most $\rk_R B$. Torsion freeness gives a factorization through the corresponding $C_I$. Conversely each $C_I$ is itself an allowed finite free test algebra of rank $d_I$. Thus recovery at level $s$ is joint injectivity of the indicated projections modulo $\pi^s$. For a map of finite free modules this is equivalent to injectivity modulo $\pi$, by Smith form.
+
+One may work separately on each local factor of $C$ and take the maximum of the resulting bounds. In a local factor it suffices to check injectivity on the socle of the special fibre since every nonzero ideal meets that socle. If the socle has dimension one over the residue field of the factor, every proper projection kills it. In that case the full rank of the local factor is necessary. Section~\ref{app15} computes a case with three socle classes.
+
+For a test using only scalar solutions, split the generic fibre over the fraction field of $R$, measuring all precisions after this extension. Take a common affine chart of the projective embedding containing the $D$ specializations. A hyperplane avoiding them exists after an unramified extension to a residue field of size greater than $D$.
+
+Let $x_\ell(i)$ be the affine coordinates of section $i$, and $t_i$ the length of the pullback of $\Omega_{S/R}$ to that section. Set
+\[
+ \nu_{ij}=\min_\ell v_\pi(x_\ell(i)-x_\ell(j)),\qquad
+ c=\max_i\min\left\{t_i,\ \sum_{j\ne i}\nu_{ij}\right\}.
+\]
+The contacts $\nu_{ij}<a$ are visible at level $a$ by uniqueness. One may omit the $t_i$ and still use $c\le(D-1)(a-1)$.
+
+\begin{theorem}\label{p14-6}\label{p14-thm:scalar}
+For any $s\ge1$ put $L=\max(a,s+c)$. Reduce all scalar solutions in $S(R_{L+N})$ to level $L$. There are exactly $D$ distinct images. In $(R_L)^D$ form the $R_L$-algebra $C_L$ generated by the tuples of values of the affine coordinates at these images. Then
+\[
+                         \OO(Z_s)= C_L/\pi^s C_L
+\]
+with the specified coordinate functions.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{p14-thm:lifting} supplies precisely the sections through depth $L$. Write $C\subset R^D$ for the algebra generated by their exact coordinate tuples. It is the algebra of $Z$ by the description as a schematic union. We show $\pi^cR^D\subseteq C$ by isolating each section in two ways.
+
+For each $j\ne i$ choose a coordinate attaining $\nu_{ij}$ and subtract its value at $j$. Their product vanishes off $i$ and has valuation $\sum_{j\ne i}\nu_{ij}$ there. Alternatively translate the $h$ coordinates to vanish at $i$ and write the defining equations as $M(x)x=0$. The rows of $M(0)$ present the differentials, so some maximal minor has valuation $t_i$ by elementary divisors. Its determinant as a function of $x$ kills every coordinate by the adjugate identity, hence vanishes off $i$. Taking the better function separately at each $i$ proves the inclusion.
+
+In fact let $\lambda_i$ be the Smith exponents of $C\subset R^D$,
+so $\lambda_i\le c$. For \emph{any} $L\ge a$,
+$C_L=C/(C\cap\pi^L R^D)$, whence
+\[
+       \len_R(C_L/\pi^s C_L)
+        =\sum_i\min(s,(L-\lambda_i)_+).
+\]
+This is $sD$ exactly when $L\ge s+\max_i\lambda_i$.
+The natural surjection from $\OO(Z_s)$ is then an isomorphism.
+\end{proof}
+
+Thus we can stop as soon as the observed length is $sD$.
+For $s=1$ the length counts $\lambda_i<L$, so the entire
+sequence of failures recovers the missing exponents from depth $a$
+onward. This is the calculation of \eqref{survival15} with the
+cutoff moving in the other direction. In tensor coordinates generate
+the algebra before reducing modulo $\pi^s$ or nilpotents may disappear.
+
+For Lagrangians in $A[p^n]$ with $\dim A=g$ one may use
+$c=\binom{g+1}{2}N$ regardless of $D$. Indeed $\omega_{K^D}$
+is a quotient of the rank-$g$ module $F_Y$ and is
+killed by $p^n$. Apply \eqref{p14-symmodule}.
+
+\subsubsection{The exact loss for one generator}
+If $C=R[x]$ with distinct values $x_i$, then
+$\max\lambda_i=c=\max_i\sum_{j\ne i}v_\pi(x_i-x_j)$.
+Indeed a polynomial supported at $i$ on these sections is divisible
+by $\prod_{j\ne i}(X-x_j)$ by successive monic division. These
+contacts are the intersection lengths of graphs in Section~\ref{app13}.
+For the roots of $X^q-1$ with $q=p^m$ their sum at each root is
+$v_\pi(q)=m\varphi(q)$ over $\Z_p[\zeta_q]$, by differentiation.
+
+Take $G=\mu_p\times\Z/p\Z$ over $R=\Z_p[\zeta_p]$ and use the chart of graphs from the constant factor. Here $\pi=\zeta_p-1$, $a=2$, $N=p-1$. The $p$ generic sections have coordinate $\zeta_p^i$, all equal to $1$ in $k$. The exact coordinate algebra in $R^p$ has basis
+\[
+             1,\ y,\ldots,y^{p-1},\qquad y=(\zeta_p^i-1)_{0\le i<p}.
+\]
+The evaluation matrix is a Vandermonde matrix at the distinct residues of $(\zeta_p^i-1)/\pi$ times the diagonal matrix of $1,\pi,\ldots,\pi^{p-1}$. Thus $c=p-1$ suffices and is optimal for this inclusion of lattices. The special algebra is $k[y]/y^p$. Direct reduction of the tuples gives only $k$.
+
+\Needspace{24\baselineskip}
+\subsection{Sharpness of the lifting bound on ordinary elliptic curves}\label{p14-sec6}
+Let $p$ be odd and $R=W(\overline{\F}_p)$. For an ordinary elliptic curve with chosen bases the Serre--Tate parameter $q_0\in1+pR$ describes its deformations. In its $p^n$-torsion extension of $\Z/p^n\Z$ by $\mu_{p^n}$ the fibre over $1$ is the torsor of $p^n$-th roots of $q_0$, up to inverting the parameter \cite[\S8.9]{13-km}. A section above $1$ gives a splitting since the group is killed by $p^n$.
+
+Choose $q_0=1+p^n$. There is an \'etale complement through depth $n$, but none integrally. A root would be $1$ modulo $p$, and its $p^n$-th power would then be $1$ modulo $p^{n+1}$. Any integral lift of the special complement would project isomorphically to the constant quotient. This proves the necessity of the extra digit in the existence test at $b=1$.
+
+Even for the split extension the precision loss cannot be lowered. For $m\ge n+1$ the unit $1+p^{m-n}$ defines a graph at depth $m$, since
+\[
+                 v_p\big((1+p^{m-n})^{p^n}-1\big)=m
+\]
+by the binomial theorem. The only integral graph has coordinate $1$, so agreement stops at $m-n$. The same example over a ramified ring with $1+\pi^{m-N}$ gives valuation $m$ when $m-N\ge a$. Every nontrivial $p$-power root of unity has distance from $1$ of valuation at most $e/(p-1)$, so no closer integral graph exists. At $p=2$ the two integral graphs $1,-1$ over $\Z_2$ already agree at depth one.
+
+The bound concerns a fixed base. Section~\ref{app15} studies points that appear only after ramification.
+
+\needspace{7\baselineskip}
+\small
+\par\endgroup

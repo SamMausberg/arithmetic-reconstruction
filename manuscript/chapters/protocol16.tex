@@ -1,0 +1,292 @@
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lab}{\mathcal R}
+
+\section{Certificates for a common coordinate}
+
+Let $M$ have $b$ columns over $\F_2$, and let $v\ne0$ be in its image.
+Consider the two affine spaces
+\[
+       X=\{x:Mx=v\},\qquad Y=\{M^\top y:y^\top v=1\}.
+\]
+For $x\in X$ and $z\in Y$, call $x_i=z_i=1$ a forbidden event.
+Every pair realizes at least one such event, since
+\begin{equation}\label{dot}
+                      x^\top z=y^\top Mx=y^\top v=1 .
+\end{equation}
+
+Equation~\eqref{dot} proves that the number of common ones is odd.
+It gives no particular coordinate carrying one. The cost of
+identifying such a coordinate depends on which intermediate
+assertions a proof may use.
+
+Partition the coordinates into $S$ and $S^c$. Exactly one of the
+two spaces contains a vector supported on its assigned part.
+If $v$ lies in the span of the columns in $S$, some $x\in X$
+is supported in $S$. Otherwise a separating functional gives
+$z\in Y$ supported in $S^c$. Gaussian elimination finds the corresponding certificate for every $S$.
+The answer as a function of $S$ is the monotone spanning test $f$.
+
+In the semantic model of Garg, G\"o\"os, Kamath and Sokolov
+\cite[\S2.1]{ggks} a proof rules out $X\times Y$ for all partitions
+at once. An initial line is a subset of a forbidden event. From
+two lines infer any subset of their union, with reuse allowed.
+Checking inclusions and computing locally are free.
+Write $D\subseteq X\times Y$ for a line.
+
+The rank of $D$ is the rank of its binary membership matrix over
+$\F_2$. Nonempty rectangles $U\times V$ have rank one. The
+communication cost is the deterministic complexity of deciding
+membership when one party knows $x$, the other $z$, and both
+must know the result. Local computation is free.
+
+\begin{theorem}\label{joint}
+For every sufficiently large $b$, there are Toeplitz matrices with
+$r=\Theta(\sqrt b\log b)$ rows and targets as above for which
+every proof of $s$ lines, with at most $d$ bits of communication
+per line and maximum rank $h$, satisfies
+\[
+           \log s + d=\Omega(\sqrt b),\qquad
+           \log s + h=\Omega(\sqrt b).
+\]
+There is a proof with $2b-1$ lines of rank at most $r$.
+In particular a linear list of forbidden rectangles suffices to
+specify the problem, but proving the cover by rectangles with
+binary inferences needs $2^{\Omega(\sqrt b)}$ lines.
+\end{theorem}
+
+\begin{proof}
+The binary construction in \S\ref{loc:spread16-17}, proof of Theorem~\ref{target16}
+gives the required dimensions and $2^{\Omega(\sqrt b)}$ monotone
+circuit lower bound for $f$, with probability tending to one for
+uniform independent diagonals and target. Take the largest
+$t$ with $Bt^2\le b$ in that construction, so $t=\Theta(\sqrt b)$.
+The first $Bt^2$ columns already give the lower bound by setting
+the remaining selection bits to zero.
+
+At a rectangle $U\times V$ construct a monotone circuit accepting
+the vectors of $U$ and rejecting the bitwise complements of those
+in $V$. Empty rectangles use constants. For a starting line,
+the corresponding coordinate suffices. If $U\times V$ is
+covered by $U_1\times V_1$ and $U_2\times V_2$, either
+$U\subseteq U_1\cap U_2$ or $V\subseteq V_1\cap V_2$ or one
+rectangle covers the whole. Indeed a row outside $U_1$ forces
+$V\subseteq V_2$, and similarly for each missing row or column.
+Use AND in the first case and OR in the second. At the last
+line the circuit computes $f$ by the alternative for $S$ and
+monotonicity. This is the rectangle formulation of monotone
+interpolation \cite{ggks}.
+
+For general lines, partition each by the accepting transcripts
+of its protocol into at most $2^d$ rectangles. For each such
+rectangle at a derived line, run the first premise protocol and,
+on rejection, the second. This partitions it by a binary tree
+of depth at most $2d$, each leaf lying inside a single accepting
+rectangle of a premise. The tree gives binary covering inferences
+from those rectangles. Include the same refinement for the full
+last line by its protocol. Thus at most $O(s2^{3d})$ rectangle
+lines suffice. A rank-$h$ matrix factors through $\F_2^h$,
+so one party can send $h$ bits and the other return one answer bit.
+This gives both lower bounds.
+
+Conversely arrange the coordinates in a binary tree. At each
+node rule out the pairs with odd scalar product on the coordinates
+below it. At a leaf this is exactly a forbidden event. An odd sum
+has an odd child. The root is \eqref{dot}. On any subset of
+coordinates the matrix of these scalar products has rank at most
+$r$, by writing each $z$ as $M^\top y$ and choosing one such
+$y$ per column.
+\end{proof}
+
+For ordinary resolution describe each affine space separately by
+clauses, allowing private auxiliary variables, and add $\neg x_i\lor\neg z_i$.
+Fix an extension of each valid input on its side. A clause is false on
+a rectangle. Internal axioms give empty rectangles, the added axioms
+give forbidden events, and a false resolvent has a false premise.
+Thus the lower bound applies by interpolation. Partial XOR gates
+give constant-size clause descriptions of the individual gates.
+
+\subsection{Choosing affine equations without fixing a hard matrix}
+
+One can also avoid selecting any hard matrix in describing the
+contradiction. Let the first party supply Toeplitz diagonals $u$,
+a target $v$ and a vector $x$ satisfying $M(u)x=v$. The second
+supplies $u',v',y,z$ with $M(u')^\top y=z$ and $y^\top v'=1$.
+Forbid disagreements of corresponding data bits by the two
+oriented rectangles per bit. Retain the coordinate prohibitions.
+There are $O(b)$ rectangles. Restricting both sides to successful
+data from Theorem~\ref{joint} preserves or lowers communication
+and matrix rank. In doing so choose one $y$ for each $z$.
+Hence the same lower bounds apply to this explicitly given family.
+
+When the data agree, put $\Delta M=M(u)-M(u')$. The identity
+\[
+ 1=(1+y^\top v')+y^\top(v'-v)+y^\top(v-M(u)x)
+     +y^\top\Delta Mx+(y^\top M(u')-z^\top)x+z^\top x
+\]
+has degree three over $\F_2$. The equations and agreement kill all
+terms except the last, a sum of forbidden products. This gives a
+polynomial-size certificate of degree three, or two for fixed data.
+
+\section{The number of separate certificates}
+
+A library is a subset of $X\sqcup Y$ containing an applicable
+certificate for every $S$. On each side the smallest library is
+exactly the set of inclusion-minimal supports. For example, a minimal
+$x$ is compulsory at $S=\supp x$, and every other positive $S$
+contains such a support. Binary vectors are determined by their
+supports.
+
+\begin{theorem}\label{library}
+In Theorem~\ref{joint} one can simultaneously require that the two
+parts of the smallest library have sizes $N_X,N_Y$ satisfying
+\[
+     \log N_X=\log\binom br-r+O(\log b),\qquad N_Y=2^{r-1}.
+\]
+Here and above logarithms have base two.
+\end{theorem}
+\begin{proof}
+For each nonzero $u$, $Mu$ is uniform, and so is
+$M^\top u$ for vectors of the other dimension. The first
+nonzero coordinate gives a triangular system in the diagonals.
+Consequently any two distinct subsets of columns sum to
+the independent uniform target with pairwise independent
+success indicators. For $l=r-1,r$ the expected count
+$\mu_l=\binom bl2^{-r}$ tends to infinity and the variance
+is at most $\mu_l$. The same estimate holds for the count over
+\emph{all} sizes through $r$, with mean $(1+o(1))\mu_r$.
+This bounds $N_X$ above since a minimal solution uses independent
+columns.
+
+For any given $(r-1)$-set, even conditional on success, the
+probability of dependence is at most $2^{r-1}2^{-r}=1/2$
+by a union bound. Thus with probability at least $1/3$ the
+dependent successes number at most $3\mu_{r-1}/4$. With
+probability bounded away from zero at least $\mu_{r-1}/8$
+independent sets succeed, all minimal. Since
+$\mu_r/\mu_{r-1}\le b$, this proves the first estimate.
+
+For $Y$ use the same uniformity in the other direction.
+With probability tending to one, all $M^\top u$,
+$u\ne0$, have weight $b/2+O(\sqrt{br})$ and none vanish,
+by the binomial tail bound and a union over $2^r-1$ inputs.
+Two distinct supports cannot be nested, since their symmetric
+difference also has weight $b/2+o(b)$. In fact all four patterns
+occur $b/4+O(\sqrt{br})$ times, by the three weights.
+This event and the hardness condition both hold with probability
+tending to one, so we may impose them together with the first estimate.
+\end{proof}
+
+\emph{A typical library.} For a bound holding with probability tending to one, take
+$l=r-\lceil\sqrt r\rceil$. The same conditional dependence bound
+is now $2^{l-r}=o(1)$. With high probability there are at least
+$\mu_l/2$ independent successes, by the variance bound for all
+successes and Markov's inequality for the dependent ones. Since
+$\log\binom bl=l\log(b/l)+O(l)$, this gives
+$\log N_X=(1+o(1))r\log(b/r)$.
+
+Here is a direct way to see incomparability on the other side.
+Fix two distinct nonzero vectors. Their output bits in a column are
+independent linear forms on a moving window of diagonal bits.
+Change basis in this pair of forms so their last nonzero coefficients
+are in different positions. Avoiding $(1,0)$ now means avoiding
+a prescribed pair in the new basis. Expose the bits in order,
+stopping just before the last bit of the later form at each column.
+Whenever the earlier form has its prescribed value, the fresh bit
+gives chance $1/2$ of avoiding the pair. The number of these occasions
+has law $\operatorname{Bin}(b,1/2)$, since the earlier form itself
+uses a new last bit at each step. The chance of fewer than $b/4$
+occasions is exponentially small in $b$. The chance of reaching
+and surviving the first $\lceil b/4\rceil$ is at most
+$2^{-\lceil b/4\rceil}$ by successive conditioning, without fixing
+the total in advance. Sum over fewer than $2^{2r}$ ordered pairs.
+
+The gap between the two library sizes is already larger than
+any fixed power. Both can be dispensed with by a single small
+algorithm. The proof restriction in Theorem~\ref{joint} concerns
+how much a line can say about the two inputs together. It gives
+no lower bound for ordinary elimination. 
+
+\section{Unique solutions under changes of identification}
+
+Call a family of circuit descriptions polynomially uniform if an
+algorithm on $1^n$ writes the length-$n$ description in polynomial
+time. Circuits here have polynomial size. We now use Theorem~\ref{F:main} and \S\ref{full:cost}. In that construction a basis is
+counted at budget $B$ if it makes it possible to repair all the
+subspaces at total unit cost at most $B$. It is the unordered basis,
+without any choice of repairs, that is counted.
+
+\begin{corollary}\label{basisanswer}
+There is a polynomially uniform pair of coordinate lists over
+$\F_2$ with $n$ independent disjoint swaps. For every setting of
+the swaps the optimum is the same known $B$ and the optimal basis
+is unique. All proper labelled restrictions have constant
+isomorphism type. Membership of one specified vector in the
+optimum is monotone in the swap bits and computable in
+logspace-uniform $\mathrm{NC}^2$, yet needs
+$2^{\Omega(\sqrt n)}$ monotone gates.
+
+In a second such family the membership question has polynomial-size
+circuits and every polynomial-size circuit family for it needs
+$\log n-2\log\log n-O(1)$ negations. In both families an ordinary
+algorithm finds the whole optimal basis in polynomial time.
+\end{corollary}
+\begin{proof}
+Take the uniform spanning test of Theorem~\ref{target16}, including
+the two-bit encodings there. At length $n$ let the verifier check
+that a single witness bit equals the test output. Apply Theorem~\ref{F:main}. Each setting has exactly one witness.
+In the notation of that construction the position for this bit
+contributes $e+h w_0$ to the basis. No other position can supply
+$e+w_0$. Thus membership of this fixed vector computes precisely
+the given function. The construction from a witness is polynomial
+time. For the second family use instead the disjunction at several
+scales in Corollary~\ref{negative16}.
+\end{proof}
+
+Only the swap decisions are inputs to the circuit assertions.
+Supplying both polarities by writing out entries of permutation
+matrices would change the assertion. Even the cost and the number
+of optima, given for every setting, are constant in these examples.
+
+\subsection{Quantifiers in the uniform selection problem}
+
+For clarity we state what a uniform solution of the \emph{general}
+selection problem would mean. A polynomially balanced relation
+$R(x,w)$ has witnesses of length bounded by a polynomial in $|x|$.
+Use a fixed length at each input length, coding the original length
+and requiring canonical padding. Suppose membership in the relation
+is decidable in polynomial time. Unroll the verifier and apply the
+same construction. Then $x$ chooses disjoint swaps, and witnesses
+correspond in both directions in polynomial time to bases at $B$.
+
+\begin{proposition}\label{quant}
+The following equivalences hold for the families just constructed.
+\begin{enumerate}
+\item Every such family admits a polynomial-time algorithm producing
+a basis at $B$ on settings admitting one, with no obligation on its
+answer on the other settings, if and only if $\mathrm P=\mathrm{NP}$.
+\item Restricting to families with an answer on \emph{every} setting
+gives exactly the assertion that every total polynomially balanced
+polynomial-time search relation has a polynomial-time selector.
+\item Restricting further to exactly one basis on every setting gives
+exactly $\mathrm P=\mathrm{UP}\cap\mathrm{coUP}$, where unambiguous
+acceptance permits at most one accepting witness.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion run the alleged algorithm on the family
+for circuit satisfiability and check the returned basis, possible
+by \S\ref{full:deletion}. Conversely, if $\mathrm P=\mathrm{NP}$, ask
+successively whether the witness prefix extends to an accepting
+witness. The second assertion follows from the two-way correspondence.
+In the third case the language asking if a designated witness bit
+is one belongs to both unambiguous classes. For either answer guess
+the unique witness and check it and the bit. Invalid bit indices are
+handled deterministically. Conversely for a language in the
+intersection use the answer bit and the unique accepting witness
+of its corresponding machine as a single total unique witness.
+A selector reads off that bit.
+\end{proof}
+
+In both restricted cases the time bound applies to every input.
+Inverting a polynomial-time length-preserving permutation is one
+example of the unique-witness case.

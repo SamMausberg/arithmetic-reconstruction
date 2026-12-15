@@ -1,0 +1,102 @@
+\section{The period of the excess}\label{fw:sec:period}
+
+Suppose we can combine witnesses by direct sum. If the data add
+and the costs add, the pairs of data and allowed cost form a
+monoid. Fix one datum $x$. Write $a_N$ for the minimum cost of
+$Nx$, and assume these costs are finite nonnegative integers,
+with $a_0=0$. Then $a_{N+M}\le a_N+a_M$. Put
+\[
+ \rho=\inf_{N\ge1}a_N/N,\qquad e_N=a_N-N\rho,\qquad
+ S=\{N\ge0:e_N=0\}.
+\]
+The nonnegative sequence $e$ is subadditive, so $S$ is closed
+under addition. Adding $bN$ to the cost changes $\rho$ by $b$
+and leaves $e$ unchanged. In particular, the reductions in
+Theorem~\ref{fw:thm:trans} preserve the whole excess.
+
+\begin{proposition}\label{fw:prop:period}
+The monoid
+\[
+          \Gamma=\{(N,c)\in\mathbb N^2:c\ge a_N\}
+\]
+is finitely generated if and only if $S$ contains a positive integer.
+In this case put $g=\gcd(S)$. The least positive eventual period
+of $e$ is $g$. More precisely, for $t\ge0$,
+\[
+ e_{N+t}=e_N\ \text{for all sufficiently large }N
+ \quad\Longleftrightarrow\quad
+ t=v-u\ \text{for some }u,v\in S
+ \quad\Longleftrightarrow\quad g\mid t .
+\]
+For all sufficiently large $N$ we have $N\in S$ exactly when $g\mid N$.
+\end{proposition}
+
+\begin{proof}
+If $\Gamma$ is finitely generated, take a generator of least slope
+among those whose first coordinate is positive. Every sum has at
+least this slope, so the generator attains $\rho$.
+
+Conversely, take $k>0$ in $S$. Along each progression modulo $k$
+the integers
+\[
+                 k e_N=k a_N-N a_k
+\]
+are nonnegative and nonincreasing. They stabilize. Consequently
+$a_{N+k}=a_N+a_k$ for all sufficiently large $N$. The finitely many
+initial pairs $(N,a_N)$, together with $(k,a_k)$ and $(0,1)$,
+generate $\Gamma$.
+
+This argument applies to every positive member of $S$. The
+nonnegative difference of two eventual periods is again an
+eventual period, by comparing sufficiently late terms. Conversely,
+if $t$ is an eventual period, choose a large multiple $u$ of $k$.
+Then $e_{u+t}=e_u=0$. This proves the first equivalence.
+The differences $S-S$ form a subgroup of $\mathbb Z$, necessarily
+$g\mathbb Z$. Finally, the tail is periodic modulo $g$ and contains
+arbitrarily large multiples of $k$ with excess zero. All large
+multiples of $g$ therefore have excess zero. Every member of $S$
+is divisible by $g$.
+\end{proof}
+
+\begin{corollary}\label{fw:cor:records}
+If the rate is unattained, $\Gamma$ contains indecomposable
+elements $(N,a_N)$ with $N$ arbitrarily large. One may take
+every $N$ at which $a_N/N$ is strictly smaller than all the
+preceding ratios.
+\end{corollary}
+
+\begin{proof}
+The minimum on each finite interval of positive sizes can
+be improved later, so there are arbitrarily late strict records.
+For such a record $N=i+j$, with $i,j>0$, we have
+\[
+       a_i+a_j>\frac{i}{N}a_N+\frac{j}{N}a_N=a_N.
+\]
+Thus a decomposition in $\Gamma$ must use a term of size zero,
+whose cost must also be zero.
+\end{proof}
+
+The condition on $S$ is essential. Both $a_N=3N$ and $a_N=3N+1$
+for $N>0$ have eventually constant excess. Only the former attains
+its limit. Even for an attained rate the denominator may be smaller
+than $g$. For example $a_N=3N+\mathbf 1_{\{2\nmid N\}}$ has integral
+rate and period two. All three sequences occur as fitting ranks
+(Corollary~\ref{fw:cor:sets}).
+
+Two other examples will separate a restriction on the period from
+a restriction on the first term. For four readers the cost is
+$\lceil N\lambda\rceil$ with $2\lambda$ integral
+(Theorem~\ref{fw:thm:storage}). Here the period is the denominator.
+For $n$ labelled bases the minimum number $D_N$ of unused labels
+in a repeated rainbow packing is eventually zero
+\cite[Theorem~1.2]{LinLattice}. The open question is whether $D_1=0$
+for every such array. An additive invariant with values in a group
+cannot distinguish the first copy from the others. If it vanishes
+on two consecutive multiples of the data, it vanishes on their
+difference.
+
+For the triples of matrices in Theorem~\ref{fw:thm:elliptic} an
+additive invariant does give the entire obstruction. Two triples
+indexed by opposite points of a cubic can have a joint witness
+even though neither has a witness separately. Keeping the data
+$x$ variable lets us see this cancellation.

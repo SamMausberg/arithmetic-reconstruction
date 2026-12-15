@@ -1,0 +1,7 @@
+p,d,s = 3 2 2 weights [0, 1, 2, 3, 4] placements 19683
+p,d,s = 3 2 2 weights [0, 1, 1, 2, 2] placements 19683
+p,d,s = 3 2 2 weights [0, 1, 1, 1, 1] placements 19683
+p,d,s = 5 1 4 weights [0, 1, 1, 2, 2] placements 3125
+p = 3 rank 9 failing line/set pairs (external, tangent, secant) [12, 12, 12]
+p = 5 rank 21 failing line/set pairs (external, tangent, secant) [40, 0, 60]
+p = 7 rank 36 failing line/set pairs (external, tangent, secant) [0, 0, 168]

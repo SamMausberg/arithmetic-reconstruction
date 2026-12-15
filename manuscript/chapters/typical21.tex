@@ -1,0 +1,230 @@
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\im}{\operatorname{im}}
+
+\noindent
+How low can the rank of a matrix be if some entries are prescribed? Over $\CC$, outside a proper algebraic subset of the data, the answer depends only on the positions of those entries. Over $\RR$ it can depend on their values even on open sets. Call a minimum rank \emph{typical} if it occurs on a nonempty Euclidean open set. How many different ranks can be typical for a single pattern?
+
+Bernstein, Blekherman and Sinn \cite[Problems 1.1 and 1.2]{cp:bbs} asked for a family with unboundedly many typical ranks, or even a single example with three. Dressler and Krone \cite[p.~2]{dressler-krone} asked the latter question again. The graphs here are bipartite. Each observed entry joins its row to its column, and all observed entries vary independently.
+
+\begin{theorem}
+Let $0\le h\le t$ and $t\ge1$. In a matrix of order $n=3t+h$ leave three diagonal blocks of order $t$ unspecified, along with the remaining $h$ diagonal entries. The typical ranks are exactly the integers from
+\[
+ n-\left\lfloor\frac{3t+\sqrt h}{2}\right\rfloor
+ \qquad\text{to}\qquad
+ n-\left\lfloor\frac{3t}{2}\right\rfloor.
+\]
+The first is the generic complex completion rank.
+\end{theorem}
+
+At $h=t$ the length of this interval, counting both endpoints,
+is $\sqrt t/2+O(1)$. For $t=h=9$ the typical ranks are $21,22,23$. For $m\ge1$, taking $t=h=(2m-1)^2$ gives exactly $m+1$ typical ranks. This settles the two existence questions. It leaves open the growth question for matrices with only the diagonal missing. The suggested $G(8,6)$ omits two cyclic diagonals, so it is $G(8,2)^c$ in \cite{dressler-krone}. Its typical coranks lie in $\{3,4\}$ by \cite[after Proposition~4.5]{dressler-krone} and the dimension bound.
+
+\section{A quarter turn with no real invariant line}\label{nt:real}
+
+We first show why erasing the $h$ individual entries need not help at all. Take $h=t$ and consider the following data, in blocks of order $t$. Each star stands for a freely chosen matrix, and $D$ is a freely chosen diagonal matrix. The shaded entries at right are the missing ones when $t=9$.
+\begin{equation}\label{NT:matrix}
+\begin{pmatrix}
+ * & 0 & I & -I \\
+ -I& * & 0 & I \\
+ I & I & * & 0 \\
+ I &-I & I & D
+\end{pmatrix}
+\qquad\qquad
+\vcenter{\hbox{\begin{tikzpicture}[x=2.05pt,y=-2.05pt]
+\foreach \k in {0,9,18}{\fill[black!48] (\k,\k) rectangle ++(9,9);}
+\foreach \k in {27,...,35}{\fill[black!80] (\k,\k) rectangle ++(1,1);}
+\draw[black!42,line width=.25pt] (0,0) grid[step=18.45pt] (36,36);
+\draw (0,0) rectangle (36,36);
+\end{tikzpicture}}}
+\end{equation}
+Think of the rows as vectors in $E=\RR^{4t}$. If a completion has corank at least $k$, some surjection $T:E\to\RR^k$ kills all the completed rows.
+
+For each missing square, including each missing singleton, let $M$ be the coordinate space of its columns. Let $P$ be spanned by $M$ and the rows through that square, with missing entries set to zero. Those rows can be completed to lie in $\ker T$ exactly when $T(P)=T(M)$. We retain only the necessary condition
+\begin{equation}\label{closed}
+                   \dim T(P)\le \dim M .
+\end{equation}
+The weakening matters. For fixed $k$, the set of observations admitting such a $T$ for all squares is closed. Indeed, take $T$ with orthonormal rows, a compact choice, and impose the rank conditions by minors. Thus an obstruction to \eqref{closed} persists even if completions escape to infinity. Chapter~\unitref{gap22} computes the largest possible cost of replacing limiting changes by exact ones at minimum border rigidity.
+
+\Needspace{20\baselineskip}
+\begin{lemma}\label{turn}
+For the data \eqref{NT:matrix}, every real $T$ satisfying \eqref{closed} has rank at most $3t/2$.
+\end{lemma}
+\begin{proof}
+Let $X$ be the direct sum of $t$ real planes with bases $u_j,v_j$. Write $J$ for the quarter turn $u_j\mapsto v_j\mapsto-u_j$ in each plane. Identify $E$ with $X\oplus X$ by sending the $j$th coordinate vector in the four successive blocks to
+\[
+ (u_j,0),\qquad (0,u_j),\qquad (v_j,v_j),\qquad (u_j,v_j).
+\]
+These form a basis as $j$ varies. The first three spaces $P$ become the two summands and the diagonal. The last $t$ become the graphs of $J$ on the separate planes. For instance, the last observed row in position $j$ is $(u_j+v_j,v_j-u_j)$, which together with $(u_j,v_j)$ spans that graph.
+
+Write $T(x,y)=Ax+By$. The first three tests give
+\[
+   \rk A,\quad\rk B,\quad\rk(A+B)\ \le t .
+\]
+The $j$th small test gives a nonzero $w_j$ in the $j$th plane with
+\[
+ Aw_j=-BJw_j\in F,\qquad F=\im A\cap\im B.
+\]
+Modulo $F$, the map $A+B$ therefore takes $w_j$ to $Bw_j$ and $Jw_j$ to $AJw_j$. Since $w_j,Jw_j$ form a real basis of their plane, we have
+\[
+   \im A+\im B=\im(A+B)+F .
+\]
+Taking dimensions gives
+\[
+   2\rk T\le\rk A+\rk B+\rk(A+B)\le 3t.\qedhere
+\]
+\end{proof}
+
+Over $\CC$ a vector $w_j$ can be an eigenvector of $J$. The two directions used in the proof then coincide.
+
+\subsection{Reducing the number of missing entries}
+For $h<t$, choose data in the open set given by Lemma~\ref{turn} and fill the last $t-h$ missing diagonal entries to make the corresponding principal block invertible. Taking its Schur complement preserves corank and leaves just the stated pattern of order $3t+h$. Indeed the correction to the remaining block is completely known, and translations preserve a free entry. Holding the pivot block and its two adjacent rectangles fixed, small independent variations of all remaining observations give the same variations of the Schur complement. This proves the obstruction on an open set for every $h$.
+
+\section{The largest typical rank}\label{nt:largest}
+
+We show that general real data always admit corank $\lfloor3t/2\rfloor$. Fill the $h$ individual entries to make the last principal block invertible and take the Schur complement again. The remaining observations are general since they vary by translation. It suffices to work in $E=\RR^{3t}$ with the three large squares.
+
+Use $M_i\subset P_i$ as in \S\ref{nt:real}. For general observations the $P_i$ have dimension $2t$, the intersections $Y_{ij}=P_i\cap P_j$ have dimension $t$, the triple intersection vanishes, and $M_i\cap P_j=0$ for $i\ne j$. These are open rank conditions. In coordinates $(x_1,x_2,x_3)$ of size $t$, they hold for the three spaces
+\[
+     x_3=x_2, \qquad x_3=2x_1, \qquad x_2=x_1 ,
+\]
+which are obtained by taking bases modulo the respective $M_i$. Consequently
+\[
+ E=Y_{12}\oplus Y_{13}\oplus Y_{23},\qquad P_i=Y_{ij}\oplus Y_{ik}
+      \quad(\{i,j,k\}=\{1,2,3\}).
+\]
+
+Write $t=2a+\epsilon$ with $\epsilon=0$ or $1$. On the three summands take independent general quotient maps to spaces of dimensions $a,a,a+\epsilon$, respectively, and let $T$ be their direct sum. Each $M_i$ projects isomorphically onto both summands of $P_i$. Since the two target dimensions add to at most $t$, the two quotient maps together send $M_i$ onto $T(P_i)$ for general choices. Indeed they induce two independent general linear maps on $M_i$. The three nonempty open rank conditions hold simultaneously. We can therefore complete all rows in $\ker T$, and $\rk T=3a+\epsilon=\lfloor3t/2\rfloor$.
+
+Here and below, general means outside a proper algebraic subset. The construction also works over $\CC$. Together with \S\ref{nt:real} it proves that $n-\lfloor3t/2\rfloor$ is the largest typical rank.
+
+\Needspace{24\baselineskip}
+\section{The smallest typical rank}\label{nt:smallest}
+
+Over $\CC$ an extra $b^2$ singletons can raise the generic corank from $3t/2$ to $(3t+b)/2$ when both are integers. The question is how much of the normal space to a rank locus the three large squares already span.
+
+At a matrix of corank $s$, choose $n$ by $s$ matrices of bases for the left and right kernels. Write $p_i,q_j$ for the transposes of their respective rows. The tangent space of the rank stratum consists of variations $Z$ with
+\[
+                  \sum_{i,j} Z_{ij}\,p_iq_j^\top=0 .
+\]
+This follows by differentiating the Schur complement at any invertible pivot of size $n-s$. Thus projection to the observed entries is submersive exactly when the $p_iq_j^\top$ in the missing positions span the space of $s$ by $s$ matrices. The kernel bases can be chosen independently since any pair of kernels occurs.
+
+By the Jacobian criterion for dominance in characteristic zero, general complex data admit corank at least $s$ precisely when this spanning condition holds for general $p_i,q_j$. Indeed the rank stratum is dense in the variety of matrices of corank at least $s$, and a dominant projection has image containing a nonempty Zariski open set. A successful test also gives a real open set of completions of this corank. The same nonvanishing minors can be realized over $\RR$, and one applies the submersion theorem.
+
+\begin{lemma}\label{square}
+For $3t/2\le s\le2t$, the span from the three large squares alone has codimension $(2s-3t)^2$ for general kernel bases.
+\end{lemma}
+\begin{proof}
+Let $U_i$ be the span of the $t$ left vectors in group $i$, and $V_i$ the corresponding span on the right, for $1\le i\le3$. We seek bilinear forms vanishing on each $U_i\times V_i$. Any two $U_i$ span $\CC^s$ and their intersection has dimension $d=2t-s$. The three pairwise intersections form a direct sum since the triple intersection is zero. The same holds on the right.
+
+Every such form kills $U_i\cap U_j$ on the left, since $V_i+V_j=\CC^s$. It likewise kills each pairwise intersection on the right. Quotienting out these sums leaves two spaces of dimension $s-3d=2b$, where $b=2s-3t$. The three images on either side are pairwise complementary $b$-planes. In fact each has dimension $t-2d=b$ and any two still span.
+
+In suitable bases these triples are the first summand, the second summand and the diagonal in $\CC^b\oplus\CC^b$. The third plane is a graph of an isomorphism, so we may use it to identify the two summands. In these bases the forms are precisely
+\[
+                        \begin{pmatrix}0&H\\ -H&0\end{pmatrix},
+       \qquad H\text{ any }b\text{ by }b\text{ matrix}.\qedhere
+\]
+\end{proof}
+
+The singletons evaluate these forms at $h$ independent general pairs. They kill the remaining space exactly when $h\ge b^2$, since one can read every entry of $H$ by taking coordinate vectors. For $s>2t$ even the number $3t^2+h$ of free entries is less than $s^2$. Combining the test with \S\ref{nt:largest} gives the largest generic complex corank $\lfloor(3t+\sqrt h)/2\rfloor$. This includes $h=0$ and odd $t$, when \S\ref{nt:largest} supplies the last attainable integer below the range of Lemma~\ref{square}.
+
+Thus the smallest typical rank is as claimed. No smaller rank occurs on a real open set, by failure of complex dominance. Here is a direct proof of the no-gaps result \cite[Proposition 2.8]{cp:bbs}. Each minimum rank stratum is semialgebraic, so the union of their interiors is dense open. Choose two points in the open sets realizing the extreme ranks so that every array obtained by mixing their coordinates lies in this union. This is possible because there are finitely many such coordinate projections, each open and surjective. Replace one entry at a time. The minimum rank changes by at most one, since one can make the same change in a completed matrix in either direction. Every intermediate rank is therefore typical.\hfill$\square$
+
+\Needspace{25\baselineskip}
+\section{How many entries can still be prescribed?}\label{more}
+
+Dressler and Krone \cite[Question~5.1]{dressler-krone} ask whether, at a corank unattainable over $\RR$, every missing entry can take infinitely many values over $\CC$. In fact the number of entries one can vary together and the shortfall in real corank can both be arbitrarily large.
+
+\begin{theorem}\label{prescribe}
+Suppose $b=2s-3t\ge1$ and $b^2\le h\le t$. For
+general complex observations one may prescribe general complex
+values simultaneously at any $h-b^2$ singletons and any
+$2d=t-b$ entries in the large squares and still complete to
+corank $s$. Neither allowance can be increased with the other
+held fixed. In particular any $h-b^2$ positions are possible.
+\end{theorem}
+
+\begin{proof}
+Indeed $h-b^2\le t-b=2d$ with $d=2t-s$. Keep $b^2$
+singletons free. We show that deleting at most $2d$ directions
+in the large squares leaves their span unchanged. This is immediate
+for $d=0$.
+
+Let $F$ be a bilinear form annihilating the surviving directions. On $U_i\times V_i$ write its matrix $S_i$ in the bases given by the vectors of group $i$. The three matrices together have at most $2d$ nonzero entries. On each shared pair of spaces
+\[
+                 (U_i\cap U_j)\times(V_i\cap V_j)
+\]
+the two descriptions by $S_i$ and $S_j$ agree. The coordinate functionals of the two left bases restrict to $2t$ general functionals on the common $d$-space. Indeed, fixing the spaces and varying the bases realizes any two injective coordinate maps to $\CC^t$. The same holds independently on the right.
+
+Suppose at least two matrices are nonzero. Choose a nonzero $S_i$ with at most $d$ nonzero entries, and $j\ne i$ such that $S_i,S_j$ together have at most $2d-1$. This is possible by taking $S_j=0$ if one matrix vanishes. Select a nonzero entry of $S_i$. We can make it the only surviving term across both descriptions at a suitable pair of vectors. Assign the other terms in its row to their column functionals and those in its column to their row functionals. Each list has length at most $d-1$. Distribute the remaining terms between the two lists, choosing one functional per term and keeping these bounds. The two lists together have capacity $2d-2$. On each common space choose a vector killing the listed functionals but not the selected one. Generality permits this since the selected functional is absent from the list. Thus one description is nonzero and the other is zero, a contradiction.
+
+Finally suppose only $S_i$ is nonzero. Its restrictions to the two shared pairs are both zero. For a matrix supported on at most $2d$ positions these restrictions together are generically injective. To see this, divide the positions into two lists of size at most $d$. Specialize the first pair of coordinate maps to read the rows and columns of the first list, and the second pair to read those of the second. The resulting restrictions recover every entry. Injectivity is open, so it holds for general maps, in particular when each two maps on the same side have independent images as required by the zero triple intersection. There are only finitely many possible supports. This proves $S_i=0$ in all cases.
+
+The tangent test now gives dominance even with these additional observations. A nonempty Zariski open set of joint values contains a nonempty open set of new values over each general choice of the original observations. 
+Fewer than $b^2$ singletons cannot kill the remaining forms.
+To see the other sharpness, delete $2d+1$ entries of one row
+in the first square. Take $S_1$ supported there, nonzero, its
+row killing both right intersections of dimension $d$.
+This and $S_2=S_3=0$ come from one bilinear form. Indeed
+agreeing on the three shared pairs imposes $3d^2$ independent
+conditions, since the two intersections in each plane are
+disjoint. This leaves dimension $3t^2-3d^2=s^2-b^2$, exactly the
+image dimension in Lemma~\ref{square}. Thus the span has shrunk
+and the $b^2$ free singletons no longer suffice.
+\end{proof}
+
+For instance take $m,q\ge1$ and $t=h=4m^2+2q$. On a nonempty real open set every real completion has rank at least $5t/2$. Yet any $2q$ missing entries can be prescribed together at general values in a complex completion of rank $5t/2-m$. Apply Theorem~\ref{prescribe} with $b=2m$ and intersect the open set from \S\ref{nt:real} with the general loci for all choices of the $2q$ positions. Even the prescribed values can be general real numbers.
+
+No example can fail over the reals on a whole Zariski open set, when complex completion is dominant, by \S\ref{nt:smallest}.
+
+One may even allow \emph{arbitrary} values at the cost of a larger matrix. Take $t=h=4(m+k)^2$. On a real open set the least real rank is $5t/2$ and the least complex rank is $5t/2-m-k$. Start with a complex minimizer. Changing any $k$ missing entries costs at most $k$ ranks. To reach $5t/2-m$ exactly, vary the remaining diagonal entries one at a time. At least $4t-k$ are free, so a principal minor of that order can be made nonzero.
+
+\Needspace{22\baselineskip}
+\section{When most rows lack only the diagonal}\label{NT:many}
+
+The three large squares can occupy a vanishing fraction of the rows. Even with only $O(n)$ missing entries, the number of typical ranks can grow on the order of $\sqrt n$.
+
+\begin{theorem}\label{sparse}
+Let $t\le h\le t^2$ in the same pattern of order $n=3t+h$. Write
+\[
+             c=\max\{j\ge0:jt+j(j+1)/2\le h,\ j\in\Z\}.
+\]
+The generic complex corank is $\lfloor(3t+\sqrt h)/2\rfloor$. On a nonempty real open set no completion has corank greater than $\lfloor3t/2\rfloor+c$.
+\end{theorem}
+
+For fixed $C>2$ and $t=\lceil C\sqrt h\rceil$ there are $(3C^2+1+o(1))n$ missing entries, and all but $O(\sqrt n)$ rows lack only their diagonal entry. Since $c\le h/t$, the number of typical ranks is at least
+\[
+                    (1/2-1/C-o(1))\sqrt n .
+\]
+The coefficient can approach $1/2$ as closely as desired. Alternatively $t=\lceil\sqrt h\log h\rceil$ gives at least $(1/2-o(1))\sqrt n$ typical ranks with $O(n\log^2 n)$ entries missing.
+
+\begin{proof}
+For the complex assertion the tangent test of \S\ref{nt:smallest} applies unchanged up to $s=2t$, and beyond this $s^2>3t^2+h$.
+
+For the real obstruction we may choose the three $2t$-planes and $h$ two-planes of \eqref{closed} arbitrarily. Indeed, failure of the simultaneous rank tests is open by compactness. In any neighborhood of the chosen planes we can pick $t$ vectors from each large plane and one from each small plane so that the resulting $n$ vectors form a basis. To see this, perturb bases of the planes freely, requiring the corresponding determinant to be nonzero. Use the selected vectors as coordinate vectors and complete the bases of the planes by the prescribed rows modulo their missing coordinates.
+
+Take $E=X\oplus X\oplus Y$, where $X$ is as in Lemma~\ref{turn}, with its standard symplectic form in the pairs $u_j,v_j$, and $\dim Y=h-t$. The large planes are the two copies of $X$ and their diagonal. Put
+\[
+               G=\{(x,Jx,0):x\in X\}.
+\]
+We want the small tests to annihilate a $t$-plane in $G$ whose first projection $Z$ satisfies $Z+JZ=X$, while leaving few additional directions from $Y$.
+
+Give $H=\RR^{2h}$ its standard symplectic form with $h$ coordinate planes. Choose an isotropic $(h-t)$-plane $K$ such that every direct sum $\Lambda$ of one line from each coordinate plane satisfies
+\[
+                        \nu=\dim(K\cap\Lambda)\le c .
+\]
+Indeed the space of isotropic $a$-planes in dimension $2h$ has dimension $D(a,h)=a(2h-a)-\binom a2$, by choosing an ordered isotropic basis and dividing out changes of basis. For fixed $\Lambda$, choosing a $j$-plane $Q\subset\Lambda$ and then $K/Q$ in $Q^\perp/Q$ gives codimension at least
+\[
+ D(h-t,h)-j(h-j)-D(h-t-j,h-j)=jt+j(j+1)/2
+\]
+for $\nu\ge j$, when $j\le h-t$. The family of $\Lambda$ has dimension $h$, proving the claim.
+
+Identify $H/K$ with $G\oplus Y$ so that $K^\perp/K$ maps onto $G$ and thence symplectically to $X$ under first projection. Write $\pi$ for the quotient map. Take the images of the coordinate planes as the small planes, choosing $K$ generally so these images have dimension two.
+
+Given $T$ satisfying \eqref{closed}, choose $\Lambda$ killed by $T\pi$. Since $\Lambda=\Lambda^\perp$, the space $\Lambda\cap K^\perp=(\Lambda+K)^\perp$ has dimension $t+\nu$. Its image is a Lagrangian $t$-plane in $G$. Hence its first projection $Z$ has $Z+JZ=X$, since $JZ$ is the Euclidean orthogonal complement of $Z$. The proof of Lemma~\ref{turn} now bounds the rank on $X\oplus X$ by $3t/2$, using a basis of $Z$ in place of the $w_j$. Finally $\pi(\Lambda)$ has dimension $h-\nu$ and meets $G$ in dimension $t$. Thus its projection to $Y$ has codimension $\nu$. As $T$ kills $\pi(\Lambda)$, its rank increases by at most $\nu$ on adjoining $Y$.
+\end{proof}
+
+The obstruction here comes from a real open set on which the
+complex minimum rank is too small. In the octagon of
+Chapter~\unitref{prism23}, a cubic equation instead forces a
+real completion at the complex minimum.

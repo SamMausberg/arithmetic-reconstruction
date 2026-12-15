@@ -1,0 +1,616 @@
+\newcommand{\cost}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+
+\noindent
+Three distinct lines in a plane become coordinate on deleting one
+line or enlarging it to the whole plane. For a minimally
+noncoordinate family of $k$ subspaces, the analogue of this calculation
+takes place on each of Klyachko's exterior-power summands.
+Over a ring the corresponding filtration need not split. We use
+the sharp bound for triples to measure the effect of the extension.
+
+Let $M$ have finite composition length $n$ and let
+$K=(K_i)_{i\in I}$ be a list of $k$ submodules.
+A repair is another list $J$ in $M$ generating a distributive
+lattice under sums and intersections. Over a field this means
+that some basis of $M$ contains a basis of each $J_i$.
+Write
+\[
+ d^-(X,Y)=\ell(X/(X\cap Y)),\qquad d^+(X,Y)=d^-(Y,X).
+\]
+At prices $a,b\ge0$ per dimension removed and added, put
+\begin{equation}\label{prices}
+ \cost_K(a,b)=\min_J\sum_i\big(a\,d^-(K_i,J_i)+b\,d^+(K_i,J_i)\big).
+\end{equation}
+The minimum exists since the lengths are bounded integers.
+The distance to a common basis is $\cost_K(1,1)$. At unequal
+prices the two directions of change need not be used equally.
+
+\section{The cost of moving the slopes}\label{loc:repair16-1}
+
+Use the slopes $\mu_1(K)\le\cdots\le\mu_n(K)$ of
+\S\ref{slopes:exist} for $f_K(U)=\sum_i\ell(U/(U\cap K_i))$.
+Their sum is $f_K(M)$.
+
+\begin{lemma}\label{transport}
+For lists $K,J$ let $L_i=K_i\cap J_i$. Write
+$m_\nu=\mu_\nu(K)$ and $h_\nu=\mu_\nu(J)$. Then
+\[
+ \sum_i d^-(K_i,J_i)-\sum_\nu (h_\nu-m_\nu)_+
+  =\sum_\nu\big(\mu_\nu(L)-\max(m_\nu,h_\nu)\big)\ge0 .
+\]
+Here $x_+=\max(x,0)$. Reversing the edit leaves this gap unchanged.
+\end{lemma}
+\begin{proof}
+When $K_i\subseteq J_i$ for every $i$, $f_K-f_J$ is increasing
+under inclusion. Each summand is the length of the image of
+$U\cap J_i$ in $J_i/K_i$. Therefore
+\[
+              f_K(U)+f_J(V)\ge f_K(U\cap V)+f_J(U+V)
+\]
+by submodularity of $f_J$. Subtract the length prices at the same
+$c$ on both sides. Taking the largest minimizers $U,V$ on the
+left forces $U+V=V$. Thus $\mu_\nu(K)\ge\mu_\nu(J)$ for all $\nu$.
+
+Apply this twice to $L$, so $\mu_\nu(L)\ge\max(m_\nu,h_\nu)$.
+Now $\sum_i d^-(K_i,J_i)=f_L(M)-f_K(M)=
+\sum_\nu(\mu_\nu(L)-m_\nu)$. Subtract.
+\end{proof}
+
+A distributive list has integral slopes. Indeed its one-pass
+flag is already the slope flag by \S\ref{geo16}, since
+repetition just multiplies the entering degrees. Equivalently,
+order the join-irreducibles by increasing number of members
+missing them, breaking ties by a linear extension. On each
+successive factor each member is either full or zero.
+Thus with $x_\nu$ the fractional part of $\mu_\nu(K)$,
+\begin{equation}\label{C:roundcost}
+        \cost_K(a,b)\ \ge\ \sum_\nu\min\{a(1-x_\nu),b x_\nu\}.
+\end{equation}
+For $a,b>0$ this also describes equality. A repair attains
+the bound just when each $h_\nu$ rounds $m_\nu$ in a cheapest
+direction and $\mu_\nu(L)=\max(m_\nu,h_\nu)$ throughout.
+Indeed its excess is exactly $a+b$ times the gap in
+Lemma~\ref{transport} plus the sum of the rounding penalties
+\[
+ a(h_\nu-m_\nu)_++b(m_\nu-h_\nu)_+-\min\{a(1-x_\nu),b x_\nu\}.
+\]
+
+\subsection{Removal alone and matrix sparsification}
+
+Over a field one extreme problem has a direct answer for any list.
+Require $J_i\subseteq K_i$ and pay one per removed dimension.
+Let $L_t$ be the span of all vectors missing at most $t$ of the
+$K_i$. Then the minimum is
+\begin{equation}\label{oneway}
+          \sum_{t=0}^{k-1}\dim(M/L_t)-f_K(M).
+\end{equation}
+For a fixed basis keep every basis vector in each $K_i$ containing
+it. The cost is the total miss count of the basis less $f_K(M)$.
+At most $\dim L_t$ basis vectors can have at most $t$ misses.
+Extend a basis successively at the steps $L_t$ using the defining
+vectors. This attains every bound at once. The other direction
+follows by annihilators.
+
+This greedy calculation does not imply an efficient way of finding
+$L_t$. For hyperplanes given by the nonzero rows of a matrix $A$,
+the miss count in a basis with column matrix $B$ is the number of
+nonzero entries of $AB$. Thus the removal problem contains matrix
+sparsification in precisely the formulation of \cite[\S2]{sparse}.
+
+For the two added labels in Theorem~\ref{growrepair}, unit repair cost,
+minimum removal cost and the dimension of a space of maps coincide.
+Grouping the original labels leaves three spaces. For three pairwise
+disjoint modules, \S\ref{loc:depth18-3}, shows that additions alone attain the
+minimum whenever the cost per addition is at most that per removal.
+No complements are needed.
+
+\section{The price curve of a minimal obstruction}\label{repair:exterior}
+
+Suppose $k\ge3$ and deleting any member gives a distributive list.
+For $1\le t\le k-2$ put
+\[
+ W=\ker(\Z^I\xrightarrow{\sum}\Z),\qquad
+ E_t=\big(\textstyle\bigwedge^t W\,;\,
+           \bigwedge^t(W\cap\{z_i=0\})\big)_{i\in I},\qquad
+ x_t=t/(k-1).
+\]
+We use $E_t$ over a field by extension of scalars.
+A coordinate line as a list is specified by its set of misses
+$T\subseteq I$.
+
+Klyachko's classification \cite[Theorem~6.4.1]{kly} gives a
+direct sum of coordinate lines and copies of the $E_t$ over a
+field. See also the proof by complexes over arbitrary fields in Chapter~\unitref{flags16}. Let $\lambda_t$ count the copies and put
+$n_t=\binom{k-1}{t}\lambda_t$. Over modules we use the same
+notation, taking for $\lambda_t$ the length of the corresponding
+cohomology object in Theorem~\ref{layers15}. In this generality
+the exterior factors occur in a filtration which need not split.
+
+\begin{theorem}\label{C:curve}\label{repair:curve}
+Over a field the exact price is
+\[
+                  \cost_K(a,b)=\sum_t n_t\min\{a(1-x_t),b x_t\}.
+\]
+If the prices depend on the member, use $a=\min_i a_i$ and
+$b=\min_i b_i$, even when the two minima occur at different members.
+Over finite length modules the same expression is a lower bound.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{slopes:exterior} the nonintegral slopes are $t+x_t$ with
+multiplicity $n_t$. This proves the bound by \eqref{C:roundcost}.
+On one exterior summand a member has dimension
+$\binom{k-2}t$ and codimension $\binom{k-2}{t-1}$.
+Change a cheapest member to zero or a cheapest member to the
+whole summand. The remaining members are coordinate in the
+wedge basis obtained by omitting that index.
+The two costs are exactly the alternatives in the minimum,
+after division by $\binom{k-1}t$. Take the direct sum of the
+cheaper choices on all summands.
+\end{proof}
+
+\begin{corollary}\label{C:recover}\label{repair:recover}
+Over a field set $R(s)=\cost_K(s,1-s)$ for $0\le s\le1$.
+The drop of the derivative of $R$ at $x_t$ is $n_t$. The
+quadratic loss $E$ of the one-pass test (\S\ref{sec:fieldlaw13}) is
+\[
+                          E=\frac{4(k-1)}{k-2}\int_0^1 R(s)\,ds .
+\]
+Together with $n$ and the labelled dimensions of all sums of
+members, the curve determines the list up to linear isomorphism.
+\end{corollary}
+\begin{proof}
+Each triangle has height $n_t x_t(1-x_t)$ and base one.
+Use $E=2\sum_t\binom{k-3}{t-1}\lambda_t$.
+The drops give all exterior multiplicities. Remove their
+contributions to the dimensions of $M/\sum_{i\in S}K_i$.
+What remains counts the coordinate lines whose miss sets contain
+$S$. Subtract the counts of strict supersets in decreasing order
+to recover every multiplicity, including the common lines.
+\end{proof}
+
+\subsection{Recovering multiplicities from tensor products}
+Theorem~\ref{mul18} makes $c+\sum_t\lambda_t z^t$ multiplicative modulo
+$z^{k-1}$, with $c=\dim\bigcap_i K_i$. Unit prices after
+tensoring with $E_{k-2},\ldots,E_0$ therefore recover these
+coefficients by a triangular system with diagonal one.
+Two prices suffice if the second probe can depend on the
+first answer. Either way Corollary~\ref{C:recover} applies.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=8.3cm,y=2.17cm]
+\draw[->] (-.025,0)--(1.08,0) node[right] {$s$};
+\draw[->] (0,-.06)--(0,1.29) node[above] {$R$};
+\foreach \x/\t in {0/0,.33333/{1/3},.66667/{2/3},1/1}
+ \node[below] at (\x,-.04) {$\t$};
+\foreach \x in {.33333,.66667}\draw[densely dotted] (\x,0)--(\x,1);
+\draw[black!60,thick] (0,0)--(.33333,.66667)--(1,0);
+\draw[black!60,thick,dashed] (0,0)--(.66667,.66667)--(1,0);
+\draw[very thick] (0,0)--(.33333,1)--(.66667,1)--(1,0);
+\node[above] at (.5,1) {$E_1\oplus E_2$};
+\node[left] at (0,1) {$1$};
+\draw[black!60] (.85,1.18)--(.92,1.18) node[right,black] {$E_1$};
+\draw[black!60,dashed] (.85,.99)--(.92,.99) node[right,black] {$E_2$};
+\end{tikzpicture}
+\caption{Four members. Each of the two exterior lists costs one
+at equal unit prices and gives quadratic loss two. Changing the
+relative prices tells the lists apart. At $s=1/2$ both prices
+are half a unit.}
+\label{C:corners}
+\end{figure}
+
+In particular the measurement at just one price can lose information.
+Even the dimensions of all sums can be held fixed. Replace the
+table for one copy of $E_1$ minus that of one copy of $E_2$ by its
+integer coefficients on coordinate lines using the same descending
+subtraction. Move positive and negative coefficients to opposite
+sides. This gives lists with identical sum tables, ambient dimension,
+equal-price distance and quadratic loss, and different curves.
+
+\section{Extension costs over a ring}
+
+Return to the triple of \S\ref{triples:bounds}, with common
+obstruction $D$, length $d$ and outer lengths $u_i,v_i$.
+The rounding bound gives $d$ at unit prices. How much can an
+extension add to this price? By the graded configuration we mean
+the list of successive quotients of the slope filtration, with the
+induced labelled submodules at each step (Theorem~\ref{layers15}).
+
+\begin{theorem}\label{penalty}
+For $d>0$ the exact range of the unit price over triples of length
+$n\ge 2d$ and defect $d$ is
+\[
+             d,\ d+1,\ \ldots,\ d+\left\lfloor\frac{n-2d}{6}\right\rfloor .
+\]
+Both bounds hold for all finite length modules. Every value occurs
+in finite abelian $p$-groups for each prime $p$. For each value there
+are two triples with the same graded configuration, one of that
+price and one of price $d$.
+\end{theorem}
+\begin{proof}
+Corollary~\ref{cost19} with $k=d$ gives the range. Indeed
+\eqref{account19} reads
+\begin{equation}\label{account}
+ 6\min_i\{u_i,v_i\}\le\sum_i(u_i+v_i)=n-2d-\ell(T)-\ell(M/S).
+\end{equation}
+To compare extensions, take $6m\le n-2d$ and specialize
+\eqref{twist19} to $u_i=v_i=m$. With cyclic indices this gives
+\begin{equation}\label{twist}
+       p^m a_i=0,\qquad p^{m+d}x_i=a_{i+1}-a_{i-1},
+       \qquad p^m(x_1+x_2+x_3)=0 ,
+\end{equation}
+with $X_i=\langle x_i,a_{i+1},a_{i-1}\rangle$ and an unused
+summand of length $n-6m-2d$. Its cost is $m+d$.
+
+Put $A=\sum_i\langle a_i\rangle$.
+In this presentation $\ell(X_i)=3m+d$,
+$X_i\cap X_j=\langle a_h\rangle$ for $\{i,j,h\}=\{1,2,3\}$,
+and $\ell(X_i+X_j)=5m+2d$. In particular
+\begin{equation}\label{escape}
+            p^mM\cap\langle a_i\rangle=0 .
+\end{equation}
+Indeed if $\sum p^m b_i x_i\in A$ then the $b_i$ agree modulo
+$p^d$. Subtract their common residue using the last relation.
+The resulting element of $A$ has coordinate sum zero.
+
+The same graded data permit cost $d$. Take independent cyclic
+summands of length $m$ for each of the six single and double
+membership patterns. Add the two axes and their diagonal in
+$(\Z/p^d)^2$ on a separate summand. Pad as before.
+The successive configurations of Theorem~\ref{layers15} agree
+with those in \eqref{twist}. For the first layer this follows from
+the independent $a_i$, for the last from the independent classes
+of $x_i$ modulo $A+\sum_i\langle p^m x_i\rangle$, and in the
+middle from the single relation between the $p^m x_i$ modulo $A$.
+In the split example one can remove one axis on the middle
+summand alone. In particular the cohomology object, the six outer
+factors and the slope flag's graded list do not determine the price.
+\end{proof}
+
+View the groups as constant finite group schemes in characteristic
+$p$. Their Cartier duals are connected. The basis test on invariant
+functions in \S\ref{sec:fieldlaw13} therefore gives the same repair problem
+if edits are charged by log order of subgroup changes.
+
+\section{Changing the identification of two coordinate lists}\label{loc:repair16-10}
+
+Call a list coordinate if it has a common basis. Fix two coordinate
+lists in two spaces of the same dimension. Use a linear identification
+to put both in one space and repair their union, with labels retained.
+
+\begin{theorem}\label{hard}
+Given a Boolean circuit $V(b,h)$ with $m\ge1$ public bits $b$
+and any number of witness bits $h$, one can construct in polynomial
+time two coordinate lists over $\F_2$, a basis, $m$ disjoint
+transpositions of this basis and an integer $B$. Use the $i$th
+transposition in the identification just when $b_i=1$.
+The unit price of the union is
+\begin{equation}\label{gapone}
+       \cost(1,1)=B+\mathbf 1\{\text{no }h\text{ satisfies }V(b,h)=1\}.
+\end{equation}
+The following statements hold simultaneously.
+\begin{enumerate}
+\item All members are distinct. The right members form a direct sum.
+\item For every set of labels, the dimensions of its sum and of
+its intersection are independent of $b$.
+\item Omit any one right member. The full remaining labelled
+configuration, including the entire left list, has the same
+linear isomorphism type for every $b$.
+\item From a basis witnessing a repair of price $B$ one reads a
+satisfying witness. Every satisfying witness occurs.
+\end{enumerate}
+\end{theorem}
+
+Consequently deciding whether the price is at most the given
+budget is NP-complete, even on these lists. A proposed basis and
+subsets of it for the repaired members give the certificate.
+For hardness apply the theorem to a fixed verifier at each length.
+A polynomial-time verification algorithm gives such circuits by
+writing out its successive configurations and using the local
+transition rule to compute each next configuration.
+All input dependence is in the identification.
+
+\subsection{Computing the price in a proposed basis}
+
+We first describe the linear algebra used in the proof. In the
+core of the ambient space distinguish some coordinate axes
+spanning $W$. A variable $v$ gets its own additional axis $e_v$.
+Its allowed change in the repairing basis is
+\begin{equation}\label{basis}
+                   e_v\longmapsto e_v+x_v,\qquad x_v\in W_v ,
+\end{equation}
+where $W_v$ is a specified coordinate part of $W$.
+All other core axes are fixed.
+
+We use the block calculation of \S\ref{test} with batch
+size one. A unary test has two rows $c+e_i+a$ on separate
+private axes $c$. For $x_i+x_j=a$, $i\ne j$, use
+\begin{equation}\label{C:rows}
+     c_\nu+e_i+e_j+a,\qquad c_{\nu+2}+e_i+e_l
+                          \qquad(\nu=1,2).
+\end{equation}
+The fresh variable $l$ copies $i$ and has $W_l=W_i$.
+Tests in the same right member have disjoint variables.
+One can include a pure part $D\subseteq W$ and one more
+row $f_1+f_2+u$ with private axes and $u\in W$.
+
+In the chosen basis project off $W$ by $\pi$, and let $T,A$
+be the parts of a coordinate repair off and on $W$. Write
+$\partial$ for the sum of the two edit lengths. Taking
+dimensions in the projection sequences gives
+\begin{equation}\label{C:decomp}
+ \partial(K,T\oplus A)
+ =\partial(\pi K,T)+\partial(D,A)+
+      2\dim\frac{\pi K\cap T}{\pi(K\cap(T\oplus A))}.
+\end{equation}
+By the two disjoint bases in Lemma~\ref{F:projection} the
+projected prices for unary and binary tests are one and three,
+respectively, attained only on their full blocks. The projected
+$f$ row costs one, attained by zero. These prices add.
+With these choices the last term vanishes exactly when all
+residuals $x_i+a$ or $x_i+x_j+a,\ x_i+x_l$ belong to $D+A$.
+Indeed each projected equation row must lift. With $D=0$ a
+failed equation on one axis costs one extra unit. Add that
+axis to cover both residuals.
+
+\subsection{Forcing a basis to respect the prescribed subspaces}
+
+For the main construction put
+\[
+   W=\langle w_0,w_1,w_2\rangle,\qquad
+   U=\langle w_1,w_2\rangle,\qquad u=w_1+w_2 .
+\]
+Every right member uses a private $f$ row with this $u$.
+Use as prescribed left spaces the three axes of $W$, each
+$\langle e_v\rangle+W_v$, every $f$ axis, and for each $c$
+in a right member the two spaces
+\begin{equation}\label{anchors}
+              \langle c\rangle+W,\qquad \langle c,f_1,f_2\rangle
+\end{equation}
+using the pair belonging to that member.
+
+To force a space $L$, take $P_0+2$ actual left members
+$L\oplus\langle t\rangle$ with a new axis $t$ for each, where
+$P_0$ is the sum of the dimensions of all right members.
+These axes complete the ambient basis. The left list is
+coordinate. At cost at most $P_0$, at least two members for
+each $L$ stay unchanged. Their intersection forces $L$ to be
+coordinate. In particular \eqref{anchors} forces each $c$ axis.
+The core is the sum of the prescribed spaces. Its basis is forced
+to have the form \eqref{basis}, since the field has two elements.
+Conversely every such choice extends by the original $t$ axes,
+leaving the left list unchanged. Basis vectors outside the core
+only increase the cost of a right repair and can be omitted.
+
+The bound $P_0$ costs nothing as an assumption on an optimum.
+We could change every right member to zero. This argument permits
+arbitrary edits on \emph{both} sides.
+
+\subsection{Encoding Boolean equations}
+
+Use the verifier of \S\ref{loc:full16-7} through its output
+test, stopping before the opposing pairs and the additional copy
+tests. Each AND gate gives three not-all-equal triples. Each
+triple gives three binary inequalities with signs absorbed in
+the constants. A valid triple fails one inequality and an
+invalid one fails three. With $s$ triples, exactly $s$ failures
+are possible precisely on an accepting computation. Honest
+evaluation always gives at most $s+1$, including the output
+test. Keep a separate bit $z_i$ for each public input and a
+bit for every witness position, used or unused.
+
+\subsection{Identification of the two ambient spaces}
+
+Number all the verifier equations $1,\ldots,R$, with $R\ge1$.
+Use $W_v=\langle w_0\rangle$ for each verifier variable, so that
+its value in \eqref{basis} is a bit times $w_0$. We identify the
+bit with its scalar coefficient. Also take variables $y_{i,r}\in U$
+for $1\le i\le m$, $1\le r\le R$. They use $W_v=U$.
+The right list has $R+1$ members, each with its own $f$ row.
+
+\begin{itemize}
+\item The distinguished member, numbered zero, contains
+$D=\langle w_0+u\rangle$. Use the rows \eqref{C:rows} for
+$z_i w_0+y_{i,1}=b_i u$ for all $i$, taking the verifier
+variable first.
+\item Member $r>0$ has $D=0$. Use its one verifier equation
+on the $w_0$ axis. In the same member impose all
+$y_{i,r}+y_{i,r+1}=0$ if $r<R$, or all $y_{i,R}=0$ if $r=R$.
+\end{itemize}
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=2.27cm,y=1cm,inner sep=2pt]
+\foreach \i/\v in {0/{(z_i+b_i)u},1/{y_{i,1}},2/{y_{i,2}},3/{y_{i,3}},4/{y_{i,4}},5/0}
+  \node (p\i) at (\i,0) {$\v$};
+\foreach \i/\j in {0/1,1/2,3/4,4/5}
+  \draw (p\i) -- node[midway,above=1pt] {$\i$} (p\j);
+\draw[densely dashed] (p2)--node[midway,above=1pt] {$2$} (p3);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-.34,-.28)--(2.24,-.28)
+  node[midway,below=6pt] {add $u$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (2.76,-.28)--(5.12,-.28)
+  node[midway,below=6pt] {unchanged};
+\end{tikzpicture}
+\caption{The equalities at the target price for $R=4$. Link $r$ belongs
+to member $r$. Without member $2$ we may flip $b_i$ and add $u$ to
+$y_{i,1}$ and $y_{i,2}$. With all five members present the zero at
+the right forces every $y_{i,r}$ to vanish.}
+\label{wire}
+\end{figure}
+
+Let $B$ be the sum of all projected prices plus $1+s$.
+For member zero the unique nearest coordinate space to $D$ in
+$W$ is zero at cost one, since its generator has weight three.
+By \eqref{C:decomp}, equality requires
+\begin{equation}\label{firstlink}
+                  y_{i,1}=(z_i+b_i)u
+\end{equation}
+for each $i$. Indeed the residual must be in $D$.
+For a positive member the verifier and the remaining equations
+operate on disjoint coordinates, even in $W$. The former uses
+$w_0$ alone and the latter, including the $f$ row, use $U$.
+Their distances therefore add. Each failed verifier equation
+costs at least one extra. Attaining the projected price in the
+$U$ part requires every equation there to hold, even in a member
+whose verifier equation failed.
+
+It follows that the total price is at least $B$. At equality
+all $y$ vanish by backward substitution. Thus $z=b$ by
+\eqref{firstlink}, and the verifier has exactly $s$ failures.
+Conversely take $z=b$, all $y=0$, and all auxiliary variables
+equal to their prescribed copies. Use any witness and evaluate
+the circuit honestly. The projected optima, with $w_0$ added
+just at failed equations, attain $B$ on acceptance and $B+1$
+otherwise. This proves \eqref{gapone} and the claim about
+witnesses. The same calculation rules out any saving by editing
+the left list. In using the forcing argument for a proposed
+price-$B$ repair, note that the described repair on honest
+evaluation costs at most $P_0$ as well. In each equation block
+the projected price plus one is at most the number of its rows.
+
+\subsection{Invariants under the switches}
+
+The private $c,f$ axes imply independence of all right rows apart
+from the single separately included generator of $D$, which is
+itself independent. Hence the right members form a direct sum
+and are coordinate for some basis.
+Begin with every $b_i=0$. In the ambient basis replace the
+second of the two private axes $c_1,c_2$ of each input equation
+by $c_2+u$. Exchanging $c_1$ with $c_2+u$ changes exactly the
+indicated bit. It sends $c_2$ to $c_1+u$ and fixes the other axes.
+The pairs of positions are disjoint.
+
+In any labelled sum that uses member zero, exposing any of its
+$c$ axes by a left member already supplies $u$. Indeed the first
+space in \eqref{anchors} supplies $W$ and the second supplies
+both $f$ axes, so the unchanged $f$ row supplies $u$.
+Otherwise every changed row has its own unused pivot.
+Thus all sum dimensions stay fixed. For intersections, distinct
+right members meet in zero. A mixed intersection involving
+member zero and any left member cannot use a changed row.
+The only left spaces with that $c$ contain no variable axis and
+no other $c$, so its two variable coordinates cannot be cancelled.
+The remaining rows are fixed. This proves the assertion for
+intersections of any number of members.
+
+Finally omit member $r>0$. To change bit $b_i$, add $u$ to the
+basis vectors for $y_{i,j}$ with $j\le r$, and to the corresponding
+auxiliary copies whenever the copied variable is shifted.
+This shear fixes every left member. It changes the right side of
+the first link and preserves every remaining equality in the
+chain. It fixes all verifier rows. The changes for different $i$
+can be made simultaneously. If member zero is omitted there
+is nothing to do. This completes the proof of Theorem~\ref{hard}.
+
+In particular even the isomorphism types of \emph{all} these
+deletions together carry no information about acceptance.
+An isomorphism on an overlap is different data from the fact
+that both restrictions there are isomorphic.
+
+\subsection{Counting bases by optimizing a subspace}
+
+Count unordered bases in which a repair of price at most a given
+budget exists. Each basis counts once, regardless of how many
+repairs it supports.
+
+\begin{corollary}\label{countbases}
+Over $\F_2$ this counting problem is $\#\mathrm P$-complete
+under polynomial-time metric reductions, with hardness already
+on the lists of Theorem~\ref{hard}.
+\end{corollary}
+\begin{proof}
+Project a proposed basis $(e_j)$ to columns $v_j$ in $M/K$.
+For $E_S=\langle e_j:j\in S\rangle$, rank-nullity gives
+$\dim(E_S\cap K)=|S|-\rk(v_j:j\in S)$. Thus the cost of replacing
+$K$ by $E_S$ is $\dim K-|S|+2\rk(v_j:j\in S)$.
+We have to maximize $|S|-2\rk(v_j:j\in S)$, the deficit in
+Theorem~\ref{columns:union} with $b=1,q=2$.
+One can maximize over spans by including every available
+column, as in \S\ref{slopes:exist}. Equivalently the maximum is
+$n-u$ by matroid union \cite[Theorem~4]{union}, with $u$ the
+maximum total size of two disjoint independent sets of columns.
+These and $S$ certify the answer from both sides. Guess the
+basis in lexicographic order and add the individual minima,
+computable in polynomial time even for arbitrary lists.
+
+For hardness, let $L_t$ be the prescribed space for the extra
+axis $t$ in the construction. The number of bases at budget $B$ is
+\begin{equation}\label{countbasis}
+           2^{s+\sum_t\dim L_t}\ \#\{h:V(b,h)=1\}.
+\end{equation}
+At $B$ the right members exhaust the budget. Every left member
+is unchanged. All wire bits are determined by $b,h$ and honest
+evaluation, and the masks vanish. Keep a separate variable for
+each witness bit, even an unused one. The auxiliary copies in
+the distinguished member are forced by $D\cap\langle w_0\rangle=0$.
+All mask copies and every copy in a satisfied verifier equation
+are forced. Exactly $s$ verifier equations fail, all binary.
+Each of their private copies can be either bit since adding the
+$w_0$ axis suffices in either case. Finally each actual left
+member has a single basis vector outside its core part $L_t$.
+It can be $t+v$ for any $v\in L_t$, independently. This counts
+each unordered basis once. Dividing by the known power of two
+recovers the accepting witness count.
+\end{proof}
+
+\subsection{Hardness with bounded member dimensions}
+
+If we drop the deletion requirement, the other restrictions on
+the observations permit a small uniform bound on member dimensions.
+Use just a single axis $w$ for $W$, take $u=w$ and $D=0$ everywhere,
+and give each right member one binary equation and its $f$ row.
+The same construction and proof give price four per equation
+plus one for each failed equation at a best assignment.
+The forcing spaces in \eqref{anchors} and the left members have
+dimension at most four, and the right members have dimension five.
+
+For each unordered pair of vertices of a simple graph take two
+equations $x_i+x_j=b$. One has $b=1$ and the other has $b$ the
+edge bit. Thus for $Q=2\binom v2$ equations on a graph with
+$v\ge2$ vertices the price is
+\[
+              4Q+\#\{\text{nonedges}\}
+                    +2\big(\#\{\text{edges}\}-\operatorname{MaxCut}\big).
+\]
+The private pairs of $c$ coordinates give the same disjoint
+transpositions. All sum and intersection dimensions are fixed
+by the same pivot argument. Hence this version is NP-complete
+by Simple Max Cut \cite[pp.~240--243]{garey1976}.
+
+The number of left members and the ambient dimension here can
+both be made $O(Q)$. For a prescribed space $L$ let $d_L$ count
+the tests using it, including the global axis in every test.
+Use just $5d_L+2$ extensions of $L$. If fewer than two survive,
+that space has already cost more than $5d_L$. For each test
+using no such space its own core is coordinate and the preceding
+lower bound applies. Choices for shared variables agree because
+each shared plane has just one basis vector outside $\langle w\rangle$.
+Extend to the remaining variables arbitrarily. Each test left
+out of this argument costs at most five for this assignment.
+Charge it to a space that lost all but at most one extension.
+This proves the bound without assuming that the whole core
+remains coordinate.
+
+One can keep these dimension bounds and still hide the input
+on large sublists. Replace every equation by a path of $L$
+equations through private new variables, putting its right side
+on the first edge and zero on the others. At fixed endpoints
+the minimum number of failures on this path is zero or one,
+according as the original equation holds or fails. Thus only
+the baseline changes, from $4Q$ to $4QL$. Any choice of fewer
+than $2L$ right labels now gives a forest, since even a pair of
+parallel edges requires two whole paths to form a cycle.
+Any two assignments of edge signs on a forest differ by vertex
+potentials, found by summing the differences from a root.
+Adding these potentials times $w$ to the variable axes, and
+shifting the auxiliary copies accordingly, fixes the left list
+and carries the selected members to one another. Taking
+$L=v^c$ with a sufficiently large fixed integer $c$ shows that
+for each fixed $0<\epsilon<1$ we may allow up to $N^{1-\epsilon}$
+right labels, with $N$ the ambient dimension or the total
+number of members, and retain NP-completeness.
+
+These conclusions concern dimensions of sums and dimensions of
+intersections. Alternating expressions on the entire list are
+different observations. Even without the promises above,
+price zero is testable in polynomial time by the single-pass
+calculation of Theorem~\ref{merge15}.

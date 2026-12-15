@@ -1,0 +1,48 @@
+r= 2 d=       7/16 rounds=   1 unique=all max=7/16 total=7/8
+r= 2 d=       5/12 rounds=   1 unique=all max=5/12 total=5/6
+r= 2 d=      19/40 rounds=   1 unique=all max=19/40 total=19/20
+r= 2 d=       9/20 rounds=   1 unique=all max=9/20 total=9/10
+r= 3 d=       7/16 rounds=   4 unique=all max=7/8 total=21/8
+r= 3 d=       5/12 rounds=   4 unique=all max=5/6 total=5/2
+r= 3 d=      22/45 rounds=   4 unique=all max=44/45 total=44/15
+r= 3 d=       7/15 rounds=   4 unique=all max=14/15 total=14/5
+r= 4 d=       7/16 rounds=   9 unique=all max=21/16 total=21/4
+r= 4 d=       5/12 rounds=   9 unique=all max=5/4 total=5
+r= 4 d=     79/160 rounds=   9 unique=all max=237/160 total=237/40
+r= 4 d=      19/40 rounds=   9 unique=all max=57/40 total=57/10
+r= 5 d=       7/16 rounds=  16 unique=all max=7/4 total=35/4
+r= 5 d=       5/12 rounds=  16 unique=all max=5/3 total=25/3
+r= 5 d=     62/125 rounds=  16 unique=all max=248/125 total=248/25
+r= 5 d=      12/25 rounds=  16 unique=all max=48/25 total=48/5
+r= 6 d=       7/16 rounds=  25 unique=all max=35/16 total=105/8
+r= 6 d=       5/12 rounds=  25 unique=all max=25/12 total=25/2
+r= 6 d=    179/360 rounds=  25 unique=all max=179/72 total=179/12
+r= 6 d=      29/60 rounds=  25 unique=all max=29/12 total=29/2
+r= 7 d=       7/16 rounds=  36 unique=all max=21/8 total=147/8
+r= 7 d=       5/12 rounds=  36 unique=all max=5/2 total=35/2
+r= 7 d=    122/245 rounds=  36 unique=all max=732/245 total=732/35
+r= 7 d=      17/35 rounds=  36 unique=all max=102/35 total=102/5
+r= 8 d=       7/16 rounds=  49 unique=all max=49/16 total=49/2
+r= 8 d=       5/12 rounds=  49 unique=all max=35/12 total=70/3
+r= 8 d=    319/640 rounds=  49 unique=all max=2233/640 total=2233/80
+r= 8 d=      39/80 rounds=  49 unique=all max=273/80 total=273/10
+r= 9 d=       7/16 rounds=  64 unique=all max=7/2 total=63/2
+r= 9 d=       5/12 rounds=  64 unique=all max=10/3 total=30
+r= 9 d=    202/405 rounds=  64 unique=all max=1616/405 total=1616/45
+r= 9 d=      22/45 rounds=  64 unique=all max=176/45 total=176/5
+r=12 d=       7/16 rounds= 121 unique=all max=77/16 total=231/4
+r=12 d=       5/12 rounds= 121 unique=all max=55/12 total=55
+r=12 d=   719/1440 rounds= 121 unique=all max=7909/1440 total=7909/120
+r=12 d=     59/120 rounds= 121 unique=all max=649/120 total=649/10
+r=16 d=       7/16 rounds= 225 unique=all max=105/16 total=105
+r=16 d=       5/12 rounds= 225 unique=all max=25/4 total=100
+r=16 d=  1279/2560 rounds= 225 unique=all max=3837/512 total=3837/32
+r=16 d=     79/160 rounds= 225 unique=all max=237/32 total=237/2
+r=24 d=       7/16 rounds= 529 unique=all max=161/16 total=483/2
+r=24 d=       5/12 rounds= 529 unique=all max=115/12 total=230
+r=24 d=  2879/5760 rounds= 529 unique=all max=66217/5760 total=66217/240
+r=24 d=    119/240 rounds= 529 unique=all max=2737/240 total=2737/10
+r=32 d=       7/16 rounds= 961 unique=all max=217/16 total=434
+r=32 d=       5/12 rounds= 961 unique=all max=155/12 total=1240/3
+r=32 d= 5119/10240 rounds= 961 unique=all max=158689/10240 total=158689/320
+r=32 d=    159/320 rounds= 961 unique=all max=4929/320 total=4929/10

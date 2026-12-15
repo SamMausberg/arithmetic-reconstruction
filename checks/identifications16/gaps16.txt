@@ -1,0 +1,7 @@
+n=1: 2 diagonal tests, 1 exact covers, 0 positive equalities.
+n=2: 8 diagonal tests, 2 exact covers, 0 positive equalities.
+n=3: 48 diagonal tests, 6 exact covers, 0 positive equalities.
+n=4: 384 diagonal tests, 24 exact covers, 1 positive equalities.
+n=5: 3840 diagonal tests, 120 exact covers, 3 positive equalities.
+n=6: 46080 diagonal tests, 720 exact covers, 11 positive equalities.
+All gap counts, break inequalities and alternating optima agree.

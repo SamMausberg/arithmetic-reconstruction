@@ -1,0 +1,18 @@
+At dimension 25, F32 = F2[z]/(z^5+z^2+1)
+z^4 and z^16 as bit vectors: 10000 11011
+30/32 scalars witness the failed product.
+Idempotents span the binary triangular algebra.
+Mixed-characteristic evaluations at 0 and p force the two coefficients.
+q=2 d=5 D=15 possible profiles=72
+q=2 d=5 D=16 possible profiles=72
+q=2 d=5 D=17 possible profiles=72
+q=2 d=5 D=18 possible profiles=72
+q=2 d=5 D=19 possible profiles=72
+q=2 d=5 D=20 possible profiles=67
+q=2 d=5 D=21 possible profiles=67
+q=2 d=5 D=22 possible profiles=67
+q=2 d=5 D=23 possible profiles=67
+q=2 d=5 D=24 possible profiles=67
+q=2 d=5 D=25 possible profiles=63
+188 scalar-test comparisons with the count formula
+1,639 parameter pairs pass the numerical bounds and both lower-bound exponent checks.

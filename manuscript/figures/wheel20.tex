@@ -1,0 +1,33 @@
+\begin{figure}[htb]
+\centering
+\begin{minipage}[c]{.41\linewidth}\centering
+\begin{tikzpicture}[x=1.28cm,y=1.28cm,font=\small]
+\coordinate (o) at (0,0);
+\foreach \i in {0,...,4} {
+  \coordinate (p\i) at (90-72*\i:1);
+  \draw[line width=.42pt] (o)--(p\i);
+  \node at (90-72*\i:1.22) {$\i$};
+}
+\draw[line width=.52pt] (p4)--(p0)--(p1)--(p2);
+\draw[line width=1.15pt] (p2)--(p3) node[midway,below=2pt] {$-1/q$}
+   --(p4) node[midway,left=3pt] {$1/(p-1-q)$};
+\foreach \a in {p0,p1,p2,p3,p4,o}\fill (\a) circle (1.65pt);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.54\linewidth}\centering
+$\begin{array}{c@{\quad}rr}
+\toprule
+ i&\multicolumn{2}{c}{v_i}\\
+\midrule
+ 0&1&0\\
+ 1&0&1\\
+ 2&-1&t\\
+ 3&1-p-t&-t\\
+ 4&p+t-1&-1\\
+\bottomrule
+\end{array}$
+\end{minipage}
+\caption{All unlabelled edges have weight one. The two columns on
+the right give a basis of the rim kernel when $t^2+pt+q=0$. The hub
+forces both column sums to vanish.}\label{fig:wheel}
+\end{figure}

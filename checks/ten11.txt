@@ -1,0 +1,8 @@
+D 3 p 1 s 1 v 1 graph discrepancies 0
+D 9 p 4 s 2 v 1 graph discrepancies 0
+D 21 p 10 s 3 v 1 graph discrepancies 0
+D 45 p 22 s 4 v 1 graph discrepancies 0
+D 93 p 46 s 5 v 1 graph discrepancies 0
+D 189 p 94 s 6 v 1 graph discrepancies 0
+D 381 p 190 s 7 v 1 graph discrepancies 0
+D 21 p 10 s 3 v 1 graph discrepancies 2

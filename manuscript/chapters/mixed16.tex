@@ -1,0 +1,254 @@
+\newcommand{\EE}{\mathbb E}
+
+\section{Tests with unequal marginals}
+
+Use the tests of \S\ref{loc:lift16-7}. At each $i\in S_M$ the value
+must lie in $B_{M,i}$, of marginal probability $\pi_i(B_{M,i})\ge q>0$.
+Write $m(M)=|S_M|$ and let $\mu$ be a probability on finitely many
+tests with $m(M)\le w$. The spread condition concerns $S_M$ alone.
+Two tests with the same support may even be incompatible.
+
+The entries of $Y$ have the stated marginals. Define
+\[
+ \Phi_C(\mu,Y)=\sum_M \mu(M)\, C^{m(M)}
+        \frac{\mathbf 1_{\{M\text{ succeeds on }Y\}}}
+             {\prod_{i\in S_M}\pi_i(B_{M,i})}.
+\]
+At $C=1$ this is $W_Y$ of \S\ref{loc:lift16-7}. Each test contributes
+its own mass in expectation as soon as the entries are $w$-wise
+independent. We need a lower tail estimate. The extra factor
+$C^{m(M)}$ permits a larger loss on a longer test.
+
+\begin{theorem}\label{mixed16}
+Let $w,D,z\ge1$ be integers. Put $H=D+\lceil\log w\rceil$,
+with logarithms to base two. Suppose that $\mu$ is $R$-spread,
+$Y$ has $k$-wise independent entries and
+\[
+         qR\ge 2^{39+z} H,\qquad
+         k\ge192(w+\lceil D/z\rceil).
+\]
+Then
+\[
+                     \Pr\{\Phi_{2^{100z}}(\mu,Y)<1/8\}\le4^{-D}.
+\]
+\end{theorem}
+
+At $z=1$, conditioning on an event of probability at least $2\cdot4^{-D}$
+leaves conditional mean at least $1/16$. Thus some test $M$ succeeds
+with probability at least $2^{-100m(M)}/16$ times its product
+probability. The dependence on $m(M)$ in place of $w$ is used in Chapter~\unitref{lift16}. Here we need only the local estimates of its \S\ref{loc:lift16-7}.
+
+\section{A product estimate with two conditioning arguments}
+
+For now tests ask only for ones, with independent bits of marginal
+$p\in(0,1)$. Regard a test as a set $F$ and the sample as a set $Z$.
+For a subprobability $\nu$ write
+\[
+                  P(\nu,Z)=\sum_{F\subseteq Z}\nu(F)(C/p)^{|F|},
+                      \qquad C=2^{84}.
+\]
+
+\begin{lemma}\label{J:product}
+If $pR\ge2^{36}H$, then for an $R$-spread probability $\mu$ of
+width at most $w$,
+\[
+                    \Pr\{P(\mu,Z)<1/2\}\le 2^{-8H}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use posterior resampling as in \cite[\S2]{posterior}
+and \S\ref{loc:spread16-6}. Prepare $5H$ independent product samples
+of rate $b=p/(16H)$. Add a final independent product sample so that
+their union $Z$ has rate exactly $p$. Its required rate is between
+$p/2$ and $p$, since the earlier union has rate at most $5p/16$.
+In particular after revealing any prefix, conditional also on $Z$,
+the next ordinary sample $V$ has independent bits each of probability
+at most $2b/p$. At a coordinate already seen the rate is still $b$.
+Elsewhere it is zero off $Z$, and on $Z$ it is $b$ divided by the
+remaining union probability.
+
+Start with $\nu=\mu$ and $s=w$. An accepted trial lowers the
+width bound from $s$ to $\lfloor s/2\rfloor$. A rejected trial
+leaves the measure and the width bound unchanged. Stop at width
+zero or after $4H$ rejections. At most $H$ acceptances suffice
+since $\lceil\log(w+1)\rceil\le H$.
+
+\subsection{A product sample that shortens a test}
+Keep the short sets of size at most $s/2$ unchanged. Let $\sigma$
+be the restriction of $\nu$ to the longer sets, without renormalizing.
+For each long $E$ use the next ordinary sample $V$, put $U=V\cup E$,
+and form
+\[
+                 B(U)=\sum_{F\subseteq U}\sigma(F)b^{-|F|},
+                       \qquad \delta_s=1/(4s^2),\qquad \tau=\delta_s/512.
+\]
+Discard the mass if $B(U)<\tau$. Otherwise distribute $\sigma(E)$
+over $F\subseteq U$ in proportions $\sigma(F)b^{-|F|}/B(U)$.
+Discard outcomes with $|F\setminus V|>s/4$. Put each surviving
+mass on $F\setminus V$. Write $\sigma'$ for the result. Since
+$F\setminus V\subseteq E$, the candidate measure $\nu-\sigma+\sigma'$
+is still $R$-spread and has width at most $\lfloor s/2\rfloor$.
+
+Two events can invalidate this trial. The first is loss of more
+than $\delta_s$ mass. The second is $P(\sigma',Z)>P(\sigma,Z)$.
+Accept the candidate if neither happens. If width zero is reached,
+the surviving mass is at least $1-\sum_{s\ge1}\delta_s>1/2$.
+Its potential is that mass. Since the potential never increased,
+this suffices.
+
+\subsection{Conditional mass loss}
+Fix any prior sequence of instructions to keep or ignore candidates,
+regardless of whether these instructions were warranted. Then
+$\nu$ is determined by the preceding samples. Conditional on just
+those samples, $V$ is a fresh product sample. The expected first
+discard is at most $\tau$. Indeed the measure of $U$ obtained by
+forcing $E$ into $V$ and mixing with masses $\sigma(E)$ has density
+$B(U)$ relative to the product law. The expected second discard
+is at most
+\[
+ \tau^{-1}\sum_{E,F}\sigma(E)\sigma(F)b^{-|E\cap F|}
+                  \mathbf 1_{\{|E\cap F|>s/4\}}
+   \le \tau^{-1}2^s(bR)^{-1-\lfloor s/4\rfloor}\le\tau.
+\]
+Here $F\subseteq V\cup E$ costs $b^{|F\setminus E|}$,
+and to bound the inner sum use spread on subsets of $E$.
+The last step uses $bR\ge2^{32}$ and
+$22+4\log s+s\le32(1+\lfloor s/4\rfloor)$.
+Check $1\le s\le4$, then increase $s$ by four.
+Thus Markov's inequality bounds the probability of excessive loss
+by $2\tau/\delta_s=2^{-8}$. The summable allowance $\delta_s$
+lets us use the integer cutoff even at small widths.
+
+\subsection{Conditional increase of the potential}
+Keep the same fixed instructions, now conditioning on the preceding
+samples \emph{and} $Z$. For a specified $F$ the total contribution
+to the mass of $J=F\setminus V$ is at most
+\[
+                 \tau^{-1}\sigma(F)b^{-|F|}R^{-|J|},
+\]
+since every contributing $E$ contains $J$. A contribution to the
+potential requires $F\subseteq Z$. For a given $J\subseteq F$
+the chance that $F\setminus V=J$ is at most $(2b/p)^{|F|-|J|}$.
+Divide the expected contribution to the potential by
+$\sigma(F)(C/p)^{|F|}$ when $\sigma(F)>0$. The ratio is at most
+\[
+ \tau^{-1}\!\!\sum_{\substack{J\subseteq F\\ |J|\le s/4}}
+        (2/C)^{|F|-|J|}(bR)^{-|J|}
+     \le \tau^{-1}2^s(2/C)^{s/4}\le 2^{-8}.
+\]
+The saving uses $|F|>s/2$, which explains why we leave short sets
+alone. Thus the probability of an increase is at most $2^{-8}$,
+including when the old potential is zero.
+
+\subsection{Accounting for rejected samples}
+A rejection based on the final union can reveal information about
+future samples. We have not conditioned either estimate on the
+event that the previous decisions were correct.
+
+Write down a prospective history using three letters for acceptance
+and the two reasons for rejection, choosing the first reason if both
+apply. For a \emph{fixed} history execute its updates unconditionally.
+If there are $4H$ rejections, at least $2H$ have the same reason.
+Test only those prescribed failures and ignore every other requirement
+of the history. For mass losses use the first conditioning argument
+successively. For potential increases condition on $Z$ from the
+outset and use the second successively. Either way the probability
+is at most $2^{-16H}$. The stopping histories are prefix-free of length
+at most $5H$, so there are fewer than $2^{8H}$ of them. The union bound
+gives the lemma. 
+\end{proof}
+
+\section{Disjoint tests stopped at a given length}
+
+\begin{proof}[Proof of Theorem~\ref{mixed16}]
+If empty tests have mass at least $1/8$ the assertion is immediate.
+Otherwise condition on the nonempty tests and denote their distribution
+by $\nu$. Its spread parameter is at least $R/2$.
+Put
+\[
+ d=\lceil D/z\rceil,\qquad W=w+d,\qquad r=2^{-z-1},
+ \qquad A=2^{85},\qquad L=2^{100z}.
+\]
+Use a product sample $Z$ in which a coordinate is blank with
+probability $1-r$ and otherwise has law $\pi_i$. Blanks fail all
+local tests. On this sample $\Phi_A$ uses the actual local success
+probabilities $r\pi_i(B_{M,i})$ in the denominators.
+
+\subsection{Survival after arbitrary deletions}
+Erase each nonblank entry of $Z$ independently with probability
+$1/2$ to give $Z'$. We claim that except with probability
+$2^{1-8H}$,
+\[
+                         \Phi_{A/2}(\nu,Z')\ge1/4 .
+\]
+Apply Lemma~\ref{L:align} with $p=rq/2$ and the convex
+function $x\mapsto(1/2-x)_+$. This lemma also applies to the
+scaled masses since the conclusion is unchanged by absorbing
+their total into the argument of the convex function. The aligned sum is the product potential of
+Lemma~\ref{J:product}, which applies because $p R/2\ge2^{36} H$.
+This proves the claim.
+
+For $Z$ itself, except with probability $2^{d+1-8H}$, we have
+\begin{equation}\label{robust}
+            \Phi_A(\nu,Z\setminus U)\ge1/4
+                     \qquad\text{for all } |U|\le d .
+\end{equation}
+Here deletion sets entries to blank without changing the denominators.
+If a bad set $U$ exists, choose one given $Z$. With conditional
+probability at least $2^{-d}$, thinning erases all its entries.
+Every term of $\Phi_{A/2}(\nu,Z')$ is then at most the corresponding
+term in the failed inequality, since the extra factor of two per
+coordinate in the normalization is cancelled exactly.
+
+\subsection{Concatenating tests up to the stopping length}
+Draw tests independently from $\nu$ until their total length first
+reaches or exceeds $d$. Discard a tuple if two supports intersect.
+There are at most $d$ draws and the length $m$ is at most $W$.
+Use the conjunction as a new test, multiplying the probability of
+the tuple by $A^m$. Write $\lambda$ for these masses.
+After division by $A^W$ they give a subprobability with spread
+parameter $R/(2d)$. Indeed one can expose $d$ independent draws
+in advance. Assign each specified coordinate to a draw containing
+it, and sum over assignments. On disjoint tuples the denominators
+in the normalized weights multiply exactly.
+
+Write $T_Z=\Phi_1(\lambda,Z)$, with the same notation for $Y$.
+Whenever \eqref{robust} holds, $T_Z\ge4^{-d}$. At every surviving
+prefix of length below $d$, the sum of the factors for all possible
+next tests disjoint from the preceding ones is at least $1/4$, by
+deleting the used coordinates. Induct back from the leaves of
+this tree of depth at most $d$. On the other hand, if
+$\Phi_L(\mu,Y)<1/8$, then $\Phi_L(\nu,Y)<1/7$ and
+\begin{equation}\label{J:small}
+       T_Y\le (A/L)^d\sum_{j=1}^d (1/7)^j\le 2^{-15zd}.
+\end{equation}
+Dropping the disjointness and stopping requirements in each
+power gives the upper bound.
+
+\subsection{Passing from erased samples to the original tests}
+For clarity, the low-weight comparison (Lemma~\ref{erasure})
+for a subprobability of width $W$ and spread parameter $R_0$
+bounds the square root of its probability of weight at most
+$b_0$ on $Y$ by
+\[
+ \sqrt{\Pr\{\text{weight on } Z<a_0\}}+
+          \sqrt{\frac{b_0+2^W\eta^{\ell-W+1}}{a_0}},
+ \qquad \eta=r(1+1/(rqR_0)).
+\]
+It requires $k\ge2\ell$, $\ell\ge W$ and $\eta\le1$.
+Apply it to $\lambda/A^W$ with $R_0=R/(2d)$,
+$\ell=96W$ and $\eta\le2^{-z}$. Use thresholds
+$4^{-d}/A^W$ and $2^{-15zd}/A^W$ on $Z,Y$ respectively.
+By \eqref{robust} and \eqref{J:small} the square root of the
+failure probability in the theorem is at most
+\[
+          2^{(d+1-8H)/2}
+       +\sqrt{4^d\big(2^{-15zd}+2^{86W-z(95W+1)}\big)}
+                   \le 2^{-3D/2}+2^{-3D}\le 2^{-D}.
+\]
+Use $d\le D\le zd$ and $W\ge d$.
+\end{proof}
+
+The stopping rule counts coordinates. A fixed number of tests would
+charge even a sequence of short tests at the maximum length $w$.

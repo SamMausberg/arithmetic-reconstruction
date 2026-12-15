@@ -1,0 +1,10 @@
+0 names, 4 levels: 4 antitone tables, all reconstructed
+1 names, 4 levels: 10 antitone tables, all reconstructed
+2 names, 4 levels: 50 antitone tables, all reconstructed
+3 names, 4 levels: 887 antitone tables, all reconstructed
+4 names, 2 levels: 168 antitone tables, all reconstructed
+Order 54 quotient: all relations, translations and 157464 associativity tests passed
+F_2, l=3, tags [5, 7]: 4 orthogonal idempotents, 16 Boolean functions, divisibility iff unsatisfiable
+F_5, l=2, tags [3, 7, 11]: 8 orthogonal idempotents, 256 Boolean functions, divisibility iff unsatisfiable
+F_3, l=2, tags [5, 7]: 4 orthogonal idempotents, 16 Boolean functions, divisibility iff unsatisfiable
+All 65536 truth tables on two plus two bits: exact sets of successful budgets

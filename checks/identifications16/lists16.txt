@@ -1,0 +1,5 @@
+F2: 28512 projective choices on 4 graphs, including finite choices.
+F3: 82176 projective choices on 3 graphs, including finite choices.
+F4: 78750 projective choices on 2 graphs, including finite choices.
+F4 list construction: 64 assignments on K3,3, 8 constraint systems.
+All checks passed.

@@ -1,0 +1,11 @@
+147 two-channel networks, dynamic count equals closed formula
+R=4, left side sizes 2 and 3, q = 277993965
+1 labelled complexes on 1 vertices, facets and verifier with 4 prices and marked minimizer sets, 8 ordered pairs, all singleton intersections and signatures
+2 labelled complexes on 2 vertices, facets and verifier with 16 prices and marked minimizer sets, 64 ordered pairs, all singleton intersections and signatures
+9 labelled complexes on 3 vertices, facets and verifier with 144 prices and marked minimizer sets, 1152 ordered pairs, all singleton intersections and signatures
+114 labelled complexes on 4 vertices, facets and verifier with 3648 prices and marked minimizer sets, 58368 ordered pairs, all singleton intersections and signatures
+16 pairs of terminal shifts against all 16 coordinate repairs
+16 residual pairs at arity 1 with 11 potentially cheaper coordinate spaces per pair
+256 residual pairs at arity 2 with 29 potentially cheaper coordinate spaces per pair
+4096 residual pairs at arity 3 with 63 potentially cheaper coordinate spaces per pair
+65536 residual pairs at the public label with 67 potentially cheaper coordinate spaces per pair

@@ -1,0 +1,1 @@
+containing a row that is repeated m times, then λ ≥ m(k(n − 1) + 1)/n².

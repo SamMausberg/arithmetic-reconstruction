@@ -1,0 +1,11 @@
+p=2, n=1, N=4: 5 lattices, 1 fixed, 1 adaptive, 5 attain bound
+p=2, n=2, N=1: 5 lattices, 3 fixed, 3 adaptive, 2 attain bound
+p=2, n=2, N=2: 15 lattices, 6 fixed, 4 adaptive, 2 attain bound
+p=2, n=2, N=3: 37 lattices, 12 fixed, 5 adaptive, 2 attain bound
+p=2, n=2, N=4: 83 lattices, 24 fixed, 6 adaptive, 2 attain bound
+p=3, n=2, N=2: 23 lattices, 12 fixed, 6 adaptive, 2 attain bound
+p=2, n=3, N=2: 129 lattices, 28 fixed, 10 adaptive, 2 attain bound
+p=3, n=3, N=1: 28 lattices, 13 fixed, 13 adaptive, 2 attain bound
+p=2, n=4, N=1: 67 lattices, 15 fixed, 15 adaptive, 2 attain bound
+p=2, n=4, N=2: 1983 lattices, 120 fixed, 22 adaptive, 2 attain bound
+p=2, n=3, N=3: 802 lattices, 112 fixed, 13 adaptive, 2 attain bound

@@ -1,0 +1,297 @@
+\section{Matrix arithmetic on three axes}\label{fw:sec:ternary}
+
+In \S\ref{fw:sec:oriented} each term of an equation was given its
+own axis. We now keep just three axes. The resulting graph
+detects whether the equations have a solution at each size and
+bounds the minimum error up to an absolute factor.
+
+A circuit here is a finite list of equations $x+y=z$ and $xy=z$
+on matrix symbols, including the constants $0,1$. It may have
+cycles. The residual of a gate is $x+y-z$ or $z-xy$, respectively.
+Let $e_N$ be the least possible maximum rank of these residuals,
+with the empty maximum taken as zero.
+
+\begin{theorem}[Arithmetic at rank three]\label{fw:thm:three}
+For a circuit with $v$ variable symbols and $g$ gates there is
+a simple graph on $31+3v+3g$ vertices with
+\[
+ r_N=3N+d_N,\qquad d_N\le e_N\le 9\,140\,000\,d_N .
+\]
+The graph is independent of the field and of $N$.
+\end{theorem}
+
+\subsection{The list of forbidden pairs}
+Use a single copy of \eqref{fw:eq:labels}, numbering the axes
+$0,1,2$ in that order. For each symbol $x$, including the constants,
+create a vertex $M_x$ and two readers $L_x^1,L_x^2$. A row marked
+$(u,v)$ means a new vertex forbidden to $L_u^1,L_v^2$. Impose
+all the following forbidden pairs, together with those of the
+frame.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Vertex & Forbidden partners\\
+\midrule
+$M_x$ & $C_{12},C_{21}$, also $P_1$ for $x=0$ and $C_{10}$ for $x=1$\\
+$L_x^1$ & $P_2,C_{20},M_x$\\
+$L_x^2$ & $P_1,C_{10},M_x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each gate adds two rows and one column. The column is forbidden
+to both of its own rows and the indicated frame labels.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Gate & Primary row & Calibration row & Frame labels for the column\\
+\midrule
+$x+y=z$ & $(x,z)$ & $(0,y)$ & $R_{21}$\\
+$xy=z$ & $(z,x)$ & $(y,1)$ & $P_0,C_{02}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are all the forbidden pairs. In particular, among primary
+rows and gate columns the forbidden pairs form a matching.
+
+Write $\ell=(\ell_0,\ell_1,\ell_2)$ and $c=(c_0,c_1,c_2)^{\mathsf T}$
+for the row and column maps of a vertex on the three axes. On
+the model of \eqref{fw:eq:labels} tensored with $I_N$, use the
+following assignments.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Vertex & $\ell$ & $c^{\mathsf T}$ in block notation\\
+\midrule
+Row $(u,v)$ & $(I,u,v)$ & $(I,0,0)$\\
+$M_x$ & $(I,x,x)$ & $(I,0,0)$\\
+$L_x^1$ & $(0,I,0)$ & $(-x,I,0)$\\
+$L_x^2$ & $(0,0,I)$ & $(-x,0,I)$\\
+Addition column & $(0,I,0)$ & $(y,I,-I)$\\
+Multiplication column & $(0,I,0)$ & $(0,I,-y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column we list blocks without transposing them.
+Every product is as prescribed except for a primary row against
+its own column. That product is $y+x-z$ or $z-xy$.
+Choose an assignment realizing $e_N$. Factor each negative
+residual through the same $e_N$-space, adding the left factor
+to its primary row and the right factor to its gate column.
+Use zero extra components elsewhere. The matching ensures that
+only the intended forbidden products change. This proves
+$d_N\le e_N$.
+
+\subsection{Reading both orientations}
+First suppose the fitting has rank $3N$. Apply the local proof
+of Lemma \ref{fw:lem:orientation} to the three axes. In the resulting
+splitting let $p+q=I$, $pq=qp=0$. The off-diagonal pair at $D_{ij}$
+is $p,s_i s_j q$, with $s_0=s_1=1$, $s_2=-1$. Change coordinates
+on axis 2 by the involution $p-q$. The two blocks are now $p,q$
+on \emph{all} ordered pairs. This also works in characteristic
+two.
+
+The diagonal equation is $\sum_i\ell_i c_i=I$. At a forbidden
+pair both mixed sums vanish. A contact with $P_i$ sets both entries
+at $i$ to zero. The two types of frame contacts give the following
+identities, by multiplying in the two orders.
+\begin{equation}\label{fw:eq:links}
+\begin{array}{c|cc}
+ C_{ij} & \ell_i=\ell_jp & c_i=qc_j\\
+ R_{ij} & \ell_i=-\ell_jq & c_i=-pc_j
+\end{array}
+\end{equation}
+Whenever $\ell_i c_i=I$, a change of basis at the vertex puts
+both maps equal to $I$, since they are square.
+
+At $M_x$ the two $C$ contacts give $\ell_1=\ell_2=\ell_1p$ and
+$c_1=c_2=qc_1$. Their contributions to the diagonal sum vanish.
+Normalize at 0 and call the two remaining parameters $x^+=\ell_1$,
+$x^-=c_1$. The constants have values $(0,0)$ and $(p,q)$. At $L_x^1$
+the zero at 2 and $C_{20}$ imply $\ell_0p=0$ and $qc_0=0$. Normalize
+at 1. The products with $M_x$ give $c_0=-x^+$ and $\ell_0=-x^-$.
+Thus $px^+=x^+$ and $x^-q=x^-$. The second reader gives the same
+entries with axes 1 and 2 interchanged. In particular each value
+is supported on its own summand on both sides.
+
+The reader contacts at a row $(u,v)$ now force
+\[
+ \ell_1=\ell_0u^+,\quad c_1=u^-c_0,\quad
+ \ell_2=\ell_0v^+,\quad c_2=v^-c_0 .
+\]
+After normalization at 0, its contacts with a column impose
+\begin{equation}\label{fw:eq:rowread}
+ c_0+u^+c_1+v^+c_2=0,\qquad
+ \ell_0+\ell_1u^-+\ell_2v^-=0
+\end{equation}
+on the column. For addition the $R_{21}$ contact sets $c_2=-pc_1$
+and $\ell_2=-\ell_1q$. Its calibration row gives $c_0=y^+c_1$
+and $\ell_0=\ell_1y^-$. The diagonal equation permits normalization
+at 1. The primary row imposes addition on both summands. For multiplication
+the entry at 0 vanishes, $qc_2=0$ and $\ell_2p=0$. Again normalize
+at 1. Calibration gives $c_2=-y^+$ and $\ell_2=-y^-$. The primary
+row imposes
+\[
+ x^+y^+=z^+,\qquad y^-x^-=z^- .
+\]
+Consequently
+\[
+ x=x^+|_{\im p}\ \oplus\ (x^-|_{\im q})^{\mathsf T}
+\]
+solves the original circuit in dimension $N$. Transposition uses
+a fixed basis of the second summand.
+
+\subsection{Keeping track of errors}
+We give the constants in the converse for later use. At rank
+$3N+d$ put $D=10\,000d$. In the proof of
+Lemma~\ref{fw:lem:orientation} choose $p$ by correcting the $20$
+block of $D_{20}$. The six forward blocks are within $3094d$
+of the uncorrected one. Its correction costs at most $1518d$.
+On the reverse blocks \eqref{fw:eq:or1} costs a further $412d$.
+The remaining components cost at most $38d$, giving
+\[
+    \bigl(2(3094+1518)+412+38\bigr)d=9674d .
+\]
+The triple error for $C$ and a product through the spare space
+both fit in the remaining allowance. Thus \eqref{fw:eq:links},
+the diagonal sum and the two mixed sums hold within rank $D$.
+Entries killed by anchors vanish exactly. The intermediate
+bounds are proved in the companion files \file{RigProducts},
+\file{RigAgreement} and \file{TriAxis}.
+
+We can cancel pivots without assuming they are invertible.
+If $|ab-I|\le h$, then $|ba-I|\le h$, since $b$ and $a$ are
+inverse isomorphisms between the fixed spaces of $ab$ and $ba$.
+If also $|az|\le e$, then
+$|z|\le |baz|+|(I-ba)z|\le e+h$, and likewise on the right.
+For a variable at $M_x$ take
+\[
+ x^+=c_0\ell_1p,\qquad x^-=qc_1\ell_0.
+\]
+The one-sided supports $x^+p=x^+$ and $qx^-=x^-$ are exact. Keep
+the constants exact. The following bounds in units of $D$ use
+these choices.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Identity or substitution & Rank error\\
+\midrule
+Master inverse law at 0 & $5$\\
+Master coefficients relative to $\ell_0,c_0$ & $7$\\
+Reader inverse law at its nonblank axis other than 0 & $3$\\
+Reader copies, second supports, and row coefficients & $17$\\
+Row inverse law at 0 & $69$\\
+Each reduced contact in \eqref{fw:eq:rowread} & $104$\\
+Calibrated column coefficients & $105$\\
+Column inverse law at 1, addition or multiplication & $247$ or $3$\\
+Combined residual, addition or multiplication & $914$ or $424$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the table, consider $M_x$. Each off-axis product
+costs at most two by the first line of \eqref{fw:eq:links} and
+$pq=0$. The pivot error is at most $1+2+2=5$, and the coefficient
+error is at most $5+2$. A reader has a blank axis, so its pivot
+costs at most $1+2=3$. Cancelling the master pivot in a reader
+contact costs at most $1+7+5=13$. Another contact and the reader
+pivot give $13+1+3=17$.
+
+At a general row the two off-axis products cost at most $4\cdot17$
+in total, since $u^+u^-=0$. A reduced contact then costs at most
+$1+2\cdot17+69=104$. Calibration uses one more link. The addition
+column has inverse error at most $1+2+2\cdot105+2\cdot17=247$,
+including the two second supports for $y^-y^+$. The multiplication
+column has a blank axis and costs three. Adding the primary
+contact, column and cancellation errors in both orientations gives
+\[
+  2(104+105+1+247)=914,\qquad 2(104+105+3)=424.
+\]
+The exact one-sided supports allow us to restrict to the two
+corners and reverse the second. Multiplying by $D$ proves
+Theorem~\ref{fw:thm:three}.
+
+\begin{corollary}[Testing a polynomial matrix]\label{fw:cor:raw}
+Given an integer noncommutative polynomial matrix $F$, there is
+a graph $B_F$ and a computable positive integer $L_F$ such that
+\[
+ r_N(B_F;k)=3N+d_N,\qquad d_N\le m_N(F;k)\le L_Fd_N .
+\]
+In particular $\hf(B_F;k)=3$ exactly when $\inf_N m_N(F;k)/N=0$.
+\end{corollary}
+\begin{proof}
+Give each subexpression a name. Use addition and multiplication
+gates, expressing negatives by addition to zero. Form each nonnegative
+integer from zero and one. Require each output to be zero by one
+final addition gate. An actual evaluation has maximum error bounded
+by the rank of the evaluated block matrix. Conversely expand each
+expression under the decoded substitution. Each gate contributes
+its error at most once per occurrence in the expression tree.
+Rank is subadditive over the blocks. Thus $L_F=9\,140\,000(1+\sum_{ij}(1+g_{ij}))$
+suffices, where $g_{ij}$ counts operations with repetitions to
+build the entry $F_{ij}$. Divide by $N$ and take infima.
+\end{proof}
+
+\subsection{An obstruction with two local errors}
+Let $z$ be a designated symbol. Use the following eleven variables and ten gates.
+\begin{equation}\label{fw:eq:ten}
+\begin{gathered}
+ A^2=D,\quad TA=U,\quad DT=U,\quad ST=I,\quad CD=J,\quad DC=J,\\
+ CA=W,\quad AC=X,\quad H+X=W,\quad HB=z .
+\end{gathered}
+\end{equation}
+In a finite-dimensional solution $T$ is invertible and
+$A$ is similar to $A^2$. By the argument of \S\ref{fw:sec:sharp},
+$C$ commutes with $A$. Consequently $H=0$ and $z=0$.
+Conversely when $z=0$ set $S=T=I$ and all other variables to zero.
+
+Now set $z=I$. Let $A$ be the truncated shift
+$Ae_{j+1}=e_j$ on positions $0,\ldots,N-1$, with $Ae_0=0$.
+Let $C$ project onto the even positions. Send the successive
+basis vectors by $T$ to the even positions in order, then to the
+odd positions in order. Put
+\[
+ S=T^{-1},\quad D=A^2,\quad U=TA,\quad J=CD,\quad
+ W=CA,\quad X=AC,\quad H=W-X .
+\]
+The projection $C$ commutes with $A^2$. Only at the change
+of parity in the list can $DT$ differ from $U$. Moreover
+$He_{j+1}=(-1)^je_j$. Put $Be_j=(-1)^je_{j+1}$ for $j<N-1$
+and $Be_{N-1}=0$. The product $HB$ then misses just the last
+diagonal entry of $I$. This works also for $N=1$ and in
+characteristic two.
+
+\begin{theorem}[A graph with 94 vertices]\label{fw:thm:94}
+The graph for \eqref{fw:eq:ten} with $z=1$ has 94 vertices and
+249 forbidden pairs. Over every field and at every positive size
+it satisfies
+\[
+ r_N=3N+1,\qquad \hf=3 .
+\]
+\end{theorem}
+\begin{proof}
+There are 25 fixed labels, 39 vertices for symbols and 30 for
+gates. The frame contributes 64 forbidden pairs. The 13 symbols
+contribute $13\cdot8+2$, and the nine products and one sum contribute
+$9\cdot8+7$. Theorem \ref{fw:thm:three} and the two local errors
+give the upper bound, since they can use the same spare dimension.
+The centralizer argument excludes equality at $3N$. Integrality
+and passage to the infimum prove the assertions.
+\end{proof}
+
+\begin{theorem}[A single possible unit of excess]\label{fw:thm:switch}
+Write $S_k(\mathcal E)$ for the set of positive matrix sizes admitting
+a solution of a finite system $\mathcal E$ of noncommutative polynomial
+equations with integer coefficients. A single graph constructed
+from $\mathcal E$ satisfies
+\[
+ r_N(G;k)=3N+\mathbf1_{\{N\notin S_k(\mathcal E)\}}
+\]
+over every field and at every positive size.
+\end{theorem}
+\begin{proof}
+Make $z$ a new variable in \eqref{fw:eq:ten}. Replace each equation
+$F=0$ by $F=zF$ entry by entry. In an exact solution $z=0$ is
+forced, and every solution of the original system extends with
+$z=0$. At any size use $z=I$, the shift assignment, arbitrary
+inputs and their true intermediate evaluations. The residuals
+still have rank at most one. The claim follows from Theorem \ref{fw:thm:three}.
+\end{proof}

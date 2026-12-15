@@ -1,0 +1,476 @@
+\newcommand{\Ham}{\delta}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\basisdist}{d_{\rm b}}
+\newcommand{\cone}{\mathcal C}
+
+\noindent
+Let $c:\{0,1\}^m\to\{0,1\}$ and let $\Ham$ denote Hamming distance.
+For each $b$ the function $y\mapsto c(y)+2\Ham(y,b)$ has unique
+minimizer $b$. For two settings $a,b$ the sum of the two distance
+terms is constant on the subcube between them and at least four
+larger outside it. The joint minimizers are therefore precisely
+the words minimizing $c$ on that subcube.
+
+We realize this calculation by the cost of making a family of binary
+subspaces coordinate in a single basis. The point requiring proof is
+that no unmarked basis can yield a better value or an extra minimizer.
+
+\section{A uniform retraction onto marked bases}
+
+In a binary vector space fix two labelled lists of subspaces,
+each spanned by subsets of a basis of its own. A word $b$ controls
+disjoint swaps of an ambient basis applied to the second list.
+Each swap affects just one member. After any one member of either
+list is deleted the combined labelled list has the same isomorphism
+type at all settings. Given an unordered basis $F$, its price $p_b(F)$
+sums, over the combined list, the distances of the members to the
+nearest subspaces spanned by subsets of $F$. The distance between
+subspaces $U,W$ is $\dim U+\dim W-2\dim(U\cap W)$.
+For bases use the least rank of $g-1$ over linear automorphisms
+carrying one basis to the other. This distance is denoted by
+$\basisdist$. In particular two different bases cannot have distance
+less than one.
+
+We use the construction of Theorem~\ref{envelopeT} first,
+then give its proof in Chapter~\unitref{full16}. Here is the
+part needed for simultaneous choices.
+
+\begin{theorem}[Retraction onto marked bases]\label{geo18}
+Given a circuit returning a nonnegative integer $c(y,h)\le K$ in
+unary, with $|y|=m\ge1$ and fixed witness length, one can construct
+such lists, a constant $B$, and distinct marked bases $F_{y,h}$ with
+\begin{equation}\label{cone18}
+            p_b(F_{y,h})=B+c(y,h)+2\Ham(y,b).
+\end{equation}
+The marked bases form a clique of rank-one changes with the same
+image line. There is one polynomial-time retraction $T$ onto them
+such that, for all bases and all settings,
+\begin{equation}\label{contract18}
+     p_b(TF)\le p_b(F),\qquad
+     \basisdist(TF,TG)\le \basisdist(F,G).
+\end{equation}
+The construction, marking and reading of marked indices take
+polynomial time. Whenever every minimizing pair has $y=b$,
+the marked minimizers are all the optimal bases.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{fixedtable} and \eqref{alldominance} with
+$H=K+2m$. Every marked price is at most $B+H$.
+The proof there takes $N\ge8(H+1)$ copies. If a basis is cheap
+at even one setting, its left cost $s$ is at most $2H$ by
+\eqref{stability}. Then \eqref{estimate} makes the integral error
+in the prescribed spaces less than one, hence zero.
+We can therefore check and decode the basis without knowing
+which setting was cheap.
+Either the checks in the construction give $(y,h)$ with
+$p_b(F)\ge p_b(F_{y,h})$ for every $b$, or the basis costs
+more than $B+H$ everywhere. In the latter case return any fixed
+marked basis. The map fixes marked bases, and its image has
+diameter one. This gives both inequalities. The rigidity assertion
+is the equality case of \eqref{mincost}.
+\end{proof}
+
+One may now impose any number of upper bounds on these prices
+and pair distances, identify basis variables, or minimize any
+nondecreasing function of the measurements. Apply $T$ to every
+variable. In particular there is no hidden gain from nonmarked
+bases. This argument would fail for a lower bound on a distance,
+an externally fixed nonmarked answer, or an instruction to count
+all successful assignments.
+
+\section{One basis for two settings}
+
+For the moment take no witness wires and $c$ Boolean. Write
+$[a,b]$ for the subcube fixing the coordinates in which $a,b$ agree.
+Use the matched path orders in the counting part of the construction.
+
+\begin{theorem}\label{pair18}
+Every setting $b$ has unique optimum $F_b$. For two settings,
+\begin{equation}\label{pairprice18}
+ \min_F\{p_a(F)+p_b(F)\}
+    =2B+2\Ham(a,b)+2\min_{y\in[a,b]}c(y).
+\end{equation}
+There is exactly one minimizing basis $F_y$ for each minimizing word
+on the right, and no others.
+\end{theorem}
+\begin{proof}
+The single optimum follows from the strict price gap.
+If $u$ counts the coordinates fixed by the interval and missed
+by $y$, then
+\[
+               \Ham(y,a)+\Ham(y,b)=\Ham(a,b)+2u .
+\]
+Leaving the interval costs at least four in total and saves at most
+two. Theorem~\ref{geo18} proves the formula.
+
+For the last assertion set $H=1+2m$. A minimizer has price at most
+$B+H$ at
+one endpoint. With its decoded word $y$ it has equality in both
+lower bounds of the preceding proof. We recall why this forces
+the marking even if neither endpoint is individually optimized.
+As in the proof of Theorem~\ref{inheritcount},
+each left member splits in a respecting basis into its prescribed
+part and a terminal part on disjoint coordinates. No charge for the
+prescribed part was used in the bound. Equality makes every such
+part coordinate, so the individual projected positions are fixed.
+The bit charges force all ordinary copies. For every bit there is
+an endpoint matching $y$ there. At that endpoint this bit has
+zero transmission excess. The projected tests, copies, terminal
+values and path equations therefore force just the marked shifts
+on this bit. This exhausts the positions.
+\end{proof}
+
+The same absence of multiplicity holds for a positive weighted
+sum on any nonempty finite set of settings, still for a Boolean
+charge, even with witness wires. A minimizing pair agrees with
+any bit fixed throughout the set. Otherwise flipping that bit
+saves two units of distance price at every setting and costs at
+most one in the charge. Thus for each bit some setting matches.
+Equality in the summed bound forces equality at every setting,
+and the same argument forces precisely the marking.
+
+\illustration[ht]{median18}{The faces $y_3=0$ and $y_3=1$ for endpoints $000$ and $110$
+(solid dots). Their distance contributions are four and eight,
+respectively. If $c$ vanishes only at the circled vertex $010$,
+that vertex is the unique joint minimizer.}
+
+\begin{corollary}\label{verpair18}
+For every polynomial-time Boolean verifier $V(x,h)$ with a fixed
+polynomial witness length at each input length, there are fixed lists
+at that length and two settings computable from $x$ alone such that
+the bases at the lower value $2B+2\Ham(a,b)$ correspond bijectively
+to the accepting witnesses. The two individual optimal bases can
+be supplied. If there is a witness, every joint optimum is exactly
+one move away from each of them in the given direction.
+\end{corollary}
+\begin{proof}
+Use the endpoints $(x,0,0,0\cdots0)$ and $(x,1,1,1\cdots1)$.
+Charge zero just on $(x,0,1,h)$ with $V(x,h)=1$. The two marker
+bits exclude both endpoints. Apply Theorem~\ref{pair18}.
+\end{proof}
+
+Thus the decision at the lower value is $\NP$-complete for a
+universal verifier, and counting bases at that value is
+$\#\PP$-complete under parsimonious reductions. A certificate for
+decision consists of a basis with repairs at both settings.
+For hardness of counting require unused witness bits to be zero.
+Even on arbitrary explicit lists one can count unordered bases
+at a given sum of prices in $\#\PP$. Guess their vectors in
+lexicographic order and use the polynomial-time fixed-basis
+test of \S\ref{testbasis} at each
+setting. No multiplicity from choices of repairs enters.
+
+With $k=\Ham(a,b)$ the
+price and a minimizing basis take $2^k$ circuit evaluations and
+polynomial extra work per evaluation. If the zero set is an affine
+space given by equations, add the fixed coordinates and solve one
+linear system, at any distance. The number of lower-price answers
+is zero or a power of two. More generally, for this family the
+algorithmic problem is exactly feasibility after fixing some bits
+of the zero set. Every partial assignment is an interval.
+
+\section{The core of a distance envelope}
+
+Keep all settings, allow the witness wires again, and subtract $B$
+from every price. Put
+\[
+        f(b)=\min_{y,h}\big(c(y,h)+2\Ham(y,b)\big),\qquad
+        k_x(b)=f(x)+2\Ham(x,b).
+\]
+We record the elementary distance argument in a form that also
+applies to tournament inversion. On a finite set let $d$ be a nonnegative
+directed distance satisfying the triangle inequality, $d(x,x)=0$ and
+$d(x,y)+d(y,x)>0$ for $x\ne y$. Give each answer $i$ the profile
+$c_i+d(x_i,b)$ and give distinct answers distance one. Write $f$
+for the nonempty finite minimum of the profiles. Then
+\[
+           f(b)=\min_x k_x(b),\qquad k_x(b)=f(x)+d(x,b).
+\]
+Indeed $f(b)\le k_x(b)$ by the triangle inequality, with equality
+at $x=b$. This is the distance envelope familiar from Lipschitz
+extension \cite{geolip}. For the directed form compare Must\u{a}\c{t}a
+\cite[Theorem~2, eq.~(9)]{must19}, with the order of the distance
+arguments reversed and Lipschitz constant bounded by one. The relation $x\le_f y$ defined by
+$f(y)=k_x(y)$ is a partial order. We call its minimal elements roots.
+
+For the basis construction $d=2\Ham$. For the scalar minimum
+in the tournament inversion paper the same formula uses
+$d((y,K),(z,J))=\Ham(y,z)+|K\setminus J|$ after accounting for the
+fixed shift. The statement about bases below also uses the retraction.
+
+\begin{theorem}\label{core18}
+Use the unary price measurements and the binary distance
+measurement of Theorem~\ref{geo18}.
+\begin{enumerate}\compactrefs
+\item The core consists of the cones $k_x$ of roots, with distance
+one between distinct cones. Each copy inside the original problem
+chooses exactly one marked optimum at each root.
+\item For two such constructions on the same cube, with normalized
+optima $f,g$, the least uniform price increase required for a
+distance-nonincreasing substitution from the first to the second is
+\[
+                \max_b (g(b)-f(b))_+ .
+\]
+The same number is the worst positive increase in the minimum of
+a nonnegative weighted test of total weight one, allowing distance
+measurements also.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If profile $i$ attains $f(b)$, then $c_i=f(x_i)$ and
+$x_i\le_f b$ by $f(b)\le k_{x_i}(b)\le c_i+d(x_i,b)$. Thus at a
+root $x$ all minimizing profiles equal $k_x$. In the basis
+construction all optima there are marked by Theorem~\ref{geo18}.
+The inequality $k_x\le k_y$ is equivalent to $x\le_f y$, by
+evaluation at $y$ and the triangle inequality.
+Every marked profile thus lies above a root cone. Choose one
+representative of each, map each marked basis to such a representative,
+and precompose with $T$. This is a retraction since distinct outputs
+have distance one. Every root needs its own representative by its
+price at itself, proving minimality and the converse.
+
+Put $\epsilon=\max_b(g(b)-f(b))_+$. Send a first root $x$ to
+any second root below $x$ in $\le_g$. The new price at $b$ is
+at most $g(x)+d(x,b)\le k_x(b)+\epsilon$. Distances do not
+increase. Conversely a single price at a maximizing setting already
+requires the stated positive increase, if any. This also proves
+the assertion for weighted tests.
+\end{proof}
+
+For these profiles the two directed errors of \emph{Comparison of
+finite cost structures} coincide. Computing $f$ pointwise can still
+be easier than minimizing on a subcube, by \eqref{pairprice18}.
+
+\subsection{Computing a retraction onto the core}
+
+For $c(y,h)=1-V(y,h)$ every word is a root. The abstract core has
+one word per setting and the only additional data are the bits
+$f(y)$ of infeasibility. Fix any retraction onto any core in the
+original set of bases. Apply it to $F_{y,0\cdots0}$. Its price at
+$y$ must be at most one beyond $B$. Every representative of a
+different root costs at least two beyond $B$ there. Thus the output
+is the representative of $y$, which contains an accepting witness
+whenever one exists.
+
+\begin{corollary}\label{search18}
+The following are equivalent.
+\begin{enumerate}\compactrefs
+\item $\PP=\NP$.
+\item For every such polynomial-time verifier there is a uniform
+polynomial-time evaluation of a retraction onto a core of its basis
+problems, with no specified choice of representatives.
+\item This holds for one fixed universal satisfiability verifier,
+even if correct evaluation is required only on the marked dummy
+arguments just described.
+\end{enumerate}
+With polynomial-size circuit families in the evaluation statements
+the corresponding condition is $\NP\subseteq\PP/{\rm poly}$.
+\end{corollary}
+\begin{proof}
+For the difficult direction evaluate on the dummy, read the witness
+and check it. For the other direction use prefix feasibility to select
+the lexicographically first witness when one exists, and the first
+string otherwise. Apply $T$ and replace the witness of its output
+according to this fixed rule. The resulting map fixes its selected
+representatives. The polynomial number of prefix queries can equally
+be unrolled using circuits for the prefix language, padding lengths
+or including each required circuit.
+\end{proof}
+
+For a total verifier the abstract core is always the same free list
+of words with prices $2\Ham(y,b)$. The map to this list is efficient
+by $T$. Every substitution back gives a solution at each word,
+and every solution function gives such a substitution. In particular
+the family of reverse translation tasks realizes all total NP
+search relations, in the sense of Megiddo and Papadimitriou
+\cite{geotfnp}. This is a statement for each verifier separately.
+It supplies neither a universal complete total problem nor a
+separation of total search from polynomial time.
+
+\section{Realization of finite cost tables}
+
+The preceding scalar comparison uses \emph{every} setting.
+A different phenomenon occurs on specified settings.
+Suppose a nonempty set of answers is indexed by all words $a$
+of some length. A circuit gives $s\ge1$ prices
+$c_i(a)\in\{0,\ldots,L\}$, with $L\ge1$ in unary.
+Measure distance by inequality of words. A table may be given
+explicitly by padding its indices with copies of one row.
+
+\begin{theorem}\label{anytable18}
+One can realize this table on designated settings of the two lists
+above, with a common additive constant and a factor four on the
+prices, and exact distances. There are polynomial-time substitutions
+both ways after normalization, whose composite on words is the
+identity. Every listed answer is one change of a single prescribed
+direction from a given basis. This holds for circuits with exponentially
+many rows.
+\end{theorem}
+\begin{proof}
+Use $m=sL$ switch positions in blocks $S_i$ of size $L$.
+For $a$ mark the word $y$ having a prefix of $L-c_i(a)$ ones
+in each block, with zeros thereafter. Give this pair of $y$ and
+witness $(1,a)$ charge $2(m-|y|)$, where $|y|$ is Hamming weight.
+Give every other pair charge $4m+1$. At any setting $b$ the valid
+marked price is
+\[
+             B+2m+2|b|-4|\operatorname{supp}(b)\cap
+                                    \operatorname{supp}(y)|.
+\]
+It is at most $B+4m$, so all invalid marked choices can be sent to
+one fixed valid choice. At $b=\mathbf1_{S_i}$ the displayed price
+is $B+2m-2L+4c_i(a)$. First apply $T$ and then discard invalid pairs.
+This gives the required substitutions and fixes every valid index.
+An invalid marked basis with witness flag zero is the given starting
+basis. The flag ensures distinctness. The theorem makes no promise
+about its price gap.
+\end{proof}
+
+The construction prescribes unary costs. Its distance on the marked answers is discrete.
+
+\subsection{Comparing succinct cost tables}
+For two tables with succinct rows and explicitly many unary prices,
+mutual replacement for separate upper bounds is $\Pi_2^{\PP}$-complete,
+even with binary prices. The same classification holds for weighted
+tests, allowing the discrete distance. For the upper bound in the
+first case, each row must have a weakly cheaper mate in the other
+table. For the second, allow a convex combination of mates. Marginal
+choices can be coupled by sampling once per row, since a map cannot
+increase the discrete distance. A feasible mixture has at most
+$s+1$ atoms and polynomial-bit rational weights by a basic feasible
+solution and the determinant bound. These are existential certificates
+following the universally quantified row.
+
+For hardness start with $\forall x\,\exists h\,V(x,h)$, with $x$
+nonempty. Put $v_x=(x_1,1-x_1,\ldots,x_m,1-x_m)$. The first
+table has all $v_x$. The second supplies $v_x$ on acceptance and
+the all-one row on failure. The latter is dominated by every $v_x$.
+A mate for $v_x$ must vanish on all its zero coordinates, even
+when the mate is a mixture, in which case every positive atom must
+vanish there. This forces that same $x$ and an accepting certificate.
+The reduction can include in both tables all rows obtained by changing
+one zero of $v_x$ to one. This preserves the proof and makes the
+two tables equivalent on every restriction omitting one entire
+coordinate pair. Theorem~\ref{anytable18} transfers the lower bounds
+to the promised geometric presentations after subtracting their
+respective baselines and dividing unary prices by four. The upper bounds just given
+use the generating circuits.
+
+\subsection{Realization without rescaling}
+
+Ask whether a table admits an \emph{unscaled} presentation. We may
+use any construction of Theorem~\ref{geo18}, designate $s$ settings
+and subtract one common constant from the prices. We require mutual
+replacement in the chosen reading, keeping the distance measurement.
+Here we ask only for existence.
+
+Let $R$ be the set of distinct price vectors of the table. For
+separate bounds retain the coordinatewise minimal vectors. For
+weighted minima retain the vertices of
+\[
+             U(R)=\operatorname{conv}(R)+\mathbb R_{\ge0}^s .
+\]
+
+\begin{theorem}\label{congruence18}
+In either reading an unscaled presentation exists exactly when
+there are $d_i\in\{0,2\}$ such that every retained vector $r$ satisfies
+\[
+                r_i-r_1\equiv d_i\pmod 4
+                      \qquad (1\le i\le s).
+\]
+For circuit tables this decision is $\Pi_2^{\PP}$-complete in
+each reading, even for entries at most four.
+\end{theorem}
+\begin{proof}
+By $T$ we may restrict to marked bases, whose distance is discrete.
+The row tests above give mutual replacement exactly for equal sets
+of minimal vectors in the first reading and equal sets $U(R)$ in
+the second.
+
+Every vertex of $U(R)$ belongs to $R$. A vector $r\in R$ can be
+deleted without changing $U(R)$ precisely when it lies weakly
+above a mixture of vectors in $R\setminus\{r\}$. These are exactly
+the nonvertices. Indeed a strict excess in any coordinate permits
+a small perturbation both ways there, and equality gives a convex
+combination of other vectors. Conversely express a nonvertex as
+the midpoint of two distinct points of $U(R)$. Expand both points
+as mixtures plus nonnegative vectors and cancel the coefficient
+of $r$. It is less than one, since otherwise both points would
+equal $r$. Thus the vertices determine $U(R)$ by successive deletions.
+
+Consequently each retained vector must occur as a marked price
+vector after subtraction. At setting $b_i$ the part depending on
+the setting is
+\[
+         2|b_i|-4|\operatorname{supp}(b_i)\cap\operatorname{supp}(y)|.
+\]
+Subtracting the first price proves necessity.
+
+Conversely keep all rows satisfying the congruences, replacing
+the rest by a fixed retained row. This preserves the chosen reading
+and needs only the residues and that row as extra circuit data.
+Take disjoint blocks $S_i$ of sizes $n_i\in\{L+1,L+2\}$ chosen
+so that $2n_i\equiv d_i\pmod 4$, and put $m=\sum_i n_i$.
+For row $r$ use a word $y$ with
+\[
+                  t_i=(2n_i+r_1-r_i)/4
+\]
+initial ones in block $i$ and zeros elsewhere. This is an integer
+between zero and $n_i$. As in Theorem~\ref{anytable18}, keep the
+row index in the witness. Charge $2(m-|y|)+r_1$ for a valid pair
+and $4m+L+1$ otherwise. Every valid pair beats every invalid one
+at all settings. At $\mathbf1_{S_i}$ its price is
+$B+2m+r_1+2n_i-4t_i=B+2m+r_i$, as required.
+
+Failure has one retained row with an odd difference or two retained
+rows with different residues. Nonretention has an $\NP$ certificate.
+Give a different vector no larger in any coordinate, or in the
+weighted case a mixture of other vectors with the polynomial bounds
+already proved. Thus failure is in $\Sigma_2^{\PP}$. For hardness
+take $v_x$ from the preceding reduction, with $x$ nonempty, and
+use the rows $(4v_x,1-V(x,h))$.
+The zero coordinates force every atom of a dominating mixture to
+have the same $x$. For each $x$ both readings therefore retain
+exactly the vector with least last coordinate. Its last entry must
+be zero for the congruences to hold. This gives precisely
+$\forall x\,\exists h\,V(x,h)$.
+\end{proof}
+
+In the opening example of Chapter~\unitref{context18},
+the vectors $(0,2)$ and $(2,0)$ have residue two. The third vector
+$(1,1)$ has residue zero. Thus all three together
+admit an unscaled presentation for weighted minima only.
+More generally the least positive integer multiplier is one
+when the criterion holds, two otherwise if the differences
+$r_i-r_1$ are constant modulo two across retained rows, and
+four in every remaining case. Indeed scaling preserves the
+retained rows, and odd multipliers preserve the criterion.
+For the rows $(0,0,1)$ and $(1,0,0)$ both readings retain both
+rows. Their second coordinates minus their first are $0$ and $-1$,
+so the multiplier must be four.
+
+\Needspace{21\baselineskip}
+\subsection{Encoding the cost of a derivation in a basis}
+Consider the reusable rule libraries of Theorem~\ref{context18}, with the same visible boundary and
+positive integer prices of polynomially bounded sum.
+Their allowed attachments are characterized there by the minimum
+price for each normalized transcript of gifts and demands.
+Encode a transcript $x$ by a word of polynomial length, using
+canonical padding. A proposed schedule of useful rule applications
+has polynomial length, since a useful rule adds a fact. Form a row
+\[
+                  (v_x,\ \text{price of the schedule}).
+\]
+Use a common sentinel strictly above both total prices on failure,
+an impossible request or a malformed word. Include a sentinel row
+for each $x$ even on success. For any fixed $x$ the cheapest row
+records exactly the transcript price, with the sentinel interpreted
+as infinity when it is the minimum. Different words cannot dominate
+one another, even by a mixture. Thus agreement under all those
+attachments is precisely agreement of these two tables under either
+finite reading. Theorem~\ref{anytable18} now realizes the comparison
+by basis choices. The reduction preserves the comparison of complete
+behaviours. It does not turn concatenation of proof libraries into
+a direct sum of subspaces.

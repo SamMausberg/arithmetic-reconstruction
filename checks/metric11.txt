@@ -1,0 +1,2 @@
+49 endpoint assignments checked with full link and each missing comparison
+Fano plane: 82 original vertices, 494 graph vertices, 6724 ordered dimensions checked

@@ -1,0 +1,4 @@
+All Boolean functions on cubes of dimensions 1, 2 and 3 pass the majority criterion.
+Disjoint parity readings and 371 three-leaf product tables pass direct counting.
+138 of 256 ternary operations have a nonclosed fibre. Each reads the node bit.
+Exact fractions verify both sides of the gap for t = 2, 3 and 4.

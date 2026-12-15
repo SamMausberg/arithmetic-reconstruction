@@ -1,0 +1,454 @@
+\noindent
+How many monomials does it take to compute majority correctly on $99$ per cent of the Boolean cube? Over each fixed finite field the answer is
+\[
+                              2^{\Theta(\sqrt n)}.
+\]
+The upper bound holds for every symmetric Boolean function. We can even let the input be chosen first and require a probability of success of $99$ per cent at that input.
+
+Let $p$ be prime and work over a field of characteristic $p$. All polynomials on $\{0,1\}^n$ are reduced by $x_i^2=x_i$. The sparsity of a polynomial is its number of nonzero monomials. For a random polynomial or circuit we take the maximum size over its possible outcomes. We use binary logarithms.
+
+\begin{theorem}
+For $1\le\lambda\le n$ there are random polynomials $P_0,\ldots,P_n$ with the following properties.
+\begin{enumerate}
+\item At every input exactly one $P_i$ is one and the others are zero. For each fixed input $x$,
+\[
+                      \Pr(P_{|x|}(x)=1)\ge 1-2^{-\lambda},
+                  \qquad |x|=\sum_i x_i.
+\]
+\item For each outcome all the polynomials together use at most $2^{C_p\sqrt{n\lambda}}$ monomials, each of degree at most $C_p\sqrt{n\lambda}$.
+\end{enumerate}
+Here $C_p$ depends only on $p$.
+\end{theorem}
+
+For a prescribed function $f$ of the weight, take $\sum_i f(i)P_i$.
+At a fixed input the same event of success works for \emph{every}
+$f$. The input must be fixed before drawing the polynomials.
+Averaging over a uniform input then gives the assertion about a
+single polynomial on $99$ per cent of the cube, by taking $\lambda=7$.
+
+Alman and Williams \cite{alman-williams-prob} proved the degree bound over arbitrary fields and over the integers. Counting all monomials up to that degree gives a bound of order $\sqrt{n\lambda}\log(\mathrm e n/\lambda)$ for the logarithm of the sparsity. The relation between degree and sparsity is studied by Alman, Chattopadhyay and Williams \cite[Propositions~40--41]{acw}. We remove the logarithmic factor in fixed positive characteristic. We include the lower bound for comparison.
+
+\section{Computing residues by binomial coefficients}\label{sp:divide}
+
+For a nonnegative integer $B$ depending on the input, take $\binom Bs$ in the integers and reduce modulo $p$. Say that $B$ has bound $L$ if, for every $d\ge0$, all functions
+\[
+                         \binom Bs,\quad 0\le s\le d,
+\]
+together use at most $2^{Ld}$ monomials, each of degree at most $Ld$. Each input coordinate has bound one. There is no independence condition on the functions of the input.
+
+\begin{lemma}\label{digit}
+Suppose $B_1,\ldots,B_k$ have bound $L$. Write
+\[
+            U=B_1+\cdots+B_k=pV+u,\qquad 0\le u<p.
+\]
+Then $V$ has bound $p(L+\log(k+1))$ and $u$ has bound $L+\log(k+1)$.
+\end{lemma}
+\begin{proof}
+Through degree $d$ in $z$, the product $\prod_i(1+z)^{B_i}$ uses at most
+\[
+   \sum_{s_1+\cdots+s_k\le d}2^{L(s_1+\cdots+s_k)}
+            \le \binom{k+d}d2^{Ld}\le(k+1)^d2^{Ld}
+\]
+monomials in the input, all of degree at most $Ld$. In characteristic $p$ we have
+\[
+                    (1+z)^U=(1+z^p)^V(1+z)^u.
+\]
+Thus $\binom Vs=\binom U{ps}$ for every $s$. Also $\binom us=\binom Us$ for $s<p$, while for $s\ge p$ the binomial coefficient of $u$ vanishes.
+\end{proof}
+
+The distinction between the two bounds is important. In computing the quotient one pays a factor $p$ in the index of the binomial coefficient. The remainder passes to a separate problem without that factor.
+
+We shall also use the following observation. For a power $P$ of $p$, the indicators of $B\bmod P$ are linear combinations of $\binom Bs$, $0\le s<P$. Indeed modulo $z^P$ we have $(1+z)^P=1$ in characteristic $p$, and the first $P$ powers of $1+z$, beginning with the zeroth, form a basis. Read off the coordinates of $(1+z)^B$ in that basis. This form of interpolation also occurs in \cite[Appendix~A]{kt}.
+
+\section{Recovering the integer sum}\label{sp:recover}
+
+Fix a sufficiently large integer $k$ depending only on $p$. We first take $n=k^j$ and allow any $\lambda\ge1$. Let $b_1,\ldots,b_n$ be functions of the input with values in $\{0,\ldots,p-1\}$, each with bound $L\ge1$. Our claim is that the theorem holds for the integer
+\[
+                       T=\sum_{i=1}^n b_i
+\]
+in place of $|x|$, with output indices $0,\ldots,(p-1)n$ and bound $CL\sqrt{n\lambda}$ on both the degree and the logarithm of the joint sparsity. Here $C$ may depend on $p,k$.
+
+If we know several integers by their lists of indicators, we can form the indicators of any function of them. For each output value sum the products of indicators over its inverse image. This adds the degree bounds and adds the logarithms of the joint sparsities. Indeed every resulting monomial is a product of one monomial from each of the given lists. We use this observation also for lists describing guesses that may be wrong. Each list will always specify one value.
+
+For $j=0$ read $b_1$ exactly using $P=p$ in the observation above. Suppose $j>0$. Arrange the $b_i$ in a tree with $k$ children at each internal vertex. At each vertex add the values received, send the quotient on division by $p$ to the next level and put the remainder aside. Write $B$ for the final quotient and $R_i$ for the sum of the $n/k^{i+1}$ remainders formed at the $(i+1)$st level above the leaves. Then
+\begin{equation}\label{SP:sum}
+                       T=p^j B+\sum_{i=0}^{j-1}p^i R_i.
+\end{equation}
+Put $H=1+p\log(k+1)/(p-1)$. By Lemma~\ref{digit} the final quotient has bound $p^jHL$ and each summand of $R_i$ has bound $p^iHL$. Indeed the successive bounds for the quotients satisfy $L_{i+1}=p(L_i+\log(k+1))$, starting at $L_0=L$.
+
+\subsection*{Locating the sum by sampling}
+For the fixed input, sample $n/k$ indices independently and uniformly with replacement. Let $S$ be the sum of the corresponding $b_i$. With
+\[
+                      A=2p\sqrt{kn\lambda}
+\]
+the bounded independent summand inequality gives
+\[
+             \Pr(|kS-T|>A)\le 2\exp\left(-\frac{2A^2}{kn(p-1)^2}\right)
+                         \le 2^{-\lambda-2}.
+\]
+Compute the indicators of $S$ by induction with error at most $2^{-\lambda-2}$. This bound holds conditionally on every choice of sample, since repetitions are allowed in the inductive claim.
+
+\subsection*{Computing the residue recursively}
+Compute the indicators of $R_i$ by induction with error at most $2^{-\lambda-i-3}$. Let $P$ be the least power of $p$ with $p^jP>2A$. Read $B\bmod P$ exactly by interpolation. The cost in each measure is at most
+\[
+                     p^jHL(P-1)\le 2pHLA.
+\]
+Equation \eqref{SP:sum} now gives a guess for $T\bmod p^jP$. Output the unique integer in $[0,(p-1)n]$ with the guessed residue and within $A$ of $k$ times the guessed sample sum. Output zero if there is none. All of this uses just the rule for combining lists of indicators. Adding the probabilities of failure gives at most $2^{-\lambda}$.
+
+\subsection*{Counting the monomials}
+The sum of the inductive costs, divided by $CL\sqrt{n\lambda}$, is at most
+\[
+ \sqrt{\frac{\lambda+2}{k\lambda}}
+   +\frac H{\sqrt k}\sum_{i=0}^{j-1}
+      \left(\frac p{\sqrt k}\right)^i
+       \sqrt{\frac{\lambda+i+3}{\lambda}}
+ \ \le\
+ \sqrt{\frac3k}+\frac H{\sqrt k}\sum_{i\ge0}
+       \left(\frac p{\sqrt k}\right)^i\sqrt{i+4}.
+\]
+For fixed $p$ the last expression tends to zero as $k$ tends to infinity. Choose $k$ so it is at most $1/2$, then $C$ so the interpolation cost fits in the remaining half and the case $j=0$ holds. This completes the induction. For the theorem, use the input bits and pad with zeros to the next power of $k$. Guesses beyond the original range may be sent to zero.
+
+\section{Sparsity lower bounds for majority and parity}
+
+Write $\mathrm{Maj}(x)=\mathbf1_{\{|x|\ge n/2\}}$ and $\mathrm{Par}(x)=|x|\bmod2$.
+
+\begin{theorem}\label{lower}
+For $2\le\lambda\le n$ and all sufficiently large $n$, a polynomial agreeing with $\mathrm{Maj}$ on at least $1-2^{-\lambda}$ of the Boolean cube has at least $2^{c\sqrt{n\lambda}}$ monomials, for an absolute $c>0$. This holds over every field. For $\mathrm{Par}$ the same conclusion holds in characteristic different from two. One may count products of literals $x_i,1-x_i$ in a linear combination instead of monomials.
+\end{theorem}
+
+\begin{proof}
+We use the dimension argument of Smolensky \cite{sm}. A polynomial of degree at most $d<n/2$ must err on at least
+\[
+                 \sum_{i=0}^{a}\binom ni,\qquad
+                 a=\lfloor(n-1)/2\rfloor-d
+\]
+inputs. Otherwise there is a nonzero multilinear $Q$ of degree at most $a$ vanishing on all errors. For a proposed approximation $P$ to majority, $QP$ vanishes on the lower half of the cube. Its degree is at most $\lfloor(n-1)/2\rfloor$, so it vanishes identically, by triangular evaluation on sets of size at most its degree. Apply the same argument in the complementary variables to $Q(1-P)$. This gives $Q=0$.
+
+For parity, $Q(1-2P)=Q\prod_i(1-2x_i)$ on the whole cube. In the character basis the right side has degrees at least $n-a$ since multiplication complements the index set. The left side has degrees at most $a+d<n-a$. This again forces $Q=0$.
+
+Suppose now that $s$ products of literals suffice. Discard inconsistent products and repeated literals within each product. Delete the products of more than $d$ distinct literals. On uniform inputs the additional error is at most $s2^{-d}$. Thus, with $X$ binomial of parameters $n,1/2$,
+\begin{equation}\label{tail}
+               2^{-\lambda}+s2^{-d}
+                 \ \ge\ \Pr(X\le\lfloor(n-1)/2\rfloor-d).
+\end{equation}
+For $0\le d\le n/8$ the right side is at least
+$c_0\,2^{-C_0 d^2/n}$ for absolute positive constants. Indeed sum the last $\lfloor\sqrt n\rfloor$ terms, using Stirling's bounds and $1-H_2(1/2-t)=O(t^2)$ for binary entropy $H_2$ and $|t|\le1/4$. It is also at least $1/2-O((d+1)/\sqrt n)$ by the largest binomial coefficient.
+
+Take $d=\lfloor\eta\sqrt{n\lambda}\rfloor$ for a small absolute $\eta>0$. Choose $\eta$ with $C_0\eta\le1/4$ and $\eta\le1/8$. Then $C_0 d^2/n\le\min(\lambda,d)/4$. For all $\lambda$ above an absolute constant the first tail estimate in \eqref{tail} gives $s\ge 2^{d/2}$ for large $n$. For the remaining bounded range decrease $\eta$ if necessary and use the second estimate to make the tail at least $3/8$. This proves the assertion.
+\end{proof}
+
+The lower bound applies also to random polynomials with the stated pointwise error, by averaging. It gives the same exponent for depth-two circuits consisting of a $\mathrm{MOD}_p$ gate above conjunctions of literals. Indeed the indicator of a zero sum $Z$ modulo $p$ is $1-Z^{p-1}$, so $s$ conjunctions give at most $1+s^{p-1}$ products of literals. Conversely the upper bound uses coefficients in $\F_p$ and always gives a bit. Repeat a conjunction at most $p-1$ times to implement each coefficient and apply the zero test to one minus the polynomial, allowing the empty conjunction.
+
+\section{A fixed periodic function of the weight}\label{sp:period}
+
+Let $f:\Z\to\{0,1\}$ be nonconstant with least positive period $q$. For probabilistic degree the distinction between periods which are powers of the characteristic and other periods occurs in the work of Srinivasan, Tripathi and Venkitesh \cite{stv} and Srinivasan \cite[Theorem~4.3]{sri}. In prime fields the pointwise lower bound in the second case below follows also from the degree lower bound and \cite[Proposition~41]{acw}. We give the argument for a single polynomial under the uniform measure.
+
+\begin{theorem}
+Fix $f$ and $p$. For $q+2\le\lambda\le n$, let $s$ be the least sparsity of a polynomial agreeing with $f(|x|)$ on a fraction at least $1-2^{-\lambda}$ of the Boolean cube, over a field of characteristic $p$. The following estimates hold also for the least sparsity of a random polynomial with this probability of success at each input.
+\begin{enumerate}
+\item If $q$ is a power of $p$, write $f(w)=\sum_{i=0}^{q-1}c_i\binom wi$ in the field and let $t$ be the largest index with $c_t\ne0$. Then $s=\Theta_f(n^t)$.
+\item Otherwise $s=2^{\Theta_{f,p}(\sqrt{n\lambda})}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the first case the expansion exists by the residue interpolation in \S\ref{sp:divide}. The function $\binom{|x|}i$ is the sum of the squarefree monomials of degree $i$, giving the upper bound. On every subcube obtained by freeing a set $I$ of $t$ coordinates, the coefficient of the product of the free bits is $c_t$. For each $I$ a random fixing of the other bits leaves no errors on that subcube with probability at least $1-2^{t-\lambda}$. On this event some monomial of the approximant contains $I$ and survives the fixing. A monomial of degree $h\ge t$ can contribute to $\binom ht$ choices of $I$ and survives in each with probability $2^{t-h}$. Consequently
+\[
+          (1-2^{t-\lambda})\binom nt
+                   \le s\max_{h\ge t}\binom ht 2^{t-h}.
+\]
+This proves the lower bound.
+
+In the second case work over an algebraic closure. Translation $Df(w)=f(w+1)$ on the span of the translates of $f$ has an eigenvalue $\theta\ne1$. Otherwise $D-1$ is nilpotent, so $D^{p^a}=1$ for large $a$, contrary to the least period. The corresponding eigenfunction is a nonzero multiple of $\theta^w$. Hence $\theta^w$ is a linear combination of $f(w+i)$ for $0\le i<q$.
+
+Fix the last $q-1$ bits of an approximating polynomial in $q$ ways, one of each possible weight. The same linear combination approximates $\theta^{|x|}$ on the remaining $n-q+1$ bits, with sparsity at most $qs$ and error at most $2^{q-1-\lambda}$, by summing over the chosen slices. Here $3\le\lambda-q+1\le n-q+1$ and $(n-q+1)(\lambda-q+1)=\Omega_q(n\lambda)$. The proof of Theorem~\ref{lower} applies to this target. In the parity argument expand $Q$ in the products of $\theta^{-x_i}$, of degree at most $a$. Multiplication by $\theta^{|x|}$ gives products of $\theta^{x_i}$ on the complementary sets. Each of these two bases respects the degree filtration since $\theta\ne0,1$. The same disjointness of degrees gives the contradiction. The opening theorem gives the upper bound, and averaging proves the lower bounds for random polynomials.
+\end{proof}
+
+% composite22
+\section{A zero test modulo a composite number}\label{parity:composite}
+
+A gate testing divisibility by $m$ can reject for different reasons at
+different inputs. The sum may be nonzero modulo one prime power at the
+first input and modulo another at the next. To handle this freedom we
+use integer interpolation on a ball. Compare the Hilbert function
+argument of Smolensky \cite{sm93} and the exact degree bounds of
+Tsai \cite{tsai}.
+
+\begin{theorem}\label{parity:mod}
+Fix $m\ge2$. A circuit consisting of one $\mathrm{MOD}_m$ gate above
+conjunctions of literals computes majority on a fraction at least
+$1-2^{-\lambda}$ of the cube with a minimum of
+\[
+                          2^{\Theta_m(\sqrt{n\lambda})}
+\]
+conjunctions, for $\lambda_0(m)\le\lambda\le n$. The gate accepts
+when its input sum is divisible by $m$. The same estimate holds for
+parity if $m$ is odd, and in both cases for random circuits with the
+stated success probability at each input.
+\end{theorem}
+
+\begin{proof}
+For the upper bound take any prime $p$ dividing $m$ and use the
+construction over $\F_p$ following Theorem~\ref{lower}. Repeat each
+input of the top gate $m/p$ times.
+
+For the lower bound let $H$ be the accepting set of the target and
+$Z$ an integer polynomial of degree at most $d<n/2$. Put
+\[
+      t=\lfloor(n-1)/2\rfloor-d,\qquad
+      \alpha=2^{-n}\sum_{i=0}^t\binom ni.
+\]
+For a prime power $p^a$ exactly dividing $m$ let
+$S_p=\{x:Z(x)\ne0\bmod p^a\}$. We claim that
+\begin{equation}\label{parity:ball}
+                  \alpha |S_p|\le |S_p\cap H|.
+\end{equation}
+
+Indeed take a Hamming ball $B$ of radius $t$ about any vertex. Its
+integer values can be prescribed arbitrarily by a unique multilinear
+polynomial $Q$ of degree at most $t$ with integer coefficients. For
+the ball about zero this is triangular inversion with diagonal one,
+and complementing variables moves the centre.
+
+Suppose $|S_p\cap B|>|S_p\cap H|$. Give $Q$ unknown values on
+$S_p\cap B$ and zero on the rest of $B$. Impose $Q=0$ on
+$S_p\cap H$. There are fewer homogeneous integer equations than
+unknowns. Solve over the rationals, clear denominators and divide
+out the common divisor of the values. Thus some value on $S_p\cap B$
+is a unit modulo $p^a$. But $QZ$ vanishes on $H$ modulo $p^a$, and
+its degree is at most $\lfloor(n-1)/2\rfloor$. For majority, triangular
+evaluation in the complementary variables makes it zero on the whole
+cube. For parity, multiplication by $\prod_i(1-2x_i)$ fixes $QZ$
+as a function, since it vanishes on odd inputs. This is impossible
+unless $QZ=0$, by the disjoint degrees in the character basis, which
+is a basis modulo $p^a$ since two is invertible. Both conclusions
+contradict the unit value. We have proved $|S_p\cap B|\le|S_p\cap H|$.
+Average over the centre to get \eqref{parity:ball}.
+
+Write $\omega(m)$ for the number of distinct prime factors and
+$S=\bigcup_{p\mid m}S_p$. Summing \eqref{parity:ball} gives
+\[
+       \alpha |S\setminus H|\le
+             (1-\alpha)\omega(m)|S\cap H|.
+\]
+The errors are $S\cap H$ and $H^c\setminus S$. Since $\alpha\le1/2$,
+their fraction is at least
+$\Pr(H^c)\alpha/((1-\alpha)\omega(m))$ on the uniform cube.
+
+Finally discard conjunctions of width greater than $d$ from a circuit
+with $s$ conjunctions, first dropping contradictory conjunctions and
+removing repeated literals. The remaining sum is such a $Z$, so
+\[
+        2^{-\lambda}+s2^{-d}
+        \ \ge\ \frac{\Pr(H^c)\alpha}{(1-\alpha)\omega(m)} .
+\]
+Here $\Pr(H^c)\ge1/4$. The tail estimate after \eqref{tail} with
+$d=\lfloor\eta\sqrt{n\lambda}\rfloor$ and sufficiently small $\eta$
+now proves the assertion, on taking $\lambda_0(m)$ large enough.
+Averaging gives the lower bound for random circuits.
+\end{proof}
+
+% residue22
+\section{Which periodic functions admit small zero tests?}\label{parity:residues}
+
+Fix $m,q\ge2$. Let $A\subseteq\Z/q\Z$ be the accepted residues of
+the weight. For each prime $p\mid m$ write $q_p=p^{v_p(q)}$, allowing
+$q_p=1$. Put
+\[
+              A^*=\{h\bmod q:h\bmod q_p\in A\bmod q_p
+                                  \text{ for every }p\mid m\}.
+\]
+Thus $A^*$ retains all the separate restrictions imposed by $A$ at
+the primes of $m$. It can lose the relation between them.
+
+\begin{theorem}\label{parity:local}
+If $A=A^*$ there is an exact $\mathrm{MOD}_m$ circuit above
+polynomially many conjunctions of literals. If $A\ne A^*$, the
+minimum number of conjunctions at error at most $2^{-\lambda}$ is
+\[
+                       2^{\Theta_{m,q}(\sqrt{n\lambda})}
+       \qquad (\lambda_0(m,q)\le\lambda\le n).
+\]
+This holds both for uniform inputs and for random circuits with
+pointwise error.
+\end{theorem}
+
+For example take $m=q=6$. The set $\{0\}$ admits one zero test of
+the sum itself. The set $\{0,1\}$ has $A^*=\{0,1,3,4\}$, so even at
+small constant error it needs $2^{\Theta(\sqrt n)}$ conjunctions.
+The choice of a single accepting residue at the output gate matters.
+
+The upper bounds are immediate. In the first case form the rejection
+indicator for $A\bmod q_p$ over $\F_p$ by the interpolation in \S\ref{sp:divide}.
+It has degree less than $q_p$. Lift its coefficients to integers,
+multiply by $m/p$ and add over $p\mid m$. Modulo the exact power of
+$p$ dividing $m$, only the term for $p$ survives, and its vanishing
+is exactly the desired local test. In the second case use the upper
+bound of Theorem~\ref{parity:mod}, whose construction works for every
+symmetric function.
+
+\subsection*{How many more points are needed for interpolation?}
+
+For $s\ge0$ put $V_s(N)=\sum_{i\le s}\binom Ni$. We need the
+dimension of the kernel of restriction, since the kernel need not
+vanish. Compare the immunity calculation of Beck and Li \cite{beck}
+and the exact representation problem in \cite{tsai}.
+
+\begin{lemma}\label{parity:layers}
+Suppose $2\le l\le q$, $p\nmid l$, and $H$ in the $N$-cube contains
+all points of one weight class modulo $l$. For $D$ sufficiently large
+in terms of $q$ and $D\le N/16$, put
+\[
+        a=\lfloor N/2-D\rfloor,\qquad b=\lfloor N/2-(1+1/q)D\rfloor.
+\]
+One can add at most $V_b(N)$ points to $H$ so that the values on
+the enlarged set determine every multilinear polynomial of degree
+at most $a$ modulo every power of $p$.
+\end{lemma}
+
+\begin{proof}
+Use the layer basis of Lemma~\ref{ct:bierbasis} (Bier \cite{ct:bier}).
+Here we evaluate its monomials rather than prescribe a linear
+functional on them as in Theorem~\ref{ct:lift}. Recall that
+$J=\{j_1<\cdots<j_i\}$ is standard if $j_s\ge2s$ for every $s$.
+Subtracting the basis sizes on consecutive layers gives
+$d_i=\binom Ni-\binom N{i-1}$ standard sets of size $i\le N/2$,
+where $\binom N{-1}=0$.
+
+Let $h_i$ count the weights of the prescribed class between $i$ and
+$N-i$. On $H$ the following functions are independent modulo $p$:
+\[
+             x_J\binom{|x|}s,\qquad
+             J\text{ standard},\quad |J|=i\le a,\quad
+             0\le s<\min(a-i+1,h_i).
+\]
+Here $\binom{|x|}s$ is the elementary symmetric polynomial of degree $s$ on the cube.
+Take the largest $i$ occurring in a relation and restrict to
+each of the $h_i$ layers. The layer basis separates the coefficients
+of each $J$. The binomial evaluation matrix for the first $v$
+of these weights and $s=0,\ldots,v-1$ has determinant
+$l^{\binom v2}$, by the Vandermonde formula \cite[Lemma~5.1]{beck} over the rationals
+and then reduction. This is a unit.
+
+The dimension $V_a(N)$ equals $\sum_{i=0}^a d_i(a-i+1)$.
+For $b\le i\le a$ we have $h_i\ge a-i+1$. Indeed, with
+$y=N/2-i\le(1+1/q)D+1$, one has
+$h_i\ge2y/l-1\ge y-D+1$ for large $D$.
+For $i<b$ the deficit is at most $b-i$ by nesting the intervals.
+Thus the total deficit is at most
+$\sum_{i<b}d_i(b-i)\le V_b(N)$. Extend the evaluation rows to full
+rank modulo $p$ using points of the cube. A full minor invertible
+modulo $p$ is invertible modulo every power of $p$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{parity:local}]
+If $q_p=q$ for any $p\mid m$ then $A^*=A$. Choose $h\in A^*\setminus A$, write $K=\{x:|x|\equiv h\bmod q\}$,
+and put
+\[
+              D=\eta\sqrt{n\lambda},\qquad d=\lfloor D/(2q)\rfloor .
+\]
+Take $\eta>0$ small in terms of $m,q$. Let $E$ be the error set of
+the zero test on a polynomial $Z$ of degree at most $d$. Keep
+$S_p$ as in Theorem~\ref{parity:mod}.
+
+Fix $p\mid m$. Group the variables in blocks of $q_p$ bits. Sample
+a uniform input and in each constant block replace all its bits by
+one fresh variable. Freeze all other bits, including the leftovers.
+Averaging over this restriction and uniform fresh bits gives the
+original uniform law. Except with probability $\exp(-\Omega_q(n))$
+the number $N$ of fresh bits is at least $c_q n$, since a block
+is constant with probability $2^{1-q_p}$. Choose $\eta$ so that
+$D\le N/16$ in this case.
+
+The weight now has the form $w+q_p|y|$. If the restriction meets
+$K$, then $w\equiv h\bmod q_p$. As $h\in A^*$, some accepted
+residue has this same projection. Thus the accepted set contains
+a weight class modulo $l=q/q_p$, which is prime to $p$ and at
+least two. Apply Lemma~\ref{parity:layers}. With $a,b$ as there
+put $t=a-d$ and $\alpha=2^{-N}V_t(N)$. Repeat the ball argument
+of \eqref{parity:ball}, imposing also that the interpolating
+polynomial vanish on the added points. Since $t+d=a$, on this
+restricted cube we get
+\[
+          \Pr(S_p\cap K)\le\Pr(E)/\alpha+V_b(N)/V_t(N).
+\]
+The inequality is automatic for a restriction missing $K$.
+
+Uniformly in these restrictions, the binomial tail bound used in
+\eqref{tail} gives $\alpha\ge c_1 2^{-C_1\eta^2\lambda}$, with
+constants depending only on $q$. Also
+\[
+ \frac{V_b(N)}{V_t(N)}
+ \le\left(\frac{t}{N-t+1}\right)^{t-b}
+ \le \exp(-c_2\eta^2\lambda),
+\]
+by shifting each summand up $t-b\ge D/(3q)$ places.
+Average over restrictions and sum over $p\mid m$. Every point of
+$K$ is in $E$ or in some $S_p$, and $\Pr(K)\ge2^{1-q}$ by varying
+the last $q-1$ bits. Therefore
+\[
+                \Pr(E)\ge c_3 2^{-C_1\eta^2\lambda}
+\]
+for $\lambda$ above a sufficiently large constant. Finally removing
+conjunctions of width greater than $d$ from a circuit with $s$
+conjunctions gives $\Pr(E)\le2^{-\lambda}+s2^{-d}$. Choose $\eta$
+small enough that $C_1\eta^2\lambda\le\min(d,\lambda)/4$ for
+large $n$, and then choose $\lambda_0(m,q)$ large. This proves
+the lower bound. Averaging handles random circuits.
+\end{proof}
+
+\section{Exchanging the errors and the monomials}
+
+Write $Zc(X)=\sum_{S\subseteq X}c_S$ for evaluation and
+$Dc(S)=(-1)^{|S|}c_S$. Inclusion and exclusion say
+$(ZD)^2=I$. Thus for \emph{every} target $f$,
+\[
+        f=Zc+e\quad\Longleftrightarrow\quad
+        ZDf=Z(De)+Dc .
+\]
+An approximation with $s$ terms and $t$ errors gives one with
+$t$ terms and $s$ errors, and we can reverse the exchange.
+For $f(X)=\theta^{|X|}$ the new target is
+$(1-\theta)^{|X|}$. In particular the parity sign over $\F_3$
+is its own partner.
+
+\subsection*{How much does one wrong coefficient cost?}
+
+Let a multilinear polynomial $P$ on $n$ bits have $s$ nonzero
+monomials, including $x_I=\prod_{i\in I}x_i$. Write $s_I$ for
+the number containing $x_I$ and $w(P)$ for the number of nonzero
+values. Then
+\begin{equation}\label{sp:sharp}
+          w(P)\ge 2^{n-|I|-\lfloor\log_2 s_I\rfloor},
+          \qquad s\,w(P)\ge 2^{n-|I|}.
+\end{equation}
+Equality in the second bound holds exactly for
+$c x_I\prod_{j\in J}(1-x_j)$ with $c\ne0$ and $J\cap I=\varnothing$.
+
+Here is the uniform-measure induction of Awasthi, Feldman and
+Kanade \cite[Lemma~11]{sp:afk}, keeping the integer part and
+the equality case. First let $I=\varnothing$. The constant case
+is immediate. Write $P=A+x_i B$ with $B\ne0$. If $B(0)=0$,
+both $A,A+B$ retain the constant and have at most $s$ terms.
+Add their inductive bounds. The product bound is strict since
+$A$ has fewer than $s$ terms. Otherwise $A,B$ both have nonzero
+constant, and
+\[
+ w(P)=w(A)+w(A+B)\ge\max(w(A),w(B)).
+\]
+The sparser of $A,B$ has at most $\lfloor s/2\rfloor$ terms.
+This proves both bounds. Equality in the product forces equal
+sparsities and $w(P)=w(A)$, hence $B=-A$. Induction gives
+exactly the asserted products.
+
+For general $I$ take the coefficient of $x_I$ in the variables
+of $I$. It has $s_I$ terms and nonzero constant. Its nonzero
+values count faces on which $P$ must be nonzero somewhere.
+Equality in the product forces $s=s_I$, so $x_I$ factors out.
+
+In particular, if an $s$-term approximation changes even one
+coefficient of degree $i$ in a $t$-term target, its error fraction
+is at least $2^{-i}/(s+t)$ by applying \eqref{sp:sharp} to the
+difference. For the polynomial-size case of \S\ref{sp:period} this gives exact
+minimum sparsity once the requested error is below $2^{-d}/(2t)$,
+where $d$ and $t$ are the degree and sparsity of the exact answer.

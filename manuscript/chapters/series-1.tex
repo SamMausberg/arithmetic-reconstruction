@@ -1,0 +1,897 @@
+\input{notation}
+\section{Elementary divisors and the Smith polynomial}\label{intro}
+Over a discrete valuation ring the matrices with Smith valuations
+$(0,2,4)$ and $(0,3,3)$ have the same generic rank, special rank and
+determinant valuation. In residue characteristic three only the first
+list can occur on functions for a homomorphism of finite flat groups of
+order three. The map $x\mapsto\pi^2x$ on $\alpha_3$ over $\F_3[[\pi]]$
+realizes it. The second list is excluded by the group law, which
+forces the valuations to form an arithmetic progression.
+
+Divisibility of pullbacks filters the functions on the special
+fibre. A Smith basis reads off the dimensions of the graded pieces.
+On the kernel, a generator of degree $d$ contributes the powers
+with exponents $0,\ldots,p-1$, in degrees $0,d,\ldots,(p-1)d$.
+Its $p$th power, if nonzero, may itself supply another generator.
+
+Let $\pi$ be a uniformizer and $p>0$ the residue characteristic.
+For a map $u$ of finite free modules over the discrete valuation ring set
+\[
+    P_u(T)=\sum_i T^{a_i},\qquad F_d(T)=\sum_{j=0}^{p-1}T^{jd},
+\]
+where the $a_i$ are the valuations of the nonzero Smith entries of $u$. Thus $P_u(1)$ and $P_u(0)$ are the generic and special ranks. We call $P_u$ the \emph{Smith polynomial} and $P'_u(1)$ the \emph{index}. The latter is the length of the torsion in the cokernel.
+
+Let $\kk$ be an algebraically closed field of characteristic $p>0$ and put $R_0=W(\kk)$. Let $A/R_0$ be an abelian scheme of dimension $g$ whose special fibre is a product of supersingular elliptic curves. The product decomposition need not lift. Write $q=p^2$ and $k=\F_q$. The group $\G=A[p]$ splits generically over the totally ramified extension $R$ of degree $q-1$ in Lemma~\ref{coord}. We take $v(p)=q-1$ and write $\lambda$ for a uniformizer.
+
+\begin{theorem}\label{smith}
+Let $f$ be a homomorphism between finite flat subgroups of powers of $\G_R$. If $f^*$ has generic rank $p^a$ and special rank $p^{a-b}$, then
+\begin{equation}\label{Ma:profile}
+                         P_{f^*}(T)=p^{a-b} F_{p-1}(T)^b .
+\end{equation}
+\end{theorem}
+
+For two distinct lines in the torsion of a supersingular elliptic
+curve lifted over $R_0$, the closures coincide on reduction.
+Addition gives valuations $0,p-1,\ldots,(p-1)^2$, each $p$ times.
+More generally, for finite flat subgroups $H_j$, take
+\begin{equation}\label{Ma:sum}
+ s:\prod_j H_j\longrightarrow\G_R,\qquad (x_j)_j\longmapsto\sum_j x_j .
+\end{equation}
+For two subgroups the rank on either fibre is $|H_1||H_2|/|H_1\cap H_2|$. Indeed the kernel is the anti-diagonal copy of the intersection, and the map onto the scheme image is faithfully flat. Here $|H|$ denotes the order of a finite flat group, or its length over a field. Thus the two intersection orders determine every elementary divisor. For instance, two Lagrangians with intersection orders $p^i$ and $p^{i+b}$ give $a=2g-i$. For a principal polarization, a Lagrangian means an isotropic subgroup of order $p^g$ for the Weil pairing.
+
+\subsection{One arithmetic progression for each lost factor of the rank}
+Each factor of $p$ lost on reduction contributes one progression.
+
+\begin{theorem}\label{weights}
+Let $f:X\to Z$ be a homomorphism of finite flat group schemes over a discrete valuation ring with residue characteristic $p>0$. Write $m,r$ for the generic and special ranks of $f^*$. There is a unique multiset of positive integers $d_1,\ldots,d_b$ such that
+\begin{equation}\label{Ma:weighted}
+             P_{f^*}(T)=r\prod_{i=1}^b F_{d_i}(T).
+\end{equation}
+In particular $m/r=p^b$. If $b>0$, $\min_i d_i$ is the greatest $j\ge1$ for which $\ker f$ is flat modulo the $j$th power of the uniformizer.
+\end{theorem}
+
+List the \emph{weights} $d_i$ in increasing order, allowing ties.
+The proof filters functions by their divisibility after pullback.
+The associated graded has Hilbert series $P_{f^*}$. Its kernel
+factor has series $P_{f^*}/r$. One can now see which weights
+come from powers. At $p=3$ the list $(1,3)$ can come from two
+independent generators or from a generator and its cube.
+If the torsion of $\OO(\ker f)$ is killed by $\pi$, only the
+second explanation works. Insert the weight $2$ and both
+explanations work again, even for the same embedded kernel
+(Theorem~\ref{gradedweights} and Proposition~\ref{powercontrast}).
+
+\pdfbookmark[2]{Smith polynomials of three subspace pairs}{smithpairs}
+\subsection*{Smith polynomials of three subspace pairs}
+The rank ratio in Theorem~\ref{weights} excludes a class of matrices
+arising in the study of simultaneous coordinates. Let
+$L_i\subseteq U_i\subseteq V$ for $1\le i\le3$ over a field $k_0$,
+where $\sum L_i=V$, $\bigcap U_i=0$ and $n=\dim V>0$.
+Consider the composite
+\[
+ \bigoplus_i L_i \xrightarrow{\ \sum\ } V
+       \longrightarrow \bigoplus_j V/U_j .
+\]
+Multiply one off-diagonal block by $1+z$ and take the Smith polynomial
+over $k_0[[z]]$. Its constant term is $n$. Theorem~\ref{spectrum} characterizes the
+possible polynomials as
+\[
+        P(T)=n+\sum_{\nu=1}^h T^{a_\nu},\qquad
+        a_\nu\ge1,\qquad \sum_{\nu=1}^h(3a_\nu-1)\le n .
+\]
+In particular $2h\le n$. If this polynomial also occurs for pullback
+along a homomorphism of finite flat group schemes
+over a discrete valuation ring of residue characteristic $p>0$, then
+$P(1)/P(0)=1+h/n$ is a power of $p$ by Theorem~\ref{weights}.
+It follows that $h=0$. Thus the two classes of maps can share only
+constant Smith polynomials.
+
+For the subspace pairs, the linear coefficient of $P$ is the rank of the map on relations
+modulo pairwise relations induced by $L\subseteq U$. When this
+coefficient vanishes, the least number of coordinates in a factorization
+of the identity respecting the three pairs is $P(1)$
+(Theorems~\ref{tripleidentity} and~\ref{pencilthm}). For instance $5+T^2$ occurs.
+The map on relations modulo pairwise relations vanishes, yet a sixth
+coordinate is necessary.
+
+Let $R_D$ be the $k_0$-rank of the matrix reduced modulo $z^D$.
+For $D\ge2$ with $3D>n+1$ we have
+\[
+          P(1)=n+\left\lceil\frac{R_D-Dn}{D-1}\right\rceil
+          \qquad\text{(Theorem~\ref{orderprecision20}).}
+\]
+Indeed $R_D=Dn+\sum_\nu(D-a_\nu)_+$, and
+$\sum_\nu(a_\nu-1)\le(n-2h)/3<D-1$ for $h>0$.
+Thus all $a_\nu<D$ and the ceiling gives $h$.
+The differences $R_{j+1}-R_j$ for $j\ge1$ count exponents at
+most $j$. At $j=0$ the count is $R_1=n$. These are the minimum numbers of coordinates
+needed at precision $j+1$ (Proposition~\ref{coordinatecount}).
+
+\subsection{The range of the index}
+The index is $m(p-1)\sum_i d_i/2$. For commutative groups in generic characteristic zero, Fargues's determinant formula computes it from degrees after passage to the generically invertible map \cite[Props.~1--2]{19-far}. For $b=2$ this one number and the first weight determine the polynomial. Already for $b=3$ the index and both ranks can agree for maps with the same embedded kernel but different polynomials (\S\ref{Mb:boundary}).
+
+Write $M=\OO(\ker f)$, $h=\rk M$ and let $\pi$ be a uniformizer. Then $p^b=\dim(M/\pi M)/h$. The kernel determines $b$ integers $\tau_1\le\cdots\le\tau_b$ by
+\[
+       \tau_i=\min\{j\ge0:\dim(\pi^j M/\pi^{j+1}M)\le hp^{b-i}\}.
+\]
+These are also the steps at which the orders of the centres of the standard N\'eron blowups reach $rp^i$ (Theorem~\ref{blowupranks}). With $r$ and the module type fixed, the possible sums are precisely the integers in
+\[
+                \sum_i\tau_i\ \le\ \sum_i d_i\ \le\ \sum_i p^{b-i}\tau_i .
+\]
+Multiply the right endpoint by $p-1$. The result is precisely
+the ramification needed to realize this entire interval by generic
+isomorphisms of commutative groups killed by $p$ with trivial
+special image.
+In fact Theorem~\ref{indexrange} realizes every sum on the same
+\'etale source with the same embedded kernel over any complete
+mixed-characteristic base meeting this bound, for arbitrary $r,h$.
+Either endpoint forces the list. For $b>0$ the upper endpoint occurs
+exactly when one equation cuts out the special image in the special
+fibre of the flat closure of the generic image.
+If the least number of equations is $t$, Theorem~\ref{equationrange}
+replaces the lower endpoint by $\sum_i p^{\lfloor(b-i)/t\rfloor}\tau_i$
+and subtracts $\sum_{j=1}^{t-1}(p^j-1)/(p-1)$ from the upper.
+Again every integer occurs, after one finite unramified extension.
+
+\subsection{Weight lists of a composite}
+For generic isomorphisms of order $m$ pad the lists with zeros to length $n=v_p(m)$.  Every triple of Smith lists for two nonsingular integral $n$-square matrices and their product occurs, allowing the base to vary. Theorem~\ref{commhorn} proves the converse without a commutativity hypothesis. After a common dilation, one lattice segment even realizes the full path of intermediate lists. This reduces the matrix size from $m$ to $n$. The key reduction changes the intermediate order while leaving the composite fixed. After an arbitrarily small change, Frobenius kills the special kernel of the second map. The cotangent space then counts each positive weight once.
+
+In every length the change in the list under composition belongs to the convex hull of the permutations of the other list (Theorem~\ref{weightcomposition}). Theorem~\ref{firstcomposite} determines the possible special ranks together with the first positive weight. For arbitrary commutative maps an extra term comes from adding the closures of the generic image and the next generic kernel inside the intermediate group (Theorem~\ref{contactlaw}).
+
+\subsection{Replacing the functions by a Breuil module}
+Consider a diagram of commutative groups of order $2^{12}$ over a complete discrete valuation ring with perfect residue field of characteristic two. The functions at each vertex have rank $4096$. If all the groups are killed by two, one can assign a free module of rank twelve to each vertex. Compose its matrices in reverse order to recover the weights along \emph{every} path (Theorem~\ref{kisinsmith}). For groups killed by four, this can fail on a chain of six arrows (Theorem~\ref{nochain}). The formula that survives uses the successive layers of a module with relations.
+
+\subsection{Which data determine an integral diagram?}
+Two marked models need not admit a map in either direction.
+The closure of the graph gives both signs of their relative
+position (Theorem~\ref{graphsigns}), a nearest model in an interval
+(Corollary~\ref{nearestmodel}) and bounds for the change of slopes
+(\S\ref{sec:slopes}). For two weights a tree suffices to test a
+chain. For a chain with more weights, the arrows and all prefixes
+still satisfy the matrix criterion (Corollary~\ref{hornchain}).
+Prescribing every subchain can rule out a free realization
+(Theorem~\ref{nochain}). One can test simultaneous diagonalization
+on $n+1$ models at a time (Theorem~\ref{flats15}). For invariant spaces
+of special kernels the test is distributivity, also equivalent to
+a probability criterion (Theorem~\ref{unify13}).
+
+At one middle group, equality for each composite asks about
+two filtrations (\S\ref{sec:equality}). Asking all pairs at once
+encodes point-line incidence and hence arithmetic
+(\S\ref{sec:arithpairs}). Section~\ref{sec:countwall} counts
+the diagrams. Testing an extra equation at every depth over every
+finite residue extension detects integral closure
+(Theorem~\ref{invisible}).
+
+The unlabelled order of observations recovers the elementary
+divisors of every interval (Theorem~\ref{obsrecovery}). Retaining
+the maps between the underlying sets singles out addition
+(Theorem~\ref{naturalring}). The dimension allowed for each
+test matters. For example $x^2=y^2=0$
+forces $xy=0$ in every truncated power series ring over a field.
+A four-dimensional module distinguishes them
+(\S\ref{sec:rankerror}). At fixed order eight a change of local
+condition takes us from elimination to three-dimensional matching
+(\S\ref{sec:complexity}). Even the number of independent reports
+matters. On binary lines one report gives linear algebra, whereas
+intersecting two can count witnesses for any Boolean verifier
+(Theorem~\ref{twodraw13}).
+
+We begin with a direct proof of Theorem~\ref{smith} in \S\S\ref{coords}--\ref{model}. Readers interested in the general case can start at \S\ref{symm}. The application to products of operators in \S\ref{theta} uses both calculations.
+
+\section{Torsion coordinates}\label{coords}
+Write $K=\operatorname{Frac} R_0$. We need the scalar action on the integral group, since an arbitrary change of basis on geometric points need not extend over the base.
+
+For $x,y\in k^g$ let $h(x,y)=\bar x^t y$, where $\bar z=z^p$. Choose $\tau\in k^\times$ with $\bar\tau=-\tau$ and set $b_0(x,y)=\tr_{k/\F_p}(\tau h(x,y))$. When a principal polarization is given we use a primitive root of unity to write the Weil pairing additively. The choice only rescales the alternating form.
+\begin{lemma}\label{unram}
+Let $E/R_0$ lift any supersingular elliptic curve over $\kk$, and write $G=E[p]$. There is an isomorphism $A[p]\simeq G^g$ of finite flat group schemes over $R_0$. The field $k$ acts integrally on $G$. On geometric generic points Galois acts by all scalar multiplications in $k^\times$. Given a principal polarization on $A$, the isomorphism can be chosen to respect the product pairing. The paired space of points is then isometric to $(k^g,b_0)$, with scalar adjoint $z\mapsto\bar z$.
+\end{lemma}
+\begin{proof}
+Choose formal parameters $T_j$ lifting product parameters on the special fibre. For this proof use $v_p(p)=1$. Each component of the $p$-series reduces to a series in its own variable with first term $a_jT_j^q$, $a_j\ne0$, by height two \cite[Chs.~IV, V]{15-silverman}. Its linear part over $R_0$ is $pT_j$. All $p$-torsion points specialize to the identity.
+
+For $P\ne0$ put $\rho=\min_j v_p(T_j(P))$. In a component attaining this minimum the terms of valuations $1+\rho$ and $q\rho$ must balance. Every other term has valuation strictly greater than the lesser of these values. Thus $\rho=1/(q-1)$. Choose $\lambda_0^{q-1}=p$. The map
+\[
+ P\longmapsto \big(T_j(P)/\lambda_0\bmod\m_{\overline K}\big)_j
+\]
+is additive by the formal group law and has zero kernel. Here reduction uses the maximal ideal of the valuation ring in $\overline K$. Its image lies in the product of the root spaces of $X+a_jX^q=0$, by division of the $p$-series by $p\lambda_0$. Each space is a one-dimensional $k$-vector space. Counting points gives equality. The Galois action on these labels is multiplication by the reduction of $\sigma(\lambda_0)/\lambda_0$. It is the full $k^\times$ by Eisenstein's criterion and the presence of the roots of unity in $R_0$.
+
+This identifies the generic representations of $A[p]$ and $G^g$. Both group schemes are connected, since their special fibres are connected and the base is complete local. Full faithfulness on connected finite flat groups of $p$-power order over $W(\kk)$ \cite[Corollary~1.6]{16-conrad} extends the isomorphism and the scalar action integrally. The connected case of this result includes $p=2$.
+
+Suppose now that $A$ is principally polarized. On the elliptic reference factor the determinant of multiplication by $z$ is $z\bar z$, so this is the cyclotomic multiplier on all the labels. For the alternating form $b_A$ from $A$ we consequently have
+\[
+               b_A(zx,y)=b_A(x,\bar z y).
+\]
+Indeed apply the multiplier identity with the second argument $z^{-1}y$. The perfect trace pairing gives a unique $k$-valued form $h_A$ by
+\[
+ b_A(x,zy)=\tr_{k/\F_p}\big(\tau z h_A(x,y)\big)\quad(z\in k).
+\]
+The adjoint identity and alternation make $h_A$ Hermitian and nondegenerate. An orthogonal basis with diagonal entries one exists by Gram--Schmidt and surjectivity of the norm. A nonzero nondegenerate Hermitian space contains a vector of nonzero norm, by expansion of $h_A(x+zy,x+zy)$ for all $z$. This also proves that the pairing is isometric to the product pairing on $G^g$.
+
+The isometry commutes with Galois, so it too extends by full faithfulness. The pairing and adjoint identities persist by flatness.
+\end{proof}
+
+The same labels show that the action of $z$ on $\Lie G_\kk$ is multiplication by $z$. Indeed an integral polynomial giving the action on a parameter leaves just its linear coefficient after division by $\lambda_0$ and reduction. 
+
+\begin{lemma}\label{coord}
+There is a coordinate $t$ on $G$ and a uniformizer $c$ of $R_0$ such that
+\[
+   \OO(G)=R_0[t]/(t^q-ct),\qquad
+   t(zP)=[z]t(P)\quad(z\in k).
+\]
+Here $[z]$ denotes the Teichm\"uller lift. Take $\lambda^{q-1}=c$ and $R=R_0[\lambda]$. The points have coordinates $t=\lambda[x]$, $x\in k$, and their labels add in $k$.
+\end{lemma}
+\begin{proof}
+Average a formal parameter against the inverse Teichm\"uller character of $k^\times$. Since the action on the tangent space is by $z$, the average is still a parameter on the special fibre. Its first $q$ powers, starting at $1$, form a basis by Nakayama's lemma. The weight of $t^q$ forces $t^q=ct$. At a nonzero point the computation of Lemma~\ref{unram} gives $v_p(t)=1/(q-1)$ in the normalization $v_p(p)=1$, so $v_p(c)=1$. The polynomial for $\lambda$ is Eisenstein. Dividing the formal group law by $\lambda$ and reducing proves the assertion about addition.
+\end{proof}
+
+The labelling in Lemma~\ref{coord} can differ from that in Lemma~\ref{unram} by a common scalar. Such a change rescales the alternating form by an element of $\F_p^\times$ and leaves isotropy unchanged. The splitting ring is independent of the choice of $c$ inside a fixed algebraic closure, since every unit of $R_0$ has a $(q-1)$st root.
+
+\section{Addition of two lines in supersingular torsion}\label{model}
+Write $G$ also for its base change to $R$. Every finite flat subgroup of $G^g$ is the flat closure $\K_L$ of its generic points, an $\F_p$-subspace $L\subset k^g$. Conversely the schematic closure of any such subspace is finite flat, since its coordinate ring embeds in its generic fibre and is finite over $R$. Put
+\[
+       W(L)=\{v\in L:kv\subset L\}.
+\]
+This is the largest $k$-subspace contained in $L$. For addition set
+\[
+     U=\sum_j L_j,\qquad W_0=\sum_j W(L_j).
+\]
+For $f:\K_L\to\K_M$ put $U=f(L)$ and $W_0=f(W(L))$.
+On these labels $f$ is precisely an $\F_p$-linear map taking
+$W(L)$ into $W(M)$ by a $k$-linear map. We shall see that
+\[
+            a=\dim_{\F_p}U,\qquad b=\dim_k W(U)-\dim_k W_0.
+\]
+For addition, $b$ counts the $k$-directions appearing only after
+summation. For fixed source and target, two more ranks classify
+$f$ up to their automorphisms,
+\[
+ c=\dim_k W_0,\qquad
+ e=\rk_{\F_p}(L/W(L)\to M/W(M)).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{smith}]
+\emph{The possible columns.}
+Write $H\subset G$ for the closure of $\F_p\subset k$. Its parameter $z$ has values $\lambda[x]$ for $x\in\F_p$, so $\OO(H)=R[z]/(z^p-\lambda^{p-1}z)$. Each $\K_L$ is a product of copies of $G$ and $H$. To see this, choose $\eta\in k\setminus\F_p$. Then $W(L)=L\cap\eta L$, since $1,\eta^{-1}$ form a basis of $k$. The image of $L$ modulo $W(L)$ meets its $\eta$-multiple trivially. Writing a $k$-linear relation as $v+\eta w=0$ now shows that an $\F_p$-basis of $L/W(L)$ is independent over $k$. Take coordinates adapted to these two parts and pass to flat closure.
+
+An integral map $G\to G$ acts on labels by a scalar. Indeed
+its pullback of $t$ has zero constant term. Evaluate at $\lambda[x]$,
+divide by $\lambda$ and reduce. Only the linear coefficient remains.
+Every scalar works by Lemma~\ref{unram}. Thus $G\to H$ must vanish,
+whereas $H\to G$ gives every choice for the image of $1$.
+This proves the criterion for a map of labels to extend.
+
+\emph{Keep the target.}
+Split off $c$ identity maps on $G$ and $e$ on $H$ by row and column
+operations over $k$ and $\F_p$ respectively. Shears $H\to G$
+clear the corresponding columns and rows in the remaining block.
+What remains maps copies of $H$ to copies of $G$. Its image on
+labels is isomorphic to $(U\cap W(M))/W_0$. Its largest $k$-space
+has dimension $b$, since $W(U)\subseteq W(M)$. Use a basis in
+pairs $v,\eta v$ there, then independent vectors over $k$ as above.
+Thus apart from unused factors we have $a-2c-e-2b$ inclusions
+$H\to G$ and $b$ copies of
+\[
+                  H\times H\longrightarrow G,\qquad (x,y)\longmapsto x+\eta y. \tag{*}
+\]
+This gives the claimed classification. A zero map contributes just
+one unit Smith entry. Pullback for an inclusion is surjective.
+
+\emph{The two variables.}
+Let $Z$ be the pullback of $t$ in $(*)$. The two elements we need are
+\[
+          Z\equiv z+\eta w,\qquad
+          Z^p/\lambda^{p-1}\equiv z+\bar\eta w\pmod{\lambda}.
+\]
+Indeed interpolate $[x+\eta y]-[x]-[\eta][y]$ on the Teichm\"uller grid in $[x]^u[y]^v$, $0\le u,v<p$. All coefficients lie in $pW(\kk)$ by Vandermonde. Replacing the variables by $z/\lambda,w/\lambda$ and multiplying by $\lambda$ leaves valuation at least $p^2-2(p-1)>0$. This proves the first congruence. The second follows by taking $p$th powers, since $z^p=\lambda^{p-1}z$, $w^p=\lambda^{p-1}w$ and $v(p)>p-1$.
+
+For $j=j_0+pj_1$ with $0\le j_i<p$, divide the column $Z^j$ by $\lambda^{(p-1)j_1}$. The resulting columns are exactly the products of the two elements above to powers $j_0,j_1$. Their reductions form a basis of $\kk[z,w]/(z^p,w^p)$ since the two linear forms are independent. Thus each valuation $(p-1)j_1$ occurs $p$ times.
+
+Tensor products of diagonal bases multiply the polynomials $P_{f^*}$. All the maps together have generic rank $p^a$. Each of the $b$ factors has generic rank $p^2$ and special rank $p$. All other factors have the same rank on both fibres. This proves \eqref{Ma:profile} and identifies $a,b$ from the ranks.
+\end{proof}
+
+\illustration{smithblocks}{Two new $k$-directions at $p=3$. The nine squares correspond to the high base-three digits in two copies of $(*)$. Their diagonals give the multiplicities $1,2,3,2,1$ before the common factor $3^{a-2}$.}
+
+\subsection{The schematic kernel and its flat closure}
+For $f:X\to Z$ as in Theorem~\ref{smith}, let $h=|X|/p^a$ be the order of its generic kernel. The scheme kernel retains the rank loss.
+
+\begin{corollary}\label{contact}
+As an $R$-module the algebra of functions on the kernel of $f$ is
+\[
+ \OO(\ker f)\simeq
+      R^{h}\oplus(R/\lambda^{p-1})^{h(p^b-1)} .
+\]
+\end{corollary}
+\begin{proof}
+The unused input factors in the proof give an algebra free of rank $h$ over $R$. Identities and inclusions have trivial kernel. In $(*)$ the condition $x=-\eta y$ reads $z=[-\eta]w$. Substitution into the two equations for $H$ gives
+\[
+      R[w]/(w^p,\lambda^{p-1}w),
+\]
+since $[\eta]^{p-1}-1$ is a unit. Tensoring $b$ copies gives the result.
+\end{proof}
+
+In particular the torsion exponents of the kernel algebra are all $p-1$ when $b>0$. The largest exponent of $f^*$ is $b(p-1)^2$. These measure different effects of the same rank loss. A further extension of ramification index $e'$ multiplies both lists of valuations by $e'$.
+
+\section{The kernel filtration}\label{symm}
+
+% factorization
+Let $R$ have uniformizer $\pi$ and residue field $l$ of characteristic $p>0$. Put $R_j=R/\pi^j$ for $j\ge1$. We use two facts about finite groups over these bases. A quotient by a finite flat normal subgroup exists and the quotient map is finite faithfully flat \cite{quotient}. Indeed the translation relation is finite locally free, and flatness of the quotient over the base descends along the quotient map. Over a field this gives faithful flatness onto the scheme image of a homomorphism. The map from the quotient by its kernel is a finite monomorphism, hence a closed immersion.
+
+\begin{proof}[Proof of Theorem~\ref{weights}]
+Let $K\subset X$ and $U\subset Z$ be the flat closures of the generic kernel and image. Conjugation preserves $K$, since it does so generically and $X\times K$ is flat. The homomorphism factors as
+\[
+             X\longrightarrow Y=X/K\longrightarrow U\longrightarrow Z .
+\]
+The middle map is an isomorphism generically. On functions the outer maps give a split injection and a surjection of free $R$-modules. For the injection use faithful flatness on the special fibre. We need only compute the elementary divisors of
+\[
+                    A=\OO(U)\subset B=\OO(Y).
+\]
+
+\emph{The filtration.}
+In $\bar B=B/\pi B$ take $V_{-1}=0$ and
+\[
+       V_j=\{\bar x:x\in B,\ \pi^jx\in A\},\qquad j\ge0.
+\]
+In a Smith basis $e_i$ of $B$ with $\pi^{a_i}e_i$ a basis of $A$, $V_j$ is spanned by the $\bar e_i$ with $a_i\le j$. Thus $P_{f^*}$ is the Hilbert series $\sum_j\dim_l(V_j/V_{j-1})T^j$ of the associated graded vector space $C$.
+
+Multiplication sends $V_iV_j$ into $V_{i+j}$. For comultiplication the point is that $\pi^jx\in A$ implies $\pi^j\Delta_B(x)\in A\otimes_R A$. The tensor basis has exponents $a_u+a_v$, so reduction gives
+\[
+              \Delta_{\bar B}(V_j)\subseteq
+                      \sum_{u+v=j} V_u\otimes_l V_v .
+\]
+The antipode preserves the filtration. This makes $C$ a graded Hopf algebra, with ordinary commutative multiplication and no sign convention. Its degree-zero part has dimension $r$.
+
+\emph{One factor at a time.}
+The inclusion of $C_0$ and projection onto $C_0$ are Hopf maps whose composite on $C_0$ is the identity. Hence as a graded algebra $C$ is the tensor product of $C_0$ and $E=C/C_0^+C$, where $+$ denotes the augmentation ideal. Indeed for a group projection $u$ with section $s$, the map $x\mapsto (u(x),s(u(x))^{-1}x)$ identifies its source as a scheme with the product of the target and the kernel. The inverse sends $(a,b)$ to $s(a)b$. These maps preserve degrees on functions. This is why commutativity of the groups is unnecessary. In particular $E_0=l$.
+
+One can already factor the Hilbert series. If $E\ne l$, any
+nonzero element of least positive degree is primitive. Take its
+last nonzero $p$-power $y$, allowing the element itself. Then
+$y^p=0$ and no smaller power vanishes, by the term
+$i y^{i-1}\otimes y$ in $\Delta(y^i)$ for $1<i<p$. Faithful
+flatness over the local Hopf subalgebra $l[y]$ gives a free basis
+by lifting a homogeneous basis of $E/yE$. Thus passage to this
+Hopf quotient removes $F_{\deg y}$, and induction proves
+\eqref{Ma:weighted}.
+
+\emph{Digit bases.}
+To tell which weights came from powers, keep all the generators
+at a given step.
+We prove the numerical part of the Borel structure theorem
+directly over $l$. For comparison with \cite[Thm.~7.11]{borel},
+double the degrees to remove the graded signs. For any finite local
+commutative Hopf algebra $D$ over $l$ take lifts $x_i$ of a basis
+of $Q(D)=D^+/(D^+)^2$. They generate by nilpotence. We claim
+\[
+        D=\bigoplus_{0\le u_i<p} D^{[1]} x^u,
+        \qquad D^{[1]}=\operatorname{span}_l\{x^p:x\in D\}.
+\]
+Grouping powers gives spanning. For independence let $v_i$ be the
+dual tangent vectors. The invariant derivations $(1\otimes v_i)\Delta$
+have value matrix on the $x_j$ equal to the identity modulo $D^+$.
+Inverting this matrix gives derivations $\partial_i x_j=\delta_{ij}$.
+They kill $D^{[1]}$. In a relation apply $\prod_i\partial_i^{u_i}$
+for a term of highest total degree. Only its coefficient survives,
+multiplied by the unit $\prod_i u_i!$.
+
+Apply this to $E$, then to its Hopf subalgebra $E^{[1]}$, and so on.
+All are local since $E_0=l$, and eventually only constants remain.
+Choose homogeneous lifts. Each contributes one $F_d$, with $d$ its
+degree. This proves \eqref{Ma:weighted}. After dividing by $r$, read the
+least weight and its multiplicity from the first nonconstant term.
+Cancel these factors and repeat. This proves uniqueness, and setting
+$T=1$ gives $m/r=p^b$.
+
+\emph{The first positive exponent.}
+For each $j\ge1$ we claim
+\begin{equation}\label{flattest}
+  (\ker f)_{R_j}\text{ is flat over }R_j
+       \quad\Longleftrightarrow\quad
+          \text{no Smith exponent lies strictly between $0$ and $j$}.
+\end{equation}
+If the kernel is flat, quotienting $X_{R_j}$ by it gives a finite flat group mapping by a closed immersion into $Z_{R_j}$. The image on functions is then free over $R_j$. In a Smith basis a positive exponent less than $j$ would give a nonfree cyclic summand.
+
+Conversely, in the absence of such an exponent the image $D_j$ on functions is a free direct summand of $\OO(X_{R_j})$. It is a Hopf subalgebra, since its tensor square still injects. After reduction $\OO(X_l)$ is free over $D_j/\pi D_j$ of rank $|X|/r$, by faithful flatness onto the image and translation of fibres over an algebraic closure. To see freeness, use that each local factor of the Artin base has the same fibre rank. Lift a basis. It generates over $D_j$ by Nakayama, and the resulting surjection is an isomorphism by comparison of $R_j$-lengths. Base change along the augmentation of $D_j$ gives a free kernel algebra. This proves \eqref{flattest}, and the least positive exponent is the least weight.
+\end{proof}
+
+In particular the first weight, when present, is also the least torsion exponent of $\OO(\ker f)$. Indeed a cyclic torsion summand of exponent $c$ becomes free over $R_j$ exactly for $j\le c$. These assertions use only the given homomorphism. No splitting of its generic fibre is needed.
+
+\subsection{Degree and trace duality}
+Work over a discrete valuation ring $R$ of generic characteristic zero with uniformizer $\pi$. The ambient group $\G$ can now be any finite flat commutative group scheme over $R$. For a finite flat commutative group $X$ put
+\[
+     \Delta(X)=\len_R\omega_X,\qquad
+     \omega_X=e_X^*\Omega^1_{X/R},
+\]
+where $e_X$ is the identity section. This is the degree of Fargues \cite{19-far} in the normalization $v(\pi)=1$. We use three facts from his proof. Degrees add in a short exact sequence, $\Delta(X)+\Delta(X^D)=v(|X|)$, and for $A=\OO(X)$ its lattice dual under the generic trace is
+\begin{equation}\label{different}
+ A^\#=\{z:\operatorname{Tr}(zA)\subset R\}=\pi^{-\Delta(X)}A .
+\end{equation}
+Indeed translations identify the module of differentials with $A\otimes_R\omega_X$. Its zeroth Fitting ideal is therefore $\pi^{\Delta(X)}A$. The different of a finite flat complete intersection is this ideal \cite{19-tate}, and finite flat group schemes here are local complete intersections \cite{19-far}. In particular $\Delta(X)$ is also the discriminant valuation divided by $|X|$.
+
+For any $f:X\to\G$ use the factorization through $Y$ and $U$ above. For the sum in \eqref{Ma:sum} we have $X=\prod_j H_j$.
+
+\begin{theorem}\label{reflection}
+Let $a_1\le\cdots\le a_m$ be the valuations of the nonzero Smith entries of $f^*$. Then
+\[
+  a_1=0,\qquad a_i+a_{m+1-i}=D,\qquad
+  D=\Delta(U)-\Delta(Y)
+    =\Delta(U)+\Delta(K)-\Delta(X).
+\]
+Thus $a_m=D$ and the torsion in the cokernel has length $mD/2$. For odd $m$ the middle entry satisfies $2a_{(m+1)/2}=D$, so $D$ is even.
+\end{theorem}
+\begin{proof}
+Factor $f$ through $X\to Y\to U\to\G$. On functions the last map gives a surjection. The first gives a split injection of $R$-modules, since it stays injective on reduction by faithful flatness. It remains to consider the inclusion
+\[
+          A=\OO(U)\subset B=\OO(Y)
+\]
+inside one generic algebra. The unit is primitive in both, so $a_1=0$.
+
+Dualizing this inclusion transposes its matrix and preserves the Smith entries. By \eqref{different}, scaling the dual inclusion $B^\#\subset A^\#$ gives $\pi^D B\subset A$. In a basis $b_i$ of $B$ with $\pi^{a_i}b_i$ a basis of $A$, the latter inclusion has exponents $D-a_i$. Sorting proves the assertion.
+\end{proof}
+
+The length formula is Fargues's determinant identity \cite[Prop.~2]{19-far} applied to $Y\to U$. For instance if $D=2$ and the special rank is $s$, the polynomial must be $s+(m-2s)T+sT^2$. More generally the conductor $\{z\in B:zB\subset A\}$ equals $\pi^D B$. Indeed $zB\subset A$ is equivalent by trace duality to $zA^\#\subset B^\#$, hence to $zA\subset\pi^D B$.
+
+% extremal
+\subsection{Constant weights}
+Let the residue characteristic be $p>0$ and suppose $m/r=p^b>1$. Put $c=\min_i d_i$. It follows from Theorem~\ref{weights} that
+\begin{equation}\label{minbound}
+             D\ge (p-1)bc,\qquad
+             D=(p-1)bc\quad\Longleftrightarrow\quad
+             P_{f^*}(T)=r F_c(T)^b .
+\end{equation}
+Indeed the difference is $(p-1)\sum_i(d_i-c)$. The least weight is fixed by the kernel, the number of weights by the two ranks and their sum by the index $P'_{f^*}(1)=mD/2$. Thus for $b=2$ one recovers the other weight as $D/(p-1)-c$. For $b=0$ the polynomial is constant.
+
+This gives another proof of the elementary divisors in Theorem~\ref{smith} without dividing the interpolation matrix column by column. Use just the reduction to $(*)$. Its generic rank is $p^2$, its special rank is $p$ since both special lines coincide, and the kernel computation in Corollary~\ref{contact} gives $c=p-1$. There is only one weight. Tensoring the resulting polynomials gives \eqref{Ma:profile}.
+
+\subsubsection{Truncation of the Smith polynomial} Put $S=D/(p-1)$ and $L=\lfloor S/2\rfloor$. Given $r,D$, the coefficients through degree $L$ determine $P_{f^*}$. Divide by $r$ and remove the visible factors in increasing order, working modulo $T^{L+1}$. Each factor has constant coefficient one. At most one remaining weight can exceed $L$, and its value follows by subtraction from $S$. For $p>2$ this stops before the midpoint whenever $D>0$. It is sharp. For $S\ge2$ compare $(S)$ with $(L,S-L)$, realizable by products of cyclic maps as in Section~\ref{Mb:boundary}. Their first disagreement occurs in degree $L$.
+
+With the generic rank given as well, Proposition~\ref{p19-depth} lowers the cutoff to $\lfloor(S-b)/2\rfloor$ and proves that it is sharp for $b\ge2$.
+
+% coordinates
+\subsection{Coordinate projections}
+Fix coordinates on a finite free $R$-module $E$. Given $u:F\to E$ with $F$ finite free, suppose that we wish to determine a vector in
+\[
+             C_s=(uF+\pi^s E)/\pi^s E,\qquad s\ge1,
+\]
+from some of its coordinates. For finite residue fields an optimal set at fixed precision is an information set in the terminology of codes over rings \cite[Def.~2.6]{info}. The ambient reduction matters. The abstract module $uF/\pi^suF$ loses the information about divisibility in $E$.
+
+\begin{proposition}\label{coordinatecount}
+Put $V_j(u)=\{\bar x:x\in E,\ \pi^jx\in uF\}\subset E/\pi E$ for $j\ge0$.
+Let $z_j$ be the dimension of the image of $\ker(u\bmod\pi^{j+1})$ in $F/\pi F$. Then
+\begin{equation}\label{depthdictionary}
+       \dim V_j(u)=\sum_{a=0}^j [T^a]P_u(T)=\operatorname{rank} F-z_j.
+\end{equation}
+A set of coordinates determines $C_s$ if and only if it determines $V_{s-1}(u)$. The minimum number is $\dim V_{s-1}(u)$, and minimizing sets may be chosen nested for all $s$.
+\end{proposition}
+\begin{proof}
+In Smith bases the exponents at most $j$ count the basis vectors of $V_j(u)$. The remaining source vectors, including those killed by $u$, give a basis of the space counted by $z_j$. This is the familiar filtration for computing elementary divisors \cite[\S5]{csx}.
+
+Multiplication by $\pi^{s-1}$ identifies $E/\pi E$ with the elements killed by $\pi$ in $E/\pi^s E$. It carries $V_{s-1}(u)$ onto $C_s[\pi]$, since one can absorb any error in $\pi^s E$ into the lift of $\bar x$. Any nonzero kernel of restriction on $C_s$ meets this subspace. Finally a basis of coordinate functionals on $V_j(u)$ stays independent on $V_{j+1}(u)$, so we can extend it there by further coordinates.
+\end{proof}
+
+For $B\subseteq E/\pi^sE$ write $V_j(B)$ for the leading coefficients
+of its elements divisible by $\pi^j$, allowing zero. Thus
+$V_j(C_s)=V_j(u)$ for $0\le j<s$. A Smith basis shows that
+$\dim V_j(B)$ counts the cyclic summands of $B$ of length at least $s-j$.
+
+\begin{theorem}\label{optimalprecision}
+Observe coordinate $i$ to precision $0\le q_i\le s$. Let $K(q)$ be the
+elements of $C_s$ giving zero on all observations. Put $I_j=\{i:q_i>j\}$
+and $D_j=\dim V_j(u)$. Write $x_+=\max(x,0)$. For $0\le j<s$,
+\[
+       (D_j-|I_j|)_+\ \le\ \dim V_j(K(q))\ \le\
+          \dim\ker\big(V_j(u)\longrightarrow l^{I_j}\big).
+\]
+An order attains all lower bounds for every decreasing list of
+precisions exactly when its first $D_j$ coordinates determine
+$V_j(u)$ for each $j$. For such an order, with assigned precisions
+$q_1^*\ge\cdots\ge q_N^*$ and finite Smith exponents
+$a_1\le\cdots\le a_m$,
+\[
+                  K(q)\simeq\bigoplus_{i=1}^m
+                         R/(\pi^{(s-\max(a_i,q_i^*))_+}).
+\]
+\end{theorem}
+\begin{proof}
+Leading coefficients vanish on $I_j$. Conversely let $W$ be the
+span in $E$ of the Smith vectors of exponent at most $j$.
+The kernel of $W\to R^{I_j}$ is a direct summand of rank at least
+$D_j-|I_j|$. Multiplying by $\pi^j$ puts it in $uF$ and meets all
+tests, giving the lower bound.
+
+In the order of Proposition~\ref{coordinatecount} the two bounds
+agree. They count precisely the $i\le m$ with $\max(a_i,q_i^*)\le j$,
+proving the formula. Conversely give the first $D_j$ entries
+precision $j+1$ and the rest zero. Every leading coefficient vanishing
+on those entries already passes the tests, so equality below forces
+injectivity.
+\end{proof}
+
+Thus the same order that recovers the image with the fewest
+coordinates at each depth also minimizes every cyclic length count
+when full recovery is impossible. For exponents $0,2,4$ at $s=5$,
+precisions $4,3,1$ leave lengths
+$1,2,1$ in an optimal placement.
+
+% precisiontests
+\subsection{Erasure lengths and mixed precision}
+After any consistent observations the remaining possibilities form
+a coset of $K(q)$. Apply Theorem~\ref{optimalprecision} again to this
+module. Which orders work for the next round?
+
+\begin{theorem}\label{erasureequivalence}
+Fix $s\ge1$ and the numbered coordinates of $E$. Write $\ell(q)=\len_R K(q)$ and let $\mathbf 1_I$ be the indicator of a set of coordinates. The following data determine one another:
+\begin{enumerate}
+\item the lengths $\ell(s\mathbf 1_I)$ for every subset $I$,
+\item the elementary divisors of $K(q)$ for all $q\in\{0,\ldots,s\}^N$,
+\item all implications between the labelled tests $y\in K(q)$ on $C_s$,
+\item the ranks on every set $I$ of the coordinate projections of
+$V_j(K(q))$, for every $j,q$.
+\end{enumerate}
+Write $\vee$ for coordinatewise maximum, identifying scalars with constant vectors. For $0\le j<s$, 
+\begin{align}
+ \ell(q)&=\min_I\left(\ell(s\mathbf 1_I)+\sum_{i\in I}(s-q_i)\right),\label{Ma:corners}\\
+ \rk\big(V_j(K(q))\to l^I\big)
+      &=\ell(q\vee j)-\ell\big((q\vee j)\vee (j+1)\mathbf1_I\big).\label{kerneldifference}
+\end{align}
+\end{theorem}
+
+For a complete discrete valuation ring with finite residue field, \eqref{Ma:corners} is the length form of El Maazouz's formula for the valuation distribution on a lattice \cite[Thm.~3.5]{entropy-valued}. Take the lattice $uF+\pi^s E$ and subtract its logarithmic tail function from $\len_R C_s$. Here is a proof over any discrete valuation ring.
+
+\begin{proof}
+Fix every precision except one. Among the vectors satisfying the other tests, the possible values at this coordinate form an ideal $\pi^aR_s$ of $R_s$, allowing $a=s$. If its precision is $t$, the length left is therefore
+\[
+              \ell(t)=\ell(0)-\max(0,t-a)
+                =\min\{\ell(0),\ell(s)+s-t\}.
+\]
+Apply the identity once in each coordinate to obtain \eqref{Ma:corners}. Reading digit $j$ on $I$ from $K(q\vee j)$ gives
+\eqref{kerneldifference} by taking the kernel. With $I$ all coordinates
+the difference $\ell(q\vee j)-\ell(q\vee(j+1))$ counts the summands
+of length at least $s-j$. Thus (1) gives (4), which gives (2), and
+(2) gives (1). In particular the erasure lengths tell us every
+order optimal for all lists in the next round.
+
+The test at $q$ implies the one at $q'$ exactly when $\ell(q)=\ell(q\vee q')$, using coordinatewise maximum of the two vectors. Indeed the latter kernel is their intersection. Conversely, raise one precision at a time by one unit from $q$ to $(s,\ldots,s)$. Each step costs either zero or one in length by the ideal calculation. The strict steps are precisely those for which the weaker test fails to imply the stronger. Their number is $\ell(q)$ since the final kernel is zero.
+\end{proof}
+
+The coordinate labels matter. The two columns $(1,0)^t$ and $(1,\pi)^t$ have the same Smith polynomial and even the same spaces $V_j$ for every $j$. At $s=2$, observing only the second coordinate leaves lengths two and one respectively. Thus the best choice in Theorem~\ref{optimalprecision} can be valued from the polynomial alone, whereas the value of a specified choice can depend on more.
+
+The coin experiment in \eqref{st:loss24} even
+recovers the erasure lengths from the losses in expected information
+when two coordinates must use the same coin, allowing a coordinate
+to be repeated. Thus these losses determine the ranks in
+\eqref{kerneldifference} after every further test.
+
+% gradedweights
+\subsection{Cotangent spaces of the Frobenius images}
+The polynomial recovers the integers $d_i$ by cancellation. We now identify vector spaces whose graded dimensions count them. This also explains what can be lost in passing to the polynomial.
+
+Return to the generically invertible map $Y\to U$ in the proof of Theorem~\ref{weights}. Write
+\[
+           H=\OO\bigl(\ker(Y_l\longrightarrow U_l)\bigr)
+             =\bar B/V_0^+\bar B,\qquad W_j=\im(V_j\to H).
+\]
+Here we first divide out the flat closure of the generic kernel. Thus $\dim_l H=m/r=p^b$ and $W_0=l$. By construction, $W_j$ consists of restrictions of reductions of those functions $x$ on $Y$ for which $\pi^j x$ comes from $U$. Products and coproducts respect this filtration.
+
+Set $E=\gr_W H$. For $a\ge0$ let $E^{[a]}$ be the $l$-span of the $p^a$th powers in $E$, with degrees inherited from $E$. In particular $E^{[0]}=E$. Each $E^{[a]}$ is a graded Hopf subalgebra, and eventually $E^{[a]}=l$. Write $Q(E^{[a]})=(E^{[a]})^+/((E^{[a]})^+)^2$ for the cotangent space at the identity.
+
+\begin{theorem}\label{gradedweights}
+For every $j>0$ the multiplicity of $j$ among the weights of $f^*$ is
+\begin{equation}\label{weightmultiplicity}
+              \#\{i:d_i=j\}=\sum_{a\ge0}\dim_l Q(E^{[a]})_j .
+\end{equation}
+The individual spaces are intrinsic. Base change of ramification
+index $e$ extends their residue scalars and multiplies degrees by $e$.
+
+For a given polynomial, partition the multiset of weights into strings
+\[
+                           d,pd,\ldots,p^{h-1}d .
+\]
+Count an entry $j=p^a d$ at position $a$, starting at zero, in
+$Q(E^{[a]})_j$. These are exactly the possible arrays of dimensions
+when the groups and base may vary. Over a perfect field the array
+determines $E$ as a graded algebra. A string gives one factor
+$l[x]/x^{p^h}$ with $\deg x=d$.
+\end{theorem}
+\begin{proof}
+The quotient filtration gives a graded Hopf surjection
+\[
+          (\gr_V\bar B)/(V_0^+\gr_V\bar B)\longrightarrow \gr_W H .
+\]
+Both sides have dimension $m/r$, the first by the degree-zero splitting in Theorem~\ref{weights}, the second by faithful flatness onto the special image. Thus this is the connected graded algebra already used there. Its Hilbert series is $P_{f^*}(T)/r$.
+
+The digit bases in Theorem~\ref{weights} give
+\eqref{weightmultiplicity} directly. Smith bases give
+$V'_j=l'\otimes_l V_{\lfloor j/e\rfloor}$ under base change.
+Restriction, spans of powers and cotangent quotients commute with
+field extension.
+
+Pass now to a perfect field. Choose a homogeneous basis of $Q(E)$
+adapted to the successive kernels of
+$x\mapsto x^{p^a}$ into $Q(E^{[a]})$. The maps are semilinear
+surjections. If a basis element first dies at $h$, its lift $x$
+satisfies $x^{p^h}=z^{p^h}$ for some homogeneous $z\in(E^+)^2$,
+by extracting roots of the coefficients in a sum of products.
+Replace $x$ by $x-z$. These lifts generate, and the tensor product
+of the asserted factors has dimension $p^b$ by
+\eqref{weightmultiplicity}, so there are no further relations.
+This is the graded algebra assertion of the Borel theorem
+\cite[Thm.~7.11]{borel} with degrees doubled. In particular the number of strings
+starting at $d$ of length greater than $a$ is
+$\dim Q(E^{[a]})_{p^a d}$.
+
+Conversely take multiplication by $\pi^d$ on
+$\alpha_{p^h}$ over $l[[\pi]]$ for each string.
+The power basis has exponents $0,d,\ldots,(p^h-1)d$ and gives the
+claimed graded kernel. Tensor the examples and adjoin an identity
+of order $r$. For split mixed characteristic use the cyclic
+construction preceding Proposition~\ref{threeweights} on each string,
+with $w_i=p^{i-1}d$. Its associated graded on the special kernel is
+the same truncated polynomial algebra.
+\end{proof}
+
+Thus the number of weights is the sum of these cotangent dimensions. In the commutative mixed-characteristic case, Theorem~\ref{reflection} gives the weighted sum
+\[
+      \Delta(U)-\Delta(Y)
+        =(p-1)\sum_{a\ge0}\sum_{j>0}j\,\dim_l Q(E^{[a]})_j .
+\]
+This refines the degree difference numerically. The cotangent spaces here belong to the successive images of Frobenius on the graded special group. They need not be the invariant differentials of the original integral groups. The polynomial determines all the separate dimensions exactly when
+no two weights have ratio $p$. Otherwise use either two singleton
+strings $c,pc$ or one string of length two. Fixing the integral
+kernel changes the answer (Proposition~\ref{powercontrast}).
+
+\emph{Independent primitives.}
+We shall also use digit monomials in independent primitive elements
+of an arbitrary commutative Hopf algebra over $l$. They are independent
+even if some primitives are decomposable. In a relation of least
+maximum total degree $d\ge2$, apply the reduced coproduct. Both
+tensor factors have degree below $d$. For a highest term $c_I x^I$
+choose $j$ with $I_j>0$. The coefficient of
+$x_j\otimes x^{I-e_j}$ is $I_j c_I\ne0$, a contradiction.
+
+This gives a proof of \eqref{weightmultiplicity} without
+derivations. Put $L=E^{[a]}/(E^{[a+1]})^+E^{[a]}$.
+We have $Q(L)=Q(E^{[a]})$, since the extra relations lie
+in the square of the augmentation ideal. In the associated
+graded for the powers of $L^+$ the degree-one generators
+are primitive and their $p$th powers vanish. Their digit
+monomials therefore form a basis. Lifting back to $L$ preserves
+the original grading if we start with homogeneous generators.
+By faithful flatness, lifts of this basis form a free basis
+of $E^{[a]}$ over $E^{[a+1]}$. Multiplying the resulting
+Hilbert series gives the formula by uniqueness of the weights.
+
+In particular, suppose a finite Hopf algebra $H$ is generated by
+its primitives and has a Hopf filtration with degree-zero part $l$.
+Adapt a basis of the primitives to the filtration. Their digit
+monomials span $H$, since $p$th powers are primitive. The initial
+forms are independent primitives of the associated graded algebra.
+Their digit monomials are therefore independent there as well.
+Thus the filtration is obtained simply by adding the entering
+degrees of the primitive factors.
+
+\emph{Two lines revisited.}
+For the map $(*)$ in the proof of Theorem~\ref{smith}, $H=\kk[w]/w^p$ with $z=-\eta w$. The first linear form $z+\eta w$ vanishes on this kernel. The second, obtained by dividing $Z^p$ by $\lambda^{p-1}$, restricts to $(\bar\eta-\eta)w$. The divided columns in that proof show that $W_j$ is spanned by $w^i$ for $0\le i<p$ with $i(p-1)\le j$. Thus $Q(E)$ is a single line in degree $p-1$ and all later Frobenius images have zero cotangent space. For $b$ such factors the lines give a $b$-dimensional space in the same degree. The choice of individual axes in it is unnecessary.
+
+% compose
+\subsection{Weights under composition}
+Let $X\xrightarrow{f}Y\xrightarrow{g} Z$ be homomorphisms of finite flat groups over $R$, both isomorphisms on the generic fibre. Write $m$ for their common order and $n=v_p(m)$. Pad each increasing weight list on the left with zeros to length $n$, and denote the resulting vector by $d(f)$, $d(g)$ or $d(gf)$. Thus, allowing $F_0=p$,
+\[
+              P_{f^*}(T)=\frac{m}{p^n}\prod_{i=1}^n F_{d_i(f)}(T).
+\]
+This formula still determines the padded list, since the constant term counts the zeros.
+
+\begin{theorem}\label{weightcomposition}
+Each of the vectors
+\[
+                d(gf)-d(f),\qquad d(gf)-d(g)
+\]
+is a convex combination of permutations of $d(g)$ and $d(f)$, respectively. In particular each weight increases weakly on composition, and for $1\le k\le n$
+\begin{equation}\label{compositionbound}
+     \sum_{i=n-k+1}^n d_i(gf)\le
+     \sum_{i=n-k+1}^n d_i(f)+\sum_{i=n-k+1}^n d_i(g),
+\end{equation}
+with equality for $k=n$.
+\end{theorem}
+
+These are the Lidskii inequalities on the $n$ weights. For the matrix problem see Fulton \cite[Thm.~7]{fultonhorn}. Applying matrix inequalities directly to pullback would give inequalities on the $m$ digit sums. We pass from one list to the other by varying an intermediate order.
+
+\begin{proof}
+Identify the coordinate rings with Hopf orders $A\subset B\subset C$ in the same generic algebra, in the order $Z,Y,X$. Choose a basis $e_i$ of $B$ with $\pi^{a_i}e_i$ a basis of $A$. For rational $0\le t\le1$ let $B_t$ have basis $\pi^{ta_i} e_i$ after adjoining a suitable root of $\pi$, and keep $v(\pi)=1$. We suppress extension of scalars. Then
+\[
+                   A\subset B_t\subset B\subset C.
+\]
+The underlying interpolation is linear in the coordinates given by a common orthogonal basis \cite[Prop.~1.14 and Lemma~1.15]{norms}. Each $B_t$ is a Hopf order. In the indicated bases the valuation of every nonzero structure coefficient for multiplication, comultiplication, unit, counit and antipode is affine in $t$. It is nonnegative at both endpoints, hence throughout.
+
+\emph{The slopes of the Smith exponents.}
+The matrix for $B_t\subset C$ is $U\operatorname{diag}(\pi^{ta_i})$ for a fixed invertible matrix $U$ over the fraction field. Its ordered Smith exponents are continuous piecewise affine functions of $t$. Indeed the sum of the first $k$ is the minimum of the valuations of the nonzero $k$-rowed minors, each affine. On each of finitely many open intervals the slopes of the exponents, with multiplicities, are exactly the $a_i$.
+
+To see the last assertion, pivot at an entry of least valuation. After subdivision we may take the same pivot throughout an interval, since all comparisons are affine. Clearing its row and column uses integral operations. If the pivot is in row $i$ and column $j$, the remaining entries are
+\[
+      (U_{uv}-U_{uj}U_{iv}/U_{ij})\pi^{ta_v}
+                  \qquad (u\ne i,\ v\ne j).
+\]
+Thus one records slope $a_j$ and continues with the remaining column exponents. The successive pivots are in Smith order since each divides all remaining entries.
+
+\emph{The slopes of the weights.}
+For rational $t$ the factorization theorem applies to $B_t\subset C$, with degrees divided by the ramification index. On any one open interval above, each padded weight is one of the $m$ affine exponents, including zero. On an infinite set of rational parameters we may take the same $n$ indices in the same order, with repetition allowed, and the same matching of their digit sums, repeated $m/p^n$ times, to all $m$ exponents. Each matched equality is affine, hence holds on the whole closed interval. The chosen functions remain nonnegative there because they are Smith exponents. They stay ordered since two ordered Smith exponents can change their relative order only by agreeing throughout the open interval. Uniqueness of the padded weights identifies these functions at every rational parameter, including the endpoints. They therefore give a continuous piecewise affine path of ordered weights.
+
+Take slopes in the matched equalities. Each chosen slope is nonnegative, and their digit sums, repeated $m/p^n$ times, give the $a_i$. By uniqueness again the $n$ slopes are a permutation of $d(g)$. The path runs from $d(f)$ to $d(gf)$. Adding its increments, with the interval lengths as coefficients, proves the first assertion.
+
+For the second assertion take a basis $e_i$ of $C$ with $\pi^{a_i}e_i$ a basis of $B$, and vary the upper order from $B$ to $C$ using $\pi^{(1-t)a_i}e_i$. The matrix of the inclusion from $A$ now has its rows multiplied by $\pi^{ta_i}$. Apply the same argument to the transpose. Finally, the sum of any $k$ entries of a permutation is at most the sum of its $k$ largest entries, giving \eqref{compositionbound}.
+\end{proof}
+
+% matrices
+\subsubsection{Realizing matrix triples}
+For $n\ge1$, every triple of lists of Smith exponents of two nonsingular integral $n\times n$ matrices and their product occurs as
+\[
+                      d(f),\quad d(g),\quad d(gf)
+\]
+over a sufficiently ramified mixed-characteristic base, already for commutative groups of order $p^n$ killed by $p$ with split generic fibre. By Fulton's Theorem~7 \cite{fultonhorn} these matrix triples are precisely the integral nonnegative solutions of the Horn inequalities with the sum equality, and are independent of the discrete valuation ring. Theorem~\ref{commhorn} proves that these inequalities are necessary for the weight lists of arbitrary generic isomorphisms.
+
+\begin{proof}[Construction]
+For matrices $M,M'$ take $L_0=R^n$, $L_1=M R^n$ and $L_2=MM' R^n$. Take $N$ equal to the largest exponent of the composite, so $\pi^N R^n\subset L_2$. We may choose $R$ in advance, for instance by adjoining a root of $p$ to $\Z_p$, with
+\[
+           (p-1)s>N,\qquad v(p)>2(p-1)(s+N)
+\]
+for an integer $s$. On the constant group $\F_p^n$ put $x_i(a)=[a_i]$. For each lattice $L$ transpose its basis vectors to form the rows of $U$, set $y=\pi^s Ux$ and put $A_L=R[y_1,\ldots,y_n]$. This order is independent of the basis.
+
+Each $x_i$ is a linear combination of the $y_j$ with coefficients of valuation at least $-s-N$. In $y_i^p$ the pure terms are linear in the $x_j$ since $x_j^p=x_j$, with coefficients divisible by $\pi^{ps}$. The mixed terms have coefficients divisible by $p\pi^{ps}$. Substitution therefore gives $y_i^p\in\pi A_L$. The digit monomials in the $y_i$ span by Nakayama's lemma and form a basis by the generic rank. The coproduct of $x_i$ is linear plus $p$ times an integral polynomial of degree at most $p-1$ in each of the two variables, by interpolation on the Teichm\"uller grid. The second bound makes the coproduct of $y_i$ integral after substitution. Negation is linear, including at $p=2$ where it is the identity. Thus $A_L$ is a Hopf order. For any two of the lattices choose Smith bases for their inclusion. The corresponding monomial bases give exactly the digit sums of its exponents, as required.
+\end{proof}
+
+Consequently Theorem~\ref{weightcomposition} is sharp for $n\le2$. For $n=1$ the weights add. For $n=2$ write the two lists as $(a,a+u)$ and $(b,b+v)$. The possible composite lists are exactly
+\[
+                (a+b+w,\ a+b+u+v-w),\qquad
+                   0\le w\le\min(u,v),\quad w\in\Z .
+\]
+The bounds follow by looking at the first coordinate in both convex combinations. Conversely the matrices
+\[
+   \pi^a\begin{pmatrix}1&0\\0&\pi^u\end{pmatrix},\qquad
+   \pi^b\begin{pmatrix}\pi^w&\pi^v\\1&0\end{pmatrix}
+\]
+have the required lists, including that of their product. An extra identity factor of order prime to $p$ permits any common order $m$ with $v_p(m)=n$.
+
+% intermediate
+\subsection{Uniqueness of the intermediate order}
+The interpolation in the preceding proof has a converse. It also realizes the graded algebra of Theorem~\ref{gradedweights} on a special fibre.
+
+\begin{proposition}\label{intermediate}
+For any generic isomorphism of finite flat groups (commutativity is unnecessary), prescribe nondecreasing padded lists for the arrows in a factorization by generic isomorphisms. If their coordinatewise sum is the list of the composite, the factorization is unique up to unique isomorphism whenever it exists.
+
+Let $A\subset B$ be the inclusion in the proof of Theorem~\ref{weights}, with $\pi^{a_i}e_i$ and $e_i$ Smith bases. Fix a rational $0<t<1$, and extend the ring as above. Among intermediate orders $A\subset L\subset B$ there is exactly one for which the weights of the two inclusions, in this order, are $1-t$ and $t$ times the original weights. It is
+\[
+                         L=\sum_i R'\pi^{t a_i}e_i .
+\]
+Its special fibre has coordinate algebra $\gr_V\bar B$ after residue extension. The kernel on special fibres of $\Spec L\to\Spec A$ has coordinate algebra $E$.
+\end{proposition}
+\begin{proof}
+Consider two candidate intermediate orders with prescribed lists $a,b$ and total $c=a+b$. Interpolate between the candidates in common Smith coordinates, even if they are incomparable. The Hopf operations and both inclusions stay integral since their coefficient valuations are affine. For either inclusion each initial sum of the full Smith exponents is concave by minors, hence at least its common endpoint value.
+
+Consequently neither increasing weight list can decrease lexicographically. Indeed sorted digit sums reflect lexicographic order. Cancel the common initial weights. The first unequal weights give the first unequal coefficients, with extra copies at the smaller degree on the smaller side. For a zero weight compare constant terms. Restoring common factors preserves this first difference.
+
+Yet the sum of the two moving lists is lexicographically at most $c$, since Theorem~\ref{weightcomposition} bounds each of its initial sums by the corresponding sum for $c$. Thus both lists are constant. By the pivot calculation their full exponents can have only zero slopes, so the relative exponents between the candidates vanish. The same argument works for ordinary lattices without the digit step. For more arrows every partial composite has the prescribed sum, since the partial-sum inequalities must be equalities throughout. Apply two-step uniqueness to each cut. Any isomorphism of factorizations is fixed generically, hence unique.
+
+The displayed proportional choice exists by interpolation.
+For $\bar x\in V_j$ choose a lift $x$ with $\pi^jx\in A$. The map on degree $j$ sends its class to the reduction of $\pi^{tj}x$ in $L$. In Smith coordinates lower exponents disappear by the factor $\pi^{t(j-a_i)}$, and higher ones by divisibility by $\pi^{(1-t)(a_i-j)}$. Exactly the coordinates with $a_i=j$ survive. This identifies the two special algebras, including their Hopf operations, since precisely the terms of equal total degree survive. The special image on functions from $A$ is the degree-zero part. Killing its augmentation ideal gives $E$.
+\end{proof}
+
+One can recover the grading itself from a single such factorization with its scalar action. Take $t=1/e$ with $e>\max_i a_i$ prime to $p$ and $e>1$. After adjoining the $e$th roots of unity by an unramified extension, write $\varpi^e=\pi$. The automorphism $\varpi\mapsto\zeta\varpi$ for $\zeta$ a primitive $e$th root acts on the reduced basis $\varpi^{a_i}e_i$ by $\bar\zeta^{\,a_i}$. These characters distinguish all degrees. Thus one recovers the separate spaces in \eqref{weightmultiplicity} by taking powers and cotangent spaces in this kernel with its action. Proposition~\ref{powercontrast} explains why knowing just the two lists of scaled weights would be insufficient.
+
+% contactlaw
+\subsection{Composition when the generic rank changes}
+For any homomorphism write
+\[
+            S(f)=\sum_i d_i(f)
+               =\frac{2\,\len_R\bigl((\cok f^*)_{\rm tors}\bigr)}{(p-1)\rk_R f^*}.
+\]
+This normalization is unchanged by adjoining an identity factor. On generic isomorphisms $S$ is additive. It is essentially the only additive quantity one can extract from the list alone. Indeed, fix $p,m$ with $p\mid m$ and allow the base to vary. Any real function of the padded list additive under every such composition takes on $d$ its value on $(0,\ldots,0,1)$ times $\sum d_i$. In the cyclic products of \S\ref{Mb:boundary} one can increase the exponents one unit at a time, on any one coordinate, using enough ramification. Each arrow then has that same unit list. Additivity on the identity gives value zero.
+
+Without the generic isomorphism hypothesis, two arrows whose weights vanish can have a composite with \emph{any} list. Write an arbitrary homomorphism as its graph inclusion followed by projection. Both arrows have split pullbacks. The correction term is the index for a subgroup product in the intermediate group.
+
+\begin{theorem}\label{contactlaw}
+Let $X\xrightarrow{f} Y\xrightarrow{g} Z$ be homomorphisms of finite flat groups. Write $U,V\subset Y$ for the flat closures of the generic image of $f$ and the generic kernel of $g$. Set $W$ equal to the flat closure of the generic intersection, and let $T$ be the flat closure of the image of $U$ in $Y/V$ on the generic fibre. Write
+\[
+          f_0:X_0\longrightarrow U,\qquad
+          g_0:Y/V\longrightarrow Z_0
+\]
+for the generic isomorphisms obtained as in Theorem~\ref{weights}. Let $W'$ and $T'$ be the flat closures corresponding to $W$ in $X_0$ and $T$ in $Z_0$. For noncommutative groups use $(u,v)\mapsto uv$ for the sum, a homomorphism for the law identifying $(u,v)$ with $(uv,u)$ in $Y\times U$. For possibly nonnormal $T,T'$ use quotients by right translation and define $S$ there by the same normalized index. Then
+\begin{equation}\label{accounting}
+ S(gf)+S(W'\to W)+S((Y/V)/T\to Z_0/T')
+              = S(f)+S(g)+S(U\times V\xrightarrow{+}Y).
+\end{equation}
+In particular, $S(gf)$ attains the upper bound on the right exactly when both displayed maps on the left after $gf$ are isomorphisms.
+\end{theorem}
+\begin{proof}
+Base change along a finite locally free map of constant rank $h$ between finite schemes repeats the Smith list $h$ times, since the module over the semilocal base is free. Thus it preserves the weights. In particular multiplication $U\times V\to Y$ has exactly the weights of $U\to Y/V$ since it is the pullback along $Y\to Y/V$ via $(u,v)\mapsto(u,uv)$.
+
+In a map of extensions by vertical generic isomorphisms, the middle arrow factors into two arrows with the weights of the subgroup and quotient arrows respectively, padded by zeros. Indeed pull the lower extension back to the upper quotient. The second step is a base change. The first is a map of torsors over the upper quotient. Pulling back along the source torsor trivializes both by its diagonal section and its image, giving the subgroup arrow after base change. Hence all composition inequalities apply to these two lists and the middle $S$ is their sum.
+
+Discarding initial quotients and final closed immersions leaves
+\[
+     X_0/W'\ \longrightarrow\ U/W\ \longrightarrow\ T
+                                      \ \longrightarrow\ T'.
+\]
+Here $W$ and $W'$ are normal by generic normality and flat closure. For $g_0$ the same torsor proof gives additivity even without normality. The coset schemes are finite flat by the translation quotient theorem \cite{quotient}, and the normalized index adds by determinants, without a weight assertion on cosets. Apply it also to $f_0$, and add the three contributions. A generically invertible arrow has $S=0$ precisely when it is an isomorphism.
+\end{proof}
+
+Thus the weight bound of Theorem~\ref{weightcomposition} applies to the three arrows of the displayed factorization. In the middle one may use the weights of subgroup addition. If $U\cap V$ is flat, this middle contribution vanishes by Theorem~\ref{weights}. Conversely its vanishing forces flatness, since the kernel of addition is the intersection embedded by $w\mapsto(w,w^{-1})$ and the special and generic orders then agree.
+
+% fixedkernel13
+\subsection{Prescribing the special kernel and its filtration}\label{sec:fixedkernel13}
+
+For commutative groups the Smith flag on the kernel determines the flag on the ambient group. Here we fix the \emph{special} subgroup scheme. The module of functions on the whole integral kernel, considered in \S\ref{Mb:boundary} and thereafter, is different data.
+
+Let $G$ be a finite commutative group scheme over $l$, and $K\subseteq G$. A Hopf filtration $F$ below is increasing, starts with $F_{-1}=0$, contains $1$ in $F_0$ and exhausts the algebra. Products add filtration indices. The antipode preserves every step, and $\Delta F_i\subseteq\sum_{a+b=i}F_a\otimes F_b$.
+
+\begin{theorem}\label{flaglift13}
+The subgroup $K$ occurs as the special kernel of a generic isomorphism from a model with special fibre $G$ if and only if its Cartier dual $K^D$ is connected. Restriction gives a bijection
+\[
+ \begin{array}{c}
+ \text{Hopf filtrations on }\OO(G)\\
+ F_0=\OO(G/K)
+ \end{array}
+ \ \longleftrightarrow\
+ \begin{array}{c}
+ \text{Hopf filtrations on }\OO(K)\\
+ W_0=l .
+ \end{array}
+\]
+Every such filtration on $\OO(G)$ is a Smith filtration. For any finite family of pairs $(K,W)$ we can use the \emph{same} source, the constant lift of $G$ to $l[[\pi]]$.
+\end{theorem}
+\begin{proof}
+Dualize the vector spaces. Put $C=\OO(K^D)\subseteq A=\OO(G^D)$. A filtration on $\OO(K)$ as above gives decreasing ideals
+\[
+                   S^j C=W_{j-1}^\perp,\qquad j\ge0.
+\]
+Indeed products and coproducts exchange roles under duality, with the tensor filtration dualized by the same rule. Thus $S^i S^j\subseteq S^{i+j}$ and $\Delta S^j\subseteq \sum_{a+b=j} S^a\otimes S^b$. In particular $S^1 C=C^+$ is nilpotent. This is precisely connectedness of $K^D$. Conversely the powers of $C^+$ form such a filtration whenever it is nilpotent.
+
+Extend the ideals by $S^j A=A S^j C$. The coproduct condition on $C$ gives the one on $A$, and products and antipodes are immediate. The algebra $A$ is faithfully flat and free of rank $|G/K|$ over $C$. Thus $S^j A\cap C=S^j C$. Dualizing gives the required extension with $F_0=(A C^+)^\perp=\OO(G/K)$.
+
+Any extension must contain the indicated extended ideals on the dual side. Their dimensions are forced. Indeed the proof of Theorem~\ref{gradedweights} uses only the Hopf filtration to show that restriction to the kernel divides each graded dimension by $|G/K|$. This proves uniqueness.
+
+Finally take the submodule
+\[
+                 \sum_{j\ge0}\pi^j l[[\pi]] F_j
+               \ \subseteq\ l[[\pi]]\otimes_l\OO(G).
+\]
+The filtration rules make it a Hopf order. In a basis adapted to $F$, each vector has exponent the first index at which it occurs. Hence the Smith filtration is exactly $F$. Only the target order depends on the prescribed pair.
+\end{proof}
+
+\begin{corollary}\label{flagmin13}
+Suppose $K\ne0$ and $C=\OO(K^D)$ is local. Write $C_r$ for the $l$-span of the $p^r$th powers in $C$ and $h_r=\log_p\dim_l C_r$. With least positive weight $c$ the positive list satisfies
+\[
+                     \#\{i:d_i\ge cp^r\}\ \ge\ h_r
+                     \qquad(r\ge0).
+\]
+There is a componentwise least list. It has $h_r-h_{r+1}$ entries equal to $cp^r$ for each $r$.
+
+More precisely, the list can be partitioned into strings of positive integers
+\[
+          d_{i,0},\ldots,d_{i,e_i-1},\qquad d_{i,r+1}\ge p d_{i,r},
+          \qquad \#\{i:e_i>r\}=h_r-h_{r+1}.
+\]
+This condition is sufficient whenever $C$ is a tensor product of Hopf algebras each monogenic as an augmented algebra.
+\end{corollary}
+\begin{proof}
+Use the decreasing filtration $S$ of Theorem~\ref{flaglift13}. The weights are exactly the filtration degrees on the spaces $Q(C_r)$, using intersection with $C_r$ followed by quotient. To see this, filter
+\[
+                    L_r=C_r/C_{r+1}^+C_r .
+\]
+The natural map from $\gr C_r/(\gr C_{r+1})^+\gr C_r$ onto $\gr L_r$ is an isomorphism by faithful flatness and equality of dimensions. Thus the series for $\gr C$ is the product of the series for $\gr L_r$ by graded freeness. Graded duality preserves the series. Now $Q(L_r)=Q(C_r)$, and $Q(\gr L_r)\to\gr Q(L_r)$ is an isomorphism. Indeed initial products map to zero, and both dimensions are $h_r-h_{r+1}$ by the digit basis argument of Theorem~\ref{gradedweights} since both algebras have zero $p$th powers in augmentation. This proves the assertion, including the occurrence of the weights of each $\gr C_r$ as a sublist.
+
+Frobenius takes degree at least $d$ on $Q(C_r)$ to degree at least $pd$ on $Q(C_{r+1})$. Its images span even over an imperfect field. In adapted bases a nonzero maximal minor matches every next basis vector to a distinct predecessor by a nonzero entry. These matchings give the strings. In particular at least $h_r$ weights reach $cp^r$. The powers $S^j C=(C^+)^{\lceil j/c\rceil}$ attain the bound. Indeed the $p^r$th powers of augmentation elements span $C_r^+$, so all degrees on $Q(C_r)$ are at least $cp^r$. To see equality lift bases of $Q(C_r)$ to $C_r^+$. Their digit products form a basis by the same successive freeness argument. Assign degree $p^r$ to each lift. A product in $(C^+)^j$ expands first in the level-zero lifts with total degree at least $j$, then into digits by replacing $p$th powers by polynomials without constant term in the next level. This never lowers degree and terminates since eventually $C_r=l$.
+
+For sufficiency use the following one-string calculation on each factor and tensor the filtered algebras. The factor lengths have the required multiset since $\dim Q(C_r)$ counts the factors still nontrivial after $r$ powers.
+\end{proof}
+
+\begin{corollary}\label{monogenic13}
+If $e\ge1$ and $C=l[t]/(t^{p^e})$ as an augmented algebra, the possible lists for this special kernel are precisely
+\[
+                    d_1>0,\qquad d_{i+1}\ge p d_i
+                    \quad(1\le i<e).
+\]
+\end{corollary}
+\begin{proof}
+Necessity follows from the matching, since $h_r=(e-r)_+$. In fact the filtration is forced. Each step is an ideal, hence a power of $(t)$, so the last depths of $t^j$ are strictly increasing by multiplication and determined by the Hilbert series. They are the digit sums with weights $d_i$, in numerical order of $j$ since each weight exceeds the largest sum on earlier digits.
+
+Conversely use those depths. Carrying does not lower degree, so the filtration is multiplicative. In $\Delta(t^{p^i})$ the two pure terms have weight $d_{i+1}$ and every mixed term has at least this weight, by taking the $p^i$th power of the coproduct of $t$. Multiply according to the digits. The antipode preserves the ideals, so Theorem~\ref{flaglift13} applies.
+\end{proof}

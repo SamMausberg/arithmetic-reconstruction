@@ -1,0 +1,34 @@
+The three lines in the introduction show why a reader may need
+an extra cell. They also rule out a single linear choice of
+coordinates. Once each line is allowed to vary between two
+subspaces, the two questions have different answers.
+
+Consider triples of bounds for which a linear choice is possible.
+How much can we learn by asking whether a basis suffices?
+Take the examples $B_2$ and $B_3$ in dimensions five and eight
+from \S\ref{sec:profiles24}. Both need one coordinate more than
+the dimension. Adding the same four-dimensional triple $F_1$ to
+each separates them.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Signed counts $\lambda_h$}&\\
+\cmidrule(lr){2-4}
+Triple & $h=1$ & $h=2$ & $h\ge3$ & Extra coordinates\\
+\midrule
+$B_2$ & 0&1&1&1\\
+$B_3$ & 0&0&1&1\\
+$F_1$ & 0&0&$-1$&0\\
+\addlinespace[2pt]
+$B_2\oplus F_1$ & 0&1&0&1\\
+$B_3\oplus F_1$ & 0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three columns of numbers add under direct sum. The last
+is their maximum. In general the counts are eventually constant,
+and the same two rules hold. Theorem~\ref{recover24} shows that
+the answers to the basis question after all possible additions
+determine every count. Theorem~\ref{questions24} gives the number
+of tests needed.
+\par

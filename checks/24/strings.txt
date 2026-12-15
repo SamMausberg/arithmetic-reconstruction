@@ -1,0 +1,3 @@
+p=2, b<=7: 3556 weight lists, 6962 refinements
+p=3, b<=6: 3987 weight lists, 5754 refinements
+p=5, b<=6: 4205 weight lists, 7699 refinements

@@ -1,0 +1,793 @@
+\newcommand{\opalg}{\mathcal A}
+\newcommand{\inter}{\mathcal I}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gap}{\varepsilon}
+\newcommand{\Span}{\operatorname{span}}
+
+\noindent
+At receiver one the signals from transmitters two and three
+should occupy nearly the same space. At receiver four they
+should again occupy nearly the same space, this time after
+different changes of scale. How many times can this happen?
+There is an easy way to have exact agreement everywhere.
+Use the same coordinate subspace for all signals. Then the
+desired signal is lost too.
+
+We use the channel model of Li and \"Ozg\"ur \cite[\S II]{ia:lo}.
+There are $K$ transmitters and $K$ receivers. Over $L$ blocks of
+length $T$ put $n=LT$ and
+\begin{equation}\label{ia:channel}
+ H_{ij}=\diag(h_{ij1},\ldots,h_{ijL})\otimes I_T,\qquad
+              1\le i,j\le K.
+\end{equation}
+The real coefficients are general. Equivalently the conclusions
+hold with probability one under any joint law having a density.
+Transmitter $j$ uses a subspace $V_j$ of $\R^n$, of dimension $d_j$.
+At receiver $i$ we require
+\begin{equation}\label{ia:decode}
+         H_{ii}V_i\cap I_i=0,\qquad
+                          I_i=\sum_{j\ne i}H_{ij}V_j .
+\end{equation}
+The spaces may depend on all the coefficients. We allow
+different $d_i$, and also give the result for the common dimension
+used in \cite{ia:lo}. The number of
+degrees of freedom per user, averaged over the users, is
+$\sum_i d_i/(Kn)$. Write
+\[
+                 \gap=1-\frac2{Kn}\sum_i d_i .
+\]
+It is nonnegative since $d_i+d_j\le n$ for distinct $i,j$.
+
+\begin{theorem}
+For $K\ge3$ put $g=K^2-3K+1$. There are absolute constants
+$c,C>0$ such that for all $L,T\ge1$
+\begin{equation}\label{ia:opening}
+     c L^{-1/g}
+          \ \le\ \min\gap\ \le\
+          \min_{d_1=\cdots=d_K}\gap\ \le\ C L^{-1/g}.
+\end{equation}
+In particular, for fixed $K$ the gap has order $L^{-1/g}$,
+even with unequal dimensions.
+\end{theorem}
+
+The integer $g$ counts the interference edges left after removing
+a spanning tree on the $K$ transmitters and $K$ receivers.
+One may take $c=1/(12\mathrm e+3)$ and $C=8\mathrm e$.
+In particular, for any sufficiently small fixed gap, the diversity
+needed grows exponentially in $K^2$. Repeating a realization for
+an arbitrarily long block does not remove this requirement.
+
+Cadambe and Jafar \cite[Appendix~I]{ia:cj} used products of $g$
+diagonal matrices to approach half a dimension. Choi, Jafar and
+Chung \cite[\S IV, (8)--(12)]{ia:choi} used all monomials of a
+given bounded total degree. We use this latter construction for
+the upper bound. Li and \"Ozg\"ur \cite[\S\S I and III]{ia:lo}
+asked whether an exponential diversity requirement is inherent in
+vector space interference alignment. Their Theorems~1--3 for
+$K\ge4$ give lower bounds on $\gap$ of orders $L^{-1/2}$ and
+$\min(L^{-1/4},2^{(K-2)(K-3)/4}L^{-1/2})$. Already for four users
+the exponent in the construction is $1/5$. We obtain the same
+exponent in the converse. For three users the exponent one was
+known. All assertions here concern the vector space problem
+\eqref{ia:decode}.
+
+\section{Interference cycles and the exponent for a fixed number of users}\label{ia:five}
+
+We first prove the lower bound with constants allowed to depend
+on $K$. This will explain the exponent.
+
+Make a bipartite graph with one vertex for each transmitter
+and each receiver. Insert the interference edges $j\to i$,
+$i\ne j$. It is connected. We may change coordinates independently
+at the vertices by invertible matrices constant and scalar on each
+block. Starting at a root, make the channel on every edge of a
+spanning tree the identity. This replaces $H_{ij}$ by
+$P_i H_{ij} Q_j^{-1}$, $V_j$ by $Q_j V_j$ and $I_i$ by $P_i I_i$,
+without affecting decoding.
+
+There remain $K(K-1)-(2K-1)=g$ interference matrices
+$A_1,\ldots,A_g$. Write $D_i$ for the new desired matrices.
+All their block scalars are still general together. Indeed, for
+fixed nonzero tree coefficients the remaining scalars have only
+been multiplied by nonzero constants. For $K=4$ we may take
+\begin{equation}\label{ia:four}
+                  \begin{pmatrix}
+                      D_1&I&I&I\\
+                      A_1&D_2&I&A_2\\
+                      I&I&D_3&A_3\\
+                      A_4&I&A_5&D_4
+                   \end{pmatrix}.
+\end{equation}
+
+Let $\opalg$ be the $L$-dimensional algebra of matrices scalar on
+each block. Put $W=\Span(I,A_1,\ldots,A_g)$. Products of spaces
+of operators mean the span of all products, and $WX$ is the span
+of the images of $X$. We have
+\begin{equation}\label{ia:span}
+                 W^a=\opalg\qquad
+                   \text{if }\binom{a+g}g\ge L .
+\end{equation}
+Indeed the block scalars of the monomials are their evaluations
+on $L$ general points of $\R^g$. Fix any $L$ distinct monomials
+among those of degree at most the first such $a$. They give a
+nonsingular evaluation matrix. In expanding its determinant,
+different permutations give different monomials in the coordinates
+of the points.
+
+By \eqref{ia:decode} the two spaces on a tree edge are nested.
+If $\gap$ is small all their dimensions are close to $n/2$.
+More precisely put $\delta_i=1/2-d_i/n$. At most one is negative,
+and in that case all the others are at least its absolute value.
+Thus
+\begin{equation}\label{ia:sum}
+              \sum_i|\delta_i|\le 3\sum_i\delta_i
+                                      =3K\gap/2.
+\end{equation}
+The difference of dimensions on an edge $j\to i$ is at most
+$n(\delta_i+\delta_j)$. Starting with any vertex and adding adjacent
+vertices, each step can decrease the dimension of the intersection,
+or increase that of the sum, by at most this difference. If $V$ is
+the intersection of all $2K$ spaces and $S$ their sum, then
+\[
+     \dim V\ge n/2-O_K(\gap n),\qquad
+     \dim S\le n/2+O_K(\gap n),\qquad
+     WV\subseteq S,\qquad V\cap D_1 V=0 .
+\]
+The last two assertions follow by using the interference edges
+and the desired edge respectively.
+
+It would be tempting to use $\dim WV/\dim V$ repeatedly to
+bound the dimensions of $W^aV$. The ratio might increase after
+the first step. We can, however, replace $V$ by a smaller space.
+We include the linear form of the argument of Petridis
+\cite[Proposition~2.1]{ia:petridis}. See Lecouvey
+\cite[Proposition~3.1 and Theorem~4.2]{ia:lecou} for the algebra
+version.
+
+\begin{lemma}\label{ia:growth}
+Let $W$ be a space of commuting operators and $V\ne0$ a subspace
+of a finite-dimensional vector space. Choose $0\ne X\subseteq V$
+minimizing $\alpha=\dim WX/\dim X$. Then for all $a\ge1$,
+\[
+                         \dim W^aX\le\alpha^a\dim X .
+\]
+\end{lemma}
+\begin{proof}
+Form a sum of images $BX$, one at a time, with each $B$ commuting
+with $W$. If the previous sum is $Y$ put $Z=X\cap B^{-1}Y$.
+Adding $BX$ increases its dimension by $\dim X-\dim Z$.
+Adding $BWX$ to $WY$ increases dimension by at most
+$\dim WX-\dim WZ$, since $BWZ\subseteq WY$. This last difference
+is at most $\alpha(\dim X-\dim Z)$ by minimality.
+Sum over products $B$ of $a-1$ generators and use induction.
+\end{proof}
+
+Now $D_1$ and the identity both belong to $W^a$ in
+\eqref{ia:span}. For every $X\subseteq V$ we have the direct sum
+\[
+                          X\oplus D_1X\subseteq W^aX.
+\]
+Thus the minimizing ratio obeys
+$2\le\alpha^a\le(1+O_K(\gap))^a$ for sufficiently small $\gap$.
+Take $a=\lceil g L^{1/g}\rceil$. This proves
+$\gap\gg_K L^{-1/g}$, uniformly in $T$.
+
+% diagonals23
+\section{Distance to a direct sum of subspaces in the blocks}\label{ia:distance}
+
+Let $H=H_1\oplus\cdots\oplus H_L$ be an orthogonal direct sum of
+finite-dimensional complex spaces. Call $U$ \emph{split} if
+$U=\bigoplus_\ell (U\cap H_\ell)$. The $H_\ell$ need not have the
+same dimension. Write
+\[
+  \dist(V,U)=\dim(V+U)-\dim(V\cap U),\qquad
+  b(V)=\min_{U\ {\rm split}}\dist(V,U).
+\]
+An operator $A$ acting on each $H_\ell$ by a scalar will be called
+a block scalar. Put $k_A(V)=\dim(V+AV)-\dim V$. For invertible
+$A$ this is half the distance from $V$ to $AV$.
+
+\begin{theorem}\label{ia:expand}
+For $g\ge1$ general block scalars $A_1,\ldots,A_g$, simultaneously
+for all $V\subseteq H$,
+\begin{equation}\label{ia:cutbound}
+      \frac1g\sum_{i=1}^g k_{A_i}(V)
+           \ \ge\ \frac{b(V)}{2\mathrm e L^{1/g}}.
+\end{equation}
+If $V\cap DV=0$ for some invertible block scalar $D$, then
+$b(V)=\dim V$.
+\end{theorem}
+
+Here general means outside a proper algebraic set of tuples of
+scalars. The inequality applies also to real subspaces for general
+real scalars. In the last assertion both $V\cap U$ and $D(V\cap U)$
+lie in $U$ and they have zero intersection. Thus $2\dim(V\cap U)
+\le\dim U$, which gives the assertion by taking $U=0$.
+
+\subsection{An optimization over the projection kernels}
+
+Over any field put
+$h=\dim V$, let $Q_i$ be the block projections and
+$K_i=\ker(Q_i|_V)$. Then
+\begin{equation}\label{ia:opt}
+ h-b(V)=\max_{X\subseteq V}\left(2\dim X-\sum_i\dim Q_iX\right).
+\end{equation}
+In fact the maximizers and the nearest split spaces correspond by
+$X\mapsto\bigoplus_i Q_iX$ and $U\mapsto V\cap U$.
+Either composite improves the objective strictly unless it fixes its
+argument. Indeed these two operations respectively give a split
+space with intersection at least $X$, and a space whose projections
+lie in the blocks of $U$. This proves the formula and the bijection.
+The objective is $2\dim X-f(X)$ for the kernels $K_i$. Thus
+Theorem~\ref{passes} gives the largest maximizer $H_2$, just as
+$H_3$ gave the pencil rank in \eqref{oneW}. The argument works
+with composition length for a direct sum of finite length modules.
+For real data the largest minimizing space is fixed by conjugation
+(Lemma~\ref{largest:fixed}).
+
+For three blocks the maximum is the dimension of the relations
+among the $K_i$. Indeed the expression is
+$\sum_i\dim(X\cap K_i)-\dim X$, maximized at $X=\sum_i K_i$.
+If the kernels meet pairwise in zero it is $\dim D(K)$.
+By \eqref{inc19} the saving $h-b(V)$ is then the unit cost of
+repairing the triple of kernels. Over a finite field it is also
+the storage excess per input in Proposition~\ref{storage19}. To see why projection ranks miss it, embed
+$k^3$ in $\bigoplus_{i=1}^3 k^3/K_i$ by the three quotients.
+Use the three coordinate lines as kernels, then replace the last
+line by $\langle e_1+e_2\rangle$. Each single projection has rank
+two and each pair rank three in both examples. The distance falls
+from three to two.
+
+\subsection{Balancing the diagonal blocks of an orthogonal projection}
+
+First suppose that
+\begin{equation}\label{ia:half}
+                2\dim(V\cap U)\le \dim U
+                         \quad\text{for every split }U .
+\end{equation}
+Let $h=\dim V$. Orthogonal projection onto $V$ need not have norm
+at most $1/2$ on compression to each block. Even a line in two
+coordinates can be arbitrarily close to a coordinate axis.
+
+\begin{lemma}\label{ia:balance}
+Under \eqref{ia:half}, for every $\eta>0$ there is an invertible
+block diagonal $G$ such that the orthogonal projection $P$ onto $GV$
+has diagonal blocks $P_{\ell\ell}\le(1/2+\eta)I$.
+\end{lemma}
+
+\begin{proof}
+Take a basis matrix $F$ of $V$. On the invertible block diagonal
+contractions $G$ the function
+\begin{equation}\label{ia:potential}
+               \log\det(F^*G^*GF)-\log|\det G|
+\end{equation}
+is bounded below. To see this choose an orthonormal eigenbasis of
+$G^*G$ consisting of vectors in the individual blocks, in order of
+increasing eigenvalues $0<\lambda_1\le\cdots\le\lambda_{\dim H}\le1$.
+Write $F$ in this basis. Choose independent rows greedily starting
+at the end and let $J$ be the set of chosen indices. Then
+\[
+        |J\cap[1,j]|=\dim(V\cap\langle e_1,\ldots,e_j\rangle)
+                              \le j/2.
+\]
+Thus $\prod_{i\in J}\lambda_i\ge(\prod_i\lambda_i)^{1/2}$, by summing
+successive differences of the logarithms. Among all $h$-sets
+satisfying these inequalities on the counts, the largest absolute
+minor of $F$ is bounded away from zero independently of the chosen
+basis. Indeed it is a positive continuous function on the compact
+set of ordered orthonormal bases whose vectors each belong to a
+block. Now use Cauchy--Binet in the first determinant of
+\eqref{ia:potential}.
+
+If a unit vector $v$ in a block has $v^*Pv=p>1/2+\eta$, multiply
+$G$ on the left by $I-(1-e^{-s/2})vv^*$, $s>0$. By the determinant
+lemma the change in \eqref{ia:potential} is
+\[
+           \log(1-(1-e^{-s})p)+s/2
+                         \le -s\eta+s^2/2 .
+\]
+Taking $s=\eta$ each time, we must stop after finitely many steps.
+\end{proof}
+
+On one-dimensional real blocks, setting the diagonal entries
+of $G$ to $e^{-t_i/2}$ gives exactly the log determinant with
+caps $1/2$ used in Theorem~\ref{supportcap}. The scalar problem
+there also asks which coordinates can survive with an exact cap.
+
+For the application to a single desired signal there is a shorter
+proof of the lower bound on \eqref{ia:potential}. Complete $[F,DF]$
+to a square invertible matrix by fixed columns. Apply $G$ to all the
+columns. The volume contributed by the extra columns is bounded,
+and that contributed by $GDF=DGF$ is at most $\|D\|^h$ times the
+volume of $GF$. Hence $|\det G|\ll_{F,D}\det(F^*G^*GF)$.
+
+\subsection{From a diagonal operator to cuts}
+
+Suppose first that the $A_i$ have positive real scalars $a_{i\ell}$.
+For each $i$ choose a positive number $c_i$, possibly at random.
+Put $f_i(x)=x/(x+c_i)$. We claim that for $L>1$ and any distributions of these numbers
+\begin{equation}\label{ia:finite}
+ \sum_i k_{A_i}(V)
+        \ \ge\ b(V)\min_{\ell\ne m}
+              \sum_i {\mathbb E}\big[(f_i(a_{i\ell})-f_i(a_{im}))^2\big] .
+\end{equation}
+We may assume $L>1$, since for $L=1$ every space splits.
+
+First impose \eqref{ia:half} and let $P$ be as in
+Lemma~\ref{ia:balance}. Take $R=f_i(A_i)$. Replacing $A_i$ by
+$R$ leaves $k_{A_i}(GV)$ unchanged. Indeed, multiply $GV+RGV$
+by $A_i+c_i I$. Thus $\rk((I-P)RP)=k_{A_i}(V)$, since $G$
+commutes with $A_i$. The operator norm is at most $1/2$, as we
+may subtract $I/2$ from $R$. Consequently
+\begin{equation}\label{ia:flux}
+ \sum_{\ell,m}(f_i(a_{i\ell})-f_i(a_{im}))^2\|P_{\ell m}\|_F^2
+       =\|RP-PR\|_F^2=2\|(I-P)RP\|_F^2\le k_{A_i}(V)/2.
+\end{equation}
+The factor two comes from the two adjoint blocks up to sign in
+the splitting into the image and kernel of $P$. We have
+\[
+       \sum_{\ell\ne m}\|P_{\ell m}\|_F^2
+            =h-\sum_\ell\operatorname{tr}(P_{\ell\ell}^2)
+                          \ge (1/2-\eta)h.
+\]
+Take expectations, sum \eqref{ia:flux} over $i$ and let
+$\eta$ decrease to zero. This proves \eqref{ia:finite} in this case.
+
+\subsection{Removing the half-dimension hypothesis}
+
+Choose a split $U$ minimizing $\dist(V,U)$ and put
+\[
+             X=V\cap U,\qquad Y=\operatorname{pr}_{U^\perp}V,
+             \qquad Z=U\ominus X .
+\]
+Then $b(V)=\dim Y+\dim Z$. Both $Y$ in $U^\perp$ and $Z$ in $U$
+satisfy \eqref{ia:half}. For $Y$ compare $U$ with $U\oplus B$
+for a split $B\subseteq U^\perp$. The increase of $\dim(V\cap U)$
+is $\dim(Y\cap B)$. For $Z$ compare $U$ with $U\ominus B$ for
+split $B\subseteq U$. The loss of $\dim(V\cap U)$ is
+$\dim B-\dim(Z\cap B)$.
+
+Projection to $U^\perp$ gives
+\[
+            k_A(V)\ge k_A(X)+k_A(Y)
+                     =k_{A^*|_U}(Z)+k_{A|_{U^\perp}}(Y).
+\]
+The equality follows by taking the adjoint of the map
+$X\to Z$ obtained by applying $A$ and projecting. Apply the preceding
+bound twice. The scalars are real and the same on both subspaces.
+This proves \eqref{ia:finite} for all $V$.
+
+\subsection{Separating blocks by cuts of a cube}
+
+Choose $L$ points $x_\ell$ in $[0,1]^g$ with pairwise $\ell^1$
+distances at least
+\begin{equation}\label{ia:packing}
+                  a=\left(\frac{g!}{2^g L}\right)^{1/g}
+                            \ge \frac{g}{2\mathrm e L^{1/g}} .
+\end{equation}
+An open ball of radius $a$ has volume $1/L$, so fewer than $L$
+such balls cannot cover the cube. Take
+\[
+                    \log a_{i\ell}=u x_{\ell i}+O(1),
+        \qquad c_i=e^{ut},\qquad t\text{ uniform on }[0,1].
+\]
+As $u$ tends to infinity, $f_i(a_{i\ell})$ tends to
+$\mathbf1_{x_{\ell i}>t}$ except when $t=x_{\ell i}$.
+Thus the sum of expectations in \eqref{ia:finite} tends to
+$\|x_\ell-x_m\|_1$ by bounded convergence.
+
+\illustration{slices23}{A cut in the first coordinate separates the
+two indicated blocks for an interval of thresholds of length
+$|x_{\ell 1}-x_{m1}|$. The function on the right approaches this
+cut without changing the dimension of the sum of the two spaces.}
+
+To conclude for general tuples, suppose failure of
+\eqref{ia:cutbound} on a Zariski dense set. Fix the integers
+$b(V)$ and $k_{A_i}(V)$ on a dense subset. Existence of such a
+space $V$ is a constructible condition on the scalars. Indeed all
+the dimension tests are rank conditions, and the minimum defining
+$b(V)$ uses finitely many products of Grassmannians of the
+individual blocks. Apply constructibility of projections and take
+complements. Our set of failing tuples therefore contains a
+nonempty Zariski open set. This meets every open real box of positive
+scalars. In particular we can take the scalars above with the
+indicated bounded errors for arbitrarily large $u$. The spaces
+may change, but the integers in \eqref{ia:finite} are fixed.
+Taking limits contradicts the assumed failure. This proves
+Theorem~\ref{ia:expand}.
+
+\subsection*{An explicit choice of integer scalars}
+
+There is also a finite choice with a slightly smaller constant.
+Put $M=\lceil4\mathrm e L^{1/g}\rceil$ and $z_{\ell i}=
+\lfloor M x_{\ell i}\rfloor$. The new points have integer
+$\ell^1$ distances at least $Ma-g\ge Ma/2$. Take
+$a_{i\ell}=9^{z_{\ell i}}$ and $c_i=3\cdot9^j$ with $j$
+uniform on $0,\ldots,M-1$. When $j$ separates two integer
+coordinates, one transformed scalar is at most $1/4$ and the
+other at least $3/4$. Thus \eqref{ia:cutbound} holds with
+$16\mathrm e$ in place of $2\mathrm e$.
+
+For binary labels, scalars one and two suffice. We give the sharp
+weighted statement in \S\ref{ia:rankinequality}.
+
+\subsection{Rank distance to a block diagonal matrix}
+
+For any endomorphism $M$ of $H$ and the same general tuple,
+\begin{equation}\label{ia:comm}
+ \min_{B\ {\rm block\ diagonal}}\rk(M-B)
+            \ \le\ \frac{2\mathrm e L^{1/g}}{g}
+                    \sum_{i=1}^g\rk(A_i M-M A_i).
+\end{equation}
+Use the graph $V$ of $M$ in $H\oplus H$, with blocks
+$H_\ell\oplus H_\ell$. Its $k_{A_i\oplus A_i}$ is the indicated
+commutator rank. To compare the two distances, let $U$ be any split
+space in the doubled space, with first projection $U_1$ and vertical
+part $0\oplus U_2$. Choose a block diagonal map $B$ whose graph on
+$U_1$ lies in $U$, by taking sections in each block and extending.
+On the first projection of $U\cap V$ the image of $M-B$ lies in
+$U_2$. Thus
+\[
+            \rk(M-B)\le\dim V-\dim(U\cap V)+\dim U_2
+                              \le\dist(V,U).
+\]
+This proves \eqref{ia:comm}.
+
+% ratios23
+\section{A uniform lower bound on the required channel diversity}\label{ia:uniform}
+
+Relabel the users in any order. In receiver, transmitter order take
+the tree edges
+\[
+            (1,j)\ (j\ne1),\qquad (i,2)\ (i\ne2),
+                         \qquad (2,3),\quad (3,1),
+\]
+using $(1,2)$ once. This gives \eqref{ia:four} at four users.
+All the needed genericity conditions can be imposed for every
+choice of tree at once.
+
+Take $V=V_1\cap V_2$. Both $V_1,V_2$ lie in $I_3$, and $V_2$
+lies in $I_1$. Hence with $\sigma=\delta_1+\delta_2+\delta_3$,
+\[
+             h=\dim V\ge n(1/2-\sigma),\qquad V\cap D_1V=0 .
+\]
+Let $A$ be the normalized channel on a remaining interference
+edge $(i,j)$. Since $AV_j\subseteq I_i$,
+\[
+  k_A(V)\le \dim I_i-\dim(I_i\cap V)+\dim V-\dim(V\cap V_j).
+\]
+The first difference is at most
+$n(\sigma+\delta_i+{\bf1}_{i=2}(\delta_1+\delta_3))$.
+Indeed $V\subseteq I_i$ unless $i=2$. In that case
+$V\subseteq I_1$ and $V_3\subseteq I_1\cap I_2$, so the additional
+loss is at most $\dim I_1-\dim V_3$. The second difference is at
+most $n{\bf1}_{j\ne1}(\delta_1+\delta_j)$ by using $I_1$ again.
+
+Average now over all relabellings. Each deficit has mean $\gap/2$.
+Of the $g$ remaining edges, exactly $K-2$ lie in row two and
+exactly $K-2$ lie in column one. Thus the expected value of the
+average $k_A(V)$ is at most
+\[
+      n\left(2\gap+\frac{K-2}{g}\gap+
+                          \left(1-\frac{K-2}{g}\right)\gap\right)
+                  =3n\gap .
+\]
+Theorem~\ref{ia:expand} gives a lower bound of
+$n(1-3\gap)/(4\mathrm e L^{1/g})$ for the same expectation.
+Consequently
+\[
+ \gap\ge\frac{1}{12\mathrm e L^{1/g}+3}
+       \ge\frac{L^{-1/g}}{12\mathrm e+3}.
+\]
+
+\subsection*{Monomial signal spaces attain the diversity exponent}
+
+Use one coordinate from each block at first, so $T=1$. Put
+$M(a)=\binom{a+g}g$. Take the largest integer $a\ge0$ for which
+\[
+                         M(a)+M(a+1)\le L .
+\]
+Give every normalized transmitter the same space. It is spanned
+by the evaluations of all monomials of degree at most $a$ on the
+$L$ points of $\R^g$ in \eqref{ia:span}. This space has dimension
+$M(a)$. The interference lies in the space for $a+1$. The desired
+signal has zero intersection with that space by the same monomial
+argument in $g+1$ variables, using also the scalars of $D_i$.
+Repeating independently on each of the $T$ coordinates proves
+the same assertion for every block length.
+
+Here are details on the constants. Put $u=L^{1/g}$. If $u\le8\mathrm e$,
+the trivial bound $\gap\le1$ suffices. Otherwise $L\ge g+2$ and
+$a$ exists. By maximality,
+\[
+              L<2M(a+2)\le2\left(\frac{\mathrm e(a+2+g)}g\right)^g.
+\]
+It follows that $a+1\ge gu/(4\mathrm e)$. Hence
+$L<2M(a)(1+g/(a+1))^2$, giving
+$1-2M(a)/L\le 2g/(a+1)\le8\mathrm e/u$.
+This finishes the proof of \eqref{ia:opening}.
+
+\subsection*{Sharpness of the exponent for a single subspace}
+
+The exponent in \eqref{ia:cutbound} is sharp even for a single
+subspace. Take the same monomial space with a general extra
+diagonal $D$. For $u>8\mathrm e$ it has $b(V)=M(a)$, whereas
+$\dim(WV)-\dim V=M(a+1)-M(a)\le4\mathrm e M(a)/u$.
+Each of the $g$ summands is bounded by this last difference.
+
+% alignmentgraph23
+\section{Channel diversity for an incomplete interference graph}\label{ia:graph}
+
+Now retain the desired channels, and allow an arbitrary fixed
+subset of the interference channels. Assume at least one interference
+edge is present and require a common dimension $d$. Write
+$\Delta=n-2d$. We determine the minimum of this integer up to
+factors depending only on the graph, including the cases where
+the minimum is zero. We assume $L\ge2$.
+
+Use the bipartite graph of interference edges alone, retaining
+isolated vertices. For each connected component $C$ put
+\[
+                 g_C=|E(C)|-|V(C)|+1 .
+\]
+Here $V(C)$ denotes the vertex set. Contract each component to a
+point and draw the desired edges between these points. Regard them
+as undirected, keeping loops. Form two numbers
+\begin{align*}
+ a&=\max\{g_C:C\text{ has a loop}\},\\
+ b&=\max_{\text{odd cycles of length at least three}}\,
+                           \min_{C\text{ on the cycle}}g_C ,
+\end{align*}
+with an empty maximum equal to zero. In what follows a term involving
+$1/a$ or $1/b$ is omitted if its denominator is zero.
+
+\begin{theorem}\label{ia:graphbound}
+For general coefficients and any positive block length $T$ the
+minimum loss $\Delta$ has order
+\begin{equation}\label{ia:arbitrary}
+       \max\big\{\, n\bmod 2,\quad
+                      n L^{-1/a},\quad
+                       {\bf1}_{T\ {\rm odd}} L^{1-1/b}\,\big\},
+\end{equation}
+with constants depending only on the graph. If the expression is
+zero then $d=n/2$ is possible.
+\end{theorem}
+
+For example, let each receiver be interfered with by its two
+neighbours on a cycle of $K\ge3$ users. For $K$ odd the bipartite
+graph is a single cycle of length $2K$. All desired edges become
+loops, $a=1$, and the loss has order $T$. For $K$ even there are
+two components, all demands go between them and the only loss is
+parity.
+
+The loop condition has a precedent in topological interference
+management. In the single-message setting a loop here is an internal
+conflict in the sense of Jafar \cite[Theorem~4.4]{ia:jafar}. His
+half-rate criterion concerns knowledge of the topology. Here the
+transmitters may also use the channel values.
+
+The difference between the two exponents is due to the dimension
+of a block. In even dimension one can choose any finite number of
+half-dimensional spaces with pairwise zero intersections. A space
+cannot have zero intersection with itself unless it is zero.
+
+\begin{proof}
+Normalize on a spanning tree of each component. At a receiver take
+an $(n-d)$-dimensional space containing the interference and disjoint
+from the desired image. This is possible by extending a basis.
+Adjacent spaces on the tree are at distance $\Delta$. All spaces of
+a component $C$ are therefore at distance $O(\Delta)$ from any one
+of them, say $X_C$. All constants in this proof may depend on the graph.
+
+When $g_C>0$, each remaining edge map $A$ satisfies
+$k_A(X_C)=O(\Delta)$. Theorem~\ref{ia:expand} supplies a split
+space $U_C$ within $O(\Delta L^{1/g_C})$ of all the spaces of $C$.
+A loop forces $n=O(\Delta L^{1/g_C})$, since the desired image
+and its receiver space are complementary, and the desired operator
+preserves $U_C$. This proves the term with $a>0$.
+
+On an odd cycle attaining $b>0$ put $s_{C\ell}=\dim(U_C\cap H_\ell)$.
+At a desired edge $C,C'$ of this cycle the two split spaces are
+within $O(\Delta L^{1/b})$ of two complementary spaces. Thus
+\[
+              \sum_\ell |s_{C\ell}+s_{C'\ell}-T|
+                                    \ll\Delta L^{1/b}.
+\]
+Indeed the positive parts are bounded in sum by the dimension of
+the intersection, and the negative parts in absolute value by the
+codimension of the sum. Changing either space costs at most its
+distance in each of these quantities. When $T$ is odd, at every
+block at least one edge contributes one or more. Otherwise the
+dimensions alternate around an odd cycle, forcing them all to be
+$T/2$. Summing proves the third lower bound. Parity gives the first.
+
+\subsection*{Constructing the signal spaces component by component}
+
+It suffices to assign to each component a transmitting space and
+a space containing all its interference, of dimensions $d$ and at
+most $n-d$, respectively. We require transversality on every desired
+edge. We first treat components with $g_C>0$. For a single coordinate
+in each of the $L$ blocks, the construction of \S\ref{ia:uniform} with
+$g_C$ generators gives a pair $X\subseteq Y$ in $\R^L$ with
+\[
+  \dim X=d_C,\qquad \dim Y\le L-d_C,\qquad
+  L-2d_C=O(L^{1-1/g_C}).
+\]
+Every projection onto as many coordinates as the dimension is
+invertible on either space. This follows from the evaluation
+determinants. For small $L$ one can take both spaces zero.
+We may lower the transmitting dimension to any $d'\le d_C$ by
+using the first $d'$ monomials. Call this the monomial construction.
+
+Pair off the $T$ coordinates within each block. For a pair use
+twice the monomial construction on components with $g_C>0$ and a loop.
+If there are such components take the common dimension per coordinate
+$d'$ to be the minimum of their $d_C$. Otherwise take dimension $L$
+on the pair.
+At each component without a loop choose one general line in every
+two-dimensional block of this pair. Their direct sum is invariant
+under all block scalars. Use it to contain interference and take a
+general transmitting subspace in it of the required dimension.
+
+Here is the transversality check. For two sums of lines choose
+different lines in each block. Between two monomial constructions
+use the general desired scalars, applying the determinant expansion
+in each coordinate separately. In detail, for transmitting and
+receiving dimensions $p,q$ with $p+q\le L$, select disjoint sets
+of $p,q$ rows. The coefficient of the product of the desired scalars
+on the first set in the joint determinant is a product of nonzero
+minors. This also works for a loop. From a monomial construction
+to a sum of lines, choose the lines on two disjoint sets of $d'$
+blocks so that projection modulo them retains the first and second
+coordinate, respectively. In the reverse direction choose the
+transmitting lines on these sets to be the first and second axes
+and transmit on the chosen $2d'$ lines. No nonzero vector of the
+receiving monomial space in either coordinate is supported on its
+$d'$ selected blocks. Each check proves a nonempty open condition,
+so general choices meet them together. This costs
+$O(T L^{1-1/a})$ in all pairs if $a>0$, and zero otherwise.
+
+If a single coordinate is left over, set $c=\max(a,b)$. Use
+monomials for $0<g_C\le c$. The remaining components with
+$g_C>c$ have no loops and their desired graph is bipartite.
+Two-colour them and give the two colours disjoint coordinate sets
+of size $\lfloor L/2\rfloor$. Transmit on subsets of these sets
+and contain interference in the sets themselves. Use the smallest
+available transmitting dimension, at most $\lfloor L/2\rfloor$.
+The same minor check gives transversality. The loss in this last
+coordinate is $O(L^{1-1/c})$ for $c>0$, and $L\bmod 2$ otherwise.
+
+Finally, for components with $g_C=0$ choose a general space of the
+resulting common dimension $d$ in all $n$ coordinates, for both
+transmission and interference. All their interference maps are
+identities. For a desired edge to another component general position
+suffices. For a loop, pair $2d$ coordinate positions with partners
+in different blocks and use the sums of the two unit vectors in
+each pair. Such a pairing exists since no block has size greater
+than $n/2$. For example list the blocks consecutively and pair
+the first $\lfloor n/2\rfloor$ positions with the last that many,
+in order. The two desired scalars in each pair are distinct.
+This again verifies a nonempty open condition. The resulting loss
+is bounded as in \eqref{ia:arbitrary}.
+\end{proof}
+
+% cutrank23
+\section{Separating blocks with binary labels}\label{ia:rankinequality}
+
+The same proof gives an exact constant for binary labels. Write
+$Q_S$ for projection onto the blocks indexed by $S$ and give each
+subset $S$ a nonnegative weight $w_S$. Put
+\[
+          d=\min_{j\ne k}\sum_{S:\,|S\cap\{j,k\}|=1} w_S .
+\]
+Suppose $L\ge2$ and each block is nonzero. Over $\mathbb C$ we have
+\begin{equation}\label{ia:binary}
+                  \min_{V:\, b(V)>0}
+                         \frac{\sum_S w_S k_{Q_S}(V)}{b(V)}=d .
+\end{equation}
+Indeed use the projections themselves in \eqref{ia:flux}, weighting
+each inequality by $w_S$. The reduction to \eqref{ia:half} works
+also for the projections. A line spanned by the sum of a nonzero
+vector in each of two closest blocks attains equality.
+
+\subsection*{A cut inequality for ranks of sums}
+
+Let $E$ index any finite family of subspaces $B_j$ and write
+$r(S)=\dim\sum_{j\in S}B_j$. Put
+\[
+               \lambda(S)=r(S)+r(E\setminus S)-r(E).
+\]
+In characteristic zero, for every $A\subseteq E$ we obtain
+\begin{equation}\label{ia:rankineq}
+                    \sum_S w_S\lambda(S)\ge d\,\lambda(A).
+\end{equation}
+Choose a basis of each $B_j$, concatenate the lists and take $V$
+to be the row space of the resulting matrix. The projections of $V$
+onto the blocks in $S$ and their complement have dimensions $r(S)$
+and $r(E\setminus S)$. Their direct sum is $V+Q_SV$. Thus
+$k_{Q_S}(V)=\lambda(S)$. For any $X\subseteq V$, the sum $X+Q_AX$ lies in
+$\bigoplus_j Q_j X$, with $Q_j$ denoting single blocks. Enlarging
+$X$ to $V$ adds at most $2(\dim V-\dim X)$ dimensions. Thus
+$k_{Q_A}(V)\le b(V)$ by \eqref{ia:opt}. Apply \eqref{ia:binary},
+discarding zero blocks (with at most one remaining the inequality
+is trivial). The coordinates generate a field which embeds in
+$\mathbb C$. One can also see $k_{Q_A}(V)\le b(V)$ directly:
+for split $U$, $Q_A(V\cap U)\subseteq U$, so modulo $V$ this
+part contributes at most $\dim U-\dim(V\cap U)$ and the remaining
+part at most $\dim V-\dim(V\cap U)$.
+
+For one-dimensional blocks a single cut even attains $b(V)$,
+over any field. The split spaces are coordinate spaces, so
+\[
+ b(V)+\dim V=\min_{C\subseteq E}(|E\setminus C|+2r(C))
+            =\max_{A\subseteq E}(r(A)+r(E\setminus A)).
+\]
+The second equality is matroid union with $q=2$ in Theorem~\ref{columns:union}.
+With larger blocks the preceding three independent kernels give
+$b(V)=3$ but $\max_A\lambda(A)=2$.
+
+The coefficient $d$ cannot be increased if $A$ too may be chosen.
+Take the two closest labels to be the same line and all others
+zero, and let $A$ separate them. In positive characteristic even
+a fixed positive fraction of $d$ is impossible uniformly in the
+number of labels.
+
+% charcuts23
+\subsection{Cuts in positive characteristic}\label{ia:charcuts}
+
+The estimate for cuts has a different answer in positive
+characteristic. Over \emph{every} field of characteristic $p>0$,
+with $L=p^m$, there are a space $V$ of dimension
+$(1/2+O(m^{-1/2}))L$ and $g=O(\log L)$ cuts separating each pair
+of coordinates at least $g/4$ times, yet
+\[
+                 b(V)=\dim V,\qquad
+                 k_Q(V)=O(L/\sqrt m)
+\]
+for the projection $Q$ of every one of the cuts. The constants are
+absolute. Thus the step from separation of pairs to expansion by
+cuts uses the characteristic. This example concerns the cuts
+themselves. It leaves open the estimate for general diagonal
+operators in positive characteristic.
+
+Index the coordinates by $\mathbb F_p^m$. Take for $V$ the
+Reed--Muller space spanned by the evaluations of $x^\alpha$ with
+$0\le\alpha_i<p$ and $|\alpha|<m(p-1)/2$. The reduced monomials
+form a basis of the full space, by interpolation in one variable
+at a time. Two of the selected monomials have product of degree
+less than $p-1$ in some variable. Summing in that variable gives
+zero, even for the constant term. Hence $V\subseteq V^\perp$ for
+the ordinary bilinear pairing. Its restriction to any coordinate
+space $U$ is nondegenerate, so $2\dim(V\cap U)\le\dim U$,
+giving the assertion about $b(V)$. Take a set $A$ of
+$\dim V$ positions on which projection is injective on $V$.
+The complementary projection is also injective. A word supported
+on $A$ would pair to zero with every vector on $A$ by surjectivity.
+Using the columns of a basis matrix for $V$ as the lines $B_j$
+therefore gives $\lambda(A)=\dim V$.
+
+Take as cuts the inverse images of a fixed set of
+$\lfloor p/2\rfloor$ elements under affine linear forms. Their
+indicators are polynomials of degree at most $p-1$. Multiplying by
+one raises the degree by at most $p-1$, since reduction by
+$x_i^p=x_i$ can only lower it. The new monomials therefore lie
+in an interval of $p$ consecutive total degrees. A uniform random
+affine form takes independent uniform values on each pair of
+distinct points, so the probability of separating them is at
+least $4/9$. For $g$ independent forms the probability of fewer
+than $g/4$ separations is at most
+$2^{g/4}(1-2/9)^g$, by applying Markov's inequality to $2^{-s}$
+for $s$ separations. A union bound now gives the required cuts.
+
+To count the monomials, take $m$ independent uniform digits from
+$0$ to $p-1$. Pair the first $\lfloor p/2\rfloor$ digits with
+their translates by $\lfloor p/2\rfloor$, leaving at most one
+digit over. With probability $1-O(1/m)$ at least $m/2$ choices
+lie in pairs, by Chebyshev's inequality. Conditional on the chosen
+pairs and singletons the sum is a constant plus
+$\lfloor p/2\rfloor$ times a fair binomial variable. On the stated
+event each atom has mass $O(m^{-1/2})$ and an interval of $p$
+consecutive integers meets at most three atoms. This proves the
+bound on $k_Q(V)$ and, by symmetry of the sum, the estimate for
+$\dim V$.

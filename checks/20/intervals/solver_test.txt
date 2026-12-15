@@ -1,0 +1,2 @@
+All reduced binary triples in dimension 3, by cost: {3: 7710, 'infinite': 252}
+Optimal encoder and decoder checked on 1, 2 and 3 copies of the 5-dimensional example over F2,F3,F5,F7,F11,F101.

@@ -1,0 +1,250 @@
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\upL}{\Delta^+}
+
+\noindent
+On a tree of triangles, put $1$ on one edge. In each triangle touching
+it, give the other two edges values of magnitude $1/2$, choosing signs
+to make the sum around the triangle zero. Repeat. If each edge belongs
+to at most two triangles the sum of squares halves at every further
+step, or decreases faster. In dimension three the same argument
+allows each triangle to belong to three tetrahedra. Can cycles interfere?
+
+\section{Degree bounds and the kernel of the coboundary}
+
+Let $X$ be a nonempty countable pure simplicial complex of dimension
+$d\ge2$. Call the $(d-1)$-simplices faces and the $d$-simplices cells.
+Choose one orientation of each. A face $F$ has degree $k_F$, the
+number of cells containing it, and $D=\sup_F k_F<\infty$.
+Use counting measure on cells and the norm
+\[
+             \|f\|_H^2=\sum_F k_F|f(F)|^2
+\]
+on faces. The oriented coboundary $\delta f$ sums the values around
+each cell with the boundary signs. Cauchy--Schwarz gives
+$\|\delta f\|^2\le(d+1)\|f\|_H^2$. We study the full space $H$.
+No incidence bound is imposed below codimension one.
+
+In \cite[Conjectures~4.3 and~4.4]{ra:r} Rosenthal asks if
+$A_0=I-\upL$, where $\upL=\delta^*\delta$, has eigenvalue one
+when $D\le d$, first in general and then for arboreal complexes.
+Equivalently, does $\delta$ have nonzero kernel? The regular arboreal
+case is part of his Theorem~1.1. Jin \cite[Theorem~1]{ra:j} answered
+the general question negatively with a three-complex of maximum degree
+three, also disproving the spectral assertion in \cite{ra:aim}.
+
+\begin{theorem}\label{ra:tree}
+Suppose the incidence graph of faces and cells is a forest.
+If $D\le d$ and $P$ projects orthogonally onto $\ker\delta$, then
+for every unit coordinate vector $e_F$,
+\[
+                 \langle P e_F,e_F\rangle\ge\frac{d+1-D}{d+1}.
+\]
+Equality at $F$ holds precisely when every other face in its
+incidence component has degree $D$. In particular it holds for
+regular degree $D$. If $D\le d+1$ then
+$0\in\spec(\upL)$.
+\end{theorem}
+
+\begin{theorem}\label{ra:threshold}
+For arbitrary $X$, $D\le2$ implies $\ker\delta\ne0$.
+For every $d\ge2$ and every $k\ge3$ there is a countable pure
+$d$-complex with every face of degree $k$ and $0\notin\spec(\upL)$.
+\end{theorem}
+
+The distinction occurs only for infinite complexes. Even one
+$(d-2)$-simplex of finite positive degree gives a nonzero finitely
+supported cocycle, the coboundary of its indicator.
+
+\section{Splitting the boundary sum along an incidence tree}
+
+An incidence cycle with distinct faces and cells would give a
+non-backtracking loop of cells as in \cite[Definition~4.1]{ra:r}
+and \cite[Definition~3.2]{ra:pr}. Indeed two cells cannot share
+two different faces. Thus Theorem~\ref{ra:tree} applies to the
+arboreal case and proves Conjecture~4.4 of \cite{ra:r}.
+We only need to exclude loops using distinct
+successive faces of passage.
+
+\begin{proof}[Proof of Theorem~\ref{ra:tree}]
+Root a component at $F$ and set $f(F)=1$, with zero on the other
+components. Each cell has one parent face and $d$ child faces.
+Divide the signed value at the parent equally among the children,
+with signs chosen so that $\delta f=0$. This is unambiguous.
+Write $S_j$ for the unweighted sum of squares at distance $2j$
+from $F$. Then
+\[
+          S_0=1,\qquad S_1=k_F/d,\qquad
+          S_{j+1}\le\frac{D-1}{d}S_j\quad(j\ge1).
+\]
+For $D\le d$ the squared norm is at most
+$k_F+Dk_F/(d+1-D)$. Since $|\langle f,e_F\rangle|^2=k_F$,
+Cauchy--Schwarz applied to $\langle f,Pe_F\rangle$ gives the
+projection bound. Every descendant has nonzero value. If any face
+other than $F$ in its component has degree less than $D$, weighting
+its layer by $D$ strictly overestimates the norm. The bound on
+$\langle Pe_F,e_F\rangle$ is then strict.
+
+Conversely, suppose all those faces have degree $D$. For any
+cocycle taking value one at $F$, Cauchy--Schwarz in each cell forces
+the reverse layer inequalities, including $S_1\ge k_F/d$.
+Thus the constructed $f$ has least norm. This is equality in the
+projection estimate, since the least-norm vector in the kernel with
+that coordinate is a multiple of $Pe_F$.
+
+If $D=d+1$, either $f\in H$ or its truncations through layer $j$
+have norms tending to infinity. Their coboundaries are supported on
+the cells immediately beyond that layer, and have squared norm at most
+$D S_j$, uniformly bounded. The Rayleigh quotients tend to zero.
+\end{proof}
+
+Both endpoints are sharp on incidence trees. For a regular degree
+$k\ge d+1$ the reverse layer inequalities exclude any nonzero
+square-summable cocycle. For $k>d+1$ the parent terms in the
+coboundary have norm at least $\sqrt{k-1}\|f\|_2$, and the sum of
+the child terms has norm at most $\sqrt d\|f\|_2$, in counting norms.
+The difference is bounded below.
+
+\subsection{Allowing cycles at degree two}
+
+Assume $D\le2$. Make a graph with the cells as vertices and the faces
+of degree two as edges. Work in one connected component.
+If it contains two different simple cycles, a finite connected
+subgraph containing both has more edges than vertices. Its edge
+variables occur only in the equations at those vertices. There is
+a nonzero solution supported on these edges, irrespective of signs.
+
+If there is no cycle, use Theorem~\ref{ra:tree}. If the component is a
+single cycle, each cell also has $d-1$ private faces, and again
+there are more variables than equations. In the remaining case the
+component has just one cycle and a cell outside it. Choose such a
+cell. Give its face towards the cycle value zero and choose nonzero
+values on two other faces cancelling in its equation, with zero
+on the rest. Extend away from the cycle by equal splitting and set
+everything else to zero. At each new layer the counting energy
+decreases by a factor of at least $d$, and private faces require no
+further extension. This proves the first assertion of
+Theorem~\ref{ra:threshold}.
+
+\section{Regular counterexamples in every dimension}
+
+We keep Jin's bridge and tree construction \cite[\S2]{ra:j}.
+There are two changes. The apex has $d$ vertices, and each face
+marked for extension receives as many bridges as are needed for
+degree $k$. In place of a filling argument we take a signed sum
+of the equations in each copy. It removes all the faces that will
+be used to start another copy.
+
+\subsection{Attaching a rooted tree to a face}
+Given an ordered face $F=[a_1,\ldots,a_d]$, take a rooted tree of
+new vertices with $k-1$ children at every vertex. Denote its root
+by $o$. Insert the bridge $[F,o]$, and for every oriented tree edge
+$w\to v$ insert the $d$ cells
+\[
+                    [F\setminus a_i,w,v]\qquad(1\le i\le d)
+\]
+with the induced order on the retained list. Call them body cells.
+Take all subsets to form the complex. The new faces are exactly
+\[
+ \begin{array}{ll}
+ V_i(w)=[F\setminus a_i,w],&1\le i\le d,\\
+ E_{ij}(w,v)=[F\setminus\{a_i,a_j\},w,v],&1\le i<j\le d .
+ \end{array}
+\]
+For $d=2$ the second line consists simply of tree edges.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.86cm,inner sep=2pt]
+\begin{scope}
+ \coordinate (a) at (-1.9,0);
+ \coordinate (b) at (1.9,0);
+ \coordinate (o) at (0,1.15);
+ \coordinate (l) at (-1.25,3);
+ \coordinate (r) at (1.25,3);
+ \fill[black!13] (a)--(o)--(b)--cycle;
+ \draw (a)--(b)--(o)--(a)--(l)--(o)--(r)--(b);
+ \draw[densely dashed] (l)--(b) (r)--(a);
+ \draw[very thick] (l)--(o)--(r);
+ \foreach \i/\name/\pos in {a/a_1/below,b/a_2/below,l/u/above,r/v/above,o/o/below}{
+   \node[markpoint] at (\i){};
+   \node[\pos,inner sep=3pt] at (\i){$\name$};}
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+ \fill[black!8] (-2.1,1.5)--(0,0)--(2.1,1.5)--(0,3)--cycle;
+ \draw (-2.1,1.5)--(0,0)--(2.1,1.5)--(0,3)--cycle;
+ \draw[very thick] (0,0)--(0,3);
+ \foreach \x/\y/\name/\pos in {-2.1/1.5/a_1/left,2.1/1.5/a_2/right,0/0/o/below,0/3/u/above}{
+   \node[markpoint] at (\x,\y){};
+   \node[\pos,inner sep=3pt] at (\x,\y){$\name$};}
+\end{scope}
+\end{tikzpicture}
+\caption{One generation for $d=2$ and $k=3$. On the left the shaded
+triangle is the initial bridge and the heavy edges are the next
+targets. Crossings are not vertices. On the right the two body
+triangles on $ou$ leave room for one more bridge.}
+\end{figure}
+
+Start with a single face $F_0$ and attach $k$ copies there.
+At each new $E$-face attach $k-2$ copies. Repeat indefinitely,
+always using disjoint fresh vertices. This gives a countable
+simplicial complex. The only old face of a copy is its bridge
+target. New faces from different copies are distinct by the labels
+of their fresh vertices, and the number of fresh vertices distinguishes
+$E$ from $V$ in a copy.
+An $E$-face is in two body cells and $k-2$ later bridges. A $V$-face
+is in $k$ body cells, or at the root in $k-1$ body cells and one bridge.
+The initial face has $k$ bridges. All degrees are $k$.
+
+\subsection{A sum that cancels the new targets}
+
+Use counting norms in the rest of the proof. For a cochain $f$ let
+$u$ collect the values on $F_0$ and all $E$-faces. Let $v$ collect
+the vectors $v(w)=(f(V_i(w)))_{i=1}^d$ in all copies. Write $C,B$
+for the bridge and body parts of $\delta f$. In one copy put
+$z_i=(-1)^{i-1}$. With $e$ the vector of $E$-values on a tree
+edge, and writing $w'$ for its child, the equations are
+\begin{align*}
+   C&=z^\top v(o)+(-1)^d f(F),\\
+   B(w,w')&=Te+(-1)^{d-1}\bigl(v(w')-v(w)\bigr).
+\end{align*}
+The $i$th row of $T$ is the alternating boundary of the list
+$F\setminus a_i$. Each pair of deletions occurs in opposite
+orders with opposite signed coefficients in $z^\top T$. Thus
+$z^\top T=0$, also for $d=2$ where both rows are $(1)$.
+Moreover $\|T\|\le\sqrt{2(d-1)}$ by Cauchy--Schwarz on each row,
+as every column appears twice.
+
+For the gradient $\nabla$ from vertices to tree edges we have
+\[
+       \|\nabla g\|\ge r\|g\|,\qquad r=\sqrt{k-1}-1>0 .
+\]
+Indeed the list of parent values has norm $\sqrt{k-1}\|g\|$
+and the list of child values has norm at most $\|g\|$.
+This holds for vector values and direct sums over copies.
+First apply it to the scalar $z^\top v$. The body equations give
+$r\|z^\top v\|\le\sqrt d\,\|B\|$. Every target occurs in at
+least $k-2$ bridges. The bridge equations and then the full body
+equations give
+\begin{align}
+  \sqrt{k-2}\,\|u\|&\le\|C\|+\frac{\sqrt d}{r}\|B\|,\label{ra:targets}\\
+               r\|v\|&\le\|B\|+\sqrt{2(d-1)}\,\|u\|.\label{ra:rest}
+\end{align}
+These two inequalities imply
+$\|f\|_H^2=k(\|u\|^2+\|v\|^2)\le C_{d,k}\|\delta f\|^2$.
+The positive self-adjoint operator $\upL$ is bounded below by a
+positive multiple of the identity. This finishes the proof of
+Theorem~\ref{ra:threshold}.
+
+In fact the whole spectrum approaches one for fixed $d$ as $k$
+grows. Substituting \eqref{ra:targets} in \eqref{ra:rest} gives
+$\sqrt k\,(\|u\|,\|v\|)^\top$ bounded coordinatewise by
+$(I+O_d(k^{-1/2}))(\|C\|,\|B\|)^\top$.
+Conversely
+\[
+ \|C\|\le\sqrt k\|u\|+\sqrt d\|v\|,\qquad
+ \|B\|\le(\sqrt{k-1}+1)\|v\|+\sqrt{2(d-1)}\|u\|.
+\]
+Hence $\|\upL-I\|=O_d(k^{-1/2})$. The order is optimal. In every
+$k$-regular complex a column of $\upL-I$ has $dk$ entries of
+magnitude $1/k$ and no others, since two distinct faces lie together
+in at most one cell. Thus $\|\upL-I\|\ge\sqrt{d/k}$.

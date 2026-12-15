@@ -1,0 +1,1138 @@
+\input{notation}
+\section{Products of matrix coefficients}\label{theta}
+For subgroups $H,J$ we have studied the map $(x,y)\mapsto x+y$.
+The very same Smith list occurs on multiplying operators attached
+to $H$ by operators attached to $J$. The point is to identify the
+integral lattices on which the operators act.
+
+Let $\G$ be a commutative finite flat group of rank $n^2$ over a field or a discrete valuation ring $R$, with a central extension by $\mathbb G_m$ whose commutator pairing is perfect. Suppose $V$ is a weight-one representation of rank $n$, on which the central scalars act by themselves. The associated line bundle $\mathcal L$ on $\G$ has a multiplication isomorphism
+\[
+                 s^*\mathcal L\simeq\mathcal L\boxtimes\mathcal L ,
+                 \qquad s(x,y)=x+y .
+\]
+Matrix coefficients identify
+\[
+               \End(V)=H^0(\G,\mathcal L)^\vee .
+\]
+Over an algebraically closed field this is the matrix coefficient form of the weight-one theorem \cite[Thm.~8.32]{13-thetaRef}. We give a fibrewise proof over the valuation ring. On a geometric fibre the image of the coefficient map is nonzero and stable under left and right translations by lifts. Conjugation thus preserves it. On sections conjugation acts by the commutator $e(y,x)$ up to inversion. The coefficients in $y$ span $\OO(\G)$ as functions of $x$, by perfect Cartier duality. Hence the image is an $\OO(\G)$-submodule of the line bundle, given by a translation-invariant ideal. If its vanishing scheme is nonempty it contains a geometric point, hence the identity. Translating the identity by the universal point would then give the whole scheme, contrary to nonvanishing of the image. The coefficient map is therefore surjective. Both sides have rank $n^2$, so the assertion follows by base change and Nakayama's lemma.
+
+For a finite flat subgroup $H$ let $B_H$ be the image of $H^0(H,\mathcal L|_H)^\vee$ under dual restriction. In a split generic fibre this is the span of the operators indexed by $H$. The integral module is saturated, since sections restrict surjectively onto a finite flat closed subscheme.
+
+\begin{proposition}\label{Mb:product}
+For any nonempty list $H_1,\ldots,H_m$, the linear span of the ordered products of their operators is the generated algebra. Its underlying module is independent of the ordering. The elementary divisors of multiplication are those of the pullback of ordinary functions by
+\[
+                  s:\prod H_j\longrightarrow\G,\qquad
+                  (x_j)\longmapsto \sum_j x_j .
+\]
+Over a field, $B_H B_J=B_{H+J}$ and $B_H\cap B_J=B_{H\cap J}$. For Lagrangians the generated algebra and the common algebra are mutual centralizers.
+\end{proposition}
+\begin{proof}
+The dual of multiplication is pullback along $s$, followed by the isomorphism of line bundles given by multiplying lifts. This follows on universal sections, so also holds on nonreduced fibres. Trivialize the bundles, which is possible since the coordinate algebras are semilocal. The remaining change is multiplication by a unit on the source scheme. It has no effect on elementary divisors or on the dual image. The image is also unchanged by permuting the inputs. Repeated occurrences of a factor can thus be placed together and absorbed. This proves generation.
+
+Over a field the kernel of ordinary pullback is the ideal of the scheme image $H+J$. The intersection follows by adding the two restriction ideals. Finally $\cent B_H=B_{H^\perp}$ by the following calculation. Conjugating an operator at $x$ by a lift of $y\in H$ multiplies it by the commutator $e(y,x)$. A distribution commutes with $B_H$ precisely when it kills all multiples of the coefficients in $y$ of $e(y,x)-1$. Those coefficients generate the ideal of $H^\perp$, since the pairing identifies $\G$ with its Cartier dual. Apply $(H+J)^\perp=H\cap J$ for Lagrangians and take perpendiculars again.
+\end{proof}
+
+For two Lagrangians over a field this gives
+\[
+                   \dim(B_H\cap B_J)\dim(B_H B_J)=n^2.
+\]
+The common algebra can now have nilpotents. Counting its idempotents would give the wrong answer.
+
+The proposition transfers Theorems~\ref{smith}, \ref{weights} and~\ref{reflection} to the multiplication map $\mu:\bigotimes_j B_{H_j}\to\End(V)$.
+
+% meeting
+\subsection{Common operators and the first weight}
+Let $R$ be a discrete valuation ring of residue characteristic $p>0$,
+with uniformizer $\pi$, and write $R_j=R/\pi^jR$. For two finite
+flat subgroups $H,J$ write $m,r$ for the generic and special ranks
+of multiplication. In $\End(V)\otimes R_j$ let $E_j$ be the intersection of the reductions of $B_H$ and $B_J$. If multiplication loses rank on the special fibre, its least weight is
+\begin{equation}\label{meet}
+               \max\{j\ge1:E_j\longrightarrow E_1\text{ is onto}\}.
+\end{equation}
+Indeed, after trivializing $\mathcal L$, adding the two restriction ideals identifies $E_j$ with $\operatorname{Hom}_R(\OO(H\cap J),R_j)$ compatibly in $j$. A free summand always contributes to the image in $E_1$. A torsion summand $R/\pi^c$ contributes precisely for $j\le c$. The assertion follows from Theorem~\ref{weights}, since the intersection is the kernel of addition up to a sign.
+
+Thus when $m/r=p^2$ the two ranks, the index of multiplication in its saturation and the last surjective reduction in \eqref{meet} determine every elementary divisor. For generically complementary Lagrangians, \eqref{detindex} below supplies that index from the two individual tensors. In the superspecial case the cutoff is always $p-1$ if the rank drops. At depth $p$ the only classes remaining in the image are reductions of integral common operators, by Corollary~\ref{contact}.
+
+\subsection{The partial trace of a primitive tensor}
+Return to a discrete valuation ring with fraction field of characteristic zero. The line of invariant functionals on $\OO(H)$ is spanned generically by its algebra trace. Write $\Delta(H)=\len_R\omega_H$ for the length of its invariant
+differentials. Take a primitive integral generator $u_H$ of the
+line of invariant functionals. Put
+\[
+  T_H=(u_H)_x(U_x\otimes U_x^{-1}),\qquad
+  (\operatorname{tr}\otimes1)T_H=s_H1_V,\qquad \tau_H=v(s_H).
+\]
+Here $U_x$ is the operator of a local lift. The tensor in parentheses is independent of the lift. It is a regular matrix-valued function on $H$, to which we apply $u_H$ entry by entry. The proof below gives the scalar identity. The valuation is independent of the generator.
+
+\begin{theorem}\label{trace}
+For every such $H$ one has $\tau_H=v(n)-\Delta(H)$. For a Lagrangian this gives $\tau_H=\len_R\omega_{H^D}$. If $H,J$ are generically complementary Lagrangians, then
+\begin{equation}\label{detindex}
+             D=\tau_H+\tau_J-v(n),\qquad
+             2\len_R\cok\mu=n^2D .
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the generic fibre the invariant functional on $\OO(H)$ is $c$ times the algebra trace, since after splitting it assigns the same weight $c$ to every point. It is integral precisely when $c\cdot1\in\OO(H)^\#$. Primitivity and \eqref{different} give $v(c)=-\Delta(H)$. The tensor remains primitive. Indeed the restriction of $\mathcal L\boxtimes\mathcal L$ to $(x,-x)$ over $H$ is trivialized by the two inverse lifts, and restriction onto this closed subscheme is surjective on sections. Dualizing gives a split injection on $R$-modules.
+
+In split coordinates $T_H=c\sum_{x\in H}U_x\otimes U_x^{-1}$ for arbitrary lifts. When $x\ne0$, conjugating $U_x$ by a suitable lift multiplies it by a nonidentity scalar. Its trace is zero. Only the identity contributes, giving $s_H=nc$. Finally $\G$ is self-dual of order $n^2$, so $\Delta(\G)=v(n)$. Apply Theorem~\ref{reflection} with $U=\G$ and trivial $K$.
+\end{proof}
+
+For a pair of Lagrangians whose generic intersection has order $k$, let $I$ be the flat closure of that intersection. Now $K\simeq I$ and $U=I^\perp$ by equality on the generic fibre. Since $\G/U\simeq I^D$, the same calculation gives
+\[
+          m=n^2/k,\qquad
+          D=\tau_H+\tau_J-2\tau_I+v(n/k).
+\]
+Thus the three primitive tensors determine the largest exponent and total length even when the product has smaller generic rank. For transverse pairs only the two individual tensors are needed. For four Lagrangians $H_i,J_j$ with every cross pair generically complementary, the sums of the index lengths along the two diagonals agree.
+
+\subsection{Superspecial reduction}
+For a Lagrangian $L$ in $k^g$ let $r=\dim_k W(L)$. The proof of Theorem~\ref{smith} gives $\K_L\simeq G^r\times H^{g-2r}$, with $H$ the closure of a line in $G$. In the power basis on $m$ points with coordinates $\lambda[x]$ the valuation of the evaluation determinant is $\binom m2$ by Vandermonde. Thus $\Delta(G)=p^2-1$ and $\Delta(H)=p-1$. Theorem~\ref{trace} gives
+\begin{equation}\label{onetensor}
+       \tau_{\K_L}=gp(p-1)-r(p-1)^2 .
+\end{equation}
+For a generically complementary pair $L,M$ we have $W(L)\cap W(M)=0$. Thus $b=g-\dim_k W(L)-\dim_k W(M)$. The two partial traces determine the full polynomial in \eqref{Ma:profile}. Complementarity matters. The subspaces $\F_p^g$ and $\eta\F_p^g$ for $\eta\notin\F_p$ are complementary Lagrangians with $W=0$. Replacing the second by the first preserves the individual valuations but changes the generic rank.
+
+\begin{example}\label{eightyone}
+Take this complementary pair with $p=3$ and $g=2$. Each operator algebra has rank nine. The multiplication map has source and target of rank $81$, and
+\[
+           P_\mu(T)=9(1+T^2+T^4)^2=9+18T^2+27T^4+18T^6+9T^8 .
+\]
+The nine units leave a kernel of dimension $72$ after reduction. The middle exponent, the $41$st, is $4$ by reflection about $D/2$. By Proposition~\ref{coordinatecount}, the minimum numbers of matrix entries needed to recover a vector in the image at precisions $1$ through $9$ are $9,9,27,27,54,54,72,72,81$. The index length is $81\cdot4=324$.
+\end{example}
+
+\section{What the two intersection orders leave undetermined}\label{Mb:boundary}
+One might hope to replace the superspecial hypothesis by a condition on the intersection orders and the two degrees. The following example explains why even the isomorphism types of the individual subgroups do not suffice.
+
+Let $R$ be a complete discrete valuation ring of mixed characteristic $(0,p)$, $p$ odd, containing a primitive $p$th root $\zeta$. Write $h=v(\zeta-1)$ with $v(\varpi)=1$. We recall the split case of the classification of Tate and Oort \cite{13-ot}. A marking is a fixed identification of the generic group with $\F_p$.
+
+\begin{lemma}\label{cyclic}
+All marked finite flat models of $\F_p$ have coordinate orders
+\[
+           R[\varpi^t x]\subset R^{\F_p},\qquad
+           x(a)=[a],\qquad 0\le t\le h.
+\]
+Duality for the pairing $\zeta^{ab}$ sends $t$ to $h-t$.
+\end{lemma}
+\begin{proof}
+This case of Tate--Oort \cite{13-ot} admits a short calculation. Integrality places the coordinate order in $R^{\F_p}$. Split off the constants by evaluation at zero. The action of $\F_p^\times$ splits the augmentation ideal into the lines $R\varpi^{a_j}x^j$ for $1\le j\le p-1$ by character averaging. Multiplication gives $a_j\le a_{j-1}+a_1$. In the addition pullback of $x^j$ the coefficient of $x^{j-1}y$ is a unit for $2\le j\le p-1$, since reduction gives the coefficient $j$. Hence equality holds and $a_j=jt$.
+
+Interpolate the pairing as $\sum_{j=0}^{p-1}c_j x^jy^j$. This is possible since it is a function of the Teichm\"uller product. Here $c_0=1$ and $v(c_j)=jh$. Indeed expand $(1+(\zeta-1))^a$ for $a=0,\ldots,p-1$ in binomial coefficients. In the interpolation of $\binom a\ell$ the coefficient of $x^j$ for $\ell<j$ is divisible by $p$ over $\Z_p$, and is zero for $\ell=0<j$. At $\ell=j$ it is $1/j!$ modulo $p$. All other contributions have strictly higher valuation. Dualizing the scaled monomial basis by this diagonal matrix gives the claimed complementary exponent, which must be nonnegative.
+
+Conversely for $0\le t\le h$ these are Hopf orders. Multiplication uses $x^p=x$. For addition the interpolating polynomial for $[a+b]$ has terms of total degree $1$ or $p$ by simultaneous scaling. The latter coefficients belong to $p\Z_p$ since reduction is linear. Scaling costs at most $(p-1)t\le v(p)$. Negation is linear.
+\end{proof}
+
+Denote the model with exponent $t$ by $C_t$. If $u\ge t$ the identity on labels gives a map $C_t\to C_u$. On the power bases, pullback has diagonal entries $\varpi^{(u-t)j}$ for $0\le j<p$. The polynomial is $F_{u-t}(T)$ for $u>t$.
+
+\begin{proposition}\label{counter}
+There are two generically complementary pairs of Lagrangians in the same finite flat symplectic group of order $p^4$ with identical reductions and pairwise isomorphic individual factors. Their addition maps have equal ranks on both fibres, equal largest exponent and equal index, but different Smith polynomials.
+\end{proposition}
+\begin{proof}
+Take $h=6$, for instance by adjoining a sixth root of $\zeta-1$ to $\mathbb Z_p[\zeta]$. Set
+\[
+ X=C_1\times C_2,\quad X^D=C_5\times C_4,\qquad
+ \G=X\times X^D
+\]
+with its alternating evaluation pairing. Take $X\times 0$ as the first member of both pairs. For the other member use the graph of $f:X\to X^D$ induced on labels by the identity or the transposition of the two coordinates. The two matrices are symmetric, so their graphs are isotropic on the generic fibre and hence everywhere by flatness. Each graph is isomorphic to $X$. Both maps reduce to zero since all their exponent differences are positive.
+
+In coordinates on the two copies of $X$, addition is $(x,y)\mapsto(x+y,f(y))$. Changing variables gives $\id_X\times f$. For the identity and the transposition the two polynomials are respectively
+\[
+           p^2 F_4(T)F_2(T),\qquad p^2 F_3(T)^2 .
+\]
+Both have value $p^4$ at one, constant term $p^2$, degree $6(p-1)$ and derivative $3p^4(p-1)$ at one. The coefficient of $T^2$ is $p^2$ in the first and zero in the second.
+\end{proof}
+
+The distinction is visible on the intersection \emph{over $R$}. It is the kernel of $f$. For a coordinate map $C_t\to C_u$ with $d=u-t>0$, the kernel has coordinate module $R\oplus(R/\varpi^d)^{p-1}$ by imposing $\varpi^d(\varpi^t x)=0$ in the power basis. Thus one intersection has torsion of exponent four and the other of exponent three. Corollary~\ref{contact} precludes this variation for the superspecial model.
+
+% sharpness
+\subsection{Nonuniqueness at a fixed integral intersection}
+\emph{One cyclic calculation.}
+Take the constant additive group $X$ of $\F_{p^b}$, $b\ge1$.
+Write $x_i(z)=[z^{p^{i-1}}]$, reading indices cyclically from $1$.
+For nonnegative integers $w_i$ put
+\[
+  X_i=\pi^{w_i}x_i,\qquad
+  A_w=R[X_1,\ldots,X_b],\qquad
+  X_i^p=\pi^{p w_i-w_{i+1}}X_{i+1}.
+\]
+Work over a ramified Witt ring with residue field $\F_{p^b}$.
+Assume $k_i=p w_i-w_{i+1}\ge0$. These relations of Raynaud
+\cite[Cor.~1.5.1]{raynaud} give a digit basis, since the unscaled
+digits are the first $p^b$ powers of $x_1$, a Vandermonde basis.
+The exact test for $A_w$ to be a Hopf order is
+\[
+                              \max_i k_i\le v(p).
+\]
+
+A rough sufficient bound is $v(p)\ge2(p-1)\sum_i w_i$.
+Modulo $p$ in the Witt ring each $x_i$ is primitive. The
+remaining coproduct terms cost at most the displayed amount
+when we scale the two digit bases.
+
+For the exact bound, $\Delta x_i$ is the limit of
+$(x_1\otimes1+1\otimes x_1)^{p^m}$ for $m\equiv i-1\bmod b$.
+Expand a binomial term of exponents $a,a'$ into base-$p$ digits
+in the two factors. Each carry at position $j-1$ in $a+a'=p^m$
+reduces the combined weight by $k_j$, using cyclic indices.
+The coefficient pays $v(p)$ per carry by the factorial valuation
+formula. Thus multiplying by $\pi^{w_i}$ puts every term in
+$A_w\otimes A_w$. Negation is linear. Conversely
+$\Delta x_{i+1}=(\Delta x_i)^p$ has coefficient $p$ modulo $p^2$
+at $x_i\otimes x_i^{p-1}$, since $x_i$ is primitive modulo $p$.
+Scaling requires $k_i\le v(p)$.
+With $F_0=p$, the map $f_w:X\to\Spec A_w$ has polynomial $\prod_i F_{w_i}$,
+and its kernel ideal is zero at zero and $(\pi^{\min w_i})$ on
+every other component.
+
+\begin{proposition}\label{threeweights}
+For every prime $p$ there are two pairs of subgroups in a single finite flat commutative group killed by $p$, with the same first member and the same scheme-theoretic intersection. Both sums have ranks $p^6,p^3$ and the same index. Their weights are $(u,u,u+2)$ and $(u,u+1,u+1)$, with $u=1$ for odd $p$ and $u=2$ for $p=2$.
+\end{proposition}
+\begin{proof}
+Both triples satisfy the cyclic inequalities. Use the calculation
+above with $b=3$ over a common ring, writing $Y_w=\Spec A_w$.
+In $X\times Y_{(u,u,u+2)}\times Y_{(u,u+1,u+1)}$ pair $X$
+with either graph, setting the unused coordinate to zero.
+The intersections agree by the ideal calculation. As in
+Proposition~\ref{counter}, addition contributes an identity on $X$,
+hence a factor $p^3$. The sums of weights agree whereas the
+coefficients of $T^u$ are $2p^3$ and $p^3$.
+\end{proof}
+
+Thus the threshold $b=2$ for recovery from ranks, kernel and index is sharp for subgroup sums. The example also distinguishes two kinds of information in the kernel. Flatness through a given depth detects the first weight exactly. Even the embedded kernel can lose the later weights.
+
+% realization
+\subsection{How many subgroups give a prescribed Smith polynomial?}
+The factors in Theorem~\ref{weights} satisfy one more restriction for sums. It is the only restriction if we allow the discrete valuation ring and the ambient group to vary.
+
+\begin{theorem}\label{realization}
+Fix a prime $p$, integers $r,l\ge1$ and positive weights $d_1,\ldots,d_b$, allowing the empty list. Then $r\prod_i F_{d_i}(T)$ occurs for the sum of $l$ finite flat subgroups of a finite flat commutative group over some mixed-characteristic $(0,p)$ discrete valuation ring if and only if
+\[
+                      b\le (l-1)v_p(r).
+\]
+If one also prescribes the order $h$ of the generic kernel, the condition becomes
+\begin{equation}\label{sumdivides}
+                            hp^b\mid r^{\,l-1}.
+\end{equation}
+Both conditions are necessary in equal characteristic as well.
+\end{theorem}
+\begin{proof}
+Each subgroup order divides $r$ and their product is $rhp^b$, proving necessity. If $h$ is free, the first condition is just \eqref{sumdivides} for $h=1$.
+
+Choose enough ramification for all the maps $C_0\to C_{d_i}$ of Lemma~\ref{cyclic}. At $p=2$ use the coordinate $x$ with values $0,\varpi^d$ on the two labels and take $v(2)\ge d$. The relation $x^2=\varpi^d x$ and addition polynomial $x+y-(2/\varpi^d)xy$ give the required model directly.
+
+Factor $hp^b$ as a product of $l-1$ divisors $n_j$ of $r$, by distributing each prime power separately. Choose $b_j\le v_p(n_j)$ summing to $b$. Let $X_0$ be constant abelian of order $r$ with elementary abelian $p$-part and cyclic prime-to-$p$ part. In $X_0$ choose subgroups $X_j$ of orders $n_j$, with repetitions allowed. Allocate $b_j$ of the cyclic maps to $X_j$, using distinct $p$-coordinates within that subgroup. Write $Y_j$ for their product target and $f_j:X_j\to Y_j$ for the resulting map.
+
+In $X_0\times\prod_jY_j$ take $X_0$ and the graphs of the $f_j$, with all other entries zero. Replacing the first input by the sum of the $X_0$-coordinates gives the identity on $X_0$ times the cyclic maps, with unused source factors of total order $\prod_j n_j/p^b=h$. This also covers $l=1$, when $h=1$ and $b=0$.
+On functions these transformed coordinates give the product of the required Smith factors, with $r$ copies from the identity. The unused factors give the generic kernel.
+\end{proof}
+
+In particular, for $p\mid r$ the least number of summands is $1+\lceil b/v_p(r)\rceil$. The construction chooses the ramification after the weights. It gives no classification over a fixed base or inside a prescribed torsion group.
+
+% second
+\section{Kernel modules, bounds for the index and composition}\label{Mb:second}
+We first consider a homomorphism and its Cartier dual. For Lagrangians the two kernels describe the same intersection, and together they give a second weight when the special fibres coincide. From \S\ref{sec:centres} onwards we work with arbitrary finite flat groups unless otherwise indicated. The order of each blowup centre is determined by the kernel module. The ideal of the centre gives additional restrictions on the index.
+
+\subsection{The kernels of a map and its Cartier dual}
+Let $f:X\to Y^D$ be a homomorphism, where $X,Y$ are commutative finite flat groups over a discrete valuation ring $R$ of residue characteristic $p$. Assume that $[p]f=0$ and that $f$ is zero on the special fibre. The two pullbacks for $f$ and $f^D:Y\to X^D$ have transposed matrices in dual bases. Write their common polynomial as $\prod_{i=1}^b F_{d_i}$ with $d_1\le\cdots\le d_b$. Put $l=R/\pi$.
+
+\begin{theorem}\label{twokernels}
+If $b\ge2$, the elementary divisors of the two coordinate modules
+\[
+ M_X=\OO(\ker f),\qquad M_Y=\OO(\ker f^D)
+\]
+determine $d_1$ and $d_2$. More precisely, let $c$ be the least torsion exponent on either side. For $Z=X,Y$ put
+\[
+ Q_Z=M_Z/M_Z[\pi^c],\qquad
+ e_Z=\max\bigl(\{0\}\cup\{j\ge1: Q_Z/\pi^j Q_Z
+                    \text{ is free of rank } |Z|/p\text{ over }R_j\}\bigr).
+\]
+Then $d_1=c$ and $d_2=c+\max(e_X,e_Y)$. In mixed characteristic each side satisfies
+\[
+          0\le d_2-c-e_Z\le \max(0,v(p)-(p-1)d_2).
+\]
+\end{theorem}
+
+The rank $|Z|$ is $\dim_l(M_Z/\pi M_Z)$, since the special map is zero. The free rank of $Q_Z$ over $R$ is $|Z|/p^b$, so the maximum is finite. Once the special dimension is $|Z|/p$, the last free depth is simply the smallest positive torsion exponent of $Q_Z$.
+
+\begin{proof}
+By Theorem~\ref{weights}, $d_1=c$. The independent module calculation \eqref{kerneltype} below gives $e_Z=\tau_{Z,2}-c\le D:=d_2-c$. Indeed killing the $\pi^c$-torsion subtracts $c$ from each exponent. A repeated first threshold leaves too small a special dimension, otherwise the smallest remaining exponent is $\tau_{Z,2}-c$. Assume $D>0$.
+
+Complete $R$ and divide both groups by their flat generic kernel closures. The pairing descends by flatness, so both quotients are killed by $p$. As in Theorem~\ref{weights}, the nonzero Smith entries persist. Pulling kernels back along these finite free quotients repeats their modules by the quotient map's rank, preserving the depths.
+
+Write $B_Z=\OO(Z)$ and let $u\in B_X\otimes B_Y$ be the pairing corresponding to $f$. Thus $u^p=1$ and $u\equiv1\bmod\pi$. Put
+\[
+    t(U)=\frac1{p-1}\sum_{a=1}^{p-1}[a]^{-1}(U^a-1),\qquad T=t(u),
+\]
+where $[a]$ denotes the Teichm\"uller lift. On $\mu_p$ this is a coordinate of weight one for the action of $\F_p^\times$. Its derivative at one is a unit, so $1,t,\ldots,t^{p-1}$ form a basis by reduction. In the augmentation ideal the weight-one summand is the line $Rt$, also for $p=2$. Consequently $t^p=\lambda t$ with $\lambda$ a unit times $p$ in mixed characteristic and zero in equal characteristic. For the valuation, the cotangent module at the identity is both $R/(\lambda)$ and $R/(p)$.
+
+The coefficients of $u$ give the matrix of pullback by Cartier duality. Removing $1$ splits off the unit. Taking $T$ projects to character one on either side since $u(ax,y)=u(x,ay)=u(x,y)^a$. The coefficients in the $Y$ variable still generate the kernel ideal $I_X$ since their vanishing in any quotient is equivalent to $u=1$. Those of $T/\pi^c$ generate $(I_X:\pi^c)$, defining $Q_X$. Likewise for $Y$.
+
+The first two Smith entries of $T$ have valuations $c,d_2$. Indeed multiplication by $a$ acts on every cotangent space in
+Theorem~\ref{gradedweights} by $a$, by differentiating addition.
+Average to choose homogeneous lifts of character one in the digit
+bases of Theorem~\ref{weights}. Thus digit $I$ has character
+$\sum i_j\bmod(p-1)$ and degree $\sum i_jd_j$.
+The character projectors split both lattices. Only the first power of the first factor can occur in character one before $d_2$, and the first power of the second contributes there.
+
+Smith reduction gives
+\[
+             T/\pi^c=x\otimes y+\pi^D W
+\]
+with $x,y$ members of bases of the respective augmentation ideals. We claim that on at least one side the $p$th power of this basis vector is a scalar multiple of itself modulo $\pi^D$.
+
+Write $\beta=\lambda/\pi^{(p-1)c}$. It is integral because $(T/\pi^c)^p=\beta(T/\pi^c)$ and $T/\pi^c$ has a unit coefficient. Put $\nu=v(\beta)$, allowing infinity. Binomial expansion gives
+\begin{equation}\label{twopowers}
+ x^p\otimes y^p\equiv\beta\,x\otimes y
+                  \pmod{\pi^{\min(pD,\nu+D)}} .
+\end{equation}
+Indeed intermediate binomial coefficients are divisible by $p$. Put $L=\min(pD,\nu+D)$. If $\nu<pD$, the two factors on the left have coefficient valuations summing to $\nu<L$. Projecting off $Rx$ or $Ry$ therefore makes the respective power vanish to depth at least $L-\nu$. If $L=pD$, at least one power is proportional to its vector through depth $D$, even when $\nu\ge pD$. Otherwise projecting off both lines modulo $\pi^L$ would leave a tensor of valuation below $2D\le L$. When $L<pD$ both work through depth $D$.
+
+If $x^p\in Rx+\pi^j B_X$ for $1\le j\le D$, then $e_X\ge j$. Indeed $Q_X$ modulo $\pi^j$ is the quotient by $x$. The class $\bar x$ in $\bar B_X$ is a nonzero primitive by the first positive Smith step. Thus $1,\bar x,\ldots,\bar x^{p-1}$ span a Hopf subalgebra of dimension $p$ by the digit basis argument. Lift a free basis over this subalgebra. Its products with $1,x,\ldots,x^{p-1}$ give a basis modulo $\pi^j$, and the power relation shows that quotienting by $x$ leaves exactly the free rank $|X|/p$. Apply this also to $y$. The asserted error bound follows from $\nu-(p-1)D=v(p)-(p-1)d_2$.
+\end{proof}
+
+% four
+\subsection{The sharp bound for coincident special fibres}
+Let $L,M$ be Lagrangians of order $n$ in a finite flat commutative group $\G$ with perfect alternating pairing. Assume that $L,M$ are killed by $p$ and $L_l=M_l$. Write $p^b$ for the ratio of the generic and special ranks of addition on functions.
+
+\begin{corollary}\label{lagrangebound}
+For $b\le3$ the two ranks, the index and the coordinate module of $L\cap M$ determine the Smith polynomial of addition. If $b\ge2$, the second weight is given by Theorem~\ref{twokernels} using the intersection for both modules.
+\end{corollary}
+\begin{proof}
+Restrict $\G\to\G/M=M^D$ to $L$. This map vanishes on reduction and its kernel and that of its dual are $L\cap M$ by alternation. By the base change in Theorem~\ref{contactlaw}, addition repeats its entries $n$ times. Theorem~\ref{twokernels} gives the first two weights when present, and the index determines any third.
+\end{proof}
+
+The next two counterexamples use the same two blocks. Here is the common calculation. Take a model $X$ of $\F_p^4$ with augmentation generators and digit bases $z^J$ on $X$ and $w^J$ on $X^D$, where $w_i$ is dual to $z_i$. Write $B=\OO(X)$. Using the pairing $\zeta^{a^tb}$, take symmetric nonsingular matrices $A_1$ reversing the coordinates and $A_2=A_1+E_{33}$. Write $f_j=f_{A_j}$ for the corresponding generic maps to $X^D$. Suppose the pullbacks of $w$ along these maps, up to a common unit, are
+\[
+       \pi^a z_4,\quad \pi^d z_3,\quad
+       \pi^d z_2+\epsilon\pi^c z_3,\quad \pi^a z_1+g z_4
+              \pmod{\pi^H B^+},
+\]
+where $\epsilon=0,1$ respectively, $a,c,d\ge0$, $c<d$, and $g$ is zero or a unit (with $a>0$ for a unit). Put $e=2d-c$ and suppose $H>\max(e,a)$, also $H>2a$ if $g$ is a unit.
+
+The maps extend since the $w_i$ generate. The outer rows give exponents $a,a$ if $g=0$ and $0,2a$ otherwise by subtracting $\pi^a/g$ times the last from the first. The inner rows give $d,d$ or $c,e$ by subtracting $\pi^{d-c}$ times the third from the second when $\epsilon=1$. These operations preserve the digit basis by reduction. The divided rows reduce to the $z_i$ up to units and permutation. Hence their digit products give a basis by Nakayama, proving the asserted weights.
+
+The linear rows generate an ideal containing $\pi^{H-1}B^+$ by the same elimination, so Nakayama absorbs the errors. The kernels coincide exactly when $\pi^c z_3$ belongs to both ideals. Pair $X\times0$ with either graph in $X\times X^D$. Symmetry and nonsingularity give isotropy by flatness and generic complementarity. The intersection is the kernel, and addition multiplies the polynomial by $|X|$ as in Proposition~\ref{counter}. Both weight sums agree.
+
+\begin{proposition}\label{fourweights}
+For every prime $p$ there is a finite flat symplectic group of order $p^8$ over a mixed-characteristic discrete valuation ring, killed by $p$, with two generically complementary pairs of Lagrangians having the same first member, the same embedded intersection and equal indices. All four members are isomorphic and have the same special fibre. The Smith polynomials differ, with $b=4$ in both cases.
+\end{proposition}
+\begin{proof}
+Put $t=(1,2,p+1,2p+1)$, $S=(p-1)\sum_i t_i$ and choose $h>2S$. Adjoin a primitive $p$th root $\zeta$ to $\Z_p$, then a root $\pi$ of $\pi^h=\zeta-1$. This gives a discrete valuation ring $R$ with $v(\pi)=1$ and $v(p)=(p-1)h$.
+
+\emph{An integral model.}
+On $V=\F_p^4$ let $x$ be the column of Teichm\"uller coordinate functions. Set
+\[
+ D=\operatorname{diag}(\pi^{t_i}),\qquad
+ P=I+\pi(E_{13}-E_{24}),\qquad z=DPx .
+\]
+Let $B$ be the $R$-span of $z^J$ for $0\le J_i<p$. The corresponding monomials in $Px$ are a basis of $R^V$ by reduction and interpolation. Thus $\pi^S R^V\subseteq B$. Modulo $pR^V$,
+\[
+ z_1^p=\pi^{p-1}z_1+(\pi^{p-1}-1)z_3,\qquad
+ z_2^p=\pi^{2(p-1)}z_2+(1+(-1)^p\pi^{p-1})z_4,
+\]
+and $z_i^p=\pi^{(p-1)t_i}z_i$ for $i=3,4$. These relations reduce total degree and the errors belong to $\pi B$, proving that $B$ is an algebra. Addition and negation are linear modulo $p$ on the unscaled functions $x$. The tensor lattice contains $\pi^{2S}R^{V\times V}$, so $B$ is a Hopf order, defining $X$.
+
+\emph{Dual generators.}
+Write $w_i$ for the elements of $\OO(X^D)$ dual to the basis terms $z_i$. On the special fibre $z_i$ is primitive, hence $w^J$ evaluates on $z^K$ as $\delta_{J,K}\prod_i J_i!$. Thus the $w^J$ are a basis, and the dual special algebra is a polynomial algebra on the $w_i$ with $w_i^p=0$.
+
+Here $P^{-t}A_j P^{-1}=A_j$. The pairing is $1+\pi^h x(a)^t A_j x(b)$ modulo $\pi^{2h}$ on points by $v(p)\ge h$. Changing bases costs at most $S$ per factor. Taking the coefficient of $z_i(a)$ therefore gives
+\[
+ f_j^*w=\pi^h D^{-1} A_jD^{-1} z
+                \pmod{\pi^{2h-2S}B^+}.
+\]
+This is the common calculation with $g=0$, $a=c=h-2p-2$, $d=h-p-3$, $e=h-4$ and $H=2h-2S>h$. Both ideals contain $\pi^c z_1$ and hence $\pi^c z_3$ by the first power relation, whose error after scaling has valuation at least $v(p)-S+c>e$. The maps reduce to zero. Their weights are $(c,c,d,d)$ and $(c,c,c,e)$, proving all assertions.
+\end{proof}
+
+% three
+\subsection{Three positive weights with a nonzero special map}
+If the special fibres differ, the first failure can occur one step earlier. We modify the preceding construction so that one generator has a unit coefficient. In the reduction of the pairing this leaves an image of order $p$.
+
+\begin{proposition}\label{threelagrange}
+For every odd prime $p$ there are two generically complementary pairs of Lagrangians in a single symplectic group of order $p^8$ killed by $p$, over a mixed-characteristic discrete valuation ring. All four members are isomorphic. The first member and the embedded intersection are the same for the two pairs. The special intersection has order $p^3$. The two weight lists are
+\[
+                   (2,p+1,p+1),\qquad (2,p,p+2).
+\]
+In particular the indices agree.
+\end{proposition}
+\begin{proof}
+Set $h=p+6$ and take $R=\Z_p[\zeta,\pi]$ with $\zeta$ a primitive $p$th root of unity and $\pi^h=\zeta-1$. This is a discrete valuation ring with $v(\pi)=1$ and $v(p)=(p-1)h$. Let $x_i$ be the Teichm\"uller coordinate functions on $V=\F_p^4$. We take the algebra $B=R[z_1,z_2,z_3,z_4]\subset R^V$ given by
+\[
+ \begin{aligned}
+ z_1&=\pi x_1+\pi^2x_3+\pi^{p+3}x_4,&
+ z_2&=\pi^2x_2-\pi^3x_4,\\
+ z_3&=\pi^3x_3,&z_4&=\pi^{p+4}x_4 .
+ \end{aligned}
+\]
+The inverse change has
+\[
+ x_1=\pi^{-1}z_1-\pi^{-2}(z_3+z_4),\qquad
+ x_2=\pi^{-2}z_2+\pi^{-p-3}z_4.
+\]
+In particular $x_i\in\pi^{-m_i} B$ with $m=(2,p+3,3,p+4)$.
+
+\emph{The order and its dual.}
+Write $B^+$ for the functions in $B$ vanishing at zero. In the $p$th powers of $z_1,z_2$ the mixed terms belong to $\pi^{4p-6} B^+$, since each summand of either generator belongs to $\pi^{-p-1}B^+$ and $v(p)-p(p+1)=4p-6$. The pure terms give
+\[
+ \begin{aligned}
+ z_1^p&\equiv\pi^{p-1}z_1+
+        \pi^{p-2}(\pi^{p-1}-1)z_3+
+        \pi^{p-2}(\pi^{p^2+p-2}-1)z_4,\\
+ z_2^p&\equiv\pi^{2p-2}z_2+\pi^{p-3}(1-\pi^{p-1})z_4
+ \end{aligned}
+ \quad\pmod{\pi^{4p-6} B^+}.
+\]
+For $i=3,4$ the exact relation is $z_i^p=\pi^{(p-1)m_i}z_i$. Thus the $z^J$, $0\le J_i<p$, span $B/\pi B$ by reduction of powers. Since $B$ is finite over $R$ and has generic rank $p^4$, they form an $R$-basis.
+
+As in Lemma~\ref{cyclic}, every nonlinear term in addition on a Teichm\"uller coordinate has total degree $p$ and coefficient divisible by $p$. In the coproduct of a summand $\pi^a x_i$ the nonlinear terms therefore have valuation at least $(p-1)h+a-pm_i$ in $B\otimes B$. These bounds are nonnegative. Only $-\pi^3 x_4$ at $p=3$ can give equality. Negation and the counit preserve $B$, so this defines a finite flat group $X$ killed by $p$.
+
+Let $w_i\in\OO(X^D)$ be dual to the basis elements $z_i$. The $w^J$ are a basis. Indeed the $z_i$ are primitive on the special fibre except possibly $z_2$ when $p=3$, whose extra coproduct terms are cubic in $z_4$. In an iterated coproduct of $z^K$ these terms only increase total degree, since $z_4^p$ vanishes on reduction and the other exponents do not increase. Thus the evaluation matrix of $w^J$ on $z^K$ is triangular modulo $\pi$ with diagonal $\prod_i K_i!$.
+
+\emph{The two pairings.}
+For $A=A_1,A_2$ as above, $\zeta^{a^t A b}$ is a product over the nonzero entries $A_{ij}$ of
+\[
+           \sum_{k=0}^{p-1}c_k x_i(a)^k x_j(b)^k,
+           \qquad c_0=1,\qquad v(c_k)=kh,
+\]
+by the interpolation in Lemma~\ref{cyclic}. Each term is integral in $B\otimes B$ since $m_i+m_j\le h$ for the indicated pairs. The maps thus extend over $R$.
+
+The coefficient of $z_i(a)$ in the pairing is $f_A^*w_i$. Terms of total degree at least two in the $z(a)$ variables before reduction can contribute to these four coefficients only in $\pi^{3(p-1)}B^+$. Indeed $z_1(a)$ and $z_2(a)$ each occur in just one factor and with exponents below $p$. Only the power relations for $z_3(a)$ and $z_4(a)$ can reduce total degree. Consequently the four pullbacks, up to the common unit $c_1/\pi^h$, are
+\[
+  \pi z_4,\quad \pi^{p+1}z_3,\quad
+  \pi^{p+1}z_2+\epsilon\pi^p z_3,\quad
+  \pi z_1-2z_4
+           \pmod{\pi^{3(p-1)} B^+},
+\]
+where $\epsilon=0,1$ respectively. This follows by substituting the inverse change into the linear term $c_1 x(a)^tA x(b)$.
+
+Apply the common calculation preceding Proposition~\ref{fourweights} with $a=1,g=-2,c=p,d=p+1,e=p+2$ and $H=3(p-1)>e$. The two lists have one extra zero, giving special rank $p$ and special intersection of order $p^3$. Both ideals contain $\pi^2z_1$ and $\pi z_1-2z_4$, so contain $\pi^p z_4$. Multiplying the relation for $z_1^p$ by $\pi^2$ now gives $\pi^p z_3$ in both, as required.
+\end{proof}
+
+At $p=3$ the two restricted maps require respectively six and nine coordinates to recover an image vector modulo $\pi^4$. Indeed, for $(2,4,4)$ only degrees $0,2$ contribute in Proposition~\ref{coordinatecount}, whereas for $(2,3,5)$ degree $3$ contributes as well. Each has multiplicity three. For addition the corresponding counts are multiplied by $81$.
+
+% blowups
+\subsection{The kernel module and the centres of blowup}\label{sec:centres}
+Return to the inclusion $A\subset B$ of \S\ref{symm}, after removing the generic kernel and restricting to the flat closure of the image. Starting at $A_0=A$, put
+\[
+ A_{j+1}=R[\pi^{-1}(A_j\cap\pi B)]\subset B,\qquad
+ D_j=\im(A_j\to B/\pi B),\qquad r_j=\dim_l D_j .
+\]
+This is the standard sequence of N\'eron blowups \cite{ww,ndh}. At each step the centre is the scheme image on the special fibre, of order $r_j$. Indeed its ideal in $A_j$ is $I_j=A_j\cap\pi B$. The coproduct takes $I_j$ into $I_j\otimes A_j+A_j\otimes I_j$ by reduction modulo $\pi$. Dividing by $\pi$ therefore yields a Hopf subalgebra of the generic algebra. Each $A_j$ is finite free since it lies in $B$. The sequence reaches $B$ since $\pi^N B\subset A$ for large $N$.
+
+% kernellayers
+For a fixed source order the numbers $r_j$ record exactly the elementary divisors of the coordinate module of the scheme kernel. In particular the kernel and these numbers cannot supply independent constraints on the Smith polynomial.
+
+\begin{theorem}\label{blowupranks}
+Let $f:X\to Z$ be as in Theorem~\ref{weights}. Put $C=\OO(X)$, $M=\OO(\ker f)$ and $h=\rk_R M=|X|/m$. For $j\ge0$ let $f_j:X\to\Spec A_j$ be the induced map. Then
+\begin{equation}\label{layeridentity}
+   \OO(\ker f_j)=M/M[\pi^j],\qquad
+   q_j:=\dim_l(\pi^j M/\pi^{j+1}M)=\frac{|X|}{r_j}.
+\end{equation}
+The first identification is canonical as a quotient of $C$. Order the Smith weights $d_1\le\cdots\le d_b$ with repetitions. For $1\le i\le b$ put
+\[
+        \tau_i=\min\{j:r_j\ge r_0p^i\}
+              =\min\{j:q_j\le hp^{b-i}\}.
+\]
+Then
+\begin{equation}\label{kerneltype}
+     M\simeq R^h\oplus
+       \bigoplus_{i=1}^b(R/\pi^{\tau_i})^{h(p-1)p^{b-i}},
+     \qquad \tau_i\le d_i.
+\end{equation}
+We have $\tau_1=d_1$ if $b>0$. Under the hypotheses of Theorem~\ref{twokernels}, the two sequences for $f$ and $f^D$ satisfy
+\[
+                     d_2=\max(\tau_{X,2},\tau_{Y,2}).
+\]
+Even both sequences of orders together with the index need not determine $d_3$.
+\end{theorem}
+\begin{proof}
+\emph{One division.}
+Write $J_j=A_j^+C$ for the ideal of $\ker f_j$, where $+$ denotes the augmentation ideal. We claim that
+\[
+               J_j\cap\pi C=(A_j^+\cap\pi C)C .
+\]
+The issue is that a sum of products can vanish on reduction even if its individual terms do not. Put $L=(A_j^+\cap\pi C)C$. Since $B\subset C$ is split on modules, the image of $A_j$ in $\bar C=C/\pi C$ is $D_j$. There are natural maps
+\[
+      D_j^+\otimes_{D_j}\bar C\ \longrightarrow\ J_j/L
+                       \ \longrightarrow\ \bar C .
+\]
+The first sends a tensor to the product of lifts. It is well defined since $\pi J_j\subset L$ and two augmentation lifts differ by an element of $L$. It is surjective by definition of $J_j$. The composite is injective by flatness of $\bar C$ over $D_j$, since the group map on the special fibre is faithfully flat onto its image. Hence the second map is injective, proving the claim.
+
+The positive generators of $A_{j+1}$ may be taken to be $x/\pi$ with $x\in A_j^+\cap\pi C$. Indeed $A_j\cap\pi C=A_j\cap\pi B$ and one subtracts the constant term before dividing. It follows that
+\[
+       \pi J_{j+1}=J_j\cap\pi C,\qquad
+       J_{j+1}=(J_j:\pi),\qquad J_j=(J_0:\pi^j).
+\]
+This proves the first assertion. Multiplication by $\pi^j$ identifies the reduction of $C/J_j$ as a module with $\pi^jM/\pi^{j+1}M$. The order of the special kernel of $f_j$ is $|X|/r_j$, proving \eqref{layeridentity}.
+
+\emph{Comparison with the Smith filtration.}
+Let $V_a$ be the filtration of $\bar B$ in \S\ref{symm}. Repeated division gives $V_j\subset D_j$. For fixed $j$, filter $D_j$ by $D_j\cap V_a$. Its associated graded is a Hopf subalgebra of $\gr\bar B$. For the coproduct extend an adapted basis of $D_j$ to an adapted basis of $\bar B$ and use the tensor basis. The two graded algebras agree through degree $j$. Their Hilbert series factor as in Theorem~\ref{weights}, with common constant term $r_0$. Cancelling up to degree $j$ gives the same weights through $j$. Thus
+\[
+          r_j=r_0p^{k_j},\qquad
+          \#\{i:d_i\le j\}\le k_j\le b .
+\]
+The integers $k_j$ increase weakly from zero to $b$, so $k_j=\#\{i:\tau_i\le j\}$ and $\tau_i\le d_i$. Now $q_j=hp^{b-k_j}$. The multiplicity of $R/\pi^j$ in $M$ for $j>0$ is $q_{j-1}-q_j$. Expanding this difference proves \eqref{kerneltype}, including simultaneous jumps. The first jump is the least torsion exponent, which equals $d_1$ by \eqref{flattest}.
+
+\emph{Duality.}
+The first two parts apply separately to $f$ and $f^D$, without using Theorem~\ref{twokernels}. In its setting the calculation of $e_Z$ there now gives the second-weight formula. In Proposition~\ref{fourweights} the two symmetric maps have the same kernel, hence the same $r_j$ on both sides by \eqref{layeridentity}. Their third weights differ.
+\end{proof}
+
+For example, the maps $f_d$ in Proposition~\ref{threeweights} have $h=1$ and $\tau=(u,u,u)$, although their Smith weights are $(u,u,u+2)$ and $(u,u+1,u+1)$. In the other direction, a product of cyclic maps with weights $(u,u,u+2)$ has $\tau=(u,u,u+2)$ by the calculation below. Thus even with the two ranks and the source order fixed, neither the Smith polynomial nor the kernel module determines the other in general.
+
+\subsection{The least index for a given kernel module}
+The inequalities in \eqref{kerneltype} have a simultaneous equality case for every allowable list of kernel exponents. Here the kernel is prescribed only as an $R$-module by its free rank and the multiplicities of its cyclic factors. We allow the base to vary.
+
+\begin{theorem}\label{kernelminimum}
+Fix $r,h\ge1$, $b\ge0$ and positive integers $\tau_1\le\cdots\le\tau_b$. Among maps of special rank $r$ with kernel module of type \eqref{kerneltype}, the least possible index is
+\[
+                  \frac{rp^b(p-1)}{2}\sum_{i=1}^b\tau_i .
+\]
+It is attained precisely for the polynomial $r\prod_i F_{\tau_i}$. At this minimum the ordered list of Smith exponents is componentwise least.
+
+For sums of $l$ subgroups the same minimum is attained whenever \eqref{sumdivides} holds. Otherwise no such sum exists.
+\end{theorem}
+\begin{proof}
+The special kernel has order $hp^b$, so $|X|=rhp^b$ and $m=rp^b$. Pair each digit sum $\sum j_i d_i$ with $\sum j_i\tau_i$ for the same digits $0\le j_i<p$, taking $r$ copies of each. Every sum decreases weakly, hence so does every order statistic. Summation gives the bound and equality requires $d_i=\tau_i$ for all $i$.
+
+Take the product of the maps $C_0\to C_{\tau_i}$ of Theorem~\ref{realization} over a sufficiently ramified base. Each kernel has module $R\oplus(R/\pi^{\tau_i})^{p-1}$. Tensor these modules, taking the first torsion factor in position $i$. Its exponent survives since all later exponents are at least $\tau_i$. This gives $(p-1)p^{b-i}$ copies. Adjoin an identity factor of order $r$ and a constant source factor of order $h$ mapped to the identity. This realizes \eqref{kerneltype} with equality.
+
+The construction in Theorem~\ref{realization} with $d_i=\tau_i$ becomes exactly this product after the indicated change of inputs. Its kernel therefore has the required module. Necessity of \eqref{sumdivides} was proved there.
+\end{proof}
+
+In the theta setting of \eqref{meet}, let $f$ be addition on $H\times J$. Then the observations of common operators satisfy
+\begin{equation}\label{centresoperators}
+ \dim_l\im(E_{j+1}\to E_1)
+       =q_j=\frac{|H||J|}{r_j}\qquad(j\ge0).
+\end{equation}
+Indeed the left side counts the free summands and the torsion
+exponents greater than $j$ in $\OO(H\cap J)$. Thus for fixed
+subgroup orders the dimensions of liftable common operators, the
+orders of the blowup centres and the module type of the intersection
+determine one another. They give the sharp lower bound above and
+the upper bound of Theorem~\ref{indexrange}. At either endpoint
+they give the entire Smith polynomial. Away from the endpoints
+there can be exponentially many choices even for Lagrangians
+(Corollary~\ref{pairedloss}). The realization here concerns
+subgroup sums with variable ambient group.
+
+% onejump
+\subsection{A single torsion exponent}
+Suppose the kernel module has nonzero torsion and every torsion summand has exponent $c$. By Theorem~\ref{blowupranks} all $b$ thresholds are $c$. In this case the filtered algebra $H$ of Theorem~\ref{gradedweights} gives a complete answer.
+
+\begin{theorem}\label{singlejump}
+Fix $p$, $b\ge1$, $h,r,c\ge1$. Let the special rank be $r$ and the prescribed kernel module have type
+\[
+                      R^h\oplus(R/\pi^c)^{h(p^b-1)}.
+\]
+Allowing the base and groups to vary, the possible Smith weights are exactly the lists
+\begin{equation}\label{gapcriterion}
+               d_1=c,\qquad d_i\le d_{i+1}\le p d_i\quad(1\le i<b).
+\end{equation}
+In every such map the multiplicity of $j$ is
+\[
+       \dim_l\bigl((P(H)\cap W_j)/(P(H)\cap W_{j-1})\bigr),
+       \qquad P(H)=\{x\in H:\Delta x=x\otimes1+1\otimes x\}.
+\]
+All lists can be realized in mixed characteristic with the same source and the same embedded kernel.
+\end{theorem}
+\begin{proof}
+\emph{Generators at the first jump.}
+The first weight is $c$, so $V_i=V_0$ for $i<c$. We show that $V_c$ generates $\bar B$ as an algebra. Put $L_j=\{x\in B:\pi^j x\in A\}$. For $j<c$, Smith bases give $L_j\subset A+\pi^{c-j}B$. We claim that $A_j=R[L_j]$ for $0\le j\le c$. Start at $j=0$. Before step $c$ each generator in $L_j$ is a sum of an element of $A$ and one of $L_j\cap\pi B$. Thus an element of $A_j\cap\pi B$ is a sum of an element of $A\cap\pi B$ and terms each containing a factor from $L_j\cap\pi B$. Dividing that factor by $\pi$ places it in $L_{j+1}$. This gives $A_{j+1}\subset R[L_{j+1}]$, and the opposite inclusion follows by repeated division. Since $r_c=m$, reduction at step $c$ proves the assertion.
+
+It follows that $W_c$ generates $H$. Since $W_{c-1}=l$, the coproduct filtration makes every augmentation element of $W_c$ primitive. In particular $H$ is generated by primitives.
+
+\emph{The induced filtration on primitives.}
+The digit basis argument after Theorem~\ref{gradedweights} now
+gives $\dim_l P(H)=b$ and the stated multiplicity formula.
+
+No proper filtered piece of $P(H)$ containing $W_c^+$ is
+closed under $p$th powers. Otherwise its digit monomials span $H$
+with fewer than $p^b$ elements. Thus $d_{i+1}\le p d_i$.
+At equality some primitive of degree $d_i$ has a $p$th power
+of degree $d_{i+1}$. This power survives in $E$.
+
+\emph{Realization.}
+Apply the cyclic construction preceding Proposition~\ref{threeweights}
+with $w_i=d_i$. The closing inequality $pd_b\ge d_1$ is automatic.
+The carry costs are bounded by $p d_b-c\le(p^b-1)c$, so one ring suffices. The kernel ideal depends
+only on $c$. Adjoin an identity of order $r$ and an unused constant
+source factor of order $h$.
+\end{proof}
+
+In particular the largest possible index in this case is $rp^b c(p^b-1)/2$, attained only for $d_i=p^{i-1}c$. The least index occurs only for $d_i=c$ throughout. More generally, with an index prescribed one need only retain the lists in \eqref{gapcriterion} with the corresponding sum. All remaining lists still have a common embedded kernel in the construction.
+
+\subsection{The ambiguity in the Frobenius degrees}
+The weights $1,2,3$ at $p=3$ can give three generators or
+two generators and a cube. With $1,3$ alone a single torsion
+exponent forces the cube. The difference is the intermediate weight.
+
+\begin{proposition}\label{powercontrast}
+In Theorem~\ref{singlejump}, the possible refinements of the weights
+into the strings of Theorem~\ref{gradedweights} have just one
+additional condition. Whenever $d_{i+1}=p d_i$, at least one string
+must contain the consecutive terms $d_i,p d_i$. All admissible
+refinements occur with the same embedded kernel.
+
+For an arbitrary kernel module and $b\le2$, the polynomial and
+module determine the refinement. A nonsingleton string occurs
+precisely for $b=2$, $d_2=p d_1$, $\tau_2=d_1$.
+\end{proposition}
+\begin{proof}
+At an equality the surviving power in Theorem~\ref{singlejump}
+is an initial form of a primitive. Such initial forms in an adapted
+basis generate $E$ with independent digit monomials. Each of their
+$p$th powers is a linear combination of them. The span of these
+powers generates $E^{[1]}$ and maps onto $Q(E^{[1]})$.
+More generally let $P_a$ span the $p^a$th powers of the basis.
+Then $P_a/P_{a+1}\to Q(E^{[a]})$ is onto. Summing dimensions
+gives $b$ on each side, hence isomorphisms. Thus $P_1$ in degree
+$pd_i$ counts the strings passing from $d_i$ to $pd_i$, proving
+necessity.
+
+Conversely write the strings in increasing order of their first
+terms $s_j$, with last terms $t_j$. For every proper prefix,
+\[
+                     s_{j+1}<p\max_{i\le j} t_i .
+\]
+Indeed a larger gap violates \eqref{gapcriterion}, and equality
+would require a string crossing from the prefix to its complement.
+Read first the strings setting a strict record for $t_j$, starting
+with the first. Then read all remaining strings in reverse index
+order. By the displayed inequality each new string starts strictly
+below $p$ times the preceding end, also on closing the cycle.
+Use this cyclic order in the construction of
+Theorem~\ref{singlejump}. Writing $y_i$ for the initial forms of
+the $x_i$ and $w_i$ for their assigned weights gives
+\[
+ y_i^p=\begin{cases}
+       y_{i+1},&w_{i+1}=p w_i,\\
+       0,&w_{i+1}<p w_i .
+       \end{cases}
+\]
+Thus precisely the prescribed strings survive.
+
+For $b\le2$ the only possible longer string is $(c,pc)$ with
+$c=d_1$. Then $E$ is generated in degree $c$. Hence $W_c$
+generates $H$, by induction on degree. As $V_c\subseteq D_c$,
+the image of $D_c$ in $H=\bar B/V_0^+\bar B$ is all of $H$.
+Thus $\bar B/D_c^+\bar B=l$, so $r_c=m$ by faithful flatness,
+forcing $\tau_2=c$. The converse follows from the first part.
+\end{proof}
+
+With a single torsion exponent, writing $m_d$ for the multiplicity of $d$, the
+possible dimensions of $Q(E)$ are every integer from
+\[
+ b-\sum_{d>0}\min(m_d,m_{pd})
+ \quad\text{to}\quad b-\#\{i:d_{i+1}=p d_i\}.
+\]
+Indeed choose the number of links from $d$ to $pd$ independently
+in each allowed interval and match copies. Each copy can take one
+incoming and one outgoing link.
+
+For every prime, take $c<e<pc$ (use $c=2,e=3$ for $p=2$).
+The cyclic orders $(c,e,pc)$ and $(c,pc,e)$ give distinct arrays
+for the same polynomial and embedded kernel.
+For example, take $p=3$, $c=1$ and $e=2$ on the constant additive group of $\F_{27}$. Both maps have index $162$ and kernel module $R\oplus(R/\pi)^{26}$. The separate cotangent degrees are
+\[
+\begin{array}{c|cc}
+(t_1,t_2,t_3)&Q(E)&Q(E^{[1]})\\ \hline
+ (1,2,3)&1,2,3&\text{none}\\
+ (1,3,2)&1,2&3
+\end{array}
+\]
+In the first map degree three supplies a generator. In the second it records the cube of a generator already visible in degree one.
+
+% rigidity
+\subsection{The largest index and the equations of the centre}
+In the standard sequence for $A\subset B$ put
+\[
+   N_j=m/r_j=p^{b_j},\qquad
+   \mathfrak j_j=\ker(\bar A_j\longrightarrow D_j),\qquad
+   t_j=\text{least number of generators of }\mathfrak j_j .
+\]
+Thus we count equations in the special fibre of $\Spec A_j$. The kernel module of Theorem~\ref{blowupranks} is on the other side of the map. Write $t=t_0$ and
+\[
+         L(a)=\frac{p^a-1}{p-1},\qquad
+         C(t)=\sum_{a=1}^{t-1} L(a)
+\]
+with empty sums zero.
+
+\begin{theorem}\label{kernelmaximum}
+Suppose $b>0$. Then $1\le t\le b$, and the $t_j$ decrease weakly. Put
+\[
+ u_1=\tau_1,\qquad u_{i+1}=p u_i+\tau_{i+1}-\tau_i,\qquad
+ v_i=u_i-L(\max(0,i-b+t-1)).
+\]
+For each $k$, the sum of the $k$ largest weights is at most the corresponding sum for $v$. In particular
+\begin{equation}\label{centrecost}
+  \sum_i d_i\le \sum_i v_i=\sum_i p^{b-i}\tau_i-C(t).
+\end{equation}
+Equality holds precisely for $d_i=v_i$ throughout. For fixed kernel type all $1\le t\le b$ attain their bounds with the same embedded kernel, allowing the base and groups to vary.
+
+Without prescribing $t$, the following conditions are equivalent.
+\begin{enumerate}
+\item $\sum_i d_i=\sum_i p^{b-i}\tau_i$.
+\item The index of $A\subset A_1$ is $m(N_0-1)/2$.
+\item $\mathfrak j_0$ is principal.
+\item $d_i=u_i$ for every $i$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The image of $A_j$ in $\bar A_{j+1}$ is $D_j$ since $A_j\cap\pi A_{j+1}=A_j\cap\pi B$. The first blowup of $A_j$ inside $A_{j+1}$ gives $A_{j+1}$, so the thresholds of this step are all one by Theorem~\ref{blowupranks}. Assume $b_j>0$ and write $e_1,\ldots,e_{b_j}$ for its increasing weights. Use $V,H,W,E$ for this step as in Theorem~\ref{gradedweights}. The descending filtration
+\[
+     U_q=\im(A_j\cap\pi^q A_{j+1}\longrightarrow \bar A_j)
+\]
+has $U_1=\mathfrak j_j$. Division by $\pi^q$ identifies $U_q/U_{q+1}$ with $V_q/V_{q-1}$, as one sees in Smith bases. The identifications respect products, so
+\[
+              \gr_U\bar A_j\simeq D_j\otimes_l E .
+\]
+Put $s=\#\{i:e_i=1\}$. Since $U_1/U_2$ is free of rank $s$ over $D_j$, and homogeneous algebra generators of $E$ lift to ideal generators of $U_1$ by descending induction, we have
+\[
+                  s\le t_j\le \dim_l Q(E)\le b_j.
+\]
+
+In fact $t_{j+1}\le s$. The centre ideal is nilpotent by surjectivity on spectra, so its number of generators is the dimension of its conormal fibre at the identity. Indeed the graded algebra of its powers splits over $D_{j+1}$, making its conormal free. Compute that fibre after base change along $D_j\to l$, permissible by flatness of $D_{j+1}$ over $D_j$. This leaves a Hopf quotient $H\to H'$. By Theorem~\ref{singlejump} the source is generated by $s$ primitives. In $H'$ take the successive $p$th powers of their images one generator at a time, stopping each string at its first dependence on earlier terms. The $s$ stopping relations present $H'$ since they reduce products to independent digits on the retained primitives. Thus $s$ equations suffice.
+
+Each equality $e_{i+1}=p e_i$ requires a distinct step within
+a string by Proposition~\ref{powercontrast}. Thus there are at most
+$b_j-\dim_l Q(E)\le b_j-t_j$ equalities.
+We can now estimate the individual weights of the step. We have $e_1=1$ and $e_{i+1}\le p e_i$. At least $a=\max(0,i-b_j+t_j-1)$ of the first $i-1$ inequalities are strict. Each strict inequality costs at least one at its position, and the losses propagate by multiplication by $p$. Thus
+\[
+             e_i\le p^{i-1}-L(a).
+\]
+The sum lost in this step is at least $C(t_j)$. Pad the step lists on the left to length $b$. Ignoring losses, position $i$ contributes zero if $\tau_i\le j$, and otherwise $p^{i-1-\#\{\nu:\tau_\nu\le j\}}$. Summation over $j$ gives $u_i$ by the recurrence. Theorem~\ref{weightcomposition} gives the asserted bounds on final sums on retaining just the first step's losses. Retaining all losses gives
+\[
+         \sum_i d_i\le \sum_i p^{b-i}\tau_i-\sum_{j\ge0}C(t_j),
+\]
+since the weight sums add and $\sum_i u_i=\sum_i p^{b-i}\tau_i$. In particular the unrestricted maximum for the first step requires $t=1$.
+
+\emph{One equation.}
+Let $x\in A$ lift a generator of $\mathfrak j_0$ and $C_0$ lift a basis of $D_0$. Then $C_0x^q$ for $q<N_0$ is a basis of $A$, since the graded algebra of the powers of the ideal is $D_0\otimes l[T]/T^{N_0}$ by splitting and dimension. Set $y_0=x/\pi$. At each step $A_{j+1}=A_j[y_j]$. Both $\bar A_{j+1}$ and $D_{j+1}$ are free over $D_j$, generated as algebras by $y_j$. Hence the first $N_j$ and $k_j=r_{j+1}/r_j$ powers respectively give bases, by generation on fibres. In particular the first index is $m(N_0-1)/2$.
+
+Form $C_{j+1}=C_j\{1,y_j,\ldots,y_j^{k_j-1}\}$. If $N_{j+1}>1$, represent $y_j^{k_j}$ in $D_{j+1}$ by $P_j$ in the span of $C_{j+1}$ and put $y_{j+1}=(y_j^{k_j}-P_j)/\pi$. The monic relation generates the next ideal by dimension, continuing the construction to a basis of $B$.
+
+Give $C_0$ weight zero and $y_j$ weight $s_j$, with $s_0=1$, $s_{j+1}=k_js_j+1$. Every product in $C_{j+1}$ has weight below $k_js_j$, by induction. Hence scaling each vector by its weight puts it in $A$, with $\pi^{k_js_j}P_j\in\pi A$. The scaled basis therefore reduces to $C_0x^q$ in mixed radix order and is a basis of $A$. Writing $k_j=p^{a_j}$ gives successive blocks of weights $s_j,ps_j,\ldots,p^{a_j-1}s_j$, empty for $k_j=1$. These are the $u_i$ since $j+1$ occurs $a_j$ times. This proves all four equivalences.
+
+Suppose equality holds in \eqref{centrecost}, with $t>1$. Every later nontrivial centre is principal by the bound including all losses. Thus the padded weights for $A_1\subset B$ are $\beta_i=u_i-p^{i-1}$, and those of $A\subset A_1$ are $e_i=v_i-\beta_i$. If $p=2$ and $t=b$, all $e_i=1$ and Theorem~\ref{weightcomposition} gives $d_i=\beta_i+1$. Here any common initial padding by zeros can be discarded, since the differences in those positions are zero.
+
+Otherwise $e_2>1$. In the first step $H$ is generated by one primitive $z\in W_1$. Its powers $z^{p^{i-1}}$ are independent for $1\le i\le b$, and have degrees $e_i$. A dependence before the $b$th power in this list would make fewer than $p^b$ ordinary powers span $H$. For the degrees, argue by induction. The $e_i$ increase strictly and $e_{i+2}>p e_i$ whenever defined. The next power is independent of the first $i$ primitives and has degree at most $p e_i$. Thus it has degree exactly $e_{i+1}$. Thus $z^q$ has degree $\alpha(q)=\sum_i q_i e_i$ for $q=\sum_i q_i p^{i-1}<N_0$ by the digit basis.
+
+Choose $y\in V_1\subset\bar A_1$ with initial form $1\otimes z$ in $D_0\otimes E$, writing $z$ also for its initial form. For the right translation coaction $\rho:\bar A_1\to\bar A_1\otimes H$ this means
+\[
+                         \rho(y)=y\otimes1+1\otimes z .
+\]
+Indeed the splitting used in Theorem~\ref{weights} respects right translation by the kernel, and the possible degree-zero error vanishes by the counit. The same identity holds for each $p$-power with both variables raised to that power. Thus $y^{p^{i-1}}$ has degree $e_i$ and initial form $1\otimes\operatorname{in}(z^{p^{i-1}})$. A higher degree would give a positive-degree invariant, impossible since in $D_0\otimes E$ the invariants are $D_0$. At degree $e_i$ the difference from the stated initial form is likewise invariant. Consequently $C_0 y^q$ is an adapted basis for $V$, with degrees $\alpha(q)$.
+
+Write $k=r_1/r_0$. The image of $y$ generates $D_1$ over $D_0$, so a monic polynomial $P(y)$ of degree $k$ generates $\mathfrak j_1$ by the preceding dimension argument. For the tail $A_1\subset B$ use $C_0y^a$, $0\le a<k$, as lifts modulo $\pi$ of the basis of $D_1$ and $P(y)$ as generator of $\mathfrak j_1$. Its scaled basis just constructed reduces in $\bar A_1$ to
+\[
+               C_0 y^a P(y)^n,\qquad q=a+kn<N_0,
+\]
+with exponents $\gamma(q)=\sum_i q_i\beta_i$. For a trivial tail take $n=0$. These basis elements are monic triangular in $C_0y^q$.
+
+Lift the adapted first basis to a Smith basis by the definition of $V$. The change to the tail basis has unit principal minors by triangularity on reduction. In the composite these minors have valuations given by the corresponding sums of $\alpha(q)+\gamma(q)$, the digit sums of $v$ with repetition $r_0$. Hence each initial sum of the full ordered exponents is at most its counterpart for $v$. But $d$ has initial sums at least those of $v$ by \eqref{centrecost} and the bounds at each cut. Lexicographic reflection in Proposition~\ref{intermediate} forces $d=v$. Indeed majorization also passes directly to digit sums by taking convex combinations of permutations. Theorem~\ref{indexrange} below proves attainment.
+\end{proof}
+
+% range
+\subsubsection{The cyclic Fourier matrix}
+Let $q=p^b$ and take $R=\Z_p[\zeta_q]$ with $\pi=\zeta_q-1$. Apply Theorem~\ref{kernelmaximum} to the map $\Z/q\Z\to\mu_q$ sending $x$ to $\zeta_q^x$. Its pullback is the Fourier matrix. The special image has ideal $(T-1)$, so the upper bound is attained. On component $x\ne0$ the kernel has equation $\zeta_q^x-1=0$, of valuation $p^{v_p(x)}$. Thus $\tau_i=p^{i-1}$ by \eqref{kerneltype}. The recurrence gives $d_1=1$ and
+\[
+             d_{j+1}=(j+1)p^j-jp^{j-1}\qquad (1\le j<b).
+\]
+Each weight exceeds the sum of $p-1$ copies of all earlier weights. The Smith entries are therefore in base-$p$ digit order. For $a=\sum_{j=0}^{b-1}a_jp^j$, $a_b=0$, the entry numbered $a+1$ has valuation
+\[
+           \sum_{j=0}^{b-1}a_j d_{j+1}
+                 =\sum_{j=0}^{b-1}(a_j-a_{j+1})(j+1)p^j .
+\]
+This recovers the formula of K\"unzer and Weber \cite[(3.15)]{wedderburn} from the kernel and the single equation of the special image.
+
+The component lengths are exactly the intersection data for the two graphs in Section~\ref{app13}.
+
+\subsubsection{Changing characteristic at finite precision}\label{transport15}
+Suppose two finite free Hopf algebras $B$ over discrete valuation rings agree modulo $\pi^K$, including an identification of the truncated bases and uniformizers. Fix an integer $N\ge0$ with $2N<K$. All Hopf orders
+\[
+                           \pi^N B\subseteq A\subseteq B
+\]
+correspond by taking inverse images. Indeed the lattice interval agrees modulo $\pi^K$. Products, unit and antipode can be checked there, and coproducts can too since $A\otimes A$ contains $\pi^{2N}(B\otimes B)$. Thus all operations and inclusions on the interval agree modulo $\pi^{K-2N}$ in the orders' own bases. For the tensor assertion choose lifts of corresponding Smith bases. Dividing out the two row exponents loses at most $2N$ digits.
+
+Inclusions preserve all Smith lists under this correspondence, since the lattice quotients themselves agree. Even equality of embedded kernels is preserved. For $A\subseteq D$ in the interval the kernel ideal $A^+D$ contains $\pi^N D^+$. Work in augmentation ideals, direct summands by the unit, and compare modulo $\pi^N D^+$ using $K>2N$. Multiplication into $D$ and the inclusion $A\to D$ each lose at most $N$ digits, as only one output exponent is removed. This argument will also lift the obstruction in Example~\ref{hiddenpower}.
+
+\subsection{All indices with the same embedded kernel}
+\begin{theorem}\label{indexrange}
+Fix $p,r,h,b$ and $\tau_1\le\cdots\le\tau_b$ as in Theorem~\ref{kernelminimum}. Among homomorphisms with special rank $r$ and kernel module of type \eqref{kerneltype}, the possible weight sums are exactly the integers in
+\begin{equation}\label{Mb:interval}
+          \sum_i\tau_i\ \le\ S(f)\ \le\
+                 \sum_i p^{b-i}\tau_i
+                 =\frac{\len_R M_{\rm tors}}{h(p-1)} .
+\end{equation}
+All occur over one mixed-characteristic base with a common source and embedded kernel. More precisely, for $b>0$ this holds for every list of positive integers $t_i$, in the given order, satisfying
+\begin{equation}\label{Mb:chain}
+ t_1=\tau_1,\qquad \tau_{i+1}\le t_{i+1}\le p t_i+\tau_{i+1}-\tau_i
+                              \qquad(1\le i<b).
+\end{equation}
+The weights are the $t_i$ in increasing order.
+
+In fact any complete mixed-characteristic base suffices if
+\begin{equation}\label{rangecost}
+      v(p)\ge e_*=(p-1)\sum_i p^{b-i}\tau_i .
+\end{equation}
+The source can be \'etale. For just one list in \eqref{Mb:chain},
+$v(p)\ge\max_i(p t_i-\tau_i)$ suffices.
+For generic isomorphisms of commutative
+groups killed by $p$ with special rank one, the largest sum alone
+requires this ramification. At $v(p)=e_*$ any such extremizer has
+\'etale source.
+\end{theorem}
+\begin{proof}
+The bounds are Theorems~\ref{kernelminimum} and~\ref{kernelmaximum}. The case $b=0$ is immediate. For $b>0$ the lists in \eqref{Mb:chain} give every sum. Start at $\tau$ and increase $t_2$ one unit at a time to its upper bound, then $t_3$, and so on. This ends at the list $u$ of Theorem~\ref{kernelmaximum}.
+
+\emph{The cost of the last sum.}
+Take $r=h=1$. At the maximum the augmentation ideal on the special
+target is principal by Theorem~\ref{kernelmaximum}. Hence the target's
+module of invariant differentials is cyclic by Nakayama's lemma.
+It is killed by $p$ by differentiating $[p]$. Thus
+Theorem~\ref{reflection} gives
+\[
+            e_*=\Delta(\text{target})-\Delta(\text{source})\le v(p).
+\]
+Equality forces the source to be \'etale.
+
+\emph{A common source.}
+For $p=2$ and $\tau=(1,2)$ take $y_1^2=y_1+\pi y_2$,
+$y_2^2=y_2$. The two orders generated by $\pi y_1,\pi^j y_2$
+for $j=2,3$ have the same kernel, since multiplying $\pi y_1$
+by $y_1-1$ gives $\pi^2 y_2$. The larger sum costs $e_*=4$.
+
+In general take
+\[
+            B=R[y_1,\ldots,y_b],\qquad
+            y_i^p=y_i+\pi^{\tau_{i+1}-\tau_i}y_{i+1},
+            \qquad y_b^p=y_b,
+\]
+with the middle rule for $i<b$. These relations give a digit basis by
+adjoining the variables in reverse order. They define an \'etale
+algebra by the derivative test. The additive group law on reduction
+lifts uniquely by Hensel's lemma. Uniqueness gives the group identities
+and $[p]=0$. Negation is ordinary negation for odd $p$ and the
+identity at two.
+
+Take $A$ generated by $X_i=\pi^{t_i}y_i$. The scaled relations are
+integral by \eqref{Mb:chain}, so the two digit bases give the asserted
+weights. The ideal $A^+B$ is $(Y_i:1\le i\le b)$ with
+$Y_i=\pi^{\tau_i}y_i$, since $Y_1=X_1$ and
+$Y_i(y_i^{p-1}-1)=Y_{i+1}$. Its coefficient ideal at a nonconstant
+digit monomial is $(\pi^{\tau_i})$ for the first nonzero digit $i$.
+Indeed these multiples lie in the ideal, and their span is closed
+under multiplication by each generator by the power relations.
+This gives \eqref{kerneltype}. Adjoin identity and unused source
+factors as in Theorem~\ref{kernelminimum}.
+
+\emph{How much does addition cost?}
+For these orders the exact condition is
+\[
+    e:=v(p)\ge \max_j(p t_j-\tau_j).
+\]
+The single bound \eqref{rangecost} implies all these inequalities, since
+$p t_j-\tau_j\le p u_j-\tau_j=(p-1)\sum_{k\le j}u_k$.
+For sufficiency we also allow terms $a_{ij}y_j$, $j>i+1$,
+in the power relations, with
+$v(a_{ij})\ge \max(\tau_j-\tau_i,t_j-p t_i)$.
+
+Write $y^{(p)}=Fy$ for the relations. Both $F$ and $F^{-1}$
+are upper unitriangular with entry $ij$ divisible by
+$\pi^{\tau_j-\tau_i}$ for $j\ge i$.
+Starting at $z_i=y_i\otimes1+1\otimes y_i$, iterate
+$Z\mapsto F^{-1}Z^{(p)}$ in $B\otimes B$. This converges to
+$\Delta y$ since the first step fixes $z$ modulo $\pi$ and each
+further step gains at least one digit by the binomial theorem.
+
+At coordinate $i$, besides $z_i$, every step gives a sum of digit
+monomials with the following bounds for some $k\ge1$ per term.
+\[
+ \text{total degree}\le 1+k(p-1),\qquad
+ v(\text{coefficient})\ge k e+\tau_j-\tau_i
+                \quad\text{for every variable $y_j$ used}.
+\]
+Assign $k=0$ to the two terms of $z_i$. In a mixed product of $p$
+terms, add their indices and one more for the multinomial coefficient.
+For a pure power multiply the index by $p$. Its degree does not
+increase after replacing each $y_j^p$ by its linear expression.
+The valuation bounds follow along each variable, since the costs
+$\tau_j-\tau_i$ add along a path, including the step through $F^{-1}$.
+The pure terms at index zero give back $z_i$.
+
+Choose $j$ of largest $t_j$ in the monomial. Multiplication by
+$\pi^{t_i}$ now pays the full tensor cost, since
+\[
+ k e+\tau_j\ge k p t_j-(k-1)\tau_j\ge(1+k(p-1))t_j .
+\]
+Thus $\Delta X_i\in A\otimes A$. Conversely, without extra terms the
+coefficient at $y_j\otimes y_j^{p-1}$ in $\Delta y_1$ has valuation
+exactly $e+\tau_j-\tau_1$. Indeed the only contribution at $k=1$
+is $p(F^{-1})_{1j}=(-1)^{j-1}p\pi^{\tau_j-\tau_1}$.
+Scaling forces the asserted inequality.
+
+For sharpness in Theorem~\ref{kernelmaximum} omit extra terms and take $t_i=v_i$ for the prescribed number $t$ of equations. Indeed
+\[
+ v_1=\tau_1,\qquad
+ v_{i+1}=p v_i+\tau_{i+1}-\tau_i-\epsilon_i,\qquad
+ \epsilon_i=\begin{cases}0&i<b-t+1,\\1&i\ge b-t+1.\end{cases}
+\]
+These exponents are nondecreasing and satisfy \eqref{Mb:chain} since $(p-1)v_i\ge1$. In $\bar A$ the scaled variables $X_i=\pi^{v_i}y_i$ satisfy $X_i^p=X_{i+1}$ for $\epsilon_i=0$, $X_i^p=0$ for $\epsilon_i=1$, and $X_b^p=0$. The digit basis shows that these are defining relations. Thus the augmentation ideal needs exactly $t$ generators by reduction modulo its square. Adjoining the identity factor extends this ideal over the functions of that factor and preserves the number of generators.
+\end{proof}
+
+In the theta setting of \eqref{centresoperators} the upper bound reads
+\[
+              2\len_R((\cok\mu)_{\rm tors})
+                 \le \frac{m}{h}\sum_{j\ge0}
+                       \big(\dim_l\im(E_{j+1}\to E_1)-h\big).
+\]
+Here $h$ is the generic intersection order. Thus the common operators bound the index of multiplication on both sides. The realizations above concern general homomorphisms.
+
+% equationrange
+\subsection{The index at a fixed number of equations}
+We can also fix the number of equations of the first centre. We obtain a refinement of \eqref{Mb:interval}.
+
+\begin{theorem}\label{equationrange}
+Fix the data of Theorem~\ref{indexrange} with $b>0$ and prescribe $1\le t\le b$ as the least number of generators of the first centre ideal. The possible weight sums are exactly the integers in
+\[
+    \sum_{i=1}^b p^{\lfloor(b-i)/t\rfloor}\tau_i
+      \ \le\ S(f)\ \le\
+    \sum_{i=1}^b p^{b-i}\tau_i-C(t).
+\]
+Under \eqref{rangecost}, after one finite unramified extension of the complete base,
+all sums for all $t$ occur with the same constant source and
+embedded kernel. The upper endpoint determines the list. The lower one need not.
+\end{theorem}
+\begin{proof}
+Use the notation of Theorem~\ref{kernelmaximum}, which gives the upper bound and its equality case. At step $j$ we have $\mathfrak j_j^q\subseteq U_q$. Hence the index of this step, $\sum_{q\ge1}\dim_l U_q$, is at least the derivative at one of the Hilbert series of $\gr_{\mathfrak j_j}\bar A_j$. The latter algebra splits over $D_j$ with connected factor generated by $t_j\le t$ elements of degree one. Its $a$th Frobenius image is therefore generated by at most $t$ elements of degree $p^a$. By \eqref{weightmultiplicity}, the $b_j$ weights of this factor are powers of $p$, each used at most $t$ times. Thus the step contributes at least $\sum_{k=0}^{b_j-1}p^{\lfloor k/t\rfloor}$ to the weight sum. Sum over $j$ using $b_j=\#\{i:\tau_i>j\}$. This gives an equality test for the lower endpoint as well. At every step one needs $U_q=\mathfrak j_j^q$ for all $q$ and the first $b_j$ terms of $1,\ldots,1,p,\ldots,p,\ldots$ with each value repeated $t$ times as the graded weights. These conditions suffice, since the two losses at each step are nonnegative. The lower endpoint is already attained by taking the product of the principal constructions on the $t$ lists of thresholds obtained by reading indices in each residue class modulo $t$.
+
+We now construct every intermediate sum. The following choice of exponents separates the equations controlling the kernel from the linear relations in the centre ideal modulo its square.
+Mark $t$ positions in $\{1,\ldots,b\}$, always including $1$, and denote the unmarked positions by $j_1<\cdots<j_{b-t}$. Choose integers $0=z_1\le\cdots\le z_b$ and set
+\[
+           d_i=\tau_i+z_i,\qquad c_i=p d_i-\tau_i.
+\]
+We will realize the list $d$ with the specified number of equations provided
+\begin{equation}\label{markedpositions}
+ z_j\le c_{j-1}-\mathbf 1_{\{j\ {\rm marked}\}}\quad (j>1),
+              \qquad z_{j_i}\ge c_i\quad(1\le i\le b-t).
+\end{equation}
+The first inequalities will fix the kernel and the second will give the required equations.
+
+Start with the first $t$ positions marked, take $z_i=0$ there and put $z_j=c_{j-t}$ for $j>t$. This is the interlaced construction at the lower endpoint, since $d_j=p d_{j-t}+\tau_j-\tau_{j-t}$ for $j>t$. For fixed marks, call a position $j>1$ full if it attains its upper bound in \eqref{markedpositions}. Increase the rightmost position that is not full by one, repeating until all are full. Next move any mark at $i>1$ with unmarked successor one place to the right, increasing $z_i$ by one at the same time. Fill again and continue. When no move remains the marks are $1,b-t+2,\ldots,b$ and the full list is $v$ of Theorem~\ref{kernelmaximum}.
+
+We verify the moves. For $t=1$ the starting list is already final. Otherwise a shift of a mark from $i$ to $i+1$ replaces one unmarked position $j_a=i+1$ by $i$. Its new value is $z_i=c_{i-1}\ge c_a$ since $a<i$. The new upper bound at $i+1$ has increased by $p-1$. Also $z_{i+1}$ was $c_i$ before the move, so the order is preserved. During a fill at $i<b$ the next position is full and $z_{i+1}\ge c_i-1$ before the move. This is at least $z_i+1$ except possibly for $p=2$, $\tau_i=1$, $z_i=0$. In the initial fill such a position is either marked and already full or unmarked and positive by its lower bound. After shifting a mark from $h$ all subsequent increases in that fill are strictly to the right of $h$, where the values are positive since $z_h=c_{h-1}\ge1$.
+
+In either move the only lower bound whose right side increases is at $j_i$, if defined, using the new marks. Here $j_i\ge i+2$ since at least two positions through $i+1$ are marked, both in the initial fill and after a shift from $h\le i$. Thus $j_i$ remains full and its value $c_{j_i-1}$ is at least the new $c_i$. This proves \eqref{markedpositions} throughout. Each move increases the sum by one and the lists are bounded by $u$.
+
+\emph{The equations.}
+Use arrows $i\to i+1$ and $i\to j_i$ whenever defined, counting a
+repeated arrow once. Use the construction of
+Theorem~\ref{indexrange} with $t_i=d_i$ and
+\begin{equation}\label{twosets}
+ y_i^p=y_i+\sum_{i\to j} a_{ij}y_j,\quad
+ a_{ij}=\lambda_{ij}\pi^{\max\{\tau_j-\tau_i,\ d_j-pd_i\}}.
+\end{equation}
+Take $\lambda_{i,i+1}=1$ and use a common unit $\lambda$ on longer
+arrows. By \eqref{markedpositions} the consecutive terms are precisely
+as before. In $\bar A$ the coefficient of $X_j$ in $X_i^p$ survives
+exactly at arrows with $z_j\ge c_i$. Thus only unmarked columns
+survive, and the first $b-t$ rows on these columns are lower triangular
+with nonzero diagonal by the arrows to $j_i$. The special augmentation
+ideal needs exactly $t$ generators by reduction modulo its square.
+
+\emph{The kernel.}
+The equations
+\[
+ Y_i(y_i^{p-1}-1)=\sum_{i\to j}a_{ij}\pi^{\tau_i-\tau_j}Y_j
+                       \qquad (1\le i<b)
+\]
+solve for $Y_2,\ldots,Y_b$ in terms of $Y_1$ provided their
+coefficient determinant is a unit of $B$. At $\lambda=0$ this
+determinant is $\pm1$. Its norm in the digit basis is a polynomial
+in $\lambda$, so after a finite residue extension choose a nonzero
+residue avoiding its roots. Then $A^+B=(Y_i)$ as before.
+
+The choice matters. Take $p=2$, $\tau=(1,1,1)$, $d=(1,1,2)$,
+mark $1,2$ and use the long arrow $1\to3$. The determinant reduces
+to $1+\bar\lambda(\bar y_2-1)$. Since $\bar y_2$ takes every value in
+$\F_4$, no unit residue in $\F_4$ works. Any residue in
+$\F_8\setminus\F_2$ does.
+
+Split all these \'etale sources by one finite unramified extension.
+Their points form $\F_p$-vector spaces.
+For each $t'$ the vanishing of $\bar y_i$ for $\tau_i\le t'$
+cuts out a subgroup of codimension $\#\{i:\tau_i\le t'\}$.
+Indeed every arrow across this cut has positive valuation, so the
+remaining triangular system is free to take all its solutions.
+On a component whose first nonzero residue occurs at $j$, the kernel
+ideal is $(\pi^{\tau_j})$. Indeed for $i<j$ the multiplier
+$y_i^{p-1}-1$ is a unit, so descending induction gives the required
+divisibility for every $Y_i$. Matching these flags identifies all
+embedded kernels on the same constant group. Include the factors for
+$r,h$ as before.
+
+There is also a common local source in equal characteristic. Omit
+$y_i$ on the right in \eqref{twosets}, take all coefficients
+$\lambda_{ij}=1$ and use primitive generators. The kernel calculation
+now has a triangular matrix modulo the augmentation ideal, contained
+in the Jacobson radical. Put $w_1=y_1$ and
+$w_{i+1}=w_i^p/\pi^{\tau_{i+1}-\tau_i}$. Each $w_i$ equals $y_i$
+plus a combination of the later $y_j$ with coefficients divisible
+by $\pi^{\tau_j-\tau_i}$, by induction in \eqref{twosets}. Thus
+$w_b^p=0$ and both the algebra and the ideal
+$(\pi^{\tau_i}w_i)$ are independent of the choices.
+
+Finally, the minimum can have more than one list.
+For $p=2$, $t=2$ and $\tau=(1,2,3)$ the minimum is seven. The initial interlaced list is $(1,2,4)$. The list $(1,3,3)$ also occurs with two equations, since in the construction of Theorem~\ref{indexrange} the reduced relations are $X_1^2=X_2$, $X_2^2=X_3^2=0$. Both use the same embedded kernel.
+\end{proof}
+
+% gaps
+\subsection{Gaps through the third weight}
+The next bound holds for any number of jumps. Through three weights it gives a complete classification when the base and groups may vary.
+
+\begin{proposition}\label{weightgap}
+For $2\le i\le b$ put $a=\tau_1$ and $c=\tau_{\min(2,i-1)}$. Then
+\[
+                    d_i\le p d_{i-1}+\tau_i-c .
+\]
+Consequently for $b\le3$ the possible lists are exactly the nondecreasing lists with $d_1=\tau_1$ when $b>0$ and
+\[
+           \tau_i\le d_i\le p d_{i-1}+\tau_i-\tau_{i-1}
+                            \qquad (2\le i\le b).
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to treat $n=d_i-p d_{i-1}>0$. We will prove $\tau_i\ge n+c$. In $D_0=V_0$ choose a basis consisting of $1$ and augmentation elements. Lift it to a list $C\subset A$ respecting the augmentation. As in Theorem~\ref{gradedweights}, choose homogeneous lifts in $E^{[s]}$ of bases of $Q(E^{[s]})$ for all $s$. Their monomials with exponents below $p$ form a basis of $E$. Using just the lifts from levels $s\ge t$ gives a basis of $E^{[t]}$. Use $\gr_V\bar B=D_0\otimes_l E$ to lift these homogeneous elements, tensored with $1$ in the first factor, to augmentation elements $x_1,\ldots,x_b$ of $B$ in order of degrees $d_j$, with $\pi^{d_j}x_j\in A$. Then
+\[
+             C x^I\quad(0\le I_j<p)
+\]
+is a Smith basis of $B$ with weights $w(I)=\sum_j d_j I_j$. Indeed the initial forms give a basis and the corresponding scaled elements belong to $A$. Call $x_1,\ldots,x_{i-1}$ the low variables, and the rest high.
+
+We use an extra observation when $c>a$. In this case $i\ge3$ and $x_1$ has unique least degree. The algebra $A_a$ contains $C,x_1$, and these give a basis $C x_1^u$ for $0\le u<p$ of its image in $\bar B$, by independence and $r_a=rp$. By Theorem~\ref{blowupranks} for the sequence starting at $A_a$ its first positive threshold is $c-a$. Thus its image modulo $\pi^{c-a} B$ is free of rank $rp$, by Smith bases, and the same products are a basis there. In particular every term in the basis expansion of $x_1^p$ involving any other variable has coefficient divisible by $\pi^{c-a}$.
+
+Consider $B/\pi^{n+c}B$. We claim that $A^+B$ projects to zero on all basis coordinates consisting of high variables alone, including the constant coordinate. The ideal is generated by $C\setminus\{1\}$ and the elements $\pi^{d_j}x_j$. Generators involving high variables are already zero since $d_i\ge n+c$. Multiply each remaining generator by a basis monomial and expand products of letters of $C$ and powers $x_j^p$ of low variables in the Smith basis. The following estimates apply.
+\begin{itemize}
+\item For a product of two letters in $C$, the coefficient of $C x^I$ has valuation at least $w(I)$. For $x_j^p$ the bound is $w(I)-p d_j$. Both follow by membership of the respective scaled products in $A$.
+\item In particular, terms involving a high variable cost at least $d_i$ in a product of letters, at least $n$ in a low power, and at least $n+c-a$ in $x_1^p$. For the last bound when $c>a$ use $d_{i-1}\ge c$ and $d_1=a$.
+\end{itemize}
+Consequently terms introducing high variables vanish at our precision. In detail, a product starting with a letter of $C\setminus\{1\}$ can first be expanded against the other letter, if present. This introduces a low variable only at cost at least $a$, and a low variable other than $x_1$ only at cost at least $c$. The same divisibilities hold for the scaled low generators. As long as the coefficient has valuation less than $c$ the only possible overflow is therefore $x_1^p$. Indeed the other digits start below $p$, and introducing another variable in the expansion of $x_1^p$ raises the valuation from at least $a$ to at least $c$ by the extra observation. Once the valuation reaches $c$, any new high variable costs at least $n$. At every stage a nonzero term retains a low variable or an augmentation letter, since each expanded product involving one has augmentation zero.
+
+For termination, discard terms of valuation at least $n+c$. A substitution with a unit coefficient decreases the total digit weight, or preserves it. At equal weight a power from level $s$ is replaced by variables of levels strictly greater than $s$, since the initial power belongs to $1\otimes E^{[s+1]}$. Thus the list counting variables by level, starting at level zero, decreases lexicographically. Equal-weight products of letters shorten the word in $C$. These orders, preceded by remaining precision, prove termination and the claim.
+
+Projection onto the pure high digits now gives a surjection
+\[
+       B/A^+B\longrightarrow (R/\pi^{n+c})^{p^{b-i+1}} .
+\]
+On taking the layer at $j=n+c-1$, the target still has dimension $p^{b-i+1}$. Thus $q_j\ge p^{b-i+1}$. By Theorem~\ref{blowupranks} with $h=1$ this requires $\tau_i\ge n+c$. This proves the bound.
+
+The lower bounds are Theorem~\ref{blowupranks}. For $b\le3$ these conditions are precisely \eqref{Mb:chain} in increasing order, proving sufficiency by Theorem~\ref{indexrange}.
+\end{proof}
+
+For instance, with $b=3$ and $S$ given, put $L=S-\tau_1$. The possibilities for $d_2$ are exactly the integers in
+\[
+ \max\left(\tau_2,\left\lceil\frac{L-\tau_3+\tau_2}{p+1}\right\rceil\right)
+ \ \le d_2\le\
+ \min\left(p\tau_1+\tau_2-\tau_1,\lfloor L/2\rfloor,L-\tau_3\right).
+\]
+Indeed $d_3=L-d_2$. Thus a single interval decides when the kernel module and the index determine the polynomial, and counts the possibilities otherwise. The construction realizes every choice with the same embedded kernel.
+
+\subsection{A four-weight counterexample}
+A natural extension of the criterion for three weights is to assign the weights to the thresholds in some order and split the resulting pairs into chains. A chain starts with $d=\tau$. For each consecutive pair $(\tau,d),(\tau',d')$ one requires
+\[
+               \tau'\ge\tau,\qquad d'\ge\tau',\qquad
+               d'-\tau'\le p d-\tau .
+\]
+Products of the constructions in Theorem~\ref{indexrange} realize every such list. Even allowing arbitrary assignments of weights to thresholds misses some maps.
+
+\begin{example}\label{hiddenpower}
+For every prime $p$ the lists
+\[
+  \tau=(3,4,3p+1,3p+2),\qquad d=(3,3p,3p+2,3p^2+4p-2)
+\]
+occur together. They admit no such decomposition.
+\end{example}
+\begin{proof}
+Over $R=\F_p[[\pi]]$ take the Hopf algebra $B$ on primitive generators with relations
+\[
+ x_1^p=\pi x_2+\pi^2 x_3,\qquad x_2^p=0,\qquad
+ x_3^p=\pi^{2p-2}x_4,\qquad x_4^p=0.
+\]
+Let $A$ be generated by $\pi^{d_j} x_j$. Successively adjoining the variables in reverse order gives the digit basis in $B$. All coefficients of the scaled relations are integral, so the scaled digits form a basis of $A$, proving the weight assertion.
+
+Put $y=x_2+\pi x_3$. Then $x_1^p=\pi y$ and $y^p=\pi^{3p-2}x_4$. In the new digit basis on $x_1,y,x_3,x_4$ one has
+\[
+       A^+B=(\pi^3 x_1,\pi^4 y,\pi^{3p+1}x_3,\pi^{3p+2}x_4).
+\]
+Indeed the first generator gives the second by taking the power of $x_1$ in $B$, and the second gives the fourth using the power of $y$. Subtracting $\pi^{3p}x_2$ from $\pi^{3p}y$ gives the third. The containment of $A^+B$ in the displayed ideal follows by substitution. Each nonconstant digit monomial has coefficient ideal determined by its first nonzero digit. The power relations preserve the resulting divisibilities, including $3p+1+(2p-2)\ge 3p+2$ for the power of $x_3$. This gives the asserted thresholds.
+
+Since $3p<3p+1$, the first two weights must pair with the first two thresholds. The largest weight has excess at least $3p^2+p-4$ over its assigned threshold. For the three possible predecessors the respective upper bounds on $p d-\tau$ are $3p-3$, $3p^2-4$ and $3p^2-p-1$. Each is at most $3p^2-3$, strictly smaller than the required excess. This excludes the decomposition.
+\end{proof}
+
+% firstcomposite
+\subsection{The rank and first positive weight of a composite}
+Let $X\xrightarrow{f}Y\xrightarrow{g}Z$ be generic isomorphisms of finite flat groups of common order $m=q p^n$, where $p\nmid q$. The special rank of $gf$ can vary with the position of the two maps. We determine it and the first positive weight jointly. Equivalently, we determine the special order of the kernel of $gf$ and the last precision at which that kernel remains flat.
+
+Pad each weight list on the left with zeros to length $n$. Do the same for thresholds, so that $\tau_i=\min\{j:r_j\ge qp^i\}$. The number of zeros in either list is $\log_p(r_0/q)$.
+
+\begin{theorem}\label{firstcomposite}
+Use either of the following data. For commutative groups one may
+also choose separately for each arrow.
+\begin{enumerate}
+\item The weights $a=d(f)$ and $b=d(g)$.
+\item For commutative groups, the thresholds $a=\tau(f^D)$ and $b=\tau(g)$ read from the two kernel modules on $Y^D$ and $Y$.
+\end{enumerate}
+Let $u,v$ count the zeros in $a,b$, respectively. The possible special ranks of $(gf)^*$ are exactly $qp^k$ with
+\[
+               \max(0,u+v-n)\le k\le\min(u,v).
+\]
+At any such rank with $k<n$ the possible first positive weights $d=d_{k+1}(gf)$ are precisely the integers satisfying
+\begin{equation}\label{opposites}
+ \max(1,a_{k+1}+b_{k+1})\ \le d\le\
+           \min_{k<i\le n}(a_i+b_{n+k+1-i}).
+\end{equation}
+The bounds hold over the given ring. For the converses one may choose any two nondecreasing lists of nonnegative integers of length $n$. All the possibilities occur over one sufficiently ramified mixed-characteristic base, with the same prescribed lists in both descriptions.
+\end{theorem}
+
+\begin{proof}
+\emph{Rank.}
+Put $r=qp^k$. On the special fibre the image of $f$ has order $qp^u$ and the kernel of $g$ has order $p^{n-v}$. The order of the image of their composite is at least $qp^u/p^{n-v}$ and at most the smaller image order. Apply Theorem~\ref{weights}.
+
+\emph{The lower bound.}
+Apply Theorem~\ref{weightcomposition} to the \emph{smallest} $k+1$ weights, using equality of totals. Their sum for the composite is $d$, and each input contributes at least its $(k+1)$st entry, also for thresholds by \eqref{kerneltype}. In matrix terms when both entries are positive, both unit blocks have size $r$ and the intervening change has invertible leading block $U$. Clearing it leaves the Schur complement between the two positive diagonals, giving the same divisibility.
+
+\emph{The upper bound.}
+Write $A\subset B\subset C$ for the coordinate orders of $Z,Y,X$, and use $\vee$ for the linear dual. In $B$ and $B^\vee$ form the sequences of orders starting at $A$ and $C^\vee$ respectively by the rule $S\mapsto R[\pi^{-1}(S\cap\pi T)]$, where $T$ is the ambient order. Denote the terms by $A_s,L_t$ and their images modulo $\pi$ in the two ambient algebras by $D_s,F_t$. The construction respects the Hopf operations as in \S\ref{sec:centres}, even when multiplication in $B^\vee$ is noncommutative.
+
+We claim that for $s+t<d$ the pairing of $D_s$ with $F_t$ has rank exactly $r$. At precision $d$ the image of $A$ in $C/\pi^d C$ is a free direct summand of rank $r$, since all nonunit Smith entries vanish. At each step this assertion persists at the cost of one digit. In fact if the image modulo $\pi^h$ is a direct summand, a new generator $x/\pi$ maps into the same summand modulo $\pi^{h-1}$. Project onto a free complement and cancel $\pi$. Products stay there since the image is a subalgebra. The old generators still span the summand.
+
+First apply this argument $s$ times to $A$ inside $B$. Transposing $A_s\to C$ gives $C^\vee\to A_s^\vee$ with the same Smith entries. Apply the argument $t$ more times, now adjoining the divided generators inside $B^\vee$. The restriction $B^\vee\to A_s^\vee$ is an algebra map. On reduction the map from $L_t$ factors through the surjection onto $F_t$, the pairing $F_t\to D_s^\vee$ and the injection $D_s^\vee\hookrightarrow(\bar A_s)^\vee$. This proves the claim.
+
+The inclusion $D_s\subset\bar B$ defines a quotient of $Y_l$ of order $\dim_l D_s$. Dualizing $F_t\subset(\bar B)^\vee$ gives a subgroup of order $\dim_l F_t$. Its image in the quotient has order $r$ by the claim. The same kernel count as above gives
+\[
+                   (\dim_l D_s)(\dim_l F_t)\le m r .
+\]
+For the threshold lists take $t=a_i$ and $s=b_{n+k+1-i}$. The product is at least $q^2p^{n+k+1}>mr$. This proves $s+t\ge d$.
+
+For the weight lists we need only $\dim_l F_{d_i(f)}\ge qp^i$ and the corresponding inequality for $g$. The latter is Theorem~\ref{blowupranks}. For the former use its filtration argument on $B^\vee$. The graded algebra of the special image at step $t$ agrees with the full graded algebra through degree $t$, by repeated division. Both are cocommutative graded Hopf algebras. Their graded linear duals are commutative, with unchanged Hilbert series. Thus the factorization and cancellation in that proof apply verbatim. This proves the bound without assuming commutativity of the groups.
+
+\emph{Realization.}
+Split off an identity factor of order $qp^k$ and delete the first $k$ zeros from both lists. Write $a',b'$ for the remaining lists of length $j=n-k$. If $j=0$ the identity suffices. For $j>1$ use the matrices
+\[
+      M=\diag(\pi^{a'_i}),\qquad
+      M'=(1+\pi^{d-a'_1-b'_1}E_{1j})\diag(\pi^{b'_{j+1-i}}).
+\]
+The diagonal entries of $MM'$ have valuations at least $d$, and the extra entry has valuation $d$. The interval is nonempty since the two remaining zero counts sum to at most $j$. For $j=1$ the two endpoints agree and diagonal factors suffice.
+
+In the lattice construction following Theorem~\ref{weightcomposition} take $N=a'_j+b'_j$ and $K>N$. Increase the scaling and ramification so that
+\[
+          (p-1)s\ge N+K,\qquad v_R(p)\ge 2(p-1)(s+N)+K .
+\]
+Before adjoining the identity factor, each order modulo $\pi^K$ has primitive generators with $p$th powers zero and all maps are linear on generators. The duals have the same description with transposed matrices. Indeed the linear forms dual to the degree-one monomials are primitive, and their digit products give the dual monomials multiplied by products of factorials below $p$, all units. In Smith coordinates a map of weights $w_i$ has kernel ideal generated by $\pi^{w_i}y_i$. Each nonconstant digit monomial in the quotient has exponent the least $w_i$ on its support. This gives exactly the thresholds $w_i$ by \eqref{kerneltype}. Only the constant summand reaches length $K$ and the generic kernel has order one. Thus these reductions determine the whole kernel module. The choices of $N,K,s$ work for all the proposed values, taking the largest required bounds over $k$.
+\end{proof}
+
+\subsubsection{Equal special images with distinct first weights}
+Take $a=b=(0,c)$ with $c\ge3$ and $m=p^2$. For $k=0$ the composite may have any list $(d,2c-d)$ with $1\le d\le c$. Even the two sequences of subalgebras $D_s,F_t$ in the special fibre can be kept fixed. In the displayed construction $M$ is fixed. The first column of $M'$ is $\pi^c e_1$ and the second is $\pi^d e_1+e_2$. The initial special image is therefore generated by the second coordinate for every $d>0$. Its order stays $p$ until step $c$, when the whole algebra appears. The relative position of the two subalgebras on reduction cannot detect the coefficient $\pi^d$.
+
+% horn
+
+The kernel thresholds and Smith weights enter together in
+\S\ref{fw:sec:arith}. There the operation of dividing by
+a uniformizer is followed at each step by taking the least
+stable submodule.

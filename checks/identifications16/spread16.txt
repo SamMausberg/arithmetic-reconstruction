@@ -1,0 +1,17 @@
+bias n=7 q=1/2 parity=+1 miss=1/64
+bias n=7 q=1/2 parity=-1 miss=7/64
+bias n=9 q=1/3 parity=+1 miss=104/729
+bias n=9 q=1/3 parity=-1 miss=2824/19683
+posterior n=6 width=3 tau=1/4 mean loss=81/256
+posterior n=6 width=3 tau=3/2 mean loss=97/256
+subprobability n=4 width=2 mean loss=577721/4241160
+local substitutions, terminal supports 47
+binary matrices with a unique least-weight top minor 1024
+product splitting, all outputs 32
+finite trial budget states 68882
+affine maps q=2 h=4 d=2 4096
+affine maps q=3 h=3 d=1 729
+Toeplitz q=2 b=4 r=3 differences, pairs, seeds (15, 15, 512)
+Toeplitz q=3 b=3 r=2 differences, pairs, seeds (26, 3, 729)
+one-block optima, dual polynomials and shared modes 162
+All finite checks passed.

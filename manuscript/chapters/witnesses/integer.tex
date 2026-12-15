@@ -1,0 +1,222 @@
+\section{Realization of integer profiles}\label{fw:sec:integer}
+The rank of a direct sum is the sum of the ranks. We now show how
+far this simple observation goes in the opposite direction. Prescribe
+an integer cost at every size, subject to subadditivity. If one size
+attains the lowest rate, the entire sequence can be realized by
+a single graph, up to a linear term.
+
+\begin{theorem}\label{fw:thm:allprofiles}
+Let $a:\N\to\N$ be subadditive with $a_0=0$. Suppose $k\ge1$ and
+$a_kN\le k a_N$ for all $N\ge1$. There are a finite graph $G$ and
+an integer $b\ge0$ such that, over every field $k'$,
+\[
+ r_N(G;k')=bN+a_N\qquad(N\ge1).
+\]
+The same conclusion holds for partial matrices and for the
+coordinate cost of line--hyperplane pairs, with possibly different
+integers $b$. In each model the converse subadditivity holds
+whenever the costs are finite.
+\end{theorem}
+
+\subsection{Measuring an integer discrepancy by rank}
+For $0\le x_i\le c_i N$ use a square array of $c_i$ by $c_i$
+matrix variables, each block of size $N$. Its rank can be any such
+$x_i$, even if the array is required to be diagonal with entries
+zero and one. By repeating these arrays and $I_N$ on a block
+diagonal we realize every linear form with nonnegative integer
+coefficients in the $x_i$ and $N$. We use the same variables at
+every occurrence of a given $x_i$.
+
+For rectangular matrices $P,Q$ of ranks $u,v$ over the same field,
+and new matrices $X,Y$ of the appropriate shapes,
+\begin{equation}\label{fw:eq:discrepancy}
+ \min_{X,Y}\rk(P-XQY)=(u-v)_+.
+\end{equation}
+Indeed $\rk P\le\rk(P-XQY)+\rk Q$. For equality, put both
+matrices in rank normal form, match the first $\min(u,v)$ unit
+entries, and undo the changes of basis. On zero--one diagonal
+matrices the two maps can be partial permutations.
+
+\begin{lemma}[Integer costs]\label{fw:lem:integer}
+Minimize a nonnegative integer combination of such linear forms
+and positive parts of their differences over $0\le x_i\le c_iN$,
+$x_i$ integral. The coefficients and the $c_i$ are fixed.
+The answer is $m_N(F;k')$ for one matrix of noncommutative
+integer polynomials, over every field $k'$. Over $\mathbb C$
+one obtains the same minimum using only contractions.
+\end{lemma}
+\begin{proof}
+Use \eqref{fw:eq:discrepancy} with new $X,Y$ for each comparison,
+retaining the original variables for the $x_i$. Take the block
+diagonal sum. The partial permutations in the preceding argument
+and the diagonal choices of rank $x_i$ are contractions, as are
+their individual blocks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{fw:thm:allprofiles}]
+By Proposition~\ref{fw:prop:period} choose $L\ge k$ so that
+$a_{n+k}=a_n+a_k$ for all $n>L-k$. Subtracting $k$ as long as
+the size is larger than $L$ gives, for some $0\le i\le L$ and $q\ge0$,
+\begin{equation}\label{fw:eq:tiles}
+ N=i+kq,\qquad a_N=a_i+q a_k .
+\end{equation}
+A piece of size $j$, $1\le j\le L$, costs $a_j$. Choose at most
+$N$ pieces of each size and write $T$ for their total size and $A$
+for their total cost. We claim
+\begin{equation}\label{fw:eq:penalty}
+ a_N=\min \{A+k a_1|N-T|\}.
+\end{equation}
+Equation~\eqref{fw:eq:tiles} gives a choice attaining $a_N$. In the
+other direction, $a_T\le A$. When $T\le N$ use
+$a_N\le a_T+a_1(N-T)$. When $T>N$, write $N=hk+r$ with $0\le r<k$.
+Then $a_N\le h a_k+r a_1$, so
+\[
+ k a_N\le N a_k+k^2a_1\le k a_T+k^2a_1 .
+\]
+Since $T-N\ge1$, this proves \eqref{fw:eq:penalty}. Write the absolute
+value as the sum of two positive parts and apply Lemma~\ref{fw:lem:integer}
+and Theorem~\ref{fw:thm:trans}. Direct sums give the converse.
+\end{proof}
+
+The construction needs the initial values up to $L$ and the
+attaining size $k$. Finitely many queries to $a$ need not reveal
+when the last drop of an excess will occur.
+
+\subsection{Prescribing the attaining sizes}
+
+\begin{corollary}[Attainment sets]\label{fw:cor:sets}
+For every additive submonoid $S$ of $\N$ there is a graph satisfying
+\[
+              r_N(G;k)=3N+\mathbf1_{\{N\notin S\}}
+               \qquad(N\ge1)
+\]
+over every field. In particular $\hf=3$ and the positive attaining
+sizes are precisely the positive elements of $S$.
+\end{corollary}
+\begin{proof}
+For $S=\{0\}$ use Theorem~\ref{fw:thm:94}. Otherwise
+$a_N=\mathbf1_{\{N\notin S\}}$ is subadditive, with rate zero
+attained at each positive member of $S$. The proof of
+Theorem~\ref{fw:thm:allprofiles} realizes $a_N$ exactly as a
+polynomial matrix minimum, before the linear cost is added.
+Apply Theorem~\ref{fw:thm:switch} to the equations setting all its
+entries equal to zero.
+\end{proof}
+
+\subsection{The discrepancy of a square array}\label{fw:subsec:discrepancy}
+We start with a more general problem. Fix a finite set $E$ of
+labels, a finite collection $\mathcal T$ of nonempty subsets of
+$E$ and a nonnegative integer $w$. At size $N$ choose at most
+$wN$ sets with repetitions. Require that every label be used at
+most $N$ times. Denote the least number of unused label copies
+by $D_N$.
+
+\begin{lemma}[Counting uncovered labels]\label{fw:lem:uncovered}
+For multiplicities $0\le x_T\le N$, put $c_e=\sum_{T\ni e}x_T$ and $s=\sum_T x_T$. Then
+\begin{equation}\label{fw:eq:holes}
+ D_N=\min_x\left[\sum_{e\in E}(N-c_e)_+
+       + |E|\left((s-wN)_++\sum_{e\in E}(c_e-N)_+\right)\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The objective counts exactly the unused labels at a feasible choice.
+Each set is nonempty, so no feasible count exceeds $N$. If there
+are too many sets, discard any one. If a label is overused, discard
+one chosen set containing it. Each deletion reduces the second
+parenthesis by at least one and increases the first sum by at
+most $|E|$. Repetition reaches a feasible choice without increasing
+the price.
+\end{proof}
+
+For the square problem take the $n^2$ labelled occurrences in
+$n$ input bases of a rank-$n$ matroid. Colour by input row. A
+set is rainbow when its colours are distinct. Let $\mathcal T$
+consist of all nonempty independent rainbow sets and $w=n$. In
+this case $D_N$ counts the least number of empty cells among $nN$
+partial columns, allowing $N$ copies of each label. A zero cost
+uses $nN$ full bases since no column contains more than $n$ elements.
+Thus $D_1=0$ is precisely the assertion of Rota's basis conjecture
+for the instance.
+
+\begin{theorem}\label{fw:thm:rotaencoding}
+For the family of Lemma~\ref{fw:lem:uncovered} there are two graphs
+$G,H$ and an integer $b$ such that for all fields $k$ and $N\ge1$,
+\[
+        r_N(G;k)=bN+D_N,\qquad
+        r_N(H;k)=3N+\mathbf1_{\{D_N>0\}} .
+\]
+For a square array of bases, $\hf(G;k)=b$ and $\hf(H;k)=3$.
+In this case the graphs attain their limits at precisely the
+multiplicities admitting a balanced rearrangement.
+\end{theorem}
+\begin{proof}
+Apply Lemma \ref{fw:lem:integer} to \eqref{fw:eq:holes} and Theorem
+\ref{fw:thm:trans}(ii) to its polynomial matrix. Imposing that
+all entries of this matrix vanish gives the second graph by Theorem
+\ref{fw:thm:switch}. The excess in this graph is bounded by one.
+
+Assume $n>0$. In the ground set of labelled occurrences the vector
+$\mathbf1_E/n$ is the average of the incidence vectors of the input
+bases. Its row sums are one, so it lies in the base polytope of the
+row partition matroid as well. By matroid intersection
+\cite[Theorem~(35)]{EdmondsPoly} it is a convex combination of common
+bases. The polytope is rational, so we can take rational weights.
+Clearing their denominators with a multiple of $n$ gives $nN$
+rainbow bases using each label $N$ times. This proves $D_N=0$
+at some positive size and gives both limits. For $n=0$ the empty
+arrangement works at every size.
+\end{proof}
+
+In fact Lin \cite[Theorem~1.2]{LinLattice} proves $D_N=0$ for every
+$N\ge 2n^5$. The construction of $G,H$ may enumerate all partial
+columns. It gives no polynomial bound on their number.
+
+\subsection{A prescribed list of columns}\label{fw:sec:binarylists}
+Consider a finite list of allowed binary columns of a common height.
+A repetition of size $N$ is a choice of $2N$ columns from the list,
+with repetitions allowed, in which every row contains $N$ zeros
+and $N$ ones. We allow the empty choice at $N=0$.
+
+\begin{proposition}\label{fw:prop:binarylists}
+The sets of repetition sizes of finite lists of binary columns
+are exactly the additive submonoids of $\N$.
+\end{proposition}
+\begin{proof}
+Concatenation proves necessity. For sufficiency, let $S$ be such a
+monoid. If $S=\{0\}$ use just the one-letter column $0$. Otherwise
+take positive generators $h_1,\ldots,h_l$. A finite list suffices.
+Take the least positive element of $S$ and the least member of
+each occupied residue class modulo that element, omitting zero.
+
+Make two sets of $h_i$ columns for each $i$. In the first row
+put ones on the left sets and zeros on the right sets. For each
+pair consisting of a left and a right column in the same block
+add a copy of the first row with just those two bits reversed.
+
+If the first row is balanced, a new row is balanced exactly when
+the two columns involved occur equally often. Within block $i$
+all $2h_i$ columns therefore have the same multiplicity $y_i$.
+Conversely these multiplicities balance every row whenever
+$N=\sum_i h_i y_i$. This gives precisely $S$.
+\end{proof}
+
+It suffices to use the edges of a spanning tree in each complete
+bipartite block. For $S=\langle2,3\rangle$ there is an even smaller
+example. Read the following words down the columns.
+\[
+\begin{array}{c|rrrrrr}
+ &0000&0011&1101&1110&0111&1011\\ \hline
+ N=2&1&1&1&1&0&0\\
+ N=3&2&0&1&1&1&1
+\end{array}
+\]
+No two are complementary. In fact subtracting the first two row
+sums and then the last two shows that the two final counts are
+equal, as are the middle two. The balance equations give
+\[
+          (s+2t,s,s+t,s+t,t,t),\qquad N=2s+3t
+\]
+with $s,t\ge0$ integral. Thus every size except one occurs.
+For an array of bases the allowed full columns must be \emph{all}
+the independent transversals. An arbitrary list need not be of
+this form.

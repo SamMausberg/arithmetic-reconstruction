@@ -1,0 +1,9 @@
+F_23, m=6, n=5, edge rank=13, c=13, span=5, two conditioning sets verified per reader
+P rows: [(3, 15), (0, 6), (6, 8), (7, 7), (8, 18), (18, 4)]
+flow coefficients in lexicographic edge order: [22, 15, 12, 20, 16, 6, 22, 13, 1, 18, 22, 3, 17, 20, 11]
+F_53, m=8, n=7, edge rank=25, c=25, span=7, two conditioning sets verified per reader
+P rows: [(14, 50, 40), (48, 14, 39), (45, 23, 42), (37, 33, 9), (47, 34, 50), (13, 36, 11), (30, 30, 1), (19, 7, 15)]
+flow coefficients in lexicographic edge order: [3, 34, 33, 19, 46, 49, 24, 18, 27, 52, 44, 39, 24, 2, 5, 29, 27, 43, 13, 2, 17, 22, 19, 46, 32, 23, 51, 17]
+F_257, m=10, n=9, edge rank=41, c=41, span=9, two conditioning sets verified per reader
+P rows: [(145, 178, 72, 0), (71, 233, 191, 232), (103, 119, 168, 252), (3, 26, 108, 7), (57, 90, 199, 32), (247, 173, 3, 195), (204, 131, 194, 215), (42, 158, 79, 185), (232, 7, 45, 206), (130, 1, 75, 248)]
+flow coefficients in lexicographic edge order: [133, 100, 169, 126, 19, 74, 146, 236, 123, 12, 56, 89, 135, 179, 31, 88, 211, 184, 168, 130, 182, 87, 158, 147, 219, 8, 68, 12, 1, 100, 80, 237, 60, 28, 239, 20, 97, 139, 213, 2, 154, 87, 19, 191, 234]

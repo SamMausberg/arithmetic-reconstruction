@@ -1,0 +1,39 @@
+import Lean
+import Arithmetic
+
+/-!
+This command inspects the declarations in the joint import. The verifier
+provides the list of local modules and the output directory. Reusing one
+collector state shares the traversal of Mathlib between declarations.
+-/
+open Lean
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let names := (← IO.FS.readFile "@NAMES@").splitOn "\n"
+  let out ← IO.FS.Handle.mk "@OUTPUT@" IO.FS.Mode.write
+  let mut state : CollectAxioms.State := {}
+  let mut total := 0
+  for mod in names do
+    let some idx := env.getModuleIdx? mod.toName | throwError "Missing import {mod}"
+    let cs := env.header.moduleData[idx.toNat]!.constants
+    let mut count := 0
+    for c in cs do
+      if let .axiomInfo ax := c then throwError "Local axiom {ax.name} in {mod}"
+      state := ((CollectAxioms.collect c.name).run env |>.run state).2
+      if let .thmInfo th := c then
+        let ty ← Elab.Command.liftTermElabM do
+          withOptions (fun o => ((o.setBool `pp.fullNames true).setBool `pp.funBinderTypes true).setBool `pp.piBinderTypes true) do
+            Meta.ppExpr th.type
+        let row := Json.arr #[toJson mod, toJson th.name.toString, toJson (ty.pretty 128)]
+        out.putStrLn row.compress
+        count := count + 1
+    total := total + count
+    IO.println s!"CHECKED\t{mod}\t{cs.size}\t{count}"
+  out.flush
+  for ax in state.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+      throwError "Unexpected dependency {ax}"
+    IO.println s!"ALLOWED\t{ax}"
+  IO.println s!"TOTAL\t{names.length}\t{total}"

@@ -1,0 +1,751 @@
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tform}{\varphi}
+
+\noindent
+Take $n$ vectors $x_i$ in three dimensions. Write down the signed
+volumes
+\[
+                  X_{ij\ell}=\det(x_i,x_j,x_\ell)
+                    \qquad (i<j<\ell)
+\]
+on separate cards and shuffle. How long before the visible volumes
+determine all the others?
+
+\begin{center}
+\begin{minipage}{.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=.89]
+\coordinate (v) at (0,0);
+\foreach \ang/\a/\b in {90/a/b,210/c/d,330/e/f}{
+  \coordinate (\a) at ({\ang-23}:1.48);
+  \coordinate (\b) at ({\ang+23}:1.48);
+  \draw[fill=black!6] (v)--(\a)--(\b)--cycle;
+  \fill (\a) circle(1.65pt) node[shift={({\ang-23}:.21)}] {$\a$};
+  \fill (\b) circle(1.65pt) node[shift={({\ang+23}:.21)}] {$\b$};
+}
+\fill (v) circle(1.9pt) node[below=1pt] {$i$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.57\linewidth}
+Two cards bearing $i$ leave a line of choices for $x_i$, even
+if we know all the other vectors. Three cards as on the left give
+three independent linear equations for a general configuration,
+with normals
+\[
+               x_a\times x_b,\quad x_c\times x_d,\quad
+               x_e\times x_f .
+\]
+In our problem the other vectors are unknown too.
+\end{minipage}
+\end{center}
+
+The answer, with probability tending to one, is that the third
+appearance of the last index suffices. We need never choose the
+other vectors. Take any competing array $Y$ of volumes. If deletion
+of $i$ leaves only finitely many possible arrays, the entries of $Y$
+away from $i$ are algebraic over the other vectors. An inverse minor
+then makes the entries through $i$ linear in $x_i$. Doing this at
+\emph{every} index makes each volume a trilinear form with constant
+coefficients. Exchanging two indices on a visible card will tell
+us how these forms fit together.
+
+\begin{theorem}
+Fix $k\ge3$ and $d\ge1$. Choose the entries of a generic tensor
+uniformly without replacement. With probability tending to one as
+$n\to\infty$, uniqueness first holds at the indicated time.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item For an alternating tensor on $n$ indices of exterior rank $d$,
+sample $k$-sets. Wait until each index occurs $kd$ times or more.
+\item For a symmetric tensor on $n$ indices of symmetric rank $d$,
+sample $k$-sets. Wait until each index occurs $d$ times or more.
+\item For an ordinary tensor of format $n\times\cdots\times n$ of
+CP rank $d$, sample all positions. Wait until every slice in
+each of the $k$ directions contains at least $d$ observations.
+\end{enumerate}
+In each case uniqueness holds even among complex tensors of
+the corresponding border rank at most $d$.
+\end{theorem}
+
+\section{Differential rank and the lattice of observed tuples}
+
+The sampling question for alternating tensors is posed in
+\cite[\S7, p.~30]{gt:ht}. Exterior rank means the least number
+of decomposable wedges in a sum, as in \cite[(7)--(8)]{gt:cmnt}.
+For ordinary tensors Hamaguchi and Tanigawa
+\cite[Theorems~1.1 and 6.10]{gt:ht} obtained uniqueness at minimum
+degree $d+1$. Their discussion on p.~29 suggests $d-1$ as
+the coefficient of $n\log\log n$ after $n\log n$. This is sharp.
+They also report the symmetric analogue of their sampling bound
+in \cite[\S7]{gt:ht}. We include repeated symmetric indices in
+the \emph{conclusion}, even though the sample excludes them.
+We discuss sampling with repetitions in the index set at the end.
+
+Here is a common formulation. Fix $k\ge3$, $q\ge1$. Let $V$ be a set of labels and
+$\tform$ a fixed $k$-linear form on $\CC^q$. Assume it is
+\emph{concise} in every slot, meaning that no nonzero vector there
+annihilates the form for all choices of the other inputs.
+We use two models.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item In the first model $\tform$ is symmetric or alternating and
+the possible observations are all $k$-sets of $V$.
+Write $X_{i_1\ldots i_k}=\tform(x_{i_1},\ldots,x_{i_k})$. Use any
+fixed order on a set and restore signs when needed.
+\item In the second model $V$ has $k$ disjoint parts and a possible
+observation takes one label in order from each part. Use the same
+formula for $X$, with
+\begin{equation}\label{gt:diag}
+            \tform(z_1,\ldots,z_k)=\sum_{a=1}^q
+                            z_{1a}\cdots z_{ka}.
+\end{equation}
+\end{enumerate}
+Let $K$ be the algebraic closure in $\CC$ of the field generated
+over $\QQ$ by the coefficients of $\tform$. The coordinates of
+the $x_i$ are jointly algebraically independent over $K$.
+This gives a generic point of the closure of the parametrised
+arrays. Conversely every generic point can be treated this way,
+by transporting the fields along an isomorphism on the array
+entries and extending to a transcendence basis.
+
+Formula \eqref{gt:diag} gives ordinary rank with separate parts,
+and symmetric rank in the first model. For alternating tensors
+put $q=kd$, split each $z_j$ into $d$ blocks of length $k$ and take
+\begin{equation}\label{gt:det}
+           \tform(z_1,\ldots,z_k)=\sum_{a=1}^d
+                  \det(z_{1a},\ldots,z_{ka}).
+\end{equation}
+Each form is concise by using basis vectors within one block.
+Replacing determinants by permanents gives the corresponding
+symmetric problem for sums of products of linear forms.
+In all these models a competitor $Y$ may be any point of the
+Zariski closure of the parametrised arrays, agreeing on the observed
+entries. This explains the border ranks in the theorem.
+
+Write $\mathcal E$ for the possible observations, and $H\subseteq
+\mathcal E$ for those made. In a deletion, omit a label together
+with all sets containing it. In either model put
+\[
+   \cL(H)=\sum_{e\in H}\Z\ind_e\subseteq\Z^V,
+       \qquad \ind_e=\sum_{i\in e} e_i
+\]
+where $e_i$ is the $i$th unit vector. Call $H$ \emph{spanning}
+if the differentials $dX_e$ for $e\in H$ span those for all
+$e\in\mathcal E$. The coefficients here may be taken in $K(x)$.
+
+\begin{theorem}\label{gt:deterministic}
+Suppose each deletion is spanning on the remaining labels, and
+the number of labels, in each part when there are parts, is at
+least $10k(q+1)$. Then a generic array is uniquely determined
+by the observations if and only if
+\begin{equation}\label{gt:lattice}
+                         \cL(H)=\cL(\mathcal E).
+\end{equation}
+Necessity holds over $\CC$ without the deletion hypothesis.
+\end{theorem}
+
+The lattice on the right is particularly simple. In the first
+model it consists of integer vectors of sum divisible by $k$.
+In the second it consists of those with equal sums in the $k$
+parts. Indeed differences of two permitted sets give every
+$e_i-e_j$ within a part, or within $V$ in the first model.
+One more set gives the assertion.
+
+If \eqref{gt:lattice} fails, some $\ind_e$ survives in the quotient
+$\Z^V/\cL(H)$. By the structure theorem for finitely generated
+abelian groups, a character into $\CC^\times$ detects it. Multiply
+each $x_i$ by the character at $e_i$. This preserves the observations
+and changes $X_e$, proving necessity. Conversely
+\eqref{gt:lattice} implies the hypergraph is connected. Otherwise
+each generator has coordinate sum divisible by $k$ on each
+component. A difference of units across components contradicts
+this, choosing the two labels within a part in the second model.
+Every label is on an observed edge by \eqref{gt:lattice}, so this
+choice is possible.
+
+\section{A competing array is multilinear}
+
+We prove sufficiency. Call a $(k-1)$-tuple $J$ completing $i$ to an allowed
+index set a \emph{context} for $i$. For a fixed slot form the matrix
+\[
+        X_{i,J}=x_i^\top w_J,\qquad
+        \tform(z,x_J)=z^\top w_J .
+\]
+We put this slot first in the notation. In the first model include
+all $(k-1)$-tuples as columns, including repeated labels, with
+row set $V$ throughout. At repeated labels use the actual entry,
+which vanishes in the alternating case. Both $X$ and $Y$, so
+arranged, have matrix rank at most $q$ by the vanishing of minors.
+
+On any $q$ mutually disjoint contexts the $w_J$ are independent.
+In fact all evaluations span by concision, and on disjoint contexts
+we can specialise the inputs separately to exhibit a nonzero
+determinant. Together with $q$ rows disjoint from those contexts
+this gives a nonsingular minor. In particular the generic ranks in
+the opening theorem are exactly as stated, since one summand
+contributes matrix rank at most one in \eqref{gt:diag} and at most
+$k$ in \eqref{gt:det}.
+
+\begin{lemma}\label{gt:delete}
+On a spanning deletion of $i$, each distinct-label entry of $Y$
+is algebraic over the observations on that deletion. Any minor
+on such entries nonzero in $X$ remains nonzero in $Y$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{gh:field} to the distinct-label coordinates
+of the parametrisation on the deletion. Projection carries the
+closure into the closure of the projected image. This is why
+the argument still applies at the border rank.
+\end{proof}
+
+In the symmetric case the entries with repetitions on a deletion
+are rational functions of its distinct-label entries. For a repeated
+label $v$ write the entry as $Y_{v,B}$. Choose $q$ disjoint contexts
+$\mathcal A$ and $q$ rows $I$, all mutually disjoint and outside
+the entry in question, within the deletion. Then
+\[
+         Y_{v,B}=Y_{v,\mathcal A}Y_{I,\mathcal A}^{-1}Y_{I,B}.
+\]
+The inverse exists by the lemma. Each entry of the last factor
+has one more distinct label than before, so induction applies.
+Thus these entries too are algebraic over the observations on the
+deletion, and agreeing on all distinct labels will suffice.
+
+\begin{lemma}\label{gt:multi}
+For every ordered tuple of distinct allowed labels there is a
+$k$-linear form over $K$ such that
+\[
+           Y_{i_1,\ldots,i_k}
+             = F_{i_1,\ldots,i_k}(x_{i_1},\ldots,x_{i_k}).
+\]
+On observed tuples $F_{i_1,\ldots,i_k}=\tform$.
+\end{lemma}
+\begin{proof}
+Fix $i$. There are $q$ observed contexts $\mathcal J$ through $i$
+whose $w_J$ are independent, even if we forbid one other label.
+Indeed project the spanning rows after deleting that label to the
+coordinates at $i$. All possible rows have projection spanning
+$\CC^q$, as witnessed by disjoint contexts.
+
+Take $q$ other rows $I$ avoiding $i$ and the labels in $\mathcal J$.
+The minor $X_{I,\mathcal J}$ is nonsingular, so by
+Lemma~\ref{gt:delete} on deleting $i$ the same holds for $Y$.
+For a context $B$ avoiding $i$, choose $I$ to avoid $B$ as well.
+Eliminating the minor gives
+\begin{equation}\label{gt:inverse}
+        Y_{i,B}=X_{i,\mathcal J}\,Y_{I,\mathcal J}^{-1}Y_{I,B}.
+\end{equation}
+The first factor consists of observations. The others are algebraic
+over the coordinates away from $i$. Thus the right side is
+homogeneous linear in $x_i$ over that algebraic closure. This is
+the inverse minor argument of Lemma~\ref{gh:bridge}, applied one
+slot at a time.
+
+All entries under discussion are algebraic over $K(x)$, by
+deleting a label outside the tuple. The coordinate derivatives
+extend uniquely to its algebraic closure and commute, since the
+commutator is a derivation vanishing on the base field.
+For $Y_e$ every derivative outside $e$ vanishes by deletion, and
+every second derivative in the same label vanishes by
+\eqref{gt:inverse}. Apply to $Y_e$ one Euler operator
+$\sum_b x_{ib}\partial_{ib}$ for each $i\in e$. Each acts as the
+identity. Expanding their product writes $Y_e$ as a sum of
+multilinear monomials times mixed derivatives. All coordinate
+derivatives of each such coefficient vanish. Hence the coefficient
+lies in $K$, since differentiating its monic minimal polynomial
+over $K(x)$ makes each coefficient of that polynomial constant.
+Finally genericity identifies the form on an observed tuple.
+\end{proof}
+
+\section{Exchanging two labels}
+
+For matrices, one observed entry fixed a whole block by comparing
+coefficients. In a tensor, two tuples sharing a label can still
+carry different forms. We use the matrix rank bound a second time. It gives a
+single change of variables for a replacement $i\mapsto j$, valid
+regardless of the other $k-1$ labels.
+
+\begin{lemma}\label{gt:replace}
+There are invertible matrices $T_i$ over $K$ such that, for labels
+$i,j$ allowed in the same slot and every context $B$ avoiding both,
+\begin{equation}\label{gt:change}
+          F_{j,B}(z,\ldots)=F_{i,B}(T_i^{-1}T_jz,\ldots).
+\end{equation}
+In the first model the same matrices work in every slot.
+\end{lemma}
+\begin{proof}
+Use all contexts avoiding $i,j$. On these columns let $D_i$ be the
+matrix of $q$ rows obtained by differentiating row $i$ of $Y$
+in its $q$ variables. It has rank $q$. On observations through $i$
+avoiding $j$ its columns are the $w_B$, which span by the deletion
+of $j$.
+
+Choose $q$ other rows $R$ outside $\{i,j\}$. They have rank $q$
+by testing on $q$ disjoint contexts avoiding $R,i,j$ and applying
+Lemma~\ref{gt:delete}. Write row $i$ as a combination of the rows
+$R$. These rows have zero derivative in $x_i$, including at any
+repetitions. The coefficients may be obtained by solving on the
+test columns, so we may differentiate the combination. Every
+row of $D_i$ belongs to the span of the rows $R$. The same holds
+for $D_j$. Since all three row spaces have dimension $q$, they
+coincide.
+
+Write $D_j=M D_i$. Restriction to the test columns is invertible
+on the common row space, since the rows $R$ are independent there.
+Thus we can compute $M$ from those columns alone. By Lemma~\ref{gt:multi} those columns of $D_i,D_j$
+are polynomials over $K$ in the variables of their contexts
+alone. Repeat with $q$ further disjoint contexts avoiding all the
+previous labels. The two rational function fields intersect in
+$K$, by algebraic independence. Thus $M$ is constant.
+
+The transpose $C_{ij}=M^\top$ gives the substitution on the
+right of \eqref{gt:change}, by linearity and genericity. We have
+$C_{ij}C_{j\ell}=C_{i\ell}$ by restricting all three derivative
+matrices to common test columns avoiding $i,j,\ell$ and $R$,
+where the same rank argument applies. Take $T_i=C_{bi}$ from
+a fixed base label $b$ in each part, or one base label overall,
+putting $C_{bb}=I$. In the latter case permuting slots introduces
+at most a common sign, so the substitutions work in every slot.
+\end{proof}
+
+\subsection{Symmetric and alternating forms}
+
+Recall the centre of a multilinear form. An operator $A$ is
+central if it can be moved from any one slot to any other,
+so in particular
+\[
+                  \tform(Ax,y,\ldots)=\tform(x,Ay,\ldots).
+\]
+For $k\ge3$ and a concise form the centre is commutative
+\cite[Theorem~1.2]{gt:centre}. The reason fits on one line.
+For central $A,B$, suppressing the untouched slots, we have
+\[
+ \tform(ABx,y,z)=\tform(Bx,Ay,z)=\tform(x,Ay,Bz)
+             =\tform(Ax,y,Bz)=\tform(BAx,y,z).
+\]
+Concision gives $AB=BA$. Products are therefore central, as
+are inverses of invertible central operators.
+
+Let $i,j$ lie on the same observed edge. Interchange them in
+that edge, using a spare label to make the three successive
+replacements in Lemma~\ref{gt:replace}. The initial and final
+forms are both $\tform$, since the order of an alternating observation
+includes its sign. With $C=T_i^{-1}T_j$ this gives
+\[
+              \tform(Cx,C^{-1}y,\ldots)=\tform(x,y,\ldots).
+\]
+Consequently $C$ is central. Connectedness and $T_b=I$ imply
+that all the $T_i$ are central.
+
+Starting from any one observed tuple $e_0$, we can reach any
+ordered tuple of distinct labels by single replacements, using a
+spare label for exchanges. The substitutions telescope in each
+slot. Move them all into the first slot. The resulting form is
+\[
+             F_e(z_1,\ldots,z_k)
+                 =\tform(P_{e_0}^{-1}P_e z_1,z_2,\ldots,z_k),
+             \qquad P_e=\prod_{i\in e}T_i .
+\]
+For observed $e$ we have $P_e=P_{e_0}$ by concision.
+Every $\ind_e$ is an integer combination of observed $\ind_f$
+by \eqref{gt:lattice}. Its coefficients sum to one, since all
+sets have size $k$. Commutativity now gives $P_e=P_{e_0}$ for
+every $e$. This proves the assertion, including the repeated
+symmetric entries by the preceding elimination.
+
+\subsection{Changes of basis for tensors with separate parts}
+
+Use an observed tuple for the $k$ base labels, with $T_b=I$
+at each of them. We have
+\[
+             F_{i_1,\ldots,i_k}(z_1,\ldots,z_k)
+                  =\tform(T_{i_1}z_1,\ldots,T_{i_k}z_k)
+\]
+by independent replacements. On an observed tuple this equals
+\eqref{gt:diag}. Thus its $k$ matrices are products of diagonal
+matrices and a common permutation matrix, as in
+\cite[\S8.2]{gt:cmnt}. Here is the short verification.
+Leave two slots free. Choose all the other inputs so their
+transformed vectors are $e_a$. The bilinear form in
+the transformed variables is now the product of the two $a$th
+rows applied to the free inputs. The untransformed expression
+has a diagonal coefficient matrix. A rank-one diagonal matrix
+has just one nonzero entry. Hence the two rows are supported at
+the same single position. Varying $a$ and the pair proves the claim.
+
+Connectivity propagates the identity permutation from the base
+tuple. All $T_i$ are diagonal. On each observation their product
+is the identity by \eqref{gt:diag}. The lattice argument gives this
+on every tuple, completing Theorem~\ref{gt:deterministic}.\hfill$\square$
+
+\subsection{What uniqueness gives}
+
+For actual realisations $x$ and $y$ of the same complete array,
+the matrix with rows $x_i^\top$ and that with rows $y_i^\top$
+have the same column space. Both equal the column space of the
+corresponding array matrix, of rank $q$. Thus $y_i=A x_i$ with
+one invertible $A$, or one per part. Since the $x_i$ span, the
+change preserves $\tform$ by multilinearity. This gives global
+rigidity in the terminology of \cite{gt:cmnt}. For real inputs
+and competitors the changes of basis are real. The proof gives
+no running time for finding an array from its observations.
+
+% tensorsrandom23
+\section{The random order}
+
+Hold $k\ge3$, $q\ge1$ and $\tform$ fixed. Let $n$ be the number
+of labels, or the size of each part. Write
+\[
+             N=|V|,\qquad
+             D=|\{e\in\mathcal E:i\in e\}|
+               =\begin{cases}
+                      \binom{n-1}{k-1}&\text{in the first model},\\
+                      n^{k-1}&\text{in the second}.
+                 \end{cases}
+\]
+Give each possible observation an independent uniform time in
+$[0,1]$. Write $H_p$ for those observed by $p$ and $\tau$ for
+the first time every label has degree at least $q$.
+
+\begin{theorem}\label{gt:random}
+In either model, with probability tending to one, a generic array
+is first uniquely determined at $\tau$. More precisely, after
+\[
+                 \frac{N}{k}\big(\log N+(q-1)\log\log N+c\big)
+\]
+observations, rounded to an integer, the limiting probability
+of uniqueness is $\exp(-e^{-c}/(q-1)!)$ for fixed $c$.
+\end{theorem}
+
+This proves the opening theorem and gives the random global
+rigidity phenomenon asked about in \cite[p.~429]{gt:owr}
+for all fixed concise symmetric and alternating multilinear
+forms of order at least three. We make no assertion here for
+arbitrary polynomial measurements.
+
+If fewer than $q$ observations contain a label, vary its vector
+in the common kernel of those linear conditions. Some full entry
+changes since the complete contexts span. For the converse,
+at time $\tau$ remove
+\[
+                         W=\{i:\deg_{H_\tau}(i)=q\}.
+\]
+The two tests will hold on the remaining labels. Those removed
+can then be recovered by elementary linear algebra.
+
+\subsection{Labels of small degree}
+
+Fix $\epsilon=1/(20k)$ and use times
+\[
+             Dp_-=(1-\epsilon)\log n,\qquad Dp_+=2\log n .
+\]
+With probability tending to one, $\tau\in[p_-,p_+]$.
+At $p_-$ the expected number of isolated labels has order
+$n^\epsilon$. For two distinct labels the joint isolation
+probability divided by the product is $1+O(\log n/n)$,
+since $O(n^{k-2})$ possible observations contain both.
+Apply the second moment bound. At $p_+$ a binomial tail bound
+and a union bound suffice.
+
+Let $L$ consist of the labels of degree at most $q+4$ at $p_-$.
+We record three properties holding together with probability
+tending to one.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item $|L|\le n^{2\epsilon}$.
+\item At time $p_+$ no two labels of $L$ occur on a common edge
+or have a common neighbour. Two labels are neighbours if some
+edge contains both.
+\item At each label, among its incident contexts at $p_+$ at most
+one unordered pair intersects. At labels in $L$ none intersect.
+\end{enumerate}
+
+Indeed each label belongs to $L$ with probability
+$n^{-1+\epsilon+o(1)}$, giving the first assertion by Markov's
+inequality. For the second count paths between two labels using
+one or two distinct edges. The expected number before testing
+membership in $L$ is $O(n\log^2 n)$, by summing over the endpoints,
+a possible common neighbour and the edges containing each pair.
+Omit the path edges and all edges containing both endpoints when
+testing their degrees. The two tests are independent of each other
+and of the path. Each has probability at most
+$n^{-1+\epsilon+o(1)}$, since only $O(n^{k-2})$ trials were omitted.
+
+For the third assertion all degrees at $p_+$ are $O(\log n)$
+with high probability. At any fixed label, conditional on its
+two degree counts, the later contexts are a uniform sample
+without replacement. For a specified pair the chance of meeting
+is $O(1/n)$. For two distinct pairs the chance both meet is
+$O(1/n^2)$, even if they share one context, by exposing that
+context first. With the degree bound, the probabilities of one
+or more and two or more intersections are therefore
+$O(\log^2 n/n)$ and $O(\log^4 n/n^2)$. For the first bound
+also require membership in $L$, multiplying by
+$n^{-1+\epsilon+o(1)}$. Sum over labels.
+
+In particular $W\subseteq L$. Let $U$ be $V\setminus W$ or
+that set with one further label deleted. Each label of $U$ has
+$q$ mutually disjoint incident contexts inside $U$ at $\tau$.
+Indeed a remaining label in $L$ started with degree at least
+$q+1$ at $\tau$, loses no edge to $W$ and at most one to the
+extra deletion. A label outside $L$ started with at least $q+5$.
+It loses at most one edge to $W$, since it neighbours at most
+one member of $L$ and meets that label on at most one edge.
+It loses at most two to the extra deletion and need discard
+at most one further edge for disjointness.
+
+\subsection{Spanning over many fields}
+
+We use the method of growing a complete set in the closure of
+random observations, as in \cite[\S5]{gt:ht}. Here it must work
+after omissions and over many prime fields at once. For a set of
+labels $U$ consider the following systems of rows on the possible
+observations within $U$.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item The differential rows $dX_e$.
+\item Incidence rows in integer coordinates for the full lattice,
+reduced modulo each prime at most $(k+1)^{N/2}$.
+\end{itemize}
+
+Here are the integer coordinates. Omit one fixed label from $U$,
+or one per part, and record the other coordinates of $\ind_e$
+together with a final $1$. This is a lattice basis description,
+since the last coordinate of a general lattice element is its
+sum divided by $k$ in the first model, and the common part sum
+in the second. These data recover each omitted coordinate.
+If the observed rows span in all the indicated prime fields
+they generate the full lattice. Indeed a nonzero maximal minor
+has absolute value at most $(k+1)^{N/2}$ by Hadamard's inequality.
+An index greater than one would have a prime divisor in range
+dividing all maximal minors, while rank deficiency over $\QQ$
+would persist over every prime.
+
+For any of these systems the closure consists of the possible
+edges whose rows are in the given span. We need the following
+extension property for some constant $t_0$. If the closure contains
+all edges on a set $S$ with at least $t_0$ labels, in each part
+when applicable, we can adjoin any label with $q$ mutually disjoint
+contexts from $S$ in the closure. All edges on the enlarged set
+are then in the closure.
+
+For incidence rows one context suffices. Replace it by any other
+context from $S$ by taking differences of edges in $S$.
+For differential rows let $r(S)$ be the rank on all possible
+edges of $S$. Adjoining one label raises the rank by at least
+$q$ once there are enough labels, by projection onto its new
+coordinates using $q$ disjoint contexts. Hence
+\[
+                               q|S|-r(S)
+\]
+is a nonnegative integer, nonincreasing on enlarging such sets.
+It depends only on the size, or the sizes in each part, by
+genericity. On balanced sizes tending to infinity it stabilises.
+It must then be constant on all sufficiently large sizes, by
+putting each between two balanced ones. Thus the rank rises by
+exactly $q$ and the projected rows suffice. Increase $t_0$ if
+necessary to allow $q$ disjoint contexts.
+
+\begin{lemma}\label{gt:dense}
+For each fixed $\eta>0$, with probability tending to one,
+simultaneously for every $U$ omitting at most $n^{2\epsilon}+1$
+labels and for every listed row system, the closure of $H_{p_-}$
+restricted to $U$ misses at most an $\eta$ fraction of its possible
+edges. The restriction is taken before forming the closure.
+\end{lemma}
+\begin{proof}
+For fixed $U$ there are at least $c_0 n\log n$ observations inside
+it except with probability $\exp(-\Omega(n\log n))$, for a small
+constant $c_0>0$, by the binomial lower tail bound. Conditional
+on their number, expose them in random order. While the closure
+misses more than an $\eta$ fraction, each trial raises the rank
+with probability at least $\eta$, since no edge outside the closure
+has yet been chosen. Couple the increases from below by independent
+Bernoulli trials of mean $\eta$ until this condition fails, using
+a fresh uniform variable at each step. The rank is at most $qN$.
+The probability that the condition lasts to the end is therefore
+at most $\exp(-\Omega(n\log n))$. There are only $\exp(O(n))$
+choices of the set and system together.
+\end{proof}
+
+Fix $\delta=\epsilon/(2k)$ and take $\eta$ sufficiently small
+depending on $k,t_0,\delta$. For each $U$ and each row system the
+closure contains a complete set on all but at most $\delta n$
+labels. Indeed choose $t_0$ labels uniformly in $U$, or $t_0$
+per part. The expected number of missing edges among them is
+at most $\eta(kt_0)^k$. The expected number of outside labels
+missing even one context on them is at most
+$\eta N(kt_0)^{k-1}$. Indeed count pairs of a missing edge
+and a distinguished label of that edge outside the sample, with
+all the rest inside. By symmetry the expected count is at most
+$\eta$ times the count for the complete system, even with unequal
+part sizes. By Markov's inequality there is a choice
+with no missing internal edge and at most $\delta n$ exceptional
+labels. Adjoin all other labels using the extension property.
+
+\subsection{No small set can be left behind}
+
+Take now any of the sets $U$ obtained by omitting $W$ and
+possibly one further label. In the closure at $\tau$, start
+from the complete set just obtained. Adjoin labels as long as
+possible using $q$ disjoint contexts on the incorporated set,
+this time requiring actual observations inside $U$.
+
+If $B$ is the set left over, put $b=|B|\le\delta n$. Every label
+in $B$ must lie on an edge meeting $B$ at least twice, by the
+disjoint contexts available inside $U$. There must be at least
+$\lceil b/k\rceil$ such edges at $p_+$. On the other hand each
+label in $B$ is on at most $q+3$ edges at $p_-$ meeting $B$
+only there, now counting in the full set $V$. Indeed fewer than
+$q$ disjoint contexts were available in $U\setminus B$, at most
+one edge could be lost to an intersection, at most one to $W$
+and at most two to the extra deletion.
+
+For fixed $B$ these last degree tests are independent, and
+independent of the edges meeting $B$ twice or more. Each test
+involves at least $(1-\epsilon)D$ trials since at most
+$(k-1)b/(n-1)$ of the possible contexts meet another label of
+$B$. Thus its probability is at most $n^{-1+3\epsilon}$ for large
+$n$. The expected number of edges meeting $B$ twice or more at
+$p_+$ is at most $C_0 b^2\log n/n$. The binomial upper tail bound
+and a union bound give, for a constant $C_1$,
+\[
+ \sum_{b=2}^{\lfloor\delta n\rfloor}
+       \left[
+        \frac{\mathrm e N}{b}\,n^{-1+3\epsilon}
+                \left(\frac{C_1 b\log n}{n}\right)^{1/k}
+       \right]^b=o(1).
+\]
+The bracket is uniformly $o(1)$ since $3\epsilon<1/k$.
+This estimate no longer depends on the omissions or the field.
+
+It follows that all systems span, in particular the incidence
+systems on $V\setminus W$ and the differential systems on each
+of its deletions. Theorem~\ref{gt:deterministic} determines the
+whole array on $V\setminus W$. Each removed label has $q$
+observed disjoint contexts on that set. Restore it by
+\eqref{gt:inverse}, taking the rows $I$ there too. For an entry
+involving several removed labels, or a repeated removed label,
+the right hand side uses one fewer occurrence of a removed label
+in its last factor. Induction recovers every entry. This proves
+the hitting time assertion.
+
+\subsection{The threshold for the last deficient label}
+
+Put $Dp=\log N+(q-1)\log\log N+c$. A fixed label has degree
+less than $q$ with probability asymptotic to
+$e^{-c}/(N(q-1)!)$, by the binomial formula. For any fixed
+number of distinct labels the joint probability is asymptotic
+to the product. Indeed omit edges meeting two or more of them.
+The remaining tests are independent with the same asymptotics,
+and the omitted edges are all absent with probability $1-o(1)$
+independently of those tests. The factorial moments therefore
+give a Poisson limit of mean $e^{-c}/(q-1)!$ for the number of
+deficient labels. Since $|\mathcal E|=ND/k$, the observation
+count at $p$ has standard deviation $O(\sqrt{N\log N})=o(N)$.
+Sandwiching a fixed count between the times for $c-h$ and
+$c+h$, then letting $h\downarrow0$, gives the stated limit.
+
+For symmetric arrays one can instead reveal all $k$-multisets in
+random order. The same hitting rule and limit hold, counting
+each observed entry through a label once. Retain the independent
+times on the distinct-label entries. There are $O(n^{k-2})$
+additional possible observations at any given label. With probability
+tending to one none at $L$ appears by $p_+$, by independence and
+$|L|\le n^{2\epsilon}$. Outside $L$ there are already enough
+distinct-label observations at $p_-$. Thus the last deficient
+label is unchanged, and before it reaches degree $q$ the same
+linear obstruction applies. The extra observations up to $p_+$
+number $o(n)$ in probability.\hfill$\square$
+
+\section{Several indices from the same part}
+
+Hamaguchi and Tanigawa \cite[\S7]{gt:ht} also raise the question
+of extending their polymatroid theorem to the Segre--Veronese
+setting. For instance one may observe values
+$\sum_b x_{ib}x_{jb}y_{\ell b}$, where the first two labels come
+from one list and the third from another.
+
+Fix $d\ge1$ and positive integers $a_1,\ldots,a_h$ of sum $k\ge3$.
+Take $n$ labels in each part. Reveal all sets with $a_j$ distinct
+labels in part $j$ for every $j$, in uniformly random order.
+Use \eqref{gt:diag} with $q=d$ and the same vector for a label in
+any slot of its part. Put $a=\min_j a_j$ and
+$N_*=n|\{j:a_j=a\}|$.
+
+\begin{corollary}
+As $n\to\infty$, with probability tending to one the first time every label has
+degree at least $d$ is the first time of unique completion in the
+closure of this model. The limiting probability is
+$\exp(-e^{-c}/(d-1)!)$ at
+\[
+                   \frac{n}{a}
+                   (\log N_*+(d-1)\log\log N_*+c)
+\]
+observations. The same holds when repetitions within parts are
+permitted, counting each incident observation once.
+
+For the distinct-label process, fix any sequence of integer
+polymatroids on the possible observations of ranks $O(n)$.
+With probability tending to one the closure at that same minimum
+degree contains a complete pattern on $d a_j$ labels per part
+$j$, followed by successive additions of all remaining labels,
+each with $d$ edges to earlier labels.
+\end{corollary}
+\begin{proof}
+The full lattice now consists of vectors with part sums $t a_j$
+for a common \emph{integer} $t$, by taking differences within each
+part. Use $t$ for the final coordinate in the prime tests. Every label
+must occur if the lattice test passes. It forces connectivity as
+before, since a component containing an edge meets every part.
+All arguments through Lemma~\ref{gt:replace}
+work with contexts of the required multiplicities, using rows in
+the part of the chosen slot. The elimination for repeated entries
+works within each part. Symmetry within a part gives the same $T_i$
+for every slot of that part.
+
+Choose an observed ordered tuple $(b_1,\ldots,b_k)$ and use one
+of its labels in each part as the base in Lemma~\ref{gt:replace}. Substitutions to
+a tuple $(i_1,\ldots,i_k)$ now telescope to
+$T_{b_s}^{-1}T_{i_s}$ at slot $s$, using spare labels within each
+part. On every observed tuple these matrices are monomial with a
+common permutation by the two-slot calculation above. Swap two
+labels within any part represented at least twice on the base tuple.
+An untouched slot exists
+since $k\ge3$, forcing the permutation to be trivial. Thus every
+$T_{b_s}$ is diagonal by comparison with its part's base label,
+also when $a_j=1$. Consequently the $T_i$ on any observed edge
+have a common permutation. Connectivity propagates the identity
+from the base tuple. The product of the diagonal matrices is
+constant on observations, hence on all admissible sets by the
+lattice test. This proves the deterministic implication.
+
+There are $D_j=a_j|\mathcal E|/n$ edges at a label in part $j$.
+Use $D=\min_j D_j$ for $p_-,p_+$. The isolation argument at $p_-$
+uses the $N_*$ labels attaining the minimum. All upper bounds for
+small degrees use only $D_j\ge D$. Pair counts are still
+$O(n^{k-2})$ and the fraction of contexts meeting a specified
+set of $b$ other labels is at most $(k-1)b/(n-1)$ by a union bound.
+The closure proof is unchanged since permutations within each
+remaining part act transitively on edges, and the rank stabilisation uses
+only the sizes in each part. In the window take
+$Dp=\log N_*+(d-1)\log\log N_*+c$. Parts with $a_j>a$ contribute
+$o(1)$ expected deficient labels since $D_j/D>1$ is fixed.
+The factorial moments and the bound for extra observations with
+repetitions apply as before.
+
+Finally Lemma~\ref{gt:dense} applies also to the given polymatroid
+without omissions. Each trial outside the closure increases rank
+by at least one. In the subsequent sampling argument take $d a_j$
+labels in part $j$. All but $\delta n$ outside labels have every
+context on the sample in the closure. Add them with $d$ edges
+each, using disjoint contexts from the sample. Then use actual
+edges to continue, as in the small-set argument with $U=V$.
+Every label has $d$ disjoint contexts at the hitting time, including
+those of degree exactly $d$ by the separation estimates. Hence
+nothing remains. For $a_j=1$ throughout this gives the spanning
+$k$-partite $d$-tree of \cite[Theorem~5.1]{gt:ht}.
+\end{proof}

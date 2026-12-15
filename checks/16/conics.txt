@@ -1,0 +1,3 @@
+28 isotropic lines, 252 distinct conics of size 4
+378 pairs of lines, each in 4 conics
+3276 triple tests, 1008 in a unique conic, 2268 excluded

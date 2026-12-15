@@ -1,0 +1,42 @@
+cd lean && lake build
+✔ [1710/1995] Built Arithmetic.Arrangements.Coordinates.SixDirections (6.7s)
+✔ [2732/2930] Built Arithmetic.Arrangements.Tensors.TensorSummands (2.2s)
+✔ [2744/2930] Built Arithmetic.Arrangements.Tensors.TensorCircuit (4.0s)
+✔ [2756/2930] Built Arithmetic.Arrangements.Tensors.TensorMultiplicity (2.8s)
+✔ [2814/3212] Built Arithmetic.Arrangements.Tensors.TensorDescent (1.8s)
+✔ [4753/4984] Built Arithmetic.Rank.Decidability.NormalGap (2.5s)
+✔ [4849/4984] Built Arithmetic.Rank.Orthogonal.Signed416 (7.9s)
+✔ [4983/5228] Built Arithmetic.Rank.Orthogonal.SquareCorrection (2.0s)
+✔ [5094/5230] Built Arithmetic.Rank.Profiles.HoleStrip (2.7s)
+✔ [5110/5230] Built Arithmetic.Rank.Profiles.HolePivot (2.1s)
+✔ [5123/5230] Built Arithmetic.Rank.Profiles.HoleEntries (2.7s)
+✔ [5135/5230] Built Arithmetic.Rank.Profiles.HoleError (1.0s)
+✔ [5145/5230] Built Arithmetic.Rank.Profiles.HoleProfile (2.6s)
+✔ [5155/5230] Built Arithmetic.Rank.Profiles.HoleLayout (6.8s)
+✔ [5164/5230] Built Arithmetic.Rank.Profiles.HoleFlatten (2.4s)
+✔ [5189/5230] Built Arithmetic.Rank.Profiles.HoleMatrix (2.6s)
+✔ [5229/5230] Built Arithmetic (2.4s)
+Build completed successfully (5230 jobs).
+
+cd lean && lake build
+✔ [2759/2930] Built Arithmetic.Arrangements.Triples.TripleDefect (4.1s)
+Build completed successfully (5230 jobs).
+
+{
+  "local_modules": 1733,
+  "local_declarations": 63682,
+  "theorem_constants": 50832,
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "graph_exports": [
+    "Exact match: 922 vertices, 7373 nonedges, 417208 edges.",
+    "Exact match with the canonical 94-vertex graph."
+  ],
+  "local_build": "lake",
+  "resolution_traces": 7
+}

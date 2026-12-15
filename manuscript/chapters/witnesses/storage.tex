@@ -1,0 +1,373 @@
+\section{Exact storage with adaptive readers}\label{fw:sec:storage}
+
+For four readers the linear program \ARref{cost18} determines
+the exact cost at \emph{every} block length, even with
+adaptive addresses and nonlinear storage.
+
+Let $U_i\subseteq V^*$ have dimension $d_i$ over $\F_q$.
+Reader $i$ wants the values of its forms on $N$ independent
+inputs and can read at most $Nd_i$ field symbols. Write $b_N$
+for the smallest bank with arbitrary deterministic encoding and
+adaptive readers, and $\ell_N$ for the minimum with linear
+encoding and fixed addresses. Put $X_S=\bigcap_{i\in S}U_i$.
+Recall that $\lambda$ minimizes $\sum_{\varnothing\ne S}x_S$
+for $x_S\ge0$ subject to
+\[
+ \sum_{S\ni i}x_S=d_i,\qquad
+ \sum_{S\in\mathcal T}x_S\le\dim\sum_{S\in\mathcal T} X_S
+ \quad\bigl(\mathcal T\subseteq\{S:i\in S\}\bigr).
+\]
+A variable $x_S$ measures, per input, the number of cells
+shared by exactly the readers in $S$.
+
+\begin{theorem}[Four readers]\label{fw:thm:storage}
+For any four readers and every $N\ge1$,
+\[
+ b_N=\ell_N=\lceil N\lambda\rceil,\qquad 2\lambda\in\Z.
+\]
+More precisely put $H=\sum_{i<j<k}X_{ijk}$, and write
+\[
+ \begin{aligned}
+ H_i&=U_i\cap H, & W_i&=\sum_{j\ne i}X_{ij}, & G_{ij}&=H\cap X_{ij},\\
+ p_i&=d_i-\dim W_i, &
+ a_{ij}&=\dim X_{ij}-\dim G_{ij},&
+ \delta_i&=\sum_{j\ne i}a_{ij}-\dim(W_i/H_i).
+ \end{aligned}
+\]
+Then
+\[
+ \lambda=\dim H+\sum_i p_i+\sum_{i<j}a_{ij}-\sum_i\delta_i+
+ \max\left\{\max_i\delta_i,\tfrac12\sum_i\delta_i\right\}.
+\]
+\end{theorem}
+
+The next result allows more readers. Its hypothesis places
+no bound on the number of nontrivial pair intersections.
+\begin{theorem}[No common form at three readers]\label{fw:thm:triple}
+Suppose $X_{ijk}=0$ for any three distinct readers. For a set
+$S$ of ordered pairs of distinct readers define
+\[
+ R(S)=\sum_i\dim\sum_{j:(i,j)\in S}X_{ij},\qquad
+ S^*=\{(i,j):i\ne j,\ (j,i)\notin S\},\quad
+ \kappa=\min_S(R(S)+R(S^*)).
+\]
+Then $\lambda=\sum_i d_i-\kappa/2$ and
+\[
+ N\lambda\le b_N\le\ell_N\le N\sum_i d_i-\lfloor N/2\rfloor\kappa .
+\]
+In particular even lengths attain the common rate over the original alphabet.
+\end{theorem}
+
+There is also a finite-length consequence. For either cost
+$c_N=b_N$ or $\ell_N$, the excess $c_N-N\lambda$ is zero
+at even lengths. At odd lengths it is a nonnegative
+half-integer, nonincreasing since $c_{N+2}\le c_N+c_2$.
+Thus it is eventually constant on the odd lengths. We shall
+meet the general argument in \S\ref{fw:sec:period}.
+
+\subsection{Sharing forms in pairs}
+We first give the linear constructions. In the absence of triples
+write $E$ for the ordered pairs and $\bar S$ for the reversal
+of $S$. Put $r(S)=R(S)$ and $s(S)=R(\bar S)$. Both are integral,
+nondecreasing and submodular, and vanish at the empty set.
+The maximum size of an integral packing constrained by both is
+\[
+ \max\left\{x(E): x\in\Z_{\ge0}^E,\ x(S)\le\min(r(S),s(S))\
+                  (S\subseteq E)\right\}
+       =\min_S\{r(S)+s(E\setminus S)\}=\kappa .
+\]
+
+Here is a proof. The upper bound follows by splitting at any
+$S$. Induct on the ground set size and then on the minimum.
+If a nonempty proper set $S$ minimizes, restrict $r$ to $S$
+and contract $s$ by $E\setminus S$. The minimum on $S$ is
+$r(S)$ by comparison with cuts contained in $S$. Interchange
+the roles on the complement to get $s(E\setminus S)$. Combine
+the packings. Submodularity gives both constraints, since
+contracting by the whole opposite side gives the smallest
+possible marginal rank.
+If no proper nonempty cut minimizes and $\kappa>0$, some $e$
+has positive singleton rank in both functions. Otherwise split
+at the loops of $r$ to get a zero cut. Replace each rank $r$ by
+\[
+               r'(S)=\min\{r(S),r(S\cup\{e\})-1\}.
+\]
+This is again a normalized nondecreasing submodular rank.
+Apply submodularity to the two minimizing choices, placing $e$
+in the union if chosen once and in the intersection too if
+chosen twice. Any proper nonempty cut loses at most two and
+had at least one unit of slack. The two end cuts lose at most
+one, one of them exactly one. Induct and restore one unit at $e$.
+
+For each directed unit choose $\lfloor N/2\rfloor$ forms in
+$X_{ij}^{\oplus N}$, shared by its endpoints. At each reader
+the incoming and outgoing units separately meet the rank
+constraints. Together they do so on $N$ copies. Thus the
+choices at a single reader can be made independent by Rado's
+theorem, as in the proof of Theorem~\ARthm{fixed18}.
+
+Make the choices one at a time, retaining a possible completion
+at every reader. At each of the two endpoints fix such a
+completion. Avoid the span of its other vectors when choosing
+the current form. Two proper subspaces cannot cover the allowed
+space, even over $\F_2$. This gives a common choice. Complete
+privately to bases. We have saved $\lfloor N/2\rfloor\kappa$
+cells. Conversely every feasible point of the program uses
+only singleton and pair terms. Putting each pair weight on
+both orientations gives a feasible real packing, of weight
+twice the saving. The cut bound and the construction at
+$N=2$ give $\lambda$ in Theorem~\ref{fw:thm:triple}.
+
+\subsection{The four-reader construction}
+Let $T$ be the fourfold intersection. In the triple omitting
+$i$, choose a complement $Z_i$ of $T$. Reduction modulo $U_i$
+isolates $Z_i$, so
+\[
+ H=T\oplus\bigoplus_i Z_i,\qquad
+ H_i=T\oplus\bigoplus_{j\ne i}Z_j,\qquad
+ G_{ij}=T\oplus\bigoplus_{l\notin\{i,j\}}Z_l .
+\]
+Store these summands once. In $V^*/H$ the three pair spaces
+at $i$ are pairwise disjoint. Indeed, if $u\in X_{ij}$,
+$v\in X_{ik}$ and $u-v\in H_i$, write $u-v=g+h$ with
+$g\in G_{ij}$ and $h\in G_{ik}$. Then $u-g=v+h$ is in the
+triple intersection. Thus every dependence among the three
+spaces projects injectively onto each one. Its dimension is
+$\delta_i$, so $\delta_i\le a_{ij}$ for every incident edge.
+
+On $N$ copies start with all pair spaces. To make their sum
+direct at $i$ we have to remove $N\delta_i$ shared dimensions
+from the incident edges. A removal on $ij$ can meet one unit
+of demand at both ends. The least number of removals is
+\[
+ \max\left\{N\max_i\delta_i,\ \left\lceil N\sum_i\delta_i/2\right\rceil\right\}.
+\]
+Both terms are lower bounds. If the largest demand dominates
+the sum of the others, pair every other unit with it, then
+use any incident edge for its remaining units. Otherwise
+decrement the largest two. The largest remaining demand is
+at most half the new total rounded up, and induction gives
+the formula. An edge is used at most the larger of the
+initial demands at its ends, so its capacity suffices.
+
+To realize one removal on $ij$, work in the dual of
+$(V^*/H)^{\oplus N}$. Let $P,Q,R$ be the annihilators of
+the three retained pair spaces at $i$, with $P$ corresponding
+to $ij$. Their dependence is
+\[
+                  \operatorname{codim}\bigl(P+(Q\cap R)\bigr)
+\]
+by duality and disjointness of the other two spaces.
+Enlarge $P$ by a direction outside this sum if the dependence
+is positive, or just outside $P$ otherwise. The condition
+at $j$ excludes at most one more proper subspace. We can
+therefore perform each removal simultaneously. Lift bases of
+the surviving pair spaces to the corresponding $X_{ij}^{\oplus N}$
+and complete privately. Removing a shared dimension costs
+one cell since two private cells replace one shared cell.
+Before removals the formal count of shared and missing private
+cells is $N(\dim H+\sum_i p_i+\sum_{i<j}a_{ij}-\sum_i\delta_i)$.
+This gives the asserted upper bound.
+
+\subsection{How an adaptive address is charged}
+Take uniform inputs. The decision tree of reader $i$ has at
+most $q^{Nd_i}$ leaves and must distinguish exactly that many
+answers. Thus every answer determines its path, all branches
+at a reached node are uniform, and no path visits an address
+twice. At a fixed address let $M$ denote its letter and
+$P_i$ the event of a visit. Set
+\[
+ u_i=\Pr(P_i),\qquad
+ h_i(D)=u_i H_q(M\mid P_i,D)
+\]
+for $D\subseteq U_i$, where $D$ denotes the values of its
+forms on the $N$ inputs. A zero mass contributes zero.
+Summing $h_i(D)$ over addresses gives at least
+$N(d_i-\dim D)$ by the chain rule, since we have suppressed
+the earlier replies. Two answers agreeing on $X_{ij}$ can be
+realized together. If their paths both visit, their letters
+at this address must agree.
+
+\subsection{Two lower bounds for four readers}
+For each ordered pair $ij$ the value of $X_{ij}$ gives
+reader $i$ a restriction on the possible visit at this cell.
+If no compatible $i$-answer visits, forbid the visit, at cost
+zero. If visiting answers exist at both ends, prescribe the
+unique common letter, at cost one. Otherwise allow every
+letter, at cost two. Opposite costs sum to at most two.
+Write $c_{ij}$ for the conditional mean cost given $H$.
+Since $H\cap X_{ij}=G_{ij}$ it depends only on $G_{ij}$.
+
+We claim the following inequality for one address,
+\[
+ u_i+h_i(G_{ij})+2h_i(W_i)
+ \le \mathbb E\left[c_{ij}\min_{k\notin\{i,j\}}c_{ik}\right].
+\]
+Condition on $G_{ij}$. The first restriction comes from
+$X_{ij}$. For the second reveal $Z_j$, which completes
+$G_{ij}$ to $H_i$, choose a minimizing $k$, then reveal
+$X_{ik}$. Given $G_{ij}$ these two sources are independent.
+Indeed $X_{ij}$ intersects $H_i+X_{ik}$ in $G_{ij}$ for
+either choice of $k$. The second source has mean cost
+$\mathbb E[\min_k c_{ik}\mid G_{ij}]$. Both are determined
+by $W_i$, so it suffices to prove that for independent
+sources $X,Y$ of restrictions, of mean costs $c_X,c_Y$,
+a visit $P$ of probability $p$ respecting both satisfies
+\[
+ p+pH_q(M\mid P)+2pH_q(M\mid P,X,Y)\le c_Xc_Y .
+\]
+For $q\ge3$ condition on neither source forbidding a visit.
+Independence persists and both sides scale by the probability
+of this event. Write $u,v$ for the two probabilities of
+allowing every letter. The right side becomes $(1+u)(1+v)$.
+On the visit, the chain rule gives
+\[
+ H_q(M\mid P)+H_q(M\mid P,X,Y)
+ \le H_q(M\mid P,X)+H_q(M\mid P,Y)+I_q(X;Y\mid P).
+\]
+The first two terms on the right, multiplied by $p$, cost at
+most $u+v$. The mutual information is at most $-\log_q p$,
+by comparing the law on a visit with the original product
+law, whose density ratio is at most $1/p$. Now
+$-p\log_q p\le1-p$ and the remaining joint entropy mass is
+at most $uv$.
+
+For $q=2$ let $s_\pm$ be the visit masses for the two letters,
+and $z_\pm$ the parts with both letters allowed by both
+sources. The probability both sources permit $+$ is at least
+$s_++z_-$, and likewise for $-$. The cost of a source is the
+number of letters it allows. Independence and Cauchy--Schwarz
+therefore bound the product of costs below by
+\[
+ (\sqrt{s_++z_-}+\sqrt{s_-+z_+})^2
+ \ge(\sqrt{s_+}+\sqrt{s_-})^2+(\sqrt{z_+}+\sqrt{z_-})^2.
+\]
+Use $H_2(x,1-x)\le2\sqrt{x(1-x)}$ on each term. To see the
+scalar inequality, put $x=(1+t)/2$. On $0<t<1$ the second
+derivative of the difference between the right and left sides
+has the sign of $\sqrt{1-t^2}-\log 2$. The difference
+vanishes at both ends and has derivative zero at $t=0$.
+
+It remains to sum the costs. Increase entries until every
+opposite pair sums to two. For a sorted row $a\le b\le c$ the
+contribution is $a(2b+c)$. Move from the all-ones array along
+the ray through our array. The row order stays fixed and the
+linear coefficient of the total is minus the sum of the
+row spreads in the direction of motion. Indeed
+$3a+2b+c=2(a+b+c)-(c-a)$. A quadratic starting at twelve
+with nonpositive derivative can exceed twelve only if it
+continues to increase up to the boundary.
+
+At the boundary a row with a zero contributes zero. Set that
+row to zero and its opposites to two. On the remaining
+triangle the rows are $a\le b\le2$. Starting their two
+variable entries at one gives total twelve again, with
+nonpositive linear coefficient since $4a+2b=3(a+b)-(b-a)$.
+Repeat up to a zero. The final two rows contribute
+$6x+6(2-x)=12$. Thus the sum never exceeds twelve.
+Summing over addresses now gives
+\[
+ 12b_N\ge N\left(3\sum_i d_i+\sum_{i\ne j}(d_i-\dim G_{ij})+6\sum_i p_i\right),
+\]
+Substitute the direct sums for $G_{ij},H_i$ to get the
+half-sum bound.
+
+For the other bound put a reader of largest $\delta_i$ last.
+At each reader condition on the sum of its pair observations
+with earlier readers. Skip any reply determined by a
+compatible visiting answer there. The conditional information
+is unchanged and each cell is charged at most once. This
+gives the sum, over $i$, of the dimensions left after removing
+the earlier pair spaces. In $H$ every summand is counted once.
+Modulo $H$ these earlier spaces are independent until the
+last reader, where their rank drops by $\max_i\delta_i$.
+This gives the other term in Theorem~\ref{fw:thm:storage}.
+
+Finally Theorem~\ARthm{fixed18} realizes the linear program on
+multiples of some length. The adaptive lower bounds apply there,
+so the expression for $\lambda$ follows from the construction
+at even lengths. Integrality gives the ceiling for all $N$.
+
+\subsection{The converse without triple intersections}
+Take an optimal cut $S$ and put $J=S\cap S^*$ and
+$I=J^*=S\cup S^*$. By submodularity $R(J)+R(I)=\kappa$.
+For each reader use first the neighbours given by $J$, then
+those given by $I$. Condition on their joint pair observation.
+Skip a visit whenever some compatible answer at such a neighbour
+also visits. The skipped letter is determined by that
+observation and the visit. Write $L_i,B_i$ respectively for
+the surviving visits. Let $A,B$ be the sums of their
+probabilities at one address, and $D_L,D_B$ the corresponding
+sums of probability minus conditional entropy mass.
+
+Set $K=\sum_i 1_{L_i}$. We shall prove
+\[
+ 3(A-2)+2B\ \le\ \mathbb E K^2-2A\
+ \le\ 3D_L-B+\tfrac32 D_B,\qquad K=\sum_i 1_{L_i}.
+\]
+On $B_i$ we have $K=1$. Indeed if $ij\notin I$ then
+$ji\in J$, and otherwise a visit by $j$ would exclude $B_i$.
+So the events $B_i$ are disjoint. The first inequality follows
+from $k(k-2)\ge3(k-2)+2\,1_{\{k=1\}}$ for integers $k\ge0$.
+
+Represent the letters by unit vectors $v(M)$ at the vertices
+of a centred regular simplex. For functions of reader $i$,
+conditional expectation onto the pair observation $X_{ij}$
+is an orthogonal projection. The centred projections for
+different $j$ are orthogonal since the two observations
+intersect trivially, hence are independent. For functions
+of two readers, the inner product is unchanged by projecting
+both onto their common observation, by conditional independence.
+
+Apply this first to $1_{P_i}v(M)$, which has mean zero by
+uniform branching. If $K_0$ counts all visits, twice each
+cross term in $\mathbb E K_0^2$ is bounded by the two squared
+projection norms. Orthogonality gives
+$\mathbb E K_0^2\le2\mathbb E K_0$, hence $A\le2$.
+For $f_i=1_{L_i}v(M)$ put $\mu_i=\mathbb E f_i$. The same
+calculation gives
+\[
+ \mathbb E K^2\le 2A-R'+\left(\sum_i\|\mathbb E f_i\|\right)^2
+\]
+where $R'$ is the sum of residual variances given the joint
+pair observations from $I$. Indeed simultaneous $L$ visits
+require both orientations in $I\setminus J$. The squared
+norms of the centred projections onto those individual pairs
+sum to at most the squared norm of the centred projection
+onto the joint observation. Bound the remaining inner products
+of means by products of norms.
+
+For a letter law $p$ we use
+\begin{equation}\label{fw:eq:informationloss}
+ 1-H_q(p)\ \ge\ \frac23\,\frac{q\sum_a p_a^2-1}{q-1}
+                =\frac23\left\|\sum_a p_a v(a)\right\|^2 .
+\end{equation}
+For $q=2$ this follows by integrating the second derivative
+of $1-H_2((1+t)/2,(1-t)/2)$, which is at least $1/\log 2$.
+For $q\ge3$ put $t_a=qp_a$ and $g(t)=t\log t-t+1$.
+The ratio $g(t)/(t-1)^2$ decreases from $1/2$ for $t\ge1$
+and is at least $1/2$ below one, by Taylor's formula with
+integral remainder. If $u,v$ sum $(t_a-1)^2$ above and below
+one respectively, Cauchy--Schwarz gives $u\le(q-1)v$.
+Consequently
+\[
+ \sum_a g(t_a)\ge\frac{g(q)}{(q-1)^2}u+\frac v2
+       \ge \frac{2\log q}{3(q-1)}(u+v),
+\]
+the last inequality using $2q\log q\ge3(q-1)$ for $q\ge3$.
+This gives \eqref{fw:eq:informationloss}.
+
+By Cauchy--Schwarz and $A\le2$,
+$(\sum_i\|\mu_i\|)^2\le \tfrac32 A D_L\le3D_L$.
+On a class of the joint observation admitting no skip from
+$I$, the $L$ and $B$ visits coincide. There, the second
+moment of $f_i$ is the visit probability and the squared
+conditional mean is at most $3/2$ times the entropy loss by
+\eqref{fw:eq:informationloss}. This gives $R'\ge B-\tfrac32D_B$.
+The claimed inequalities follow. In particular
+$(A-D_L)+(B-D_B)\le2$. Sum over cells and apply the chain
+rule for the two neighbour sets to get
+\[
+                  2b_N\ge N(2\sum_i d_i-\kappa).
+\]
+This proves Theorem~\ref{fw:thm:triple}.

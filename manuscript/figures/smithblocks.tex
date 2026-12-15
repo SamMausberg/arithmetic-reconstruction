@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=8mm,y=6.2mm]
+\foreach \x in {0,1,2}{
+ \node[below] at (\x+.5,0){$\x$};
+ \node[left] at (0,\x+.5){$\x$};
+ \foreach \y in {0,1,2}{
+ \pgfmathtruncatemacro{\v}{2*(\x+\y)}
+ \pgfmathtruncatemacro{\c}{4+8*(\x+\y)}
+ \fill[black!\c] (\x,\y) rectangle ++(1,1);
+ \node at (\x+.5,\y+.5){$\v$};}}
+\draw[step=1,black!60] (0,0) grid (3,3);
+\node[below] at (1.5,-.67){$i$};
+\node[left] at (-.63,1.5){$j$};
+\node at (1.5,4){$2(i+j)$};
+\draw[->] (3.5,1.5)--(6.4,1.5) node[midway,above]{count equal}
+                                    node[midway,below]{entries};
+\begin{scope}[xshift=5.65cm]
+\draw[->] (-.15,0)--(5.38,0);
+\foreach \x/\y/\v/\t in {0/1/0/4,1/2/2/12,2/3/4/20,3/2/6/28,4/1/8/36}{
+ \draw[black!65,fill=black!\t] (\x+.12,0) rectangle (\x+.88,\y);
+ \node[below] at (\x+.5,0){$\v$};
+ \node[above] at (\x+.5,\y){$\y$};}
+\node[below] at (2.5,-.67){valuation};
+\node at (2.5,4){multiplicity};
+\end{scope}
+\end{tikzpicture}

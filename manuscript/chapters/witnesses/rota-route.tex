@@ -1,0 +1,281 @@
+\section{Repeated points}\label{fw:sec:route}
+A swap that raises rank may leave two copies of one point
+in the donating column. To avoid this, we allow a third
+column in the same row and sometimes a second swap in a
+different row. A plan now needs four subtrees, one at the
+receiving column and one for each possible donor.
+
+\begin{theorem}[Repetitions and exceptional sets]\label{fw:thm:routed}
+Let $B_i$ be $n$ bases of a matroid of rank $n$, and let $10^8d\le n$.
+In the union of the bases mark a set $W$ of points with $|W\cap B_i|\le d$
+for each $i$. Suppose every circuit in the union of size at most
+$n-d$ is contained in $W$. When $d>0$ require that each point
+outside $W$ occur in at most $n/5$ rows. Then the rows have a
+square solution.
+\end{theorem}
+
+\begin{corollary}[Bounded multiplicity]\label{fw:thm:route}
+Suppose every subset of $\bigcup_i B_i$ of size at most $n-d$
+is independent and $10^8d\le n$. For $d>0$ allow at most $d$ points
+of multiplicity greater than $n/5$ in each row. The square problem
+has a solution.
+\end{corollary}
+\begin{proof}
+When $d>0$ mark precisely the points of multiplicity greater than
+$n/5$. Otherwise take $W=\varnothing$. Apply Theorem~\ref{fw:thm:routed}.
+\end{proof}
+
+\subsection{Allocation with four children}
+In the setup of Theorem~\ref{fw:thm:allocation} suppose every
+enabled list has at least $1\,000\,002n$ entries. A call $(j,k,r,t)$
+specifies a request $(j,k)$ and two forbidden rows $r,t$ which
+may coincide. Choose $(i,l)$ in the list with $i\notin\{r,t\}$.
+For fixed $j,i,l$ choose $m$ from a given set of at least $n/4$
+columns outside $\{j,l\}$. Attached to $m$ is a row $s=s(m)$,
+injective on this set. Choose $a$ from a given set of at least
+$n/4$ columns outside $\{j,l,m\}$, which may depend on $m$. Reserve
+$l,m,a$ and give the four children
+\[
+ (j,i,r,t),\qquad (l,i,i,s),\qquad (m,i,i,i),\qquad(a,s,s,s)
+\]
+mutually disjoint sets of reservations avoiding $j,l,m,a$. Disabled requests give leaves.
+
+\begin{lemma}\label{fw:lem:allocation4}
+For $n\ge10^8$ each call has a plan reserving at most $n/1000$ columns.
+\end{lemma}
+\begin{proof}
+As in Theorem~\ref{fw:thm:allocation}, start each distribution
+at the empty set. For nonnegative weights $w$ put
+$W=\sum_q w_q^2$, and let $f_{jk}$ be the maximum over $r,t$
+of the square of the expected weight of the reservations.
+Maintain $\sum_k f_{jk}\le W/1600$ for every $j$. Then
+each inclusion vector has norm at most $1/40$.
+
+Choose $(i,l),m,a$ successively and uniformly. Given these
+choices, draw the four child outcomes independently and
+condition on disjointness and avoidance of $j,l,m,a$.
+Sixteen possible incidences with the distinguished columns
+and six pairwise overlaps leave probability at least
+$1-16/40-6/1600>1/2$.
+
+If $\sum_k f_{jk}\le b$ for every $j$, the updated costs satisfy
+\begin{equation}\label{fw:eq:fourbudget}
+ 10^6\sum_k f'_{jk}\le32(9W+22b).
+\end{equation}
+Indeed the expected cost before conditioning contains three direct
+weights and four child expectations. Conditioning costs at most
+a factor of two, so its square afterwards is bounded by $4\cdot7\le32$
+times the sum of their squares. Apply Jensen to the choices of
+columns. At least $10^6 n$ pairs are available after excluding
+two rows. After using this lower bound in the denominator, include
+all pairs from the list in the numerator and take the maxima for
+the children. The bound is independent of $r,t$ and the lists
+at $j$ are disjoint.
+
+Over all pairs $(i,l)$ the term $w_l^2$ sums to at most $nW$.
+The choices of $m,a$ have individual point probabilities at most
+$4/n$, adding at most $8nW$. The terms $f_{ji}, f_{li}$ each sum
+to at most $nb$. For $f_{mi}$ use the bound $4/n$ for $m$, giving
+at most $4nb$. For $f_{as}$ use the injectivity of $s(m)$ followed
+by the bound for $a$. Each pair $(s,a)$ has probability at most
+$16/n^2$, giving at most $16nb$. These are the coefficients of
+\eqref{fw:eq:fourbudget}, and they preserve $b=W/1600$.
+
+For the maximum bad probabilities the union bound gives
+the same estimate with $W=0$. Their sum at a column starts
+at most $n+1$ and at least halves in each round. Once it is
+below $1/2$, use the expected size bound $\sqrt n/40$ as
+before. The probability of more than $n/1000$ reservations
+is at most $25/\sqrt n<1/2$.
+\end{proof}
+
+\subsection{Choosing the auxiliary columns}
+For $d=0$ properly edge-colour the bipartite incidence graph of
+rows and points with $n$ colours. Each colour gives a column of
+distinct points, hence a basis. We may assume $d\ge1$.
+
+Give all $N=n^2$ occurrences distinct labels, using parallel copies
+for the rank calculations. Additionally give each label a \emph{name}.
+An unmarked label is named by its point, and each marked occurrence
+has its own distinct new name. Every name has multiplicity at
+most $\mu=\lfloor n/5\rfloor$. Equal names give parallel labels.
+A column is \emph{clean} if its names are distinct.
+
+Use Lemma~\ref{fw:lem:reserve} with blocks of sizes between $8d$
+and $n/4$, $p=1\,000\,004n$ and all marked occurrences prescribed.
+Its proof uses no small-circuit hypothesis. The new mass estimate
+is
+\[
+ |F_J\setminus Z_J|\ge N-pd-3nd-|J|n\ge N/2 .
+\]
+Freeze $2d$ positions in every row and column as there. In any
+clean column the points are distinct since the frozen part is
+independent. Any circuit of size at most $n-d$ would project to
+a short circuit of points and thus lie in that independent part.
+This remains true on adding a free label with a name absent from
+the column, since such a label is unmarked.
+
+\paragraph{Matching names between columns.}
+Consider a completion $X$ of the frozen cells, a row $i$ and columns
+$j,l$ that may coincide. Write $x=X_{ij}$ and $y=X_{il}$. For
+now the columns need not be clean. Say that a label occurs in
+a column when its name does. For each $m$ such that $X_{im}$ occurs
+in $l$, choose a position $s(m)$ there with that name. These chosen
+positions are distinct because the row has distinct names. Extend
+$s$ to a permutation of the index set.
+
+Choose $m\notin\{j,l\}$ with $(i,m)$ free, $x$ absent from $m$,
+$s=s(m)\ne i$, $(s,l)$ free, and at least $n/2$ entries of row
+$s$ absent from $l$. At most $2\mu$ rows fail the last test, since
+all names in $l$ together have at most $n\mu$ occurrences. Thus
+at least $n-3-4d-3\mu\ge n/4$ choices remain. Next choose $a\notin\{j,l,m\}$
+with $(s,a)$ free, its entry absent from $l$, and $X_{sl}$ absent
+from $a$. This gives at least $n/2-3-2d-\mu\ge n/4$ choices.
+
+For $j\ne l$ with $(i,j),(i,l)$ free, cycle three cells of
+row $i$ as follows,
+\[
+ \begin{array}{c|ccc}
+     &j&l&m\\ \hline
+ \text{before}&x&y&X_{im}\\
+ \text{after}&y&X_{im}&x .
+ \end{array}
+\]
+If the old $X_{im}$ occurred in $l$, interchange row $s$
+between $l$ and $a$ as well. Then $X_{im}$ replaces the name
+of $X_{sl}$. In the multiset of names of $l$ we have simply
+replaced $y$ by a new name. Each other auxiliary column
+either stays fixed or also replaces one name by a new one.
+
+\paragraph{Removing initial repetitions.}
+Maximize the total number of distinct names summed over the columns.
+If $l$ contains a duplicate $y$, some occurrence $(i,l)$ is free.
+Take $j=l$ in the preceding choices. Replace the cycle by a swap
+of $l,m$ in row $i$ and keep the possible second swap. The number
+of names rises in $l$ and does not decrease in $m,a$. This contradiction
+gives a clean completion.
+
+\subsection{Sparse repairs and lists in clean layouts}
+Retain cleanliness from now on. In this proof call a set sparse
+if it has size strictly below $N/4$. As in Section~\ref{fw:sec:girth},
+a deficient column has fewer than $d$ inactive positions, and
+\eqref{fw:eq:omitted} applies to a basis and an unmarked label
+whose name is absent from that basis. For a basis discard the
+at most $n\mu$ labels with names in the basis and all marked labels.
+A nonsparse coordinate flat still has at least $N/4-n\mu-2dn\ge N/21$
+labels. Thus every column has at most $21d$ nonflexible positions,
+by the same incidence count. Let $S$ be the protected set of at
+most $n/100$ columns, including the current column $C$ at $j$.
+
+\paragraph{A sparse span.}
+Suppose $C$ is deficient with sparse span $H$. For each $i$ let
+$A_i$ consist of the columns $D$ outside $S$ for which $i$ is
+active in $C$, both positions are free, $d_i\notin H$, and $c_i$
+is absent from $D$. Write $b_i=|A_i|$. Then
+\[
+ \sum_i b_i\ge N-|H|-n\mu-(5d+|S|)n\ge N/2 .
+\]
+For fixed $i$ there are at least $b_i^2-2\mu b_i$ ordered pairs
+$D,L\in A_i$ with $d_i$ absent from $L$ and $l_i$ absent from
+$D$. Cauchy--Schwarz gives
+\[
+ \sum_i(b_i^2-2\mu b_i)\ge \left(\sum_i b_i\right)
+ \left(\frac{\sum_i b_i}{n}-2\mu\right)\ge n^3/20 .
+\]
+Fix such a pair with a common set $U$ of at least $n/20$ suitable rows.
+
+If no improvement is possible while fixing $S\setminus\{j\}$,
+the first swaps of the proof of Lemma~\ref{fw:lem:sparse} show
+that $D,L$ are bases. Indeed each gains a rank at $C$ and must
+lose one in the other column, making every row of $U$ inactive
+there. For $i\in U$, after swapping $C,D$ at $i$, seek $h\in U$
+distinct from $i$, active in the changed $D$, and satisfying \eqref{fw:eq:triangle}.
+For each $i$, equality, inactivity and the middle test exclude
+at most $1+2d$ choices of $h$. For each $h$ the other tests exclude
+at most $2d$ values of $i$. Since $|U|>1+4d$ a pair exists.
+
+Now swap the changed $D$ with $L$ at $h$. This is clean since
+$l_h$ is outside the changed span and $d_h$ was absent from $L$.
+As before it forces a loss in $L$ and activates $i$ there. The
+final swap with the changed $C$ at $i$ preserves rank in that
+column and gains one in the changed $L$. It is clean since $l_i\notin H$
+and $d_i\notin L^{[h]}$. This gives the required improvement.
+
+\paragraph{A sparse deletion flat.}
+For an inactive row $k$ in a deficient $C$ with sparse $C^{[k]}$,
+use the same active-row exchange as in Lemma~\ref{fw:lem:sparse},
+excluding also any exchange for which either incoming name occurs
+in its destination. The exclusions total at most
+\[
+ |C^{[k]}|+2n\mu+(|S|+1+26d)n<N .
+\]
+Any loss gives a sparse deficiency, which can be repaired with $C$ protected.
+
+\paragraph{Constructing the lists.}
+Choose a clean completion of maximum score. Enable requests with
+nonsparse fixed flats as before, at most $21d+1\le22d$ per column.
+For $s$ such requests the rank estimates of Lemma~\ref{fw:lem:simultaneous}
+are unchanged. If $|(F\cap Y)\setminus Z|\ge N/5$, there are at
+least $n$ names there, all unmarked. Hence $r(F\cap Y)\ge n-d$
+and \eqref{fw:eq:spread} gives at least $ps$ possible labels.
+Otherwise use the mass estimate $|F\setminus Z|\ge N/2$ and $3N/10\ge22pd$.
+After deleting the column itself Hall's theorem gives disjoint
+lists of $1\,000\,003n$ cells per request. Delete offers whose
+names occur in the receiving column. The fixed flat contains all
+but at most one of its entries, so this costs at most $\mu$ per
+list. These lists suffice for Lemma~\ref{fw:lem:allocation4}.
+
+\subsection{Executing the four calls}
+Use the choices of $m,a$ computed in the maximizing layout
+$X$. At a deficient root take any two forbidden rows.
+In the induction of Proposition~\ref{fw:prop:execute} impose
+three further requirements.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At entry only rows $r,t$ may differ from the reference column.
+The condition on inactive positions and their flats is required
+only outside those rows.
+\item All pending targets have their reference labels. When returning
+at equal score retain every one of these labels, including the
+one just made active.
+\item Every returned layout must be clean.
+\end{enumerate}
+The sparse repairs give the leaf since the exchange at equal score
+acts at an active row and the repair of any loss leaves the caller
+protected.
+
+At a branch, if necessary call the first child to activate $i$.
+The row avoids $r,t$, so its point is the reference point $x$.
+Unless the child already succeeds on an earlier target or improves
+the score, $x$ is still there by (ii). Let $y$ be the point offered
+at $(i,l)$. It is absent from the current receiving column. Indeed
+if the fixed flat contains the current span this follows at once.
+Otherwise it contains the coordinate flat of a still inactive
+target. All entries except that target are in the fixed flat and
+the target retains its reference point, different from $y$ by
+the list construction.
+
+Use the cycle and possible extra swap from the auxiliary construction.
+All columns remain clean. At $j$ the effect is that of the single
+replacement in Proposition~\ref{fw:prop:execute}. All pending
+labels there are retained.
+
+A donor losing rank loses exactly one. Its new span is
+its original deletion flat at the removed row, which for $l$
+is row $i$ even if a name has changed position. To check
+the induction hypothesis, write $u$ for the removed label
+of a donor $D$ and $v$ for an untouched entry still inactive.
+Put $A=D\setminus\{u,v\}$. Every name in $A$ remains
+represented outside $v$. Thus $v\notin\operatorname{cl}(A)$,
+and $v$ was inactive in $D$ since $u$ was indispensable.
+The new deletion flat at $v$ lies in
+$\operatorname{cl}(A\cup\{v\})$. An element of this flat
+outside $\operatorname{cl}(A)$ would span $v$ modulo $A$,
+which is impossible. This proves the required inclusion.
+
+Each loss gives a valid call with empty target set to the corresponding
+child. These calls may be performed in any order. They protect
+$j$ and all other children's reserved columns. Each restores at
+least one unit to the total score. The induction follows, and
+the root gives a strict improvement if any column is deficient.
+Projecting the labelled columns back to points proves Theorem~\ref{fw:thm:routed}.
+\hfill$\square$

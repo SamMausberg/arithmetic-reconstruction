@@ -1,0 +1,7 @@
+Section 2.2 and Theorem 7.1, mathematical typography normalized.
+(a₁, b₁) + (a₂, b₂) := (a₁ + a₂, b₁ + b₂ − Φ(a₁, a₂))
+The sequence GLift(k, n) is split if and only if one of the following holds
+n = 1
+n = 2 and ∣k∣ ≤ 3
+n = 3 and ∣k∣ = 2
+Φ(x, y) := ((x + y)^p − x^p − y^p)/p

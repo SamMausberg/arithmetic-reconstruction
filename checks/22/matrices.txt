@@ -1,0 +1,5 @@
+Paired occupancy vectors 394806
+All order-four binary distances [(0, 7576), (1, 30624), (2, 26592), (3, 744)]
+Invertible with zero lower-left corner [(2, 560), (3, 16)]
+Binary bilinear walk inequalities for t=1 262144
+Composite-modulus linear tests 61369

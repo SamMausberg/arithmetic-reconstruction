@@ -1,0 +1,7 @@
+all 256 ordered pairs of 2-by-2 matrices over F_2 passed
+nonsplit, simple, mixed and nonsplit extension examples over F_2 passed
+plane-count formula on 7 symmetric hyperplanes over F_2 passed
+28 random tuples over F_2 passed
+nonsplit, simple, mixed and nonsplit extension examples over F_3 passed
+plane-count formula on 13 symmetric hyperplanes over F_3 passed
+28 random tuples over F_3 passed

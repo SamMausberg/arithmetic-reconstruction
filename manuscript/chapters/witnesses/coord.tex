@@ -1,0 +1,255 @@
+\section{Independent holes}\label{fw:sec:coord}
+
+When we evaluate a polynomial, each occurrence of a variable
+must receive the same matrix. When we complete a partial matrix,
+each hole is independent. We first make an error in a proposed
+identification cost at least as much as the rank it saves.
+We then realize a hole by the relation \ARref{opp}.
+
+\subsection{From repeated variables to independent holes}
+Let $F$ have entries in the free associative algebra over $k$.
+Use Higman's linearization \cite[proof of Theorem~15]{HigmanUnits},
+in the form of Cohn \cite[proof of Theorem~3]{CohnFields}.
+Remove a term $cuv$ in position $(i,j)$, with $c\in k$ and
+$u,v$ nonempty words, and call the remaining matrix $F'$. Form
+\[
+ \begin{pmatrix}F'&e_i u\\-cv e_j^{\mathsf T}&1\end{pmatrix}.
+\]
+The Schur complement of the last entry is $F$, with the order
+of multiplication unchanged. Thus at every substitution we
+have added exactly $N$ to the rank. The sum of
+$(\text{length}-1)_+$ over the monomials decreases by at least
+one. Iteration gives an affine matrix
+\[
+ L_{ij}(x)=h_{ij}I_N+\sum_{\ell=1}^g c_{ij\ell}x_\ell,\qquad
+ 1\le i\le a,\quad 1\le j\le b .
+\]
+Here each $x_\ell$ ranges over all $N\times N$ matrices.
+
+\begin{lemma}[Independent entries]\label{fw:lem:independent}
+There is an ordinary scalar partial matrix with profile $KsN+m_N(L;k)$, where
+\[
+ K=1+3ab,\qquad s=1+a+ab+g .
+\]
+The recipe uses the given coefficients without elimination over the field.
+\end{lemma}
+\begin{proof}
+Index the enlarged partial matrix first by scalar positions.
+Every blank is an independent variable. All entries that we do
+not specify are zero. Start with
+$\left(\begin{smallmatrix}I_{Ks}&B\\ A&D\end{smallmatrix}\right)$.
+Use $K$ copies of the following $s$ pivot indices,
+\[
+ 0,\ 1,\ldots,a,\ t_{ij}\ (1\le i\le a,\ 1\le j\le b),\ p_\ell\ (1\le\ell\le g).
+\]
+The copies have common additional rows below the pivot, described
+last. All cross-entries between the private parts of different
+copies are zero.
+
+\begin{enumerate}[leftmargin=1.7em]
+\item In one copy, $B$ has $b$ output columns and one extra column.
+Output $j$ has $1$ at pivot $0$ and holes $z_{ij}$ at pivots $i$.
+The extra column has $1$ at $0$ and holes $y_{ij},x_\ell$ at $t_{ij},p_\ell$.
+\item In $A$ include a row for every $(i,j)$ with a hole $-u_{ij}$
+at $0$ and ones at $i,t_{ij}$. Its $D$-entries are zero at output
+$j$ and at the extra column, with holes at the other outputs of
+this copy.
+\item For every $(i,j)$ add a row of $A$ with $1$ at $t_{ij}$
+and $-c_{ij\ell}$ at $p_\ell$. Set its $D$-entry to $h_{ij}$ at
+the extra column and use holes at all outputs of this copy.
+\item Finally add $a$ common rows. Common row $i$ has $-1$ in
+$A$ at pivot $i$ of every copy. All of its $D$-entries are zero.
+\end{enumerate}
+
+At size $N$ take the Schur complement $D-AB$. Put the common rows first. It has the form
+\begin{equation}\label{fw:eq:strip}
+ \begin{pmatrix}
+ [Z_1,0]&[Z_2,0]&\cdots &[Z_K,0]\\
+ S_1&0&\cdots&0\\
+ 0&S_2&\cdots&0\\
+ \vdots& &\ddots&\vdots\\
+ 0&0&\cdots&S_K
+ \end{pmatrix},
+\end{equation}
+where $Z_i$ denotes the array of $z$ blocks of copy $i$. Put $r_i=\rk S_i$.
+In that copy each block $z_{pq}-u_{pq}$, $y_{pq}-u_{pq}$ and $y_{pq}-L_{pq}(x)$
+has rank at most $r_i$. Thus
+\[
+ \rk Z_i\ge m_N(L;k)-3ab\,r_i .
+\]
+Choose $i$ with smallest $r_i$. Keeping the common rows and all
+private rows other than $i$ gives a block triangular lower bound
+$\rk Z_i+\sum_{j\ne i}r_j\ge m_N(L;k)$. For equality, use the
+same optimizer in every copy, put $z=y=u=L(x)$ blockwise and fill
+the remaining private holes so $S_i=0$. The shared strip then
+has exactly the required rank. The pivot contributes $KsN$.
+\end{proof}
+Only the given coefficients, signs, addition and copies are
+needed. The construction therefore specializes from $\Z$ to
+every field, even if reduction changes the dimension of an
+affine span.
+
+\section{From holes to coordinates}\label{fw:sec:marker}
+Recall the factorization in Chapter~\ARunit{coordinate20}.
+Applied to $L_i\otimes k^N\subseteq U_i\otimes k^N$ inside
+$V\otimes k^N$, it asks for maps $P,Q$ with $QP=I$. Each lower
+space must be encoded on a set of coordinates whose decoding
+vectors lie in the upper space. Expanding $QP$ in the intermediate
+basis gives an equivalent problem. Write the identity as a sum of
+rank-one maps, each sending every lower space into the corresponding
+upper space. Indeed for a single term, either its output lies in
+the upper space or its input row vanishes on the lower space.
+This gives the converse by assigning to each label all the
+coordinates satisfying the first condition.
+
+For a rectangular target $f$ in an output space $Y$ tensored with
+a row space $X$, we will minimize the number of terms $yx$ summing
+to $f\otimes I_N$. Use restrictions of the form
+\begin{equation}\label{fw:eq:separate}
+ \lambda(y)=0\quad\text{or}\quad \mu(x)=0 ,
+\end{equation}
+where the scalar forms on $Y,X$ act on the named coordinate factor,
+leaving an $N$-column or $N$-row. One can impose disjunctions
+of entire subspaces by taking all pairs of their defining forms.
+For example, whenever a specified row coordinate is used, the
+output can be required to lie on a given line tensored with $k^N$.
+
+\subsection{The six directions}
+In $H=\{v\in k^4:\sum v_i=0\}$ let $d_{ij}=e_i-e_j$, $i<j$.
+Require a rank-one tensor in $H\otimes H$ to have zero diagonal.
+Its factors have disjoint supports. Each support contains at least
+two entries, even with vector coefficients of length $N$. Thus
+both supports have size two. The two vectors on each support
+sum to zero. There are just six possibilities for the two directions,
+indexed by a two-set $S$ and its complement. Order each increasingly.
+In the notation of \S\ARthm{sixedges20} the identity \ARref{opp} is
+\begin{equation}\label{fw:eq:tetra}
+ \sum_{|S|=2}\operatorname{sgn}(S,S^c)\ d_S\otimes d_{S^c}=0 .
+\end{equation}
+Every off-diagonal position occurs twice with opposite signs.
+In a relation the same entries equate the coefficients after these
+signs are absorbed, since the graph on incident edges of a tetrahedron
+is connected. In particular the other five directions can reproduce
+the $12$ direction with an \emph{arbitrary matrix coefficient},
+by applying \eqref{fw:eq:tetra} entrywise.
+
+\illustration{six-coefficients}{The six signed matrices in
+\eqref{fw:eq:tetra}, indexed by $S$. Blank entries are zero.
+At each position off the shaded diagonal the two signs cancel.
+Solving for the first matrix gives the five directions used for
+one hole.}
+
+\begin{proposition}[A completion inside a decomposition]\label{fw:prop:marker}
+For a partial matrix $M$ of shape $p\times q$ with $u$ independent
+holes there is a rectangular target of shape $(p+2u)\times(q+7u)$
+with separated restrictions whose minimum length is $5uN+m_N(M;k)$.
+\end{proposition}
+\begin{proof}
+Fill the holes initially with zero and use core bases $e_i,f_j$.
+For $h=(i,j)$ adjoin two private coordinates on each side. Identify
+$e_i$ and the new output coordinates with a basis of $H$ beginning
+with $d_{12}$, and $f_j$ and the new row coordinates with one
+beginning with $d_{34}$. In each case complete the first edge to
+a spanning tree. The resulting differences form a basis over
+every field, by eliminating leaves.
+
+On the projections to these two triples impose the four
+diagonal prohibitions. If a private output coordinate for $h$
+is used, require the row to be supported on the corresponding
+triple. If a private row coordinate for $h$ is used, require
+the output to be supported on its triple. These conditions apply
+to the coordinates chosen so far.
+
+Now append five marker columns per hole, one for each $S\ne12$.
+Prescribe in each the output $d_S$ in the corresponding triple.
+A term using this marker must have output on the same line. Every
+target entry outside the core and these columns is zero.
+
+Consider a term with nonzero unmarked part. Suppose it uses a
+private output for $h$. The unmarked row is then confined to
+the opposite triple. If it were supported on the core it would
+have direction $d_{34}$. The diagonal conditions would force
+the projected output onto $d_{12}$, contrary to the private
+component. Hence both private parts occur and the two support
+rules confine the term to this pair of triples. The same argument
+starts from a private row. Thus we have one of the five directions
+$S\ne12$. On every other pair of triples we see only core
+components, which automatically satisfy the diagonal conditions.
+Pure core terms are unrestricted.
+
+Every marker line has a nonzero private projection. The five
+lines of one hole are distinct, and so are lines at different
+holes, including holes that share a row or column. Consequently
+a term can use at most one marker. Group the noncore terms by
+hole and output line, including terms supported on markers alone.
+Each marker has rank $N$, so we need at least $5uN$ terms.
+
+For a fixed hole all contributions to the private rows and columns
+come from its own five groups. These entries sum to zero. On the
+unmarked matrix the sum of the five groups must therefore be
+supported at $(i,j)$. After removing all the groups the pure core
+terms give a completion of $M$. This costs at least $m_N(M;k)$
+further terms.
+
+Conversely take a minimum-rank completion. For each hole, use
+\eqref{fw:eq:tetra} to cancel its chosen value using the other
+five directions. A directional block together with its marker
+column lies in the same output line tensored with $k^N$. Expanding
+in that $N$-dimensional basis uses just $N$ allowed terms, since
+each unmarked row still lies on the complementary line. The core
+completion uses its rank in terms. This proves equality.
+\end{proof}
+
+\subsection{Returning to the identity}
+Given a rectangular target $f$ of shape $a\times b$ with finite
+allowed decomposition, adjoin one coordinate $y_*$ and $x_*$ to
+the output and row spaces, respectively. Pad $f$ by zeros there
+to get $f'$. With old bases $y_i,x_j$ add $a+1$ columns on the
+right and $b+1$ rows below, forming
+\[
+ T=\begin{pmatrix} f'&B\\ C&0\end{pmatrix},\qquad
+ B=(y_1+y_*,\ldots,y_a+y_*,y_*),\qquad
+ C=\begin{pmatrix}x_1+x_*\\ \vdots\\ x_b+x_*\\x_*\end{pmatrix}.
+\]
+Both $B$ and $C$ are invertible. Thus $T$ is invertible of size $n=a+b+2$.
+Extend the old restrictions by projection. Forbid the bottom-right
+block termwise, $y_*$ against every left column, and $x_*$ against
+every top row. Each right coordinate requires output on the corresponding
+column line of $B$. Each bottom coordinate requires the row factor
+on the corresponding row line of $C$.
+
+A term using a right column has no bottom output. Its top
+direction has a nonzero special coordinate. Consequently its
+row has no left part. The dual assertion holds for terms using
+a bottom row. Thus the three regions are separate. The two
+off-diagonal blocks have total rank $nN$, attained by expanding
+their columns and rows in the indicated bases.
+
+Now apply $T^{-1}$ to the output. For a prohibition
+$\lambda(y)=0$ or $x\mu=0$ the transformed summand must send
+$k\mu$ into $\ker(\lambda T)$. The containment
+$k\mu\subseteq\ker(\lambda T)$ follows by summing
+$\lambda(y)x\mu=0$ over a decomposition of $T$. Dropping zero
+forms, we have line--hyperplane pairs. Proposition~\ref{fw:prop:marker}
+gives
+\begin{equation}\label{fw:eq:coordcost}
+ n=p+q+9u+2,\qquad c_N=(n+5u)N+m_N(M;k).
+\end{equation}
+All choices for integer input can be made uniformly. In particular
+each line given by an edge difference can be extended to an integral
+tree basis, and $T$ has determinant $\pm1$. Any vacuous zero form
+can be dropped. This proves Theorem \ref{fw:thm:trans}(i).
+
+\subsection{Recovering an affine matrix}
+Conversely, use \ARref{CF:blocks}. For each term choose at each label
+one of the two conditions it satisfies. Each choice of conditions
+determines a row space and a column space. In bases of these
+spaces the least number of terms realizing a prescribed matrix
+is its rank. To make the embedded matrices sum to the identity
+we must solve scalar linear equations on the blocks. If there
+is no scalar solution, taking one diagonal entry in each block
+excludes every size. Otherwise the general solution is a scalar
+particular solution tensored with $I_N$, plus a linear combination
+of a scalar kernel basis with independent matrix coefficients.
+Put the matrices on a block diagonal. Their sum of ranks is the
+rank of a single affine matrix.

@@ -1,0 +1,193 @@
+\section{Commuting operators and complementary subspaces}\label{fw:sec:star}
+In Theorem~\ARthm{growfind} the cost of the fourth test space
+determined how much could be recovered from a tensor
+measurement. We now compare two inputs by a single inequality
+required to hold for every test. With four complementary
+labels one explicit size suffices. With five, no computable
+bound suffices. We first put three arrows into two commuting
+operators.
+
+\Needspace{7\baselineskip}
+\subsection{A commutative local algebra}
+\begin{theorem}\label{fw:thm:commuting}
+The binary pairs in Theorem~\ref{fw:thm:pairs} can be taken
+commuting, with every word of length three zero. Adding
+the identity to each generator gives another binary example.
+In characteristic $p$ the translated pairs represent
+$C_p^2$ for odd $p$ and $C_4^2$ for $p=2$.
+\end{theorem}
+\begin{proof}
+For arrows $A_0,A_1,A_2\colon U\to V$ put two endomorphisms on
+$U_0\oplus U_1\oplus U_2\oplus V$. The first, $P$, takes $U_0$
+identically to $U_1$ and $U_1,U_2$ to $V$ by $A_0,A_1$. The second,
+$Q$, takes $U_0$ to $U_2$ and uses $A_1,A_2$ on $U_1,U_2$. Both
+kill $V$. Thus $PQ=QP$, and $P^2,PQ,Q^2$ have exactly the three
+original arrows in the corner $U_0\to V$ and are zero elsewhere.
+
+For any target pair $X,Y$ on $D$ put $D_0=\ker X\cap\ker Y$. Construct
+a three-arrow target with source the subspace of $D^3\oplus D_0^3$
+given by
+\[
+ Xp_0=p_1,\quad Yp_0=p_2,\quad Xp_1=q_0,\quad
+ Xp_2=Yp_1=q_1,\quad Yp_2=q_2,
+\]
+and arrows the projections to $q_i$ in $D_0$. An intertwiner out
+of the encoded pair restricts on the three $U$ slots to the $p$
+components and on $V$ to a map into $D_0$. Composing the latter
+map with the three arrows supplies the $q$ components. This is
+a linear bijection with morphisms to the three-arrow target. Thus
+Hom order passes forward. Polynomial tests on the three quadratic
+words recover all original pencil tests, giving reflection by
+Proposition~\ref{fw:prop:words}.
+
+Evaluation of the three quadratic words recovers the
+arrows with a common zero summand. The argument of
+\S\ref{fw:sec:pairs} excludes a simultaneous degeneration even
+after taking copies and adding a common summand. Translation
+by the identity is invertible by a polynomial substitution.
+The diagonal entries were zero, so the matrices remain binary.
+In characteristic $p$ use $(I+P)^{p^m}=I+P^{p^m}=I$ for
+$p^m\ge3$, and likewise for $Q$.
+\end{proof}
+
+\subsection{Four labels suffice for a bounded test}
+Write $d(A,T)=\dim\sum_i A_i\otimes T_i$ for two labelled
+lists of subspaces. We call a list \emph{complementary} if
+any two of its spaces are complementary in the ambient space.
+With at least three labels, the first three can then be taken
+to be the axes and diagonal in $D\oplus D$. Each further
+space is the graph of a slope $M_i$ on $D$. Thus $M_i,M_i-I$
+and $M_i-M_j$ for $i\ne j$ are invertible. Denote this list
+by $A(M)$.
+
+\begin{theorem}[Sharp four-label bound]\label{fw:thm:fourstar}
+For complementary lists $A,B$ of four $n$-spaces the
+inequality $d(B,T)\le d(A,T)$ holds for every test list $T$
+if it holds for complementary tests of label dimension at most
+$n$. For every $n\ge2$ this bound is sharp over $\F_3$,
+even when all smaller complementary tests give equality.
+\end{theorem}
+
+\begin{proof}
+Consider either four or five labels. If $T$ is the list of
+annihilators of $A(X)$ on $Y\oplus Y$, the annihilator of the
+tensor sum consists of maps $F\colon D\oplus D\to Y\oplus Y$
+carrying each label into its counterpart. The two axes make
+$F$ block diagonal and the diagonal identifies the two blocks.
+The remaining equations are precisely the intertwining
+equations. Consequently
+\begin{equation}\label{fw:eq:star}
+ d(A(M),T)+\dim\operatorname{Hom}(M,X)=4\dim D\dim Y .
+\end{equation}
+Conversely, for arbitrary $T$, concatenate generators for
+the spaces $A_i(M)\otimes T_i$. The result is an affine
+pencil in the slopes, since graph generators have the form
+$\binom I{M_i}$. Proposition~\ref{fw:prop:words} therefore gives
+all the required inequalities from Hom order. For one slope
+use the pair with both operators equal to that slope.
+
+To recover Hom order from complementary tests let $X$ be any
+target, and let $E$ be the sum of the images of all morphisms
+from $M$ to $X$. Each of the required invertible expressions
+in $X$ maps every such image onto itself, hence is invertible
+on $E$. All morphisms from $M$ factor through $E$. Maps from
+the other input into $E$ inject into its maps to $X$.
+Thus \eqref{fw:eq:star} on the restriction to $E$ suffices.
+
+For four labels the restriction is a single operator killed
+by the characteristic polynomial of the first slope.
+Decompose over $k[t]$ into cyclic summands. Each summand has
+dimension at most $n$, and invertibility of the operator
+and its difference from the identity passes to each one.
+Hom dimensions add, proving the bound.
+
+For sharpness let $M$ multiply $\F_{3^n}$ by a primitive
+element and put $N=M^2$. Both are simple over $\F_3$.
+Indeed, if a nonzero $N$-invariant space contains $v$, it and
+its image by $M$ contain the whole $M$-orbit of $v$, whereas
+two proper subspaces cannot cover a space. The two slopes
+give complementary lists. Any smaller complementary test is
+the annihilator of such a list, after a change of coordinates.
+Both Hom spaces into its slope vanish by simplicity.
+At dimension $n$ test with the annihilator of $A(M)$.
+The power $(3^n-1)/2$ of $M$ is $-I$ and that of $N$ is $I$.
+Thus no nonzero map intertwines $N$ with $M$, while $I$
+intertwines $M$ with itself. Equation~\eqref{fw:eq:star} gives
+the strict inequality in the wrong direction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Five labels have no computable test bound}
+\begin{theorem}\label{fw:thm:fivestar}
+Fix a field. For two complementary lists of five subspaces
+given by integer slope matrices, deciding whether
+$d(B,T)\le d(A,T)$ for every test is complete among the
+co-recursively enumerable sets. This holds even for binary
+slopes complementary in all characteristics and with the
+tests restricted to complementary lists.
+
+For integer inputs the possible sets of prime indices of
+success are all co-recursively enumerable sets when the
+comparison holds in characteristic zero, and just the finite
+sets when it fails there.
+\end{theorem}
+
+\begin{proof}
+For the commuting pair constructed above put
+\[
+ R=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},\qquad
+ X=R\otimes I+I\otimes P,\quad Y=R^2\otimes I+I\otimes Q .
+\]
+These matrices remain binary since the diagonal entries of $P,Q$
+vanish. Put $f(t)=t^3-t-1$, $g(t)=t^3-2t^2+t-1$. The expressions
+$f(X),g(Y),(Y-X)(X+I)-I$ have zero constant term in $P,Q$ since
+$R^3=R+I$. They are nilpotent. Adding the identity gives the invertible
+products $X(X-I)(X+I),Y(Y-I)^2,(Y-X)(X+I)$ and hence complementarity.
+
+Affine tests on $X,Y$ are affine tests on $P,Q$ after regrouping
+tensor factors. For the reverse implication, put $E=f(X),J=Xg(Y),C=3R^2-I$.
+Since $f'(R)=Rg'(R^2)=C$ the linear parts give
+\[
+ E^2=C^2\otimes P^2,\qquad EJ=C^2\otimes PQ,\qquad J^2=C^2\otimes Q^2 .
+\]
+The upper left entry of $C^2$ is one. Apply
+Proposition~\ref{fw:prop:words} and cancel the positive factor
+$\rk C^2$. This recovers all the original pencil inequalities.
+Starting from square triples of size $n$ we obtained two
+slopes of size $12n$, by comparing only block indices and
+support entries. Hardness follows from Theorem~\ref{fw:thm:hardhom}.
+
+A failed comparison has a witness over the prime field by the
+same theorem's specialization argument. Complementarity itself
+is a finite rank test. Any rational failure persists at all
+sufficiently large primes, since only finitely many denominators
+and nonzero minors are needed.
+
+For the converse, let $U$ be any recursively enumerable set
+of prime indices. In the proof of Theorem~\ref{fw:thm:prime}
+the graph of value $B'+1-R'$ satisfies
+$B'+1-R'\ge B'+3/4$ precisely outside $U$, including in
+characteristic zero. Apply the selector reduction of
+Theorem~\ref{fw:thm:hardhom}, followed by the commuting pair
+and the two slopes above.
+
+For a finite set, let $a$ be the product of its primes,
+including $a=1$ for the empty set. As first arrows compare
+\[
+ \diag(I_a,0),\qquad
+ \begin{pmatrix}I_a&\mathbf1\\\mathbf1^{\mathsf T}&0\end{pmatrix}.
+\]
+By the Schur complement the second matrix has rank
+$a+\mathbf1_{\{a\ne0\text{ in }k\}}$. Tensoring with an
+arbitrary matrix multiplies both ranks by its rank. Thus the
+first dominates the second for every test exactly at the
+desired primes. Take the other two arrows to be zero and
+apply the same construction.
+\end{proof}
+
+The intermediate constructions give the same prime sets
+for comparisons of matrix polynomials, binary pairs and
+the signed modular group representations of \S\ref{fw:sec:pairs}.
+The five-label result concerns order under tensor tests.
+An orbit closure statement for these five subspaces would
+require a separate argument.

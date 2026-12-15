@@ -1,0 +1,16 @@
+\documentclass[10pt,twoside,letterpaper]{article}
+\usepackage{arithmetic}
+\begin{document}
+\input{opening}
+\clearpage
+\newmark{Contents}\pdfbookmark[-1]{Contents}{contents}
+\thispagestyle{start}
+\begin{center}\large\scshape Contents\end{center}
+\input{contents}
+\noindent\hyperref[refbegin]{\bfseries References\hfill\pageref*{refbegin}}\par
+\input{symbols}
+\input{body}
+\clearpage
+\thispagestyle{start}\newmark{References}\phantomsection\label{refbegin}\pdfbookmark[-1]{References}{refall}
+\input{references}
+\end{document}

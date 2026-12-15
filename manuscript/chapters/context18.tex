@@ -1,0 +1,302 @@
+\newcommand{\dd}{\partial}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\Opt}{\operatorname{opt}}
+
+\noindent
+Consider the two sets of cost vectors
+\[
+          A=\{(0,2),(2,0)\},\qquad B=A\cup\{(1,1)\}.
+\]
+For every $a,b\ge0$ the minimum of $ax+by$ on either set is
+$2\min(a,b)$. The inequalities $x\le1$, $y\le1$ have a common
+solution only in $B$. If the bounds hold in expectation, the
+uniform measure on $A$ also suffices.
+
+\illustration[ht]{contracts18}{Left, the upper bounds $(u,v)$ feasible in $A$ are shaded.
+Adding $(1,1)$ admits exactly the hatched square, up to its boundary.
+Right, the minimum of the three affine functions is unchanged by the middle point.}
+
+The distinction persists when costs depend on several arguments
+and different constraints share variables. We recall the finite
+homomorphism criteria in this form and derive their error bounds.
+
+\section{Replacement in every context}
+
+A \emph{context} $C$ completes a fragment $P$ of a problem to
+an instance $C[P]$ with a specified observed value $\val(C[P])$.
+The boundary of $P$ specifies where other fragments may be attached.
+
+For fragments
+$P,Q$ with the same boundary, write
+\begin{equation}\label{residual18}
+ P\preceq Q \quad\Longleftrightarrow\quad
+       \val(C[Q])\le\val(C[P])\quad\text{for every allowed }C .
+\end{equation}
+Thus $P\preceq Q$ permits replacing $P$ by $Q$ whenever we want
+an upper bound on the price. An impossible request costs infinity. For observations without an order use equality. Write
+$P\sim Q$ for agreement in both directions.
+We require the specified attachments to include doing nothing where
+appropriate and to be closed under composition. A context has one
+hole for the fragment. Repeating a use can be allowed explicitly.
+A replacement in several separately filled holes also follows by
+changing one at a time.
+
+The first useful object is the row $C\mapsto\val(C[P])$. Attaching
+a fragment $D$ acts on rows by evaluating them at $C[D[-]]$.
+Thus agreement is preserved by attachment. Conversely any equivalence
+preserved by attachment and respecting closed observations refines
+row equality, by closing the two fragments in turn. This proves
+that there is a unique coarsest safe equivalence. This is the familiar contextual equivalence. For words with a
+suffix as context, the rows are precisely the states of the minimal
+reachable deterministic automaton \cite{contextnerode}. In the linear
+case the minimum dimension is the rank of the concatenation matrix
+\cite{contextlinear}. Indeed a realization factors the matrix through
+its states, and right extension by a letter acts linearly on the row
+span since a zero combination vanishes on every suffix.
+
+We use the same criterion with different contexts. For a derivation
+one may add premises after some conclusions have been proved.
+Theorem~\ref{recover24} gives an example in which one bit per test
+determines a whole row of prices. For three pairs of subspaces, ask
+whether a common basis exists after adding each possible direct summand.
+The answer recovers the excess cost after every such addition.
+For a spanning subspace arrangement $A$ one may instead tensor each
+label with a test space. Existence of a common basis after taking
+powers and minimum storage under exact queries give different
+equivalences, by Theorems~\ref{tensor18-representation} and~\ref{growdet}.
+
+\subsection{The algebra of the connection matrix}
+
+Suppose one may put two fragments in parallel, written $A+B$,
+or attach them by an associative commutative product $AB$. Assume the product
+distributes over parallel composition and has a unit. Suppose also
+that the price $v$ is rational-valued and additive under parallel composition. Pass
+to formal differences and rational multiples, imposing the given
+addition and distributivity relations. The following observation
+is the connection-matrix argument \cite{contextgraph}.
+
+\begin{proposition}\label{rowalg18}
+The vector space of rows $r_A(B)=v(AB)$ has a unique bilinear
+multiplication $r_A r_B=r_{AB}$. It admits a linear functional
+$\tau$ for which $\tau(r_A r_B)=v(AB)$ and the pairing
+$(x,y)\mapsto\tau(xy)$ is nondegenerate. Every linear summary
+preserving prices and products maps onto this algebra on its
+reachable span.
+\end{proposition}
+\begin{proof}
+Any vanishing combination of rows still vanishes after multiplication
+by $D$, by testing on $DB$. This proves well-definedness. Evaluate
+at the unit for $\tau$. A nonzero row is nonzero somewhere,
+proving nondegeneracy. A vanishing combination of summaries
+must give zero on multiplying by every other summary and reading
+the price, hence gives a vanishing combination of rows.
+\end{proof}
+
+This has two computational consequences. In finite dimension $d$,
+one may choose $d$ tests $B_j$ giving independent columns and
+$d$ fragments $A_i$ giving independent rows. Invert
+$(v(A_iB_j))_{ij}$ to recover the coordinates of any row from
+$d$ prices. Fewer fixed prices cannot suffice even for actual
+fragments. A rational dependence among their columns of readings
+on the $A_i$ can be cleared of denominators and separated into
+two parallel sums with different rows. If needed add the same
+fragment to both to avoid the empty sum.
+
+The inverse matrix can have a very simple form. For unit repair
+under the deletion hypothesis in Theorem~\ref{mul18} the row algebra is
+$\mathbb Q[z]/(z^{k-1})$ with an integral basis of actual lists.
+Reversing the order of the test basis makes the price matrix
+triangular with diagonal one. By \eqref{growkernel} the joint dimension
+of tensor products over a field instead separates \emph{every}
+spanning list up to isomorphism. For four labels its row space
+already has infinite dimension over the rationals, even when
+the underlying field is finite. Indeed for the degree-$n$ family
+there, the prices after subtracting known dimension terms give
+a nonzero multiple of the identity matrix of unbounded size.
+The subtracted matrix has rank at most one, since all the lists
+have the same dimensions. Thus no finite collection of these
+prices works uniformly across dimensions.
+
+\section{Feasible assignments and weighted minima}
+
+There are finitely many sorts of choices. For each sort a problem $A$
+gives a nonempty finite set of answers. A finite list of measurement symbols
+specifies which tuples of sorts go together. The interpretation $a_j$
+of symbol $j$ is a real cost on all tuples of its sorts.
+One might measure the cost of a basis for a particular list, the
+rank distance between two bases, or failure of a relation by a
+zero or one. For each sort one may mark a choice permanently by
+requiring maps to respect a distinguished constant.
+
+A test $D$ uses finitely many variables of the prescribed sorts.
+It lists occurrences $j(\bar x)$, with repetitions allowed. The
+same variable always takes the same answer. Joining two tests
+identifies equally named open variables. Closing a variable means
+choosing its value existentially. New unrestricted named parameters
+can be treated as additional variables shared with the surrounding
+test. A fixed name for every individual answer would be a much
+stronger language.
+
+\begin{definition}
+A substitution $f:A\to B$ consists of one map on each sort satisfying
+\[
+             b_j(f\bar x)\le a_j(\bar x)
+             \quad\text{for every }j,\bar x .
+\]
+A fractional substitution is a probability law on sortwise maps
+satisfying the same inequalities in expectation.
+\end{definition}
+
+There is one law on whole maps. Drawing independently on different
+occurrences would forget the very agreements we seek to preserve.
+For notational simplicity omit constants in what follows. With a distinguished element per sort,
+use it also in tests, permit identification of a variable with it,
+and fix it throughout. Equality partitions then include these
+distinguished elements. In the canonical test a variable named for
+a distinguished element is pinned to it.
+
+\begin{theorem}[Three readings]\label{contextthree}
+For finite nonempty sorts with at least one measurement, the following
+rules hold.
+\begin{enumerate}\compactrefs
+\item Give every occurrence a separate upper bound. Every test
+feasible in $A$ is feasible in $B$ exactly when $A\to B$.
+Every mutual replacement class has a unique smallest member up to
+isomorphism, its \emph{core}. It is a retract of each member.
+\item Give occurrences nonnegative weights of sum one and minimize
+the total. All such minima are at most as large in $B$ as in $A$
+exactly when there is a fractional substitution $A\to B$.
+\item Count the assignments satisfying separate upper bounds.
+Equality of all counts is equivalent to isomorphism.
+\end{enumerate}
+In each comparison it suffices to test at most as many variables
+in each sort as the larger of its two sizes.
+\end{theorem}
+
+For relations these are the finite core and homomorphism-count
+theorems \cite{contextbarto,contextcount}. The second uses the fractional homomorphism criterion for valued
+constraint problems, here with real costs and several sorts
+\cite[Proposition 5]{contextbutti}. We include the arguments to
+identify what each experiment charges. They also give an exact
+comparison when the prices are inaccurate.
+
+\begin{proof}
+Name one variable for each element of $A$. Write every measurement
+on every tuple of these variables, with its actual value as limit.
+The identity passes this test in $A$. Passing it in $B$ is precisely
+a substitution. In the other direction apply the substitution to
+a solution of any test.
+
+Take an endomorphism with smallest image. On that image it acts
+bijectively, so a power fixes the image pointwise. This is a
+retraction. No endomorphism of its image can shrink the image.
+A bijective endomorphism preserves costs exactly by going round its
+finite orbits. Between two such minimal images the composites of
+maps in the two directions are thus automorphisms, so the images are
+isomorphic.
+
+For the weighted reading form one vector per map $f$, with coordinates
+$e_{j,\bar x}(f)=b_j(f\bar x)-a_j(\bar x)$.
+A fractional substitution exists just when their convex hull meets
+the nonpositive orthant. If disjoint, strict separation gives a
+nonnegative normal of sum one for which every map has strictly
+positive average difference. Use these weights on the same test.
+Every choice in $B$ now costs more than the identity in $A$.
+Conversely compose a minimizing assignment in $A$ with a random map.
+At least one outcome costs at most the mean.
+
+Finally group assignments by their exact equality partitions in each
+sort. Identifying variables according to a partition gives a test
+of no larger size. Subtract the counts for strictly coarser partitions
+to find the number of injective assignments. The first test now gives
+injections both ways. They are bijective, and the composites preserve
+costs exactly as above.
+\end{proof}
+
+\subsection{Directed comparison errors}
+Let $\dd(A,B)$ be the smallest nonnegative uniform increase in
+thresholds needed to transfer every feasible test, and let
+$\dd_{\rm av}(A,B)$ be the supremum of the positive parts of increases
+in the weighted minima. For a prescribed tolerance $\epsilon$ apply
+the preceding proof to $b_j-\epsilon$. This gives
+\begin{align}
+ \dd(A,B)&=\min_f\max_{j,\bar x} e_{j,\bar x}(f)_+ ,\label{d18}\\
+ \dd_{\rm av}(A,B)&=\min_\mu\max_{j,\bar x}
+                    \big(\mathbb E_\mu e_{j,\bar x}(f)\big)_+ .\label{dav18}
+\end{align}
+In particular these are directed distances satisfying the triangle
+inequality, by composing maps or sampling the two maps independently.
+Taking the larger of the two directions gives a metric on the
+respective equivalence classes. For the opening example $\dd(B,A)=1$ and
+$\dd_{\rm av}(B,A)=0$. With only unary measurements and no
+distinguished constants the core contains one representative of
+each undominated vector. In the
+weighted reading one may also discard a vector lying above a convex
+combination of the others. Binary measurements can prevent either
+simplification.
+
+The number of variables is the relevant bound here. A single test
+with that many variables can contain very many measurements.
+Even a linear bound on variables in terms of the number of answers
+can be exponential in the size of a circuit describing them.
+
+\section{Selection under distance constraints}
+
+Suppose the sorts are the vertices $x$ of a finite graph and the
+answers are elements of metric spaces over those vertices. A
+measurement on an edge records the distance between the chosen
+answers. Given bounds $d_{xy}$ on the edges, let $L$ have just one
+answer per vertex and these measurement values. If every possible
+distance across each edge is at least $d_{xy}$, forgetting answers
+is a substitution $A\to L$. It is possible to replace $A$ by $L$
+in both directions if and only if there is one global choice
+attaining the bounds. This follows by testing the unique assignment
+on $L$. Equivalently the core of $A$ has one element in each sort
+\emph{and} those edge values. The last proviso is needed if some
+bound cannot be attained even separately. If every edge bound is
+an attained minimum it follows automatically.
+
+Take the two addresses $i,j$ of Proposition~\ref{section}.
+An answer supplies colours $(a,b)\in R_{ij}$. Charge one per
+changed register $(i,a)$ or $(j,b)$. A change of address costs
+at least one, so attaining this bound on edges forces $a=f(i)$,
+$b=g(j)$ by connectivity. Such functions attain the address
+lower bound on \emph{every} pair. The metric is realized by
+actual bases in Theorem~\ref{metric}.
+
+\begin{corollary}\label{contextsection}
+For the fifteen-answer families of Theorem~\ref{fifteen} it is
+$\mathrm{NP}$-complete on explicit tables and $\mathrm{NEXP}$-complete
+on the given succinct instances to decide whether the address-only
+problem replaces the original in every test with separate upper
+bounds. The same is true for weighted minima. In these instances
+every single edge has a solution from every starting answer.
+\end{corollary}
+\begin{proof}
+The preceding argument gives both reductions for separate bounds.
+For weighted minima take a positive weight on every edge. The
+sum attains its lower bound precisely when every edge does.
+Apply Theorem~\ref{cost}.
+\end{proof}
+
+The conclusion has a useful local converse. If the address-only
+problem admits a substitution into the original on every subset
+of at most $s$ vertices, then no test using at most $s$ distinct
+sorts distinguishes them in either reading. Use just the substitution
+on the sorts actually present. Conversely use the test naming
+one variable per vertex of such a subset, including all its measured
+pairs. This says exactly when a failure first becomes visible.
+A loop with no fixed colour is one such test. Counting the choices
+would have distinguished the problems at a single vertex.
+
+\section{Computing a substitution}
+
+A substitution exists independently of how it is computed.
+If both the instance translation and the translation of admissible
+solutions back to the original problem take polynomial time, then
+any polynomial-time algorithm for the translated problem gives one
+for the original. A bound on the complexity of a particular translation
+alone gives no lower bound for the original problem. In the next
+paper even a known core can require solving a search problem to
+compute the map back to the original bases.

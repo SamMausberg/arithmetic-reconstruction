@@ -1,0 +1,279 @@
+\section{Universal completions in matroids}\label{fw:sec:layers}
+Without coordinates we must keep track of intersections of
+hyperplanes. Suppose that the $n$ columns already placed are
+independent of size $n-1$. Denote their closures by $H_j$.
+They admit every last basis of the ambient matroid exactly
+when
+\begin{equation}\label{fw:eq:hyp}
+ r\left(\bigcap_{j\in J}H_j\right)\le n-|J|
+ \quad(\varnothing\ne J\subseteq[n]).
+\end{equation}
+Indeed, the labels of a basis forbidden in every column
+of $J$ lie in the displayed intersection. Its rank bound
+is Hall's inequality. Conversely, if an intersection violates
+the bound, extend a basis of it to a basis of the matroid.
+For partial last rows see Ercan \cite[Proposition~19]{ErcanP}.
+
+\subsection{A uniform result and its extension to flags}
+\begin{theorem}[A missing label]\label{fw:thm:omitlast}
+Any $n-1$ known sets of size $n$ can be arranged in $n$ columns
+so that every subsequent set of size $n$ can be ordered in the
+final row without repeating a label in any column.
+\end{theorem}
+\begin{proof}
+Start with any proper placement by edge-colouring the bipartite
+incidence graph. Write $T_j$ for column $j$. Maximize over proper
+placements the size of a subfamily $I$ satisfying
+$|\bigcap_{j\in J}T_j|+|J|\le n$ for every nonempty $J\subseteq I$.
+The maximal tight sets partition $I$, since intersecting tight
+sets have tight union by submodularity of the cardinality of the
+omitted union. Call their common label sets cores. Two different
+cores have union of size at least $n+1$, since the union of the
+two blocks is slack.
+
+An outside column $j$ must contain a core. Otherwise removing
+it from a violating family would give a tight set whose common
+labels are in $T_j$, a contradiction. Its core is unique. There
+must be a second block, since a single nonempty core cannot occur
+in all $n$ columns. Choose $l$ in a second block. Draw an arc
+in each row from its entry at $j$ to its entry at $l$. Indegrees
+and outdegrees are at most one. Paths match the two set differences.
+Reversing paths exchanges their endpoints and preserves properness
+and intersection. Each designated core has an element absent from
+the opposite column. Reverse one path if it pairs such elements,
+or two paths if none pairs them. Each changed column loses exactly
+one member of its core. Neither contains any core, by the union
+bound after restoring that one member.
+
+A violation in $I\cup\{j\}$ involving just one changed column
+would force a core inside it. If both changed columns occur, their
+intersection has not changed, so deleting $j$ would give an old
+tight set containing $l$ with common labels in the old $T_j$.
+That would put $l$ in the first block. Thus $I$ grows, a contradiction.
+Apply Hall at $I=[n]$.
+\end{proof}
+
+Let $F_0\subset\cdots\subset F_m$ run from rank zero to the ground
+set, with rank increments $d_t>0$. A basis saturates this flag
+when it takes $r(F_t)$ points of each $F_t$. In layer $F_{t+1}\setminus\operatorname{cl} F_t$
+use the parallel classes after contraction of $F_t$.
+
+\begin{theorem}[Layers]\label{fw:thm:flag}
+Suppose all $n-1$ supplied bases saturate the flag and each simplified
+layer is uniform. There is an arrangement accepting every saturating
+last basis. It accepts every last basis if each proper layer satisfies
+at least one of the following conditions, with $w_t$ the number
+of classes used in that layer by the supplied rows.
+\begin{itemize}
+\item $d_t\le2$, or $w_t\le d_t+1$, or $d_t=3$ and $w_t\le5$.
+\item For every $S$,
+\[
+ r(F_{t+1})+r(F_t\cup S)
+ =r(F_{t+1}\cup S)+r(F_{t+1}\cap\operatorname{cl}(F_t\cup S)).
+\]
+\end{itemize}
+In particular any flag with increments one or two suffices. So
+does a common independent set in the known rows whose contraction
+has uniform simplification.
+\end{theorem}
+
+For increments one or two, Ercan \cite[Theorem~28]{ErcanP} also
+allows the known rows to arrive successively, with the layer of
+each entry prescribed.
+
+Partition the $n$ columns into groups of sizes $d_t$. Make each
+column of group $t$ take the full quota $d_s$ in every other layer
+and $d_t-1$ distinct labels in its own. We explain how to retain
+the omission inequality of Theorem~\ref{fw:thm:omitlast} within
+each group.
+
+Use cyclic positions partitioned into $P_s$ of size $d_s$, each
+with a chosen $p_s$. Index known rows by nonzero shifts $i$. Row
+$i$ sends a token from position $a\in P_s$ to the group containing
+$a+i$. For this layer form a bipartite multigraph from rows to
+positions other than $p_s$, using edge $(i,(a\ p_s)(a+i))$. This
+is $d_s$-regular because for each $a$ the possible right endpoints
+run exactly once over those positions. The transposition stays
+within the destination group when it acts nontrivially. From the
+list of the row's layer labels colour its edges properly by Galvin's
+theorem \cite{Galvin}. A label sent to group $t$ occurs at most
+$d_t-1_{s=t}$ times.
+
+Within group $t$ join each row to the labels sent there. Each
+row has degree $d_t$. Layer $s$ receives $d_t q_s$ edges, where
+$q_s=d_s-\mathbf1_{s=t}$. The total deficit from degree $d_t$
+at its labels is therefore a multiple of $d_t$. Fill the deficits
+with dummy rows of degree $d_t$, each confined to one layer and
+allowing repeated edges. Decompose the regular bipartite multigraph
+into perfect matchings and delete the dummy rows. Each matching
+contains exactly $q_s$ edges of layer $s$.
+
+In the deficient layer no point occurs in every column. The previous tight-block
+proof applies there. To preserve all other counts during a path
+reversal, temporarily rename the full-layer labels of column $l$
+bijectively onto those of $j$ within each layer, fixing common
+labels. Open paths then have deficient-layer endpoints. Reversing
+them in the actual array preserves layer counts and properness,
+since any potential duplicate was a common label. This proves
+the omission inequalities in each group.
+
+By submodularity a set meeting $q_t$ classes in layer $t$ satisfies
+\[
+ r(F_{t+1}\cup S)-r(F_t\cup S)\le d_t-\min(d_t,q_t).
+\]
+Thus full quotas span, and every prefix column has rank $n-1$.
+Its hyperplane contains $F_t$ and meets its own layer exactly
+in the chosen classes. The saturating case follows by Hall in
+each group. For arbitrary final bases take $S$ inside the common
+hyperplanes of tested columns and let $k$ of these columns belong
+to group $t$. We need a lower bound $k$ on the displayed rank
+difference. For $k=1$ the hyperplane misses part of $F_{t+1}$.
+Under the modularity identity use the common core of at most $d_t-k$
+classes. This also works at the top layer. In the small-width
+alternatives with $k\ge2$ some class is missing at precisely one
+tested column of that group. Otherwise counting omissions gives
+$k(w_t+1-d_t)\ge2(w_t-d_t+k)$, impossible in the specified ranges.
+Adjoin this class to $S$ and delete that test. The lower-layer
+rank increases by one and the upper rank stays fixed. Induction
+proves the bound. Summing over the flag gives \eqref{fw:eq:hyp}.
+To apply the common-set consequence, build the lower flag one
+common element at a time.
+
+\subsection{Paving and exceptional rows}
+\begin{theorem}[Paving prefixes]\label{fw:thm:pave}
+For a rank-$n$ paving matroid with $n>0$, a universal last-row
+placement exists if each point occurs in at most $10^{-26}n$ supplied
+rows. With disjoint supplied rows it also exists in either of
+the following cases.
+\begin{enumerate}
+\item $n\ge4$ and every nonspanning set has at most $n$ points.
+\item $n\ge5$ and adding any extra distinct label from a supplied
+row to any transversal of the supplied rows gives a basis. For
+$n\ge6$ one may prescribe the order of all but any three of the
+supplied rows.
+\end{enumerate}
+\end{theorem}
+Here the last basis may overlap the given ones. For the second
+case uniformity of the known restriction suffices. These are statements
+in a fixed ambient matroid, whose hyperplanes may contain unseen
+points.
+
+We give the counting argument for the multiplicity bound. The
+complete proofs including the smaller-rank cases are in \file{DeltaPave},
+\file{DeltaPaveSparse} and \file{DeltaPaveUniform}. Exclude the
+immediate case $n=1$. Put $C=10^{12},D=10^{10}$ and let $\Delta$
+be the maximum supplied multiplicity. Give any set weight equal
+to its number of supplied occurrences. A hyperplane is large if
+its weight exceeds $n^2/C$. Distinct hyperplanes share at most
+$n-2$ points. Thus fewer than $2C$ are large, by inclusion-exclusion
+since $\Delta\le n/(100C^2)$. Choose a hyperplane of maximum
+weight among all hyperplanes. Equitably
+distribute its outsiders over the columns and lock one in every
+column possible. There are at least $n-1$ outsiders. For each
+other large hyperplane lock one outsider per column, first swapping
+one in if necessary. Its weight is at most $(n^2+n\Delta)/2$.
+Averaging the number of locks in a row, plus $n$ if its cell in
+this column is locked, plus the number of row entries in this
+hyperplane gives less than $3n/4$. Thus one free row offers at
+least $n/4$ unlocked outsiders and at most $\Delta$ swaps would
+duplicate the outgoing point. There are at most $2C$ locks per
+column. Only one column can now have large closure.
+
+Sample the proper placements respecting the locks uniformly. Write
+$k=\lfloor n/10\rfloor$, $R=2^{26}$. Protect at most two columns.
+At an unprotected column any selection of at least $k$ rows allows
+$n^2/16$ legal swaps, by discarding at most $3n+4Cn+2n\Delta$
+choices for protections, locks and duplicates. With half the rows
+the bound is $n^2/4$. If each placement at one level admits at
+least $R$ times as many moves down as the maximum number of incoming
+codes at the preceding level, double counting over $k$ levels
+gives probability at most $R^{-k}$. In each of the following
+three applications a level consists of all placements meeting
+\emph{at least} the stated count.
+\begin{itemize}
+\item In an unprotected column, $2k$ hits on a protected-data
+set of weight at most $n^2/C$ have this bound. Use levels $k+q$
+hits and charge incoming codes to that set.
+\item A fixed set of at least $2k$ points in a small column hyperplane
+but absent from the column has the same bound. At level $q$ require
+a small hyperplane through the set with at least $n-1-k+q$ other
+column entries. Such a hyperplane is unique by the paving intersection
+bound. Charge incoming codes to its weight.
+\item For a fixed point the same bound applies to $3k$ unprotected
+columns with small closure containing the point but missing it
+as an entry. Use levels $k+2q$ and rows with at most $n/D$ entries
+in that closure. At least $kn^2/4$ forward codes remain. The unchanged
+$n-2$ entries and the fixed point reconstruct the old hyperplane,
+leaving at most $n^3/D$ incoming codes.
+\end{itemize}
+The first test excludes repeated hyperplanes with cost $n^2R^{-k}$.
+For distinct protected hyperplanes their intersection has fewer
+than $n$ points. Any common intersection of more than $n/2$ points
+in at least three hyperplanes is detected by the first or second
+test in a small third hyperplane, using at most $n^3(1+2^n)$ choices.
+Any remaining violation of \eqref{fw:eq:hyp} involves more than
+$n/2$ columns and a common point, which gives at least $3k$ columns
+in the third test and at most $n^3$ choices. The sum of the failure
+bounds is less than one.
+
+\paragraph{One repeated basis.}
+For $n=2$ or $n\ge4$, one can arrange $n-2$ copies of
+a basis and one further basis before seeing the last one.
+If the two exceptional bases are given together, any
+placement of the ordinary rows with distinct points in
+each column will do. The proofs in the accompanying files
+\file{DeltaLastComplete} and \file{DeltaPrescribed} use contractions.
+
+With two rows still to come and $n\ge5$, one can arrange
+$n-3$ copies and one other basis in independent columns
+$P_j$ so that
+\[
+                   \sum_j r_{M/P_j}(S)\ge 2r_M(S)
+                   \qquad(S\subseteq E).
+\]
+The proof in \file{DeltaUniversal} also allows rank-preserving
+embeddings. Compare Theorem~\ref{fw:thm:two-rows}. To apply it
+we would have to know, in addition, that every incoming
+point is a nonloop in every contraction.
+
+\subsection{A binary case and a supply condition}
+\paragraph{Four arbitrary known binary bases.}
+In dimension five over $\F_2$, four arbitrary known bases can
+be made to have independent column normals. Correia's stronger
+sequential result \cite{Correia} implies this by \eqref{fw:eq:hyp}.
+For an independent verification in \file{RotaBinFive}, normalize
+the first basis to the coordinate axes. There are $83\,328$ unordered
+choices for the second basis, reduced to 885 orbits by permuting
+coordinates. Alternation as in \eqref{fw:eq:alt} gives bilinear
+tests on trace-one rank-one projectors of the last two known bases,
+for each assignment of the second basis. There are $31\cdot16=496$
+projectors. If all trials vanished, every one of the five projectors
+of either basis would admit the five mutually orthogonal projectors
+of the opposite basis as simultaneous zero tests. Repeatedly delete
+projectors lacking such a family among the survivors. The program
+\file{prefix/binary5_verify.py} uses all assignments and the sixteen
+pairs of marks in $\{0,1,2,3\}^2$. It empties 867 orbits in one
+round, 17 in two rounds and one in three. The proof in Lean uses
+shorter certificates and treats the repeated coordinate orbit
+by the theorem over arbitrary fields.
+
+\paragraph{Heterogeneous supplies.}
+Let at most $m$ finite matroids have their ground sets in one
+finite coloured set, with every colour used at most $m$ times.
+Suppose for every flat $F$ of each such matroid its ground set
+$E$ satisfies
+\[
+ |E\setminus F|\ge2m\big(r(E)-r(F)\big).
+\]
+Then one can choose a basis for each matroid, disjoint across
+choices and rainbow within each choice. In particular $2m$ disjoint
+bases available separately in each matroid suffice, since each
+contributes at least the rank difference. Supplies for different
+matroids may overlap. The proof in \file{RotaHomSupply} uses the
+product of the flat lattices as the family of rank tests. In the
+product, a choice of a point at a slot is forbidden to conflict
+either at the point or at the pair consisting of slot and colour.
+Each of the two conflict classes has size at most $m$. The separation
+argument in \file{RotaHomPoset} applies the displayed bound to
+these two classes. This sufficient supply exceeds what is available
+in an unrestricted square array.

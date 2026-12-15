@@ -1,0 +1,816 @@
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Bin}{\operatorname{Bin}}
+
+\noindent
+Write a matrix of rank two as $(p_x^\top p_y)_{x\in X,y\in Y}$.
+If we know every entry of a large rectangular block, we can still
+change its factors by
+\[
+                  p_x\mapsto M p_x,\qquad
+                  p_y\mapsto M^{-\top}p_y .
+\]
+There are four parameters in $M$. Suppose two such blocks have
+disjoint rows and columns, and we see just one entry joining them.
+For generic factors it imposes one scalar condition on the
+relative change of basis. To which block shall we charge it?
+
+Give the blocks a random order and charge the later one. This suggests
+eight joining entries per block, with different endpoints so that
+the equations have room to be independent. In fact eight is the
+answer even if no rectangles are specified in advance.
+
+\begin{theorem}
+Let $G=(X,Y;E)$ be a $2d^2$-vertex-connected bipartite graph, $d\ge2$.
+A generic complex matrix of rank $d$ on $X\times Y$ is uniquely determined
+among matrices of rank at most $d$ by its entries in $E$.
+\end{theorem}
+
+Here and below generic factors have coordinates algebraically independent
+over $\mathbb Q$. The conclusion includes generic real data and excludes
+even a second complex completion. We shall also see that up to
+$d^2-1$ observations may be lost. Computing the missing entries
+efficiently is a separate question.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.42cm,y=.37cm]
+\begin{scope}[yshift=.925cm]
+\foreach \x/\name in {0/U,10/V}{
+  \draw[fill=black!9] (\x,0) rectangle ++(5,5);
+  \draw[step=1,gray!50,very thin] (\x,0) grid ++(5,5);
+  \node[fill=white,inner sep=1.7pt] at (\x+2.5,2.5) {$\name$};}
+\end{scope}
+\begin{scope}[xshift=8.3cm]
+\draw[fill=black!9] (0,5) rectangle (5,10);
+\draw[fill=black!9] (5,0) rectangle (10,5);
+\draw[step=1,gray!50,very thin] (0,0) grid (10,10);
+\draw (0,0) rectangle (10,10);
+\draw (5,0)--(5,10) (0,5)--(10,5);
+\node[fill=white,inner sep=1.7pt] at (2.5,7.5) {$U$};
+\node[fill=white,inner sep=1.7pt] at (7.5,2.5) {$V$};
+\fill (7,8) rectangle (8,9);
+\draw[-{Stealth}] (13.5,9.5) -- (7.7,8.65);
+\node[right] at (13.5,9.5) {$p_x^\top p_y$};
+\end{scope}
+\draw (5,6)--(12.5,7.5);
+\node[markpoint] at (5,6) {};
+\node[below right] at (5,6) {$x$};
+\node[markpoint] at (12.5,7.5) {};
+\node[above] at (12.5,7.5) {$y$};
+\node[above] at (2.5,7.55) {\small first};
+\node[below] at (12.5,2.45) {\small second};
+\end{tikzpicture}
+\caption{One observation between blocks. If $U$ comes first,
+the equation at the black square constrains the new column at $y$.
+The proof has to allow different blocks to use the same vertex.}
+\label{hc:picture}
+\end{figure}
+
+Garamv\"olgyi, Jackson, Jord\'an and Vill\'anyi
+\cite[Theorems 1.3, 1.4 and \S8.2]{hc:gjjv} obtained a sufficient
+connectivity of order $d^3$. They conjectured the sharp constant for
+the linear problem below. The step from linear equations to unique
+completion will cost no additional connectivity.
+
+There is a catch in the charging argument. The blocks we find by
+looking at a second solution need not be disjoint. A row can obey
+three different changes of coordinates. We put such a row first
+or last, with equal chances. If it is last, the changes of
+coordinates are often already known. Two different linear maps
+agreeing on the row then save an equation. The choice between
+first and last makes this saving pay for the overlap.
+
+\section{Bipartite rigidity and the two signs in the rank equations}\label{hc:two}
+
+Give $x\in X$ a vector $p_x$ of length $a$ and $y\in Y$ a vector
+$p_y$ of length $b$. The unknowns $z_x,z_y$ have the opposite
+lengths, $b,a$. The rank of $\BB_{a,b}(G)$ is the rank of
+\begin{equation}\label{hc:rows}
+              p_y^\top z_x+\epsilon p_x^\top z_y=0
+              \qquad(xy\in E)
+\end{equation}
+with $\epsilon=1$. On a simple graph we may take $a=b=d$ and
+order the ends of each edge arbitrarily. The two signs then give
+the symmetric completion matroid $\SSS_d$ and the hyperconnectivity
+matroid $\HH_d$, respectively. A loop in the symmetric problem
+gives $p_x^\top z_x=0$. We may discard loops for a lower bound.
+
+\begin{theorem}\label{hc:main}
+For positive integers $a,b,d$ the following hold.
+\begin{enumerate}
+\item A $2ab$-connected bipartite graph satisfies
+\[
+              \rk\BB_{a,b}(G)=b|X|+a|Y|-ab.
+\]
+\item Every $2d^2$-connected graph on $n$ vertices satisfies
+\[
+              \rk\SSS_d(G),\ \rk\HH_d(G)\ \ge dn-d^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+The first assertion is Conjecture~8.3 of \cite{hc:gjjv}.
+The second proves Conjecture~8.1 there with $k_d=2d^2$.
+For $\min(a,b)=1$ the first is known. After rescaling the nonzero
+one-dimensional factors to one and dehomogenizing the others, the
+rows represent Whiteley's plane matroid \cite[Theorem 4.1]{hc:w}.
+Berg and Jord\'an \cite[Theorem 4]{hc:bj} need the connectivity
+only between vertices on the side with the larger number of
+unknowns, and no isolated vertices on the other side.
+When $a=b=1$, division by $p_xp_y$ gives the graph incidence
+equations after changing signs on one side. For the second assertion
+with $d=1$ the same division shows that a solution on a connected
+graph is fixed by one value. We now take $a,b\ge2$.
+
+\subsection*{Examples attaining the connectivity bounds}
+
+Here is the construction of \cite[\S8.2]{hc:gjjv}.
+Put $h=2ab-1$. Start with $K_{h+1,h+1}$ minus a perfect matching.
+It is $h$-regular and $h$-connected. Indeed deleting fewer than $h$
+vertices leaves at least two on each side and at least three on one,
+which suffices for connectivity. Replace each vertex by $K_{h,h}$,
+assigning the old edges to separate vertices of one side, so the
+whole graph stays bipartite. Deleting fewer than $h$ vertices leaves
+each block connected and destroys fewer than $h$ joining edges.
+The initial graph remains connected since vertex connectivity bounds
+edge connectivity from below.
+
+Each block admits $ab$ parameters of solutions to \eqref{hc:rows},
+namely $z_x=M p_x$, $z_y=-M^\top p_y$. The joining edges impose
+at most $h(h+1)$ equations. The nullity is at least
+$(h+1)(2ab-h)=h+1>ab$. For $a=b=d$, changing signs on one side
+gives the same example for $\HH_d$. The rank deficit also rules
+out generic finite completion in the rectangular problem, by
+the dimension calculation in \S\ref{hc:second}.
+
+\section{Reading one vertex at a time}\label{hc:rules}
+
+Put $N=ab$, $k=2N$. We use the parameter count of
+\S\ref{st:general} with a different order. The graph there has
+nearly uniform edge densities between large sets. Here a part of
+the graph may be attached to the rest at just $k$ vertices.
+
+Take a generic solution of \eqref{hc:rows} over $\mathbb Q(p)$,
+using algebraically independent coefficients in a basis of the kernel.
+Reveal $w_v=(p_v,z_v)$ in some order. Write $K_v$ for the field over
+$\mathbb Q$ generated by the preceding vectors. The contribution of $v$ is
+\[
+        D_v=\trdeg_{K_v} K_v(w_v)-\dim p_v ,
+\]
+where $\dim p_v$ denotes the number of coordinates. Thus
+$\sum_vD_v=\trdeg_{\mathbb Q(p)}\mathbb Q(p,z)$ is the nullity.
+The contribution can be negative. Each earlier neighbour gives
+a linear equation on $w_v$, with coefficient vector obtained from
+its own $w$ by the same invertible transformation. Hence
+\begin{equation}\label{hc:earlier}
+ D_v\le \dim z_v-\rk\{w_u:u\sim v,\ u\text{ earlier}\}.
+\end{equation}
+
+The nullity is positive. In the bipartite case all $b$ by $a$
+matrices $M$ give solutions by the rule
+\begin{equation}\label{hc:rule}
+                   z_x=M p_x,\qquad z_y=-\epsilon M^\top p_y .
+\end{equation}
+In the other case use any nonzero $M=-\epsilon M^\top$.
+We shall prove that if the sum of the contributions is positive,
+one rule already describes every vertex. This is stronger than
+the required bound of $ab$.
+
+\subsection{Neighbourhoods on the graph of a linear map}
+
+At a vertex $x$ the rank of all the neighbouring $w_y$ is at least
+$b$ by general position of the $p_y$. If it is exactly $b$,
+their span is the graph of a linear map $p_y\mapsto z_y$.
+Write that map as $-\epsilon M^\top$. Substitution in
+\eqref{hc:rows} gives $z_x=M p_x$, since the $p_y$ span.
+The argument starting at $y$ is the same.
+
+Make a list of the rules obtained this way. The domain $F$ of a rule
+consists of \emph{all} vertices satisfying it. On a graph without
+specified sides either equality in \eqref{hc:rule} is allowed.
+There we identify $M$ and $-\epsilon M^\top$, and assign one
+of the two roles to each member of the domain, choosing either
+when both work. These choices are fixed throughout. Distinct rules
+can have the same domain. We index sums by rules, writing $F$
+for the indexed domain.
+
+If some domain is the entire graph, the entries of its matrix
+determine $z$ given $p$. This gives the desired upper bound.
+Suppose otherwise. Every domain has an interior vertex, one with
+all neighbours inside, by its construction. Thus its boundary
+\[
+                \{v\in F:\text{some neighbour of }v
+                                      \text{ is outside } F\}
+\]
+has size at least $k$, since deleting it separates the interior
+from the complement.
+
+Let $t_v$ be the number of rules containing $v$. Leave until last
+each vertex with $t_v=1$ interior to its domain. Call all other
+vertices active. In every domain at least $k$ vertices are active.
+Their vectors determine the rule, since at least $a$ have the
+first role or at least $b$ have the second. Each vertex left until
+last therefore contributes at most zero.
+
+\subsection{Counting the parameters of a shared linear map}
+
+For $i,j$ the numbers of earlier active vertices in the two roles of
+$F$, put
+\[
+           \rho(i,j)=ab-(a-i)_+(b-j)_+,\qquad s_+=\max(s,0).
+\]
+Write $A_{vF}$ for the increment of $\rho$ when an active $v\in F$
+is added. For the first role this is $(b-j)_+$ if $i<a$ and zero
+otherwise. These are nonnegative integers.
+
+\begin{lemma}\label{hc:local}
+For any order of the active vertices, $D_v\le A_{vF}$.
+If $t_v=1$, fix a neighbour $u$ outside $F$. Then $u$ is active and
+\begin{equation}\label{hc:one}
+                 D_v\le A_{vF}-\mathbf{1}_{\{u\text{ earlier than }v\}} .
+\end{equation}
+If $t_v\ge2$, then
+\begin{equation}\label{hc:many}
+                 D_v\le\frac{2}{t_v}\sum_{F\ni v} A_{vF}-1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $v$ in the first role. Every earlier vector in the opposite
+role gives the equation \eqref{hc:rows}, even when the two vertices
+are not adjacent. Any $b$ such vectors are independent.
+Once $i\ge a$ or $j\ge b$, the matrix $M$ is known and $p_v$
+determines $z_v$. These observations prove the first inequality.
+
+A neighbour outside $F$ cannot have been left until last, as its
+own sole rule would then also contain $v$. If $A_{vF}>0$, the
+neighbour's vector is outside the graph of the opposite map and
+contributes a further independent equation when earlier.
+If $A_{vF}=0$, its equation after substitution is a nonzero
+linear constraint on $p_v$. This proves \eqref{hc:one}.
+
+For two distinct rules through $v$,
+\[
+                   D_v\le A_{vF}+A_{vF'}-1 .
+\]
+If either increment is positive this follows by taking the smaller
+bound. If both vanish, the two known maps at $v$ are distinct and
+agree on $p_v$. Again we gain one equation. Average over pairs.
+\end{proof}
+
+\section{A random order on boundary vertices}\label{hc:order}
+
+Give each active vertex in at least one domain the weight
+$\lambda_v=\min(1,2/t_v)$. List these vertices in increasing
+order of weight, breaking ties in advance. Independently send
+each to the left or right with equal probabilities. Read the
+left list in order, then the vertices in no domain, then the
+right list in reverse.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.67cm,inner sep=2pt]
+\foreach \x/\s/\w/\side in {0/a/4/L,1/b/3/R,2/c/2/L,3/d/2/R,4/e/1/L,5/f/1/R}{
+  \node at (\x,1.15) {$\s$};
+  \node at (\x,1.92) {$\w$};
+  \node at (\x,.38) {$\side$};}
+\node[left] at (-.58,1.92) {$t_v$};
+\node[left] at (-.58,1.15) {fixed order};
+\node[left] at (-.58,.38) {side};
+\draw[black!55] (-.42,-.14)--(5.42,-.14);
+\foreach \x/\s in {0/a,1/c,2/e,3/f,4/d,5/b}
+  \node at (1.47*\x-1.18,-1.23) {$\s$};
+\node[left] at (-1.62,-1.23) {order used};
+\node at (2.495,-1.23) {$\cdots$};
+\draw[->] (-1.42,-.63)--(1.98,-.63);
+\draw[<-] (3.01,-.63)--(6.41,-.63);
+\node[below] at (2.495,-1.58) {vertices in no domain};
+\end{tikzpicture}
+\end{center}
+
+Each comparison involving a listed vertex is fair. What we need
+in addition is a bound for each rule separately.
+
+\begin{lemma}\label{hc:half}
+For each $F$, summing over its active members,
+\[
+                 \sum_{v\in F}\lambda_v\EE A_{vF}
+                       \le \frac12\sum_{v\in F}\lambda_v .
+\]
+\end{lemma}
+
+\begin{proof}
+Restrict the fixed list to $F$. Nondecreasing weights are nonnegative
+combinations of indicators of suffixes. Take a suffix of size $h>0$.
+Its increments sum to at most $N$, enough if $h\ge2N$. Otherwise
+at least $r=2N-h$ vertices precede it in the fixed list.
+The ones among these $r$ sent to the left come before the whole
+suffix. Their number $S$ has distribution $\Bin(r,1/2)$.
+The remaining increments sum to at most $N-\rho(i,j)$ for
+their two counts $i+j=S$.
+
+For $c=N/(a+b-1)$ we have $\rho(i,j)\ge\min(cS,N)$.
+Indeed for $u=a-i,v=b-j$ both positive this reduces to
+$(u+v-1)/(uv)\ge(a+b-1)/(ab)$, by monotonicity.
+We claim
+\[
+           \EE\min(cS,N)\ge r/2\qquad (0\le r\le2N-1).
+\]
+The left side is concave in the integer $r$, by coupling successive
+coin tosses and using the decreasing increments of the minimum.
+It suffices to check the last value since both sides start at zero.
+For $N=4,6$ the expected deficits from $N$ are $19/48,117/512$,
+respectively. Otherwise $N\ge8$ and $c\ge3/2$. For an integer
+$z\ge0$ we have $z^3\le4\cdot2^z$, by checking through $5$
+and comparing successive ratios. Take $z=(2N-3S)_+$.
+When $z>0$, taking cube roots and using $2^{2/3}<8/5$ gives
+\[
+          (N-3S/2)_+\le \frac45(8/5)^N2^{-S}.
+\]
+This also holds for $z=0$. The mean of the right side is
+$\frac45(8/5)^N(3/4)^{2N-1}
+=\frac{16}{15}(9/10)^N<1/2$.
+Thus the suffix contributes at most $N-r/2=h/2$ in expectation.
+\end{proof}
+
+By Lemma~\ref{hc:local} a vertex in one rule saves $1/2$ in
+expectation, and a vertex in two or more saves one from the weighted
+sum. These are exactly $t_v\lambda_v/2$. Lemma~\ref{hc:half}
+therefore gives a nonpositive expected total over the listed vertices.
+
+\section{Neighbours of a vertex outside all domains}\label{hc:middle}
+
+At any remaining vertex $x$, some $k$ neighbours have rank at least
+$b+1$, since rank $b$ would have given a rule. Any $b$ of them are
+independent. All are active, as a neighbour left until last would
+put $x$ in its domain.
+
+\begin{lemma}\label{hc:coloop}
+From $k$ vectors of rank at least $b+1$, any $b$ independent, select
+each with probability $u$, independently. The expected rank is at least
+\[
+              u+\EE\min\{b,\Bin(k-1,u)\}.
+\]
+\end{lemma}
+\begin{proof}
+Truncate the rank at $b+1$. For a uniformly random $j$-set with
+$j>b$, the mean truncated rank is at least $b+j/k$.
+Indeed if deleting one distinguished vector drops the rank to $b$,
+this is equality according as the vector is selected or not.
+Otherwise, for $j<k$, delete a random vector before sampling.
+Induction gives the stronger $b+j/(k-1)$. For $j=k$ the assertion
+is immediate. For $j\le b$ every set is independent. Thus the mean
+is minimized by the model with one distinguished vector and the
+others in general position in dimension $b$. Its mean is as stated.
+\end{proof}
+
+Within the middle list give the vertices independent continuous
+times, symmetric about $1/2$. In the bipartite problem interchange
+sides if necessary so that $2\le a\le b$. Take times uniform on
+$[0,1]$ on $Y$ and uniform on $[\delta,1-\delta]$ on $X$, where
+\begin{equation}\label{hc:delay}
+                 \delta=\frac1{2a}-\frac{a+1}{4ab}.
+\end{equation}
+With no prescribed sides use uniform times on $[0,1]$ throughout.
+Delaying the first few vertices on $X$ lets them see more of
+the $b$ independent equations they need.
+
+Conditional on the time of $x$, a middle neighbour comes earlier
+with probability $u$ given by the distribution function on the
+opposite side at that time. Each listed neighbour comes earlier
+with probability $1/2$. These events are independent. In computing
+a lower bound on the \emph{unconditional} expected rank we can
+replace each $1/2$ by $u$. Indeed pair the two equally distributed
+choices $u,1-u$, taking $u\le1/2$ in the first. Change one coin at
+a time. Its expected rank increment is larger in the first choice,
+in the weak sense, by coupling the other coins in increasing order
+and using submodularity. We reduce its probability by $1/2-u$ there
+and increase it by the same amount in the second choice. This is the
+same use of marginal rank as in the comparison of stars in
+Lemma~\ref{st:compare}.
+
+Put $L_b(u)=\EE(b-\Bin(k-1,u))_+$. By \eqref{hc:earlier} and
+Lemma~\ref{hc:coloop} it suffices to have $\EE L_b(u)\le1/2$,
+since $\EE u=1/2$. Integrating each binomial probability gives
+\[
+           \int_0^1 L_b(u)\,du=\frac{b(b+1)}{2k}.
+\]
+This is $(d+1)/(4d)$ in the case without sides. On side $Y$
+of the bipartite problem the corresponding mean is
+\[
+      a\delta+(1-2\delta)\frac{a(a+1)}{2k}
+                    \le a\delta+\frac{a+1}{4b}=\frac12 .
+\]
+On $X$ use $L_b(u)\ge b-(k-1)u$ on the omitted initial interval.
+Then
+\[
+ (1-2\delta)\EE L_b(u)
+       \le \frac{b(b+1)}{2k}-b\delta+\frac{k-1}{2}\delta^2 .
+\]
+Adding $\delta$ to the right gives
+\[
+      \frac{3}{4a}+\frac{(a+1)(a-3)}{16ab}
+                                -\frac{\delta^2}{2}\le\frac7{16}.
+\]
+Thus the middle vertices also have nonpositive expected total.
+This contradicts the positive sum in \S\ref{hc:rules} and proves
+Theorem~\ref{hc:main}.
+
+\section{A second completion}\label{hc:second}
+
+We now use the same count with a different meaning for $z$.
+Let $d\ge2$ and let $J$ be the identity or the standard nondegenerate
+alternating matrix, the latter only in even dimension. Write
+$\langle x,y\rangle=x^\top Jy$ and $M^*=J^{-1}M^\top J$.
+Suppose $p,z$ are two families of vectors of length $d$ such that
+\begin{equation}\label{hc:quad}
+          \langle p_x,p_y\rangle=\langle z_x,z_y\rangle
+                           \qquad(xy\in E).
+\end{equation}
+The $p$ are generic. Assume that any $d$ of the $z$ are independent
+(on each side in the bipartite case) and that $z$ has positive
+transcendence degree over $\mathbb Q(p)$.
+
+\begin{lemma}\label{hc:secondrule}
+If $G$ is $2d^2$-connected, a single invertible matrix $M$ suffices
+in
+\[
+            z_x=M p_x,\qquad z_y=(M^*)^{-1}p_y .
+\]
+We may prescribe the sides if $G$ is bipartite. Otherwise each
+vertex may take either role.
+\end{lemma}
+\begin{proof}
+When the lifted neighbours of a vertex have rank $d$, the two
+projections of their span are isomorphisms, so the map on the
+neighbourhood is invertible. Equation \eqref{hc:quad} forces the
+displayed other map at the vertex. The two graphs are mutual
+orthogonal complements for the form $J\oplus(-J)$.
+Thus \eqref{hc:earlier} holds, every opposite pair in a rule satisfies
+\eqref{hc:quad}, and a witness outside a rule imposes a nonzero
+equation on its other graph. Either map determines the other
+by the involution $M\mapsto(M^*)^{-1}$, which is rational over
+the ground field. These are all the properties of the equations used in
+\S\S\ref{hc:rules}--\ref{hc:middle}. The sum of contributions is
+again positive by hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of the opening theorem]
+The Jacobian of the observed products at $p$ has rows
+\eqref{hc:rows}. By Theorem~\ref{hc:main} its rank is the same
+as for the complete rectangle. In characteristic zero the generic
+Jacobian rank is the transcendence degree of the functions.
+Indeed the differentials of a transcendence basis are independent,
+by extending it to a basis of the ambient function field and extending
+the coordinate derivations across the separable algebraic extension.
+Differentiating minimal polynomials expresses every other differential
+in their span.
+
+It follows that every completion of rank at most $d$ is itself generic.
+Here are details that also apply to the symmetric and alternating
+problems below. The variety of complete tables is the image over
+an algebraically closed field of the corresponding product map
+on factors. Surjectivity onto the rank-at-most-$d$ locus follows
+from rank factorization, or from congruence reduction for the two
+forms. The locus is irreducible. Since already the observations
+have its full transcendence degree, no completion can lie in a
+proper subvariety defined over $\mathbb Q$. Consequently we can
+lift the second table to generic factors $z$ in an extension field.
+Identify the field of the formal complete table with that of the
+second table and extend to the field of the factors, using fresh
+transcendentals over $\mathbb Q(p)$ for a relative transcendence basis.
+The relative degree here is $d^2$, the dimension lost in taking
+products. Thus Lemma~\ref{hc:secondrule} applies with $J=I$.
+The two transformations preserve every cross product, including
+the unobserved ones.
+\end{proof}
+
+\section{What odd cycles contribute}\label{hc:odd}
+
+Let $\tau(G)$ denote the fewest vertices whose removal leaves a
+bipartite graph. For a partition $P$ into two classes, possibly
+empty, let $E_P$ consist of the edges within classes. Write
+$\epsilon=1$ for $\SSS_d$ and $-1$ for $\HH_d$. Set
+\[
+ \mathcal D_\epsilon=\{D:D^\top=\epsilon D\},\qquad
+ l=\dim\mathcal D_\epsilon=d(d+\epsilon)/2.
+\]
+For $D\in\mathcal D_\epsilon$ take the rank $s(P)$ of the
+linear forms $D\mapsto p_x^\top Dp_y$, $xy\in E_P$.
+The following formula concerns simple graphs.
+
+\begin{theorem}\label{hc:cut}
+For a $2d^2$-connected graph and $d\ge2$ the rank with sign
+$\epsilon$ is exactly
+\[
+                      dn-d^2+\min_P s(P).
+\]
+If $\tau(G)\ge l$, the minimum is $l$. If $\tau(G)>l$,
+the observations determine a generic symmetric matrix of rank
+$d$ for the plus sign, or a generic alternating matrix of even rank
+$d$ for the minus sign, uniquely over the complex numbers among
+matrices of the same symmetry and rank at most $d$.
+\end{theorem}
+\begin{proof}
+For a fixed partition the rule \eqref{hc:rule} leaves just the
+within-class equations on $D=M+\epsilon M^\top$, up to sign.
+This map onto $\mathcal D_\epsilon$ is surjective. At least one
+class spans, so the rule is injective as a function of $M$.
+Its solutions have dimension $d^2-s(P)$. A generic solution belongs
+to one such space by the argument in \S\ref{hc:rules}. This proves
+the formula.
+
+For any $P$, a vertex cover of $E_P$ has size at least $\tau(G)$.
+Suppose a nonzero $D$ kills all these pairs. Over the field
+generated by $D$, the vectors $p$ lose at least $\tau(G)$
+parameters. Indeed each vector in the kernel loses at least one.
+On the remaining within-class graph, take a spanning tree in
+each component. After the root, each new vertex loses at least
+one parameter by its equation with its parent. All the charged
+vertices together cover $E_P$. But normalizing one nonzero
+entry of $D$ to one takes at most $l-1$ parameters.
+This contradicts genericity if $\tau(G)\ge l$.
+
+We have now obtained full Jacobian rank. For the alternating
+form the change of variables $z_v=J\dot p_v$ in the differential
+gives \eqref{hc:rows} up to a common sign. For the symmetric
+form the usual Gram differential does so directly.
+On the complete graph the same formula applies, or one can
+restrict to the already fully ranked graph and use the
+$d^2-l$ infinitesimal isometries for the reverse inequality.
+As in \S\ref{hc:second}, any second table lifts to generic $z$
+with $d^2-l>0$ parameters over $\mathbb Q(p)$. Apply
+Lemma~\ref{hc:secondrule} without prescribed sides.
+With $T=M^*M$, within-class observations now impose the
+equations for
+\[
+                        J(T-I),\qquad J(T^{-1}-I)
+\]
+in the two respective classes. These matrices belong to
+$\mathcal D_\epsilon$. Unless $T=I$, both are nonzero and
+together cost at most $l$ parameters, since either determines
+the other. The same forest count is impossible for $\tau(G)>l$.
+Thus $M$ is an isometry and both rules coincide.
+\end{proof}
+
+\subsection*{One observation between finiteness and uniqueness}
+
+The two bounds on $\tau$ are sharp for the symmetric problem and
+for alternating rank at least four. Start with $K_{m,m}$ for
+$m\ge 2d^2+2l$, and insert a matching of $s\le l$ edges within
+the classes. Then $\tau=s$, by taking disjoint triangles.
+For $s=l-1$ the displayed partition gives $s(P)<l$.
+
+For $s=l$ put $l-1$ edges in the first class and one in the
+second. We give real observations with a second completion
+that survives perturbation. Take $L$ diagonal with first two
+eigenvalues $1,2$ and all others one, repeating the choices on
+symplectic pairs in the alternating case. Thus $L^*=L$.
+Choose the first $l-1$ pairs so their forms on $\mathcal D_\epsilon$
+annihilate $JL$ and are independent. Indeed if $D$ annihilates
+every pair $x,y$ with $x^\top JLy=0$, then $Dy$ is proportional
+to $JLy$ for every $y$, making $D$ a multiple of $JL$.
+The matching permits independent choices of the vectors.
+
+Thus $T=I+tL$ satisfies the first equations. Choose the last pair
+so its two contributions from the eigenspaces of $L$ to
+$x^\top J(T^{-1}-I)y$ give
+\[
+                      \frac{-4t}{1+t}+\frac{6t}{1+2t}.
+\]
+This only requires pairings $4,-3$ in the two nondegenerate
+eigenspaces. There are two simple roots, $0$ and $1$.
+Under perturbation the line through $I$ varies continuously
+and the second real root persists. Near $t=1$ there is a real
+$M$ with $M^*M=T$, for example the principal square root of $T$,
+given locally by analytic functional calculus and fixed by $*$.
+Use the two rules of Lemma~\ref{hc:secondrule} on the respective
+classes. All cross entries agree, and some other entry changes
+since either class spans for generic factors. For alternating rank
+two, $l=1$ and both within-class forms are multiples of $J$.
+A single within-class edge then already forces $T=I$.
+
+\section{Several sets of observations}\label{hc:packing}
+
+Suppose we want one set of entries sufficient for a matrix of rank
+two, and a disjoint set sufficient for a matrix of rank three.
+Here we ask for full differential rank, or equivalently for finitely
+many completions of generic data. It suffices that the graph be
+$8+18=26$ connected. We need no information about how to divide up
+the rows and columns.
+
+\begin{theorem}\label{hc:pack}
+In a bipartite graph prescribe a list of pairs $(a_i,b_i)$ of positive
+integers. Connectivity $K=2\sum_i a_ib_i$ suffices for pairwise
+edge-disjoint spanning subgraphs of full $(a_i,b_i)$-birigidity rank,
+one for each pair.
+
+On an arbitrary graph one may prescribe symmetric or hyperconnectivity
+ranks $d_i n-d_i^2$, using $2d_i^2$ units of connectivity apiece.
+On a bipartite graph these prescriptions may be mixed with the first.
+In either setting one may also ask for Euclidean rigidity bases in
+dimensions $e_j$, adding $e_j(e_j+1)$ to $K$ for each.
+The total is sharp when it is at least four.
+\end{theorem}
+
+Bai, Bang-Jensen and Yan \cite{hc:bbj} proved the result for the
+Euclidean terms, including spanning trees. Their argument uses a
+theorem on augmenting connectivity. We use their scaling of
+separator deficits. There is a difficulty with augmentation here.
+Even if we start with a bipartite graph, a new edge might join two
+rows, for which the rectangular problem has no equation.
+Instead we keep the vertices at which an equation is missing.
+
+\subsection{A bound before adding any edges}
+
+Let $H$ be a graph on $n\ge k+1$ vertices, $k=2N$. Write
+$\partial U$ for the vertices outside $U$ with a neighbour in $U$.
+A fragment is a nonempty $U$ with $U\cup\partial U\ne V(H)$.
+Put
+\[
+       t_k(H)=\max\sum_U(k-|\partial U|)_+,
+\]
+where the maximum is over \emph{pairwise disjoint} fragments.
+We use the notation of \cite[\S2.4]{hc:bbj}. The next estimate does
+not require a bound on the degree or even connectedness.
+
+\begin{lemma}\label{hc:def}
+For the bipartite equations with $N=ab$, or either signed system
+with $N=d^2$, the nullity is at most
+\[
+                    \max\{N,\ t_{2N}(H)/2\}.
+\]
+\end{lemma}
+
+\begin{proof}
+First let $a,b\ge2$. Repeat the count of \S\ref{hc:rules} on $H$.
+Make a rule at each vertex at which the lifted neighbours have
+rank exactly $\dim z_v$. They then number at least $\dim z_v$,
+so the argument giving the rule is unchanged. If a rule holds on
+all of $H$, we have the first bound. Otherwise assign each vertex
+which gave a rule to that rule, even if other rules hold there.
+Also assign each vertex in just one domain $F$ whose neighbours
+are all in $F$ to that domain. There is no conflict between
+these instructions.
+
+For each $F$ the assigned set $I_F$ is nonempty and
+$I_F\cup\partial I_F\subseteq F$. Thus the $I_F$ are disjoint
+fragments. Start with the same active vertices as before. In a fixed
+$F$ their number $h_0$ is at least $|F\setminus I_F|$, in turn at
+least $|\partial I_F|$. Bring back as many of the deferred vertices
+in $F$ as are needed and available to make the active count $k$.
+A vertex brought back belongs only to that rule. Write $h$ for
+the resulting count. Any vertices still deferred have their rule
+determined by $k$ active vertices as before.
+
+Two changes to the estimate are needed. A vertex brought back may
+fail to save $1/2$, since it has no outside witness. At the other
+vertices the local bounds still hold, including the full saving
+at a vertex shared between several rules. Next,
+Lemma~\ref{hc:half} allows an additive error $(k-h)_+/2$.
+Indeed if $h<k$, a suffix of size $j$ has $h-j$ preceding tosses
+and so costs at most $N-(h-j)/2$. The nonnegative coefficients of
+the suffix indicators sum to the largest weight, at most one.
+The combined excess for $F$ is therefore at most
+\[
+           \frac{h-h_0+(k-h)_+}{2}
+            =\frac{(k-h_0)_+}{2}
+            \le\frac{(k-|\partial I_F|)_+}{2}.
+\]
+
+A vertex $v$ in no domain has only active neighbours. If it has
+fewer than $k$ of them, extend their list to length $k$ with new
+independent directions in a larger space. The extended list has
+the rank required in Lemma~\ref{hc:coloop}. Indeed if fewer than
+$\dim z_v$ real neighbours are present, all are independent. If at
+least that many are present, equality of their rank to $\dim z_v$
+would have supplied a rule. Mark each extra direction earlier with
+probability $1/2$, independently. The estimate of \S\ref{hc:middle}
+applies to this list. Subtracting the rank added by the marks costs
+$(k-\deg v)/2$ in expectation. This is paid by the fragment $\{v\}$,
+disjoint from all assigned sets. Summing proves the lemma in this case.
+
+For $d=1$, division by the factors bounds the nullity by the number
+of connected components. If there are at least two, they are disjoint
+fragments with empty boundaries.
+
+It remains to handle $a=1$ or, on exchanging sides, $b=1$.
+Take $a=1$ and divide by $p_x$. The equations become
+$p_y^\top m_x=t_y$, with one scalar $t_y$ for each $y$. The nullity is
+\begin{equation}\label{hc:scene}
+       \max_{\Pi}\Big\{b|\Pi|+|Y|-\sum_{B\in\Pi}|\partial B|\Big\},
+\end{equation}
+where $\Pi$ ranges over partitions of $X$. We include a derivation.
+It is the coordinate case of generic subspace truncation
+\cite[Theorems 5.5 and 7.1]{hc:rw}.
+
+Let $P$ have columns $p_y$. Each $x$ of degree at least $b$ requires
+$t$ to be orthogonal to
+$\ker P\cap V_x$, where $V_x$ is the coordinate space on its
+neighbours. Then $m_x$ is determined. A lower degree vertex makes
+no requirement and contributes $b-\deg x$ free parameters.
+Temporarily omit the latter vertices. The dimension of the sum
+of the indicated intersections is at most
+$\sum_{B\in\Pi}(|\partial B|-b)$ for each partition, by grouping
+them into the corresponding coordinate spaces.
+
+For the reverse inequality take nonnegative integers $r_x$, maximal
+coordinatewise subject to
+\[
+             \sum_{x\in B}r_x\le|\partial B|-b
+             \qquad(\varnothing\ne B\subseteq X)
+\]
+on the remaining vertices. Every vertex belongs to a tight set,
+and intersecting tight sets have tight union by submodularity.
+Thus the maximal tight sets form a partition. Choose $r_x$ generic
+vectors in each $V_x$. They are jointly independent even if, for
+any one $x$, we also choose $b$ more generic vectors in $V_x$.
+Indeed Hall's theorem gives distinct coordinate representatives
+for all the chosen vectors, exhibiting a nonzero minor.
+All these finitely many conditions hold simultaneously.
+Hence there exists a matrix $P$ annihilating the original vectors
+and of rank $b$ on every $V_x$. In the quotient by their span
+just take $b$ generic linear forms. At this $P$ the dimension
+of the sum is at least $\sum r_x$. The same holds generically,
+since we can solve for bases of the kernels using the nonzero
+local minors and retain a nonzero minor of the combined bases.
+Restoring the omitted vertices as singleton blocks gives
+\eqref{hc:scene}. Separating any such vertex from a larger block
+can only improve the maximum.
+
+Take a maximizing partition. Let $m_y$ count the blocks touching $y$
+and let $u$ count the isolated $y$. Enlarge each block by all $y$
+touching just that block. Unless there is one block and $u=0$,
+the enlarged blocks and the $u$ isolated singletons are disjoint
+fragments. In the exceptional case \eqref{hc:scene} is $b$.
+Otherwise their total deficit is at least
+\[
+       2b|\Pi|+2bu-\sum_{m_y\ge2} m_y
+         \ \ge\ 2\Big(b|\Pi|+u-\sum_{m_y\ge2}(m_y-1)\Big).
+\]
+This is twice the nullity or more, as required.
+\end{proof}
+
+\subsection{Dividing the edges}
+
+\begin{proof}[Proof of Theorem~\ref{hc:pack}]
+Delete any edge set $A$ from the $K$-connected graph $G$ to obtain $H$.
+For a fragment $U$ of $H$, take $x\in U$ and
+$y\notin U\cup\partial U$. Of $K$ internally disjoint $x,y$ paths
+in $G$, at most $|\partial U|$ meet $\partial U$. Each of the
+others uses a different edge of $A$ joining $U$ to the outside
+of $U\cup\partial U$. Over disjoint $U$ each edge pays at most twice.
+For $k\le K$ this gives
+\[
+          t_k(H)\le(k/K)t_K(H)\le 2k|A|/K .
+\]
+By Lemma~\ref{hc:def} the rank of each required system on $H$
+falls short of its target by at most $k|A|/K$, where $k=2ab$
+or $2d^2$. For a Euclidean term use \cite[Lemmas 3.1--3.3 and
+3.6]{hc:bbj} for the same inequality with $k=e(e+1)$.
+Their larger family of fragments still charges every edge at
+most twice. Summing, the total shortfall is at most $|A|$.
+Truncate each matroid at the required rank. This is exactly
+Edmonds' matroid union criterion \cite[Theorem 2.3]{hc:bbj}.
+
+For sharpness use the block example in \S\ref{hc:two} with $h=K-1$.
+There are $2(h+1)$ blocks. Inside one block each system misses
+at least $k/2$ from its number of columns. For signed systems
+use bipartiteness, and for Euclidean systems use translations
+and rotations. Thus the joining edges must supply at least
+$(2(h+1)-1)K/2$ independent rows altogether, more than the
+$h(h+1)$ available.
+\end{proof}
+
+The proof also gives a deletion margin without packing.
+Deleting any $ab$ entries from a $2ab$-connected pattern leaves
+full bipartite rank, since then $t_{2ab}(H)\le 2ab$.
+For $a=b=d\ge2$, deleting strictly fewer than $d^2$ preserves
+even unique completion. Indeed the rank conclusion first gives
+a generic lift of a competitor. Unless a single rule holds
+everywhere, the second branch of the count in Lemma~\ref{hc:def}
+bounds its relative transcendence degree by the number deleted,
+strictly less than $d^2$.
+
+Both deletion margins are sharp. Join two disjoint large complete
+rectangles by a matching of $2ab$ entries, allowing edges from
+the first row set to the second column set and vice versa. The
+result is $2ab$-connected, since deleting fewer vertices cannot
+disconnect either block or hit every joining edge. Leaving only
+$ab-1$ joining entries gives nullity at least $ab+1$.
+
+For uniqueness put $a=b=d\ge2$. Leave $d^2-1$ matching edges
+in one direction and one in the other. Change the factors of
+the second rectangle by $M$ on its rows and $M^{-\top}$ on
+its columns, leaving the first rectangle fixed. Choose the more
+numerous edges to test $M$. As in \S\ref{hc:odd}, arrange their
+rank-one tests to cut out the line $M=I+tL$, where
+$L=\operatorname{diag}(1,2,1,\ldots,1)$. Indeed the pairs
+$x,y$ with $x^\top Ly=0$ have common annihilator precisely the
+line spanned by $L$ in the space of \emph{all} matrices.
+Use the remaining edge to test $M^{-1}$, choosing the two pairings
+as before. The simple root $t=1$ persists on an open set of real
+factors. A missing cross entry changes since both blocks span.
+Thus losing $d^2$ entries can destroy uniqueness even for generic
+real data.

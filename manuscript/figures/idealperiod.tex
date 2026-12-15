@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.82cm,y=.54cm]
+\foreach \i in {1,...,8} \node at (\i,3) {$\i$};
+\node[anchor=east] at (.4,3) {points $s$};
+\foreach \y/\t/\d in {2/square/1,1/order two/2,0/order four/4}{
+\node[anchor=east] at (.4,\y) {\t};
+\foreach \i in {1,...,8}{
+\pgfmathtruncatemacro{\r}{mod(\i,\d)}
+\ifnum\r=0 \fill (\i,\y) circle (2.6pt);\else\draw (\i,\y) circle (2.6pt);\fi}}
+\end{tikzpicture}

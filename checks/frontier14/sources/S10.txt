@@ -1,0 +1,4 @@
+§6.1, pp. 20–21, with formula layout normalized.
+The function field K_e has at least r^{e-1}(r^2-r)+1 rational places.
+g_e=(r^{e/2}−1)^2 for even e, (r^{(e−1)/2}−1)(r^{(e+1)/2}−1) for odd e.
+Thus the genus g_e is at most r^e.

@@ -1,0 +1,867 @@
+\newcommand{\len}{\ell}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\inter}{\operatorname{im}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\gr}{\operatorname{gr}}
+
+\noindent
+Let $B_1,\ldots,B_h:X\to Y$ be square matrices of the same size.
+To maximize $\dim U-\dim\sum_i B_iU$, take their graphs in $X\oplus Y$,
+add the two axes and repeat the instruction
+\begin{equation}\label{round}
+                A'_j=(A_j\cap K)+A_{j-1}.
+\end{equation}
+The instruction is the common basis test of Theorem~\ref{merge15}.
+Here the graphs need not have a common basis. The iteration gives the largest maximizer.
+By the theorem of Fortin and Reutenauer \cite[Theorem~1]{fr16}
+this also computes noncommutative rank.
+
+The distinction between one pass and many is visible in a plane.
+For three distinct lines one pass gives degrees $1,2$, with the
+last line first. Two passes in the same order give $3,3$.
+Division by two removes the choice of line. The calculation below
+works even when the order changes on each pass.
+
+\section{An exact cut of a flag}\label{loc:slopes16-1}
+
+Let $M$ have finite composition length $n\ge1$ in an abelian category.
+Write $\ell$ for length. All the arguments with subobjects can
+be read with vector spaces and dimension. Fix $k\ge1$ subobjects
+$K_i$, allowing repetitions. Put
+\[
+ f(U)=\sum_{i=1}^k\ell\big(U/(U\cap K_i)\big),\qquad
+ H_c=\text{largest minimizer of } f(U)-c\ell(U).
+\]
+In the vector space case this maximizes $\sum_i\dim(K_i\cap U)-(k-c)\dim U$.
+We use increasing flags, so that smaller slopes enter earlier.
+The normalized dimension in Hu's convention for subspaces
+\cite[Definition~2.7 and Proposition~2.8]{hu16} is $k-f(U)/\dim U$
+for equal weights.
+
+Start with $A_j=0$ for $j<0$ and $A_j=M$ otherwise.
+A pass applies \eqref{round} once for each $K_i$, always using the
+old values on the right. After $r$ passes write $A^{(r)}$ for the
+flag. Its entering degrees $a_1\le\cdots\le a_n$ are the integers
+$j$ repeated $\ell(A^{(r)}_j/A^{(r)}_{j-1})$ times.
+Use the same convention for the jumps $\mu_i$ of $H$.
+Write
+\[
+ \mathcal D=\{u/v:1\le v\le n,\ 0\le u\le kv,\ u,v\in\Z\},
+ \quad \eta_k=\frac{\lfloor k^2/4\rfloor}{k},\quad C=\eta_k(n-1).
+\]
+
+\begin{theorem}\label{passes}
+The jumps of $H$ belong to $\mathcal D$. In any orders,
+\begin{equation}\label{discrep}
+    0\le r\sum_{i=1}^j\mu_i-\sum_{i=1}^j a_i
+      \le \eta_k j(n-j)\qquad(0\le j\le n).
+\end{equation}
+For every $c\in\mathcal D$ and every $r>2Cn^2$ one has
+\begin{equation}\label{extract}
+                    H_c=A^{(r)}_{\lfloor rc+C\rfloor}.
+\end{equation}
+For integer $c$ it suffices that $r>2Cn$.
+\end{theorem}
+
+For instance take the six spaces $L_i,U_i$ from the pencil
+\eqref{CF:matrix} as the $K_i$. Expanding the objective in \eqref{oneW}
+gives
+\[
+ \operatorname{rank} M(t)=
+ \sum_{i=1}^3\dim L_i + f(H_3)-3\dim H_3.
+\]
+Thus $W=H_3$ gives a minimizing triple $Y_i=L_i+(U_i\cap W)$.
+Here the pencil calculation and the flag calculation solve the
+same minimization. The flag singles out the largest minimizer.
+
+The circuit takes neither a dimension test nor a branch. For fixed
+$n,k$ we can draw all its gates before knowing the objects or the ring.
+It suffices to keep the distinct steps of the current flag if lengths
+are available. A step of degree $j$ can give new degrees only $j,j+1$.
+In particular each update can be performed with $O(n)$ subobject
+operations in this representation.
+
+\subsection{Existence of the slopes}\label{slopes:exist}
+Write $g_c(U)=f(U)-c\ell(U)$. The calculation of
+Lemma~\ref{largest:fixed} uses only the modular identity for length.
+For $a\le b$ it gives
+\[
+\begin{aligned}
+ &g_a(U)+g_b(V)-g_a(U\cap V)-g_b(U+V)\\
+ &\qquad=(b-a)\ell\big(U/(U\cap V)\big)
+   +\sum_i\ell\frac{(U+V)\cap K_i}{(U\cap K_i)+(V\cap K_i)}.
+\end{aligned}
+\]
+Indeed $f(U)=k\ell(U)-\sum_i\ell(U\cap K_i)$. Apply the
+length formula first to $U,V$, then to $U\cap K_i,V\cap K_i$.
+At $a=b$ this proves submodularity, with equality precisely when
+all the displayed quotients in the sum vanish. There are only
+finitely many pairs $(\ell(U),f(U))$, so the largest minimizer
+exists by Lemma~\ref{largest:fixed} applied to $-g_a$.
+
+If $U$ minimizes $g_a$ and $V$ minimizes $g_b$, the left side
+is nonpositive. Hence every term on the right vanishes.
+For $a<b$ the first term gives $U\subseteq V$. At a tie we still
+obtain the distributive identity for $U,V,K_i$ separately for each $i$.
+
+The jumps occur where two of the finitely many affine functions tie,
+with the larger length chosen at a tie. The flag goes from zero to $M$
+between parameters zero and $k$, including possible jumps at the ends.
+Every slope is a difference of $f$-values divided by the increase in
+length. Thus $\mu_i\in\mathcal D$. Set
+$S_j=\sum_{i=1}^j\mu_i$. At each step of length $j$ we have
+$f(H_c)=S_j$ by telescoping. For any $U$ of length $j$,
+\begin{equation}\label{H:support}
+                        f(U)\ge S_j .
+\end{equation}
+Indeed compare at the slope of the segment containing $j$.
+At an interior vertex $j$ with $\mu_j<\mu_{j+1}$, equality
+determines the step uniquely, by choosing a parameter strictly
+between the slopes.
+
+\subsection{The entering degrees on a subobject}
+
+Put $m_K(U)=\ell(U)-\ell(U\cap K)$. For an integral flag $A$
+write $h_A(U)=\sum_{d\ge0}m_{A_d}(U)$, the sum of the entering
+degrees on $U$. One update increases this sum by at most $m_K(U)$,
+since restricting the result to $U$ gives steps containing the
+updates of the restricted steps. The increase on $M$ is exact by
+\begin{equation}\label{telesc}
+ \ell(A'_d)=\ell(A_{d-1})+\ell(A_d\cap K)-\ell(A_{d-1}\cap K).
+\end{equation}
+It is exact on any old step $U=A_b$ as well. The two constructions
+on $U$ agree through $b$ and are full thereafter.
+
+The same exactness holds for a new cut. Write $L_j(A)$ for the sum of the
+first $j$ entering degrees. If the new degrees have a gap after
+position $j$, the new step $U=A'_d$ of length $j$ satisfies
+\begin{equation}\label{newcut}
+ A_{d-1}\subseteq U\subseteq A_d,\qquad
+ L_j(A')-L_j(A)=m_K(U).
+\end{equation}
+Indeed $U$ can be inserted into the old flag. Restricted to $U$,
+the update has already reached $U$ at $d$, since $U$ is generated
+by $A_{d-1}$ and $A_d\cap K$. Thus restriction commutes with
+this update too, and the two sums on $U$ are the two $L_j$.
+A cut need not have existed before the update to account for
+its cost.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1cm,y=.64cm]
+\definecolor{cutgreen}{gray}{0}
+\definecolor{cutrust}{gray}{0.30}
+\foreach \y/\lb in {1.8/Old,0/New}{
+  \node[anchor=east] at (-.25,\y+.4) {\lb};
+  \fill[black!5] (0,\y) rectangle (3,\y+.8);
+  \fill[black!9] (3,\y) rectangle (6.1,\y+.8);
+  \fill[black!22] (6.1,\y) rectangle (8.7,\y+.8);
+  \draw (0,\y) rectangle (8.7,\y+.8);
+  \draw (3,\y)--(3,\y+.8);}
+\draw[densely dashed,cutgreen] (6.1,1.8)--(6.1,2.6);
+\draw[line width=1pt,cutgreen] (6.1,0)--(6.1,.8);
+\node at (1.5,2.2) {$\le d-1$};
+\node at (4.55,2.2) {$d$};
+\node at (7.4,2.2) {$d$};
+\node at (1.5,.4) {$\le d$};
+\node at (4.55,.4) {$d$};
+\node at (7.4,.4) {$d+1$};
+\node[above] at (3,2.6) {$A_{d-1}$};
+\node[above] at (8.7,2.6) {$A_d$};
+\node[below,cutgreen] at (6.1,0) {$U=A'_d$};
+\draw[->,cutgreen] (4.55,1.73)--(4.55,.87);
+\draw[->,cutrust] (7.4,1.73)--(7.4,.87);
+\node[anchor=west] at (9.02,2.2) {tie};
+\node[anchor=west] at (9.02,.4) {gap};
+\end{tikzpicture}
+\caption{A new cut splits a block of old degree $d$. The part
+generated modulo $A_{d-1}$ by $A_d\cap K$ stays at $d$.
+The rest enters at $d+1$. The strips show lengths and do not
+require split subobjects.}\label{newcutfig}
+\end{figure}
+
+\subsection{Bounding the discrepancy through repeated passes}\label{slopes:comparison}
+
+We use one comparison throughout. Suppose $F_j(t)$, $0\le j\le n$,
+are initially nonpositive and the two endpoint values never exceed
+zero. At every interior index suppose that either $F_j$ did not
+increase in the latest step or
+\begin{equation}\label{curvature}
+           2F_j(t)-F_{j-1}(t)-F_{j+1}(t)\le 2D .
+\end{equation}
+Then $F_j(t)\le D j(n-j)$ for $D\ge0$. Indeed take maxima over
+time up to any horizon. Each positive maximum is first reached
+on an increase, so the maxima satisfy \eqref{curvature} wherever
+positive. Subtract the parabola $D j(n-j)$ and use convexity
+between nonpositive maxima.
+
+Run the updates in any word on the $k$ indices. Give the indices
+target frequencies $\alpha_i\ge0$ summing to one. Use the flag of
+$\bar f=\sum_i\alpha_i m_{K_i}$ and write $\bar S_j$ for the sum
+of its first $j$ slopes. The argument for \eqref{H:support} applies
+unchanged. Put $e_i(t)=N_i(t)-t\alpha_i$, where $N_i(t)$ counts
+occurrences through time $t$, and $D=\max_{t\le T}\sum_i e_i(t)^+$
+up to a horizon $T$. In a maximal chain refining the current flag
+$A(t)$ write $U_j$ for the element of length $j$. Put
+\begin{equation}\label{corrected}
+ F_j(t)=t\bar S_j-L_j(A(t))+
+          \max_{U_j}\sum_i e_i(t)m_{K_i}(U_j).
+\end{equation}
+The maximum exists since there are only finitely many lists of
+miss lengths. Both endpoints are zero. At a gap $U_j$ is forced
+and by \eqref{newcut} it was eligible one step earlier. The
+increase in \eqref{corrected} is at most
+$\bar S_j-\bar f(U_j)\le0$. At a tie take a chain realizing the
+maximum at $j$ and use its neighbours as competitors. Each miss
+increases by zero or one along the chain. Each first difference
+of the correction on this chain is therefore in $[-D,D]$.
+The uncorrected second difference in \eqref{curvature} is
+nonpositive at a tie, proving the bound.
+
+For equal frequencies and a permutation in each pass, the positive
+errors sum to $q(k-q)/k$ after $q$ letters of the current pass.
+Thus $D\le\eta_k$. At $t=rk$ the correction vanishes and
+$t\bar S_j=rS_j$. This proves the upper bound in \eqref{discrep}.
+For the lower bound, at a step $U$ of $H$ of length $j$ we have
+$L_j(A^{(r)})\le h_{A^{(r)}}(U)\le rf(U)=rS_j$. Between these
+indices $L_j$ is convex in $j$ and $S_j$ is affine.
+
+The coefficient is sharp whenever $k=4h$. In a plane take three
+distinct lines. Use the first $h$ times, the second $h$ times
+and the third $2h$ times, in that order. Taking the first two lines
+as coordinate axes, we see that after the first two blocks the degrees
+are $h,h$. They finish at $h,3h$. Every line has cost at least
+$2h$ and the plane has cost $4h$. Thus both slopes are $2h$,
+giving discrepancy $h=\eta_k$ at $j=1$ after one pass.
+
+For comparison, a gap longer than $k$ at the end of a pass
+preserves its cut $U$ throughout, by $A'_d\subseteq A_d\subseteq
+A'_{d+1}$. Then $rS_j-L_j$ changes by exactly $S_j-f(U)$.
+Using only this observation and bounding the other gaps by $k$
+gives the same comparison with $k/2$ in place of $\eta_k$.
+
+\subsection{Recovery of a cut from the iterates}
+It is the two \emph{endpoints} of the estimate that give the
+best simple cut. For any step $P$ of $H$ of length $m$, the
+same construction inside $P$ has the first $m$ slopes. The
+construction modulo $P$ has the last $n-m$. Indeed the objectives
+are the restriction of $f$ and, on subobjects containing $P$,
+$f(U)-f(P)$. Nestedness of the minimizers proves both descriptions.
+
+The iterated flag in $P$ lies inside the restriction of the
+ambient iterate. The projected ambient iterate lies inside the
+iterate on $M/P$. Both inclusions follow by induction in
+\eqref{round}, since the restriction of a sum contains the sum
+of the restrictions, and dually for projection.
+
+On $P\ne0$, apply \eqref{discrep} at $m-1$ and use the exact
+total sum. The last entering degree is at most
+$r\mu_m+\eta_k(m-1)$. On $M/P\ne0$ apply it at one. The first
+degree is at least $r\mu_{m+1}-\eta_k(n-m-1)$. Thus for every
+integer $d$ and every $r\ge1$ we have
+\begin{equation}\label{squeeze}
+            H_{(d-C)/r}\ \subseteq\ A^{(r)}_d\
+                           \subseteq\ H_{(d+C)/r}.
+\end{equation}
+For the first inclusion use the step on the left as $P$. For
+the second use the step on the right. In particular
+$|a_i-r\mu_i|\le C$ at every index.
+Distinct grid points differ by at least $1/n^2$, and by at least
+$1/n$ when one is an integer. Substitution of $d=\lfloor rc+C\rfloor$
+in \eqref{squeeze} now gives \eqref{extract}. For the lower
+inclusion the rounding costs nothing since entering degrees are
+integers, so every degree at most $rc+C$ enters by $d$.
+
+The whole argument through \eqref{squeeze} works in any bounded
+modular lattice of finite height. Use the rank from the bottom
+in place of length, $\ell(U)-\ell(U\cap K_i)$ for a miss, and
+the interval above $P$ for the quotient. The map $X\mapsto X+P$
+preserves sums. For $U\ge P$ the identity
+$U\cap(K_i+P)=(U\cap K_i)+P$ gives the quotient objective.
+The rank identity suffices for all other length calculations.
+
+\begin{corollary}\label{functor}
+Every map of bounded subobject lattices preserving sums and
+intersections and the two endpoints carries $H_c$ to the corresponding
+$H_c$ for the images, for every real $c$. No relation between the
+two length functions is required.
+\end{corollary}
+\begin{proof}
+Use a common upper bound $n$ on both lengths and a single grid.
+The proof above only used the upper bound, and the formula uses
+only the indicated operations. Between grid points use the preceding
+point. Use $H_c=0$ for $c<0$ and $H_c=M$ for $c\ge k$.
+\end{proof}
+
+In particular the optimal subobject commutes with extension of the
+ground field. Taking the sum of two sets of data on a direct sum of
+ambient objects gives the direct sum of the two optimum flags, even
+though competitors may use subobjects mixing the summands.
+
+\subsection{Nonperiodic updates}\label{H:varying}
+
+Prescribe a flag $0=P_0<\cdots<P_b=M$ with rates
+$0\le\nu_1<\cdots<\nu_b\le1$. Its degree function is
+\[
+ h(U)=\sum_i\nu_i\big(\ell(U\cap P_i)-\ell(U\cap P_{i-1})\big).
+\]
+At time $s$ use any $K(s)$ and put $f_s=m_{K(s)}$. Set
+$E_t(U)=\sum_{s=1}^t f_s(U)-t h(U)$.
+We ask for a single $D\ge0$ such that
+\begin{equation}\label{H:interval}
+ E_t(U)-E_r(U)\ge-D\quad\text{for all } U,\ 0\le r\le t,
+ \qquad E_t(P_i)\le D\quad\text{for all }i,t .
+\end{equation}
+The second test uses only prefixes. The first uses every interval.
+It already gives $E_t(P_i)\ge-D$.
+
+\begin{theorem}\label{stream}
+In any bounded modular lattice of height $n$, the following
+are equivalent.
+\begin{enumerate}
+\item Some finite $D$ satisfies \eqref{H:interval}.
+\item In every layer $[P_{i-1},P_i]$, every entering degree of
+$(A_d(t)\cap P_i)+P_{i-1}$ differs from $t\nu_i$ by a bounded
+amount, uniformly in $t$.
+\end{enumerate}
+In the forward direction $(n+1)D$ suffices.
+\end{theorem}
+\begin{proof}
+Subtract the running maximum,
+\[
+               q_t(U)=E_t(U)-\max_{0\le r\le t}E_r(U).
+\]
+Thus $-D\le q_t(U)\le0$ and its increment is at most $f_t(U)-h(U)$.
+
+For a step $P$ use either of the following processes. Write $a$
+for its sorted degrees and $m$ for its length. In each row maximize over
+all cuts $U$ of the indicated length in maximal chains refining
+the current flag of that process.
+\begin{align*}
+ P=P_i,\quad [0,P]:\qquad
+ F_j(t)&=\sum_{\text{largest }j} a-tj\nu_i-E_t(P)
+                   +\max_{\ell(U)=m-j} q_t(U),\\
+ P=P_{i-1},\quad [P,M]:\qquad
+ F_j(t)&=tj\nu_i-\sum_{\text{smallest }j} a-E_t(P)
+                   +\max_{\ell(U)-\ell(P)=j}q_t(U).
+\end{align*}
+The first uses $K(t)\cap P$, the second $K(t)+P$.
+At $j=0$ the value is $-\max_{r\le t}E_r(P)\le0$.
+At $j=m$ use the exact total on the interval, $h(P_i)\le
+\nu_i\ell(P_i)$ in the first row and $h(M)-h(P_{i-1})\ge
+\nu_i(n-\ell(P_{i-1}))$ in the second. The values are at most
+zero and $-\max_{r\le t}E_r(M)$ respectively.
+
+At a gap \eqref{newcut} gives the increment of the top sum
+in the first row as $f_t(P)-f_t(U)$ and of the bottom sum in
+the second as $f_t(U)-f_t(P)$. The increase of $F_j$ is therefore
+at most
+\[
+         h(P)-j\nu_i-h(U)\quad\text{or}\quad
+         h(P)+j\nu_i-h(U),
+\]
+respectively. Both are nonpositive since along each cover in the first
+interval $h$ grows by at most $\nu_i$, and along each cover
+in the second by at least $\nu_i$. At a tie the second difference is at
+most $2D$ since $q$ lies in $[-D,0]$. Thus \eqref{curvature}
+and the comparison give $F_j\le D j(m-j)$. At $j=1$ this
+bounds the last degree inside $P_i$ from above and the first
+modulo $P_{i-1}$ from below, each with error at most $(m+1)D$.
+The restriction and projection inclusions used in \eqref{squeeze}
+put every degree of the layer between these bounds.
+
+Conversely suppose the error is at most $R$. The step $A_d(t)$
+contains the last $P_i$ with $t\nu_i\le d-R$ and lies in the last
+step with $t\nu_i\le d+R$, taking zero for an empty list.
+Indeed ascend through the full layers for the first assertion
+and descend through the empty ones for the second. Intersecting
+with $U$ gives $|h_{A(t)}(U)-t h(U)|\le R\ell(U)$.
+The update bound before \eqref{telesc} gives the interval
+inequalities with $2nR$. Once $t(\nu_{i+1}-\nu_i)>2R$, the step
+$P_i$ occurs in $A(t)$, so every subsequent increment on $P_i$
+is exact. This bounds $E_t(P_i)$ after a finite initial segment.
+The total on $M$ is always exact.
+\end{proof}
+
+For a fixed alphabet the more precise estimate \eqref{corrected}
+gives error at most $nD$ on every layer of the flag for $\bar f$,
+where $D$ now denotes the count discrepancy in that estimate.
+Indeed use $j=1$ and $j=m-1$ on each quotient and restriction
+of length $m$. At the latter index subtract the correction from
+the exact total correction, leaving a single increment bounded
+by $D$. In height one the worst error over all inputs and times
+through $T$ is exactly $D$. At a maximizing time set $K_i=0$ on
+the positive errors and $K_i=M$ elsewhere. Thus convergence of
+the letter frequencies alone gives convergence of the normalized
+flags, since then $D=o(T)$. The interval test also handles
+sequences drawn from no fixed finite list.
+
+\section{Maximizing a weight on a diagram}
+
+Take a finite directed graph, a finite length object $V_i$ at each
+vertex and a map $B_a:V_i\to V_j$ on each arrow $a:i\to j$.
+A subrepresentation is a choice of $U_i\subseteq V_i$ with
+$B_aU_i\subseteq U_j$ on all arrows.
+
+\begin{theorem}\label{king}
+For integer weights $\theta_i$, the largest subrepresentation
+maximizing $\sum_i\theta_i\ell(U_i)$ can be constructed by sums
+and intersections of the axes and the graphs of the arrows in
+one direct sum. The number of operations is polynomial in the
+graph size, the total length and $\max_i|\theta_i|$. Loops may
+use one extra copy of each vertex.
+\end{theorem}
+\begin{proof}
+The empty diagram or one of total length zero is immediate. Otherwise, remove loops first. Copy each affected vertex, join it to its copy
+by identity maps in both directions and let its loops go to the copy.
+Give the copy weight zero. This changes no choices.
+
+Write $E=\bigoplus_i V_i$, $n=\ell(E)$, $B=\max|\theta_i|$,
+$P=nB+1$, and $C=P(2+\#\text{arrows})$. Give the axis $V_i$
+multiplicity $C+\theta_i-P\deg^+(i)$ and each graph multiplicity
+$P$. All multiplicities are positive. For a subobject $R\subseteq E$
+put $U_i=R\cap V_i$ and $b=\ell(R)-\sum_i\ell(U_i)$.
+Optimize the sum of all intersection lengths with these multiplicities
+less $C\ell(R)$. This is the integer cut of Theorem~\ref{passes}
+with $c=k-C$, using the endpoints if necessary.
+
+On $\bigoplus_i U_i$ the objective is
+\[
+ \sum_i\theta_i\ell(U_i)
+ -P\sum_{a:i\to j}\ell\big((B_aU_i+U_j)/U_j\big).
+\]
+Passing to $R$ increases each graph intersection by at most $b$,
+does not change the axis intersections and costs $Cb$.
+Thus every maximizer has $b=0$. A positive penalty on even one
+arrow gives a negative score, worse than zero. The remaining
+choices give exactly the required optimization.
+\end{proof}
+
+This is an algorithm for a linear objective. It does not decide
+whether one prescribed dimension vector occurs. For instance a
+matrix with irreducible quadratic characteristic polynomial on a
+plane has invariant subspaces of dimensions zero and two only.
+Even knowing every optimal \emph{value} would not distinguish
+this dimension set from $\{0,1,2\}$.
+
+\subsection{Two vertices and a space of matrices}
+For the square matrices $B_i$ at the start of the chapter there is a smaller construction.
+Use two copies of each graph of $B_0=0,B_1,\ldots,B_h$,
+and $2h$ copies of $Y$. Take $c=2h+1$, half the list length.
+For $R\subseteq X\oplus Y$ write $U=\operatorname{pr}_X R$,
+$V=R\cap Y$ and
+$U_i=\{x:(x,B_ix)\in R\}$. The score to maximize is
+\[
+          \dim U-\dim V-2\sum_{i=0}^h\dim(U/U_i).
+\]
+Replace $R$ by $(\bigcap_i U_i)\oplus V$. This is contained in
+$R$ by the zero graph. It clears the penalties and loses at most
+half their sum in dimension. Thus every optimum splits and
+$V=\sum_i B_i U$. For square matrices of size $m$ their linear
+pencil has noncommutative rank
+\begin{equation}\label{ncrank}
+                 m-\max_U\big(\dim U-\dim\textstyle\sum_i B_iU\big).
+\end{equation}
+Indeed \cite[Theorem~1]{fr16} characterizes rank at most $m-d$
+by a simultaneous zero rectangle with row and column counts
+summing to at least $m+d$. Its columns span $U$, its rows annihilate
+the images, and bases of any such spaces extend.
+
+\begin{example}
+The three skew elementary matrices in size three, sending $x$ to
+$x_j e_i-x_i e_j$ for $i<j$, illustrate the distinction from
+commutative rank. A nonzero $x$ gives images spanning $x^\perp$,
+by using a nonzero coordinate. The images of any two independent
+vectors span the whole space. Thus \eqref{ncrank} gives three.
+The commutative determinant is identically zero, including in
+characteristic two. The argument gives no test for full
+commutative rank of arbitrary pencils.
+\end{example}
+
+\subsection{Bit complexity over the rationals}
+
+Over $\mathbb Q$, measuring just the number of subspace operations
+would leave a gap. A sum or intersection may increase the size of
+the entries of a basis. The whole flag pays only once per update.
+
+For a rational subspace $U\subseteq\mathbb Q^n$ let $b(U)$ be the
+logarithm to base two of the Euclidean covolume of $U\cap\Z^n$ in
+its real span. Equivalently it is the log norm of the primitive
+integral vector of maximal minors of a basis. It is nonnegative,
+and $b(0)=b(\mathbb Q^n)=0$.
+We have
+\[
+                 b(U+V)+b(U\cap V)\le b(U)+b(V).
+\]
+Extend an integral basis of the saturated intersection lattice
+to bases of both lattices. Concatenating once over the common
+basis gives a sublattice of the sum lattice. After projection
+off the intersection, the joint volume is at most the product
+of the two projected volumes, by orthogonal projection again.
+This proves the inequality including the index of the sublattice.
+
+Apply it to the two summands in \eqref{round}. Their intersection
+is $A_{j-1}\cap K$. Thus
+\[
+ \sum_{j\ge0} b(A'_j)
+ \le \sum_{j\ge0} b(A_{j-1})
+       +\sum_{j\ge0}\big(b(A_j\cap K)-b(A_{j-1}\cap K)\big)
+ =\sum_{j\ge0}b(A_j)+b(K).
+\]
+Every individual height is bounded by the cumulative input height.
+Row-reduced entries are ratios of maximal minors and consequently
+have that bit bound up to a constant factor and an additive
+constant. Input heights are polynomially bounded by clearing
+denominators and using the determinant bound. Within one gate,
+Gaussian elimination with reduced fractions has polynomial bit
+cost since the successive pivots and remaining entries are ratios
+of minors. This proves polynomial bit complexity for rational input
+in the parameters of Theorem~\ref{king} and the input bit size.
+The dependence on weights is on their values. Over arbitrary
+fields the count is of field operations and equality tests.
+
+\section{Depth of a lattice expression}
+
+A lattice circuit has binary gates $+$ and $\cap$, the given
+subspaces, $0$ and the whole space as inputs. Results may be
+reused. Depth counts gates on a longest path.
+
+\begin{theorem}\label{H:depth}
+For four subspaces at $c=2$ the largest minimum depth required
+to produce $H_2$ in dimension $n$ is $\Theta(n)$, over every
+field. The lower bound holds even when the circuit may be chosen
+after seeing the four subspaces.
+\end{theorem}
+\begin{proof}
+Start at $Z=0$ and repeat
+\[
+              Z\longleftarrow
+          \sum_{i<j}\big((Z+K_i)\cap(Z+K_j)\big).
+\]
+If $Z\subseteq H_2$ then each summand lies in $H_2$. Indeed modulo
+$H_2$ a nonzero intersection of two images could be added at
+no net cost, contradicting maximality. Stop at equality and
+pass to $M/Z$. Write $P_i=(K_i+Z)/Z$.
+The induced objective differs by a constant on subobjects
+containing $Z$. Now the $P_i$ meet pairwise in zero, so
+\[
+            \sum_i\dim(U\cap P_i)\le 2\dim U
+\]
+by pairing the indices. Equality means every pair fills $U$.
+Starting at $U=M/Z$ iterate
+\[
+      U\longleftarrow\bigcap_{i<j}
+                \big((U\cap P_i)+(U\cap P_j)\big).
+\]
+This decreases to the largest such $U$, because the operation is
+monotone and equality with its value forces every pair to fill.
+All operations lift to preimages, using $K_i+Z$. In both iterations
+$n$ rounds suffice without testing for equality.
+
+For the lower bound put $V=F[t]_{<m}$ and $W=F[t]_{<m+1}$ over a
+field $F$. In $V\oplus W$ take the axes and the graphs of the
+inclusion and of multiplication by $t$. Denote these four
+subspaces by $K_i$. They intersect pairwise in zero.
+If equality holds in the last dimension bound, the axes give
+$U=A\oplus B$, and either graph paired with the second axis
+must project onto $A$. Pairing with the first axis gives
+$A=B=tA$. No nonzero finite dimensional space of polynomials
+has this property. Hence $H_2=0$. On the dual space with the
+annihilators, $H_2$ is the whole space. Indeed replacing $U$
+by its annihilator changes the score only by a constant.
+
+Evaluate a circuit also in the lattice with bottom, top and
+four incomparable atoms, one for each input. For depth $d$ set
+\[
+       D_d=\{f\in F[t]:\deg f<m-d,\quad t^d(t-1)^d\mid f\}.
+\]
+If the abstract output is top, the actual output contains
+$D_d\oplus D_d$. For atom $i$ it contains
+$K_i\cap(D_d\oplus D_d)$. This is immediate at the inputs.
+For intersections and for sums of comparable abstract values
+use $D_{d+1}\subseteq D_d$. For the sum of different atoms
+write a vector from $D_{d+1}^2$ in their two directions
+\[
+                      (1,0),\quad(0,1),\quad(1,1),\quad(1,t).
+\]
+The determinants are, up to sign, $1,t,t-1$.
+Cramer's rule loses at most one degree and one factor of each
+of $t,t-1$. Both vector summands have coordinates in $D_d$,
+as is also seen by subtracting one from the original vector.
+This proves the induction, with the harmless convention that
+an input reused later may use a smaller $D_d$.
+
+For $m\ge3d+2$ a nonzero abstract value thus forces a nonzero
+actual one. For the last atom take $f=t^d(t-1)^d$, so that
+both $f$ and $tf$ belong to $D_d$.
+If the abstract output is zero, exchange sums with intersections
+and the two constants. The dual circuit then has abstract value
+top, hence a nonzero value on the original tuple. By annihilation
+the initial circuit cannot give the whole space on the dual tuple.
+Taking the direct sum of the two tuples therefore defeats
+\emph{every} circuit of depth $d$ for $m\ge3d+2$.
+The ambient dimension is $4m+2$. Extra zero members on a
+complementary summand allow every larger dimension.
+\end{proof}
+
+This is a depth bound for the specified lattice operations.
+The classical study of four subspaces also asks which lattice
+expressions take only the extreme values on indecomposable
+representations \cite[\S1]{herr16}. Here the target is a single prescribed
+optimization rule.
+
+\section{Limits of the quadratic criterion}\label{geo16}
+
+For integral increasing flags $X,Y$, zero at negative indices
+and eventually full, put
+\[
+ (X*Y)_d=\sum_{a+b=d}(X_a\cap Y_b),\qquad
+ [X,Y]=\sum_{a,b\ge0}\ell\big(M/(X_a+Y_b)\big).
+\]
+Write $\|X\|^2=[X,X]$. It is the sum of the squares of the
+entering degrees. For rational flags clear a common denominator
+and divide the pairing by its square. A dilation of a flag
+multiplies its entering degrees. In the distributive lattice
+generated by two flags, each successive factor has one degree
+in each flag. The product adds them and the pairing sums their
+products with multiplicity. These facts follow also from
+(Theorem~\ref{merge15} and its proof).
+
+Replace a list $X^1,\ldots,X^s$ by the list of all its steps,
+counted once per integer index before the final step of each flag.
+The objective uses
+$f(U)=\sum_i h_{X^i}(U)$. One pass multiplying by the flags is
+a pass through their steps, since the steps of a flag and
+the preceding partial product together generate a distributive
+lattice. A one-step flag here means $K$ in degree zero and $M$
+in degree one. Repeating one step for each unit of time recovers
+every entering degree.
+
+Let $A^{(r)}$ result from $r$ passes. The ordinary defect for
+the repeated list, divided by $r^2$, tends by \eqref{discrep} to
+\begin{equation}\label{limit}
+ G(X)=\|H\|^2-\sum_{i,j}[X^i,X^j]
+       =\lim_{r\to\infty}\left(\frac{\|A^{(r)}\|^2}{r^2}
+                              -\sum_{i,j}[X^i,X^j]\right).
+\end{equation}
+Here $H$ uses the sum of the degree functions. We have not
+divided by the number of flags. The normalized flags converge
+at rate $O(1/r)$ in distance. Indeed after \eqref{extract}
+holds, all steps of $H$ occur in $A^{(r)}$, and on a common
+refinement the difference of corresponding degrees after division
+by $r$ is bounded by $C/r$. The distance squared is the sum of the
+squared differences.
+
+\begin{proposition}\label{defect}
+$G$ is nonnegative, independent of order and vanishes exactly
+when the steps generate a distributive lattice. On adjoining $Y$,
+write $H'$ for the new optimal flag, $A=H*Y$ and
+$\Delta=[H,Y]-\sum_i[X^i,Y]$. Then
+\[
+ d(H',A)^2\le G(X,Y)-G(X)=2\Delta+\|H'\|^2-\|A\|^2
+                      \le 2\Delta-d(H',A)^2.
+\]
+In particular $G$ cannot decrease. It stays constant exactly
+when $\Delta=0$.
+\end{proposition}
+\begin{proof}
+For any subobject $U$, the restriction argument preceding
+\eqref{telesc} gives $h_{A^{(r)}}(U)\le r f(U)$. After division
+and passage to the limit this gives $h_H(U)\le f(U)$, with
+equality on the steps of $H$. Since $[X,K]=h_X(M)-h_X(K)$ for
+a one-step flag, it follows that
+\[
+ [Z,H]\ge\sum_i[Z,X^i],\qquad
+ \|H\|^2=\sum_i[H,X^i].
+\]
+Equivalently, as in Cornut \cite[Proposition~12]{cornutflag15},
+\begin{equation}\label{var}
+             \|H\|^2=\max_Z\left(2\sum_i[Z,X^i]-\|Z\|^2\right).
+\end{equation}
+Indeed the objective is at most $\|H\|^2$ less the squared
+distance from $H$ to $Z$, and equality holds at $H$.
+
+For every $Z$, the same restriction argument gives
+$[A,Z]\ge[H,Z]+[Y,Z]$, with equality for $Z=H,Y$
+\cite[Lemma~5]{cornutflag15}. The middle identity follows by expanding
+$\|A\|^2$. For the lower bound try $A$ in \eqref{var} for
+the enlarged list, retaining the squared distance. This gives
+\[
+ \|H'\|^2-d(H',A)^2
+   \ge 2\sum_i[A,X^i]+2[A,Y]-\|A\|^2
+   \ge \|A\|^2-2\Delta .
+\]
+For the upper bound
+$[H',A]\ge[H',H]+[H',Y]\ge\|H'\|^2$.
+If the defect stays constant, the lower bound forces $H'=A$,
+so the middle identity gives $\Delta=0$. The converse follows
+from the bounds.
+
+The empty list gives zero, as does any distributive list.
+For the converse treat all steps separately without changing
+either term of \eqref{limit}. In a minimal failure write $Y$
+for the last step. On the preceding distributive list $H$
+is its one-pass flag. Thus $2\Delta$ is exactly the one-pass
+defect after adjoining $Y$, strictly positive by Theorem~\ref{merge15}. Apply the equality criterion and
+monotonicity.
+\end{proof}
+
+For strictness there is also a short variation on the proof.
+When $\Delta>0$, insert a small rational fraction $uY$ and
+try $H$ itself in \eqref{var}. This gives
+$G(X,uY)\ge 2u\Delta-u^2\|Y\|^2>0$ for small $u>0$.
+Adjoining $(1-u)Y$ can only increase $G$, and the two pieces
+have the effect of $Y$ in both terms of \eqref{limit}.
+
+\subsection{The fractional slopes of a minimal obstruction}
+
+Over a field the exterior description is due to Klyachko
+\cite[Theorem~6.4.1]{kly}. For the slopes we need the finite
+length calculation of Theorem~\ref{layers15} with
+$b\ge3$ members such that every deletion generates a distributive
+lattice. It applies in particular to modules of finite length.
+For $T\subseteq I$ put $K_T=\sum_{i\in T}K_i$ and let $\lambda_t$
+be the length of degree $t$ cohomology of the complex with
+terms $\bigoplus_{|T|=t}M/K_T$ and alternating quotient maps.
+Put $n_t=\binom{b-1}t\lambda_t$ and $x_t=t/(b-1)$ for
+$1\le t\le b-2$.
+
+\begin{lemma}\label{H:first}\label{slopes:exterior}
+The nonintegral slopes are $t+x_t$ with multiplicities $n_t$.
+For the one-pass flag $A$ we have
+\begin{equation}\label{coefficient}
+ G=\frac{b}{2(b-1)}E,\qquad
+ E=\|A\|^2-\sum_{i,j}[K_i,K_j]
+   =\frac{2(b-1)}{b-2}\sum_t n_t x_t(1-x_t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The filtration in Theorem~\ref{layers15} alternates two
+kinds of factors. On an ordinary factor every coordinate misses
+$t$ members. Between the ordinary factors at $t$ and $t+1$
+is the exterior factor of length $n_t$. Here after any deletion
+every coordinate misses exactly $t$ remaining members.
+On the ordinary factor $f(U)\ge t\ell(U)$ for every subobject,
+with equality on the whole factor. Indeed filter $U$ by the
+successive coordinate summands. On any filtration the miss length
+of $U$ is at least the sum of the miss lengths on the induced
+graded pieces. This follows since the graded of an intersection
+is contained in the intersection of the gradeds.
+On the exterior factor sum the same inequality over all $b$
+deletions. Each member is counted $b-1$ times, so the slope
+is $bt/(b-1)=t+x_t$ with the same inequality.
+
+The factors thus have increasing slopes. They give $H$ directly.
+In minimizing $f(U)-c\ell(U)$, take all factors of slope at most
+$c$ and none of larger slope. This initial step attains the
+lower bound just proved, since on a step of the filtration the
+lengths telescope exactly. Any minimizer lies inside it.
+
+On the same exterior factor the one-pass flag has degrees
+$t,t+1$ in proportions $1-x_t,x_t$ by the calculation of
+$A_t/L_t$ in \S\ref{sec:fieldlaw13}. On ordinary factors the
+degrees are unchanged. Thus $\|A\|^2-\|H\|^2$ is
+$\sum_t n_t x_t(1-x_t)$. Substituting the formula
+$E=2\sum_t\binom{b-3}{t-1}\lambda_t$ of that calculation gives
+\eqref{coefficient}. 
+\end{proof}
+
+\subsection{Transporting the slope filtration to functions}
+
+Take the exact setting of Theorems~\ref{th:inverse} and \ref{th:common15}.
+The field $k$ is perfect of characteristic $p$, the finite
+commutative group has order $p^m$ and its Cartier dual is
+connected. An admissible increasing filtration $N$ on its
+Dieudonn\'e module has $N_0=0$,
+$FN_d\subseteq N_{pd}$ and
+$VN_d\subseteq N_{\lfloor d/p\rfloor}$. Write $P(N)$ for
+the associated positive Hopf filtration on functions, using
+$W(k)$-submodules and their composition length on modules and dimension on functions.
+
+\begin{theorem}\label{H:lift}
+For any nonempty list of admissible filtrations, let $H_N,H_P$ be the
+flags constructed above on modules and on functions.
+After clearing denominators, $H_N$ is admissible and
+\[
+          P(H_N)=H_P,\qquad
+          G(P)=p^m\frac{p^2-1}{12}\,G(N).
+\]
+In particular the entire distribution of slopes on functions is
+obtained by taking the sums of independent uniform digits times
+the module slopes, with multiplicity.
+\end{theorem}
+\begin{proof}
+The correspondence in (Theorem~\ref{th:common15} and its proof)
+commutes with $*$ and dilation. Thus the iterates correspond
+exactly. Give both sets of iterates degrees divided by $r$.
+At every positive rational index away from the jumps of the
+limit, the step is eventually the limit step by
+Theorem~\ref{passes}. The same holds at zero since the initial
+filtrations on modules enter at positive degrees and the only
+degree-zero functions in each iterated product are constants.
+
+Admissibility passes to the limit. For example, use an index
+slightly above $d$ with its $p$-fold multiple and its quotient by
+$p$ all away from jumps, and then use right continuity. All module slopes are at least one.
+For $r$ sufficiently large, $A^{(r)}/r$ refines $H_N$, with
+corresponding degrees differing by at most $C/r$.
+Writing $\epsilon=C/r<1$, we get stepwise inclusions
+\[
+       (1+\epsilon)H_N\subseteq A^{(r)}/r
+                         \subseteq(1-\epsilon)H_N .
+\]
+Here the factors multiply degrees. Apply the order-preserving
+correspondence $P$ after clearing denominators. The two outer
+flags become $(1\pm\epsilon)P(H_N)$. At rational continuity
+points of both $P(H_N)$ and $H_P$ their steps eventually
+agree with that of the middle flag. Right continuity now gives
+the first identity everywhere. The digit formula of Theorem~\ref{th:inverse} applies to this flag.
+Finally apply the numerical identity of Theorem~\ref{th:common15}
+to $r$ repeated passes, divide by $r^2$ and use \eqref{limit}.
+\end{proof}
+
+\subsection*{Tight subspaces of a linear map}
+Let $B$ be a linear map on $K^N$ with values in a vector space over
+an extension $K$ of $\F_q$. For an $\F_q$-subspace $V\le\F_q^N$ write
+$r(V)=\dim_K\langle BV\rangle_K$.
+Suppose $r(V)\ge k+1$ if $\dim V\ge k+1$, with strict inequality
+for the whole space. Call equality tight. Each $(k+1)$-space
+$E$ is tight since $r(E)\le\dim E$. Above $E$ the tight spaces are precisely the minimizers
+of $r$. Since $r$ is submodular by the image calculation in
+\S\ref{slopes:exist}, they have a largest member $F$.
+
+Choose an ordered independent sample of $n$ vectors uniformly,
+$k+2\le n\le N$, with the first $k+1$ spanning $E$. A tight
+final span requires every later vector to lie in $F$. With
+$c=\operatorname{codim} F$, the conditional probability is
+\[
+ \prod_{j=k+1}^{n-1}\frac{q^{N-c}-q^j}{q^N-q^j}
+ \le q^{-c(n-k-1)}
+\]
+when $n\le N-c$, and zero otherwise. In Lemma~\ref{gp:one}
+the rows are codewords and their Frobenius conjugates. Counting
+flags of adjacent dimensions there gives the sharp unconditional
+bound $(q^{N-n}-1)/(q^N-1)$.
+
+\subsection{Flag geometry and algorithms for subspace optimization}
+
+The variational description and geometry of the filtration are
+classical \cite[Lemma~5 and Proposition~12]{cornutflag15}.
+Ghiglioni \cite[Theorem~1.4 and \S3]{ghi16} treats inductive
+means with a permutation in every block and a bound of order
+$1/r$ for the squared distance. Here the ordered partial sums
+have bounded \emph{unnormalized} error, and the steps can be
+read exactly in finite time. The proof uses discreteness of
+length. It gives no such rounding for continuous dimensions.
+
+Hamada and Hirai \cite[\S\S3.1--3.2]{hh16} already compute
+noncommutative rank by submodular optimization and a splitting
+proximal point method. Iwamasa, Oki and Soma
+\cite[Theorems~1.4 and 1.5]{ios16} give algorithms for
+acyclic quiver representations, including extremal maximizers
+and the Harder--Narasimhan filtration. Chatterjee and coauthors
+\cite[Theorem~1.4]{nc16} give a parallel algorithm for noncommutative
+rank. Our emphasis is the
+uniform lattice expression, its proof by a gap in a flag,
+and the height bound for its direct rational evaluation.
+The resulting polynomial bounds are large. We make no claim
+of an improvement in running time.

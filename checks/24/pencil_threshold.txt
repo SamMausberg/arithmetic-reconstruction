@@ -1,0 +1,4 @@
+DP arithmetic at the improved threshold 184788 endpoints plus 9985 ranks
+DP order-two grids with full differential in characteristic two 16
+DP additional GF(4096) fibre calculations 246 variation ranks, 18 surjections plus 18 direct cases
+principal-minor equivalence | {'invariant': 70372, 'tests': 983040, 'require discarding off-block entries': 26856}

@@ -1,0 +1,7 @@
+67 cyclic complexes, 4489 ordered tensor pairs
+discard top stalk 25 classes
+retain top stalk 49 classes
+nonsplit exact complex tensor degree-1 Z/2 stalk H^1 order 2
+product top/source top histogram [(1, 537), (2, 27), (4, 387), (8, 728), (16, 186), (32, 348), (64, 932), (128, 140), (256, 308), (512, 508), (1024, 65), (2048, 59), (4096, 244), (8192, 16), (16384, 4)]
+top signatures 61 strict types 61
+Explicit cup checks passed in degrees 0, 1 and 2 for all pairs.

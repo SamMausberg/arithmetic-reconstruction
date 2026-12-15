@@ -1,0 +1,10 @@
+\begin{tikzpicture}[inner sep=2.7pt,x=1cm,y=1cm]
+ \node (a) at (0,0) {$(x,y)$};\node (b) at (3.9,0) {$(y,z)$};
+ \node (c) at (1.95,1.9) {$(z,x)$};
+ \draw (a)--node[below]{$y$}(b)--node[above right=-1pt]{$z$}(c)--node[above left=-1pt]{$x$}(a);
+ \begin{scope}[shift={(7,0)}]
+ \node (a) at (0,0){$(x,y)$};\node (b) at (4.55,0){$(y,z)$};
+ \node (c) at (4.55,1.9){$(z,x)$};\node (d) at (0,1.9){$(x+y,y+z)$};
+ \draw (a)--node[below]{$y$}(b)--node[right]{$z$}(c)--node[above]{$x+z$}(d)--node[left]{$x+y$}(a);
+ \end{scope}
+\end{tikzpicture}

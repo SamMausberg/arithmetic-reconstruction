@@ -1,0 +1,8 @@
+Side 1: 2 graphs, 1 maximal rejections, 2 rank queries
+Side 2: 16 graphs, 4 maximal rejections, 96 rank queries
+Side 3: 512 graphs, 15 maximal rejections, 7680 rank queries
+Two sides: 8 clique monomials match with multiplicity on all 2^20 tables
+Stars: m=2, t=2, 80 complete matching counts agree
+Stars: m=2, t=3, 80 complete matching counts agree
+Stars: m=3, t=2, 20 complete matching counts agree
+Cosets over F_16: 1048576 symbol evaluations agree

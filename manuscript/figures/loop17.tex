@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=2.1cm,y=1cm]
+ \foreach \i/\x/\b/\c in {0/00/00/11,1/10/00/11,2/11/01/10,3/01/11/00,4/00/11/00}{
+   \draw[black!40,densely dotted] (\i,0)--(\i,2.3);
+   \node[below=4pt] at (\i,0){$\x$};
+   \node[above=3pt] at (\i,2.3){$\b$};
+   \node[below=3pt,fill=white] at (\i,1.12){$\c$};
+   \draw[fill=white] (\i,1.12) circle(1.8pt);
+   \fill (\i,2.3) circle(1.8pt);
+   \fill (\i,0) circle(1.4pt);}
+ \foreach \y in {0,1.12,2.3}{
+   \foreach \i in {0,...,3}{\draw[->,shorten <=3pt,shorten >=4pt] (\i,\y)--(\i+1,\y);}}
+ \node[left=12pt] at (0,2.3){first lift};
+ \node[left=12pt] at (0,1.12){second lift};
+ \node[left=12pt] at (0,0){base};
+\end{tikzpicture}

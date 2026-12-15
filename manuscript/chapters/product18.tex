@@ -1,0 +1,464 @@
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\Rcost}{\mathcal R}
+\newcommand{\KK}{\mathsf K}
+
+\noindent
+The planes and lines at the start of this part both cost one
+to repair. Their first tensor squares already cost different amounts.
+We now prove the multiplication rule that explains this difference.
+
+\section{The truncated cohomology polynomial}
+
+Let $I$ have $k\ge3$ labels. Use finite-dimensional vector spaces
+over one field. Write $X=(M;X_i)$ and assume every proper sublist
+is coordinate in some basis. This condition is closed under
+direct sum and the labelwise product $(XY)_i=X_i\otimes Y_i$
+in the tensor product of the ambient spaces. For $S\ne\varnothing$
+write
+\[
+    F_X(S)=\bigcap_{i\notin S}X_i,\qquad
+    \cc^a(X)=\bigoplus_{|S|=a+1} F_X(S)
+       \quad(0\le a\le k-1).
+\]
+Use the signed inclusions of \eqref{complexes}, so
+$\cc^a(X)=C^{a+1}(X)$. This is the same calculation as in
+\S\ref{cf:higher}, read backwards. Indeed put $J=I\setminus S$
+and multiply the summand indexed by $J$ by
+$(-1)^{\sum_{i\in J}(i-1)}$ for labels $1,\ldots,k$.
+The signs for deleting from $J$ become those for inserting into $S$.
+Consequently
+\[
+ H^a(\cc(X))\simeq H_{k-1-a}(X)\qquad(1\le a\le k-1).
+\]
+We have omitted the term $J=I$, so $H^0$ retains the common
+intersection. Omit the common quotient $M/\sum_i X_i$
+from the count, since it costs nothing to repair. Set
+\[
+      P_X(z)=\sum_{a=0}^{k-2} \dim H^a(\cc(X)) z^a
+                              \pmod{z^{k-1}}.
+\]
+
+\begin{theorem}\label{mul18}
+One has
+\[
+ P_{X\oplus Y}=P_X+P_Y,\qquad P_{XY}=P_X P_Y
+                          \quad\text{in }\Z[z]/(z^{k-1}).
+\]
+Every polynomial with nonnegative integer coefficients in this
+range occurs. With prices $u,v\ge0$ for removing and adding a
+dimension, respectively, the minimum cost of making the list
+coordinate is
+\begin{equation}\label{triangle18}
+ \Rcost_X(u,v)=\sum_{a=1}^{k-2}[z^a]P_X
+      \min\left\{u\binom{k-2}a,\ v\binom{k-2}{a-1}\right\}.
+\end{equation}
+Two lists have the same unit price after every product with an
+allowed list if and only if their polynomials agree. In fact
+$k-1$ fixed tests suffice and no smaller fixed family does. If only the number of readings
+is charged and the second test can depend on the first, exactly two suffice.
+\end{theorem}
+
+\begin{proof}
+Use the exterior lists $E_a$ of \S\ref{repair:exterior}, indexed
+by wedge degree. Thus for $W_S=\ker(k_0^S\xrightarrow{\sum}k_0)$
+over the given field $k_0$ the members are
+$\bigwedge^a W_{I\setminus\{i\}}$ in $\bigwedge^a W_I$.
+The index in \S\ref{equivsec} is $a+1$. By the decomposition
+there, each dimension of $H^a$ supplies one copy of $E_a$,
+including the full line $E_0$ and the absent line $E_{k-1}$.
+All remaining summands are coordinate lines of nonempty proper
+support. In particular $P_{E_a}=z^a$ modulo $z^{k-1}$ and
+\eqref{triangle18} is Theorem~\ref{repair:curve}.
+We prove the product identity below over arbitrary commutative
+rings, obtaining the displayed polynomial identity over a field
+by splitting complexes into their cohomology and contractible
+summands. Direct sums are immediate.
+
+Test with $E_{k-2},E_{k-3},\ldots,E_0$ in that order.
+The first unit price reads the constant coefficient. Each
+subsequent price reads the next coefficient plus a known
+combination of the earlier ones, since the weight at $k-2$
+is one. Thus all coefficients are necessary and recoverable.
+Conversely the two formulas compute the price against every
+allowed list. Direct sums of the $E_a$ give every polynomial.
+The fixed tests are linear, so the dimension bound of
+Proposition~\ref{rowalg18} applies. Indeed fewer than $k-1$
+tests admit a nonzero integral vector in their common kernel.
+Its two parts give different polynomials with identical readings.
+
+Adaptively, first test with the direct sum of all $k-1$ probes.
+This gives the sum $B-2$ of their individual readings, defining $B$.
+Next use their direct sum with multiplicities $1,B,\ldots,B^{k-2}$.
+The base-$B$ digits are the individual readings. One test is fixed,
+so cannot suffice.
+\end{proof}
+
+For the four planes
+the polynomial is $z$, and for the circuit it is $z^2$ modulo
+$z^3$. More generally, let $a$ be the first positive degree
+with nonzero coefficient. A list with zero common intersection
+first becomes coordinate at power
+\[
+                       1+\lfloor(k-2)/a\rfloor .
+\]
+If the constant coefficient $c$ is positive instead, the price
+at power $n$ has order $n^t c^n$ for $t=\lfloor(k-2)/a\rfloor$.
+Indeed expand by the number of positive-degree factors. Exactly
+$t$ such factors can contribute at leading order, and every
+unit price weight is positive. A constant polynomial means the
+list is already coordinate. Conversely Corollary~\ref{repair:recover}
+reads $\binom{k-1}a[z^a]P_X$ from the drop in slope at
+$a/(k-1)$. Only the common dimension has to be supplied separately.
+
+\subsection{Reading the polynomial from storage redundancy}
+
+Over a finite field ask reader $i$ for the values on $X_i$, with
+exactly $N\dim X_i$ probes on $N$ inputs as in Theorem~\ref{adaptive18}.
+For $1\le a\le k-2$ the least storage for $E_a$,
+even with adaptive probes, is
+\[
+                N\frac{k}{k-1}\binom{k-1}a
+                    \qquad ((k-1)\mid N).
+\]
+Indeed at most $s=k-1-a$ members intersect nontrivially, so weights
+$1/s$ in \eqref{fourier18} give this many cells.
+
+For $k-1$ copies use $k_0^I/k_0\mathbf1$ as the space of copy
+indices. For each $(a+1)$-set $U$ take a generator $w_U$ of the
+line $\bigwedge^a W_U$. Store the values on
+\[
+               [e_j]\otimes w_U\qquad(j\in U).
+\]
+Reader $i$ takes all $U$ avoiding $i$. The $[e_j]$ for $j\ne i$
+form a basis. For each such $j$, the $w_U$ with $j\in U$, $i\notin U$
+form the wedge basis from $e_l-e_j$ for $l\ne i,j$, up to scalars.
+This proves attainment.
+
+For any $X$ with coordinate deletions the minimum \emph{redundancy}
+per input at fixed addresses on these same block lengths is
+\[
+                 \frac1{k-1}\sum_{a=1}^{k-2}
+                         \binom{k-1}a [z^a]P_X .
+\]
+Store the summands separately for the upper bound. For the lower,
+give each reader charge $1/j$ per cell shared among $j$ readers.
+Its cells of multiplicity at least $s$ are determined by the sum of
+the $s$-fold intersections through this reader. Their number is
+bounded by $N$ times that dimension by saturation. On $E_a$ the sum
+is the entire member for $s\le k-1-a$ by the wedge basis above,
+and zero otherwise. On an axis the threshold is its support size.
+The separate scheme attains every one of these bounds, hence minimizes
+every reader's charge. The weight at $a=k-2$ is one, so the same
+triangular tests recover $P_X$ from these redundancies. The two-reading
+argument applies to the integral redundancy on $k-1$ copies.
+
+\section{The cup product below top degree}
+
+Now let $R$ be any commutative ring. Assume each deletion splits
+as a direct sum of modules which at each retained label occur
+either entirely or as zero. This ensures that every member is
+a direct summand and gives
+\[
+                    F_{XY}(S)=F_X(S)\otimes_R F_Y(S)
+                       \qquad(S\ne\varnothing).
+\]
+Indeed choose a vertex in $S$ and use the splittings after
+deleting it. We make no flatness assumption.
+
+\begin{theorem}\label{aw18}
+With $d=k-1$, the usual ordered cup product
+\[
+           \cc(X)\otimes_R\cc(Y)\longrightarrow\cc(XY)
+\]
+induces isomorphisms on cohomology in degrees less than $d$
+and an injection in degree $d$. Here the source is the ordinary
+total tensor complex.
+\end{theorem}
+\begin{proof}
+Use the Alexander--Whitney formula \cite[\S3.2]{prodAW}.
+In a slot $i_0<\cdots<i_{a+b}$ use the value on
+$i_0,\ldots,i_a$ in the first argument and on
+$i_a,\ldots,i_{a+b}$ in the second, including both into the
+larger slot before tensoring. The two terms at the shared
+vertex cancel in the Leibniz rule, giving a natural cochain map.
+
+Fix $Y$ and prove the assertion first for $X=E_a(U)$, with $U$
+any module. At a nonempty $S$ this list has value
+$\bigwedge^a W_S\otimes_R U$, with $W_S$ now over $R$.
+For $a=0$ the diagonal inclusion of $U$ in the vertex slots is
+a homotopy equivalence by Lemma~\ref{unit}.
+After tensoring with $\cc(Y)$ its composite with cup is the
+identity on $U\otimes_R\cc(Y)$.
+
+For $a>0$ contraction with summation gives
+\[
+ 0\longrightarrow E_a(U)\longrightarrow
+ \bigoplus_{|T|=a}P_T(U)\longrightarrow E_{a-1}(U)
+ \longrightarrow0,
+\]
+where $P_T(U)$ has zero members at $T$ and full members elsewhere.
+Indeed the middle slot at $S$ is $\bigwedge^a R^S\otimes_R U$,
+and splitting off a vertex of $S$ splits the sequence there.
+Thus both sides of the cup map give short exact sequences of
+complexes, split in each degree. Cup relates their connecting maps.
+
+On the source side the middle complex contracts. Each $T$ is
+nonempty and proper, so the slots $S\supseteq T$ form a cube
+of identity maps with a free direction. On the target side,
+fix $e\in T$ and split the deletion of $e$ in $Y$. A summand
+with missing labels $J$ contributes exactly on the slots
+$S\supseteq T\cup J$. This cube contracts by removing a free
+index with its incidence sign, unless $T\cup J=I$, when it
+occurs only in degree $d$. Thus the target middle complex has
+no cohomology below $d$.
+
+The connecting maps from degree $i-1$ for $E_{a-1}(U)$ to degree
+$i$ for $E_a(U)$ are therefore isomorphisms on the source side.
+On the target side they are isomorphisms for $i<d$ and injective
+for $i=d$. Naturality proves the claim by induction on $a$.
+
+For general $X$ put $A=\cc(X)$. Use the tuple $\EE(A)$ of \S\ref{equivsec},
+shifting degrees to start at zero. Under \eqref{adjunction} the
+identity of $A$ gives the split surjection $\EE(A)\to X$ of
+Theorem~\ref{equiv}. Thus $X$ is a direct summand. For $S\ne\varnothing$
+and $e\in S$, \eqref{X:normal} gives the value of $\EE(A)$ at $S$
+as $\bigoplus_{e\in T\subseteq S} A^{|T|-1}$. Thus filtering $A$ by degrees $\ge r$
+gives slotwise split sequences with exterior lists as successive
+quotients. Both sides of cup give degreewise split sequences.
+The long exact sequences propagate isomorphism below $d$ and
+injectivity at $d$. Restrict to the summand $X$ by naturality.
+\end{proof}
+
+Top-degree surjectivity really fails. Take two coordinate lines
+with disjoint, nonempty proper supports. Each complex contracts.
+The product has no nonzero member and its last cohomology is the
+whole line. This is the reason for truncating the polynomial at
+precisely this degree.
+
+\section{Which tests determine one cohomology group?}
+
+Keep the same $k$ labels. Let $R$ be a finite commutative ring,
+use finite modules and continue to require split deletions.
+Put $d=k-1$ and $m=d-1$. For each allowed tuple $Z$ measure just
+\[
+                       n_X(Z)=|H^m(\cc(XZ))|.
+\]
+A stalk in degree $d$ is a complex with only its term in degree
+$d$ possibly nonzero.
+
+\begin{theorem}\label{probecomplex18}
+Two tuples have the same numbers $n_X(Z)$ for every $Z$ if and
+only if their complexes become homotopy equivalent after adding
+possibly different stalks in degree $d$.
+Together with the labelled deletions these numbers determine the
+tuple. If only $1\le l<k$ prescribed deletions are retained, the
+least ambient length permitting ambiguity is $2^{l-1}$ over any
+nonzero finite commutative ring.
+\end{theorem}
+
+\begin{proof}
+Put $A=\cc(X)$ and $B=\cc(Y)$. By Theorem~\ref{aw18} we are
+measuring $|H^m(A\otimes_R\cc(Z))|$. A stalk in degree $d$
+cannot contribute and tensoring preserves homotopy equivalences.
+This proves one implication.
+
+For a related argument using unrestricted Hom lengths and triangles,
+see Jensen, Su and Zimmermann \cite[Proposition 4]{prodJSZ}.
+The target interval here stops one degree early.
+
+\smallskip\noindent\emph{Counting kernels.}
+Write $[A,D]$ for maps of complexes modulo homotopy.
+For every complex $D$ on $[-1,m]$ we can read $|[A,D]|$.
+Indeed let $U^\vee=\Hom_{\Z}(U,\mathbb Q/\Z)$ and form the
+complex
+\[
+  L^i=(D^{m-i})^\vee,\qquad
+  d_L^i=(-1)^{m-i}(d_D^{m-i-1})^\vee\qquad(0\le i\le d).
+\]
+Use $Z=\EE(L)$ with the grading above.
+Lemma~\ref{unit} gives
+$\cc(Z)\simeq L$. By exact character duality and tensor--Hom
+adjunction, $H^m(A\otimes_R L)^\vee$ is $H^0\Hom_R^\bullet(A,D)$.
+With the displayed sign convention the complex of abelian group
+maps from $L$ to $\mathbb Q/\Z$ placed in degree $m$ identifies
+with $D$ by evaluation.
+
+The same measurement gives $|[A,D[r]]|$ for every $r\ge0$,
+where $D[r]^i=D^{i+r}$ with the usual sign on the differential.
+Discard terms of $D[r]$ below $-1$ by taking the subcomplex in
+degrees $\ge-1$. Maps from $A$ and their homotopies use only
+these degrees. The remaining terms still lie in $[-1,m]$.
+
+For any map $f:P\to Q$ between complexes in $[0,m]$, its cone
+lies in $[-1,m]$. All orders in the exact sequence
+\[
+ [A,P]\longrightarrow [A,Q]\longrightarrow [A,\operatorname{Cone} f]
+       \longrightarrow [A,P[1]]\longrightarrow [A,Q[1]]\longrightarrow\cdots
+\]
+are therefore known. The terms eventually vanish. Working back
+from the right gives the order of the kernel of $[A,f]$.
+The same holds for $B$.
+
+\smallskip\noindent\emph{Lifting a comparison.}
+Split off contractible summands and stalks in degree $d$ from
+each candidate until neither kind remains. This terminates by
+finite length and leaves all the counts unchanged. Retain $A,B$
+for the remaining complexes. Write $A^-$ for $A$ with the last
+term removed, $p_A:A\to A^-$ for the projection, and $S_A$
+for $A^d$ placed in degree $m$. The last differential gives a
+map $t_A:A^-\to S_A$ with $t_Ap_A$ null-homotopic.
+Use the same notation for $B$. Set $T=A^-\oplus B^-$.
+
+For $C=A,B$ count the classes $y\in[C,A^-]$ such that
+\[
+    t_A y=0,\qquad
+    v y\ne0\quad\text{for each }v\in[A^-,T]
+                         \text{ with }v p_A\ne0.
+\]
+These counts agree by inclusion--exclusion. Each intersection
+of zero conditions is the kernel for a single map from $A^-$
+obtained by stacking $t_A$ and the selected $v$'s, and there
+are only finitely many $v$'s. For $C=A$ the projection $p_A$
+works. Thus there is such a $y$ for $C=B$.
+
+Choose a chain representative of $y$. A null-homotopy of
+$t_A y$ gives $u:B^d\to A^d$ satisfying
+$d_A^m y^m=u d_B^m$. Hence $y$ extends by $u$ to a chain map
+$h:B\to A$. Every map $A\to T$ factors through $p_A$ since
+$T^d=0$. The conditions on $v$ say exactly that precomposition
+with $h$ is injective from $[A,T]$ to $[B,T]$.
+Interchanging the candidates gives $g:A\to B$ with the reverse
+injection.
+
+\smallskip\noindent\emph{Removing the last ambiguity.}
+Precomposition with $hg$ is injective on $[A,T]$. Take the
+stable kernel $J$ of $hg$, a direct summand of $A$ by the
+stable kernel and image decomposition in each degree.
+Every class in $[J,T]$ vanishes. Indeed, extend by zero on
+the stable image and precompose with a high power of $hg$.
+Since $J^-$ is a summand of $T$, the projection $J\to J^-$
+is null-homotopic. Regard this homotopy $s$ as maps
+$J^i\to J^{i-1}$. Then $1_J-d_Js-sd_J$ is a chain endomorphism
+supported in degree $d$ and homotopic to $1_J$. Its stable image
+is a stalk in degree $d$, and its stable kernel contracts since
+a power vanishes there and is homotopic to the identity.
+Both summands are excluded. Thus $J=0$ and $hg$ is invertible.
+The same holds for $gh$, proving the claimed equivalence.
+
+Finally the split counit in the proof of Theorem~\ref{equiv}
+identifies $\EE(\cc(X))$ with $X$ plus coordinate summands
+$P_U$ with $\varnothing\ne U\subsetneq I$, where $U$ is the
+set of missing labels. A stalk in degree $d$ gives $P_I$.
+Consequently the finite length cancellation argument there
+matches all indecomposables of $X,Y$ except possibly coordinates
+with nonempty miss sets. Apply the alternating-sign calculation in Proposition~\ref{X:cancel},
+now with only $c_\varnothing=0$, since $P_I$ is invisible.
+This forces agreement for all $k$ deletions. For $l<k$ it gives
+the same lower bound and example there with $T$ any nonempty subset
+of the untested labels, even the full subset. Thus omitting the top
+degree can cost exactly one more deletion.
+\end{proof}
+
+A tuple with all members zero gives a stalk in degree $d$, so
+without deletions the exception in the theorem is necessary.
+To recover the entire complex we need only look one degree higher
+on a much smaller family of products.
+
+\begin{corollary}\label{fullprobe18}
+Two complexes $\cc(X),\cc(Y)$ are homotopy equivalent if and only
+if the numbers of Theorem~\ref{probecomplex18} agree and so do
+the orders $|H^d(\cc(XZ))|$ for all constant tuples $Z=(U;U,\ldots,U)$.
+\end{corollary}
+\begin{proof}
+Write $Q_X=H^d(\cc(X))=M/\sum_i X_i$.
+The additional orders are
+\[
+      |Q_X\otimes_R U|=|\Hom_R(Q_X,U^\vee)|,
+\]
+by right exactness and character duality. These depend only on
+$Q_X$ and determine it up to isomorphism. Indeed every finite
+module occurs as $U^\vee$. Subtracting, for each proper submodule
+of the target, the number of surjections onto it gives the number
+of surjections onto the whole target by induction. The two
+candidate quotients therefore surject onto one another.
+
+In the proof of Theorem~\ref{probecomplex18} the complexes left
+after removing contractible summands and top stalks were
+isomorphic. Taking $H^d$ and cancelling their common contribution
+in $Q_X\cong Q_Y$ recovers isomorphic removed stalks, by
+finite length cancellation. Restoring them gives the result.
+\end{proof}
+
+\section{Reconstruction from the top degree}
+
+Top cohomology has a different use. It measures the failure of
+the members to span. For a tuple $Z=(N;Z_i)$ put
+\[
+ b_X(Z)=\left|\frac{M\otimes_R N}{\sum_i X_i\otimes_R Z_i}\right|
+       =|H^d(\cc(XZ))|.
+\]
+Here the desired conclusion is an isomorphism of tuples, so the
+information from the coordinate summands is welcome.
+
+\begin{theorem}\label{topprobe18}
+For finite modules over a finite commutative ring, two tuples
+with split deletions are isomorphic if and only if $b_X(Z)=b_Y(Z)$
+for every tuple $Z$ with split deletions on the same labels.
+If both ambient modules have length at most $n$, it suffices to
+use tests of ambient length at most $\binom{2k-1}{k-1}n$.
+\end{theorem}
+
+\begin{proof}
+Let $X^\perp$ have ambient module $M^\vee$ and members the
+annihilators of $X_i$. Annihilator duality preserves split
+deletions and applying it twice recovers the tuple.
+A character of the quotient defining $b_X(Z)$ is precisely a
+tuple map $Z\to X^\perp$. Thus we can count all such maps.
+
+We recall the homomorphism-count argument
+\cite{prodLov,prodPultr}. For finite modules, or finite complexes in a fixed interval,
+the counts of maps into a given target from all sources determine
+the target. Indeed, group maps by their kernels. Subtract the
+number of injections from each quotient by a nonzero subobject to
+obtain the number of injections from the source, by induction.
+Two candidate targets therefore embed in each other. It suffices
+to test the two candidates and their quotients. For complexes
+these are actual chain maps, and the quotients are termwise.
+
+Take first $Z=P_S(U)$ with $S\ne\varnothing$, so the members
+with labels in $S$ are zero and all others are $U$. The map count
+is $|\Hom_R(U,F_{X^\perp}(S))|$, recovering each nonempty slot
+as a module. In the deletion of $e$, the slots $S\ni e$ are sums
+of the coordinate modules with miss sets contained in
+$S\setminus\{e\}$. Starting with $S=\{e\}$ and cancelling
+the contributions of proper subsets gives every coordinate
+module and hence the labelled deletion.
+
+Next take $Z=\EE(D)$ for any complex in $[0,d]$.
+The adjunction \eqref{adjunction} gives
+\[
+       b_X(\EE(D))=\#\{\text{chain maps }D\to\cc(X^\perp)\}.
+\]
+We therefore recover $\cc(X^\perp)$ up to isomorphism.
+The cancellation proposition there recovers $X^\perp$ from the
+complex and the deletions, proving the assertion.
+
+Finally, character duality preserves length. The necessary
+coordinate tests have length at most $n$. In the second family
+we may take $\ell(D^a)\le\binom{k}{a+1}n$, by the quotient
+argument. In the normal form of $\EE(D)$ the ambient module
+uses faces containing one fixed vertex. Its length is at most
+\[
+            n\sum_{a=0}^{k-1}\binom{k-1}{a}\binom{k}{a+1}
+            =n\binom{2k-1}{k-1}.
+\]
+\end{proof}
+
+For arbitrary lists, the expansion
+\eqref{fw:eq:binomial} separates the contributions of the
+different supports. When all proper sublists are coordinate,
+the calculation in this chapter identifies the terms
+which contribute to the cost of repair.

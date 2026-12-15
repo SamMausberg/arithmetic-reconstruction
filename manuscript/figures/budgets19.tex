@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.72cm,y=.41cm]
+\foreach \i in {0,...,7}{
+ \node[below] at (\i,-.55){$\i$};
+ \foreach \j in {0,...,6}{
+   \pgfmathtruncatemacro{\val}{max(0,4-max(0,\i-2)-max(0,\j-1))}
+   \ifnum\val=0 \fill (\i,\j) circle(1.55pt);
+   \else \node[font=\footnotesize] at (\i,\j){$\val$};\fi}}
+\foreach \j in {0,...,6}{\node[left] at (-.6,\j){$\j$};}
+\draw[black!52](-.5,6.45)--(-.5,-.5)--(7.5,-.5);
+\node at (-1,7){$s_2$};
+\node at (7.95,-1){$r_1$};
+\draw[line width=.76pt] (-.5,4.5)--(2.5,4.5)--(2.5,3.5)--(3.5,3.5)--(3.5,2.5)--(4.5,2.5)--(4.5,1.5)--(5.5,1.5)--(5.5,-.5);
+\end{tikzpicture}

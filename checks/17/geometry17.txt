@@ -1,0 +1,7 @@
+All nontrivial splits in dimension 5, 8704 ordered shear pairs, 1044480 permutations tested
+All 840 unordered binary bases in dimension 4, 64 at distance at most one from the standard basis
+Unique nearest subspace to D and D0 for k=1..7, 349504 coordinate subspaces
+Single binary test including copy errors, 100 cases, 102400 coordinate subspaces
+Two simultaneous binary tests, 64 cases, 8388608 coordinate subspaces
+Bit test and independent transmission plane, 64 cases, 33587200 coordinate subspaces
+Public member with path shifts and bit copy errors, 128 cases, 33554432 coordinate subspaces

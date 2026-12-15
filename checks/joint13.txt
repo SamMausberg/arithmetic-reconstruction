@@ -1,0 +1,11 @@
+All 18 nonempty proper downsets on 3 switches over F_2: sharp support.
+All 18 nonempty proper downsets on 3 switches over F_3: sharp support.
+All 18 nonempty proper downsets on 3 switches over F_5: sharp support.
+70 positive cost optima for dimensions up to six.
+32 projective tables through binary rank four: avoidance and full positivity sets agree.
+The triangle has nonmark probabilities 0, 3/8 and 21/32.
+Arity 1: 4 tables, 0 nonaffine, 0 nonaffine without periods.
+Arity 2: 16 tables, 8 nonaffine, 8 nonaffine without periods.
+Arity 3: 256 tables, 240 nonaffine, 184 nonaffine without periods.
+Arity 4: 65536 tables, 65504 nonaffine, 62464 nonaffine without periods.
+Homogeneous calibration and gate truth table verified.

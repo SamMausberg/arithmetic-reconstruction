@@ -1,0 +1,9 @@
+Columns use the order minimum rank, dot product dimension, paid rank.
+n=1, labelled graphs 1, critical [0, 0, 0], attaining the bound [0, 0, 0], alternating triple cases 0
+n=2, labelled graphs 2, critical [1, 1, 1], attaining the bound [1, 1, 1], alternating triple cases 0
+n=3, labelled graphs 8, critical [3, 3, 0], attaining the bound [0, 0, 0], alternating triple cases 0
+n=4, labelled graphs 64, critical [15, 15, 36], attaining the bound [3, 3, 36], alternating triple cases 0
+n=5, labelled graphs 1024, critical [210, 225, 132], attaining the bound [0, 0, 0], alternating triple cases 0
+n=6, labelled graphs 32768, critical [10392, 10357, 10632], attaining the bound [60, 25, 10500], alternating triple cases 10
+All 28 nonsingular four-vertex quotients give critical graphs of order 12.
+Every check passed.

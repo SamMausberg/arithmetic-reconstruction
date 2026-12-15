@@ -1,0 +1,18 @@
+All labelled binary off-diagonal arrays, m = 0,...,n-1
+n  arrays  comparisons  exterior/paid differences  ordinary>paid
+1       1            1                          0              0
+2       2            4                          0              0
+3       8           24                          0              3
+4      64          256                          0             28
+5    1024         5120                          0            625
+P4 + 2K2 over F_2, ordinary 5, paid 4, exterior rank 58/70 at m=4
+Wheel over F_2, ordinary 4, paid 4, exterior rank 18/20 at m=3
+The wheel has a rank-3 completion over F_4.
+C5 + C3 over F_2, paid 4, maximum cut rank 3/4, exterior rank 64/70 at m=4
+C5 + C5 over F_2, paid 6, maximum cut rank 4/5, exterior rank 252/252 at m=5
+One unrestricted array and one Gram array per size over F_1009
+n  m  rows  columns  unrestricted rank  Gram rank
+ 7  3    84       35                 35         34
+ 8  4   140       70                 70         69
+ 9  4   420      126                126        125
+10  4  1050      210                210        209

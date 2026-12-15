@@ -1,0 +1,7 @@
+N.2: 3834 weight lists and 192 sharpness pairs
+P.4: 146 nonidentity nilpotent expansions, d through 35
+Q.3: q = 2 costs for d = 3 to 9: [16, 20, 34, 50, 70, 78, 112]
+Q.3: q = 3 costs for d = 3 to 9: [14, 22, 32, 48, 66, 80, 114]
+Q.3: q = 5 costs for d = 3 to 9: [14, 20, 32, 50, 64, 78, 110]
+Q.4: 1452 anonymous orders with only degree one
+R.3: 13 orders from the stored computations in 04/depths.txt

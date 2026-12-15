@@ -1,0 +1,2 @@
+10713 directed instances, with all edge sets through four vertices for one fixed marking per size
+Signed slot sums exactly match acyclic selections by direct enumeration.

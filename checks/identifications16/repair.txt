@@ -1,0 +1,6 @@
+p = 2 order 256 unit edits rejected over the three cyclic positions 18
+p = 3 order 6561 unit edits rejected over the three cyclic positions 24
+distinguished label, minimum prices over independent basis choices [(5, 4), (6, 28)]
+AND verifier, public bit 0 core bases at the lower price 0
+AND verifier, public bit 1 core bases at the lower price 8
+binary and unary prices, involutions, all omissions on paths of lengths 1 through 64 verified

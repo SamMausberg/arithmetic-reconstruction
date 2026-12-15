@@ -1,0 +1,7 @@
+deleted 1 changed incidence [(4, 5)]
+deleted 2 changed incidence [(4, 5)]
+deleted 3 changed incidence [(4, 5)]
+deleted 4 changed incidence []
+deleted 5 changed incidence []
+deleted 6 changed incidence [(4, 5)]
+deleted 7 changed incidence [(4, 5)]

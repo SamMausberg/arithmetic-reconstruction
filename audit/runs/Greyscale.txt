@@ -1,0 +1,4 @@
+python3 tools/greyscale.py
+Arithmetic-reconstruction.pdf, 1031 pages. No RGB or CMYK page paint. RGB channels agree at 72 dpi with ICC off.
+Finite-witnesses.pdf, 112 pages. No RGB or CMYK page paint. RGB channels agree at 72 dpi with ICC off.
+Novelty-audit.pdf, 14 pages. No RGB or CMYK page paint. RGB channels agree at 72 dpi with ICC off.

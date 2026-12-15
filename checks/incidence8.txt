@@ -1,0 +1,8 @@
+p=2 N=1 contacts=[2, 2]
+p=2 N=2 contacts=[8, 4, 4]
+p=2 N=3 contacts=[32, 16, 8, 8]
+p=2 N=4 contacts=[128, 64, 32, 16, 16]
+p=3 N=2 contacts=[54, 18, 9]
+p=3 N=3 contacts=[486, 162, 54, 27]
+p=5 N=2 contacts=[500, 100, 25]
+arithmetic pairs and Smith lists=1775, auxiliary pair tests=7245

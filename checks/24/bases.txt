@@ -1,0 +1,9 @@
+Pair closure: 256 relations x 216 one-step plans, 1728 adaptive two-step plans.
+Exterior storage: full rank and 133 reader bases over F2.
+Extremal laws at r=2 on four bits over F2: 35
+Extremal laws at r=2 on four bits over F3: 25
+Extremal laws at r=2 on four bits over F5: 25
+No-success bound in dimension three: 4660 families, 56 sharp.
+Rectangle span over F2, F3, F5, F7: fails at three colours, full at 4,5,6.
+Quadratic interval loss: tested all block counts through length five.
+SX: pair intersections, full span, edge and reader witnesses on 24 examples for q=2,3,5, d=4..7 and both parities.

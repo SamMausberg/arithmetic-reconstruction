@@ -1,0 +1,6 @@
+8 labelled graphs on 3 vertices passed the incidence enlargement check
+64 labelled graphs on 4 vertices passed the incidence enlargement check
+d = 1 four graphs over each of F_2, F_3, F_5 passed
+d = 2 four graphs over each of F_2, F_3, F_5 passed
+d = 3 four graphs over each of F_2, F_3, F_5 passed
+All binary dependency supports checked on K_3,3 and the cube graph at orders 1,2,3.

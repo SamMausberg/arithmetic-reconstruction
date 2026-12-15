@@ -1,0 +1,4 @@
+All 14400 Gram entries agree with the paper by polarization.
+Largest absolute error after subtracting the scaled identity: 1248754549451
+Certified lower bound 1/9.
+All 120 rational pivots positive. Determinant agrees with integer elimination.

@@ -1,0 +1,4 @@
+16656 ordered Boolean endpoint problems, exact optimizer sets
+625 integer profiles, 247 envelopes, 61009 directed errors
+2824 scaled rows, 492 admissible unscaled rows
+64 marked witness bijections, including empty fibres

@@ -1,0 +1,13 @@
+q=2, D=2, normalized profiles=4, nodes=4, observed=[], returned=2
+q=2, D=3, normalized profiles=16, nodes=6, observed=[], returned=2
+q=2, D=4, normalized profiles=64, nodes=8, observed=[], returned=2
+q=2, D=5, normalized profiles=256, nodes=13, observed=[3], returned=2
+q=2, D=6, normalized profiles=1,024, nodes=16, observed=[3], returned=2
+q=3, D=2, normalized profiles=81, nodes=4, observed=[], returned=2
+q=3, D=3, normalized profiles=2,187, nodes=7, observed=[2], returned=3
+q=3, D=4, normalized profiles=59,049, nodes=9, observed=[2], returned=3
+q=3, D=5, normalized profiles=1,594,323, nodes=13, observed=[2, 4], returned=3
+q=4, D=2, normalized profiles=4,096, nodes=4, observed=[], returned=2
+q=4, D=3, normalized profiles=1,048,576, nodes=8, observed=[2], returned=3
+q=4, D=4, normalized profiles=268,435,456, nodes=12, observed=[2, 3], returned=4
+q=4, D=5, normalized profiles=68,719,476,736, nodes=15, observed=[2, 3], returned=4

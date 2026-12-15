@@ -1,0 +1,6 @@
+Dimension 4 verified. Both the integer and parity identities hold.
+Verified 68 split and 70 cyclic terms
+Verified both integer identities and the characteristic-two rectangle
+Dimension 6 verified. 1,280 terms, 76 parity terms, 2,428 jobs, 4 survivors.
+Dimension 7 verified. Three marked forms give both dimension 5 identities.
+Both five-letter relations and all cycle decompositions verified.

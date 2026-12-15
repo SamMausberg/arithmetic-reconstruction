@@ -1,0 +1,1488 @@
+\input{notation}
+\section{Likelihood estimates for noisy tests}\label{sec:tests13}
+
+A test can cost one bit and tell us nothing about the object of interest. We first separate these two quantities. Then we ask whether introducing a fixed error probability makes estimation easy.
+
+\subsection{Eliminating independent linear noise}
+
+Take independent uniform binary vectors $X,Z$. Let $f(X)$ be a vector of polynomials of degree at most two. The observed vector has the form
+\[
+                            Y=Df(X)+CZ .
+\]
+All matrices here are binary. We may observe arbitrary linear combinations $LY$ of the bits. Put
+\[
+      c=\rk LC,\qquad r=\rk[LC\ \ LD]-c,
+      \qquad \pi:\operatorname{im}[LC\ \ LD]\longrightarrow
+                  \operatorname{im}[LC\ \ LD]/\operatorname{im}LC .
+\]
+An observation $y$ outside the domain of $\pi$ is impossible.
+For each fixed $X$ the noise is uniform on $\operatorname{im}LC$.
+Thus $c$ counts bits to specify a point \emph{within} its coset, while
+$r$ bounds the number of bits needed to specify the coset itself. Write $g=\pi LDf$, and use binary entropy $H$ in bits, that is, $H(W)=-\sum_w p_w\log_2 p_w$ with zero terms omitted.
+
+\begin{proposition}\label{maskcost13}
+For every remaining $y$,
+\[
+ \Pr(LY=y)=2^{-c}\Pr(g(X)=\pi y),\quad
+ H(LY)=c+H(g(X)),\quad I(X;LY)=H(g(X)).
+\]
+The first quantity is computable exactly in $2^d$ times a
+polynomial in the input length, where $d\le r$ is the dimension
+of the affine span of $g(X)$. Moreover $I(X;LY)\le d$, with equality
+exactly when every nonconstant parity on this span is fair. Each parity of the readings has an exactly computable bias in polynomial time.
+\end{proposition}
+\begin{proof}
+Conditional on $X$, the observed word is uniform on a coset of $\operatorname{im}LC$. Its label is $g(X)$. Summing the masses on each coset proves the formulas, with mutual information defined by $I(X;LY)=H(LY)-H(LY\mid X)$.
+
+The affine span is $g(0)$ plus the span of the nonconstant
+coefficient vectors in the multilinear expansion of $g$. Indeed
+a linear functional annihilates those vectors exactly when it is
+constant on the image. Entropy is maximal precisely for the uniform
+law on this span, equivalently when all nonconstant parities are fair.
+Reject outside and choose affine coordinates on the span. The indicator of $g(X)=\pi y$ is
+\[
+          2^{-d}\sum_{a\in\F_2^d}(-1)^{a\cdot(g(X)+\pi y)} .
+\]
+Each exponent is quadratic. To sum over a pair of variables $u,v$ with a cross term, write the polynomial as $uv+uA+vB+C$ with $A,B$ affine and $C$ quadratic in the other variables. Summing the signs over $u,v$ gives $2(-1)^{AB+C}$. Repeat until the exponent is affine, when the sum is zero or a signed power of two. The same computation treats any single parity.
+\end{proof}
+
+Thus if an extra row increases $c$, it is fair even given $X$ and the earlier answers. If $c$ stays fixed, subtracting a combination of earlier rows eliminates its $Z$ term and leaves one quadratic condition. The new condition can be redundant. For example $(X_1,X_1,X_1X_2)$ has affine dimension two and entropy $3/2$.
+
+\subsection{A sharp error for estimating the likelihood}
+
+Let $Y$ now be $M$ quadratic bits on independent fair input bits. We test whether they vanish. Suppose each reported answer is independently reversed with probability $1/3$. Writing $K$ for the number of ones in $Y$, the probability of hearing only zeros is
+\[
+                (2/3)^M\mathbb E\,2^{-K}.
+\]
+After removing the known factor, the cost per reading is
+\[
+                         J=-M^{-1}\log_2\mathbb E\,2^{-K}.
+\]
+If each bit is fair then $0\le J\le1/2$ by convexity. The constant $1/4$ therefore always estimates $J$ to within $1/4$.
+
+\begin{theorem}\label{noisecost13}
+Fix $0<\rho<1/4$. A deterministic polynomial-time algorithm estimating $J$ to additive error $\rho$ exists if and only if $\mathrm P=\mathrm{NP}$. For some $\kappa>0$ depending only on $\rho$, this holds even if every set of at most
+\[
+               k_M=\max\{1,\lfloor\kappa\sqrt M\rfloor,\lfloor\sqrt M/\log_2(M+2)\rfloor\}
+\]
+readings consists of independent fair bits. Their full joint law has a polynomial-time sampler. Each parity probability can be evaluated exactly in polynomial time.
+\end{theorem}
+
+Goldreich's amplification for systems of quadratic equations \cite[Exercise~10.6]{gold13} takes small-bias linear combinations of the equations. We use the same gap argument. The additional independent variables below serve two purposes. They give the prescribed local laws, and they leave enough probability on any exact solution for it to affect the noisy likelihood.
+
+\begin{proof}
+From a Boolean circuit make $m$ quadratic residuals $f_i(X)$ on $a$ bits by writing one equation for each gate and requiring the output to be one. They vanish simultaneously precisely on accepting computations. Use the odd-power columns of the proof of Theorem~\ref{logicgate13} over a field of size $Q$, now with $R=\lfloor\epsilon\sqrt Q\rfloor$ odd powers for a sufficiently small rational constant $\epsilon>0$. Take $Q=4^j$, $M=Q-1$, and reserve the first $k'=\lfloor\epsilon\sqrt Q/3\rfloor$ powers for random coefficients. Set $\kappa=\epsilon/3$. Use $Q$ large enough that $k_M\le k'<R$, $a\le\sqrt Q$ and the remaining coefficients have space for $m$ bits. All this holds with $Q$ polynomial in $a+m+1$ for fixed $\epsilon$.
+
+Use the residuals as bits of those remaining coefficients in a binary basis, padding with zeros. Denote the polynomial with these coefficients and independent uniform first coefficients by $P$. Output the bits
+\[
+              Y_z=\operatorname{Tr}P(z)\qquad (z\in\F_Q^\times).
+\]
+They have degree at most two in the input bits and the extra random bits. Conditional on any $X$ they are uniform on each set of $k_M$ positions by the Vandermonde argument. If the circuit has no accepting input, every $P$ is nonzero. The trace estimate gives
+\[
+                  J\ \ge\ \min K/M\ \ge\
+                  \frac12-\frac{(2R-2)\sqrt Q+1}{2M}.
+\]
+If it has an accepting input, fixing one such computation and setting the free coefficients to zero gives
+\[
+                 J\le \frac{a+k'\log_2 Q}{M}.
+\]
+This tends to zero. Choose $\epsilon$ small and the minimum $Q$ large so that the gap exceeds $2\rho$. These choices depend only on $\rho$. Comparing with the midpoint decides circuit satisfiability.
+
+Conversely $2^{-K}$ is the conditional probability that a fresh fair string vanishes on all $K$ failed positions. Thus $\mathbb E\,2^{-K}$ is the density of a set with polynomial-time membership. Under $\mathrm P=\mathrm{NP}$ the counting argument in Theorem~\ref{estimateAx13} gives a deterministic polynomial-time multiplicative estimate within any fixed factor greater than one, by increasing its power parameter. Take a factor below $2^{\rho/2}$ and round the logarithm to the remaining tolerance. The claims on sampling and parities follow from the presentation by quadratics and Proposition~\ref{maskcost13}.
+\end{proof}
+
+For randomized estimation with success probability at least $2/3$ and the same fixed tolerance $0<\rho<1/4$, the condition becomes $\mathrm{RP}=\mathrm{NP}$. In one direction the gap gives a bounded-error decision for satisfiability. Recover and verify an assignment as in Theorem~\ref{estimateAx13}. In the other direction use the randomized counting argument of that theorem on the same set of strings.
+
+For example, if the output law were the product of $M$ fair bits, the same calculation would give the single value $\log_2(4/3)$. The promise in the theorem gives exactly this product law on every small set. The rare event in the proof can change the answer for the whole set by a constant per bit.
+
+The chosen error probability only fixes the unit. For a fixed rational crossover probability $p\in(0,1/2)$ put $b=(1-p)/p$ and use $-M^{-1}\log_b\mathbb E\, b^{-K}$. The same bounds work, multiplying the upper bound on accepting instances by $1/\log_2 b$. For the converse write $1/b=u/v$ with positive integers $u<v$. At each failed position allow $u$ of $v$ choices, and at each other position all $v$ choices. Counting accepted strings of choices and dividing by $v^M$ implements the required weight, with unused binary codes rejected.
+
+\subsection{The number of conditions left after elimination}
+
+In the reduction the map from the residual bits to the quotient by the free coefficients is injective. Indeed a nonzero polynomial of the indicated form cannot have all zero traces, by the very same estimate. Thus $r=m$ for $L=1$, meaning the identity matrix. The algorithm of Proposition~\ref{maskcost13} evaluates an exact atom in time exponential only in the number of remaining conditions, even when many more readings are given.
+
+A three-literal formula on $n$ variables with $O(n)$ clauses gives a circuit of size $O(n)$, so the reduction uses $r=O(n)$. This applies to positivity of the all-zero atom before reversals and to the estimate of Theorem~\ref{noisecost13}. For sparsification see \cite{ipz16}. Under the counting bound of \cite[Theorem~1]{cr:ethc}, even sparse formulas of this kind admit a subexponential algorithm. For the related parity search and its faster algorithm on one family, see Section~\ref{loc:frontier14-12}. These reductions establish neither an exponential time bound from below nor a lower bound for unrestricted Boolean circuits.
+
+% statistics13
+\section{Random operations compatible with observations}\label{sec:operationsStat13}
+
+A random operation assigns a law to the output at each tuple
+of inputs. We compare compatibility under all module maps with
+compatibility under quotients alone.
+
+Let $A$ be a finitely generated associative unital algebra over $\F_p$,
+or a finite associative ring with identity of any characteristic.
+Our objects are the finite unital left $A$-modules. For each $V$ and each
+$x=(x_1,\ldots,x_m)\in V^m$, let $K_V(x)$ be a probability law on $V$.
+Given a collection of module maps, put
+\[
+ \delta(K)=\sup_{T:V\to W,\ x\in V^m}
+            \|T_*K_V(x)-K_W(Tx)\|_{\rm TV}.
+\]
+Here $T_*$ means that we apply $T$ to the answer. Total variation is the
+largest difference in probability of an event. Call the rule natural if
+$\delta(K)=0$. The distance between two rules is the supremum of the
+total variations at the same input.
+
+When $A$ is finitely presented over $\F_p$, these are the observers of Theorem~\ref{blockequivalence} with fixed
+generic type, in module direction. Theorem~\ref{naturalring} determined
+the possible operations with a single answer. Requiring that the laws
+agree under every map will recover exactly mixtures of those operations. The argument works for all the rings specified above.
+
+\subsection{Coefficients on finite quotients and independent noise}
+
+Use the finite quotients $R=A/I$ by two-sided ideals of finite index.
+Write $\widehat A$ for their inverse limit. A law on this limit is
+specified by compatible laws on the finite quotients. Indeed there are
+only countably many quotients since a homomorphism to a fixed finite ring
+is determined on finitely many generators. Taking successive intersections
+gives a cofinal decreasing sequence of ideals. On this sequence one may
+subdivide the unit interval successively, giving the subintervals for
+the possible lifts their prescribed lengths.
+
+For a right ideal $J$ of $R$ and a left $R$-module $V$, write $JV$ for
+the additive subgroup of sums of $jv$, with $j\in J$, $v\in V$.
+We do not require $JV$ to be an $R$-submodule.
+
+\begin{theorem}\label{lawsStat13}
+For all module maps the natural rules are in bijection with probability
+laws on $\widehat A^m$. Draw $a$ from the law and return $\sum_i a_i x_i$.
+
+For surjections alone the parameters at each finite quotient $R$ are
+\[
+                (J,\bar a),\qquad J\ \text{a right ideal of }R,
+                    \qquad \bar a\in(R/J)^m .
+\]
+The natural rules are in bijection with compatible laws on these
+parameters. Given the parameter, return a uniform element of
+\[
+                             \sum_i a_i x_i+JV
+\]
+where $a$ represents $\bar a$. A quotient sends the right ideal and the
+coset to their images.
+
+In either case the distance between two natural rules is exactly the total variation of their parameter laws. A rule of defect $\delta$ lies within $\delta$ of a
+natural rule. Conversely a rule within $\eta$ of a natural rule has
+defect at most $2\eta$.
+\end{theorem}
+
+\begin{proof}
+With all maps, evaluate at the standard basis of $R^m$. The answer
+gives the coefficients, since we may send this basis to any inputs.
+For a rule of defect $\delta$ this prescription errs by at most
+$\delta$ at each input over $R$.
+
+For surjections evaluate at the first $m$ basis vectors of $R^{m+n}$
+and write the answer as a row $(a,b)$. Let $J$ be the right ideal
+generated by the tail $b$. Send the first vectors to the inputs in
+$V$ and the others to independent uniform vectors of $V$.
+For \emph{any} fixed answer the image is uniform on
+$\sum a_i x_i+JV$, since $\sum b_j V=JV$. The probability that these
+vectors fail to generate tends to zero, since even seeing every
+element tends to certainty. Conditioning on surjectivity therefore
+costs $o(1)$ in total variation. Every such map has error at most
+$\delta$. Any limit of the parameter laws thus has the same bound,
+simultaneously for every fixed finite $V$.
+
+In fact for $n\ge2|R|$ the parameter labels exactly the orbits of
+automorphisms fixing the given inputs. On rows these act by
+$(a,b)\mapsto(a+bD,bU)$ for arbitrary $D$ and invertible $U$.
+Keep at most $|R|$ tail entries generating $J$, clear the rest,
+write all elements of $J$ in the vacant positions and use those
+to clear the original entries. Permutations finish the reduction
+and $bD$ supplies any element of $J^m$.
+
+Conversely the displayed rules commute with the required maps,
+since surjections take uniform cosets to uniform cosets.
+On the same free tests the sampled parameter is recovered exactly
+for all maps, and with probability tending to one for surjections.
+Indeed conditional on the parameter, the tail is uniform in $J^n$
+independently of the first entries, uniform in the specified coset.
+It generates $J$ with probability tending to one. This proves both
+uniqueness and equality of distances on each quotient, by contraction
+of total variation in both directions.
+
+Restriction to a further quotient pushes the parameter forward.
+For an approximate rule take the constructions along the cofinal
+sequence and extract a subsequence converging on every quotient.
+The limits are compatible and retain the bound at each input,
+since each finite module factors through some quotient. One quotient
+serves both ends of any map by intersecting annihilators.
+Total variation on the limit is the supremum on finite quotients,
+by approximation by cylinder events. Finally a distance of $\eta$
+costs at most $\eta$ at each end of a comparison.
+\end{proof}
+
+Both constants for all maps are sharp. On vector spaces start with the
+zero rule and at one zero input move mass $\delta$ to a nonzero vector.
+The defect and the distance to natural rules are both $\delta$. For the
+other direction, over $\F_2$ return $x_1$ with probability zero in dimension
+one and with probability $2\eta$ in larger dimensions, returning zero
+otherwise, where $0\le\eta\le1/2$. An inclusion witnesses defect $2\eta$.
+Using probability $\eta$ throughout attains the distance $\eta$.
+
+\subsection{Characterization of shared randomness}
+
+We distinguish a shared random choice on a direct sum from independent choices on its summands. For $k\ge2$ let $\Delta_k$ be the supremum, over $V,x$, of
+the distance between its answer on $k$ copies of this input in $V^{\oplus k}$
+and $k$ independent answers in $V$. The input tuple in the sum consists
+of the $m$ vectors $(x_i,\ldots,x_i)$.
+
+\begin{proposition}\label{collisionStat13}
+For either kind of natural rule in Theorem~\ref{lawsStat13}, let $p_z$
+be the masses of the atoms of its parameter law on the inverse limit.
+Then
+\[
+                  \Delta_k=1-\sum_z p_z^k .
+\]
+This sequence determines the multiplicities of all positive atom masses
+and the remaining diffuse mass.
+
+For an arbitrary rule, with $\delta=\delta(K)$,
+\[
+                   \delta(1-\delta)\le\sqrt{32\Delta_2}.
+\]
+In particular if $\Delta_2=0$ and $\delta<1$, the rule is natural. For all maps it must be deterministic. For surjections it
+can still return uniform noise in a coset, with a single fixed compatible
+parameter.
+\end{proposition}
+\begin{proof}
+On a finite quotient compare one common parameter with $k$ independent
+ones. Writing $p_{R,z}$ for the finite parameter
+masses, the common mass of the two laws on tuples of parameters is
+$\sum_z p_{R,z}^k$, all on the diagonal. Passing to the answers cannot increase
+the distance. The bound is attained in the limit by the free module tests
+in the proof above, which recover each parameter with error tending to
+zero. Along the cofinal sequence, the events that $k$ independent
+parameters agree in the quotient decrease to equality in the limit.
+This gives the formula, including the diffuse case. The $k$th root of
+$\sum_z p_z^k$ tends to the largest mass, if any. Dividing the sum by
+its $k$th power and taking the limit gives the multiplicity. Subtract
+these terms and repeat. Only finitely many masses exceed any positive
+threshold.
+
+Take a comparison and an event with probability gap $d>0$.
+On $k=2^a$ copies, each answer law is within $(k-1)\Delta_2$ of
+the product law by successive doubling and the triangle inequality.
+Under the products the frequency of the event is on the wrong
+side of the midpoint with probability at most $1/(kd^2)$ by
+the variance bound. Thus
+\[
+ \delta\ge 1-2/(kd^2)-2(k-1)\Delta_2.
+\]
+For $\delta<1$ take the least dyadic $k\ge4/((1-\delta)d^2)$
+and let $d$ approach $\delta$. Once naturality holds, $\Delta_2=0$ forces
+a single atom of mass one.
+\end{proof}
+
+Now draw a tuple of deterministic natural operations jointly, one per symbol. Reuse each operation throughout an equation. For any equation between expressions in these symbols,
+\[
+ \sup_{V,x}\Pr(\text{the equation fails at }x\text{ in }V)
+        =\Pr(\text{the sampled equation fails somewhere}).
+\]
+Here we use all maps. Every sampled expression acts componentwise, so
+the union of any finite list of failure events is itself the failure
+event of a single test on a direct sum. There are only countably many
+tests up to isomorphism. In particular, a positive uniform lower bound
+on the probability of success of one equation guarantees a positive
+mass of operations satisfying it identically. The same argument works
+for a fixed finite conjunction when it is tested as a whole.
+
+\subsection{Zero-frequency coefficients}
+
+Over a finite quotient $R$, even with surjections only, all zero
+probabilities determine exactly the law of the parameter modulo
+\emph{left multiplication by units}. With all maps set $J=0$.
+Indeed on a free test let $v$ be the answer. Passing to each quotient
+by a left submodule $L$ reads $\Pr(Rv\subseteq L)$. Subtraction in
+order of size gives the law of the cyclic submodule $Rv$.
+
+Its generators form a single unit orbit. To see this write $w=rv$,
+$v=tw$. For a common large multiple $k$ of the eventual periods,
+$e=(tr)^k$ and $f=(rt)^k$ are idempotents with $ev=v$.
+Multiplication by $r$ identifies $eR$ with $fR$ since $re=fr$
+and $tr,rt$ are invertible on the respective images.
+Their complements are isomorphic too. Indeed the numbers of maps
+from the two complements into any finite right module agree by
+cancelling the common factor in the counts from $R$. Subtraction
+over proper image submodules gives equality for surjections.
+Extend by such an isomorphism to an automorphism of $R_R$,
+necessarily left multiplication by a unit taking $v$ to $w$.
+
+Parameter recovery on free tests respects this action, so the orbit
+law follows by taking long tails. Even finite $n\ge |R|$ suffices.
+The observed tail ideal lies in the sampled one, and labels of equal
+ideal size must coincide up to units. The transition on orbits is
+triangular with positive diagonal. Conversely units preserve zero.
+With all maps this recovers just the law of $Ra\subseteq R^m$,
+since every zero test is a kernel condition.
+
+Even over a field different nonzero multiples of one vector can thus
+give identical reports. One more input with coefficient fixed to one
+removes the ambiguity. For each $b\in R^m$ ask how often
+$\sum_i a_i e_i-b=0$ in $R^m$. This reads the mass at $b$.
+With surjections use the extra input to read each point mass on the
+long free test. Triangular recovery then gives the full parameter law.
+
+There is a canonical choice of probabilities if adding any fixed
+coefficient tuple is to preserve the law. Translations force equal
+masses on each finite quotient, and those uniform laws are compatible
+since each fibre has the same size. Thus symmetry alone supplies the
+law. For a general set of admissible coefficients uniform measures
+commute with a projection onto its image exactly when the nonempty
+fibres have equal size. For example the three solutions of $xy=0$
+over $\F_2$ project to the two possible $x$ with multiplicities two
+and one.
+
+For a uniform coefficient tuple, evaluation at $x$ is uniform on
+$\sum_i A x_i$. Thus a single zero frequency reads the size of the
+generated submodule. Consider a finite commutative chain ring $R$ with uniformizer
+$\pi$ and residue field of size $q$. For a submodule $Y$ generated by
+the inputs let $P_j$ be the zero frequency after multiplying them by
+$\pi^j$. Then
+\[
+ P_j=|\pi^jY|^{-1},\qquad
+ \log_q(P_{j+1}/P_j)=\#\{\text{cyclic summands of }Y
+                                   \text{ of length greater than }j\}.
+\]
+Indeed each surviving summand loses exactly one residue field factor.
+Taking the columns of a matrix gives its image lengths and hence, with
+the precision and matrix sizes known, its entire truncated Smith list.
+
+For the coordinate forms of Theorem~\ref{obsrecovery}, $-\log_q P_0$
+is the height of the observation. On a cover the ratio of the two
+frequencies also recovers $q$.
+
+A law positive on every nonempty open set also detects necessity of
+equations. Their failure sets are open, since a single finite module
+witnesses failure and uses only a finite quotient. Thus probability one
+under even one such law implies validity everywhere. For general events,
+probability one under a family of laws implies necessity exactly when
+each nonempty admissible failure set has positive mass for at least one
+law in the family. For example, under the translation-invariant law on
+an infinite $\widehat A$, the event $a\ne0$ has probability one. Indeed
+the quotient sizes are unbounded, so the probability of $a=0$ is zero.
+The zero coefficient remains possible.
+
+\section{Precision of the probability data}\label{sec:walshStat13}
+
+Take $A=\F_2$. Each coefficient is a bit. With the extra input of
+coefficient one, a report of zero in a vector space asks whether the
+unknown coefficient vector belongs to an affine subspace. Every such
+test occurs, by writing down its equations. We first bound the loss of
+precision in this procedure. The equality cases will include functions
+of widely different computational difficulty.
+
+For a signed mass $d$ on $X=\F_2^m$, write $d(S)=\sum_{x\in S}d(x)$,
+$\|d\|_1=\sum_x|d(x)|$, and put
+\[
+ D_j(d)=\max\{|d(S)|: S\subseteq X\ \text{affine},
+                            \ \operatorname{codim} S\le j\}.
+\]
+Use the unnormalized transform
+$F(a)=\sum_x d(x)(-1)^{a\cdot x}$. A Boolean function $g$ on
+$\F_2^{2r}$ is called bent if every transform coefficient of
+$(-1)^g$ has absolute value $2^r$.
+
+\begin{theorem}\label{sharpStat13}
+For $m\ge1$ and every signed mass on $\F_2^m$,
+\[
+                      \|d\|_1\le 2^{(m+1)/2}D_2(d).
+\]
+Equality for nonzero $d$ holds precisely when $m=2r+1$ and, in suitable
+linear coordinates $(x,z)\in\F_2^{2r}\times\F_2$,
+\[
+                 d(x,z)=c\,(-1)^{z+g(x)}
+\]
+for a nonzero constant $c$ and a bent function $g$. In every equality
+case $D_1(d)=D_m(d)$.
+\end{theorem}
+
+For two laws this bounds their total variation by $2^{(m-1)/2}$ times
+the largest difference of zero probabilities on spaces of dimension at
+most two, with the extra input of fixed coefficient one. The estimate for signed masses has another interpretation.
+For a Boolean function $f$ and a probability law $\mu$, Besselman,
+G\"o\"os, Guo, Maystre and Yuan \cite[Definition~7 and Lemma~9]{parityStat13}
+use $-\log_2 D_m((-1)^f\mu)$ as parity discrepancy and compare $D_m$
+with the largest absolute Walsh coefficient within a factor two. The
+theorem gives the upper bound $(m+1)/2$ on their logarithmic quantity.
+Equality requires the uniform law and exactly the functions just
+described, up to complement. There is no balance assumption on $\mu$.
+
+\begin{proof}
+Write $N=2^m$. If $D_2=0$, the masses of both halves of every linear
+test vanish, so $F=0$ and $d=0$. Otherwise scale to $D_2=1/2$.
+Change the overall sign so $t=F(0)\ge0$, and translate the input so
+a coefficient of largest modulus has value $F(a)=M\ge0$.
+Then $t\le1/2$. If $M\le1/2$, Cauchy's inequality and Parseval give
+$\|d\|_1^2\le N\sum_x d(x)^2=\sum_b F(b)^2\le N/4$.
+We may suppose $M>1/2$, so $a\ne0$ and $t+M\le1$ by the test
+$a\cdot x=0$.
+
+Fix $b$ and set
+\[
+             u=|F(b)+F(a+b)|,\qquad v=|F(b)-F(a+b)|.
+\]
+The four joint answers to $a\cdot x,b\cdot x$ have masses
+\[
+ \frac{t+M\pm(F(b)+F(a+b))}{4},\qquad
+ \frac{t-M\pm(F(b)-F(a+b))}{4}.
+\]
+Their absolute values are at most $1/2$, even for dependent tests.
+Thus $u\le 2-M-t$, $v\le2-M+t$. Also
+$u+v=2\max\{|F(b)|,|F(a+b)|\}\le2M$.
+Eliminating $M$ gives
+\[
+        3u+v\le4-2t,\qquad u+3v\le4+2t,\qquad u+v\le2-2t .
+\]
+
+We claim that
+\begin{equation}\label{pairStat13}
+                     \frac{u^2}{1-t}+\frac{v^2}{1+t}\le 2.
+\end{equation}
+The left side is convex in $(u,v,t)$ by Cauchy's inequality.
+Intersect the three half-spaces with $u,v\ge0$ and $0\le t\le1/2$.
+Solving the boundary equalities gives the following vertices.
+\[
+\begin{array}{c|l}
+ t &(u,v)\\ \hline
+ 0 &(0,0),\ (4/3,0),\ (1,1),\ (0,4/3)\\
+ 1/4 &(0,3/2)\\
+ 1/2 &(0,0),\ (1,0),\ (0,1)
+\end{array}
+\]
+Substitution proves the claim. Only $(1,1,0)$ and $(1,0,1/2)$ give
+equality. The first summand is strictly convex along their joining
+segment. Since $t<1/2$, equality forces $t=0$ and $u=v=1$.
+
+Put $\chi(x)=(-1)^{a\cdot x}$. Cauchy's inequality with the positive
+weights $1-t\chi(x)$ gives
+\[
+ \|d\|_1^2\le N\sum_x\frac{d(x)^2}{1-t\chi(x)}
+      =\frac N4\,\mathbb E_b
+       \left(\frac{u^2}{1-t}+\frac{v^2}{1+t}\right)
+      \le\frac N2.
+\]
+The middle equality is Parseval applied separately to
+$d(1+\chi)$ and $d(1-\chi)$, with $b$ uniform. This proves the bound.
+
+For equality $t=0$, $|d|$ is constant, and for every $b$ exactly one
+of $F(b),F(b+a)$ is nonzero, with value $\pm1$. Let $B$ be the support
+of $F$. It contains no $b,c,b+c$. Otherwise, in the four answers to
+$b\cdot x,c\cdot x$ one can choose signs making all three nonconstant
+terms agree, giving absolute mass $3/4$. Since the complement of $B$
+is $a+B$, the sum of any two elements of that complement remains in it.
+It is a hyperplane. In dual coordinates $B$ therefore consists of all
+frequencies with last bit one. By inversion $d(x,1)=-d(x,0)$.
+Its constant absolute value now gives the sign formula, and the Walsh
+coefficients of $(-1)^g$ have modulus $2^{(m-1)/2}$. These are integers,
+so $m$ is odd. Undoing the translation only translates $g$ and possibly
+changes the overall sign.
+
+Conversely, with $|c|=2^{-r-1}$ the proposed signs have transform of
+modulus one on that coset and zero elsewhere. The mass of an affine
+set is a signed average of transform coefficients over its annihilator,
+by expanding the indicator of its defining equations. At most half of
+this linear space has last bit one. Hence $D_m\le1/2$, and a single
+frequency of modulus one gives $D_1=1/2$.
+\end{proof}
+
+\subsection{Repeated observations of a sample}
+
+For any Boolean function $h$ on $r$ bits, let
+\[
+              f_h(x,y,z)=z+x\cdot y+h(x),
+       \qquad x,y\in\F_2^r,\quad z\in\F_2.
+\]
+The function $x\cdot y+h(x)$ is the identity-permutation case of the
+Maiorana--McFarland construction \cite[Lemma~4]{mmStat13}.
+Indeed summing first over $y$ gives
+\begin{equation}\label{dualStat13}
+ \sum_{x,y}(-1)^{x\cdot y+h(x)+a\cdot x+b\cdot y}
+                      =2^r(-1)^{h(b)+a\cdot b}.
+\end{equation}
+Thus $f_h$ gives equality in Theorem~\ref{sharpStat13} for every $h$.
+
+Choose a hidden bit $B$. For a sample take $x,y$ uniform and independent,
+and set $z=B+x\cdot y+h(x)$. We may use $(x,y,z)$ as the coefficients
+of a random operation. The two laws have disjoint supports. Any one
+zero probability differs by at most $2^{-r}$, even for vector answers.
+
+\begin{theorem}\label{costStat13}
+Suppose first that all questions refer to the same sample. Each question
+reads any parity of its bits. Allow randomization and charge only the
+number $d$ of questions. For every $h$ the optimal worst-case probability
+of computing $f_h$ on an arbitrary input is $1/2$ at $d=0$ and
+\[
+              \frac{1+\min(1,2^{d-1-r})}{2}
+                       \qquad(d\ge1).
+\]
+The same optimum holds for recovering $B$ from the sample, in the worse
+of the two cases $B=0,1$. With questions fixed in advance, perfect
+recovery requires $2r+1$ independent parities. For $1\le d\le 2r+1$
+the worst-case optimum on arbitrary inputs with questions fixed in
+advance is $(1+b_d(h))/2$, where
+\[
+       2^{\lfloor(d-1)/2\rfloor-r}\le b_d(h)\le 2^{(d-1)/2-r}.
+\]
+In particular every $h$ gives the same answer at odd depths. At all depths every quadratic $h$ attains the lower endpoint.
+
+Suppose instead that each question uses a fresh independent sample
+with the same hidden bit. One question reports whether a list of at
+most $s\ge1$ affine equations holds, giving one bit in total. Even with
+adaptive choices, the number of questions required for success at
+least $2/3$ for each $B$ is
+\[
+                         \Theta\bigl(2^{\max(r,\,2r-s)}\bigr).
+\]
+This estimate holds for every $h$.
+\end{theorem}
+\begin{proof}
+Take $B$ uniform, so the input is uniform. For any fixed random coins,
+a depth $d$ tree has at most $2^d$ leaves, each an affine set.
+Its correlation with $(-1)^{f_h}$ is at most $2^d2^{-r-1}$ by the
+equality case above, and at most one. At depth zero it is zero.
+
+For $1\le d\le r+1$ read $d-1$ bits of $x$ and guess the remaining bits
+uniformly, giving $x'$. For independent uniform $b$ ask the one parity
+\[
+                           z+x'\cdot y+b\cdot x .
+\]
+Add $b\cdot x'+h(x')$ to the answer. A correct guess gives the right
+bit. A wrong guess gives a fair bit, since $b\cdot(x+x')$ is uniform.
+This attains the bound on every input. Evaluating $h$ is free here.
+
+Fixed questions use only the image of a linear map. Exact recovery
+would make $f_h$ invariant under translation by its kernel. But the
+Fourier support of $(-1)^{f_h}$ spans the whole space, so no nonzero
+translation preserves the function. A randomized exact procedure also
+gives a deterministic one since the domain is finite.
+
+Write $\bar b_d(h)$ for the optimum fixed-question bias on uniform
+input. This is also the optimum for the worse hidden bit. A random
+flip of $z$, undone on the output, equalizes the two successes.
+
+For the linear sketch model see \cite[\S1]{sketch15}. Here is one formula for both optimizations. Write $N=2^r$ and take
+any probability $\mu$ on the $x$-space. For each affine $(d-1)$-flat
+$W$ of pairs $(a,b)$ put
+\[
+ s_W(a,b)=\mu(b)(-1)^{a\cdot b+h(b)},\quad
+ F_d(\mu)=\max_W |W|^{-1}\sum_\xi|\widehat s_W(\xi)|.
+\]
+Use affine coordinates on $W$ and the unnormalized Walsh transform.
+Then
+\begin{equation}\label{price15}
+ b_d(h)=\min_\mu F_d(\mu),\qquad \bar b_d(h)=F_d(\text{uniform}).
+\end{equation}
+Indeed finite minimax lets us minimize the best correlation over
+input laws (see the separation argument in Theorem~\ref{mixRand13}).
+We may average any law over the affine substitutions
+$(y,z)\mapsto(y+c,z+x\cdot c+t)$ since they preserve the questions
+up to known constants and change the answer by $t$. Convexity can
+only decrease the optimum. This leaves $x\sim\mu$ and independent
+uniform $y,z$.
+
+The signed input measure obtained by multiplying by $(-1)^{f_h}$
+has transform supported at last bit one, with values $s(a,b)$ there
+by summation over $y,z$. Take $d$ independent questions, extending
+any shorter list. On the answer space the transform is the restriction
+to their span. Its slice at last bit one is empty or an arbitrary
+$W$ as above. Inversion gives two opposite signed masses
+$\pm2^{-d}\widehat s_W(\xi)$ for each $\xi$, using one question
+in the slice as origin. Adding absolute masses is optimal. This proves
+\eqref{price15} even when answer strings are not equiprobable.
+
+At uniform $\mu$, Parseval and Cauchy's inequality give
+$\sqrt{|W|}/N$. For quadratic $h$ (degree at most two), the sign on
+$W$ is quadratic of some polar rank $2j$. Elimination gives $j$
+disjoint products of two bits plus an affine form. Each product doubles
+the normalized transform norm, so the bias is $2^j/N$, proving the
+sharper upper bound. Equivalently for $h=0$, on cosets of the unread
+space $U$ in $(x,y)$ of dimension $l$, with radical dimension $e$
+for the polar form of $x\cdot y$, the squared conditional bias is
+$2^{e-l}$ on a fraction $2^{-e}$ and zero elsewhere. The radical
+linear term must vanish, which occurs with that frequency by
+nondegeneracy of the ambient form. The mean absolute bias is
+$2^{-(l+e)/2}$.
+
+For the lower bound read $k=\lfloor(d-1)/2\rfloor$ corresponding
+coordinates of $x,y$. Write $x=(a,X)$ and $y=(b,Y)$ with unread tails
+$X,Y$. For independent uniform vectors $u,v$ of their length, ask
+the extra parity $z+u\cdot Y+v\cdot X$. Add
+$u\cdot v+a\cdot b+h(a,u)$ to the answer. The error bit is
+\[
+                (X+u)\cdot(Y+v)+h(a,X)+h(a,u).
+\]
+Averaging its sign over $v$ leaves only the case $u=X$, giving bias
+$2^{k-r}$ on every input.
+
+Finally consider fresh samples. Any event specified by $j\le s$
+independent equations has probabilities $p,q$ under the two alternatives
+with $(p+q)/2=2^{-j}$ and $|p-q|\le2^{-r}$. Constant questions can
+be discarded. The squared distance of the square roots of the two
+Bernoulli laws is
+\[
+     (\sqrt p-\sqrt q)^2+(\sqrt{1-p}-\sqrt{1-q})^2
+                         \le \min(2^{1-r},2^{s-2r}).
+\]
+Use $(\sqrt a-\sqrt b)^2\le |a-b|$ for the first estimate and
+$(a-b)^2/(a+b)$ for the second. These distances add as an upper bound
+along a tree. Indeed at each extension the sum of products of square
+roots of corresponding transcript probabilities falls by at most half
+the displayed bound. Total variation is at most the square root of
+the squared distance by Cauchy's inequality. Success $2/3$ requires
+total variation at least $1/3$, proving the lower estimate.
+
+For the upper bound impose $x_1=\cdots=x_k=0$ and $z=h(0)$ with
+$k=\min(r,s-1)$. The two probabilities are
+$2^{-k-1}\pm2^{-r-1}$ since averaging over $y$ cancels every nonzero
+$x$. Compare the empirical frequency with their midpoint. The variance
+of one answer is at most $2^{-k}$. Thus $O(2^{2r-k})$ repetitions
+suffice by Chebyshev's inequality.
+\end{proof}
+
+\subsection{Extremal nonquadratic functions}
+
+\begin{theorem}\label{fourStat13}
+For $r\ge3$ the first depth at which the fixed questions distinguish
+degrees is four. In the multilinear representation over $\F_2$,
+\[
+  N\bar b_4(h)=
+    \begin{cases}2&\deg h\le2,\\ 5/2&\deg h\ge3.\end{cases}
+\]
+For $\deg h\le3$ we have $b_d(h)=\bar b_d(h)$ at every depth.
+For $r\ge4$ and every nonquadratic $h$,
+\begin{equation}\label{onepoint15}
+             \frac9{4(N-1)}\le b_4(h)\le\frac5{2N}.
+\end{equation}
+Equality on the left holds exactly when changing one value of $h$
+makes it quadratic. The unique minimizing law on $x$ in \eqref{price15} is then uniform
+off that point. At every even depth $d=2k+2$ with $1\le k\le r-2$, each bias
+exceeds $2^k/N$ exactly when $h$ is nonquadratic. In this case
+$N\bar b_d(h)\ge 2^k+1/2$. Given the depth in this range
+and a circuit for $h$, either strict comparison is $\mathrm{NP}$-complete,
+already at depth four.
+\end{theorem}
+
+\begin{proof}
+Call a three-flat $B$ odd if $\sum_B h=1$ in $\F_2$. This is rejection by the quadratic flat test \cite[Definition~6]{rm15}. We optimize the sampling law on points, whereas that test samples flats. Put $M_B=\max_B\mu$,
+$m_B=\min_B\mu$ and write $p_1,p_2$ for the two largest point masses.
+The inner maximum in \eqref{price15} is
+\begin{equation}\label{octet15}
+ F_4(\mu)=\max\left\{p_1+p_2,\ \max_B
+       \frac{\mu(B)+2M_B-2[\text{$B$ even}]m_B}{4}\right\}.
+\end{equation}
+
+A single projection works at every even depth $d=2k+2$. Put
+$J=\min(k,r-k-1)$. The maximum in \eqref{price15} can be taken as follows.
+Choose
+\[
+ 0\le j\le J,\quad \dim B=k+j+1,\quad
+ B=\coprod_{i=1}^{2^{k-j}}B_i,\quad \dim B_i=2j+1,
+\]
+where $B$ is affine and the $B_i$ are parallel. Choose any quadratic
+$q$ on $B$ and sum the normalized transform norms of
+$\mu(-1)^{h+q}$ on the $B_i$.
+
+Indeed write $W=\{(a(b)+v,b):b\in B,\ v\in L\}$ with $a$ affine
+and $m=\dim L$. The extra exponent $a(b)\cdot b$ gives any quadratic
+on $B$ up to a constant, since linear coordinates of $b$ multiply
+arbitrary affine functions. Transforming first in $v$ puts each $b$
+in the slice indexed by $b|_L$ under the dot product. The factor $2^m$
+cancels. Each slice contributes its own normalized transform norm,
+since each frequency on it occurs equally often.
+
+If $m\le k$, choose the $m$ linear forms indexing slices independent
+on the directions of $B$, extending a basis of the old restrictions.
+Refining slices can only increase the sum by the triangle inequality.
+This gives exactly the partitions above with $j=k-m$. If $m>k$ the
+score is at most $\mu(B)$. Enlarge $B$ to dimension $k+1$ and pair
+its points along a new direction. Each pair contributes its larger
+mass, by $(|u+v|+|u-v|)/2=\max(|u|,|v|)$, so $j=0$ suffices here.
+
+At depth four, $j=0$ therefore gives $p_1+p_2$ by placing the two
+heaviest points in different pairs. For $j=1$ we may prescribe any
+signs on the three-flat of the required parity, since only the cubic
+coefficient contributes to the sum modulo two.
+
+Dualize now against eight signs $g$. The squares of $\widehat g$ sum
+to $64$. For even parity its entries are divisible by four, giving
+one modulus eight or four of modulus four. Both give at most $p_1+p_2$.
+For odd parity the entries are two modulo four, giving one modulus six
+and seven of modulus two. Hence $g$ is a character up to overall sign
+with one value flipped. The transform signs in turn are odd, since
+away from the peak they form a signed character whose value at the
+peak must be reversed. Put the peak at a largest mass. Align signs,
+reversing one at a smallest mass if $B$ is even. The penalty is least
+there and gives exactly \eqref{octet15}.
+
+An odd flat exists precisely in degree at least three. Differencing
+in three variables of a highest monomial leaves a nonzero polynomial
+by uniqueness of multilinear expansion (restrict the last bit to zero
+and one). This even gives a coordinate cube with base $b$ and free
+positions $i,j,k$, so $z+b\cdot y,y_i,y_j,y_k$ attain the uniform
+optimum. The uniform formula follows. At depth two, two signs have
+transform moduli two and zero. Depths one and three were settled above.
+In degree at most three the substitution $X=x+a$, $Y=y+M_a x+c$,
+\[
+ Z=z+t+x\cdot y+X\cdot Y+h(x)+h(X)
+\]
+is affine for suitable $M_a$, since $h(x+a)+h(x)$ is quadratic.
+Uniform independent $a,c,t$ therefore randomize every input while
+changing the answer by the known bit $t$. This proves equality of
+the optima in these degrees.
+
+It remains to bound the cost of avoiding the odd flats. Suppose $N\ge16$
+and let $A>0$ count them. Each lies in $R=(N-8)/8$ four-flats.
+Within a four-flat $T$, use affine coordinates and let $S$ be the
+support of $h$ there. The parity on $\lambda=b$ is
+$(1+b)|S|+\lambda(\sum S)$ modulo two. Thus the odd hyperplanes
+are either absent, eight parallel pairs, or all fifteen through a
+centre $z=\sum S$ when $|S|$ is odd.
+
+For each incidence $B\subset T$ with $B$ odd, bound $4F_4$ below by
+$\mu(B)$ plus twice the average mass on $B$, omitting the centre
+from the average when present. For $x\in T$ let $i,o$ count odd
+hyperplanes containing and avoiding $x$ and let $w$ be the total
+coefficient of $\mu(x)$ within $T$. The whole count is
+\[
+\begin{array}{c|rrr|r}
+ T\text{ with odd hyperplanes}&i&o&w&(N-1)w-9(i+Ro)\\\hline
+ \text{eight pairs}&8&8&10&N-10\\
+ \text{centre }x&15&0&15&15(N-10)\\
+ \text{other centre}&7&8&9&0
+\end{array}
+\]
+Sum over $T$ through $x$. Each odd $B$ containing $x$ occurs $R$
+times, each avoiding it once. Hence $\sum_T(i+Ro)=RA$.
+Multiplying by $\mu(x)$ and summing over $x$ gives
+$4RAF_4\ge9RA/(N-1)$.
+
+For equality take a point of positive mass. Some odd $B$ contains
+it by the table. Every $T$ on $B$ has a centre of mass zero, and
+equality in the averaging step makes the other fifteen masses equal,
+since every pair lies with the centre on an odd hyperplane.
+The unique zero on $B$ therefore fixes the centre for all such $T$.
+They cover the space. Now every four-flat with odd hyperplanes has
+this same centre. Oddness propagates between three-flats through
+it by single basis exchanges, since neighbours share a four-flat.
+Thus precisely the three-flats through the centre are odd. Flipping that value makes $h$ quadratic. Conversely the uniform
+law off such a point gives equality by \eqref{octet15}.
+
+For $k\ge2$ the uniform bound follows from the sharper extremal
+statement just after Corollary~\ref{curve15}. Its proof uses only
+the projection formula and the depth-four calculation.
+For any law, $j=0$ collects at least the mass of any $k$-flat by
+pairing it with a translate. Equality with $2^k/N$ would force all
+$k$-flats to have equal mass and hence all hyperplanes by partition.
+Walsh inversion forces the uniform law, already excluded. The
+minimum is attained, proving strictness.
+
+Finally an odd cube is a certificate, and $h(x,u)=C(x)u_1u_2u_3$
+has one precisely when the circuit $C$ is satisfiable. Circuit
+satisfiability captures polynomial-time verification by writing one
+layer per step and leaving certificate bits free.
+\end{proof}
+
+\begin{corollary}\label{curve15}
+At depth $2r$ both biases are $1/2$ for every $h$ and $r\ge1$.
+Suppose $r\ge4$ and changing one value of $h$ makes it quadratic.
+For $d=2k+2$, $1\le k\le r-2$, put $H=2^k$, $J=\min(k,r-k-1)$
+and $c=(1-2^{-J})/2$. Then
+\[
+ \bar b_d=\frac{H+2c}N,\qquad
+ b_d=\begin{cases}
+ (H+c)/(N-1)&k<r-2,\\
+ (H+2/3)/(N+2/3)&k=r-2.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+At depth $2r$ only pairs occur, giving the matching upper bound
+on uniform input. Depth four follows from Theorem~\ref{fourStat13},
+so take $k\ge2$. By translation and a quadratic adjustment take
+$h=[x=0]$. Averaging over $x\mapsto Ax$, $y\mapsto A^{-\mathsf T}y$
+for invertible $A$ leaves mass $\lambda$ at zero and $u$ elsewhere.
+We claim
+\[
+             F_d=Hu+\max\{c(\lambda+u),\ \lambda-u\}.
+\]
+
+Start with constant mass $u>0$ and $h=0$. All slices have the same
+polar rank $2s\le2j$ and together contribute $2^{k-j+s}u$.
+Replacing $u$ at zero by $-\lambda$ changes the score by at most
+$\lambda+u$. Thus $s<j$ gives at most $Hu/2+\lambda+u\le Hu+\lambda-u$.
+
+For $s=j$ the starting score is $Hu$. In the slice containing zero,
+if present, the $2^{2j}$ nonzero transform entries have modulus
+$2^{j+1}u$ and their signs sum to $2^j$ by inversion with origin zero and $q(0)=0$, which costs only a global sign.
+Subtracting $\lambda+u$ from every entry changes the normalized norm by
+\[
+ \max\{(1-2^{-j})(\lambda+u)/2,\ \lambda-2^j u\},
+\]
+using the two ranges on either side of that modulus.
+Take $B$ through zero and $j$ disjoint products on the parallel
+directions. The choices $j=J,0$ now give the claim, also at $u=0$
+by continuity.
+
+At $\lambda=u$ this gives the uniform bias. Under
+$\lambda+(N-1)u=1$ the first branch has slope
+$(c(N-2)-H)/(N-1)$ and the second is increasing.
+The minimum is at $\lambda=0$ for $k<r-2$ and at
+$\lambda=5u/3$ for $k=r-2$.
+\end{proof}
+
+\emph{The extremizers.}
+For $2\le k\le r-2$ the preceding uniform bias is the minimum
+among nonquadratics, attained only by changing one quadratic value.
+At $k=r-2$ the same holds for worst-case bias.
+
+Write $D_a=1+\tau_a$ for differencing by translation over $\F_2$.
+Unless one flip suffices, some $D_aD_bh$ takes each value on at
+least two cosets of $V=\langle a,b\rangle$. Indeed otherwise,
+on the quotient by $\langle a\rangle$, each difference of $f=D_a h$
+is constant plus the indicator of a possibly empty edge
+$E_b=\{x,x+b\}$. Then
+\[
+ E_{b+c}=E_b\triangle(E_c+b)
+\]
+since the discrepancy is constant with support at most six among
+at least eight points. One nonempty edge forces every nonzero
+direction present, since the same edge cannot have two directions.
+Any two meet by the identity, hence all share a vertex (a triangle
+has only three edges). Flipping there makes $f$ affine. Thus every
+$D_a h$ is affine up to one edge. Repeat the argument on the original
+space, since nonzero affine functions have support at least eight.
+One flip makes every difference affine, hence the function quadratic.
+
+Pair the quotient points along the difference of two minority points.
+Since one pair lies wholly in the minority, another lies wholly in
+the majority. Extend the union of these four cosets
+to a $(k+2)$-flat $B$. Use a law on $B$ of total mass one. Put $H=2^k$. Write $u,v$
+for the counts of one and zero cosets in $B$, with masses
+$\alpha,\beta$. For $j=1$ take a uniform third direction $c$
+nonzero modulo $V$. Add a quadratic with $ab$ coefficient one
+and independent fair $ac,bc$ coefficients.
+
+On each resulting three-flat $C$ the score is at least $\mu(C)/4$ in rank two,
+$\mu(C)/8$ if affine, and $\mu(C)/4+\mu(x)/2$ for a character flipped
+at $x$, by dualizing against the signs of the unweighted transform
+(with $\operatorname{sgn}(0)=0$). Mixed pairs give the flip uniformly
+on the zero coset, since the corrected $ab$ difference marks that
+coset and the remaining coefficients locate $x$. Pairs of ones
+become affine with probability $1/4$. Averaging, then allowing
+either $ab$ coefficient, bounds the best $j=1$ score $P$ on $B$ by
+\[
+ 8(H-1)(P-1/4)\ge
+ \max\{u\beta-(u-1)\alpha/4,v\alpha-(v-1)\beta/4\}
+ \ge\frac{15uv+H-1}{4(5H-2)}>\frac{H-1}H.
+\]
+Balance the two terms and use $uv\ge2(H-2)$.
+Thus $P>1/4+1/(8H)$, proving the terminal claim.
+For uniform mass, $4HP$ is a half-integer, so $N\bar b_d\ge4HP\ge H+1$.
+
+Even a polynomial-time estimate $(4/5)\bar b_4<v\le\bar b_4$
+would give $\mathrm P=\mathrm{NP}$ by comparison with $2/N$.
+The weak factor $4/5$ is attained by always returning $2/N$.
+For the worst-case bias the same hardness argument works even at
+the weak factor $8/9$ by \eqref{onepoint15}. These are relative
+errors on exponentially small biases.
+
+\Needspace{7\baselineskip}
+\subsection{The computational cost of adaptive parity queries}
+
+\begin{corollary}\label{hardStat13}
+When only parity queries are charged, all languages $h$ give the same
+optimal adaptive success at every depth after the passage to $f_h$.
+For polynomial-time computation we have
+\[
+       f_h\in\mathrm P\ \Longleftrightarrow\ h\in\mathrm P,\qquad
+       f_h\in\mathrm{NP}\ \Longleftrightarrow\
+                       h\in\mathrm{NP}\cap\mathrm{coNP}.
+\]
+For any $\mathrm{NP}$-complete $h$, the language $f_h$ is complete
+under polynomial-time many-one reductions for deterministic polynomial
+time with one $\mathrm{NP}$ query.
+\end{corollary}
+\begin{proof}
+Use the displayed definition at odd lengths and reject at even lengths.
+Setting $y=0$ and taking $z=0$ or $1$ recovers $h$ and its complement.
+Conversely compute $z+x\cdot y$ to select which certificate to require.
+For the last assertion, one query to $h$ suffices. In the other direction
+compute the query, reduce it to an input $x$ of $h$, and simulate the
+two possible answers. If the two resulting decisions agree, output a
+fixed instance with that decision. Otherwise use $y=0$ and set $z$ to
+the decision on the negative answer.
+\end{proof}
+
+In particular the easy choice $h=0$ and the choice of an
+$\mathrm{NP}$-complete $h$ agree at every depth for adaptive parity queries.
+The query algorithm still evaluates $h$ at its guessed input.
+A deterministic polynomial-time implementation of exact
+recovery for the latter on all inputs would imply $\mathrm P=\mathrm{NP}$.
+
+\begin{proposition}\label{frequencyStat13}
+There is a polynomial-time sampler for a family of natural operations
+over $\F_2$ for which deciding whether one scalar zero probability is
+strictly below $(1+2^{-r})/2$ is $\mathrm{NP}$-complete. The operations
+have $2r+1$ random coefficients. Exact zero probabilities of this form
+also recover the counts of witnesses for arbitrary polynomial-time
+verifiers after padding.
+\end{proposition}
+\begin{proof}
+Let $V(x,w)$ be a polynomial-time verifier with $|x|=|w|=r$.
+One may use a fixed universal verifier. Encode a machine and its input,
+writing the time bound in unary. Allow a padded binary certificate.
+Simulate for the indicated number of steps. Every language
+in $\mathrm{NP}$ reduces to this by fixing the machine and writing its
+polynomial bound. To preserve counts, specify the certificate length
+and require zero padding.
+
+Choose independent uniform $x,y,w\in\F_2^r$. Return the coefficients
+$(x,y,z)$ where $z=x\cdot y+V(x,w)$. These give a natural rule by
+Theorem~\ref{lawsStat13}. Use scalar inputs $(0,v,1)$ with the first
+zero block of length $r$. The probability of the zero answer is
+\[
+ \Pr(z+v\cdot y=0)=\frac{1+2^{-r}}2
+                      -2^{-2r}\#\{w:V(v,w)=1\}.
+\]
+Indeed averaging over $y$ leaves a fair answer unless $x=v$.
+The strict inequality is precisely existence of a witness. On an arbitrary input $(u,v,1)$ the same calculation asks whether there is a $w$ with $V(v,w)\ne u\cdot v$. On $(u,v,0)$ it holds exactly when $(u,v)\ne(0,0)$.
+\end{proof}
+
+This last distinction costs only $2^{-2r}$ in the probability when
+there is one witness. Sampling the rule is efficient. Resolving a
+strict inequality about its law can require much finer information.
+
+% random13
+\section{Joint realization of prescribed probabilities}\label{sec:profileRand13}
+
+If a binary process has successive marginals $3/4,1/4,3/4$,
+the probability of a decrease on the first step is at least $1/2$.
+For several processes the minimum number of steps with a decrease
+depends on whether their decreases can coincide.
+
+Let $X$ be a partially ordered set. A realization assigns a bit $g_j(x)$ to each observation $x$ and each question $j$. On a finite chain count a step as a \emph{fall} if at least one bit goes from one to zero. Count the step only once. A realization has cost at most $h$ if every chain has at most $h$ falls. Thus cost zero means that every answer is increasing. Here and below increasing allows equality.
+
+Suppose that the data are intervals
+\[
+       0\le L_j(x)\le \Pr(g_j(x)=1)\le U_j(x)\le1.
+\]
+One law must work for all observations at once. Missing data are allowed by using the interval $[0,1]$.
+
+\begin{theorem}\label{profileRand13}
+There is a law of realizations of cost at most $h$ satisfying these intervals if and only if
+\[
+       \sum_{i=1}^m\bigl(L_{j_i}(x_i)-U_{j_i}(y_i)\bigr)\le h
+       \qquad (x_1\le y_1\le\cdots\le x_m\le y_m)
+\]
+for every finite list and every choice of questions $j_i$. Here $h$ is a nonnegative integer. One uniform real number suffices. On a finite order the same
+law minimizes every increasing convex loss of the number of falls
+up to each observation, simultaneously. If all endpoints are multiples of $1/d$, one can use $d$ equally likely realizations, with repetitions allowed.
+\end{theorem}
+
+For comparison, take a finite order with one question, prescribe the probabilities exactly, adjoin a greatest observation with answer zero and allow one fall. The yes sets on the original order are precisely the order-convex subsets. In this case the inequalities reduce to the alternating inequalities of Queyranne and Wolsey \cite[Theorem~8]{convexRand13}. An upper bound ending with a minus sign follows by dropping the last term. Every bound ending with a plus sign comes from appending the greatest observation. There is also a connection with binary controls on an interval, where Buchheim counts positive or negative variation according to the parity of the switch budget \cite[\S4]{controlRand13}.
+
+\begin{proof}
+For a fixed realization each positive summand in the corresponding sum of bit differences requires a fall in a distinct segment of the chain. Take expectations.
+
+For the converse put $A(z)$ equal to the supremum of the displayed sums over lists ending at or below $z$, including the empty sum. Put
+\[
+                 B_j(z)=\sup_{x\le z}\bigl(A(x)+L_j(x)\bigr).
+\]
+These functions are increasing and $0\le A\le h$. Taking $x=z$ gives the lower bound below. For the upper bound append $(x,z)$ with question $j$ to any list ending at or below $x$. This gives
+\[
+                 L_j(z)\le B_j(z)-A(z)\le U_j(z).
+\]
+
+Choose $\theta$ uniformly in $[0,1)$ and set
+\[
+        w(z)=\lfloor A(z)+\theta\rfloor,\qquad
+        g_j(z)=\lfloor B_j(z)+\theta\rfloor-w(z).
+\]
+The differences are bits. Their expectations are $B_j(z)-A(z)$ since the mean of $\lfloor t+\theta\rfloor$ is $t$. On every step on which $w$ stays fixed, all the bits are increasing. As $0\le w\le h$, this proves the bound simultaneously on all chains, even on an infinite order. All coordinate events are measurable. For endpoints in $d^{-1}\Z$ the suprema are in the same lattice. Taking $\theta$ uniformly on $0,1/d,\ldots,(d-1)/d$ gives the same means.
+
+Let $D(z)$ be the most falls on any chain ending at $z$. On a
+finite order the necessity argument gives $\mathbb E D(z)\ge A(z)$
+for every law. Our construction gives $D(z)\le w(z)$ and
+$\mathbb E w(z)=A(z)$, so equality holds almost surely. Rounding
+to the two adjacent integers minimizes every increasing convex
+loss by Jensen's inequality with linear interpolation between integers.
+For deterministic data $w=D$, and $2w+g$ is the scalar increasing
+rank of parity $g$.
+\end{proof}
+
+\begin{corollary}\label{distanceRand13}
+For a proposed table $p_j(x)\in[0,1]$, the smallest uniform change of its entries that gives the marginals of a law of cost at most $h$ is
+\[
+     \sup\frac{\bigl(\sum_{i=1}^m(p_{j_i}(x_i)-p_{j_i}(y_i))-h\bigr)_+}{2m}.
+\]
+Take all nonempty lists as in Theorem~\ref{profileRand13}, and write $t_+=\max(t,0)$.
+\end{corollary}
+\begin{proof}
+A change of size $\epsilon$ can reduce the sum by at most $2m\epsilon$. Conversely, prescribe the intervals of radius $\epsilon$ about $p$, clipped to $[0,1]$. Delete every pair making a nonpositive contribution. On each surviving pair clipping has had no effect, so the displayed bound suffices.
+\end{proof}
+
+For a finite table there is a short way to check all lists. In an order extending the given order, let $a$ be the maximum of zero and the values of $A$ at the immediate predecessors of $z$. Let $b_j$ be the corresponding maximum for $B_j$. Then
+\[
+       A(z)=\max\{a,\ \max_j(b_j-U_j(z))\},\qquad
+       B_j(z)=\max\{b_j,\ A(z)+L_j(z)\}.
+\]
+Indeed a last pair ending at $z$ may start strictly below it, or it gives a nonpositive contribution. These two recursions take linear time in the number of questions times the number of vertices and cover relations, counting arithmetic operations.
+
+\subsection{Error bounds for a single decrease}
+Let $f$ be a fixed table of desired bits. Write $d$ for its cost, assumed positive and finite. Suppose the permitted number $K$ of falls is drawn first, with a given law. We can then choose a realization according to any law supported on tables of cost at most $K$. Define the margin to be the least probability of a yes answer on a desired one minus the greatest such probability on a desired zero, using infimum and supremum if necessary.
+
+\begin{theorem}\label{marginRand13}
+The largest margin and the largest worst-case probability of getting an individual bit right are respectively
+\[
+       \gamma=\mathbb E\min\{K/d,1\},\qquad (1+\gamma)/2.
+\]
+\end{theorem}
+\begin{proof}
+Choose a chain with $d$ falls of $f$, designating one falling question at each such step. The sum of the corresponding differences for any realization is at most $\min(K,d)$. In expectation it is at least $d$ times the margin. Success at least $p$ everywhere implies margin at least $2p-1$.
+
+For the converse use the common integer $w$ of $f$ and put $k=\min(K,d)$. Choose $k$ of the first $d$ levels $0,\ldots,d-1$ uniformly. Give the true answers on these levels and on level $d$, and answer zero everywhere else. A fall must leave one of the selected levels. This gives no false positives and detects each desired one with probability at least $k/d$.
+
+Alternatively, choose $k$ levels among $1,\ldots,d$, give the true answers there and on level zero, and answer one elsewhere. A fall must enter one of the selected levels. This gives no false negatives. Mix the two constructions equally, then average over $K$.
+\end{proof}
+
+For fixed $K=k\le d$, Corollary~\ref{distanceRand13} also gives
+error $(d-k)/(2d)$ since the largest sum is bounded by $\min(m,d)$
+with equality at $m=d$.
+
+For the \emph{whole vector} the sharp universal guarantee is
+$\mathbb E[(\min(K,d)+1)/(d+1)]$. Select $k+1$ levels uniformly.
+Map each level to the nearest selected one, breaking ties downwards.
+At $x$ take the coordinatewise join of $f(y)$ for $y\le x$ on the
+assigned level. This fits every selected level and is increasing
+while the assignment stays fixed. On a chain of $d+1$ different
+unit vectors any two correct answers require an intervening fall,
+so at most $k+1$ can be correct. Averaging proves sharpness.
+
+\section{Simultaneous correctness at every point of an ordered set}\label{sec:jointRand13}
+
+Let $X$ now be a finite ordered set and let $f(x)$ be a prescribed vector of bits. We ask for a law on increasing maps $g$ from $X$ to the same cube such that
+\[
+                        \Pr(g(x)=f(x))\ge p_x \qquad(x\in X).
+\]
+We allow real demands in $[0,1]$ and take rational data for algorithmic questions. We can still test the corresponding individual bit requirements by Theorem~\ref{profileRand13} with $h=0$. For two bits the joint question already contains every problem in $\mathrm{NP}$.
+
+\subsection{The graph of incompatible pairs}
+Make a graph on $X$ by joining $x<y$ if $f(x)\not\le f(y)$, in the coordinatewise order. Call this a conflict. The points on which a single increasing map is right form an independent set. Conversely any independent set $S$ can be fitted by taking
+\[
+                  g(x)=\bigvee_{\substack{y\in S\\y\le x}} f(y)
+\]
+coordinatewise, with the empty join equal to zero. In particular one can use any distribution of independent sets. If the probabilities of membership exceed the required values, discard members at random to attain equality. The increasing extension may agree at additional points, which is harmless for lower bounds. Thus the set of feasible lower bounds is exactly the convex hull of the indicator vectors of independent sets, often called the stable set polytope.
+
+\begin{theorem}\label{jointRand13}
+Fix a nonempty set of allowed target vectors. Predicted vectors may be arbitrary. Both of the following questions have polynomial-time algorithms when the target set is a chain, when it has at most two members, or when $X$ has height at most two. Height counts points in a chain.
+\begin{enumerate}
+\item Can one increasing map agree with the targets at $s$ or more points?
+\item Does a law satisfying the prescribed joint probabilities exist?
+\end{enumerate}
+For any target set satisfying neither of the first two conditions both questions are $\mathrm{NP}$-complete already at height three. In the second question the probabilities may be confined to
+\[
+                           \left\{\frac{k}{2k+1},\ \frac12\right\}
+\]
+for any fixed positive integer $k$. If all probabilities are at least $1/2$, the second question is polynomial-time decidable for every target set and every height.
+\end{theorem}
+
+\begin{proof}
+For two target values the conflicts are bipartite, by separating the values. At height two separate lower and upper points. In either case orient every edge from one side to the other. For targets in a chain orient each conflict by the order on $X$. These orientations are transitive, in the last case because the target values strictly decrease. Thus in all three cases we seek antichains of an auxiliary order.
+
+The largest antichain can be found by bipartite matching. For completeness, put two copies of the points in a bipartite graph with an edge $x_Ly_R$ when $x$ strictly precedes $y$ in the auxiliary order. A matching of size $t$ partitions the $m$ points into $m-t$ paths, bounding the answer above. Take a maximum matching by augmenting paths. From unmatched left vertices follow unmatched edges forwards and matched edges backwards. The unreached left and reached right vertices cover the edges and meet each matched edge just once. No unmatched right vertex is reached. Thus the cover has $t$ vertices, leaving at least $m-t$ points with neither copy in the cover. These form an antichain.
+
+Probabilities of membership in an antichain must sum to at most one on each chain. Conversely let $a(x)$ be the maximum sum of probabilities on a chain ending strictly below $x$, allowing the empty chain. The intervals $[a(x),a(x)+p_x)$ are disjoint for comparable points. Selecting all intervals containing a uniform number in $[0,1)$ gives the law. The maxima are computed in order.
+
+If all $p_x\ge1/2$, every conflict forces its two events to be complementary up to null sets. Its endpoints must have demands exactly $1/2$. An odd cycle is impossible. Conversely these conditions suffice by choosing either side of the bipartition with equal probability and including all isolated vertices.
+
+In general the second problem belongs to $\mathrm{NP}$. A convex combination giving the specified vector can be reduced to affinely independent columns by moving along a dependence until some coefficient vanishes. At most $|X|+1$ columns remain. Solving the resulting independent linear equations by minors gives rational coefficients of polynomial bit length. The first problem is plainly in $\mathrm{NP}$.
+
+\subsubsection{Realizing conflicts in height three}
+Suppose the targets include incomparable vectors $a,b$ and a third vector $c$. We may assume $c$ lies below neither $a$ nor $b$. Otherwise it lies above neither, and we reverse the order and complement the bits.
+
+Make the vertices of any simple graph $G$ minimal points with
+target $c$. Replace each edge $uv$ by four fresh points $p,x,y,z$
+with
+\[
+       u<p,\qquad x<p,\qquad x<y<z,\qquad v<z,
+       \qquad (f(p),f(x),f(y),f(z))=(a,b,a,b).
+\]
+The only extra comparison is $x<z$ and both targets there are $b$.
+Thus the conflicts form precisely the path $u,p,x,y,z,v$.
+This works with $a=10,b=01,c=11$. One may lengthen the path
+by two repeatedly by inserting a new minimal point of target $b$
+and a new peak of target $a$ between $u$ and $p$, with the peak
+next to $u$. In particular length nine works as well.
+
+A path of length $2r+1$ contributes $r$ internal vertices to a
+largest independent set for given ends, or $r-1$ if both ends are
+selected. Indeed each selected end excludes its neighbour and
+one takes alternate vertices on what remains. Thus replacement
+increases the independence number by $r|E(G)|$, since deleting an
+endpoint of each edge within a set $S$ leaves an independent set
+of size at least $|S|-|E(G[S])|$. The first hardness statement follows from independent set. One direct reduction from three-dimensional matching \cite[Theorem~3]{kushagra} takes one vertex per allowed triple and joins intersecting triples.
+
+\subsubsection{Preserving the demands along a subdivided edge}
+Give every interior vertex demand $1/2$. Pair them consecutively.
+Each pair then contributes exactly one selection almost surely.
+Selecting the first endpoint forces the second vertex of every
+pair, excluding the last endpoint. Conversely, for disjoint
+endpoint events of probabilities at most $1/2$, choose a half-set
+avoiding the first and containing the last. Alternate this event
+and its complement along the interior. All paths can share the
+probability space, splitting atoms if necessary. On an even number
+of equally likely points no splitting is needed.
+
+\subsubsection{Two probabilities close to one half}
+Write $l=2k+1$. From a graph $D$ form a graph $G$ with a cycle of length $l$ at each vertex. For each edge of $D$ join corresponding positions of the two cycles. Give all vertices of $G$ demand $k/l$. At most $k$ vertices of a cycle can be selected. Equality of the expected count forces every cycle to contribute a maximum independent set almost surely.
+
+These maximum sets are the translates modulo $l$ of $\{0,2,\ldots,2k-2\}$. Indeed there is a single gap with two unselected points. Two translates are disjoint exactly when their starting points differ by $1$ or $-1$. Hence any realization attaining all these maxima gives a graph homomorphism $D\to C_l$. Conversely a homomorphism followed by a common uniform rotation supplies all the required probabilities. Now use the length-five paths.
+
+For clarity, the homomorphism problem here is hard for every odd $l\ge3$. Replace each edge of an $l$-colouring instance by a path of length $l-2$. Walks of that length from one vertex of $C_l$ end at every vertex except the starting one, since their possible displacements are the $l-1$ distinct nonzero residues $-(l-2),-(l-4),\ldots,l-2$. This gives the reduction. Joining an $(l-3)$-clique reduces three-colouring to $l$-colouring. We give the elementary three-colouring construction below.
+\end{proof}
+
+The preceding graph construction also explains why small consistency checks can fail. Set every demand to $1/2$ on the length-five replacement of an odd cycle. The conflict graph is again an odd cycle. Every proper subset of observations admits a law, but the full set does not. A finite order can have height three while the smallest obstruction to a common law has arbitrarily many points.
+
+\subsection{One axiom per input bit}
+
+Take a Boolean verifier $V(z,w)$ on $N$ bits $z$ and some further witness bits $w$. The input $x$ specifies which bits of $z$ may be one. Write
+\[
+             f_V^*(x)=[\,\exists z\le x\ \exists w\quad V(z,w)=1\,].
+\]
+Every monotone question with an existential Boolean verifier has this form, by guessing a smaller accepted input. We use binary gates and write $s$ for the number of inputs and gates together.
+
+\begin{theorem}\label{releaseRand13}
+In time polynomial in $s$ one can construct a fixed order of height at most three on $O(s)$ observations, each with a fixed target of two bits. Each demand is $1/3$ or $1/2$. There is one distinct designated demand of $1/2$ for each input bit. Delete it when that bit is one. Then the following hold.
+\begin{enumerate}
+\item A common law on increasing maps exists exactly when $f_V^*(x)=1$. In this case six equally likely maps suffice.
+\item From a law with total deficit
+\[
+              \Delta=\sum_{u}\bigl(p_u-\Pr(g(u)=f(u))\bigr)_+
+\]
+a single draw yields a verifiable witness with probability at least $1/3-\Delta$. Deleted demands count as zero. In particular $\min\Delta=(1-f_V^*(x))/3$. One fixed demand suffices to absorb the entire deficit on every negative input.
+\end{enumerate}
+The order can be represented by subsets of a set of $O(\log(s+2))$ elements, ordered by inclusion. The maps can be required to extend to the whole Boolean cube.
+\end{theorem}
+
+\begin{proof}
+Include an extra bit $z_*$ and encode $V(z,w)\lor z_*=1$ by graph three-colouring, retaining a vertex for each bit of $z$ and for $z_*$. We shall always forbid $z_*$ when testing the original question. Use a triangle with vertices $T,F,B$. Every Boolean variable and its negation are adjacent to each other and to $B$, so they have opposite truth values. Record each gate relation by clauses of length at most three, excluding its finitely many incorrect rows, and require the output to be true. Repeat literals in a short clause.
+
+Write $\operatorname{NAE}$ for the condition that three bits are not all equal. Replace a clause $u\lor v\lor t$ by
+\[
+         \operatorname{NAE}(u,v,r),\qquad
+         \operatorname{NAE}(\neg r,t,F)
+\]
+with a fresh variable $r$. If $u=v$, the first condition forces $r=\neg u$ and the second requires $u\lor t$. If they differ take $r=0$. For each condition use a fresh triangle, attaching its three vertices to the three indicated literals respectively. If the literals are all alike only two colours remain. Otherwise assign $T$ opposite an $F$, $F$ opposite a $T$, and $B$ at the remaining vertex. This proves the encoding. Applied to the polynomial verifier for three-dimensional matching, it also completes the hardness proof in Theorem~\ref{jointRand13}.
+
+From this graph form a graph of choices. For every vertex $v$ use a triangle $(v,0),(v,1),(v,2)$. For adjacent vertices forbid equal colours by edges between corresponding choices. Impose demand $1/3$ on each choice. A realization selecting a vertex in every triangle gives a colouring.
+
+The point is that one extra edge per input bit suffices. For the vertex $v_i$ carrying $z_i$, use the optional edge
+\[
+                          (v_i,0)\ \text{---}\ (T,0).
+\]
+Keep it when $x_i=0$, and keep the corresponding edge for $z_*$ permanently. When every triangle is represented and $(T,0)$ is selected, all kept optional edges enforce $z_i=0$ simultaneously. The same applies to $z_*$. Conversely, given a witness, set $z_*=0$ and rotate the resulting colouring through the three colours. Every kept edge is respected in every rotation.
+
+Apply the length-five construction of Theorem~\ref{jointRand13}.
+Give the interiors half-demands and designate one interior point per
+optional edge. Deleting its demand releases the endpoints. Leave
+that point unselected and on each side alternate complementary
+half-sets starting with one avoiding the adjacent endpoint. Thus
+three rotations repeated twice suffice on every path. Extend by
+joins to obtain the six increasing maps.
+
+For necessity take the independent set of correct observations in one draw. Keep the original points provisionally. For each kept path with both endpoints selected delete one of those endpoints. This gives an independent set in the original graph of choices. The expected number of deletions is at most the sum of the deficits on internal points. Indeed each deleted endpoint is charged to a distinct missed pair, and a pair can be missed with probability at most the sum of its two deficits. Removing selected points increases the sum of the original point deficits by at most the expected number of deletions. Thus the total deficit after repair is at most $\Delta$.
+
+In the resulting graph of choices the event $(T,0)$ has probability at least $1/3$ minus its deficit. Every other triangle is missed with probability at most the sum of its deficits. By the union bound a colouring with $(T,0)$ selected is obtained with probability at least $1/3-\Delta$. It supplies the witness.
+
+To see that the bound on $\Delta$ is sharp, use the colouring with $z_*=1$ and all ordinary input variables false. Rotate as before but never select $(T,0)$. This removes every possible conflict with the extra edges. Fill the paths on the same six slots. Only the requirement at $(T,0)$ can fail, and its value is $1/3$.
+
+Finally each principal ideal in the constructed order contains at most four points. Assign a subset $S_u$ of a common ground set to each point $u$, so that for every $v$ and at most four other points some coordinate belongs to $S_v$ and none of their sets. With independent fair bits a coordinate distinguishes any given such request with probability at least $1/32$. One can choose a column distinguishing at least this fraction of all remaining requests by fixing its bits successively to maximize the conditional expected count. There are polynomially many requests and $O(\log(s+2))$ columns suffice. Encode an observation $z$ by $\bigcup_{u\le z}S_u$. This preserves and reflects the order. Any increasing map on these subsets extends by taking the join of its values on all represented subsets below the argument.
+\end{proof}
+
+One can also ask for the missing probability at just one point. Suppress the demand at $(T,0)$ and keep all the others. There is now a known law for every input. Nevertheless the set of possible probabilities of a correct answer at that one point is exactly
+\[
+                          [\,0,f_V^*(x)/3\,].
+\]
+Indeed the other two choices in its triangle take up at least $2/3$ of the mass. On a negative input the deficit bound forces zero. In the construction omitting $(T,0)$ the join gives $00$ there, since this point is minimal with target $11$. Mixing with the witness law gives the full interval on a positive input. In particular, distinguishing zero from a maximum of $1/3$ is $\mathrm{NP}$-hard even with a feasible law supplied.
+
+For $m$ observations, allowing an error of $1/(4m)$ in each demand therefore leaves the decision problem $\mathrm{NP}$-hard. The law itself is small whenever the construction succeeds. The difficulty lies in choosing its six maps.
+
+Take a verifier that guesses a perfect matching or a clique and checks the requested entries. The new permission bits are the original bits, each used once to remove a single demand. Hence every circuit bound on these predicates, including bounds charging only the negations depending on a specified subset of inputs, applies with the same input count. The same observation applies to any monotone question in $\mathrm P$, by using its decision circuit as verifier. The common statistical formulation alone gives no criterion separating these two complexity classes.
+
+\subsection{Distribution of the error}
+
+\begin{corollary}\label{movingRand13}
+There are reductions as in Theorem~\ref{releaseRand13} with $m$ observations in which every restriction omitting at least $\sqrt m$ of them admits six equally likely increasing maps. Deciding feasibility on all $m$ points remains $\mathrm{NP}$-complete. On each negative input the least possible maximum deficit over the observations is
+\[
+                                 \frac{1+o(1)}{3m}.
+\]
+\end{corollary}
+\begin{proof}
+Before applying the construction, replace the permanent edge from $(v_*,0)$ to $(T,0)$ by a long path of odd length. After subdivision this is still an odd path. Give every internal point demand $1/2$. The old count of the points outside its interior is independent of the length. Choose the length, polynomial in the old size, so that fewer than $\sqrt m$ points lie outside. If any interior demand is omitted, take $z_*=1$ and every ordinary input variable false. The construction for a broken path proves the assertion, even for an induced suborder with all its inherited comparisons.
+
+More precisely, the total deficit $1/3$ on a negative input can be placed at any one interior point $u$. In the six rotations with repetitions the two endpoint events coincide, since $z_*=1$. Denote their two slots by $D$. In the remaining four slots choose two distinct three-element sets $P,Q$. From the left use $P$ and its complement alternately up to $u$, and from the right use $Q$ and its complement up to $u$, leaving $u$ itself out. The complements here are in all six slots. As the path has odd length, one neighbour of $u$ is assigned a three-set and the other a complement, with an endpoint event possibly contained in that complement. At least one slot remains free at $u$, since $P\setminus Q$ and $Q\setminus P$ are nonempty. Use one such slot. The only possible deficit is $1/2-1/6=1/3$ at $u$. The lower bound on total deficit gives equality.
+
+Finally average these laws over all interior points. This bounds the maximum deficit by $1/(3(m-\sqrt m))$. The reverse bound $1/(3m)$ follows by summation.
+\end{proof}
+
+The long path plays the same role as
+ the chain of equalities in Corollary~\ref{nearchain}.
+Here the relation passed from one point to the next is complementation of events of probability one half. A missing observation breaks the chain, while a small error can be spread along it.
+
+\subsection{Local recovery of the polytope}
+
+We have used paths to transmit incompatibility. With slightly smaller demands a path measures a distance. This observation lets us place a whole polytope of possible answers in a small neighbourhood of the point with every coordinate equal to $1/2$.
+
+\begin{lemma}\label{pathdist13}
+Suppose vertices are selected by a random independent set. Represent an event $A$ by two adjacent vertices, each of demand $1/2$. Their selection events are complementary and fair. For two such events put $d(A,B)=\Pr(A\mathbin{\triangle} B)$. One can impose
+\[
+                           d(A,B)\le\sum_{i=1}^r c_i
+\]
+by a path with a complementary leaf at each intermediate fair vertex, using $O(r)$ vertices and edges, with demands $1/2$ and $(1-c_i)/2$, where $0\le c_i\le1$. All the paths can use the same probability space, allowing subdivision of its atoms. On $2l$ equally likely outcomes no subdivision is needed if each $lc_i$ is integral.
+\end{lemma}
+\begin{proof}
+A common neighbour of $A,B$ can be selected on the complement of their union, of probability $(1-d(A,B))/2$. Its demand $(1-c_i)/2$ is attainable exactly when $d(A,B)\le c_i$. Use a succession of these comparisons, with a complementary pair at each intermediate position. Necessity is the triangle inequality. For sufficiency exchange $A\setminus B$ for $B\setminus A$ in equal pieces, exchanging at most $c_i/2$ of each at step $i$. Each intermediate event remains fair. On $2l$ outcomes the two differences have equal cardinalities, so switch at most $lc_i$ matched pairs at each step.
+\end{proof}
+
+\illustration{probpath13}{The upper row gives successive fair events, with complementary partners below. A vertex between two events may use exactly the outcomes missed by both. Its demand bounds the amount that can be exchanged.}
+
+For arbitrary events $E_i$ introduce a common independent fair bit $B$ and use the fair bits $A_i=B\oplus [E_i]$. Conversely any fair bits $B,A_i$ give events $E_i=\{A_i\ne B\}$. The identities
+\begin{equation}\label{cutmetric13}
+        \Pr(E_i)=d(A_i,B),\qquad
+        \Pr(E_i\mathbin{\triangle} E_j)=d(A_i,A_j)
+\end{equation}
+work in both directions. Lower bounds are upper bounds using a complementary endpoint.
+
+For a Boolean circuit $V$ let $P_V=\operatorname{conv}\{u\in\{0,1\}^n:V(u)=1\}$. This may be empty. Write $D$ for the polytope of feasible joint demands of an ordered set with given targets.
+
+\begin{theorem}\label{polyRand13}
+Let $l\ge3$ be an integer. For a circuit of size $s$, counting inputs, we can construct $O(ls)$ observations of height three with targets $10,01,11$, and an injective affine map $p$ such that
+\[
+                     p(y)\in D\quad\Longleftrightarrow\quad y\in P_V
+                     \qquad (y\in[0,1]^n).
+\]
+Every coordinate of $p(y)$ lies in $[1/2-1/l,1/2]$. Just two coordinates vary per input bit, each depending on that bit alone. The implied constant is absolute, and the construction takes polynomial time in $l,s$.
+
+For the decision problem of Theorem~\ref{releaseRand13}, it suffices to lower a single demand from $1/2$ to $1/2-1/l$ per permitted bit. Deleting that demand works as well. On positive inputs $2l$ equally likely maps suffice.
+\end{theorem}
+\begin{proof}
+Use the three-colouring graph for $V$ in Theorem~\ref{releaseRand13}, without the extra switch. We shall require that a colouring be present only on an event $F$ of probability $3/l$. For each graph vertex $v$ and each of the three colours $a$ use an event $E_{va}$ of probability $1/l$ inside $F$. Require the three events at $v$ to be disjoint. Across each edge require disjointness of the two events for the same colour. Thus almost surely on $F$ we have a proper colouring.
+
+These conditions use $O(s)$ distances by \eqref{cutmetric13}. Containment is the distance $2/l$ to $F$, and disjointness of two events of mass $1/l$ is distance $2/l$ from each other. For the vertex $v_i$ representing bit $i$, prescribe
+\begin{equation}\label{readphase13}
+             \Pr(E_{v_i0}\mathbin{\triangle}E_{T0})=2(1-y_i)/l.
+\end{equation}
+Conditional on $E_{T0}$ of probability $1/l$, the truth bit at $v_i$ has mean $y_i$. Hence $y\in P_V$. Conversely draw a solution with mean $y$ on $F$, extend to a proper colouring and rotate the three colours uniformly. This gives every prescribed distance.
+
+Use Lemma~\ref{pathdist13} to enforce each distance, with both bounds for an equality. Split every constant budget into pieces of size $1/l$, allowing a zero piece for a zero budget. The two upper bounds in \eqref{readphase13}, using one complement for the second, have budgets
+\[
+                  2(1-y_i)/l,\qquad 1-2/l+2y_i/l .
+\]
+Each needs only one varying piece, and that piece is at most $2/l$. This gives a graph of size $O(ls)$. Subdivide edges as in Theorem~\ref{jointRand13}. The new vertices need only half-demands, and the feasible demands on the original graph are unchanged.
+
+For the decision version require just the lower bound $2/l$ in \eqref{readphase13} when $x_i=0$, with no restriction when $x_i=1$. Use the second budget displayed above, replacing $y_i$ by $x_i$. Thus a single intervening demand changes. Removing it altogether also imposes no restriction, since the path then breaks. On $E_{T0}$ every forbidden bit is false, so a witness below $x$ exists. Conversely take one witness and use three rotations on three of $l$ slots, leaving all colour events empty elsewhere. Doubling the slots supplies $B$. The path constructions use only these $2l$ outcomes.
+\end{proof}
+
+\begin{corollary}\label{singleRand13}
+For each integer $l\ge3$ there is a family for $f_V^*$ with all demands in $[1/2-1/l,1/2]$ and a single explicit feasible law working for all inputs. With the other demands held fixed, the largest feasible value of one designated demand is
+\[
+                         \frac12-\frac{1-f_V^*(x)}l.
+\]
+Deciding whether this demand can be increased to $1/2$ is $\mathrm{NP}$-complete even with the feasible law supplied.
+\end{corollary}
+\begin{proof}
+Use the decision construction for $V(z,w)\lor z_*$ with an extra bit $z_*$, initially permitted. Take it true, all ordinary input bits false and any witness string. The law for these choices works even when all ordinary bits are forbidden. If $f_V^*(x)=1$, take the extra bit false to attain the upper endpoint. Otherwise it is true almost surely on $E_{T0}$. The two events in \eqref{readphase13} for this bit must then coincide since both have mass $1/l$. The complementary distance is one, forcing the last piece to be at least $2/l$. This bounds the demand by $1/2-1/l$. Membership follows from Theorem~\ref{jointRand13}.
+\end{proof}
+
+\begin{corollary}\label{polyCostRand13}
+For every fixed $0\le\alpha<1$ and $\epsilon>0$, there are examples on $m$ observations of height three with two-bit targets for which the polytope
+\[
+                        D\cap[1/2-\epsilon m^{-\alpha},1/2]^m
+\]
+requires $2^{\Omega_{\epsilon,\alpha}(m^{1-\alpha}/\log m)}$ inequalities in any linear description, even allowing auxiliary variables and projection. The decision of Corollary~\ref{singleRand13} remains $\mathrm{NP}$-hard with both prescribed values inside this box.
+\end{corollary}
+\begin{proof}
+G\"o\"os, Jain and Watson \cite[Theorem~1 and the following paragraph]{gjwRand13} give bounded-degree graphs on $n$ vertices whose independent set polytopes need at least $2^{\Omega(n/\log n)}$ inequalities in this model. Take $V$ to check, edge by edge, that the selected vertices are independent. Its size is $O(n)$. Take $l$ of order $n^{\alpha/(1-\alpha)}$ with sufficiently large constant factor. Since $m=O(ln)$, this ensures $1/l\le\epsilon m^{-\alpha}$ and $n=\Omega_{\epsilon,\alpha}(m^{1-\alpha})$. Substitute $p(y)$ of Theorem~\ref{polyRand13} into any proposed description and add $0\le y_i\le1$. This describes the original independent set polytope with only $2n$ extra inequalities. For the decision assertion take $l=s^a$ with a fixed integer $a>\alpha/(1-\alpha)$ and pad small inputs as necessary. The law supplied has just $2l$ slots.
+\end{proof}
+
+At the other extreme, if every demand is in $(1/2-1/(2m),1/2]$, only bipartiteness matters. On an odd cycle of length $a\le m$ the sum would exceed $(a-1)/2$, which is impossible. In a bipartite graph the two colour classes suffice. The strict endpoint is necessary even at height three for infinitely many $m$. Take the length-five replacement of an odd cycle and use the rotations of a maximum independent set on the resulting $m$-cycle.
+
+\section{A common input distribution against circuits with few negations}\label{sec:circuitRand13}
+
+In Theorem~\ref{marginRand13} any increasing test costs nothing. Thus a monotone question, including three-dimensional matching, is free. We now bound the size of a circuit for the increasing test.
+
+We count binary AND and OR gates and unary NOT gates. Constants are free. A positive circuit uses no NOT gates. A randomized circuit here is a distribution over deterministic circuits. The seed is independent of the input, and choosing the circuit is free. This differs from the model of randomized decision trees with monotone queries in \cite[\S7]{monotonequeries}, where random choices also contribute to the depth. All logarithms below are to base two.
+
+Let $f$ be a nonconstant Boolean function of $N$ bits. Write $d_s(f)$ for the least $h$ such that there is an integer $0\le w\le h$ depending on the input, with all upper cuts of $w$ and $w+f$ computable by positive circuits of size at most $s$ each. Put $d_s(f)=\infty$ if there is no such representation. This is the rank defined by the cuts of $2w+f$ in
+ Section~\ref{sec:negative12}.
+
+\subsection{Converting between cuts and circuits}
+For size $s$ including the $q$ negations, the word $w$ of inputs to these gates in topological order, most significant bit first, gives $d_s(C)\le2^q-1$. Conversely $d_s(f)\le h$ gives size $O((h+1)(s+1))$ with $\lceil\log(h+1)\rceil$ negations.
+
+These are Lemma~\ref{freeze12} and Proposition~\ref{rankneg12}.
+
+This proves the unrestricted inversion formula by counting falls. For a comparison with Markov's bound using both rises and falls see \cite[\S\S2 and 4.3]{monotonequeries}. With no size limit every increasing test is available, by taking a disjunction of conjunctions. Hence Theorem~\ref{marginRand13} applies with $K=2^q-1$.
+
+\begin{theorem}\label{mixRand13}
+Fix an integer $h\ge1$, a size bound $s$ and $0<\eta<1$. Put $t=\lceil 1000(N+1)/\eta^2\rceil$ and
+\[
+                         S=4th(s+th+1).
+\]
+If $d_S(f)\ge h$, there exist distributions $X$ on positive inputs and $Y$ on negative inputs such that \emph{every} circuit $C$ of size at most $s$ satisfies
+\[
+       \mathbb E C(X)-\mathbb E C(Y)
+                 \le \eta+\min\{(2^{q(C)}-1)/h,1\}.
+\]
+More precisely there is a third law $Z$ on negative inputs such that
+\[
+      \mathbb E C(X)-\mathbb E C(Y)\le\eta+\mathbb E U(Z)/h
+      \qquad\text{whenever } C=V-U\text{ takes values in }\{0,1\}.
+\]
+Here $U,V$ are sums of at most $h-1,h$ positive tests respectively, each of size at most $s$. The same three laws work for all lists. For circuits with $2^{q(C)}\le h$ take $U=w$, $V=w+C$, summing their cuts. For larger budgets the first inequality is automatic. Thus one common pair works for all negation counts.
+
+Conversely, if $d_s(f)\le h$, any prescribed random allowance $Q$ of negations admits a randomized circuit of size $O((h+1)(s+1))$ with pointwise margin at least $\mathbb E\min\{(2^Q-1)/h,1\}$. It may be required never to accept a negative input.
+\end{theorem}
+
+\begin{proof}
+For each triple $x,y,z$ of signs $+,-,-$ form the vector
+\[
+              \big(C(x)-C(y)-U(z)/h\big)_{U,V}.
+\]
+If its convex hull over triples meets the region with all coordinates at most $\eta$, take the three marginals. Otherwise finite minimax gives a distribution on lists whose expected score exceeds $\eta$ on every triple. Indeed take the closest point of the hull to that region. Its excesses above $\eta$, normalized to sum to one, give the weights by differentiating squared distance along each segment in the hull.
+
+Take $t$ independent lists. Some sample approximates every mean of $C$ and $U/h$ within $\eta/4$. For a centred variable of absolute value at most one the exponential moment at $|\lambda|\le1$ is at most $e^{\lambda^2}$ by expansion. Use $\lambda=\pm\eta/8$ and sum the deviation bounds $2e^{-t\eta^2/64}$ over at most $2^{N+1}$ means.
+
+Write $A,B$ for the sample averages of $U,V$, $a$ for the minimum of $B-A$ on positives and $b$ for its maximum on negatives. Thus $\delta=a-b>0$ and $A(z)<h\delta$ at every rejection. The counter
+\[
+                   v=\min(h-1,\lfloor A/\delta\rfloor)
+\]
+has positive cuts. For $0\le j<h$,
+\[
+ [v+f>j]=[A\ge(j+1)\delta]\ \lor\
+                    \bigl([A\ge j\delta]\land[B\ge j\delta+a]\bigr).
+\]
+Within the strip $j\delta\le A<(j+1)\delta$ the threshold on $B$ separates the two answers. Beyond the last strip only positive inputs occur. This is why the third law can be supported entirely on rejections.
+
+Each threshold uses at most $th$ bits costing at most $ths$ gates. Keep all thresholds of successive partial sums, updating a threshold by OR with the conjunction of the new bit and the preceding threshold. This costs at most $2(th)^2$ gates, and the two thresholds of $A$ can share their computation. The stated $S$ suffices. We have contradicted $d_S(f)\ge h$.
+
+For the converse use the first sampling rule in Theorem~\ref{marginRand13} with $k=\min(2^Q-1,h)$. Answer $f$ on $k$ uniform distinct levels below $h$ and on $h$, and zero elsewhere. Count selected levels strictly below $w$. For this shortened counter the cut of counter plus answer above $j$ is simply $[w+f>i]$, where $i$ is the $(j+1)$st selected level including $h$ last. Indeed $i$ is the last old level at new level $j$. Counter cuts alone are also old cuts. Binary search gives the cost.
+\end{proof}
+
+The converse to the three-law obstruction holds up to the displayed circuit budget. If $\eta<1/h$ and $d_s(f)<h$, take $C=f$ and use its two lists of cuts. The left side is one and the right side is strictly smaller. The forward test thus needs no nesting assumption on the lists.
+
+\begin{corollary}\label{roundRand13}
+A distribution on polynomial-size circuits with at most $q$ negations and pointwise margin $\gamma>0$ gives an exact polynomial-size circuit with at most
+\[
+             \left\lceil\log\bigl(1+(2^q-1)\lceil 1/\gamma\rceil\bigr)\right\rceil
+                    \ \le\ q+\lceil\log(1/\gamma)\rceil
+\]
+negations if $2^q$ and $1/\gamma$ are polynomially bounded. The construction is nonuniform. The first bound is sharp when $1/\gamma$ is an integer.
+\end{corollary}
+\begin{proof}
+Set $b=\lceil1/\gamma\rceil$, $h=1+(2^q-1)b$ and $\eta=1/(2bh)$. Since $\eta+(2^q-1)/h<1/b$, the first assertion of Theorem~\ref{mixRand13} rules out $d_S(f)\ge h$. Binary search suffices.
+
+Conversely take $q\ge1$, $d=(2^q-1)b$ and parity on $2d$ bits. A maximal chain has $d$ falls, so any exact circuit needs at least $\lceil\log(d+1)\rceil$ negations. The integer part of half the Hamming weight gives a representation of cost $d$ with polynomial-size positive cuts, since adding the parity bit rounds the half-weight up. The converse of Theorem~\ref{mixRand13} gives margin $1/b$ with $q$ negations.
+\end{proof}
+
+\subsection{Locating a common distribution for disjoint tests}
+
+For a disjunction of independent tests we can locate a common distribution much more precisely. In the following theorem the distribution is fixed before the circuit is chosen. The word $w_C$ records the inputs to the negations of $C$, even if the circuit makes mistakes.
+
+\begin{theorem}\label{sumRand13}
+Let $F$ be the OR of $m$ Boolean tests $f_i$ on disjoint blocks of a total of $N$ bits, with $f_i(0)=0$. Suppose that each $f_i$ has positive circuit size greater than $4t(s+t+1)$ with $t$ as in Theorem~\ref{mixRand13}. There is a law on increasing chains
+\[
+                    0=Z_0\le Z_1\le\cdots\le Z_m
+\]
+of negative inputs, together with positive inputs $P_1,\ldots,P_m$, such that every circuit $C$ of size at most $s$ satisfies
+\[
+ \frac1m\sum_{i=1}^m\mathbb E\bigl(C(P_i)-C(Z_i)\bigr)
+ \ \le\ \eta+\frac{\mathbb E J_C}m
+ \ \le\ \eta+\min\{(2^{q(C)}-1)/m,1\}.
+\]
+Here $J_C$ counts the steps on which $w_C$ changes. For an AND of tests with $f_i(1)=1$, one obtains a descending chain of positive inputs and a negative input at each step, with the difference again taken as positive minus negative.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{mixRand13} to each block with $h=1$. Cost zero would give a single positive test. Thus there are positive and negative samples $X_i,Y_i$ with
+\[
+                    \mathbb E T(X_i)-\mathbb E T(Y_i)\le\eta
+\]
+for every positive circuit $T$ of size at most $s$. Use independent pairs across blocks. Start from zero and insert $Y_i$ at step $i$ to give $Z_i$. Inserting $X_i$ instead, at this step only, gives $P_i$.
+
+Fix the earlier blocks and put $u=w_C(Z_{i-1})$. On the current block take the positive test
+\[
+                            T=[w_C+C>u],
+\]
+with all later blocks zero. On every extension of $Z_{i-1}$ the word is at least $u$, so $T$ dominates $C$, and the two agree if the word is unchanged. Consequently
+\[
+       \mathbb E(C(P_i)-C(Z_i))\le
+         \eta+\Pr(w_C(Z_i)>w_C(Z_{i-1})).
+\]
+Summing proves the first inequality. The word increases at most $2^{q(C)}-1$ times. For the AND case replace every function $g$ by $1-g(1-x)$, interchanging AND and OR and complementing constants. Negations are unchanged and the recorded bits are complemented.
+\end{proof}
+
+For the uniform distribution on the $2m$ positions $P_i,Z_i$, with the samples drawn as above, the left side is twice the success probability minus one. It also bounds the pointwise margin from above. This gives a distributional statement even for a circuit with no pointwise guarantee.
+
+\begin{corollary}\label{entropyRand13}
+Let a random circuit of size at most $s$, sampled independently of the inputs in Theorem~\ref{sumRand13}, have average success $(1+\gamma)/2$ in that experiment. Choose $I$ uniformly from $0,\ldots,m$, independently. Then
+\[
+  \mathbb E q(C)\ \ge\
+  H\bigl(w_C(Z_I)\mid C,Z_0,\ldots,Z_m\bigr)
+       \ \ge\ (\gamma-\eta)\log(m+1).
+\]
+Here $H$ is Shannon entropy in bits.
+\end{corollary}
+\begin{proof}
+Condition on the circuit and chain. The word takes $J_C+1$
+values. Entropy is at most $q(C)$ and at least
+\[
+  \log(m+1)-\frac{m+1-J_C}{m+1}\log(m+1-J_C).
+\]
+Indeed transferring occurrences to the most frequent word decreases
+entropy until every other word occurs once. This concave bound in
+$J_C$ lies above its chord $(J_C/m)\log(m+1)$. Take expectations
+and use Theorem~\ref{sumRand13}.
+\end{proof}
+
+\subsection{Matching, clique and a test in polynomial time}
+
+Fix polynomial size and $\eta=N^{-c}$ for any constant $c>0$.
+The enlarged budget $4t(s+t+1)$ is still polynomial. Choose the
+hard tests to beat this budget. With $b$ of order $(\log N)^2$
+we obtain $\Omega(N/b)$ disjoint factors in a disjunction for
+each of three problems.
+\begin{itemize}
+\item For perfect three-dimensional matching use
+ Theorem~\ref{transfernot},
+fixing the verifier before applying the packing lemma.
+\item For clique on half the vertices use the ordinary placement
+in \emph{Negation bounds for clique and three-dimensional matching},
+\S\ref{placing}.
+\item For a uniform polynomial-time example use Corollary~\ref{negative16}
+of \emph{Robust sunflowers under limited independence}.
+\end{itemize}
+For simultaneous binary full rank
+( Theorem~\ref{binary12})
+we have a conjunction with block length $O(b\log\log N)$ instead.
+Fixing the other inputs does not increase size. Thus even for success $2/3$ under the indicated input law, a worst-case allowance of $q$ negations must satisfy $q\ge\log m-O(1)$. An allowance of one gives advantage at most $\eta+1/m$. The same bounds hold when each input bit permits removal of one demand in Theorem~\ref{releaseRand13}, with $N$ counting permission bits.
+
+For every fixed $0<\gamma\le1$, the leading term $\gamma\log N$ in the expected number of negations is sharp on the full-rank family. Every polynomial-size family with pointwise success at least $(1+\gamma)/2$ needs at least $(\gamma-o(1))\log N$, and one family uses at most $\gamma\lceil\log(N+1)\rceil$. To see the upper bound for any question with polynomial-size circuits, compute it exactly with probability $\gamma$ and give a fair guess otherwise. The following construction proves the asserted cost of exact computation.
+
+\subsection{Simulating a circuit with one negation}
+
+Use the positive simulation $T_j$ of $f$ at Hamming weight $w=j$ from Theorem~\ref{power12}.
+
+Binary search on the weights gives $\lceil\log(N+1)\rceil$ negations, also obtainable by Fischer's simultaneous inversion circuit \cite[pp.~22--23]{monotonequeries}.
+
+There is a different use of the same cuts. The $N+1$ circuits
+\[
+                 [w\ge j]\land T_j\land\neg[w\ge j+1]
+                        \qquad (0\le j\le N)
+\]
+each have just one negation, never accept a negative input, and together accept every positive input exactly once. Sampling one uniformly gives a margin $1/(N+1)$. For the full-rank family this matches the preceding obstruction up to powers of logarithms.
+
+This identifies a quantifier that matters for $\mathrm P$ versus $\mathrm{NP}$. For three-dimensional matching, generating such a covering list of polynomial total size in deterministic polynomial time is equivalent to $\mathrm P=\mathrm{NP}$. In one direction evaluate the entire list and use the hardness of three-dimensional matching \cite[Theorem~3]{kushagra}. In the other direction unroll the polynomial-time decision algorithm into a circuit and apply the construction on each layer. Allowing arbitrary lists without a uniform construction gives the corresponding $\mathrm P/\mathrm{poly}$ condition. A sampler running in polynomial time, without false positives and with inverse-polynomial acceptance on every positive input, gives exactly the one-sided randomized class $\mathrm{RP}$ for general questions. Repeat it polynomially many times for one direction. For the converse fix the random tape of an $\mathrm{RP}$ algorithm and sample a layer, padding to a power of two with zero circuits if necessary.
+
+With merely \emph{positive} acceptance probability the situation changes. Guessing a perfect matching and checking its entries needs no negations at all. Its success can be exponentially small. The distinction between an existing witness, a witness of appreciable probability and an explicitly enumerable covering list persists even when each individual check is this simple.

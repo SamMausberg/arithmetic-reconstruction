@@ -1,0 +1,3 @@
+Binary matroids and weighted supermodular peeling, 24640 passes
+Cyclic rounding, coprime periods through 23, 99794 comparisons
+Pair obstruction, 32 orders fail, released order works, 94 bases in the greedy comparison

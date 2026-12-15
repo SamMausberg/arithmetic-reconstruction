@@ -1,0 +1,778 @@
+\newcommand{\pr}{\mathbb P}
+
+\noindent
+A single equation may already contain many equations on different variables.
+Take $x\in\F_{q^6}$ and suppose $Q(x,x^q)=0$.
+Raising the original equation separately to the powers $q^2$
+and $q^4$ gives
+\[
+ Q(x,x^q)=Q^{[2]}(x^{q^2},x^{q^3})
+          =Q^{[4]}(x^{q^4},x^{q^5})=0,
+\]
+where $[i]$ raises the coefficients to the $q^i$ power.
+In the six base-field coordinates of $x$ the six displayed arguments
+are independent linear forms over $\F_{q^6}$. Indeed a relation would give
+a nonzero polynomial of degree at most $q^5$ with $q^6$ roots.
+The arguments are far from independent random variables.
+We use only the independence of the forms.
+
+Keep $E=\F_{q^m}$, $m\ge N\ge k\ge1$, and the MRD code
+$C\subseteq E^N$ of dimension $k$ from Chapter~\unitref{puncturing23}.
+If $G$ generates $C$, then $G$ takes any $k$ independent vectors
+over $\F_q$ to $k$ vectors independent over $E$. Indeed singularity of
+the square image matrix would give a nonzero word vanishing on a
+$k$-space. The converse follows by choosing a basis in the kernel
+of such a word.
+
+\begin{theorem}
+Let $C$ be MRD. For $0\ne Q\in E[Y_1,\ldots,Y_k]$ of degree $D<q$ and a uniform $x\in\F_q^N$,
+\begin{equation}\label{fp:prob}
+          \pr\{Q(Gx)=0\}\le (D/q)^{\lceil N/k^2\rceil}.
+\end{equation}
+For $t$ independent samples and a nonzero polynomial of degree at most $D$ in each of the $t$ blocks, multiply the right hand side by $t$.
+\end{theorem}
+
+Zullo \cite[Theorems 1.2 and 1.3]{zullo-mrd} bounds the probability for $D=k-1<q$ by
+$2^{1/4}q^{-(N-k+1)/(\tau 2^{k-1})}$, where $\tau=1+\lfloor\log_p(k-1)\rfloor$ in characteristic $p$. That suffices when $k$ is fixed. At fixed rate the exponential dependence on $k$ makes the required length exponential in the punctured length. His questions on the exponent and on fixed rate \cite[\S6]{zullo-mrd} have different answers. We give a polynomial bound in \S\ref{fp:rate} and extend it to $q^2\ge k-1$ and beyond in \S\S\ref{fp:finite}--\ref{fp:private}. Even for $q=4$ and $k=3$, the proposed estimate $c_k q^{-(N-k+1)}$ fails.
+
+\section{How many Frobenius conjugates form a direct sum?}\label{loc:frobenius23-1}
+
+Let $C_i=C^{[i]}$ for $0\le i<m$. Replace the diagonal maps of
+Chapter~\unitref{phase23} by the powers of Frobenius. What takes
+the place of a graded subspace?
+
+\begin{lemma}\label{fp:orbit}
+For every $E$-subspace $T\subseteq E^N$,
+\[
+                \sum_{i=0}^{m-1}\dim(C_i\cap T)\le \frac{mk}{N}\dim T .
+\]
+Every inclusion-maximal selection of conjugates in direct sum has at least $\lceil N/k^2\rceil$ members.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{graded} with $U=C$ and $\rho=k/N$ it suffices to
+test Frobenius-invariant $T$. Its reduced row echelon matrix is unique,
+so Frobenius fixes every entry.
+
+For such a $T$ of dimension $h$, the quotient by $T$ is given by $N-h$ independent base-field forms.
+Its restriction to $C_i$ has rank $\min(k,N-h)$, by extending or shortening the list of forms in the MRD criterion. Thus
+$\dim(C_i\cap T)=\max(0,k+h-N)\le kh/N$.
+This proves that the maximum is at most zero.
+
+Now let $T$ be the direct sum of $r$ selected conjugates. At maximality every $C_i$ meets $T$ nontrivially. Hence $m\le mkrk/N$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Choose $r$ conjugates as in Lemma~\ref{fp:orbit}.
+Stack the corresponding $G^{[i]}$ and complete the rows to a basis of $E^N$, giving a matrix $B$. Write $y=Bx$. On the image of the base-field grid we have
+\begin{equation}\label{fp:grid}
+            y^{[1]}=B^{[1]}B^{-1}y .
+\end{equation}
+On the zero set of $Q(Gx)$ we have, in addition,
+$Q^{[i]}(y_{(i)})=0$ in each selected block of $k$ coordinates.
+These $r$ blocks are disjoint.
+
+Order monomials by total degree, breaking ties lexicographically.
+Equation~\eqref{fp:grid} replaces a $q$th power of any variable by a linear form.
+Each block equation replaces its leading monomial by smaller monomials.
+On multiplying a replacement by any monomial, the order still decreases.
+Thus the functions on the zero set are spanned by monomials with all exponents below $q$ which avoid divisibility by each designated leading term. Indeed the polynomial functions give all functions on a finite set, by interpolation.
+
+In a block with leading exponent $\alpha$, a surviving exponent $\beta$ must satisfy $\beta_j<\alpha_j$ for at least one $j$. At most a fraction $\sum_j\alpha_j/q=D/q$ of the $q^k$ choices do so.
+Counting independently in the disjoint blocks leaves at most $q^N(D/q)^r$ monomials.
+The number of points equals the dimension of the space of all functions on them. This proves~\eqref{fp:prob}.
+
+For several blocks, write the polynomial in the last block and select a nonzero polynomial coefficient. By induction the chance that this coefficient vanishes on the earlier blocks is at most $(t-1)(D/q)^r$. Otherwise use the one-block estimate conditionally, as in \cite[Proposition 4.7]{zullo-mrd}.
+\end{proof}
+
+\section{Exact intersections at fixed rate}\label{fp:rate}
+
+For a matrix $M$ of size $k\times n$ over an extension of $\F_q$, write $M(V)$ for the span over that extension of the images of a base-field subspace $V\subseteq\F_q^n$.
+The \emph{higher-order MRD property} requires, for every finite list of such spaces of dimensions at most $k$,
+\[
+       \dim\bigcap_i M(V_i)=\dim\bigcap_i Z(V_i),
+\]
+where $Z$ is a matrix of independent indeterminates over $\F_q$, and the dimension on the right is over their rational function field.
+This is the all-orders case of \cite[Definition 1.10]{fpg}.
+
+\begin{theorem}\label{fp:puncture}
+Let $2\le k<n\le N\le m$, $q\ge k$ and let $A$ be uniform among full column rank matrices in $\F_q^{N\times n}$. For every $E$-linear MRD code $C$ of dimension $k$ and length $N$,
+\begin{equation}\label{fp:failure}
+\pr\{GA\text{ fails the higher-order MRD property}\}
+\ \le\ 4n q^{nk(k-1)}\bigg(\frac{k-1}{q}\bigg)^{\lceil N/k^2\rceil}.
+\end{equation}
+In particular we may take $m=N=8n^7$ at any fixed limiting rate in $(0,1)$ and the failure probability tends to zero uniformly in $C$ and $q\ge k$.
+\end{theorem}
+
+\begin{proof}
+We recall the determinant step of \cite[Proposition 3.2]{zullo-mrd}, before normalizing any columns.
+By Guo, Xing, Yuan and Zhang \cite[Theorem 1.13 and Corollary 3.2]{fpg}, for an MRD code it suffices to attain each list $V_1,\dots,V_k$ of $(k-1)$-spaces in $\F_q^n$ satisfying
+\begin{equation}\label{fp:hall}
+                  \dim\bigcap_{i\in I} V_i\le k-|I|
+               \qquad (\varnothing\ne I\subseteq\{1,\dots,k\}).
+\end{equation}
+Attainment means that one can choose a basis of rows of the code with row $i$ vanishing on $V_i$. The cited equivalence and enlargement are unchanged by the erratum in version 2.
+
+Choose matrices $A_i$ whose columns are bases of $V_i$.
+Form a square matrix of order $k(k-1)$ with $k-1$ block rows and $k$ block columns.
+In block row $j$ put $MA_1$ in position 1 and $-MA_{j+1}$ in position $j+1$, with zeros elsewhere. Let $P(M)$ be its determinant.
+Whenever the $MA_i$ have full column rank, the kernel of this matrix identifies with $\bigcap_i M(V_i)$. Its triviality is equivalent to independence of the $k$ annihilator lines, precisely attainment.
+The generic code attains the pattern by \cite[erratum, Proposition 3.1]{fpg}, so $P$ is nonzero. Its degree in any one column of $M$ is at most $k-1$. Indeed the contribution of that column has rank at most one in each block row, so a determinant term using more than $k-1$ of its columns vanishes by multilinearity.
+
+First sample the $n$ columns of $A$ independently.
+The opening theorem bounds the chance of a zero for one pattern by
+$n((k-1)/q)^{\lceil N/k^2\rceil}$. There are at most $q^{nk(k-1)}$ lists, by choosing ordered bases. Conditioning on full column rank costs a factor less than four, since
+\[
+ \prod_{i=0}^{n-1}(1-q^{i-N})
+ \ge \tfrac12\cdot\tfrac34\bigg(1-\sum_{j\ge3}2^{-j}\bigg)>\tfrac14 .
+\]
+On this event $GA$ again generates an MRD code by the independence criterion.
+This proves~\eqref{fp:failure}.
+
+For $q\ge k$ we have $(k-1)/q\le q^{-1/(2k^2)}$.
+It suffices to check $q=k$, where $-\log(1-1/k)\ge1/k\ge (\log k)/(2k^2)$. Thus the right side of~\eqref{fp:failure} is at most $4n q^{n^3-N/(2k^4)}$.
+\end{proof}
+
+The code dual to $CA$ then meets the generalized Singleton bound for average-radius list decoding at every list size by \cite[Theorem 1.14]{fpg}. The construction uses no special form of $G$. The hypothesis $q\ge k$ here allows the base field to grow with the length.
+
+\subsection{Using fewer random coordinates}
+Zullo also asks whether one can save randomness.
+For $N>n$ let $d=\min(n,k(k-1))$, and identify $\F_q^n$ with any
+$n$-space in $L=\F_{q^N}$. Instead of a matrix with $Nn$ independent
+entries, use the restriction to this space of
+\[
+                 z\longmapsto \sum_{i=0}^{d-1} a_i z^{q^i},
+\]
+choosing just $d$ independent uniform elements $a_i$ of $L$.
+The same bound~\eqref{fp:failure} holds after conditioning on injectivity.
+
+In fact the images of any $d$ independent vectors are independent
+uniform samples from $L$. The evaluation matrix is invertible by the
+root bound, since a nonzero polynomial of the indicated form cannot
+vanish on a $d$-space. Each determinant uses only the restriction to
+$V_1+\cdots+V_k$, of dimension at most $d$. It therefore has exactly the
+same distribution as before conditioning in the original proof.
+The chance of noninjectivity is at most
+$(q^n-1)q^{-N}/(q-1)<1/2$, by summing over lines. Thus fewer than
+two trials are required on average, with $Nd$ base-field coordinates per
+trial. This saves randomness when $k(k-1)<n$.
+
+\section{A finite test over a small field}\label{fp:finite}
+
+When $q<k$, a nonzero polynomial of degree $k-1$ can vanish on an
+entire MRD system. Our determinant has extra structure. To test it,
+take independent indeterminates $X_1,\ldots,X_n$ and replace the $k$ rows by
+\begin{equation}\label{fp:symbol}
+             M(e)_{ij}=X_j^{q^{e_i}},
+       \qquad 0=e_1<e_2<\cdots<e_k .
+\end{equation}
+Put $D=k-1$, $h=\lceil\log_q(2kD)\rceil$ and $t=k(h+1)$.
+
+\begin{theorem}\label{fp:finite-test}
+Fix any prime power $q$ and $2\le k<n$.
+For each list in~\eqref{fp:hall} and each sequence in~\eqref{fp:symbol}
+with successive gaps at most $h$, test whether
+\begin{equation}\label{fp:test}
+                         P(M(e))\ne0 .
+\end{equation}
+Here $P$ is the determinant of \S\ref{fp:rate}, and the test is a
+polynomial identity test over $\F_q$.
+\begin{enumerate}
+\item If any test fails, for every $N\ge n$ and all sufficiently large
+$m$ there is an MRD code for which \emph{every} full-rank puncturing
+to length $n$ fails the higher-order MRD property.
+\item If all tests pass, the failure probability for every MRD code
+and every $m\ge N\ge \max(n,4t)$ is at most
+\[
+                 4n\,q^{nk(k-1)-N/(2t^3)} .
+\]
+\end{enumerate}
+In particular, the tests decide the fixed-parameter Ultimate GM--MRD
+conjecture \cite[Conjecture 8.1]{fpg} as quantified in \cite[Conjecture 1.1]{zullo-mrd}.
+\end{theorem}
+
+The test is finite for each triple $(q,k,n)$. Its size can be large.
+The point is that a negative answer at any one triple would have a single
+identity as a witness, valid at all lengths.
+
+\begin{proof}[Proof of the first assertion]
+Use the failing sequence in~\eqref{fp:symbol} on $N$ new indeterminates.
+The resulting matrix sends every $k$ independent base-field columns
+to independent columns over the function field. Indeed change base-field
+coordinates so these are the first $k$ columns. In the determinant the
+permutations give distinct monomials. Multiply all these nonzero determinants.
+For each sufficiently large extension a specialization keeps this product
+nonzero, by the polynomial root bound applied one variable at a time.
+This gives an MRD code. Every base-field puncturing just substitutes
+new arguments into~\eqref{fp:symbol}, so the failed identity persists.
+\end{proof}
+
+\subsection{From powers to additive polynomials}
+
+Call a polynomial $q$-linearized if it is a linear combination of the
+powers $X^{q^j}$, $j\ge0$. The coefficients can belong to any extension
+of $\F_q$.
+\begin{lemma}\label{fp:additive}
+Suppose the tests for $P$ pass. For any linearly independent
+$q$-linearized polynomials $f_1,\ldots,f_k$ over a field $K\supseteq\F_q$,
+and any constants $c_{ij}\in K$,
+\[
+                         P\big((f_i(X_j)+c_{ij})_{ij}\big)\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+The determinant has degree exactly $D$ in each row, homogeneously,
+since each block row uses each row of $M$ once. After~\eqref{fp:symbol},
+monomials agree precisely when their exponent sums
+$\sum_i b_{ij}q^{e_i}$ agree for each $j$, where $0\le b_{ij}\le D$.
+At a gap $e_{u+1}-e_u\ge h$ the lower part of such a sum is at most
+$kD q^{e_u}<q^{e_u+h}$. Hence equality of sums is equivalent to separate
+equality above and below the gap. Shortening the gap to $h$ preserves all
+coincidences. Subtracting the smallest exponent also preserves them.
+Thus all strictly increasing nonnegative exponent lists work.
+
+Left multiplication by $L\in\GL_k(K)$ multiplies $P$ by $(\det L)^D$.
+Eliminate among the rows until the $f_i$ are monic with distinct increasing
+degrees $q^{e_i}$. Replace $X_j$ by $T X_j$ for all $j$. The coefficient
+of $T^{D\sum_i q^{e_i}}$ is exactly $P(M(e))$, which is nonzero.
+\end{proof}
+
+\subsection{Keeping a string of Frobenius powers}
+
+Write $W_j=C+C^{[1]}+\cdots+C^{[j]}$. The dimension of $W_h$ is at most $t$.
+There is a base-field space $H\subseteq\F_q^N$ of dimension at least $N/2$
+on which $W=W_h|_H$ has minimum nonzero rank at least $d=\lceil N/(2t)\rceil$.
+Indeed, whenever a nonzero restricted word has smaller rank, restrict
+further to its kernel. This costs less than $N/(2t)$ dimensions and
+drops the dimension of the restricted code. There are at most $t$ steps.
+The restriction of $C$ still has dimension $k$ by the MRD criterion, since $\dim H\ge N/2\ge2t\ge k$.
+
+\begin{lemma}\label{fp:chains}
+Choose coordinates on $H$ over $\F_q$. The space $W$ has a basis in at most
+$k$ strings
+\[
+       w_b,\ w_b^{[1]},\ldots,w_b^{[\ell_b-1]} .
+\]
+Every row in $C|_H$ uses only positions $j$ with $j+h<\ell_b$, counting
+from zero. At least $N/(2t^3)$ conjugates of $W$ can be taken in direct sum.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be Frobenius. Set $D_0=W$, $D_1=W_{h-1}|_H$ and
+$D_{j+1}=D_1\cap\sigma^{-1}D_j$ for $j\ge1$.
+This descending sequence ends at zero. A nonzero stable term would
+be Frobenius invariant, hence contain a nonzero base-field row by
+reduced echelon form, whereas $d\ge2$.
+
+For $j\ge1$ Frobenius induces a semilinear injection
+$D_j/D_{j+1}\to D_{j-1}/D_j$. Start with a basis of the last nonzero
+quotient. Moving down the indices, use the images of the chosen
+representatives and complete them to representatives of a basis at the next
+stage. This gives the strings. Their number is
+$\dim D_0-\dim D_1\le k$. Each row of $C|_H$ lies in $D_h$, proving the
+position bound.
+
+For the last assertion repeat the proof of Lemma~\ref{fp:orbit}.
+If $T$ is rational and $\dim T<d$, it meets each conjugate of $W$
+trivially. If $\dim T\ge d$, each intersection has dimension at most
+$t\dim T/d$. Consequently for \emph{every} $T$ the sum of the $m$
+intersection dimensions is at most $mt\dim T/d$. A maximal direct sum
+of $r$ conjugates has dimension at most $rt$ and meets all conjugates,
+so $r\ge d/t^2$.
+\end{proof}
+
+On an input $x\in H$ keep just the values $z_b=w_bx$ at the beginnings
+of the strings. The remaining values are $z_b^{q^j}$. Each entry of $Gx$
+is therefore a sum of linearized polynomials, with degree in $z_b$ at most
+$q^{\ell_b-h-1}$ when the variable occurs. A string of length at most $h$ cannot occur here.
+
+\begin{lemma}\label{fp:weighted}
+Let $x$ be uniform on $H$.
+A nonzero polynomial in the $z_b$ of individual degrees at most
+$Dq^{\ell_b-h-1}$ vanishes with probability at most $q^{-N/(2t^3)}$.
+\end{lemma}
+\begin{proof}
+Take $r$ direct conjugates as above and complete their strings to a basis
+of the ambient row space by strings of length one. Keep a variable $z$
+for the beginning of \emph{each} string. The values separate the points
+of $H$, since they recover all basis coordinates. For a string of length
+$\ell$, its next value $z^{q^\ell}$ is a linear combination of the basis
+coordinates.
+
+Give $z$ weight $q^{-\ell}$. Each of the last relations replaces a monomial
+of weight one by a sum of terms of weight at most $1/q$. Order monomials
+by weight, breaking ties lexicographically. On the zero set we have
+in addition the $r$ conjugate equations in disjoint groups of variables.
+As in \S\ref{loc:frobenius23-1}, the surviving monomials span all functions there.
+Without the extra equations we count
+$\prod q^\ell=|H|$ monomials. In each group, avoiding the leading monomial
+leaves at most the fraction
+\[
+                \sum_b \frac{Dq^{\ell_b-h-1}}{q^{\ell_b}}
+                \le \frac{kD}{q^{h+1}}\le\frac1q .
+\]
+The $r$ restrictions multiply.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fp:finite-test}, second assertion]
+Sample the $n$ columns independently and condition on their cosets of $H$.
+This adds constants to the $k$ entries of each column of the punctured
+generator. Write $P$ in the string variables $z_{b,j}$ for column $j$.
+Its individual degrees satisfy Lemma~\ref{fp:weighted} since the degree in
+each original column is at most $D$.
+
+The resulting polynomial is nonzero. To see this, specialize
+$z_{b,j}=X_j^{q^{a_b}}$ using nonnegative $a_b$ such that the intervals
+$[a_b,a_b+\ell_b)$ are disjoint. The basis rows correspond to distinct
+$q$-powers. The $k$ independent rows of $G|_H$ thus give $k$ independent
+linearized polynomials. Now apply Lemma~\ref{fp:additive}.
+
+Induction over the $n$ independent samples as in \S\ref{loc:frobenius23-1} gives a failure
+bound $n q^{-N/(2t^3)}$ per list, in every choice of cosets.
+Sum over the lists and condition on full column rank as in \S\ref{fp:rate}.
+\end{proof}
+
+\section{Which symbolic tests pass?}\label{fp:private}
+
+The corrected proof of Guo, Xing, Yuan and Zhang
+\cite[erratum, Theorem 1.2]{fpg} separates one member of a family
+of subspaces by a hyperplane. A strict dimension inequality makes each
+forbidden set of hyperplanes have codimension at least two.
+We give the argument for arbitrary independent linearized polynomials.
+
+\begin{theorem}\label{fp:q2}
+If $q^2\ge k-1$, all tests in Theorem~\ref{fp:finite-test} pass.
+In particular at any fixed rate, for $q^2\ge k-1$ and arbitrary initial MRD
+codes one may take $m=N=4n^3t^3=O(n^6)$.
+\end{theorem}
+\begin{proof}
+Let $M_{ij}=f_i(X_j)+c_{ij}$ as in Lemma~\ref{fp:additive}, over the
+rational function field in the $X_j$. First, $M$ takes every $a\le k$
+independent base-field columns to $a$ independent columns. A change of
+base-field coordinates reduces to the first $a$ columns, since linearized
+polynomials commute with that change. Row elimination gives distinct
+leading degrees. A minor on $a$ such rows is nonzero since the top-degree
+permutation monomials are distinct.
+
+Consider $u$ subspaces $V_i$ of dimensions $k-r_i$, with $r_i>0$,
+$\sum_i r_i=k$, satisfying
+\begin{equation}\label{fp:multi}
+             \dim\bigcap_{i\in I} V_i\le k-\sum_{i\in I}r_i
+                    \quad(\varnothing\ne I\subseteq\{1,\ldots,u\}).
+\end{equation}
+We claim the annihilators of $M(V_i)$ are in direct sum.
+Induct lexicographically on $(k,u)$.
+For $u=1$ this is immediate, and for $u=2$ the two input spaces are
+complementary in their sum of dimension $k$, so the claim follows from
+the independence just proved.
+
+Suppose there is equality in~\eqref{fp:multi} for $2\le |I|<u$.
+Replace these spaces by their intersection $B$, of multiplicity
+$r=\sum_{i\in I}r_i$. The shorter list still satisfies~\eqref{fp:multi}.
+By induction it remains to prove directness within the $r$-dimensional
+annihilator of $M(B)$. Choose base-field coordinates beginning with a
+basis of $B$, and let $L$ have as rows a basis of that annihilator,
+chosen over the field of the variables belonging to $B$.
+On the complementary coordinates $LM$ is of the same form in fresh
+variables, with $r$ independent linearized polynomials because $L$ has
+row rank $r$. The spaces $V_i/B$ for $i\in I$ satisfy~\eqref{fp:multi}
+with $r$ in place of $k$. Apply induction there and pull the annihilators
+back by $L$.
+
+We may now assume strict inequality for all such $I$.
+In the dual of the input space choose a nonzero form vanishing on $V_u$
+and on no other $V_i$ identically. Indeed, among forms vanishing on $V_u$,
+vanishing also on $V_i$ has codimension
+\[
+                  \dim V_i-\dim(V_i\cap V_u)\ge r_u+1\ge2 .
+\]
+The $u-1\le q^2$ forbidden subspaces cannot cover, since they all contain
+zero. Take the kernel as the first $n-1$ coordinates, denoting it by $H'$.
+Choose the output basis so $f_k$ has strictly highest degree $e$.
+
+For $i<u$ use a basis of $V_i\cap H'$ followed by one vector with last
+coordinate one. Put $X_n=1/T$ and multiply the image of that last vector
+by $T^e$. At $T=0$ it becomes a nonzero multiple of the last coordinate
+vector. The other images are unchanged. The spaces for the first $k-1$
+rows on $H'$ now have data
+\[
+     (V_i\cap H',r_i)\quad(i<u),\qquad (V_u,r_u-1)
+\]
+in dimension $k-1$, omitting the last pair if $r_u=1$.
+The dimension condition follows from strictness on proper nonsingleton
+sets, and from the original condition on the full list if retained.
+
+By induction the corresponding annihilators form a direct sum in the
+first $k-1$ dual coordinates. These are exactly the specialized
+annihilators for $i<u$, together with the part of the last annihilator
+having last coordinate zero. The latter part has codimension one in the
+last annihilator since $M(V_u)$ projects injectively to the first $k-1$
+coordinates. One more vector therefore completes a basis. All specialized
+image matrices keep full column rank, so the annihilator bases lift by
+elimination using minors nonzero at $T=0$. Their determinant remains
+nonzero over the function field. This proves the claim.
+
+Take $u=k$, all $r_i=1$, and $f_i=X^{q^{e_i}}$ to obtain~\eqref{fp:test}.
+The asserted length follows from Theorem~\ref{fp:finite-test} since
+$2k(k-1)\le2(q^2+1)q^2\le q^6$, so $h\le6$. The failure probability is at most $4nq^{-n^3}$.
+\end{proof}
+
+\subsection{Counting points in the dual space}
+
+One need not decide in advance which $V_i$ to put in the hyperplane.
+This improves the range considerably. For example, over $\F_4$ it allows
+$k=257$.
+
+\begin{lemma}\label{fp:separate}
+Let $u\ge3$, $r_i\ge1$, $\sum_i r_i=k$, and let $U_i$ be subspaces of an
+$(s+k)$-dimensional space over $\F_q$, with $\dim U_i=s+r_i$.
+Suppose
+\[
+    \dim\sum_{i\in I} U_i\ge s+\sum_{i\in I}r_i
+\]
+for every nonempty $I$, strictly for $2\le |I|<u$.
+There is a vector in exactly one $U_i$ in either of the following ranges.
+\[
+ \begin{array}{ll}
+        q=2, & u\le9,\\
+        q\ge3, & u-1\le q^{\lfloor q^2/3\rfloor-1}.
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Each pair intersects in dimension at most $s-1$, so $s\ge1$.
+Put $L=1$ if $q=2$ and $L=\lfloor q^2/3\rfloor$ otherwise.
+Join two indices if their spaces intersect in dimension at least $s-L$.
+Order one connected component so that each space after the first meets
+an earlier neighbor. Renumber it $1,\ldots,b$. Write
+\[
+ H_i=U_1+\cdots+U_i,\qquad h_i=\dim(U_i\cap H_{i-1}),\qquad
+ l_i=s-h_i ,
+\]
+with $H_0=0$. Then $l_i\le L$ for $i>1$ and
+\begin{equation}\label{fp:charge}
+          \sum_{i>1} l_i=\dim H_b-s-\sum_{i=1}^b r_i\ge0.
+\end{equation}
+The $l_i$ may be negative.
+
+Count the $q^{s+r_i}-q^{h_i}$ vectors of $U_i$ outside $H_{i-1}$.
+If a counted vector belongs to another member of this component,
+assign it to one such member, necessarily later. All unassigned vectors
+belong to exactly one member of the component.
+
+Fix a recipient $U_j$. As $i$ runs from $1$ to $j-1$ the dimension of
+$U_j\cap H_i$ increases from zero to $h_j$.
+At an increase from $a$ to $c$ the assignments come from
+$B=U_i\cap U_j$ outside $H_{i-1}$. Now $\dim B\le\min(c,s-1)$,
+and $B/(B\cap H_{i-1})$ has dimension at most $c-a$.
+Hence this increase brings at most
+\[
+       (1-q^{a-c}) q^{\min(c,s-1)}
+          \ \le\ \sum_{\nu=a+1}^c (1-q^{-1})q^{\min(\nu,s-1)}
+\]
+assignments. For the inequality, expand the left factor geometrically
+and use $\min(\nu,s-1)\ge\min(c,s-1)-(c-\nu)$.
+Summing the increases and dividing by $q^s$ bounds the entire receipt by
+\[
+ F(h_j)=
+ \begin{cases}
+ q^{h_j-s},&h_j\le s-1,\\[2pt]
+ q^{-1}+(h_j-s+1)(q-1)q^{-2},&h_j\ge s .
+ \end{cases}
+\]
+The first space receives nothing.
+
+Suppose $q\ge3$. For $i>1$ the number counted, less the number
+received, after division by $q^s$, is at least
+\begin{equation}\label{fp:unit}
+ q^{r_i}-q^{-l_i}-F(h_i)
+      \ \ge\ \frac{3q-1}{q^2} l_i+\frac1{q^2}.
+\end{equation}
+For $1\le l_i\le L$ the left side is at least $q-2q^{-l_i}$.
+At $l_i=1$ the bound follows from $q^2\ge5$. For $2\le l_i\le L$
+the right side is at most $q-1/3+1/q^2\le q-2/q^2$.
+At $l_i=0$ use $q-1-2/q\ge1/q^2$. Finally if $l_i=-a<0$ then
+$a\le r_i$ and $(3q-1)a-q^2 F(s+a)=2q(a-1)+1$.
+
+The first space contributes at least $q-q^{-s}>1/q^2$.
+By~\eqref{fp:charge} the component has more than $b q^{s-2}$ vectors
+belonging to just one member. If another component exists then $s>L$,
+and the spaces outside can account for at most
+$b(u-b)q^{s-L-1}\le b q^{s-2}$ of these vectors, by the choice of edges.
+This proves the assertion.
+
+For $q=2$ the left side of~\eqref{fp:unit} is at least $l_i$.
+Indeed for $l_i=1,0$ it is at least $1,1/4$, respectively, and
+$F(s+a)=(a+3)/4\le a$ for $a\ge1$.
+The first space contributes at least $2-2^{-s}$.
+Thus a single component suffices. Suppose there is more than one
+and no private vector. Work in a smallest component, of size at most
+four, measuring cardinalities in units of $2^s$. Each member $U_i$
+there has $r_i=1$. Indeed at most three neighbours can cover at most
+$1/2$ apiece, and each of the other spaces at most $1/4$.
+The total is at most $3/2+5/4<4$.
+
+Each such $i$ has a neighbour. Otherwise even eight contributions of
+$1/4$ cannot cover, since all contain zero. Fix a neighbour $j$.
+The space $U_i\cap U_j$ has codimension two in $U_i$, so every other
+intersection $U_i\cap U_k$ adds at most three quarters of its size.
+A single neighbour would therefore cover, together with all the
+nonneighbours, at most $1/2+7\cdot3/16<2$.
+
+If $k\ne i$ is another neighbour of $j$, then
+$\dim(U_i+U_j+U_k)\ge s+4$ by strictness. Since
+$\dim(U_i+U_j)=s+3$, we have
+$\dim(U_k\cap(U_i+U_j))\le s$. This intersection contains the sum
+of $U_k\cap U_i$ and $U_k\cap U_j$, the latter of dimension $s-1$.
+Thus $U_k\cap U_i$ adds at most \emph{half} its size beyond
+$U_i\cap U_j$.
+
+If $i$ has two neighbours, the bound $1/2+3/8+6\cdot3/16=2$
+is therefore strict, since $j$ too has at least two neighbours.
+Otherwise every vertex in this component has degree three.
+It is a clique on four vertices, and the improved estimate applies
+to both remaining neighbours, giving at most
+$1/2+2\cdot1/4+5\cdot3/16<2$. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{fp:wide}
+All tests in Theorem~\ref{fp:finite-test} pass for $q=2$, $k\le9$,
+and for $q\ge3$, $k-1\le q^{\lfloor q^2/3\rfloor-1}$.
+In these ranges $m=N=4n^3t^3=O(n^6(1+\log n)^3)$ suffices at fixed rate.
+\end{corollary}
+\begin{proof}
+In the strict case of Theorem~\ref{fp:q2} take $U_i=V_i^\perp$
+and $s=n-k$. The hypotheses of Lemma~\ref{fp:separate} are precisely
+the dual statements of~\eqref{fp:multi} and its strict inequalities.
+Its vector is a form vanishing identically on just one $V_i$.
+Relabel this member last and proceed as before. The number of members
+never increases in the induction. Apply Theorem~\ref{fp:finite-test}.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\subsection{Removing the dimension restriction over larger fields}
+
+\begin{theorem}\label{fp:alllarge}
+If $q\ge3$, all tests of Theorem~\ref{fp:finite-test} pass for every
+$2\le k<n$. In particular $m=N=4n^3t^3$ suffices at fixed rate.
+\end{theorem}
+
+\begin{proof}
+We prove a stronger version of Lemma~\ref{fp:separate}.
+Let $s\ge1$, $r_i\ge1$, $\dim U_i=s+r_i$, with pair intersections
+of dimension at most $s-1$. Assume only
+$\dim\sum_{i\in I} U_i\ge s+\sum_{i\in I}r_i$ for every nonempty $I$.
+Call a vector private if it belongs to exactly one member.
+Measure numbers of vectors in units of $q^s$. We claim that the private
+vectors have measure at least one. The claim holds for one member.
+Assume it for all proper subfamilies and suppose the claim fails.
+
+Use $H_i,h_i,l_i$ as in the preceding proof, this time ordering the
+entire family greedily. At each step maximize $h_i$ among the remaining
+choices. Put
+\[
+                 S=\sum_{i>1}(l_i-2)_+,
+                 \qquad x_+=\max(x,0).
+\]
+The count and assignment argument in that proof applies to any order
+and uses the same receipt bound $F$. For $i>1$ we have
+\[
+ q^{r_i}-q^{-l_i}-F(h_i)
+ \ge \min(l_i,2)+2/9.
+\]
+For $l_i>0$ use $q-2/q\ge7/3$, and for $l_i=0$ use $q-1-2/q\ge1/3$.
+For $l_i=-a<0$ use $a\le r_i$ and
+$F(s+a)\le1/3+2(a+1)/9\le a-2/9$.
+The first member contributes at least $q-q^{-s}>1+2/9$.
+Summing and applying~\eqref{fp:charge}, private measure less than one forces
+\begin{equation}\label{fp:largecost}
+                        S>2u/9 .
+\end{equation}
+
+Fix an integer $L\ge2$ and let $r$ count indices $i>1$ with $l_i>L$.
+Suppose $r>0$. Split the order into $r+1$ consecutive intervals,
+starting a new one at each such index. At the beginning of each
+interval every remaining member meets the preceding span in dimension
+at most $s-L-1$, by greediness. This also holds at the first interval
+since $r>0$ implies $s>L$.
+
+By induction the private measures within these intervals sum to
+at least $r+1$. Consider a vector belonging to members in $b\ge2$
+different intervals. It contributes at most $b$ counts to this sum.
+In at least $b-1$ intervals it lies in the intersection of a member
+with the span preceding the interval. Since $b\le2(b-1)$, passing
+from the sum to global private measure loses at most
+$2u q^{-L-1}$. Thus $r\le2u q^{-L-1}$, also true when $r=0$.
+
+Summing the counts $r$ over $L=2,3,\ldots$ gives
+\[
+                 S\le 2u q^{-2}/(q-1)\le u/9.
+\]
+This contradicts~\eqref{fp:largecost} and proves the claim.
+Apply it in the strict case exactly as in Corollary~\ref{fp:wide}.
+\end{proof}
+
+\section{Examples with too many zeros for the full linear exponent}
+
+The degree bound in~\eqref{fp:prob} cannot be relaxed to $q$ even for the ordinary Gabidulin code, where $Y_1-Y_0^q$ vanishes everywhere \cite[Remark 4.9]{zullo-mrd}.
+A change of Frobenius step puts a related example strictly below this threshold.
+
+\begin{proposition}\label{fp:counter}
+Let $q=p^e$ with $p$ prime and $p<k\le q$. For every $N\ge k$ coprime to $e$ there is an $[N,k]$ MRD code over $\F_{q^N}$ and a polynomial of degree $p$ for which the probability in~\eqref{fp:prob} is $q^{-N(1-1/e)}$.
+\end{proposition}
+\begin{proof}
+Choose $s$ with $es\equiv1\pmod N$. For a basis of $\F_{q^N}$ over $\F_q$ use as generator rows the evaluations of $z\mapsto z^{q^{js}}$, $0\le j<k$. Since $s$ is coprime to $N$, this is a generalized Gabidulin code \cite[Definition 2.7 and Theorem 2.8]{fph}.
+For uniform $z$, the first two entries of $Gx$ are $z$ and $z^{q^s}$. The equation $Y_1-Y_0^p=0$ reads $z^{p^{es-1}}=z$, since Frobenius is injective.
+Now $N\mid es-1$ and $\gcd(e,es-1)=1$, so $\gcd(eN,es-1)=N$.
+Exactly $p^N$ of the $p^{eN}$ elements satisfy the equation.
+\end{proof}
+
+With $q=4$, $k=3$ and odd $N$, the probability is $4^{-N/2}$.
+Its ratio to $4^{-(N-2)}$ tends to infinity. This rules out the uniform estimate proposed in \cite[\S6]{zullo-mrd}. A different example shows that even restricting to prime fields
+does not give the proposed constant.
+
+\begin{proposition}
+Take $q=k=3$ and $N=4\cdot5^{u-1}$, where $u\ge1$.
+There is an $[N,3]$ MRD code over $\F_{3^N}$ on whose system a quadratic
+vanishes with probability at least $5^u\,3^{-N}$.
+\end{proposition}
+\begin{proof}
+Both $2$ and $3$ have order $N$ modulo $5^u$. Indeed each has order
+four modulo $5$, and the fourth powers $16,81$ are not $1$ modulo $25$.
+Taking a fifth power increases the valuation of the difference from $1$
+by exactly one, by the binomial theorem. Thus $3^s\equiv2\bmod 5^u$
+for some $s$ coprime to $N$. In the preceding construction with
+step $s$, $Y_1-Y_0^2$ vanishes at every $5^u$-th root of unity,
+and all these roots belong to $\F_{3^N}$.
+\end{proof}
+
+\section{List decoding over every base field}\label{fp:capacity}
+
+A bounded loss of dimension is harmless if one can restore a few rows.
+Yuan and Zhu \cite[Theorem 1.1]{fpy} prove average-radius list decoding
+up to capacity for random Gabidulin codes over any fixed base field,
+with extension degree linear in $n$ at a fixed gap. We obtain the same
+decoding guarantee with polynomial extension degree for the dual of a
+random puncturing of \emph{any} MRD code. Here $h,t$ are as in \S\ref{fp:finite}.
+
+\begin{theorem}\label{fp:list}
+Let $2\le k<n$, $1\le L<k$ and
+\[
+         A_*=L\lceil\log_q(L+1)\rceil,\qquad d=k-A_*>0 .
+\]
+For $m\ge N\ge\max(n,4t)$ take $C$ and the random full-rank matrix $A$
+as in Theorem~\ref{fp:puncture}, but allow every prime power $q$.
+Except with probability at most $4nL q^{(L+1)nk-N/(2t^3)}$, for every
+$2\le u\le L+1$, all distinct words $c_1,\ldots,c_u$ of $(CA)^\perp$
+and every $y\in E^n$,
+\[
+                    \sum_{i=1}^u \rk_q(y-c_i)>(u-1)d .
+\]
+\end{theorem}
+
+At fixed rate with any fixed $0<\varepsilon<k/n$, choose
+$L=\lceil2k/(n\varepsilon)\rceil$ and $m=N=4(L+1)nkt^3$.
+For large $n$, $A_*\le\varepsilon n/2$, so $Ld/((L+1)n)\ge k/n-\varepsilon$.
+The failure probability is at most $4nL q^{-(L+1)nk}$, with
+$N=O_\varepsilon(n^5(1+\log n)^3)$.
+The dual has rate $1-k/n$. Thus it is average-radius list decodable to
+within $\varepsilon$ of capacity, with list size $O(1/\varepsilon)$.
+This is a statement about distances, independent of algorithms.
+
+\begin{lemma}\label{fp:slack}
+Let $2\le u\le L+1$ and let $V_1,\ldots,V_u\subseteq\F_q^n$ have
+dimensions at most $d$. Suppose that for every partition into $b$ blocks,
+\begin{equation}\label{fp:partition}
+           \sum_{J\text{ a block}}\dim\bigcap_{i\in J}V_i\le(b-1)d .
+\end{equation}
+For $M=M(e)$ as in~\eqref{fp:symbol}, with arbitrary strictly increasing
+nonnegative exponents, the only solution of
+\[
+               M v_1=\cdots=M v_u,\qquad v_i\in(V_i)_{K}
+\]
+is zero, where $K=\F_q(X_1,\ldots,X_n)$.
+\end{lemma}
+\begin{proof}
+First keep only the $d$ rows of highest degrees. We claim that the
+solution space then has dimension at most $(u-1)\lceil\log_q u\rceil$.
+Each $V_i$ maps injectively by the distinct-monomial argument in \S\ref{fp:finite},
+so we need only bound the intersection of the images.
+
+By \cite[Lemmas 2.18 and 2.19]{fpy}, condition~\eqref{fp:partition}
+allows enlargement to a list satisfying~\eqref{fp:multi} with $d$ in place
+of $k$, now allowing zero multiplicities. Discard the zero multiplicities.
+For the remaining $v$ members the annihilators span dimension at least
+$d-(v-1)\lceil\log_q v\rceil$. We give the argument of
+\cite[Lemma 5.1]{fpy} to check that gaps in the powers cause no change.
+
+Induct on $d$. One member suffices when $v=1$. Put
+$a=\lceil\log_q v\rceil$. If all multiplicities are at most $a$, the
+largest annihilator alone suffices. Otherwise take $r_v>a$.
+Call a nonempty index set tight if it gives equality in~\eqref{fp:multi}.
+Two overlapping tight sets have tight union by the dimension formula
+for their two intersections of spaces. Thus maximal tight sets avoiding
+$v$ partition the first $v-1$ indices. For each such set $I$, its
+intersection space has image of dimension at least $r_v$ modulo the
+last space, by applying~\eqref{fp:multi} to $I\cup\{v\}$.
+Since $(v-1)q^{-r_v}<1$, a hyperplane through the last space can avoid
+containing any of these intersections. Intersect all spaces with this
+hyperplane and lower $d,r_v$ by one. The inequalities persist since
+each tight intersection avoiding $v$ loses a dimension.
+Specialize the last input coordinate to infinity exactly as in
+Theorem~\ref{fp:q2}. The specialized annihilators contain the smaller
+system in the first $d-1$ coordinates and one additional independent
+vector from the last member. This proves the rank bound by induction.
+
+Now restore the omitted rows in order of \emph{decreasing} degree.
+Before restoring the row $(X_j^{q^e})_j$, the solution space has a basis
+defined over $\F_q(X_1^{q^{e+1}},\ldots,X_n^{q^{e+1}})$.
+In any nonzero basis vector some $v_i-v_1$ is nonzero, by the one-block
+partition in~\eqref{fp:partition}. The new row detects this difference,
+since its entries are linearly independent over that smaller field.
+Indeed after clearing denominators the monomials have different exponent
+vectors modulo $q^{e+1}$. Thus each restored row lowers the dimension
+by at least one until it is zero. We have $A_*$ such rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fp:list}]
+For a fixed list satisfying Lemma~\ref{fp:slack} form the block matrix of
+\S\ref{fp:rate}, now with $u$ block columns of widths $\dim V_i$. The lemma says
+it has full column rank on every symbolic matrix~\eqref{fp:symbol}.
+It still does on any matrix $(f_i(X_j)+c_{ij})$ from Lemma~\ref{fp:additive}.
+Indeed first row-reduce the linearized polynomials to distinct leading
+degrees, acting invertibly on each block row. Choose a nonzero full
+column minor for the resulting leading powers. On scaling the variables
+by $T$, its top coefficient is that same minor, since every selected
+row has a specified leading degree.
+
+As in Theorem~\ref{fp:finite-test}, condition on the input cosets and
+write this matrix in string variables. Its specialization on disjoint
+intervals of powers has full column rank by the preceding paragraph.
+Choose a nonzero full column minor before specialization. Its degree per
+original input column is at most $u-1\le k-1$ by the block-row argument
+in \S\ref{fp:rate}. Lemma~\ref{fp:weighted} and induction over the columns apply as
+before. There are at most $q^{ndu}$ lists for each $u$, by padding
+spanning lists with zeros. Conditioning on full rank gives the stated
+exceptional probability. Hence with the asserted probability every such
+matrix for $M=GA$ has trivial kernel.
+
+Suppose the distance inequality fails. Choose the least offending $u$
+and a center minimizing the sum for those words. Write $x_i=y-c_i$
+as columns. Let $V_i$ be their base-field supports, obtained by expanding
+the entries of $x_i$ in a base-field basis of $E$ and spanning the
+coefficient vectors in $\F_q^n$. Then $\dim V_i=\rk_q x_i$ and
+$x_i\in(V_i)_E$. The $Mx_i$ all agree.
+
+For any nonempty $J$, project $V_j$ for one $j\in J$ onto
+$B=\bigcap_{i\in J} V_i$ along a complement. Subtract the resulting
+component of $x_j$ from the center. For the members of $J$ no support
+increases, and the $j$th dimension drops by at least $\dim B$.
+For the full list minimality gives $B=0$. For a proper $J$ we obtain
+\[
+             \sum_{i\in J}\dim V_i-\dim B\ge(|J|-1)d
+\]
+by the choice of $u$, with equality for a singleton.
+Taking complements of singletons shows $\dim V_i\le d$. Summing the
+inequalities over the blocks of any nontrivial partition and using
+$\sum_i\dim V_i\le(u-1)d$ gives~\eqref{fp:partition}.
+Thus the common-image equations have only the zero solution, contradicting
+distinctness.
+\end{proof}

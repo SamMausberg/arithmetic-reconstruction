@@ -1,0 +1,511 @@
+\newcommand{\expec}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+
+\noindent
+Take $300$ independent variables, each $1$ or $-1$ with probability
+$1/600$ apiece, and zero otherwise. Write $S$ for their sum. Toss a
+separate fair coin to choose $X=5/2$ or $-5/2$. If $P$ is a Poisson
+variable of mean one independent of $X$, then
+\begin{equation}\label{pm:example}
+  \expec|X+S|^{9/2}>154.936>154.932>
+                    \expec|X+P-1|^{9/2}.
+\end{equation}
+For this example the two budgets, the sum of the variances and
+the sum of the absolute moments of order $9/2$, are both one.
+The proposed upper bound is the last expression in \eqref{pm:example}.
+
+\section{Shifts in the exact moment bound}
+
+Fix $A,B>0$ and $p>2$. Put $c=(A/B)^{1/(p-2)}$ and
+$\lambda=B/c^2$. Thus $c^p\lambda=A$. Let $P_\lambda$ have the
+Poisson law of mean $\lambda$. For a centred $X$ with finite $p$th
+moment consider the formula
+\begin{equation}\label{pm:formula}
+   \sup_{(Y_j)}\expec\left|X+\sum_jY_j\right|^p
+       =\max_{\pm}\expec|X\pm c(P_\lambda-\lambda)|^p .
+\end{equation}
+The supremum is over finite families of independent centred real variables,
+jointly independent of $X$, with
+\[
+        \sum_j\expec |Y_j|^p=A,\qquad \sum_j\expec Y_j^2=B .
+\]
+The Poisson variable is independent of $X$.
+Pinelis \cite[Theorem~1.3, $q=p$]{pm:p} proved \eqref{pm:formula}
+for $p\ge5$, and suggested after Corollary~1.7 that it should hold
+also for $4<p<5$.
+
+\begin{theorem}\label{pm:result}
+Let $4<p<5$. For every $A,B>0$ and all sufficiently large
+$R$, \eqref{pm:formula} fails with $X=\pm cR$ equiprobably.
+One may use $R$ a positive integer and $R^4$ identically distributed
+symmetric summands. The same examples disprove the upper bound with
+inequalities in both constraints.
+\end{theorem}
+
+Our examples use the shift. At $X=0$, Ivanisvili \cite[Theorems~I and~K]{pm:i}
+reports the formula for sufficiently small and sufficiently large
+$\lambda$, for fixed $4<p<5$. We leave the intervening range open.
+For $3<p<4$ symmetry is exactly what makes the
+Gaussian formula work for every pair of budgets
+(Theorem~\ref{pm:classification}).
+
+\begin{proof}
+Divide by $c$. Let $T$ be the sum of $n=\lceil R^4\rceil$ independent
+copies of a variable taking each of $1,-1$ with probability
+$\lambda/(2n)$ and zero with probability $1-\lambda/n$. Take
+$n\ge\lambda$. Multiplying each copy by $c$ gives the required budgets.
+Set $U=P_\lambda-\lambda$. By symmetry the two signs in
+\eqref{pm:formula} give the same answer. We compare
+$\expec h(T/R)$ with $\expec h(U/R)$, where
+\[
+ h(x)=\tfrac12\bigl(|1+x|^p+|1-x|^p\bigr)
+ =1+\binom p2 x^2+\binom p4 x^4+\binom p6 x^6+O_p(x^8).
+\]
+This estimate holds on the whole line. Taylor's theorem suffices for
+$|x|\le 1/2$ and the growth at infinity is of order less than eight.
+
+Write $a_n=1-1/n$, $b_n=1-2/n$. The even moments are
+\[
+\begin{array}{c|cc}
+          &T & U\\ \hline
+   2      &\lambda &\lambda\\
+   4      &\lambda+3a_n\lambda^2 &\lambda+3\lambda^2\\
+   6      &\lambda+15a_n\lambda^2+15a_nb_n\lambda^3&
+             \lambda+25\lambda^2+15\lambda^3 .
+\end{array}
+\]
+For $T$ group indices in the expansion by equality. Only partitions
+into even blocks contribute. For $k$ blocks their weight is
+$(n)_k(\lambda/n)^k$, with $(n)_k$ the falling factorial.
+For $U$ the generating function $\exp(\lambda(e^t-1-t))$ counts
+partitions without singletons, with weight $\lambda^k$.
+In particular both eighth moments are bounded in terms of $\lambda$
+alone. At order six the second count includes ten partitions into
+two triples. These give the difference
+\[
+  \expec h(T/R)-\expec h(U/R)
+       =-10\lambda^2\binom p6 R^{-6}+O_{p,\lambda}(R^{-8}).
+\]
+The discrepancy at order four contributes $O(R^{-4}/n)$, included
+in the error. Now $\binom p6<0$.
+\end{proof}
+
+\section{Splitting Poisson jumps between the two signs}
+
+There is a strict maximum at an equal split, among centred Poisson
+competitors with the same jump magnitude. To see this write
+\[
+ V_t=P_{\lambda(1+t)/2}-P'_{\lambda(1-t)/2}-\lambda t,
+ \qquad -1\le t\le1,
+\]
+with independent Poisson variables. Then $F(t)=\expec h(V_t/R)$
+is even. For fixed $p,\lambda$ as above and large $R$ it is strictly
+concave. Indeed set $f(x)=h(x/R)$ and
+\[
+         Lf(x)=\tfrac12(f(x+1)-f(x-1))-f'(x).
+\]
+Differentiating the two Poisson series twice gives
+$F''(t)=\lambda^2\expec L^2f(V_t)$. The series and the differentiated
+series converge uniformly since the means are bounded and the functions
+and their first two derivatives grow at most polynomially.
+The operator $L$ lowers polynomial degree by three and
+$L^2x^6=20$. In applying $L^2$ to the Taylor remainder for $f$, the
+function and its first two derivatives at $x+j$, $|j|\le2$, are all
+$O_p(R^{-8}(1+|x|)^8)$. This follows by the same two ranges as before,
+applying Taylor's theorem also to $h'$ and $h''$. Hence uniformly in $t$,
+\[
+ F''(t)=20\lambda^2\binom p6 R^{-6}+O_{p,\lambda}(R^{-8})<0 .
+\]
+This locates the maximum only within the indicated family.
+
+\paragraph{Checking \eqref{pm:example}.}
+Put $H(k)=\tfrac12\sum_{\pm}|5/2\pm k|^{9/2}$. Lower bound the
+first expectation and upper bound the second by
+\[
+ \sum_{j=0}^{12}\binom{300}j\frac{299^{300-j}}{300^{300}2^j}
+          \sum_{i=0}^j\binom ji H(2i-j),\qquad
+ \frac{\displaystyle\sum_{k=0}^{17}H(k-1)/k!+
+            10\cdot21^5/(9\cdot18!)}{\displaystyle\sum_{k=0}^{18}1/k!}.
+\]
+The first sum keeps only outcomes with at most twelve nonzero jumps.
+For $k\ge18$ the majorant $(k+3)^5/k!$ has successive ratios below
+$1/10$. The stated decimals follow by rounding $\sqrt{2a}$ outwards
+to eight decimal places in $(a/2)^{9/2}=a^4\sqrt{2a}/32$.
+
+\section{The Gaussian bound below four}\label{loc:moments23-4}
+
+For $3<p<4$ the conjectured answer in \cite[(18)]{pm:p} is different.
+Ivanisvili \cite[Theorems~D and E]{pm:i} proves it when the characteristic
+function of $X$ is nonnegative and disproves it in general.
+The first question in \cite[\S10(5)]{pm:i} concerns symmetric shifts
+whose characteristic function changes sign. Even the fair coin, with
+characteristic function $\cos t$, raises this difficulty.
+
+\begin{theorem}\label{pm:gauss}
+Let $3<p<4$. If $X$ is symmetric with finite $p$th moment, then for
+every $A,B>0$, under the same independence and budget conditions as before,
+\begin{equation}\label{pm:below}
+ \sup_{(Y_j)}\expec\left|X+\sum_jY_j\right|^p
+      =A+\expec|X+\sqrt B\,Z|^p ,
+\end{equation}
+where $Z$ is an independent standard normal. The same answer holds
+if both constraints are upper bounds.
+\end{theorem}
+
+\paragraph{The estimate.}
+If $0\le a\le g$ and $a^2+b^2\le g^2$, then
+\begin{equation}\label{pm:disk}
+           |e^{-a}\cos b-e^{-g}|\le g-a.
+\end{equation}
+Indeed write $d=g-a$. Both $e^{-a}-e^{-g}$ and $e^{-a}(1-\cos b)$
+belong to $[0,d]$. For the second, this is clear if $d\ge2$, and otherwise
+\[
+  e^{-a}(1-\cos b)\le e^{-a}b^2/2
+   \le d e^{-a}(a+d/2)\le d.
+\]
+Take their difference. The absolute value in \eqref{pm:disk} lets the
+characteristic function have either sign.
+
+\begin{proof}[Proof of Theorem~\ref{pm:gauss}]
+We include the reduction of \cite[Corollary~2.5 and \S5]{pm:i}.
+Replace each $Y_j$ by a sum of an independent Poisson number, of mean
+one, of independent copies. This cannot decrease the expectation.
+Indeed, fixing all other terms with sum $v$, put $f(x)=|v+x|^p$ and
+$u(s)=\expec f(s+Y_j)-f(s)$. Then $u''\ge0$ by convexity of $f''$
+and centring. Differentiation on bounded intervals is dominated by
+a constant times $1+|Y_j|^p$. The expected increment upon adding a
+copy to any independent centred sum is at least $u(0)$, by Jensen.
+Thus after $k$ copies the expectation is at least $f(0)+ku(0)$.
+Average over the count. All moments used here are finite since a sum
+of $k$ copies has $L^p$ norm at most $k\|Y_j\|_p$.
+
+Write $W$ for the sum after these replacements, excluding $X$, and
+$G$ for the sum of the laws of the $Y_j$. At each frequency $t$,
+\[
+ \expec e^{itW}=e^{-a+ib},\quad
+ -a+ib=\int(e^{itx}-1-itx)\,dG(x),\quad
+ g=\tfrac12Bt^2.
+\]
+Here $\int x\,dG=0$, $\int x^2\,dG=B$, and $\expec W^2=B$.
+The Taylor remainder for $e^{iu}$ has modulus at most $u^2/2$
+after its linear term. Thus $a\ge0$ and $a^2+b^2\le g^2$.
+
+For $2<p<4$, a change of variable gives
+\[
+ C_p|x|^p=\int_0^\infty
+     \bigl(\cos(tx)-1+(tx)^2/2\bigr)t^{-p-1}\,dt .
+\]
+The integrand is nonnegative and the integral at $x=1$ is finite
+and positive. Apply this identity to $X+W$, $X+\sqrt B\,Z$ and
+the measure $G$, using Tonelli. The two second moments agree and
+$\phi_X(t)=\expec e^{itX}$ is real. Hence
+\begin{align*}
+ C_p\bigl(\expec|X+W|^p-\expec|X+\sqrt B\,Z|^p-A\bigr)
+  =\int_0^\infty
+  \bigl[\phi_X(t)(e^{-a}\cos b-e^{-g})-(g-a)\bigr]t^{-p-1}\,dt
+  \le0
+\end{align*}
+by \eqref{pm:disk}. The answer increases with $B$ by adding
+independent Gaussian noise and using convexity.
+
+For sharpness take $n$ independent normal summands of variance $s^2/n$
+and one more summand taking values $\pm n$ with total probability
+$q=(B-s^2)/n^2$ split equally, and zero otherwise. For large $n$
+choose $0\le s\le\sqrt B$ by continuity so that
+\[
+          n^{p-2}(B-s^2)+n^{1-p/2}s^p\expec|Z|^p=A.
+\]
+At the endpoints the left side straddles $A$. Thus $s\to\sqrt B$
+and $qn^p\to A$. Condition on the last summand. The no-jump contribution
+tends to $\expec|X+\sqrt B\,Z|^p$, and the other two contributions
+together tend to $A$, since $(X+sZ)/n\to0$ in $L^p$.
+\end{proof}
+
+\section{Which shifts work for every pair of budgets?}\label{loc:moments23-6}
+
+Consider now \emph{any} $X$ with finite $p$th moment. In particular,
+centring is not assumed in \cite[(18)]{pm:p}. The remaining questions
+in \cite[\S10(5)]{pm:i} concern asymmetric shifts.
+
+\begin{theorem}\label{pm:classification}
+Fix $3<p<4$. Formula \eqref{pm:below} holds for all $A,B>0$ if and
+only if $X$ and $-X$ have the same law. In fact, for asymmetric $X$,
+outside a discrete set of $B\in(0,\infty)$, the supremum exceeds
+the proposed answer for \emph{every} $A>0$.
+\end{theorem}
+
+The quantifier on $B$ is essential. For a fixed asymmetric shift
+there can be exceptional variances. In fact any prescribed finite
+subset of $(0,\infty)$ can occur as the exact set of such variances
+(Theorem~\ref{pm:prescribe}). The classification requires the same
+shift to work as both budgets vary.
+
+\noindent
+Put $f(x)=|x|^p$, $\alpha=p-3$, and write
+\[
+       \tau(T)=\expec f'''(T)
+       =6\binom p3\expec\bigl[\operatorname{sgn}(T)|T|^\alpha\bigr].
+\]
+The first test is whether $\tau(X)=0$. This test can miss asymmetry.
+We apply it at all Gaussian variances.
+
+\subsection{Perturbing the moment by a rare Bernoulli summand}
+
+Fix $u\ne0$. Let $Y=u(\beta-\epsilon)$, with $\beta$ Bernoulli of
+mean $\epsilon$, and put $a=\expec|Y|^p$, $b=\expec Y^2$.
+For a shift $T$ independent of $Y$ and of a standard normal $Z'$,
+\begin{align}
+ \lim_{\epsilon\downarrow0}
+ \frac{\expec f(T+Y)-\expec f(T+\sqrt b\,Z')-a}{\epsilon}
+ &= \expec\left[f(T+u)-f(T)-uf'(T)-\tfrac12u^2f''(T)\right]-|u|^p
+       \label{pm:rare}\\
+ &= \tau(T)u^3/6+O_p(|u|^p).\notag
+\end{align}
+Indeed the cubic Taylor polynomial of $f$ has error $O_p(|y|^p)$
+for an increment $y$, uniformly in the base point, since $f'''$
+is $\alpha$-Hölder. Condition on $\beta$ and use this expansion
+for the no-jump value $-u\epsilon$ and for $\sqrt b\,Z'$, recalling
+$b=u^2\epsilon(1-\epsilon)$. The jump value tends to $u$, and
+$a/\epsilon\to |u|^p$. The same limit holds with $T_\epsilon$ in the
+numerator whenever $T_\epsilon\to T$ in $L^p$ and the indicated
+independences hold. All expected derivatives through order three
+converge by continuity and uniform integrability.
+
+If $\tau(X)\ne0$, take $T=X$ and $u$ small of the same sign as
+$\tau(X)$. Then a single summand disproves \eqref{pm:below} at
+$A=a$, $B=b$ for small $\epsilon$. This removes the support
+conditions of \cite[Theorem~E(b)]{pm:i}.
+
+\subsection{Using the remaining variance and moment budgets}\label{loc:moments23-9}
+
+Write $X_B=X+\sqrt B\,Z$, with $X,Y,Z,Z'$ mutually independent.
+Suppose $\tau(X_B)\ne0$. Fix \emph{any} $A>0$ and take $u$ small
+of the sign of $\tau(X_B)$. Apply \eqref{pm:rare} to
+$T_\epsilon=X_{B-b}\to X_B$ in $L^p$. Since $X_{B-b}+\sqrt b\,Z'$
+has the law of $X_B$, for small $\epsilon$ we get $a<A$, $b<B$ and
+\[
+       A-a+\expec f(X_{B-b}+Y)>A+\expec f(X_B).
+\]
+Use the sharpness construction of \S\ref{loc:moments23-4} with shift $X+Y$ and budgets
+$A-a,B-b$. It required no symmetry. Including $Y$ gives both original
+budgets exactly and expectations tending to the left side. Hence a
+finite family violates \eqref{pm:below}.
+
+\subsection{Detecting asymmetry after Gaussian smoothing}
+
+It remains to show that $B\mapsto\tau(X_B)$ is real analytic on
+$(0,\infty)$ and cannot vanish identically for asymmetric $X$.
+For $0<\alpha<1$,
+\[
+     c_\alpha\operatorname{sgn}(x)|x|^\alpha
+           =\int_0^\infty\sin(tx)t^{-1-\alpha}\,dt .
+\]
+This follows by scaling. The constant at $x=1$ is positive by
+pairing successive half-periods, and the integral converges
+absolutely. Put $\psi(t)=\expec\sin(tX)$. Fubini gives
+\begin{equation}\label{pm:heat}
+  \frac{c_\alpha\,\tau(X_B)}{6\binom p3}
+       =\int_0^\infty e^{-Bt^2/2}\psi(t)t^{-1-\alpha}\,dt .
+\end{equation}
+Indeed $\expec|\sin(tX_B)|\le\min(1,t\expec|X_B|)$.
+The same bound with $X$ shows that $\psi(t)t^{-1-\alpha}$ is
+integrable, so the right side extends holomorphically to $\Re B>0$.
+
+If it vanishes identically, push this finite signed measure
+$\psi(t)t^{-1-\alpha}\,dt$ forward by $t\mapsto e^{-t^2/2}$.
+At positive integral $B$, \eqref{pm:heat} says that every positive
+integer moment vanishes. The zeroth moment vanishes by letting
+$B\downarrow0$. Polynomial density on $[0,1]$ forces the measure
+to be zero. The change of variable is one-to-one, so continuity
+gives $\psi=0$ on $(0,\infty)$. Uniqueness of characteristic
+functions now gives $X\stackrel{\mathrm{law}}{=}-X$.
+Otherwise the zeros are isolated. Together with
+Theorem~\ref{pm:gauss}, this proves Theorem~\ref{pm:classification}.
+\hfill$\square$
+
+\subsection{A three-point shift with vanishing first variation}
+
+Even with $\tau(X)=\expec X=0$, one two-point summand can suffice.
+Take $u=1$. Write $R(x)$ for the remainder after the cubic
+Taylor polynomial of $f$ at $x$, evaluated at $x+1$. For small
+$\delta>0$,
+\[
+   R(-\delta)=1+\binom p3\delta^\alpha+O_p(\delta)>1,
+   \qquad R(x)=O_p(|x|^{p-4})\quad (|x|\to\infty).
+\]
+Fix such a $\delta$. Give $-\delta,M,-2M$ respective weights
+$1,h,k$ before normalizing, where
+\[
+    k=\frac{(\delta/M)^\alpha-\delta/M}{2-2^\alpha},
+    \qquad h=2k+\delta/M.
+\]
+For $M>\delta$ these weights are positive and give $\expec X=\tau(X)=0$.
+As $M\to\infty$, both $h,k$ vanish and $\expec R(X)\to R(-\delta)>1$.
+Thus \eqref{pm:rare} is positive for $T=X$ and a fixed sufficiently
+large $M$. Take $\epsilon$ small.
+
+\section{Can an exceptional variance really occur?}
+
+Yes. One can even prescribe finitely many of them.
+
+\begin{theorem}\label{pm:prescribe}
+Fix $3<p<4$ and a finite set $F\subset(0,\infty)$.
+There is a centred asymmetric $X$ with a smooth positive density
+and finite $p$th moment for which, for every $A,B>0$,
+\eqref{pm:below} holds exactly when $B\in F$.
+\end{theorem}
+
+\begin{proof}
+Take the even probability density $h(x)=C(1+x^2)^{-3}$.
+Its characteristic function $\phi$ satisfies
+$|\phi(t)|\le1-\delta$ on $[1,2]$ for some $\delta>0$,
+since equality in the triangle inequality would require
+$e^{itx}$ to be constant almost everywhere.
+
+Let $P(z)=\prod_{v\in F}(z-v)$ and let $\rho$ be a nonzero
+nonnegative smooth function supported in a compact subinterval
+of $(1/2,2)$. Define a real odd function $\psi$ by prescribing
+its values for $t>0$,
+\[
+  \psi(t)t^{-1-\alpha}\,dt
+    =\left[P\left(\frac d{dy}\right)\rho(y)\right]dy,
+       \qquad y=t^2/2 .
+\]
+It vanishes off $1<|t|<2$. Repeated integration by parts gives
+\begin{equation}\label{pm:prescribed}
+  \int_0^\infty e^{-Bt^2/2}\psi(t)t^{-1-\alpha}\,dt
+      = P(B) \int_0^\infty e^{-By}\rho(y)\,dy.
+\end{equation}
+With the characteristic function convention, the inverse Fourier
+transform $q$ of $i\psi$ is real, odd and rapidly decreasing.
+It has zero integral and zero first moment since $\psi$ vanishes
+near zero. For sufficiently small $\eta>0$, $h+\eta q$ is a positive
+probability density, since $q/h$ is bounded. Use it for $X$.
+By \eqref{pm:heat} and \eqref{pm:prescribed},
+$\tau(X_B)\ne0$ off $F$. Thus \S\ref{loc:moments23-6} already gives strict failure there.
+
+Fix $B\in F$. In the notation of \S\ref{loc:moments23-4} let $d=g-a$ and
+$M=\int_{|x|\le1}x^3\,dG(x)$. For $1\le t\le2$ we claim
+\begin{equation}\label{pm:remove}
+             \left|e^{-a}\sin b+e^{-g}t^3M/6\right|\le C_B d,
+\end{equation}
+uniformly in the jump measure $G$. Indeed
+\[
+ \big|\sin(tx)-tx+\mathbf1_{\{|x|\le1\}}(tx)^3/6\big|
+       \le C\big((tx)^2/2-1+\cos(tx)\big).
+\]
+For $|x|\le1$ this follows by Taylor expansion at zero and
+strict positivity of the right-hand kernel elsewhere. For
+$|x|>1$ use $|tx|\ge1$ and quadratic growth. Integration gives
+$|b+t^3M/6|\le Cd$. Also $|b|\le g\le2B$ and $b^2\le2gd$. Thus
+\[
+ \big|e^{-a}\sin b+e^{-g}t^3M/6\big|
+   \le |b|^3/6+|e^{-a}-e^{-g}|\,|b|+e^{-g}|b+t^3M/6|
+   \le C_B d.
+\]
+
+In the integral of \S\ref{loc:moments23-4} the bracket is now
+\[
+    \phi(t)(e^{-a}\cos b-e^{-g})-d-\eta\psi(t)e^{-a}\sin b .
+\]
+The first two terms together are nonpositive everywhere and
+at most $-\delta d$ on $[1,2]$. In the last term we may add
+$e^{-g}t^3M/6$ to $e^{-a}\sin b$ without changing the integral.
+The added term integrates to zero by \eqref{pm:prescribed},
+since $t^3 t^{-p-1}=t^{-1-\alpha}$. By \eqref{pm:remove}
+the modified bracket is nonpositive as soon as
+$\eta\|\psi\|_\infty C_B\le\delta$. One $\eta>0$ works for the
+finite set $F$. This proves the upper bound, and the construction
+in \S\ref{loc:moments23-4} gives sharpness. The same conclusion holds for upper budgets.
+Indeed one may fill a variance deficit with $n$ small independent
+Gaussians. Convexity can only increase the objective, and the added
+$p$th moment budget tends to zero.
+\end{proof}
+
+\section{Fixing the covariance matrix}
+
+The classification extends to Euclidean space. Here we must vary
+the covariance in all directions. Write $\Gamma_Q$ for an independent
+centred Gaussian with covariance $Q$.
+
+\begin{theorem}
+Let $3<p<4$ and let $X$ take values in $\mathbb R^d$, $d\ge1$,
+with $\expec\|X\|^p<\infty$. Then
+\[
+       \sup_{(Y_j)}\expec\left\|X+\sum_jY_j\right\|^p
+           = A+\expec\|X+\Gamma_Q\|^p
+\]
+for every $A>0$ and every positive definite $Q$ if and only if
+$X$ and $-X$ have the same law. The supremum is over finite
+families of independent centred vectors, jointly independent of
+$X$, with $\sum_j\expec\|Y_j\|^p=A$ and $\sum_j\expec Y_jY_j^\top=Q$.
+\end{theorem}
+
+\begin{proof}
+Let $\sigma$ be uniform probability on the unit sphere. By rotation
+invariance, with $\gamma=\int|\theta_1|^p\,d\sigma(\theta)>0$,
+\[
+       \gamma F(x)=\int|\theta^\top x|^p\,d\sigma(\theta),
+              \qquad F(x)=\|x\|^p .
+\]
+When $X$ is symmetric, apply Theorem~\ref{pm:gauss} in each
+projection and integrate, as in \cite[Corollary~B]{pm:i} at $X=0$.
+The projected Gaussian variance is $\theta^\top Q\theta$.
+This gives the upper bound.
+
+For the lower bound with any shift, fix a unit vector $v$.
+Take $r_0>0$ with $Q-r_0vv^\top$ positive definite. Use $n$
+Gaussian summands each of covariance $(Q-rvv^\top)/n$ and
+one summand taking values $\pm nv$ with total probability
+$r/n^2$ split equally, zero otherwise. For large $n$ choose
+$r\in[0,r_0]$ by continuity so that
+\[
+    r n^{p-2}+n^{1-p/2}\expec\|\Gamma_{Q-rvv^\top}\|^p=A .
+\]
+The Gaussian moment is bounded uniformly in $r$, by coupling
+through the continuous matrix square root. Thus $r\to0$ and
+$rn^{p-2}\to A$. Conditioning on the last summand as in \S\ref{loc:moments23-4}
+gives the lower bound.
+
+Now assume the equality for every pair of budgets. For every
+positive definite $Q$ and every unit $v$ we must have
+\[
+                 \expec D_v^3 F(X+\Gamma_Q)=0 .
+\]
+Indeed use the rare summand of \S\ref{loc:moments23-6} along $v$, leaving covariance
+$Q-bvv^\top$ for the lower bound construction. The directional
+Taylor remainder is uniformly $O_{p,d}(|u|^p)$ by the sphere formula
+and the scalar bound.
+The residual Gaussian converges in $L^p$ under the same coupling.
+Thus \eqref{pm:rare} and the argument of \S\ref{loc:moments23-9} give strict excess
+if the displayed derivative has nonzero mean.
+
+Put $\Psi(t)=\expec\sin(t^\top X)$. Differentiate the sphere formula
+three times, apply \eqref{pm:heat} in direction $\theta$ at variance
+$\theta^\top Q\theta$, and use polar coordinates $t=r\theta$.
+Ignoring a positive constant, the result is
+\[
+  \int_{\mathbb R^d}e^{-t^\top Qt/2}\,d\mu_v(t)=0,\qquad
+  d\mu_v(t)=(t^\top v)^3\Psi(t)\|t\|^{-d-p}\,dt .
+\]
+Differentiation is justified by the integrable bound
+$C(1+\|X+\Gamma_Q\|^p)$ locally in the increment.
+The signed measure is finite since $|\Psi(t)|\le
+\min(1,\|t\|\expec\|X\|)$, giving radial powers $3-p$ at zero
+and $2-p$ at infinity.
+
+Push $\mu_v$ forward by $t\mapsto tt^\top$. On this closed cone
+of matrices the functions $M\mapsto e^{-\operatorname{tr}(QM)/2}$
+vanish at infinity and separate points as $Q$ varies over positive
+definite matrices. Their span is an algebra. Add constants, whose
+integrals vanish by taking $Q\downarrow0$. Stone--Weierstrass on
+the one-point compactification forces the pushforward to vanish.
+The map is proper with fibres $\{t,-t\}$, so every continuous
+even function of compact support factors continuously through it.
+Since $\mu_v$ is even, it too vanishes. Taking the coordinate vectors
+for $v$ gives $\Psi=0$ by continuity, proving symmetry.
+
+For asymmetric $X$, one of these integrals is therefore nonzero
+somewhere. It is real analytic in $Q$ by local Gaussian domination.
+Off its zero set, the same argument gives strict excess for every $A>0$.
+\end{proof}

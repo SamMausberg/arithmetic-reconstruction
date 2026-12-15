@@ -1,0 +1,13 @@
+n=1: 2 matrices x 2 permutations x 2 paired choices.
+  distance guard 2, including 0 with multiple solutions.
+  extra optimal permutations on 0 matrices, largest count ratio 1/1.
+n=2: 16 matrices x 24 permutations x 4 paired choices.
+  distance guard 8, including 0 with multiple solutions.
+  extra optimal permutations on 0 matrices, largest count ratio 1/1.
+n=3: 512 matrices x 720 permutations x 8 paired choices.
+  distance guard 152, including 0 with multiple solutions.
+  extra optimal permutations on 72 matrices, largest count ratio 5/3.
+n=4: 21 matrices x 40320 permutations x 16 paired choices.
+  distance guard 10, including 1 with multiple solutions.
+  extra optimal permutations on 4 matrices, largest count ratio 5/3.
+All rank, guard, parity and partition-count checks passed.

@@ -1,0 +1,194 @@
+--- verify94.py ---
+Exact match with 94 vertices, 249 nonedges, 4122 edges.
+N=1 verified 94 diagonal blocks and 498 zero blocks over Z, rank 4 with minor -1
+N=2 verified 94 diagonal blocks and 498 zero blocks over Z, rank 7 with minor -1
+N=3 verified 94 diagonal blocks and 498 zero blocks over Z, rank 10 with minor -1
+N=4 verified 94 diagonal blocks and 498 zero blocks over Z, rank 13 with minor -1
+N=5 verified 94 diagonal blocks and 498 zero blocks over Z, rank 16 with minor -1
+N=6 verified 94 diagonal blocks and 498 zero blocks over Z, rank 19 with minor -1
+N=7 verified 94 diagonal blocks and 498 zero blocks over Z, rank 22 with minor -1
+N=8 verified 94 diagonal blocks and 498 zero blocks over Z, rank 25 with minor -1
+N=17 verified 94 diagonal blocks and 498 zero blocks over Z, rank 52 with minor -1
+N=32 verified 94 diagonal blocks and 498 zero blocks over Z, rank 97 with minor -1
+
+--- verify_universal.py ---
+N=1, vertices=922, edges=417208, nonedges=7373, rank=9 over every field
+N=2, vertices=922, edges=417208, nonedges=7373, rank=17 over every field
+N=3, vertices=922, edges=417208, nonedges=7373, rank=25 over every field
+N=4, vertices=922, edges=417208, nonedges=7373, rank=33 over every field
+N=5, vertices=922, edges=417208, nonedges=7373, rank=41 over every field
+N=6, vertices=922, edges=417208, nonedges=7373, rank=49 over every field
+N=7, vertices=922, edges=417208, nonedges=7373, rank=57 over every field
+N=8, vertices=922, edges=417208, nonedges=7373, rank=65 over every field
+N=9, vertices=922, edges=417208, nonedges=7373, rank=73 over every field
+N=11, vertices=922, edges=417208, nonedges=7373, rank=89 over every field
+N=16, vertices=922, edges=417208, nonedges=7373, rank=129 over every field
+N=24, vertices=922, edges=417208, nonedges=7373, rank=193 over every field
+N=32, vertices=922, edges=417208, nonedges=7373, rank=257 over every field
+The reconstructed graph matches G922.json.
+
+--- haemers.py ---
+G6: 416 vertices, 83384 edges, 2936 forbidden pairs, N=1, rank=7, squared norms [1, 2, 3, 4, 6]
+G6: 416 vertices, 83384 edges, 2936 forbidden pairs, N=2, rank=13, squared norms [1, 2, 3, 4, 6]
+G6: 416 vertices, 83384 edges, 2936 forbidden pairs, N=3, rank=19, squared norms [1, 2, 3, 4, 6]
+G6: 416 vertices, 83384 edges, 2936 forbidden pairs, N=5, rank=31, squared norms [1, 2, 3, 4, 6]
+G6: 416 vertices, 83384 edges, 2936 forbidden pairs, N=8, rank=49, squared norms [1, 2, 3, 4, 6]
+G8: 442 vertices, 93472 edges, 3989 forbidden pairs, N=1, rank=9, squared norms [1, 2, 4, 8]
+G8: 442 vertices, 93472 edges, 3989 forbidden pairs, N=2, rank=17, squared norms [1, 2, 4, 8]
+G8: 442 vertices, 93472 edges, 3989 forbidden pairs, N=3, rank=25, squared norms [1, 2, 4, 8]
+G8: 442 vertices, 93472 edges, 3989 forbidden pairs, N=5, rank=41, squared norms [1, 2, 4, 8]
+G8: 442 vertices, 93472 edges, 3989 forbidden pairs, N=8, rank=65, squared norms [1, 2, 4, 8]
+
+--- check_corners.py ---
+Both errors have image in the final line for N = 1 through 256.
+60 exact Gaussian integer tests of inverse corners and signed words passed.
+
+--- check_fibonacci.py ---
+k= 1 n=     3 rank(E)=     2 delta=1 ratio=0.6666666667
+k= 2 n=     6 rank(E)=     4 delta=1 ratio=0.6666666667
+k= 3 n=    11 rank(E)=     7 delta=1 ratio=0.6363636364
+k= 4 n=    19 rank(E)=    12 delta=1 ratio=0.6315789474
+k= 5 n=    32 rank(E)=    20 delta=1 ratio=0.6250000000
+k= 6 n=    53 rank(E)=    33 delta=1 ratio=0.6226415094
+k= 7 n=    87 rank(E)=    54 delta=1 ratio=0.6206896552
+k= 8 n=   142 rank(E)=    88 delta=1 ratio=0.6197183099
+k= 9 n=   231 rank(E)=   143 delta=1 ratio=0.6190476190
+k=10 n=   375 rank(E)=   232 delta=1 ratio=0.6186666667
+k=12 n=   985 rank(E)=   609 delta=1 ratio=0.6182741117
+k=14 n=  2582 rank(E)=  1596 delta=1 ratio=0.6181254841
+k=16 n=  6763 rank(E)=  4180 delta=1 ratio=0.6180689043
+k=18 n= 17709 rank(E)= 10945 delta=1 ratio=0.6180473206
+
+--- elliptic.py ---
+Verified all 48 multiplication columns in the integral coordinate ring.
+All six matrices have shape 14 x 8 and rank 8 over Q.
+The mathematical proof of the all-probe inequalities is in the paper and Lean.
+
+--- prefix/replay.py ---
+Dimension 4 verified. Both the integer and parity identities hold.
+Verified 68 split and 70 cyclic terms
+Verified both integer identities and the characteristic-two rectangle
+Dimension 6 verified. 1,280 terms, 76 parity terms, 2,428 jobs, 4 survivors.
+Dimension 7 verified. Three marked forms give both dimension 5 identities.
+Both five-letter relations and all cycle decompositions verified.
+
+--- elliptic_steps.py ---
+F_2 checked 16 cubics and 480 point/degree choices.
+F_3 checked 162 cubics and 9504 point/degree choices.
+F_5 checked 4 cubics and 784 point/degree choices.
+F_7 checked 3 cubics and 440 point/degree choices.
+Cases (order two overlaps other rows) {'origin': 2236, 'equal': 2236, 'tangent': 1736, 'chord': 5000, 'order two': 1596}
+
+--- curves/elliptic_fields.py ---
+F_2  16/16 smooth models, d = (4, 5, 8)
+  672 short exact sequences at both vertices, including 24 flex cases and 24 first sequences at nonzero points of order two.
+  712 Hom dimensions on two-dimensional modules verified.
+F_3  162/162 smooth models, d = (4, 5, 8)
+  11826 short exact sequences at both vertices, including 324 flex cases and 648 first sequences at nonzero points of order two.
+  13932 Hom dimensions on two-dimensional modules verified.
+
+--- curves/chord_ideals.py ---
+F_2 {'models': 16, 'vertical products': 32, 'ramified': 8, 'annihilator tests': 128, 'split lines': 24, 'double and simple': 16, 'flexes': 8, 'chord products': 48}
+F_3 {'models': 162, 'vertical products': 486, 'ramified': 108, 'annihilator tests': 4374, 'split lines': 459, 'double and simple': 270, 'flexes': 108, 'chord products': 918}
+F_5 {'models': 2500, 'vertical products': 12500, 'ramified': 2000, 'annihilator tests': 312500, 'split lines': 16250, 'double and simple': 8500, 'flexes': 2000, 'chord products': 32500}
+
+--- curves/chord_extension.py ---
+F_4[z]/z^3 {'models': 768, 'lifts': 49152, 'vertical products': 242688, 'chord pairs': 1096704, 'ramified points': 576}
+F_8[z]/z^3 {'models': 32, 'lifts': 14912, 'vertical products': 128192, 'chord pairs': 1100160, 'ramified points': 27}
+
+--- three_subspaces.py ---
+16 subspaces, 66 intervals
+Counter({True: 49570, False: 546})
+
+--- prefix/binary5_verify.py ---
+Every orbit pruned to zero.
+Numbers remaining after successive rounds and orbit frequencies
+(0,) 867
+(4, 0) 4
+(6, 0) 1
+(16, 0) 10
+(18, 0) 1
+(74, 0) 1
+(81, 1, 0) 1
+
+--- tensor/verify.py ---
+End quotient over F_2, m = 3 factors = 1 multiplicity histogram {0: 24, 1: 6}
+End quotient over F_2, m = 3 factors = 2 multiplicity histogram {0: 30}
+End quotient over F_2, m = 4 factors = 2 multiplicity histogram {0: 28, 1: 2}
+End quotient over F_2, m = 4 factors = 3 multiplicity histogram {0: 30}
+End quotient over F_2, m = 5 factors = 3 multiplicity histogram {0: 30}
+End quotient over F_2, m = 5 factors = 4 multiplicity histogram {0: 30}
+Sharp hyperplane examples m = 3,4,5 and doubled circuit verified
+Labelled extremal line products over F_2, m = 3: 1
+Labelled extremal line products over F_2, m = 4: 3
+Labelled extremal line products over F_2, m = 5: 15
+Labelled extremal line products over F_3, m = 3: 1
+Labelled extremal line products over F_3, m = 4: 4
+Labelled extremal line products over F_3, m = 5: 25
+Labelled extremal line products over F_5, m = 3: 1
+Labelled extremal line products over F_5, m = 4: 6
+Labelled extremal line products over F_5, m = 5: 51
+Ordinary binary powers over F_2, n = 1..31: 5 circuits / 5 normalized sets
+Ordinary binary powers over F_4, n = 1..31: 14 circuits / 35 normalized sets
+Ordinary binary powers over F_8, n = 1..31: 17 circuits / 330 normalized sets
+Ordinary binary powers over F_16, n = 1..31: 26 circuits / 3876 normalized sets
+
+--- arithmetic/check_bridge.py ---
+residue test 2 trials 2500 positive 954 negative 1546
+residue test 3 trials 2500 positive 1023 negative 1477
+residue test 5 trials 2500 positive 1077 negative 1423
+all prefix inequalities 2 2250 beyond ordinary chain 135 stronger than old final bound 1842
+all prefix inequalities 3 2250 beyond ordinary chain 139 stronger than old final bound 1615
+all prefix inequalities 5 2250 beyond ordinary chain 172 stronger than old final bound 1407
+
+--- arithmetic/check_etale.py ---
+separation (3, 3, 4, 7, 7) (3, 6, 6, 14) 28 29 ('chain', 0, 49) ('third-direct', 1, 52)
+separation (4, 4, 5, 8, 8) (4, 7, 8, 17) 34 35 ('chain', 0, 60) ('third-indirect', 1, 63)
+constructed heights 2 6000 separations 5 maximal chains 3000 {(True, 'chain'): 2238, (False, 'chain'): 2235, (True, 'second-indirect'): 8, (False, 'second-indirect'): 8, (True, 'second-direct'): 101, (False, 'second-direct'): 101, (True, 'third-direct'): 386, (False, 'third-direct'): 390, (True, 'fourth'): 262, (False, 'fourth'): 261, (True, 'third-indirect'): 5, (False, 'third-indirect'): 5}
+constructed heights 3 6000 separations 4 maximal chains 3000 {(True, 'chain'): 2069, (False, 'chain'): 2066, (True, 'third-direct'): 483, (False, 'third-direct'): 485, (True, 'fourth'): 300, (False, 'fourth'): 299, (True, 'second-direct'): 135, (False, 'second-direct'): 135, (True, 'third-indirect'): 7, (False, 'third-indirect'): 9, (True, 'second-indirect'): 6, (False, 'second-indirect'): 6}
+constructed heights 5 6000 separations 6 maximal chains 3000 {(True, 'fourth'): 353, (False, 'fourth'): 353, (True, 'chain'): 1852, (False, 'chain'): 1846, (True, 'third-direct'): 583, (False, 'third-direct'): 587, (True, 'second-direct'): 190, (False, 'second-direct'): 190, (True, 'third-indirect'): 19, (False, 'third-indirect'): 21, (True, 'second-indirect'): 3, (False, 'second-indirect'): 3}
+
+--- arithmetic/check_five.py ---
+passes minors, fails fifth 2 (1, 2, 2, 3, 3) (1, 2, 4, 5, 11) 11 10
+endpoint checks 2 {'chain': 6960, 'second-direct': 448, 'fourth': 870, 'third-direct': 1674, 'third-indirect': 10, 'second-indirect': 38}
+endpoint checks 3 {'second-direct': 682, 'chain': 6408, 'fourth': 944, 'third-direct': 1912, 'second-indirect': 34, 'third-indirect': 20}
+endpoint checks 5 {'chain': 5624, 'fourth': 1194, 'third-direct': 2270, 'second-direct': 866, 'second-indirect': 28, 'third-indirect': 18}
+full digit check chain (1, 2, 3, 4, 5) (1, 2, 3, 4, 9) (32, 16, 8, 4, 2, 1)
+full digit check second-direct (1, 2, 3, 3, 8) (1, 3, 3, 3, 12) (32, 16, 8, 2, 2, 2, 2, 2, 1)
+full digit check fourth (1, 2, 3, 6, 7) (1, 3, 3, 10, 21) (32, 16, 8, 4, 4, 4, 2, 1)
+full digit check third-direct (1, 1, 1, 2, 14) (1, 1, 2, 2, 17) (32, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1)
+full digit check third-indirect (7, 10, 14, 16, 19) (7, 15, 19, 37, 79) (32, 32, 32, 32, 32, 32, 32, 16, 16, 16, 8, 8, 8, 8, 4, 4, 2, 2, 2, 1)
+full digit check second-indirect (5, 6, 7, 8, 8) (5, 7, 11, 11, 24) (32, 32, 32, 32, 32, 16, 8, 4, 1)
+random matrices 2 {6: 445, 7: 452, 5: 403}
+random matrices 3 {7: 455, 6: 406, 5: 439}
+random matrices 5 {6: 413, 7: 447, 5: 440}
+
+--- arithmetic/check_four.py ---
+full digits 2 (3, 4, 7, 8) (3, 6, 8, 18) (16, 16, 16, 8, 4, 4, 4, 2, 1)
+full digits 3 (3, 4, 10, 11) (3, 9, 11, 37) (81, 81, 81, 27, 9, 9, 9, 9, 9, 9, 3, 1)
+full digits 2 (2, 2, 4, 4) (2, 4, 4, 10) (16, 16, 4, 4, 1)
+full digits 2 (5, 5, 9, 9) (5, 8, 11, 24) (16, 16, 16, 16, 16, 4, 4, 4, 4, 1)
+full digits 3 (2, 2, 4, 4) (2, 4, 5, 17) (81, 81, 9, 9, 1)
+full digits 3 (1, 2, 4, 5) (1, 3, 7, 18) (81, 27, 9, 9, 3, 1)
+full digits 5 (1, 1, 4, 4) (1, 4, 5, 28) (625, 25, 25, 25, 1)
+constructed endpoint checks 2 2125 beyond ordinary chain 69
+constructed endpoint checks 3 7807 beyond ordinary chain 273
+constructed endpoint checks 5 37268 beyond ordinary chain 1120
+unrestricted matrices of ranks 4 to 6 2 4000 beyond ordinary chain 13
+unrestricted matrices of ranks 4 to 6 3 4000 beyond ordinary chain 4
+
+--- arithmetic/check_height.py ---
+all-rank height 2 cases 1200 positive determinant budget 460 largest budget 24
+all-rank height 3 cases 1200 positive determinant budget 534 largest budget 36
+all-rank height 5 cases 1200 positive determinant budget 587 largest budget 33
+equality 2 (1, 2, 3, 4, 5, 6) [1, 3, 7, 15, 31, 63] 120
+equality 3 (1, 2, 3, 4) [1, 4, 13, 40] 116
+equality 5 (1, 2, 3) [1, 6, 31] 152
+
+--- arithmetic/check_minors.py ---
+rank five (2, 2, 4, 5, 5) (2, 3, 5, 10, 21) old 21 new 20
+minor inequalities 2 2250 stronger final than recurrence 24
+minor inequalities 3 2250 stronger final than recurrence 12
+minor inequalities 5 2250 stronger final than recurrence 0
+
+All selected finite checks passed.

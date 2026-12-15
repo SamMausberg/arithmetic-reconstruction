@@ -1,0 +1,480 @@
+Chapter,Level,Earlier combined heading,Current heading,File,Line
+1,section,A criterion for prescribed bounds,How far can prescribed edits reduce the defect?,manuscript/chapters/triples19.tex,9
+1,subsection,The upper bound,Counting the layers and choosing the edits,manuscript/chapters/triples19.tex,64
+1,section,Costs and storage,The price of repair and the cost of storage,manuscript/chapters/triples19.tex,178
+2,section,Exact storage bounds,Storage bounds from common observations,manuscript/chapters/state18.tex,292
+2,subsection,A character bound,A lower bound by additive characters,manuscript/chapters/state18.tex,294
+2,section,Realizations on a triangle,Linear and arbitrary realizations on a triangle,manuscript/chapters/state18.tex,506
+3,subsection,Additional coordinates and tensor squares,Adding free coordinates and taking tensor squares,manuscript/chapters/coordinate20.tex,62
+3,subsection,A kernel and a cokernel,An interval formula by reduction modulo a submodule,manuscript/chapters/coordinate20.tex,114
+3,subsection,Individual budgets,Testing separate budgets at each label,manuscript/chapters/coordinate20.tex,160
+3,subsection,The cost of the remaining relations,The excess cost of an intermediate triple,manuscript/chapters/coordinate20.tex,190
+3,subsection,Adaptive storage,Adaptive storage with a bound on each transcript,manuscript/chapters/coordinate20.tex,419
+3,subsection,The bound for three pairs,The sharp dimension bound for three pairs,manuscript/chapters/coordinate20.tex,506
+3,section,Four pairs,Four pairs of subspaces,manuscript/chapters/coordinate20.tex,533
+3,subsection,Equality by interpolation,Attaining the quadratic bound by interpolation,manuscript/chapters/coordinate20.tex,671
+4,subsection,Individual multiplicities,Which multiplicities determine the cost?,manuscript/chapters/orders20.tex,91
+4,section,The summand responsible for each order,Splitting off the Jordan summands,manuscript/chapters/orders20.tex,122
+4,subsection,Prescribed dimensions,Which orders fit the six prescribed dimensions?,manuscript/chapters/orders20.tex,173
+4,subsection,The range of costs,Possible costs at a fixed precision,manuscript/chapters/orders20.tex,310
+4,section,A change of the three pairs,Changing the pencil by a Jordan block,manuscript/chapters/orders20.tex,367
+4,subsection,Splitting the terms into two kinds,Separating rank-one terms by their supports,manuscript/chapters/orders20.tex,543
+4,section,How many additions are needed?,The number of adaptive direct-sum tests,manuscript/chapters/orders20.tex,854
+5,section,The maximum with one relation,Maximum finite coordinate cost with one relation,manuscript/chapters/simplex20.tex,80
+5,subsection,The boundary of an edge,Writing the relation as a sum of edge boundaries,manuscript/chapters/simplex20.tex,100
+5,subsection,Even numbers of labels,Pairing the labels in the even case,manuscript/chapters/simplex20.tex,141
+5,subsection,Odd numbers of labels,Extending the construction to an odd number of labels,manuscript/chapters/simplex20.tex,196
+5,section,A construction over a fixed finite field,A quadratic cost over every fixed finite field,manuscript/chapters/simplex20.tex,310
+6,subsection,A construction for prescribed tests,Choosing gates against a prescribed list of tests,manuscript/chapters/boolean20.tex,182
+6,subsection,An estimate for pairs of tests,The probability that two tests survive a step,manuscript/chapters/boolean20.tex,193
+6,subsection,A deterministic construction,Choosing gates by conditional probabilities,manuscript/chapters/boolean20.tex,248
+6,subsection,The additive error,When an additive error linear in the input length is necessary,manuscript/chapters/boolean20.tex,261
+7,subsection,Data at a cut,The entering degrees on a subobject,manuscript/chapters/slopes16.tex,122
+7,subsection,A bound independent of the number of passes,Bounding the discrepancy through repeated passes,manuscript/chapters/slopes16.tex,182
+7,subsection,The two-vertex calculation,Two vertices and a space of matrices,manuscript/chapters/slopes16.tex,446
+7,subsection,Bit complexity,Bit complexity over the rationals,manuscript/chapters/slopes16.tex,480
+7,subsection,Minimal obstructions,The fractional slopes of a minimal obstruction,manuscript/chapters/slopes16.tex,715
+7,subsection,From modules to functions,Transporting the slope filtration to functions,manuscript/chapters/slopes16.tex,768
+7,subsection,Related results,Flag geometry and algorithms for subspace optimization,manuscript/chapters/slopes16.tex,845
+8,section,The five matrices for four users,Interference cycles and the exponent for a fixed number of users,manuscript/chapters/diversity23.tex,75
+8,section,How far is a space from splitting?,Distance to a direct sum of subspaces in the blocks,manuscript/chapters/diversity23.tex,177
+8,subsection,Computing the distance,An optimization over the projection kernels,manuscript/chapters/diversity23.tex,208
+8,subsection,Balancing the projection,Balancing the diagonal blocks of an orthogonal projection,manuscript/chapters/diversity23.tex,242
+8,subsection,An arbitrary subspace,Removing the half-dimension hypothesis,manuscript/chapters/diversity23.tex,337
+8,subsection,Choosing the scalars,Separating blocks by cuts of a cube,manuscript/chapters/diversity23.tex,361
+8,subsection*,Integer scalars,An explicit choice of integer scalars,manuscript/chapters/diversity23.tex,400
+8,subsection,A consequence for rank distance,Rank distance to a block diagonal matrix,manuscript/chapters/diversity23.tex,415
+8,section,The gap with constants independent of the users,A uniform lower bound on the required channel diversity,manuscript/chapters/diversity23.tex,438
+8,subsection*,Achieving the exponent,Monomial signal spaces attain the diversity exponent,manuscript/chapters/diversity23.tex,484
+8,subsection*,Sharpness of the subspace estimate,Sharpness of the exponent for a single subspace,manuscript/chapters/diversity23.tex,511
+8,section,Missing interference edges,Channel diversity for an incomplete interference graph,manuscript/chapters/diversity23.tex,520
+8,subsection*,The construction,Constructing the signal spaces component by component,manuscript/chapters/diversity23.tex,605
+8,section,What cuts can detect,Separating blocks with binary labels,manuscript/chapters/diversity23.tex,676
+8,subsection*,A linear rank inequality,A cut inequality for ranks of sums,manuscript/chapters/diversity23.tex,694
+9,subsection,Two comparisons,Comparing the intersection and quotient complexes,manuscript/chapters/flags16.tex,478
+9,subsection,Recovering the tuple,Recovering the tuple from its complex,manuscript/chapters/flags16.tex,559
+9,subsection,Limitations of cohomology tests,Four submodules with identical cohomology tests,manuscript/chapters/flags16.tex,730
+9,subsection,Related work,Koszul complexes and representations of subspace arrangements,manuscript/chapters/flags16.tex,955
+10,section,A lower bound for arbitrary edits,The cost of moving the slopes,manuscript/chapters/repair16.tex,29
+10,subsection,Allowing only removals,Removal alone and matrix sparsification,manuscript/chapters/repair16.tex,79
+10,section,The cost function of a minimal obstruction,The price curve of a minimal obstruction,manuscript/chapters/repair16.tex,108
+10,subsection,Recovery from tensor products,Recovering multiplicities from tensor products,manuscript/chapters/repair16.tex,172
+10,section,Two fixed coordinate systems,Changing the identification of two coordinate lists,manuscript/chapters/repair16.tex,275
+10,subsection,Calculation of the minimum,Computing the price in a proposed basis,manuscript/chapters/repair16.tex,313
+10,subsection,Constraints on admissible bases,Forcing a basis to respect the prescribed subspaces,manuscript/chapters/repair16.tex,356
+10,subsection,Bounded dimensions,Hardness with bounded member dimensions,manuscript/chapters/repair16.tex,555
+11,subsection,Proof of Theorem~\ref{tensor18-main},Splitting off common lines and the sharp power bound,manuscript/chapters/tensor18.tex,92
+11,subsection,Finite powers,What a fixed tensor power can distinguish,manuscript/chapters/tensor18.tex,283
+11,section,Limits of the criterion,Families with a common nonzero vector,manuscript/chapters/tensor18.tex,418
+12,subsection,Examples,Successive deletions and circuits,manuscript/chapters/growth18.tex,197
+12,subsection,The polynomial exponent,Counting full-support summands in the tensor expansion,manuscript/chapters/growth18.tex,389
+12,subsection,Uniformity in the block length,One block length for every tensor power,manuscript/chapters/growth18.tex,517
+12,subsection,The extremal exponent,The leading coefficient at the largest possible exponent,manuscript/chapters/growth18.tex,587
+13,subsection,The same polynomial in storage,Reading the polynomial from storage redundancy,manuscript/chapters/product18.tex,116
+13,section,The quotient in top degree,The cup product below top degree,manuscript/chapters/product18.tex,158
+13,section,Testing a single cohomology group,Which tests determine one cohomology group?,manuscript/chapters/product18.tex,241
+14,subsection,Stability of the minimizing subspaces,Correcting a tuple with small deficit,manuscript/chapters/columns17.tex,132
+14,subsection,Distance estimates,Distance from a tensor kernel to a direct sum,manuscript/chapters/columns17.tex,174
+14,subsection,Feasible supports,Feasible supports under unequal diagonal bounds,manuscript/chapters/columns17.tex,239
+14,section,Choosing the coefficients by a norm,Attaining matroid union rank with powers of linear forms,manuscript/chapters/columns17.tex,408
+15,subsection,Keeping track of signs,Signs from a hierarchy of vertex sets,manuscript/chapters/norm23.tex,196
+15,subsection,The equation at an edge,Varying the edge joining two trees,manuscript/chapters/norm23.tex,271
+15,subsection,Keeping some coordinates free,Leaving coordinates free in the forest determinant,manuscript/chapters/norm23.tex,416
+15,subsection,The finite test,The finite test for the remaining powers,manuscript/chapters/norm23.tex,502
+16,subsection,Admissible families,Which families admit the greedy discrepancy bound?,manuscript/chapters/packing16.tex,279
+16,subsection,Computing the choices for prefixes,Computing a sequence balanced on prefixes,manuscript/chapters/packing16.tex,646
+16,section,Maximum terminal error,How large can the final discrepancy be?,manuscript/chapters/packing16.tex,717
+16,subsection,Complexity of simultaneous ordering,Refining a cyclic order of pairs,manuscript/chapters/packing16.tex,755
+16,section,Choosing the phases,The complexity of balancing prescribed edge frequencies,manuscript/chapters/packing16.tex,961
+16,subsection,A choice of residue classes,Encoding a quantified formula by residue classes,manuscript/chapters/packing16.tex,1004
+16,subsection,Reduction to cycles,Realizing the residue classes on cycles,manuscript/chapters/packing16.tex,1081
+16,subsection,Elimination of bridges,Removing bridges while preserving the loads,manuscript/chapters/packing16.tex,1157
+17,section,Contextual equivalence,Replacement in every context,manuscript/chapters/context18.tex,24
+17,section,Finite cost structures,Feasible assignments and weighted minima,manuscript/chapters/context18.tex,121
+17,section,Complexity of a substitution,Computing a substitution,manuscript/chapters/context18.tex,293
+18,section,Optimization at two settings,One basis for two settings,manuscript/chapters/geometry18.tex,83
+18,subsection,Evaluation of a retraction,Computing a retraction onto the core,manuscript/chapters/geometry18.tex,246
+18,subsection,Complexity of comparison,Comparing succinct cost tables,manuscript/chapters/geometry18.tex,333
+18,subsection,Encoding derivations,Encoding the cost of a derivation in a basis,manuscript/chapters/geometry18.tex,455
+19,section,Equations on whole blocks,Testing whole blocks by linear equations,manuscript/chapters/full16.tex,148
+19,section,The two lists,The two coordinate lists and the switches,manuscript/chapters/full16.tex,266
+19,subsection,The verifier,Encoding the verifier by wire equations,manuscript/chapters/full16.tex,278
+19,section,Recovery of the image lines,Generating the image lines by sums and intersections,manuscript/chapters/full16.tex,602
+19,subsection,Scope of the construction,What the deletion isomorphisms preserve,manuscript/chapters/full16.tex,983
+19,section,One prescribed direction,Improving a basis along one prescribed direction,manuscript/chapters/full16.tex,996
+19,section,Realizable cost functions,Which cost functions can switches realize?,manuscript/chapters/full16.tex,1206
+19,subsection*,The circuit and the moving labels,Charging for a mismatch at a moving label,manuscript/chapters/full16.tex,1281
+19,subsection,Counting the inherited answers,Counting optimal bases shared by several inputs,manuscript/chapters/full16.tex,1459
+19,subsection,Forced intersections of minimizing sets,When must two inputs share an optimum?,manuscript/chapters/full16.tex,1552
+19,subsection,Every simplicial complex on the singleton inputs,Realizing a simplicial complex by intersections of optimal sets,manuscript/chapters/full16.tex,1625
+19,subsection,Information determined by an optimum,How much of the question must the decoder learn?,manuscript/chapters/full16.tex,1718
+20,section,Complementary relations,Two complementary tables on five colours,manuscript/chapters/sections17.tex,155
+20,subsection,Proof systems and changes of representation,Certificates of failure and changes of representation,manuscript/chapters/sections17.tex,423
+20,subsection,Succinct and explicit instances,Circuit lower bounds for a unique stable section,manuscript/chapters/sections17.tex,507
+20,subsection,A rectangular subrelation,A rectangle obstruction for two palettes,manuscript/chapters/sections17.tex,708
+21,subsection,Algorithms for small interfaces,Computing transcript prices on a tree decomposition,manuscript/chapters/guide18.tex,79
+21,section,Irredundant requirements,Recovering the irredundant scripts,manuscript/chapters/guide18.tex,96
+21,subsection,Realizability by positive costs,Which transcript tables come from positive rules?,manuscript/chapters/guide18.tex,117
+21,subsection,Exact and approximate equivalence,Allowing an error in transcript prices,manuscript/chapters/guide18.tex,148
+21,subsection,The number of stages,How many deadlines are necessary?,manuscript/chapters/guide18.tex,165
+21,subsection,Necessary hypotheses,"Single conclusions, positive costs and visible facts",manuscript/chapters/guide18.tex,366
+21,subsection,Quantitative bounds,Reading bounds from the affine pieces of a tree cost,manuscript/chapters/guide18.tex,522
+21,section,Complexity with private facts,The complexity of comparing proof systems,manuscript/chapters/guide18.tex,555
+21,subsection,Trees with private labels,Comparison of trees with private labels,manuscript/chapters/guide18.tex,571
+21,subsection,Reusable proofs with private labels,Comparison of reusable proofs with private labels,manuscript/chapters/guide18.tex,600
+21,section,Necessity and limiting costs,Recovering consequence from prices tending to infinity,manuscript/chapters/guide18.tex,643
+21,subsection,Limits of transfer between models,How the available operations affect the cost,manuscript/chapters/guide18.tex,693
+22,section,Recovery by one flag,Recovering exterior multiplicities from one flag,manuscript/chapters/swaps16.tex,31
+22,section,One moving member,The possible distances when one member moves,manuscript/chapters/swaps16.tex,118
+22,section,Sublists admitting common coordinates,Prescribing which sublists admit common coordinates,manuscript/chapters/swaps16.tex,337
+23,subsection,Proof of Theorem~\ref{bases},From diagonal completion to binary involutions,manuscript/chapters/bases16.tex,121
+23,subsection,The order induced by decreasing transpositions,First steps in the absolute order,manuscript/chapters/bases16.tex,637
+23,subsection,Adaptive query complexity,Learning a binary identification by adaptive swaps,manuscript/chapters/bases16.tex,694
+23,subsection,A three-round separation,"The query cost of one, two and three rounds",manuscript/chapters/bases16.tex,898
+24,subsection,Gaps and rank,How insertion gaps affect the rank,manuscript/chapters/orders16.tex,90
+24,subsection,The inversion algorithm,Inserting a vertex in an inversion order,manuscript/chapters/orders16.tex,194
+24,subsection,Counting,Counting ordered inversion lists,manuscript/chapters/orders16.tex,291
+24,subsection,Choosing the diagonal,Choosing the diagonal by pairing edge ends,manuscript/chapters/orders16.tex,442
+24,subsection,A rectangular matrix with independent holes,Completing a rectangular matrix with independent holes,manuscript/chapters/orders16.tex,535
+24,subsection,Symmetry,Making the completion problem symmetric,manuscript/chapters/orders16.tex,634
+24,section,Threshold and exact value,Deciding an inversion budget and computing the exact value,manuscript/chapters/orders16.tex,703
+24,section,Order of a minimal obstruction,Bounding the number of vertices in a minimal obstruction,manuscript/chapters/orders16.tex,856
+24,section,Effect of a single arc reversal,Which inversion numbers can arc reversals realize?,manuscript/chapters/orders16.tex,1021
+24,subsection,Prescribed diagonal entries,Rank-one moves with prescribed diagonal entries,manuscript/chapters/orders16.tex,1453
+25,section,One free scalar,Encoding a map of bifiltrations up to a unit,manuscript/chapters/interleavings21.tex,71
+25,subsection,An inverse evaluates the products,Products in the inverse of a triangular matrix,manuscript/chapters/interleavings21.tex,143
+25,section,When only zeros are prescribed,Encoding equations by prescribed zeroes,manuscript/chapters/interleavings21.tex,182
+25,subsection,Three coordinates,Arithmetic with rows and columns of length three,manuscript/chapters/interleavings21.tex,192
+25,subsection,Two inverse matrices,Placing the rows and columns in mutually inverse matrices,manuscript/chapters/interleavings21.tex,249
+25,subsection,Staircases,Realization by direct sums of staircases,manuscript/chapters/interleavings21.tex,282
+25,section,The same solutions on a missing diagonal,Realizing the same solutions by diagonal completion,manuscript/chapters/interleavings21.tex,292
+25,subsection,A rectangular matrix,An identity pivot in a rectangular matrix,manuscript/chapters/interleavings21.tex,326
+25,subsection,The diagonal conversion,Replacing rectangular holes by diagonal entries,manuscript/chapters/interleavings21.tex,376
+25,subsection,Reducing the degree,Reducing the maximum degree to five,manuscript/chapters/interleavings21.tex,433
+25,subsection,The rank gap,A rank gap from bounded occurrence satisfiability,manuscript/chapters/interleavings21.tex,561
+25,subsection,Counting with weights,Counting interleavings with weights,manuscript/chapters/interleavings21.tex,619
+26,subsection,Factorization,One arithmetic progression for each lost factor of the rank,manuscript/chapters/series-1.tex,42
+26,subsection,Composition,Weight lists of a composite,manuscript/chapters/series-1.tex,136
+26,subsection,The module of a finite flat group,Replacing the functions by a Breuil module,manuscript/chapters/series-1.tex,141
+26,subsection,Reading the diagrams,Which data determine an integral diagram?,manuscript/chapters/series-1.tex,144
+26,section,Calculation in two variables,Addition of two lines in supersingular torsion,manuscript/chapters/series-1.tex,229
+27,subsection,The degree of a tensor,The partial trace of a primitive tensor,manuscript/chapters/series-5.tex,56
+27,section,Counterexamples and realization,What the two intersection orders leave undetermined,manuscript/chapters/series-5.tex,101
+27,subsection,The least number of summands,How many subgroups give a prescribed Smith polynomial?,manuscript/chapters/series-5.tex,201
+28,section,The matrix product problem,Horn inequalities for the weights,manuscript/chapters/series-8.tex,2
+28,section,Matrices attached to the maps,One module at each vertex,manuscript/chapters/series-8.tex,246
+28,subsubsection,The classification theorem,Lau's equivalence and change of base,manuscript/chapters/series-8.tex,411
+28,subsubsection,Relative position,Reading the weights on successive layers,manuscript/chapters/series-8.tex,424
+28,subsubsection,Reduction to a flag,Reduction to quotients of prime order,manuscript/chapters/series-8.tex,434
+28,section,An obstruction on a single chain,A chain with no simultaneous matrix realization,manuscript/chapters/series-8.tex,614
+28,subsection,Seven flags,Seven flags from the Fano plane,manuscript/chapters/series-8.tex,626
+29,section,The space of integral models,Distances between marked integral models,manuscript/chapters/series-11.tex,2
+29,subsection,Admissible lists,An upper bound on individual weights,manuscript/chapters/series-11.tex,799
+29,section,Two limiting questions,Stabilization of chains and limits of Smith distributions,manuscript/chapters/series-11.tex,1103
+30,subsection,The two filtrations,How the two weight lists are paired,manuscript/chapters/series-15.tex,9
+30,section,Arithmetic from equality in a pair of maps,Encoding equations by incidences of points and subspaces,manuscript/chapters/series-15.tex,214
+30,subsection,Classification of the diagrams,Frobenius operators on the marked diagrams,manuscript/chapters/series-15.tex,337
+31,section,Kernels of homomorphisms of finite groups,Measuring the size of a kernel by three queries,manuscript/chapters/depth18.tex,26
+31,subsection,Maximal ideals for reduction,The largest ideals that preserve isomorphism or allow correction,manuscript/chapters/depth18.tex,405
+31,subsubsection,A two-cycle obstruction,A two-cycle detects what scalar tests miss,manuscript/chapters/depth18.tex,537
+32,section,A fixed special kernel,Which weights occur for a fixed special kernel?,manuscript/chapters/defects14.tex,21
+32,subsection,The algebraically closed case,The chain criterion over an algebraically closed field,manuscript/chapters/defects14.tex,48
+32,subsection,Necessity,Horizontal and vertical inequalities for the weights,manuscript/chapters/defects14.tex,244
+32,subsection,Arranging the entries,Ordering the weights within the rectangles,manuscript/chapters/defects14.tex,250
+33,subsubsection,The equations,The subgroup equations on distributions,manuscript/chapters/app-a.tex,28
+33,subsubsection,Prior work,From coideal subalgebras over a field to families of subgroups,manuscript/chapters/app-a.tex,57
+33,subsubsection,Composition,Equations for chains of isogenies,manuscript/chapters/app-a.tex,363
+33,subsubsection,Background,Approximation and deformation of isogenies,manuscript/chapters/app-a.tex,475
+33,subsection,Two inclusions,Two inclusions of Hodge submodules,manuscript/chapters/app-a.tex,478
+33,subsection,Sharpness,Sharpness of the lifting bound on ordinary elliptic curves,manuscript/chapters/app-a.tex,740
+34,subsection,Forty kernels,Thirty-six kernels with one specialization,manuscript/chapters/app-c.tex,12
+34,subsubsection,Computations,Checking the socle by evaluation,manuscript/chapters/app-c.tex,291
+34,subsubsection,The three-dimensional example,How many lifts can a ternary form realize at once?,manuscript/chapters/app-c.tex,760
+34,subsubsection,Computations,Interpolation on representatives of the scalar orbits,manuscript/chapters/app-c.tex,763
+35,subsection,Exceptional cases,When the cotangent representation lifts,manuscript/chapters/app-e.tex,171
+35,subsubsection,Coordinates,Coordinates on the universal subgroup,manuscript/chapters/app-e.tex,246
+35,subsection,The calculation at three,Ranks of the evaluation maps in characteristic three,manuscript/chapters/app-e.tex,378
+36,subsection,The lattice,A lattice spanned by quadratic phases,manuscript/chapters/app-g.tex,55
+37,subsection,Blocks,Block forms for the involution,manuscript/chapters/cubes21.tex,93
+37,subsection,At least two blocks,Pairing the blocks,manuscript/chapters/cubes21.tex,129
+37,subsection,One block,Lines and hyperbolic planes,manuscript/chapters/cubes21.tex,167
+37,subsubsection,A scalar in the full hyperbolic plane over $\F_4$,A scalar in the full hyperbolic plane over the field of four elements,manuscript/chapters/cubes21.tex,202
+38,subsection,The diagrams,A star with prescribed weight lists,manuscript/chapters/series-19.tex,293
+38,section,An inequality with a measured error,A rank inequality with an error from the commutator,manuscript/chapters/series-19.tex,439
+38,subsection,A single chain,Undecidability for a single chain,manuscript/chapters/series-19.tex,666
+39,subsection,Reduction to matrices,Matrix factors of the semisimple quotient,manuscript/chapters/changes14.tex,60
+39,subsection,Three comparisons at the same residue field,"Pair orbits, permutation groups and triple orbits",manuscript/chapters/changes14.tex,293
+40,subsection,The upper bound,One witness for each diagonal entry with an unnamed pole,manuscript/chapters/access14.tex,65
+40,subsection,A finite test,A finite module forcing the lower bound,manuscript/chapters/access14.tex,111
+41,subsection,The unrestricted case,Natural endomorphisms on all commutative algebras,manuscript/chapters/app-n.tex,112
+41,subsection,Finite checks,Enumerating compatible Frobenius exponents,manuscript/chapters/app-n.tex,288
+41,subsubsection,The order,Conjunctions ordered by implication,manuscript/chapters/app-n.tex,567
+41,subsubsection,Computations,Recovering field sizes from the coefficient orders,manuscript/chapters/app-n.tex,837
+42,subsection,Coordinatewise operations,When can one compute the probability of a report?,manuscript/chapters/series-37.tex,33
+42,subsection,An exact calculation for a circuit,Encoding a circuit by counting completions,manuscript/chapters/series-37.tex,246
+43,subsection,The cost of detection,How many multiplications distinguish the additions?,manuscript/chapters/defect9.tex,201
+43,subsubsection,The error before the last multiplication,How the first products amplify the error,manuscript/chapters/defect9.tex,243
+43,subsubsection,Attaining the threshold,Circuits attaining the detection threshold,manuscript/chapters/defect9.tex,281
+44,subsection,A predicate with a variable description,Encoding the tour test on a prescribed space of directions,manuscript/chapters/repetitions14.tex,332
+45,subsection,The two actions,Varying one action by disjoint transpositions,manuscript/chapters/places16.tex,343
+45,subsection,The two smaller multiplicities,Invariant lines and planes,manuscript/chapters/places16.tex,634
+45,section,Related constructions,Quiver Grassmannians and local conjugacy,manuscript/chapters/places16.tex,847
+46,subsubsection,The two ideal classes of $O$,Two ideal classes over the quadratic order,manuscript/chapters/app-t.tex,251
+46,subsubsection,The residual invariant,The missing comparison with a rational basis,manuscript/chapters/app-t.tex,275
+47,subsubsection,Conventions,Equivalence of presentations of an Artin series,manuscript/chapters/app-i.tex,161
+47,subsubsection,A linear system over $\F_2$,A binary linear system for lifting,manuscript/chapters/app-i.tex,926
+47,subsubsection,Lifting,Lifting a block sign kernel via a Brauer class,manuscript/chapters/app-i.tex,1141
+47,subsubsection,The case $a=5$,The obstruction for the eighth root of five,manuscript/chapters/app-i.tex,1272
+47,subsubsection,Below the maximum,Counting characters below the maximal relative degree,manuscript/chapters/app-i.tex,1457
+48,subsubsection,Three factors,Partitioning the index by pairs of embeddings,manuscript/chapters/octic11.tex,19
+48,subsubsection,The case $q=5$,The pure octic field generated by the eighth root of five,manuscript/chapters/octic11.tex,58
+48,subsubsection,A finite obstruction,Eliminating unit exponents by congruences,manuscript/chapters/octic11.tex,118
+49,section,The least index,Minimum index and the local determinant condition,manuscript/chapters/minindex21.tex,13
+49,section,Even degree. A relative index,The relative index in even degree,manuscript/chapters/minindex21.tex,449
+49,section,Odd degree. A cyclotomic factor,A cyclotomic factor in odd degree,manuscript/chapters/minindex21.tex,530
+49,subsection,Even degree,The cyclotomic character in even degree,manuscript/chapters/minindex21.tex,658
+49,subsection,Odd degree,Pairing residue characters in odd degree,manuscript/chapters/minindex21.tex,671
+50,subsection,A change of local equations,Replacing parity by exact coverage,manuscript/chapters/series-25.tex,19
+50,subsection,Upper bounds,Constructing span programs for marked vertices,manuscript/chapters/series-25.tex,172
+50,subsubsection,Comparing two samples,A comparison between positive and negative input laws,manuscript/chapters/series-25.tex,339
+51,subsection,Passage to the closure,The projected inequalities on the closed rank cone,manuscript/chapters/series-27.tex,308
+51,subsection,Every corner and every segment,Cyclic realizations of the boundary segments,manuscript/chapters/series-27.tex,330
+52,subsection,Combining two observations,Completing the multiplication table of a linear functional,manuscript/chapters/series-35.tex,6
+52,subsection,Events of probability one,Which events hold in every finite module?,manuscript/chapters/series-35.tex,60
+52,subsection,The subgroup lattice,Subgroup lattices and joint probabilities,manuscript/chapters/series-35.tex,306
+53,subsubsection,The smaller sizes,When the factor model fills the ambient space,manuscript/chapters/factors16.tex,1015
+53,subsubsection,A two-dimensional support,Two-dimensional supports and the determinant quadric,manuscript/chapters/factors16.tex,1144
+53,subsubsection,Propagation of lines,Propagating lines between free factors,manuscript/chapters/factors16.tex,1187
+53,subsubsection,The case of zero maximum,When the maximum deficiency is zero,manuscript/chapters/factors16.tex,1353
+53,subsubsection,Sharpness in every rank,Attaining the degree bound in every rank,manuscript/chapters/factors16.tex,1488
+53,subsection,The extra equation,A constraint on the newly covered indices,manuscript/chapters/factors16.tex,2202
+53,subsection,Two short representations,Two representations on intersecting column sets,manuscript/chapters/factors16.tex,2419
+53,subsection,Dependence on the order,How the rank test changes with matrix size,manuscript/chapters/factors16.tex,2487
+54,section,Reading an inverse,Encoding sums and squares in an inverse matrix,manuscript/chapters/graphs21.tex,83
+54,subsection,Unrestricted diagonal,Representing an arbitrary scalar on the open unit interval,manuscript/chapters/graphs21.tex,202
+54,subsection,Decision,The complexity of the exact rank test,manuscript/chapters/graphs21.tex,287
+55,subsection,Counting equations,Counting the conditions on an adapted flag,manuscript/chapters/monodromy21.tex,131
+55,subsection,Where can solutions go?,Limiting flags after adjoining a coordinate plane,manuscript/chapters/monodromy21.tex,152
+55,subsection,Evaluating the counts,Counting ordinary and shifted tableaux,manuscript/chapters/monodromy21.tex,211
+55,subsection,The critical equation,The equation for a critical completion,manuscript/chapters/monodromy21.tex,233
+55,subsection,One more unknown,The curve obtained by adjoining one diagonal entry,manuscript/chapters/monodromy21.tex,331
+55,subsection,Degrees below equality,Degrees of the projected rank varieties below the threshold,manuscript/chapters/monodromy21.tex,380
+56,section,A real obstruction,A quarter turn with no real invariant line,manuscript/chapters/typical21.tex,23
+56,subsection,Fewer missing entries,Reducing the number of missing entries,manuscript/chapters/typical21.tex,80
+57,section,One polynomial to omit,Excluding every stabilizing gain,manuscript/chapters/feedback23.tex,23
+57,subsection*,The remaining determinant,Factoring off the determinant of the kernel coordinates,manuscript/chapters/feedback23.tex,276
+57,subsection,Counting the planes,Dimension of the incidence of exceptional planes,manuscript/chapters/feedback23.tex,334
+58,section,Stars,Replacing independent edges by random stars,manuscript/chapters/stars23.tex,45
+58,subsection,The missing edges,Symmetric tensors on the missing edges,manuscript/chapters/stars23.tex,375
+58,section,One more edge,Global rigidity after one more edge,manuscript/chapters/stars23.tex,444
+58,subsection,Few missing edges,Matchings and small maximum degree,manuscript/chapters/stars23.tex,515
+58,subsection,The two possible ranks,Ruling out both rank defects at positive density,manuscript/chapters/stars23.tex,693
+58,subsection,A decreasing density,Letting the dimension fraction tend to zero,manuscript/chapters/stars23.tex,798
+58,section,The square matrix problem,Revealing a square matrix in random order,manuscript/chapters/stars23.tex,883
+58,subsection,The other side of the count,Denominators of a rational inverse below half rank,manuscript/chapters/stars23.tex,1165
+59,section,The two rank questions,Bipartite rigidity and the two signs in the rank equations,manuscript/chapters/connectivity23.tex,86
+59,subsection*,The sharp examples,Examples attaining the connectivity bounds,manuscript/chapters/connectivity23.tex,128
+59,subsection,Where a rule applies,Neighbourhoods on the graph of a linear map,manuscript/chapters/connectivity23.tex,182
+59,subsection,The cost of a shared rule,Counting the parameters of a shared linear map,manuscript/chapters/connectivity23.tex,218
+59,section,The order at the boundary,A random order on boundary vertices,manuscript/chapters/connectivity23.tex,263
+59,section,Vertices in no domain,Neighbours of a vertex outside all domains,manuscript/chapters/connectivity23.tex,342
+60,subsection,One more coordinate,Spanning after a deletion in one lower dimension,manuscript/chapters/deletion23.tex,259
+60,subsection,A dense closure,How many rows are already in the span?,manuscript/chapters/deletion23.tex,326
+61,section,The two tests,Differential rank and the lattice of observed tuples,manuscript/chapters/tensors23.tex,73
+61,subsection,Separate parts,Changes of basis for tensors with separate parts,manuscript/chapters/tensors23.tex,359
+61,subsection,The window,The threshold for the last deficient label,manuscript/chapters/tensors23.tex,636
+62,subsection*,Minimality,Why the counterexample needs ten vertices,manuscript/chapters/prism23.tex,136
+62,section,Three observations at most,Observation graphs of maximum degree three,manuscript/chapters/prism23.tex,151
+63,subsection*,The converse,A lower bound on the number of changes from codimension,manuscript/chapters/tr23.tex,168
+63,subsection*,The direction of the changes,When decreases of the weights are bounded,manuscript/chapters/tr23.tex,217
+63,subsection*,Integer weights,Replacing generic valuations by integer weights,manuscript/chapters/tr23.tex,293
+63,subsection*,Nearly full rank,Bounded valuations forcing nearly full rank,manuscript/chapters/tr23.tex,504
+64,subsection,The second moment,The second moment of the hyperplane sums,manuscript/chapters/planes23.tex,88
+64,subsection,Higher dimensions,Splitting the coordinates in higher dimensions,manuscript/chapters/planes23.tex,192
+65,section,A zero corner,The rank cost of a prescribed zero corner,manuscript/chapters/gap22.tex,36
+65,section,Sharpness,Attaining the largest gap by a dimension count,manuscript/chapters/gap22.tex,167
+65,subsection,Counting chains,Long chains in two random triangular supports,manuscript/chapters/gap22.tex,320
+65,subsection,The coefficient matrix,Encoding a repair by polynomial coefficients,manuscript/chapters/gap22.tex,344
+66,subsection*,The measurements,Measurements on a directed tripartite graph,manuscript/chapters/equations22.tex,68
+66,subsection*,A graph on three sets,Choosing the arrows of the tripartite graph,manuscript/chapters/equations22.tex,82
+66,subsection*,The upper bound,Bounding the dimension of restricted monomials,manuscript/chapters/equations22.tex,437
+66,subsection*,Finite fields,Geometric equations and equations on finite fields,manuscript/chapters/equations22.tex,536
+67,subsection,Three restricted spaces,Restricting all three factors of the trace form,manuscript/chapters/parallel22.tex,263
+67,subsection,The two fractions,Sharp rank fractions for group circulants,manuscript/chapters/parallel22.tex,551
+67,section,The binary question,What the generic bounds say about binary coefficients,manuscript/chapters/parallel22.tex,793
+68,subsection,Choice of the dimensions,Choosing the scales for a single involution,manuscript/chapters/walk22.tex,286
+68,section,Two consequences of the estimates,Explicit affine spaces and the limits of the walk test,manuscript/chapters/walk22.tex,322
+68,subsection,The limitation of the test,Why the walk test loses logarithms,manuscript/chapters/walk22.tex,334
+69,subsection*,The diagonals,Disjoint leading monomials on long diagonals,manuscript/chapters/minors22.tex,54
+69,subsection*,Three lower bounds,Three lower bounds for randomized searches,manuscript/chapters/minors22.tex,478
+69,subsection*,Exchanges,Which pivot rows and columns can be exchanged?,manuscript/chapters/minors22.tex,733
+69,subsection*,The two spaces,Annihilators of the two projected spaces,manuscript/chapters/minors22.tex,760
+70,section,One equation,The least degree of a single equation,manuscript/chapters/choice23.tex,49
+70,section,Two tests,Certifying two changes with two tests,manuscript/chapters/choice23.tex,275
+70,subsection*,If the characteristic divides the order,Two tests in characteristic dividing the minor order,manuscript/chapters/choice23.tex,410
+70,subsection*,Two equations,Dependencies between two cofactor tests,manuscript/chapters/choice23.tex,470
+71,section,The bounds,Term counts for ordinary and alternating matrices,manuscript/chapters/secant23.tex,21
+71,section,A dimension count,Counting derivatives by the digits of the exponents,manuscript/chapters/secant23.tex,183
+71,subsection,Products and decisions,Products of equations and decision procedures,manuscript/chapters/secant23.tex,409
+71,subsubsection,At most $h/2$ answers,Reading answers with a private pivot coordinate,manuscript/chapters/secant23.tex,819
+71,subsubsection,More than $h/2$ answers,Grouping columns for larger answer sets,manuscript/chapters/secant23.tex,899
+72,section,The two copies,Two triangular blocks in the pivot,manuscript/chapters/fixedmask23.tex,23
+72,section,Selecting a pair,Selecting two measurements by specialization,manuscript/chapters/fixedmask23.tex,130
+73,subsection*,The sum of the charges,Summing the row and column charges,manuscript/chapters/pencil23.tex,890
+73,section,Making the rank go up,Forcing a nonzero determinant by changing entries,manuscript/chapters/pencil23.tex,958
+74,section,The two splits,Horizontal and vertical splits of the rectangle,manuscript/chapters/arc22.tex,34
+74,subsection,The two ends,Rank and support near the ends of the arc,manuscript/chapters/arc22.tex,119
+74,subsection,Why the circle stops,The range of the circular lower bound,manuscript/chapters/arc22.tex,145
+75,subsection,A group product,Testing multiplication in a group,manuscript/chapters/phase23.tex,143
+75,subsection,Allowing errors,Approximate inner product tests over finite fields,manuscript/chapters/phase23.tex,340
+76,section,One exceptional hyperplane,Why two exceptional hyperplanes force an exceptional sum,manuscript/chapters/puncturing23.tex,45
+76,section,Which probabilities can persist?,Which puncturing probabilities can persist?,manuscript/chapters/puncturing23.tex,174
+77,section,How many conjugates fit?,How many Frobenius conjugates form a direct sum?,manuscript/chapters/frobenius23.tex,38
+77,section,The full linear exponent fails,Examples with too many zeros for the full linear exponent,manuscript/chapters/frobenius23.tex,613
+78,section,A single prime,Character tables specified modulo one prime,manuscript/chapters/lifts23.tex,17
+78,section,The first phase,The rectangle price of the lifted phase,manuscript/chapters/lifts23.tex,109
+79,section,The carry,Reading the carry from the odd entries,manuscript/chapters/fano23.tex,53
+80,section,Changing the field,Rank bounds when the coding field changes,manuscript/chapters/rate23.tex,39
+80,section,The prescribed number of vertices,Adjusting the number of vertices without increasing the rate,manuscript/chapters/rate23.tex,92
+81,section,The equation and its roots,The equation of the completion hypersurface,manuscript/chapters/critical23.tex,24
+81,section,A row or a column at a time,Extending the pivot by one row or column,manuscript/chapters/critical23.tex,136
+81,subsection,Two choices,A cycle with exactly two completions,manuscript/chapters/critical23.tex,154
+81,subsection,Rank two,Arithmetic gates at rank two,manuscript/chapters/critical23.tex,179
+81,subsection,Rank three,Arithmetic gates at rank three,manuscript/chapters/critical23.tex,239
+81,subsection,The last entry,Reading the circuit output in the last entry,manuscript/chapters/critical23.tex,267
+81,subsection,Testing one proposed answer,Testing one proposed root of a completion equation,manuscript/chapters/critical23.tex,494
+82,section,The sampling problem,Sampling completions and inverting one-way functions,manuscript/chapters/oneway23.tex,20
+82,section,Preserving the witnesses,One completion per accepting witness,manuscript/chapters/oneway23.tex,74
+82,section,Entries determined by the data,Hiding entries determined by the public data,manuscript/chapters/oneway23.tex,114
+82,section,What can be recovered,Recovering hidden bits with adaptive questions,manuscript/chapters/oneway23.tex,195
+83,section,An irreducible equation,Testing rational roots of an irreducible polynomial,manuscript/chapters/rootsdecision23.tex,24
+83,section,Where the equations occur in completion,Realizing the equations by matrix completion,manuscript/chapters/rootsdecision23.tex,224
+84,section,A tour and its description,Encoding a tour by a balanced binary word,manuscript/chapters/tour23.tex,23
+84,section,Finding the possible tours,Decoding tours from partial words,manuscript/chapters/tour23.tex,99
+84,subsection,Choosing the blocks,Balanced blocks with small correlations,manuscript/chapters/tour23.tex,116
+84,subsection,The interpolation conditions,Interpolation with prescribed multiplicities,manuscript/chapters/tour23.tex,136
+84,subsection*,A second choice of signs,Choosing signs by conditional expectation,manuscript/chapters/tour23.tex,190
+84,section,The middle degree,Hamiltonian cycles in the middle Taylor term,manuscript/chapters/tour23.tex,209
+84,section,Changing one observation,Changing one entry of the partial matrix,manuscript/chapters/tour23.tex,253
+85,section,The cost of a consequence,The circuit cost of deriving a polynomial identity,manuscript/chapters/roots23.tex,29
+85,section,One coefficient,Extracting the coefficient of a single mark,manuscript/chapters/roots23.tex,52
+85,section,Multiplying the consequence,Multiples of the consequence with short proofs,manuscript/chapters/roots23.tex,113
+85,subsection,Where division helps,Division away from the exceptional line,manuscript/chapters/roots23.tex,154
+85,section,Generation by quadrics,Generating the prime ideal by quadrics,manuscript/chapters/roots23.tex,196
+85,subsection,The lower bound and its scope,The circuit lower bound for a prescribed consequence,manuscript/chapters/roots23.tex,252
+86,subsection,The least power,How high a power must vanish?,manuscript/chapters/toric23.tex,66
+86,subsubsection,Supports,Closing the support under binomial equations,manuscript/chapters/toric23.tex,192
+86,subsubsection,A single face,Restricting the equations to one face,manuscript/chapters/toric23.tex,232
+86,subsubsection,Assembling the faces,Deriving a common power by descending through the faces,manuscript/chapters/toric23.tex,284
+86,subsubsection,When the program is infeasible,A convex certificate of infeasibility,manuscript/chapters/toric23.tex,402
+87,section,The two easy evaluations,Evaluating cuts by components and quadratic sums,manuscript/chapters/cutcounts.tex,229
+87,section,Getting the coefficients back,Recovering coefficients from the formal enumerator,manuscript/chapters/cutcounts.tex,265
+87,section,Four more enumerators,Four more graph enumerators,manuscript/chapters/cutcounts.tex,390
+87,section,Identifying the two directions,Formal lower bounds over the original fields,manuscript/chapters/cutcounts.tex,612
+88,section,How to divide the variables into groups,Grouping variables in the weighted count,manuscript/chapters/weightedcounts.tex,62
+88,subsubsection,The corrections,Correcting the partial swaps,manuscript/chapters/weightedcounts.tex,244
+88,subsubsection,The other groups' bits,Encoding the bits outside one group,manuscript/chapters/weightedcounts.tex,258
+88,subsubsection,Multiplying the answers,Multiplying local weighted counts,manuscript/chapters/weightedcounts.tex,288
+88,subsubsection,Frequent variables,Separating the high-degree variables,manuscript/chapters/weightedcounts.tex,493
+88,subsubsection,Placing the records,Placing records by their argument types,manuscript/chapters/weightedcounts.tex,508
+88,subsubsection,Local information,Which records affect a fixed letter?,manuscript/chapters/weightedcounts.tex,529
+88,subsubsection,Existence,Isolating a solution by random weights,manuscript/chapters/weightedcounts.tex,566
+88,section,What the earlier identities give,Division in earlier counting identities,manuscript/chapters/weightedcounts.tex,667
+88,subsection,The cost of asking for less,"Checking an assignment, deciding existence and counting",manuscript/chapters/weightedcounts.tex,710
+89,section,Matching and local extension,Matching in a table defined by local constraints,manuscript/chapters/series-29.tex,2
+89,subsection,A common submatching,Finding a common submatching by the spread lemma,manuscript/chapters/series-29.tex,24
+89,subsubsection,A direct sum,Direct sums of ordered tests,manuscript/chapters/series-29.tex,82
+89,subsubsection,One negative answer,Simulating one negation by two monotone circuits,manuscript/chapters/series-29.tex,137
+89,subsection,Disjoint copies,Maximal zero inputs of disjoint copies,manuscript/chapters/series-29.tex,201
+89,subsection,Loss in the negation bound,From the size of a hard block to a negation bound,manuscript/chapters/series-29.tex,380
+89,subsubsection,Spanning one vector,Spanning a target with binary Toeplitz columns,manuscript/chapters/series-29.tex,473
+89,subsubsection,Short words,Short words for prescribed row requests,manuscript/chapters/series-29.tex,525
+89,subsubsection,A sharp threshold for the method,A threshold for the length of the words,manuscript/chapters/series-29.tex,548
+89,subsection,Two copies of the same choice,Two copies of each coloured clique choice,manuscript/chapters/series-29.tex,606
+89,subsection,Interchangeable entries,Interchanging entries in the restricted table,manuscript/chapters/series-29.tex,723
+89,subsubsection,A word with missing positions,Recovering a polynomial word after erasures,manuscript/chapters/series-29.tex,728
+89,subsubsection,Packing triples,Packing disjoint tests into a table of triples,manuscript/chapters/series-29.tex,737
+89,subsection,Joint observations,Combining restrictions on the same set of coordinates,manuscript/chapters/series-29.tex,877
+89,subsection,The two terms in the bound,Counting column sets used by exceptional rows,manuscript/chapters/series-29.tex,942
+90,section,Inputs to negation gates,Negations sensitive to a prescribed set of inputs,manuscript/chapters/words16.tex,1
+90,section,Placement of the tests,Placing independent tests on the available inputs,manuscript/chapters/words16.tex,157
+90,subsection,Three-dimensional matching,Packing tests for three-dimensional matching,manuscript/chapters/words16.tex,183
+90,subsection,Choice of edges,Choosing the edges of the clique tests,manuscript/chapters/words16.tex,260
+91,subsection,Uniform choice of the equations,Choosing affine equations without fixing a hard matrix,manuscript/chapters/protocol16.tex,108
+91,subsection,Order of quantification,Quantifiers in the uniform selection problem,manuscript/chapters/protocol16.tex,250
+92,section,The independence threshold,Independence of the entries in a lifting theorem,manuscript/chapters/lift16.tex,6
+92,subsection,Related results,Lifting results for unrestricted tables,manuscript/chapters/lift16.tex,32
+92,subsection,The order of independence,The cost of generating an independent sample,manuscript/chapters/lift16.tex,40
+92,subsubsection,Candidate restrictions,Restricting rows with a frequent prescription,manuscript/chapters/lift16.tex,188
+92,subsubsection,Choice before a query,Choosing the restriction before learning the answer,manuscript/chapters/lift16.tex,197
+92,subsubsection,Leaf analysis,Extending a leaf to a certificate of failure,manuscript/chapters/lift16.tex,209
+92,subsection,An argument with disjoint tests,A second bound using disjoint tests,manuscript/chapters/lift16.tex,235
+92,subsubsection,Disjointification,Separating tests by random colours,manuscript/chapters/lift16.tex,254
+92,subsubsection,The lifting bound,From the weight estimate to the lifting bound,manuscript/chapters/lift16.tex,277
+93,section,A division and its remainder,Computing residues by binomial coefficients,manuscript/chapters/parity22.tex,31
+93,subsection*,Locating the sum,Locating the sum by sampling,manuscript/chapters/parity22.tex,79
+93,subsection*,The residue,Computing the residue recursively,manuscript/chapters/parity22.tex,91
+93,section,The lower bound,Sparsity lower bounds for majority and parity,manuscript/chapters/parity22.tex,111
+94,section,High-order independence,Independence and the first biased parity,manuscript/chapters/frontier14.tex,16
+94,subsection,Explicit truth tables,Computing the parity biases from a table of masses,manuscript/chapters/frontier14.tex,197
+94,section,Encoding a verifier,Encoding a verifier by local constraints,manuscript/chapters/frontier14.tex,260
+94,section,Limitations of the oracle model,What noisy likelihood queries can distinguish,manuscript/chapters/frontier14.tex,471
+94,subsection,An open problem on search,Open problem on the delay in finding a biased parity,manuscript/chapters/frontier14.tex,550
+95,subsection,A sampling step,A product sample that shortens a test,manuscript/chapters/mixed16.tex,77
+95,subsection,Combination of the estimates,Accounting for rejected samples,manuscript/chapters/mixed16.tex,144
+95,subsection,Concatenation,Concatenating tests up to the stopping length,manuscript/chapters/mixed16.tex,204
+95,subsection,Transfer of the estimate,Passing from erased samples to the original tests,manuscript/chapters/mixed16.tex,229
+96,section,The spread estimate,A spread bound under limited independence,manuscript/chapters/spread16.tex,13
+96,section,Changing the marginal,Lowering the marginal while preserving failure,manuscript/chapters/spread16.tex,49
+96,subsubsection,A single trial,Shortening witnesses with a product sample,manuscript/chapters/spread16.tex,141
+96,subsubsection,The discarded mass,The expected mass discarded in a trial,manuscript/chapters/spread16.tex,167
+96,subsubsection,Comparing weights,Comparing weights before and after shortening,manuscript/chapters/spread16.tex,181
+96,subsubsection,A finite induction,Induction on the remaining witness width,manuscript/chapters/spread16.tex,192
+96,subsubsection,The range of the bias,The obstruction above marginal one half,manuscript/chapters/spread16.tex,336
+96,section,A rank and girth bound,Rank and girth in the spanning test,manuscript/chapters/spread16.tex,430
+96,subsection,Spanning one target,The cost of spanning one prescribed target,manuscript/chapters/spread16.tex,478
+96,subsection,Parallel evaluation,Parallel evaluation of matrix rank,manuscript/chapters/spread16.tex,519
+97,section,The finite calculation,Computing the errors from the transition monoid,manuscript/chapters/regular23.tex,50
+97,subsection,Two ends and a permutation,The two ends of a word and the permutation between them,manuscript/chapters/regular23.tex,58
+97,subsection,What a letter contributes,The contribution of one letter to the abelian quotient,manuscript/chapters/regular23.tex,83
+97,subsection,The two errors,Computing the two limiting errors,manuscript/chapters/regular23.tex,105
+97,section,How much can a protocol gain?,Bounding the advantage of a protocol,manuscript/chapters/regular23.tex,247
+97,section,A sparse counting lemma,Counting sparse intersections,manuscript/chapters/regular23.tex,507
+98,section,Questions asked in succession,Unfolding a circuit into successive formula queries,manuscript/chapters/reuse23.tex,86
+98,subsection,A sharp estimate for parity,The sharp entropy bound for parity,manuscript/chapters/reuse23.tex,111
+98,section,One choice of bases,Choosing bases for polynomial evaluation,manuscript/chapters/reuse23.tex,213
+98,subsection,The cost of evaluation,Circuit size for evaluating the table,manuscript/chapters/reuse23.tex,286
+98,section,What one block retains,Correlation retained by a single block,manuscript/chapters/reuse23.tex,342
+98,section,The cost of a record,A lower bound for a fixed record of answers,manuscript/chapters/reuse23.tex,424
+98,section,Changing the table,Changing the entries of the evaluation table,manuscript/chapters/reuse23.tex,473
+98,subsection,Why all the choices still leave a lower bound,Counting tables over all blocks and changes of basis,manuscript/chapters/reuse23.tex,518
+98,subsection,Evaluating the approximation,Evaluating a rectangular array of coefficients,manuscript/chapters/reuse23.tex,558
+98,section,Choosing the table first,Constructing the table uniformly,manuscript/chapters/reuse23.tex,697
+99,subsection,Removing independent variables,Eliminating independent linear noise,manuscript/chapters/series-39.tex,6
+99,subsection,Coefficients and noise,Coefficients on finite quotients and independent noise,manuscript/chapters/series-39.tex,132
+99,subsection,Computational consequences,The computational cost of adaptive parity queries,manuscript/chapters/series-39.tex,892
+99,section,Simultaneous correctness,Simultaneous correctness at every point of an ordered set,manuscript/chapters/series-39.tex,1063
+99,subsection,Incompatible pairs,The graph of incompatible pairs,manuscript/chapters/series-39.tex,1071
+99,subsubsection,Preserving probabilities,Preserving the demands along a subdivided edge,manuscript/chapters/series-39.tex,1127
+99,subsection,Information in the circuit,Locating a common distribution for disjoint tests,manuscript/chapters/series-39.tex,1389
+99,subsection,One negation,Simulating a circuit with one negation,manuscript/chapters/series-39.tex,1473
+100,section,Coordinate restrictions,Restricting the moment matrix to coordinate slices,manuscript/chapters/moments16.tex,6
+100,subsubsection*,Detecting the first error,Detecting a discrepancy in the top degree,manuscript/chapters/moments16.tex,72
+100,subsection,Recovering the points,Recovering atoms by multiplication operators,manuscript/chapters/moments16.tex,136
+100,subsection,Larger ranks,Counting points at larger ranks,manuscript/chapters/moments16.tex,387
+100,subsection,Multiplying the relations once,Multiplying relations by one further coordinate,manuscript/chapters/moments16.tex,410
+100,subsubsection*,What does equality determine?,The support in the case of equality,manuscript/chapters/moments16.tex,608
+101,section,The minimum number of inequalities,The fewest quadratic inequalities at a prescribed rank,manuscript/chapters/quadratic16.tex,3
+101,section,Construction of the groups,Partitioning the support into independent groups,manuscript/chapters/quadratic16.tex,65
+102,section,The role of the shift,Shifts in the exact moment bound,manuscript/chapters/moments23.tex,17
+102,section,The best split of the jumps,Splitting Poisson jumps between the two signs,manuscript/chapters/moments23.tex,93
+102,subsection,A rare summand,Perturbing the moment by a rare Bernoulli summand,manuscript/chapters/moments23.tex,252
+102,subsection,Spending the remaining budgets,Using the remaining variance and moment budgets,manuscript/chapters/moments23.tex,279
+102,subsection,Detecting asymmetry,Detecting asymmetry after Gaussian smoothing,manuscript/chapters/moments23.tex,294
+102,subsection,A three-point example,A three-point shift with vanishing first variation,manuscript/chapters/moments23.tex,326
+103,section,Two questions of Rosenthal,Degree bounds and the kernel of the coboundary,manuscript/chapters/arboreal23.tex,12
+103,section,Splitting equally,Splitting the boundary sum along an incidence tree,manuscript/chapters/arboreal23.tex,58
+103,subsection,One copy,Attaching a rooted tree to a face,manuscript/chapters/arboreal23.tex,137
+104,section,From odd to even,Total variation for rotations in even dimension,manuscript/chapters/rotations23.tex,15
+104,section,Counting the pieces,Counting the summands in the branching rule,manuscript/chapters/rotations23.tex,67
+104,section,Applying the character estimate,Transferring the odd-dimensional character estimate,manuscript/chapters/rotations23.tex,151

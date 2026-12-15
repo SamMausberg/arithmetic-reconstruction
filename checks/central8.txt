@@ -1,0 +1,12 @@
+Isotropic plane in dimension four over F_9
+unitary matrices preserving the plane 3240
+families 1024 compatible 206
+compatible by size 1 10 45 120 30 0 0 0 0 0 0
+implications 2060 true 700
+Four summands over F_4
+linear solutions 16 unitary solutions 3 all scalar
+Two lines over Z[i]/27
+linear images 9 729 531441
+unitary images 4 36 972
+unitary fibres 9 27
+unitary solutions after reducing inputs first 16

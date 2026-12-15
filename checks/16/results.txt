@@ -1,0 +1,19 @@
+p 3 dimension 2 total 40 support 5
+  r 0 points 1 multiplicity 36
+  r 1 points 4 multiplicity 1
+p 3 dimension 3 total 1120 support 29
+  r 0 points 1 multiplicity 1008
+  r 1 points 28 multiplicity 4
+p 3 dimension 4 total 91840 support 393
+  r 0 points 1 multiplicity 81648
+  r 1 points 280 multiplicity 36
+  r 2 points 112 multiplicity 1
+p 5 dimension 2 total 156 support 7
+  r 0 points 1 multiplicity 150
+  r 1 points 6 multiplicity 1
+p 5 dimension 3 total 19656 support 127
+  r 0 points 1 multiplicity 18900
+  r 1 points 126 multiplicity 6
+p 7 dimension 2 total 400 support 9
+  r 0 points 1 multiplicity 392
+  r 1 points 8 multiplicity 1

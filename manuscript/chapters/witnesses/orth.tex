@@ -1,0 +1,597 @@
+\section{Orthogonal witnesses}\label{fw:sec:orth}
+
+Suppose a graph has a fit of rank $r$ over $\C$. Can one
+choose the two factors of the fit to be adjoints of one another
+without increasing the rank?
+
+Let $p_N(G)$ be the least dimension of a complex Hilbert space
+with a rank-$N$ orthogonal projection at each vertex, the images
+at nonedges being orthogonal. Then
+\[
+ r_N(G;\C)\le p_N(G),\qquad
+ \xi_f(\overline G)=\inf_N p_N(G)/N .
+\]
+Projective rank requires orthogonality at edges, which explains
+the complement \cite{MRquantum}. Man\v{c}inska and Roberson ask if
+the infimum is attained and if it is rational. Hogben et al.\
+\cite[Theorem~3.21]{HPRS} identify the infimum with the
+fractional minimum positive semidefinite rank of $G$. Their
+Example~3.5 gives nonattainment for faithful representations,
+which prescribe nonzero products as well. We allow any
+additional orthogonalities.
+
+We give an example with $r_N=p_N=6N+1$. We then show how to
+specify both costs by a single polynomial matrix. Among other
+things, this gives an example with $r_N=bN$ and $p_N=bN+1$
+for \emph{every} $N$, with the same limiting ratio.
+
+\subsection{A square with a prescribed coordinate splitting}
+We use the magic square relations \cite[Lemmas~6--7]{Ji}.
+The same $24$ assignments occur in \cite[\S6.2]{MD},
+\cite{He} and \cite[\S6]{DM}, with complementary graph
+conventions. We prescribe the eigenspaces of one cell and use
+a second cell to represent an unknown map.
+
+Use three axes $W_0,W_1,W_2$ with $s$ slots on each, every slot
+given by \emph{two} mutually forbidden anchors of rank $N$, hence
+of dimension $2N$ at equality. All $6s$ anchors are mutually forbidden.
+For a letter on two matched groups of $l$ slots in different axes,
+make six contexts, the rows and columns of a $3\times3$ square.
+Each context has four sign assignments on its three cells. The
+product of signs is $+1$ except on the last column, where it is
+$-1$. Use $l$ mutually forbidden vertices for each assignment.
+Forbid all pairs between distinct assignments in one context,
+and between a row and a column assignment disagreeing on their
+shared cell. Forbid all square vertices to the exterior anchors.
+Name the cells in the top-left two-by-two block
+\[
+ \begin{array}{cc} U&V\\ P&Q\end{array}.
+\]
+In either context containing $P$, forbid the $P=+$ assignments
+to all anchors of the second group and the $P=-$ assignments to
+those of the first.
+
+Assume $2\ne0$ in $k$. At rank $6sN$ each context sums to the
+identity of the indicated pair of groups. The marginal sums for the plus sign of a cell
+agree in its row and column. If they are $A,B$, multiplication
+by the other context sum gives $A=AB=B$ since opposite signs annihilate.
+The signed sums are therefore well-defined involutions. They commute
+in each context and the products have the prescribed signs. In
+particular $P=\diag(I,-I)$. The bottom-right cell satisfies
+\[
+ (UP)(VQ)=-(UV)(PQ),
+\]
+so $PV=-VP$. Consequently
+\begin{equation}\label{fw:eq:magicV}
+ V=\begin{pmatrix}0&x^{-1}\\x&0\end{pmatrix}.
+\end{equation}
+Its two eigenspaces are graphs of $x$ and $-x$. The first-row
+outcomes with $V=-$ are the selectors for $x$. For $-x$ use the
+outcomes with $V=+$ instead. With orthogonal projections $V$ is
+self-adjoint, so $x$ is unitary.
+
+Conversely every invertible $x$ occurs, with orthogonal
+projections if $x$ is a complex unitary. First identify the groups. On
+$k^2\otimes k^2\otimes k^{lN}$ take
+\[
+ P=Z\otimes I,\quad V=X\otimes I,\quad
+ U=I\otimes Z,\quad Q=I\otimes X,\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+with the last identity factor suppressed. Fill the other cells
+by the context products. Each context has four rank-$lN$ joint
+projections. On the first four coordinates the first two observables
+$S,T$ of a context commute, square to identity and $S,T,ST$ are
+traceless. Thus $(I+\epsilon S)(I+\eta T)/4$ has rank one over
+$\Q$. Its $2\times2$ minors vanish identically over $\Z[1/2]$
+and the trace is one there, so the rank remains one in every odd
+characteristic. Conjugate on the second group by $x$. The resulting
+projections are orthogonal for unitary $x$ over $\C$.
+
+For each product test use $2s$ mutually forbidden vertices
+and no auxiliary axis. Forbid them to all relevant selectors.
+A column killed by the selectors on the three pairs has the
+form $(u,au,cu)$ with $cu=bau$. Its row counterpart has the
+form $(\ell,\ell a^{-1},\ell c^{-1})$. Thus an exact test
+forces $c=ba$. Conversely the indicated rows and columns
+pair by $3\ell u$. In characteristic different from three
+we may divide the rows by three and split the space into
+$2s$ groups of $N$. For unitaries normalize the columns by
+$1/\sqrt3$ and use their adjoints. In this case the splitting
+is orthogonal.
+
+\begin{lemma}[Approximate square]\label{fw:lem:approxmagic}
+In an arbitrary complex fitting of rank $6sN+d$ the letter maps
+can be taken invertible with all tested group products correct
+up to $O(d)$ in rank. In an orthogonal realization of that dimension
+the maps can be taken unitary. In either case the selector equations
+hold up to rank $O(d)$ on any column subspace annihilated by the
+corresponding selectors.
+\end{lemma}
+\begin{proof}
+Work inside each pair of groups plus the $d$ spare dimensions.
+A context sum differs from identity by rank $d$. For the marginals
+above, $A\simeq AB\simeq B$ follows by multiplying by the two
+context sums. Compress to the pair of groups. Compressing a product
+rather than multiplying the compressions changes it by a map factoring
+through the spare space, of rank at most $d$. Thus all the involution,
+commutation and parity relations hold up to $\simeq$. The pinning
+gives $P\simeq\diag(I,-I)$ by context completeness. The parity
+argument gives $PV\simeq-VP$. Hence both diagonal blocks of $V$
+have rank $O(d)$. The off-diagonal blocks are inverse up to $\simeq$
+by $V^2\simeq I$. Correct the lower block to an invertible $x$,
+recovering \eqref{fw:eq:magicV} up to $\simeq$. In the orthogonal
+case the uncorrected lower block $x_0$ satisfies $x_0^* x_0\simeq I$.
+It is an isometry on $\ker(x_0^*x_0-I)$, so it can be extended
+from there to a unitary at rank cost $O(d)$.
+
+A column map killed by the negative selectors agrees with its
+image under the first-row signed sum up to rank $O(d)$ on the
+indicated pair. Indeed the negative component vanishes and the
+sum of the row outcomes differs from identity by rank $d$ there.
+The spare coordinate costs at most another $d$ upon compression.
+This gives $Z_j\simeq x Z_i$ by the lower block of \eqref{fw:eq:magicV}.
+The opposite sign works identically. The column-rank argument
+of Lemma \ref{fw:lem:approx} now gives the product statements.
+All estimates are effective by the finite rank calculations used
+there.
+\end{proof}
+
+\subsection{An exact profile}
+
+\begin{theorem}\label{fw:thm:orth416}
+There is a graph $G$ on $416$ vertices such that
+\[
+             r_N(G;k)=6N+1\quad\text{if }\operatorname{char}k\ne2,3,
+             \qquad p_N(G)=6N+1.
+\]
+The orthogonal representations can be chosen real. Thus
+$\xi_f(\overline G)=6$ is unattained. A graph on $442$ vertices
+has $r_N=8N+1$ in every characteristic other than two.
+\end{theorem}
+
+\begin{proof}
+For the group obstruction compare Slofstra and Vidick
+\cite[Proposition~3.2]{SVProfile}. With $s=1$ take one square
+per distinct letter on each pair of axes in the following
+thirteen tests. A minus sign selects the opposite eigenspace.
+\begin{equation}\label{fw:eq:13}
+\begin{array}{ll}
+ (1,1,1),\quad (x,1,x),\ (1,x,x)&x=A,T,C,\\
+ (A,A,D),\quad(1,D,D),\quad(A,T,E),\quad(T,D,E),&\\
+ (A,C,F),\quad(C,A,-F).&
+\end{array}
+\end{equation}
+There are four letters on $01$, five on $12$ and seven on $02$,
+so the graph has $6+16\cdot24+2\cdot13=416$ vertices. At
+rank $6N$, normalize the references as in
+\S\ref{fw:subsec:grouptests}. The relations give
+$TA=A^2T$ and $CA=-AC$. Hence $C$ commutes with $A^2$.
+By \S\ref{fw:sec:sharp} it commutes with $A$, which is impossible
+since $A,C$ are invertible and $2\ne0$.
+
+Let $A$ be a $2N$-cycle, $C$ have diagonal $(-1)^j$ in the cyclic
+order beginning at zero, and $T$ list evens then odds. Set $D=A^2,E=TA,F=CA$.
+Only $E=DT$ fails, by a transposition. Its valid inputs form a
+codimension-one space given by equality of two coordinates. The
+standard bilinear form there has diagonal entries $1,\ldots,1,2$
+in the evident basis. The triple space multiplies that form by
+three. Add one spare direction used only by this defective test,
+split the $2N$ directions into two groups of $N$, and use the
+orthogonal projections. For the remaining tests use the whole
+triple space. All changes of basis for the squares are signed
+permutations.
+
+This gives both upper bounds for $416$ vertices. To include
+characteristic three, add a fourth axis with two anchors
+and one reference square on $03$. The old squares are
+forbidden to the new anchors. Require every test also to lie
+on the positive graph of the new reference by forbidding the
+opposite selectors. The columns become $(u,au,cu,xu)$, with
+$x=I$ in the construction. The form is now multiplied by
+four. The same obstruction applies at rank $8N$, and the
+same extra direction suffices. The count is $416+2+24=442$.
+\end{proof}
+
+\section{Two ranks of the same graph}\label{fw:sec:contract}
+
+For an integer polynomial matrix $F$ write $m_N^{\rm ctr}(F)$
+for the least rank under complex substitutions of size $N$ in
+which each variable is a contraction in the operator norm.
+Both this minimum and the unrestricted minimum exist since the
+ranks take only finitely many values.
+
+\begin{theorem}\label{fw:thm:contract}
+From $F$ one can construct a graph $G$ and an integer $b$
+such that for every $N\ge1$,
+\begin{equation}\label{fw:eq:orthprofile}
+ \begin{aligned}
+      r_N(G;\C)&=bN+m_N(F;\C),\\
+      p_N(G)&=bN+m_N^{\rm ctr}(F).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+Two points in the proof matter for the integer equalities.
+The square acts on pairs of $N$-dimensional spaces. We must
+be able to specify one of the two. Also the rows as well as
+the columns of a fit have to satisfy the forbidden pairs.
+We shall choose the matrices in the unrestricted construction
+so that just the two blocks used by this last test are adjoints.
+
+\subsection{Separating the anchors}\label{fw:sec:anchorpart}
+
+Use an even number $m\ge4$ of anchors on each of three axes.
+In this proof a slot is the $N$-space of \emph{one} anchor.
+We can represent a map between any matched groups of even
+size by one square. A partition into even groups therefore
+gives a block permutation with arbitrary invertible blocks,
+unitary in the orthogonal case.
+
+Two independently constructed maps on $01$ can be required
+to agree. Use the two tests $(x,b,c)$ and $(x',b,c)$ with
+common free letters $b,c$. Since $b$ is invertible this forces
+$x=x'$. At excess $d$ it forces $x\simeq x'$.
+The same rule works on the other pairs of axes.
+
+To prescribe a permutation $\sigma$ of the slots, use the two
+matchings
+\[
+ (1,2),(3,4),\ldots,(m-1,m)
+       \quad\text{and}\quad
+ (2,3),(4,5),\ldots,(m,1).
+\]
+For either matching send each pair to its image under $\sigma$.
+Require the two maps to agree. The intersection of the pairs
+containing $i$ is $\{i\}$. Hence slot $i$ maps to slot
+$\sigma(i)$. Conversely arbitrary isomorphisms on these
+individual slots work for both matchings. At excess $d$ each
+unwanted block is zero in one of the two maps, hence of rank
+$O(d)$ in the other. In each input slot intersect the kernels
+of the unwanted blocks. On this subspace of codimension $O(d)$
+the map is injective into its prescribed slot. Extend it to an
+isomorphism, or extend the isometry to a unitary. The number
+of slots is fixed, so the total change has rank $O(d)$.
+
+Apply this to the two reference maps and use them to identify
+the axes. To prescribe the identity on the complement of an
+even group, use a reference with these two blocks, equated
+to the normalized reference. Reuse its complementary square.
+To interchange two slots while fixing all others apply the
+permutation construction and equate its result to a map with
+this fixed complement. Normalize the adjacent interchanges
+along a path and require their squares to be one, as in
+Lemma~\ref{fw:lem:ring}. This gives ordinary slot permutations
+up to $\simeq$. All normalizations are unitary in the orthogonal
+case. By using the opposite selectors on an even group of a
+reference we can negate those slots. A sign on one slot can
+be accompanied by a sign on an unused slot.
+
+\subsection{A block and the corresponding block of the inverse}
+
+Use a free letter on two slots for each variable. Denote its
+first diagonal block by $X$. For a unitary this is a contraction,
+and every contraction occurs. By singular value decomposition it
+suffices to use the real orthogonal matrices
+\[
+        \begin{pmatrix}t&\sqrt{1-t^2}\\
+                  \sqrt{1-t^2}&-t\end{pmatrix}\quad(0\le t\le1)
+\]
+and independent unitary basis changes on the two sides.
+For general fits we may prescribe $X$ arbitrarily and also
+prescribe the corresponding block $Y$ of the inverse. Indeed
+\begin{equation}\label{fw:eq:completioninverse}
+ \begin{pmatrix}X&I\\ I-YX&-Y\end{pmatrix}^{-1}
+       =\begin{pmatrix}Y&I\\ I-XY&-X\end{pmatrix}.
+\end{equation}
+We shall take $Y=X^*$. Thus in both constructions the block
+in the inverse is the adjoint of the block in the letter.
+
+Pad $F$ with zero rows or columns to order $l$. By conjugating
+with slot permutations we may apply a letter on any ordered
+pair of slots.
+
+Expand $F$ into signed words, counting coefficients with
+multiplicity. Allocate $l$ signal slots to each term of the
+whole matrix, and call this group a branch. Add zero branches
+to bring their number to a power $D=2^q\ge4$ of two. Allow
+each branch as many further slots as needed, and add unused
+slots so that $m$ is even. The following word $W$ acts
+separately on the branches.
+\begin{enumerate}
+\item For a term at position $(i,j)$ move every signal input other
+than $j$ to fresh extra slots by swaps. The subsequent compression
+always means input supported on the signal slots and projection
+back to them.
+\item Apply the variable letters of the word, from right to left,
+to slot $j$ and a fresh unused extra slot each time. At each step
+the latter slot has zero input on the subspace being followed.
+Thus the block in slot $j$ is the ordered product of the $X_i$.
+No discarded component can return.
+\item Apply the required sign and permute the signal slots to
+send $j$ to $i$. A constant term uses the empty product. A zero
+branch moves all its inputs away.
+\end{enumerate}
+This makes the compression to all signal slots block diagonal
+across branches, with the sum of its $D$ diagonal blocks equal
+to $F(X)$.
+
+Next introduce a letter $V$ supported on the $Dl$ signal slots and impose
+\begin{equation}\label{fw:eq:mix}
+ V D_a = S_a V\qquad(1\le a\le q).
+\end{equation}
+Branches are indexed by binary strings of length $q$. Here $D_a$
+signs by $(-1)^{b_a}$ on branch $b$, and $S_a$ flips bit $a$.
+In an exact unitary model take $V$ to be the normalized binary
+Hadamard matrix with entries $D^{-1/2}(-1)^{b\cdot c}$ tensored
+with identity on the $l$ slots.
+
+Let $\iota$ include the $l$ slots of branch zero and $\pi$
+project onto them. For $B=V^{-1}WV$ put $C=\pi B\iota$ and
+$C'=\pi B^{-1}\iota$. The other slots are fixed by $V$.
+In the model just constructed,
+\begin{equation}\label{fw:eq:block}
+                C=D^{-1}F(X),\qquad C'=C^* .
+\end{equation}
+For the first identity each branch contributes its compressed
+matrix with coefficient $1/D$. For the second apply the first
+identity to the group automorphism $Y\mapsto(Y^{-1})^*$.
+It fixes the signed permutations and the Hadamard matrix.
+By \eqref{fw:eq:completioninverse} it preserves the first block
+of each free letter. Hence the compression of $(B^{-1})^*$
+is again $D^{-1}F(X)$.
+
+\subsection{What can be read from an arbitrary fit}
+
+At private rank $3mN+d$, replace the letters and their placements
+by the normalized ones, at cost $O(d)$ in rank. In the orthogonal
+case take the unitary choices. Each branch block of $V\iota$
+agrees up to $\simeq$ with a single block $A$, since
+$D_a\iota=\iota$ in \eqref{fw:eq:mix} and the bit flips connect
+the branches. Likewise $\pi V^{-1}S_a\simeq\pi V^{-1}$, so
+the branch blocks of $\pi V^{-1}$ agree up to $\simeq$ with
+a block $A'$. The two blocks have nullities $O(d)$, since
+$V\iota$ is injective and $\pi V^{-1}$ is onto. Correct
+$A,A'$ to invertibles. We obtain
+\[
+                            C\simeq A'F(X)A.
+\]
+In particular $|C|\ge m_N(F;\C)-O(d)$, and in the orthogonal
+case $|C|\ge m_N^{\rm ctr}(F)-O(d)$. In the general case the
+same bound by the unrestricted minimum holds for $C'$ by the
+inverse-adjoint automorphism, which preserves ranks of
+differences.
+
+\subsection{Reading the kernel}\label{fw:sec:readkernel}
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:contract}]
+Use a copy of $B$ on $01$. Add $l$ mutually forbidden objective
+vertices. Forbid them to the negative selectors of $B$,
+to every anchor on axis $2$, to the anchors outside branch
+zero on axis $0$ and to the anchors \emph{in} branch zero
+on axis $1$. Here branch zero means its $l$ signal slots.
+In the exact model the allowed columns on $01$ are precisely
+\[
+           (\iota x,B\iota x),\qquad Cx=0 .
+\]
+The allowed rows are $(y\pi,y\pi B^{-1})$ with $y C'=0$.
+In \eqref{fw:eq:block} we have $C'=C^*$, so we can take $y=x^*$
+for $x\in\ker C$. The pairing on these families is twice the
+ordinary inner product on $\ker C$. In the orthogonal model
+the rows are the adjoints of the columns. Thus for a minimizing
+substitution we get $lN-a$ paired directions, where $a$ is
+the relevant minimum in \eqref{fw:eq:orthprofile}.
+
+Conversely parametrize the common kernel of the forbidden rows
+in a minimal private fit by an injective column map $Z$.
+The anchor restrictions force the components on $01$ to be
+$\iota X,Y$ with $\pi Y=0$, and that on $2$ to be zero.
+By Lemma~\ref{fw:lem:approxmagic}, $Y\simeq B\iota X$. Intersect
+the kernel of this discrepancy with the kernel of the spare
+component, losing $O(d)$ dimensions. On the intersection $X$
+is injective with image in $\ker C$. The common kernel
+therefore has dimension at most $lN-a+O(d)$.
+
+Apply Lemma~\ref{fw:lem:share}. For the orthogonal lower bound
+the minimal private space is the span of the private images,
+since the common kernel of their adjoints on this span is
+zero. For the upper bound add the same orthogonal $a$-space
+to each copy, normalize the columns and split into $l$ groups
+of $N$. All constants arise from a fixed number of sums,
+products and restrictions. Choose $K$ copies large enough for
+both lower bounds and take $b=3mK$.
+\end{proof}
+
+\subsection{The commutator of two interchanges}
+
+There is also a useful formula for measuring a block by a group
+word alone. Keep the $l$ signal slots as group zero and use
+two further groups $1,2$ of the same size fixed by $B$. Let
+$S$ interchange $0,2$ and let $T=B S_{01}B^{-1}$, where $S_{01}$
+interchanges $0,1$. Then
+\begin{equation}\label{fw:eq:cornerlower}
+          |STS^{-1}T^{-1}-I|=|C|+|C'|.
+\end{equation}
+Indeed the left side is $|ST-TS|$. Compress $ST-TS$ to groups
+$1,2$. The diagonal blocks vanish and the blocks $21,12$ are
+$C,-C'$. This proves the lower bound. Conversely expand
+\[
+         ST-TS=(S-I)(T-I)-(T-I)(S-I).
+\]
+The image of $T-I$ consists of differences between $B\iota x$
+and the corresponding vector in group $1$. On this image
+$S-I$ has rank $|C|$. Interchanging the roles gives $|C'|$.
+This proves equality. For unitary $B$ the rank is $2|C|$.
+As a result one can also use the three-axis objective test
+of Lemma~\ref{fw:lem:objective} with this commutator. Using pairs
+of anchors as slots gives the alternative estimates
+\[
+ b'N+2m_{2N}(F;\C)\le r_N(G';\C)\le p_N(G')
+                     = b'N+2m^{\rm ctr}_{2N}(F).
+\]
+Here the fixed space of a unitary is the orthogonal complement
+of the image of its difference from the identity. This gives
+the paired directions required for the orthogonal upper bound.
+
+\section{Prescribing the two costs}\label{fw:sec:twocosts}
+
+\begin{proposition}\label{fw:prop:simultaneouscost}
+Let $F,H$ be integer polynomial matrices. A single graph can
+be constructed with
+\[
+ \begin{aligned}
+ r_N(G;\C)&=bN+m_N(F;\C),\\
+ p_N(G)&=bN+\max\{m_N^{\rm ctr}(F),m_N^{\rm ctr}(H)\}.
+ \end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+Rename the variables to make the two lists disjoint. Pad both
+matrices to the same order $l$. Choose an integer $c\ge1$
+bounding both operator norms on contractions in every dimension.
+The sum of the absolute values of the coefficients suffices.
+Use new block matrices $Z,L,R,U,V$ of order $l$, with a
+separate variable in every position, and one more variable $X$.
+Write $X^{[l]}=\diag(X,\ldots,X)$. Apply
+Theorem~\ref{fw:thm:contract} to
+\begin{equation}\label{fw:eq:twoobj}
+ \diag\bigl(Z,\ F-cLZR,\ (2I-X^{[l]})H-cUZV\bigr).
+\end{equation}
+Its rank is at least $|F|$. For unrestricted substitutions take
+$X=2I$ and $U=0$. A rank factorization realizes equality with
+$Z$ a coordinate projection of rank $|F|$.
+
+For contractions $2I-X^{[l]}$ is invertible, so the rank is at
+least $\max(|F|,|H|)$. Choose minimizing substitutions and take
+$X=I$. With $Z$ a coordinate projection of this larger rank,
+both $F/c$ and $H/c$ factor through $Z$ by contractions. Indeed
+their singular values are at most one, and the nonzero singular
+directions fit into $\im Z$. Each individual block of a contraction
+is a contraction. This proves equality also in the second case.
+\end{proof}
+
+\begin{corollary}\label{fw:cor:orderedcost}
+Let $a_N\le d_N$ be nonnegative integer subadditive sequences
+vanishing at zero. Suppose each attains its lowest rate.
+Up to one common summand $bN$, they are the ordinary and
+orthogonal costs of a single graph.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{fw:thm:allprofiles} the polynomial matrices for
+the two sequences have minimizing substitutions by contractions,
+by Lemma~\ref{fw:lem:integer}. Use Proposition~\ref{fw:prop:simultaneouscost}.
+\end{proof}
+
+\begin{corollary}\label{fw:cor:twoattain}
+Let $0\le\alpha\le\beta$ be rational. Let $S,S'$ be additive
+submonoids of $\N$ with $\alpha S,\beta S'\subseteq\N$.
+If $\alpha=\beta$, suppose also that $S'\subseteq S$.
+There are a graph $G$ and an integer $b\ge0$ such that for $N>0$
+\[
+\begin{aligned}
+ r_N(G;\C)&=bN+\lfloor\alpha N\rfloor+\mathbf1_{\{N\notin S\}},\\
+ p_N(G)&=bN+\lfloor\beta N\rfloor+\mathbf1_{\{N\notin S'\}}.
+\end{aligned}
+\]
+Thus the two limiting ratios are $b+\alpha,b+\beta$, and the
+attaining sets, with zero adjoined, are $S,S'$.
+\end{corollary}
+\begin{proof}
+First realize $\mathbf1_{\{N\notin S\}}$ as a minimum rank,
+the same for arbitrary substitutions and for contractions.
+For a nonzero monoid use Corollary~\ref{fw:cor:sets} and
+Lemma~\ref{fw:lem:integer}. For $\{0\}$ we need the constant
+cost one at every positive size. Use the block row
+\begin{equation}\label{fw:eq:constantone}
+ \bigl(TA-A^2T,\ UT-I,\ CA^2-A^2C,\ (CA-AC)B-I\bigr).
+\end{equation}
+It cannot vanish by the centralizer argument in
+\S\ref{fw:sec:sharp}. Use the truncated shift and the diagonal
+projection of \eqref{fw:eq:ten}, but let $T$ list first the
+positions of the same parity as $N-1$, in increasing order,
+then the remaining positions in increasing order. The first
+error has image contained in the last coordinate line, since
+the only possible discrepancy occurs at the change of parity.
+Take $U=T^{-1}$ and $B$ as in \S\ref{fw:sec:ternary}. The last
+error has precisely this line as image, and the middle two
+vanish. All variables are contractions.
+
+Write $\alpha=a/m$, $\beta=t/m$ with $m>0$. Adjoin $I_a$ on the
+diagonal of the matrix just constructed and call the result $P$.
+We can divide its minimum rank by $m$, rounding up. Indeed, pad
+$P$ to a square, let $Z$ be a new variable matrix of the same
+order, and put $D=\diag(Z,\ldots,Z)$ with $m$ copies. Use
+\[
+                    \diag(Z,P-cLDR)
+\]
+with fresh variable matrices $L,R$ and an integer $c\ge1$ bounding
+$\|P\|$ on contractions, as in Proposition~\ref{fw:prop:simultaneouscost}.
+For $x=|Z|$ the rank is at least
+$x+(|P|-mx)_+\ge\lceil |P|/m\rceil$. For equality take a
+minimizing contraction substitution, let $Z$ be a coordinate
+projection of rank $\lceil |P|/m\rceil$, and factor $P/c$ through
+$D$ by contractions. Thus both minima equal
+\[
+ \left\lceil\frac{aN+\mathbf1_{\{N\notin S\}}}{m}\right\rceil
+        =\lfloor\alpha N\rfloor+\mathbf1_{\{N\notin S\}},
+\]
+where we used $\alpha S\subseteq\N$.
+
+Repeat with $t,S'$. The second numerator dominates the first,
+since either $(t-a)N\ge1$ or $S'\subseteq S$. Apply
+Proposition~\ref{fw:prop:simultaneouscost}. The difference
+$r_N-(b+\alpha)N$ lies in $[0,1]$ and vanishes precisely on $S$.
+The same argument applies to $p_N$ and $S'$.
+\end{proof}
+
+The divisibility conditions are necessary because ranks are
+integers. At equal rates $r_N\le p_N$ forces $S'\subseteq S$.
+For $\alpha=0$ and $\beta$ a positive integer the two sets can
+be prescribed independently.
+
+For $\alpha=\beta=0$, $S=\N$ and $S'=\{0\}$ there is a shorter
+construction. Multiply the row in \eqref{fw:eq:constantone}
+on the left by $2I-X$ for a new variable $X$. Unrestricted
+substitutions give zero by $X=2I$. For a contraction $X$
+the left factor is invertible, so the minimum remains one.
+Apply Theorem~\ref{fw:thm:contract}.
+
+\subsection{Values and decision problems}
+
+Direct sums preserve contractions. If the two polynomial
+minima in \eqref{fw:eq:orthprofile} have the same limiting
+ratio $\alpha$, then
+\[
+             \xi_f(\overline G)=\hf(G;\C)=b+\alpha .
+\]
+The witnesses of Theorems~\ref{fw:thm:fib} and~\ref{fw:thm:algebraic}
+are partial permutations in each variable. Thus the two
+infima agree for the corresponding polynomial objectives.
+Projective rank can have any prescribed real algebraic
+fractional part. In particular it need not be rational.
+
+The computation in \S\ref{fw:sec:time} gives more. Take $z=1/2$.
+On a positive level or at a positive register value,
+$|(2^{-a}-1)^{-1}|\le2$. Also
+\[
+   |w_j(1/2)|\ge(1-1/2)\Big(1-\sum_{i\ge2}2^{-i}\Big)=1/4 ,
+\]
+so $\|V\|\le4$. The scalar codes and $Z'$ have norm at most
+two. The inter-level maps and their partial inverses are
+coordinate identifications, so their blocks have norm at most
+one. Replace each variable $X$ in the objective by $4X$.
+The unrestricted lower bound persists and all the exact
+prefixes are now realized by contractions.
+
+It follows that attainment of projective rank is
+$\Sigma^0_2$-complete. For hardness use this scaled objective
+as $H$ in Proposition~\ref{fw:prop:simultaneouscost} and take
+$F=0$. In fact the ordinary rank of the constructed graph
+is then $bN$ at every size. The projective value is rational
+and attained on the eventually silent instances, transcendental
+and unattained on the others. For membership, at fixed size
+use real quantifier elimination on the real and imaginary parts
+of the projection matrices. The two-quantifier test in
+\S\ref{fw:sec:time} applies.

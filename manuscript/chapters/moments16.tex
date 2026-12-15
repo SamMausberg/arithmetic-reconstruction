@@ -1,0 +1,700 @@
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bx}{\{0,1\}^n}
+\newcommand{\Ct}{\mathcal V}
+
+\section{Restricting the moment matrix to coordinate slices}\label{loc:moments16-1}
+
+Give each of the four points $00,01,10,11$ weight one. Affine
+functions see only three dimensions. Quadratics see all four.
+By contrast, a moment matrix of order two and rank three always
+retains all three dimensions on truncation, however many variables
+we started with.
+
+Fix any field $F$. In $F[x_1,\ldots,x_n]/(x_i^2-x_i:1\le i\le n)$
+write $\Ct_j$ for the span of the squarefree monomials $x_S$ with
+$|S|\le j$, including $x_\varnothing=1$. Take a linear functional
+$\ell:\Ct_{2d}\to F$ and set
+\[
+ M_d(\ell)=\big(\ell(x_{S\cup T})\big)_{|S|,|T|\le d}.
+\]
+This is the matrix of the pairing $(f,g)\mapsto\ell(fg)$ on $\Ct_d$.
+A point $a\in\bx$ gives the functional $\ev_a(f)=f(a)$, whose matrix
+is the outer product of the vector $(a_S)_{|S|\le d}$ with itself,
+where $a_S=x_S(a)$.
+
+\begin{theorem}\label{th:cube}
+Suppose $d\ge1$ and $r=\rk M_d(\ell)<2^d$. There is a unique
+expression on $\Ct_{2d}$
+\[
+             \ell=\sum_{a\in A} w_a\ev_a,\qquad
+         A\subseteq\bx,\quad |A|=r,\quad w_a\in F^\times .
+\]
+Moreover $\rk M_{d-1}(\ell)=r$. Conversely any such sum on fewer
+than $2^d$ points has both ranks equal to its number of points.
+\end{theorem}
+
+Equality of the two ranks is called \emph{flatness}. Classical flat
+extension theorems take such equality as a hypothesis
+\cite[Theorem~1.4]{LM}. Here it follows from one rank bound.
+The two conclusions have different endpoints. Rank $2^d$ can
+already fail flatness, whereas the representation by points persists
+through rank $2^{d+1}-3$ (Theorem~\ref{th:sharp}).
+The next interpolation fact also follows from the VC dimension
+bound in \cite[Theorem~7]{MR}. We give its short proof because the
+same splitting of the cube proves the main result.
+
+\begin{lemma}\label{lem:support}
+On any set of fewer than $2^{j+1}$ points of the cube, $\Ct_j$
+interpolates arbitrary values.
+\end{lemma}
+\begin{proof}
+Otherwise a nonempty set of evaluations with nonzero coefficients
+sums to zero on $\Ct_j$. For $j=0$ this needs at least two points.
+For $j>0$ choose a coordinate taking both values on the set.
+Testing on $x_i f$ and $(1-x_i)f$ for $f\in\Ct_{j-1}$ gives two
+nonempty relations. Each has at least $2^j$ points by induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cube} from Theorem~\ref{th:sharp}]
+The point recovery theorem in \S\ref{sec:sharp} gives the unique
+sum since $2^d-1\le 2^{d+1}-3$. On its support, or on any set
+of fewer than $2^d$ points, degree $d-1$ already interpolates.
+Both pairings therefore have the rank of the diagonal matrix
+of weights.
+\end{proof}
+
+The rank threshold for equality with the principal truncation cannot
+be increased. On the full $d$-cube put weight one at every point.
+All $2^d$ indicator functions have degree at most $d$, whereas
+$\dim\Ct_{d-1}=2^d-1$.
+
+\subsubsection*{Detecting a discrepancy in the top degree}
+If two functionals agree below degree $2d$ but differ by $c\ne0$
+on $x_W$, $|W|=2d$, their matrix difference contains $cI$ of size
+$\binom{2d}{d}$. Take rows $S$ and columns $W\setminus T$ indexed
+by the $d$-subsets of $W$. Only $S=T$ gives the full union.
+
+\begin{center}
+\begin{tikzpicture}[x=.47cm,y=.39cm,font=\footnotesize]
+  \foreach \s [count=\i from 1] in {12,13,14,23,24,34}
+    \node[anchor=east] at (.35,-\i) {$\s$};
+  \foreach \s [count=\i from 1] in {34,24,23,14,13,12}
+    \node[anchor=south] at (\i,-.47) {$\s$};
+  \foreach \i in {1,...,6}{
+    \fill[black!12] (\i-.49,-\i-.49) rectangle (\i+.49,-\i+.49);
+    \foreach \j in {1,...,6}{
+      \ifnum\i=\j \node at (\i,-\j) {$c$};
+      \else \fill[black!50] (\i,-\j) circle (1pt);
+      \fi
+    }
+  }
+  \draw (.5,-.5) rectangle (6.5,-6.5);
+  \draw[thick] (.5,-1.5) rectangle (6.5,-2.5);
+  \node[anchor=west] at (8,-3.5)
+    {$\begin{array}{c|c|c}
+     \text{column}&\text{union with }13&\text{entry}\\\hline
+       24&1234&c\\
+       23&123&0\\
+       13&13&0
+     \end{array}$};
+\end{tikzpicture}
+\par\smallskip
+{\small For $d=2$ the dots are zeros forced by moments of degree at
+most three. In row $13$ only column $24$ uses all four coordinates.}
+\end{center}
+
+\smallskip\noindent\emph{A direct proof below rank $2^d$.}
+Induct on $d$ for existence in Theorem~\ref{th:cube}.
+Rank zero is immediate. At rank one some diagonal entry is nonzero
+by symmetry. The diagonal equals the first row, so the principal
+minors of order two force $\ell(1)\ne0$. The ratios
+$\ell(x_i)/\ell(1)$ are idempotent and give the point. This covers
+$d=1$.
+
+For $d\ge2$ restrict the pairing to $x_i\Ct^{(i)}_{d-1}$ and
+$(1-x_i)\Ct^{(i)}_{d-1}$, omitting variable $i$ in the superscript.
+They are orthogonal, so one rank is below $2^{d-1}$. Complement
+variables independently to make it the first. Induction represents
+$f\mapsto\ell(x_i f)$ through degree $2d-2$ on fewer than
+$2^{d-1}$ points with $a_i=1$. On $a_i=a_j=1$ both representations
+give $\ell(x_ix_j f)$ through degree $2d-3$ in the remaining
+variables. Their combined support has size less than
+$2^d\le 2^{2d-2}$, so Lemma~\ref{lem:support} makes the weights agree.
+
+Take the union, counting each point once, and correct the constant
+at the origin. This gives $\ell'$ agreeing through degree $2d-1$.
+To isolate any nonzero point, interpolate on its chosen slice in
+degree $d-2$ and multiply by $x_i$. Subtract these indicators from
+one to isolate the origin. Thus degree $d-1$ suffices on the support.
+Subtract from each degree-$d$ monomial its interpolant there.
+In this basis $\ell'$ has zero complementary block, and the
+difference is supported in that block. The minor above would have
+rank $\binom{2d}{d}\ge 2^d$ in $M_d(\ell)$ if any discrepancy
+remained. Hence $\ell=\ell'$ as required.
+
+\subsection{Recovering atoms by multiplication operators}
+
+On $\Ct_{d-1}$ modulo the radical of $B(f,g)=\ell(fg)$ solve
+$B(T_i f,g)=\ell(x_i f g)$. The quotient is $F^A$ by interpolation,
+so the right side descends and $T_i$ multiplies by coordinate $i$.
+Intersect successively with the two eigenspaces of each $T_i$,
+keeping only nonzero summands. There are at most $r$ at any stage.
+Read the points off the final lines and solve for their weights.
+This costs polynomially many field operations in $n$ and the matrix
+dimension.
+
+\section{A rank gap over every field}
+
+Let $\mathcal Q$ be any list of polynomial equations of degree at
+most two in the Boolean algebra above. Write $b$ for its number of
+Boolean solutions. Form the linear space $\mathcal L_d(\mathcal Q)$
+of matrices $M_d(\ell)$ satisfying
+\begin{equation}\label{eq:lin}
+           \ell(g f)=0\qquad (g\in\mathcal Q,\ f\in\Ct_{2d-2}).
+\end{equation}
+This is the direct moment construction of Guruswami, Ren and Tang
+\cite[\S4, (9)--(10)]{GRT}.
+
+\begin{theorem}\label{Mo:th:count}\label{momcount16}
+For $0\le r<2^d$, the matrices of rank $r$ in $\mathcal L_d(\mathcal Q)$
+are in bijection with choices of $r$ distinct solutions and one
+nonzero weight for each. In particular over $\F_q$ their number is
+\[
+                            \binom br(q-1)^r.
+\]
+\end{theorem}
+\begin{proof}
+In Theorem~\ref{th:cube} isolate one point $a$ by $f\in\Ct_{d-1}$
+using Lemma~\ref{lem:support}. Then \eqref{eq:lin} gives $w_a g(a)=0$.
+Conversely sums on solutions satisfy every equation. All moments
+are entries, so different functionals give different matrices.
+\end{proof}
+
+The proof uses only the multipliers $f\in\Ct_{d-1}$, so we can discard
+the others. This uniform degree bound is sharp for $d\ge2$. Take the
+impossible equation $1=0$ on $d-1$ variables and give every point
+$a$ weight $(-1)^{\sum_i a_i}$. Summing over a missing coordinate
+annihilates every multiplier of degree at most $d-2$. The matrix
+has rank $2^{d-1}$.
+
+Give the inputs and gate outputs of a Boolean circuit $n$ variables
+in all. Impose $x_\ell=x_i x_j$ for AND, $x_\ell=1-x_i$ for NOT
+and output one. Each accepting input gives one solution.
+For $k\ge2$ take $d=\lceil\log_2(k+1)\rceil$, giving dimension
+$D=\sum_{i=0}^{\min(n,d)}\binom ni\le(n+1)^d$.
+Equate entries for equal unions and impose \eqref{eq:lin} on
+monomials. Linear algebra in at most $D^2$ variables gives a basis
+over any fixed finite field in $(n+1)^{O(\log k)}$ time.
+A solution gives rank one. Without one every nonzero rank
+exceeds $k$. An independent scalar block of size $k+1$ guarantees
+a nonzero space in either case.
+
+Guruswami, Ren and Tang \cite[Theorems~3.1 and 4.2]{GRT} obtain the
+logarithmic exponent in characteristic two and an exponent $O(k)$
+by the direct construction over arbitrary fixed finite fields.
+Their Remark~3.13 asks for the logarithmic exponent in the latter
+generality. The preprint also anticipates a further extension via
+codes. Our argument uses their direct construction. The complementary
+minor already appears in their flatness argument
+\cite[\S4.2, Lemma~4.3]{GRT}. There it helps locate some nonzero
+level of equal successive ranks. Restricting to the smaller side
+of each coordinate forces equality at the final level, and determines
+the matrix itself.
+
+\begin{corollary}\label{cor:hard}
+Over every fixed finite field, distinguishing a space containing
+a rank-one matrix from a space in which every nonzero matrix has
+rank greater than $\gamma$ is NP-hard for any fixed $\gamma\ge1$,
+even for spaces of symmetric matrices.
+For every fixed $0<\varepsilon<1$, a polynomial-time algorithm for
+$\gamma=2^{(\log_2 D)^{1-\varepsilon}}$ would put $\mathrm{NP}$
+in deterministic quasipolynomial time, with $D$ the matrix dimension.
+If for every constant $c>0$ there were a polynomial-time algorithm
+for $\gamma=D^{c/\log_2\log_2 D}$ for all large $D$, then
+$\mathrm{NP}\subseteq\bigcap_{\delta>0}\mathrm{DTIME}(2^{n^\delta})$.
+\end{corollary}
+\begin{proof}
+For the first assertion take $k\ge \max(2,\gamma)$ constant.
+For the second take $d=(\lceil\log_2 n\rceil)^L$ with $L>2/\varepsilon$ an integer
+and $k=2^d-1$. Even after adding the scalar block we have
+$\log_2 D=O(d\log n)$. Thus $(\log_2 D)^{1-\varepsilon}=o(d)$
+and $\gamma\le k$ for large $n$. The construction and the proposed
+algorithm take quasipolynomial time.
+
+Finally take a language in $\mathrm{NP}$, whose verifier on inputs
+of length $m$ unrolls into a circuit with $m\le n\le m^b$ wires
+for some fixed $b$, padding if necessary. Given $\delta>0$, choose
+$0<\eta<\min(1,\delta/(2b))$ rational. Take $d=\lceil n^\eta\rceil$
+and append the scalar block, so $d\le\log_2 D\le 2d\log_2 n$
+for large $n$. Then $\log_2\log_2 D\ge\eta\log_2 n$. Taking a
+constant $c<\eta/4$ gives $\gamma\le 2^{d/2}<2^d-1$. The total
+time $2^{O(d\log n)}$ is $O(2^{m^\delta})$. The same circuit
+simulation justifies the first two reductions.
+\end{proof}
+
+The same implications hold for deterministic polynomial-time search
+promised a space containing rank one. Run for the promised time,
+then verify membership, nonvanishing and rank at most the integer $k$
+of the reduction.
+
+\section{The exact threshold for point recovery}\label{sec:sharp}
+
+The two assertions of Theorem~\ref{th:cube} have different limits.
+To separate them, call an extension $\widetilde\ell$ to $\Ct_{2d+1}$
+\emph{regular} if every $f$ in the radical of the order-$d$ pairing
+satisfies $\widetilde\ell(fg)=0$ for all $g\in\Ct_{d+1}$.
+
+\begin{theorem}\label{th:sharp}
+For $d\ge1$, if $r=\rk M_d(\ell)\le 2^{d+1}-3$, then $\ell$ is a
+unique sum of $r$ distinct point evaluations with nonzero weights.
+For a regular extension the same conclusion holds through rank
+$2^{d+1}-2$, and the sum also gives the extension.
+The first bound is best possible over every field.
+\end{theorem}
+
+For the first bound give the entire $(d+1)$-cube weights
+$(-1)^{\sum_i a_i}$. Its order-$d$ pairing is a restriction of a
+nonsingular pairing to a hyperplane. The constant $1$ is in the
+radical by summation over a missing coordinate, so the rank is
+$2^{d+1}-2$. Yet $\Ct_{2d}$ sees every point separately.
+For $d=1$ the weights $1,1,-1,-1$ in lexicographic order
+also give rank two in every field, by direct substitution.
+If $|F|>2$, changing one of the alternating weights to a different nonzero
+value raises the rank by one. Indeed the added rank-one pairing
+is nonzero on the old radical and the new pairing is nonsingular.
+Regularity is then automatic, so the second bound is also sharp
+over these fields.
+
+\begin{proof}[Proof of the bounds]
+The interpolation lemma again gives uniqueness by subtraction.
+We prove both assertions together by induction on $d$.
+The final paragraph recovers the extra degree in every regular case. Write $U$ for
+$\Ct_d$ modulo the radical, with its nonsingular pairing $B$.
+For a coordinate $i$ put $p_1=x_i$, $p_0=1-x_i$.
+The images $W_b$ of $p_b\Ct^{(i)}_{d-1}$ in $U$ are orthogonal.
+Their pairing ranks $r_b$ are the ranks of the two slices.
+If the radical of $W=W_0+W_1$ has dimension $s$, then
+\begin{equation}\label{eq:slack}
+               r\ge r_0+r_1+2s.
+\end{equation}
+Indeed $\dim W=r_0+r_1+s$ and $\dim W^\perp\ge s$.
+
+Suppose a regular extension is given. Define self-adjoint operators
+$T_j$ on $U$ by
+\[
+              B(T_j[f],[g])=\widetilde\ell(x_j f g).
+\]
+They act by actual multiplication on classes from $\Ct_{d-1}$.
+In particular $T_j^2=T_j$ and $T_jT_k=T_kT_j$ on these classes,
+by pairing against $[g]$ and using the Boolean identities.
+If $r=r_0+r_1$ for any $i$, the two spaces $W_b$ are an orthogonal
+direct sum giving all of $U$. Each $T_j$ preserves both because
+$p_0p_1=0$. The projections of classes from $\Ct_{d-1}$ span
+the summands since $[h]=[p_0 h]+[p_1 h]$. The projections
+commute with all $T_j$, so the operator identities
+hold on all of $U$. Splitting into joint eigenspaces gives Boolean
+points. Each occurring space is a line since $[1]$ generates $U$
+under the operators. These lines are orthogonal, so the components
+of $[1]$ have nonzero self-pairings. They give the weights, as one
+sees by pairing classes of monomials.
+
+Rank zero gives the zero functional, since all moments occur.
+For $d=1$ a nonzero symmetric rank-one matrix has a nonzero
+diagonal entry. The diagonal equals the first row, so
+$\ell(1)\ne0$ by the principal minors of size two. Rank one
+gives evaluation at the Boolean point $(\ell(x_i)/\ell(1))_i$
+with weight $\ell(1)$.
+In the regular case of rank two, $[1]\ne0$, since otherwise regularity
+annihilates all moments through degree two. Choose $[x_i]$ independent
+of $[1]$. Then $W_0+W_1=U$ and the preceding argument applies.
+
+Now let $d\ge2$. We may assume the regular case with $r=r_0+r_1$
+has not occurred. We select one side of each coordinate with a
+representation on at most $2^d-2$ points. If either rank is at most
+$2^d-3$, use ordinary induction on that side. Otherwise the smaller
+rank is $2^d-2$, since two ranks at least $2^d-1$ would force the
+regular case just handled. For a side of rank $2^d-2$ we need a regular
+extension of its moments. The candidate is
+$f\mapsto\ell(p_b f)$ through degree $2d-1$. It works whenever $W_b$
+has zero radical, since then every radical vector of the slice already
+maps to zero in $U$.
+
+If $r-r_0-r_1\le1$, this follows from \eqref{eq:slack}.
+The only other case is a regular parent with $r_0=r_1=2^d-2$.
+Then $s\le1$. Since $T_i$ acts by $b$ on $W_b$, the two radicals
+are independent subspaces of the radical of $W$. At least one is
+zero. On that side use regular induction.
+
+Complement coordinates so the chosen sides have $x_i=1$.
+This preserves the degree spaces. The weights on any two sides
+agree on their overlap. Both restrictions there give
+$\ell(x_i x_j f)$ through degree $2d-3$ in the remaining variables.
+For $d\ge3$ agreement on overlaps follows since
+$2(2^d-2)<2^{2d-2}$. For $d=2$ combined support below four suffices.
+If both sides have two points, regular induction on each side gives
+its moments through degree three. Thus their overlap agrees through
+degree two, which also suffices. Take the union $A$ of the supports, counting each point once.
+Every nonconstant monomial of degree at most $2d-1$ contains some
+$x_i$, so this sum gives its moment. Add the origin with the
+weight needed for the constant, if nonzero. Call the sum $\ell'$.
+
+Take a basis of functions on $A$ by scanning squarefree monomials
+in increasing degree, with lexicographic order for ties, retaining
+each new independent evaluation. The retained monomials are closed
+under divisors. A dependence on earlier monomials persists after
+multiplication by disjoint variables, since repeated factors only
+lower the degree. At most $2^d-2$ retained monomials contain any
+specified variable, by the support bound on that side. Thus none
+has degree above $d$, by counting divisors containing one of its variables.
+
+Let $h$ count the retained monomials of degree below $d$, and $k$
+those of degree $d$. If $A$ is nonempty, then $h\ge k+1$.
+Indeed if $t$ retained monomials of degree $d$ share a divisor
+of degree $d-1$, their divisors containing one fixed variable
+of that divisor number $(t+1)2^{d-2}$. Thus $t\le2$. Counting
+immediate divisors gives at least $dk/2\ge k$ monomials of
+degree $d-1$, besides the constant.
+
+Let $Z$ be the kernel of evaluation on $A$ in $\Ct_d$. The rows of
+$M_d(\ell)$ from $\Ct_{d-1}$ span a space of dimension $h$ annihilating
+$Z$, by agreement with $\ell'$ and surjectivity in degree $d$.
+A nonzero difference $M_d(\ell-\ell')$ would have rank at least
+$\binom{2d}{d}$ by the complementary minor. Restrict only the column
+argument to $Z$. The difference vanishes in that argument on
+$\Ct_{d-1}$, so the loss in rank is at most
+$\operatorname{codim}_{\Ct_d}(Z+\Ct_{d-1})=k$. After restriction the
+difference agrees with $M_d(\ell)$, since $\ell'$ is supported on $A$.
+The restriction killed the $h$-dimensional row space just identified,
+giving
+\[
+                 r\ge h+\binom{2d}{d}-k .
+\]
+Since $\binom{2d}{d}\ge2^{d+1}-2$ for $d\ge2$, this is impossible
+unless $A$ is empty and the extension is regular. But then every
+$x_i$ is in the radical, so regularity kills all degree-$2d$ moments
+as well. Thus $\ell=\ell'$, and $r=|A|$.
+
+Finally, in every regular case the sum represents the extra degree
+too. On any set of $2d+1$ variables there are $\binom{2d+1}{d}>r$
+monomials of degree $d$. Take a nontrivial combination vanishing
+on $A$, hence in the radical. Multiply by the complementary monomial
+of one term with nonzero coefficient. Only that term reaches degree
+$2d+1$. Regularity and agreement on lower degrees give agreement
+on this last monomial, completing the induction.
+\end{proof}
+
+\subsection{Counting points at larger ranks}
+
+For $d\ge2$ the counting formula of Theorem~\ref{Mo:th:count} holds
+through rank $2^{d+1}-3$ with multipliers of degree at most $d$.
+Indeed degree $d$ now isolates each point, and $d+2\le 2d$.
+The same alternating-weight example on the $d$-cube for the
+equation $1=0$ shows that $d-1$ no longer suffices.
+
+Both reconstruction theorems extend to products of nonempty finite
+sets. Count degree by the number of coordinates used in a product of
+one-coordinate functions. Encode each coordinate by the indicators
+of all but one symbol. Restriction from the Boolean cube maps each
+degree space onto the corresponding one for this product, so
+pullback preserves all pairing ranks and regularity. Two indicators
+of distinct symbols in one coordinate have zero product on the
+encoded points. Test this product against a polynomial isolating
+one recovered point. Degree $d$ suffices when $d\ge2$ and the
+regular extension supplies degree three when $d=1$. In the ordinary
+rank-one case a constant test suffices. Hence all recovered points
+are valid encodings.
+
+\section{Relations and positive semidefinite moments}
+
+\subsection{Multiplying relations by one further coordinate}
+
+Let $X$ be any of the finite products above, including the cube.
+For a linear subspace $W\subseteq\Ct_d$ write $Z(W)\subseteq X$
+for its common zeros and $W\Ct_e$ for the span of all products.
+We can recover every relation of degree up to $d+e$ using multipliers
+of degree just $e$, which may be much smaller than $d$.
+
+\begin{theorem}\label{th:products}
+Let $1\le e\le d$ and set
+\[
+           c(e,d)=\begin{cases}
+               2^{e+1}-3 & e=d,\\
+               2^{e+1}-2 & e<d .
+           \end{cases}
+\]
+Over any field the following hold.
+\begin{enumerate}
+\item If the pairing $(f,g)\mapsto\ell(fg)$ on $\Ct_e\times\Ct_d$
+has rank $r\le c(e,d)$, then $\ell$ on $\Ct_{d+e}$ is a unique
+sum of $r$ point evaluations with nonzero weights.
+\item If $\operatorname{codim}_{\Ct_d}W\le c(e,d)$,
+restriction induces an isomorphism of vector spaces
+\[
+                      \Ct_{d+e}/W\Ct_e \simeq F^{Z(W)}.
+\]
+\end{enumerate}
+Both bounds are sharp whenever at least $e+1$ coordinates have two or more symbols.
+\end{theorem}
+\begin{proof}
+The square case of the first assertion is Theorem~\ref{th:sharp}.
+Let $e<d$ and restrict the pairing to $\Ct_e\times\Ct_e$. Either
+its rank is at most $2^{e+1}-3$, or its rank is $2^{e+1}-2$ and
+the extra columns do not change the left kernel. In the latter
+case the extension through degree $2e+1$ is regular. The two parts
+of Theorem~\ref{th:sharp} therefore give a sum on at most $2^{e+1}-2$
+points agreeing through degree $2e$.
+
+Suppose the first discrepancy is on an indicator monomial of degree
+$t>2e$. Use the $e$-subsets of its factors for rows and their
+complements for columns. The columns have degree $t-e\le d$.
+Subtract from each a degree-$e$ interpolant on the recovered points.
+The proposed sum now gives zero throughout this submatrix, and
+the change only used moments through degree $2e$. As before,
+the discrepancy gives a nonzero scalar times the identity, of size
+$\binom te\ge\binom{2e+1}e>2^{e+1}-2$. This contradicts the rank
+bound. Thus the sum gives $\ell$, with rank its number of points by
+degree-$e$ interpolation. Uniqueness follows already in degree $2e$.
+
+For the second assertion take a functional on $\Ct_{d+e}$ killing
+$W\Ct_e$. The right kernel contains $W$, so the rank is at most
+the codimension. In the first assertion isolate each recovered
+point in degree $e$. Testing its product with each member of $W$
+puts that point in $Z(W)$. Conversely all evaluations there annihilate
+the products. The interpolation lemma bounds $|Z(W)|$ by the
+codimension since one more point would impose too many independent
+conditions in degree $e$. This also proves surjectivity.
+
+Choose an $(e+1)$-cube $Y$ by fixing the other coordinates and
+restricting each chosen coordinate to two symbols. On $Y$ degree $e$
+gives the hyperplane perpendicular to the alternating signs, and
+degree $e+1$ gives every function. For sharpness in the rectangular
+case put weight one at every point of $Y$. The pairing has rank
+$2^{e+1}-1$, yet all $2^{e+1}$ points are needed even after projecting
+to $Y$ by a coordinatewise retraction. For the square case use the
+alternating weights on $Y$. For the second assertion take $W$ to
+consist of functions constant on $Y$. The codimension is $2^{e+1}-1$
+if $d>e$ and $2^{e+1}-2$ if $d=e$. It contains $1$, but $W\Ct_e$
+still restricts to the proper hyperplane.
+\end{proof}
+
+Thus for positive codimension $c\le2^{d+1}-3$ one may take
+$e=\lceil\log_2(c+2)\rceil-1$.
+Conversely take $W$ to be the right kernel of the pairing.
+The quotient formula gives a representing weight on at most $r$
+points, hence exactly $r$ by rank. It also gives an algorithm
+using polynomially many field operations in the matrix dimensions
+on the Boolean cube. Form the products of bases by linear algebra.
+Every quotient class has a representative in $\Ct_e$ by interpolation.
+Multiply such representatives by $x_i$ and reduce in the quotient.
+This is well defined since it is multiplication on $Z(W)$. Split
+the resulting commuting idempotents as in \S\ref{loc:moments16-1} and solve for the weights.
+
+\subsection{The first extreme ray above rank one}
+
+Over $\mathbb R$, embed $X$ by the projective classes of the
+evaluation vectors on $\Ct_d$. Linear and quadratic forms on the
+image restrict to $\Ct_d$ and $\Ct_{2d}$, respectively.
+The image is cut out set-theoretically by quadrics.
+Write $z_S$ for the coordinate of the product of a compatible
+set $S$ of indicators in the preceding encoding. The equations
+$z_S^2=z_\varnothing z_S$ allow normalization at $z_\varnothing=1$.
+Products of incompatible indicators are zero, and the
+relations $z_S z_\varnothing=z_{\{i\}} z_{S\setminus\{i\}}$ for $i\in S$
+then fix all products.
+In the notation of Blekherman, Sinn and Velasco
+\cite[Definitions~2.3 and 2.5, \S4]{BSV}, the base-point-free
+and smallness indices satisfy
+\[
+                    \beta(X)=\gamma(X)=2^{d+1}-3
+\]
+when at least $d+1$ coordinates have two or more symbols.
+Indeed $\beta$ is the largest codimension bound ensuring
+$W\Ct_d=\Ct_{2d}$ whenever $Z(W)$ is empty. The index $\gamma$
+is the largest dimension bound such that the points in every
+projective subspace of at most that dimension are linearly
+independent. The interpolation lemma gives the latter bound,
+with equality witnessed by the cube $Y$ for $e=d$.
+
+The \emph{Hankel index} $\eta$ is the least rank greater than one
+of an extreme ray of the cone of positive semidefinite moment
+matrices. The lower bound from $\beta$ and the upper construction
+from dependent points are classical
+\cite[Theorems~2.4 and 4.1]{BSV}. Here they meet.
+
+\begin{corollary}
+For this embedding, $\eta(X)=2^{d+1}-2$.
+\end{corollary}
+\begin{proof}
+Below that rank, all recovered weights are positive, by testing
+the squares of degree-$d$ polynomials isolating the points.
+A sum on more than one point cannot be extreme.
+
+On $Y$ write $s=2^{d+1}$ and $\chi(x)=(-1)^{\sum_i x_i}$.
+Take weights $1$ except for $-1/(s-1)$ at the origin. On the
+hyperplane $\chi^\perp$ we have
+\[
+            f(0)^2=\left(\sum_{x\ne0}\chi(x)f(x)\right)^2
+                       \le(s-1)\sum_{x\ne0} f(x)^2.
+\]
+Equality holds precisely on the line through $u$, where
+$u(0)=-(s-1)$ and $u(x)=\chi(x)$ elsewhere. This gives positive semidefiniteness
+and rank $s-2$. In a decomposition into positive semidefinite
+moment matrices each summand kills the whole kernel, in particular
+all functions vanishing on $Y$. It therefore descends to a moment
+pairing on $Y$. Indeed a coordinatewise retraction onto $Y$
+extends functions preserving products and degree bounds.
+On $Y$ all functions occur in degree $2d$, so each summand has
+weights $v_x$. The kernel condition at $u$ forces $(v_x u(x))_x$
+to be proportional to $\chi$, which determines the weights up to
+scale. This proves extremality.
+\end{proof}
+
+\subsection{Inequalities excluding the support}
+
+Return to the real Boolean cube. Consider $m$ inequalities $g_j\ge0$
+of degree at most two. A test at order $d$ asks for $\ell(1)=1$,
+$M_d(\ell)$ positive semidefinite and
+\[
+            \ell(g_j f^2)\ge0\qquad(f\in\Ct_{d-1},\ 1\le j\le m).
+\]
+We measure the rank of this matrix at a fixed order of the
+sum-of-squares hierarchy.
+
+\begin{theorem}\label{th:ineq}
+Let $d\ge2$. If no Boolean point satisfies the inequalities, any
+passing matrix has rank $r\ge2^d$. For $r\le2^{d+1}-3$ there is
+an integer $1\le k\le d-1$ with
+\[
+             mk\ge r,\qquad r\ge 2^{d+1}-2^{d+1-k}.
+\]
+At $r=2^d$ the matrix comes from a positive probability measure
+on a $d$-cube embedded by constants, coordinates and their
+complements. Each inequality excludes at most one point of that
+support. Both $r=2^d$ and $m=2^d$ can hold simultaneously.
+\end{theorem}
+\begin{proof}
+Below rank $2^d$ the degree-$(d-1)$ tests isolate every point by
+Theorem~\ref{th:cube}. In the larger range take the positive
+representation on $A$ from Theorem~\ref{th:sharp}. Put
+$k=r-\dim(\Ct_{d-1}|_A)$. If an inequality is negative on more
+than $k$ points, there is a nonzero evaluation vector in this
+space supported on those points alone, contradicting the test.
+Thus $mk\ge r$.
+
+In the monomial basis used in the sharp proof there are $k$
+retained monomials of degree $d$. Count their divisors successively.
+For each of the $j-1$ preceding degree-$d$ monomials choose a
+variable in the $j$th monomial missing from that predecessor. Every divisor containing all chosen
+variables is new, giving at least $2^{d+1-j}$ new divisors for
+$j\le d$. Reaching $j=d$ would give at least $2^{d+1}-2$ points.
+Summing instead through $k$ proves both bounds.
+
+At $r=2^d$ the divisors of one monomial $x_S$ give the whole
+basis, so projection to $S$ identifies $A$ with the $d$-cube.
+There is one relation in degree below $d$. By
+\S\ref{altcube13} its signs alternate and every remaining bit
+is affine. Comparing coefficients in $y^2=y$ over $\mathbb R$
+gives a constant, a bit or its complement.
+
+Finally take the uniform measure on the $d$-cube and for every
+vertex $a$ require the Hamming distance to $a$ to be at least
+$2^{-d}$. These are linear inequalities. For $f\in\Ct_{d-1}$
+the same alternating-sign calculation gives
+$f(a)^2\le(2^d-1)\sum_{x\ne a} f(x)^2$. Hence every test passes,
+although the inequality indexed by $a$ excludes $a$.
+\end{proof}
+
+\subsubsection*{The support in the case of equality}
+Write $k=r-\dim(\Ct_{d-1}|_A)$ as above. For instance, at $d=3$
+and $k=2$ equality gives twelve points. Up to projection these
+are a four-cube with a square removed. The square may be diagonal.
+
+\begin{proposition}\label{prop:shape}
+Let $2\le k\le d-1$. A Boolean set $A$ has
+$|A|=2^{d+1}-2^{d+1-k}$ and exactly $k$ independent relations
+in degree $d-1$ if and only if the following hold.
+Projection to some $d+1$ coordinates identifies $A$ with the
+complement of a $(d+1-k)$-cube embedded by constants, coordinates
+and complements. Every remaining coordinate is affine on this
+complement. For $k\ge3$ each is constant, a coordinate or its complement.
+\end{proposition}
+\begin{proof}
+Equality in the divisor count makes the first two top monomials
+share $d-1$ variables. A later monomial using a new variable
+would add at least $2^{d-1}$ divisors, too many. All basis
+monomials therefore use the same $d+1$ variables, giving the projection.
+
+On their cube the relations in degree $d-1$ are exactly
+$\chi$ times affine functions, with $\chi(x)=(-1)^{\sum x_i}$,
+by summation and dimension. After extension by zero they correspond to
+affine functions vanishing on the missing set $Y$.
+Thus $\dim\operatorname{aff}Y=d+1-k$. Independent coordinates $u$
+therefore already take every Boolean value on $Y$. Each other bit
+$b_i=l_i(u)$ on $Y$ is affine and Boolean.
+
+Let $y$ be any omitted coordinate of $A$. Extend
+$(b_i-l_i)y$ by zero on $Y$. It has degree at most two, since
+its product with $\chi$ kills degree $d-2$. Its difference at
+$b_i=1$ and $b_i=0$ is therefore affine and equals $y$ on
+$H_i=\{b_i=1-l_i\}$. These affine formulas agree on overlaps
+and glue. Indeed in affine coordinates $u,b_i+l_i-1$ the $H_i$
+are coordinate hyperplanes, and each intersection is spanned by
+its Boolean points. Thus the formulas give consistent coefficients
+for a single affine function. For $k\ge3$, $y^2-y$ vanishes everywhere.
+A nonzero quadratic needs at least $2^{d-1}$ nonzero values,
+by fixing the variables outside a highest monomial in all ways.
+
+Conversely the affine coordinates do not enlarge the restricted
+degree spaces. The same calculation on $Y$ gives $k$ relations.
+\end{proof}
+
+The exception at $k=2$ is necessary. Off $b_1=b_2=0$ the affine
+function $b_1+b_2-1$ is Boolean.
+
+\subsubsection*{An exact test in $k$ dimensions}
+Let $H=(h_x)_{x\in A}$ have as rows a basis of the relations.
+Put $c_x=w_xg_j(x)$. If some $c_x=0$, first project all columns
+modulo the span of those columns and omit them. Write $k'$ for
+the new row rank. With $n_+$ counting positive eigenvalues, the
+test passes precisely when
+\[
+ \#\{x:c_x<0\}+
+ n_+\left(\sum_{c_x\ne0}\frac{h_x h_x^t}{c_x}\right)=k'.
+\]
+Indeed the zero entries permit free adjustment in their column span.
+For the reduced full-row-rank $H$ and $D=\diag(c_x)$, count
+negative squares of $v^tDv+2t^tHv$. Completing the square in $v$
+gives the left side. Taking $Hv$ as the first $k'$ coordinates
+gives $k'$ hyperbolic pairs plus $D$ restricted to $\ker H$,
+which must be positive semidefinite. In particular, on the $d$-cube
+a negative entry requires every other entry positive and
+$\sum_x1/c_x\le0$, and these conditions suffice.
+
+Kurpisz, Lepp\"anen and Mastrolilli
+\cite[Lemma~5, Corollary~7 and \S4.2.2]{KLM} give this reciprocal
+test, the single-vertex condition at their level $n-1$ for linear
+problems in $n$ variables, and the cropped cube example with a
+smaller cut. Cornu\'ejols, Patil and Wei
+\cite[Theorem~3]{CPW} characterize the cut sizes requiring all
+rounds. Here the number of variables is unrestricted and the
+matrix rank controls the support and the number of inequalities.
+The support shape also occurs in minimum-volume trades
+\cite[Proposition~1 and the following discussion]{Krotov}.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Event & Least rank & Example \\
+\midrule
+Loss of rank on truncation & $2^d$ & Full $d$-cube \\
+Inconsistent inequalities pass & $2^d$ & Uniform cropped cube test \\
+More points needed than rank & $2^{d+1}-2$ & Alternating weights \\
+Extreme PSD ray of rank $>1$ & $2^{d+1}-2$ & One negative weight \\
+\bottomrule
+\end{tabular}
+\caption{Rank thresholds for $d\ge2$, allowing the number of variables
+to vary. The second and fourth rows concern real matrices. PSD means
+positive semidefinite.}
+\end{table}

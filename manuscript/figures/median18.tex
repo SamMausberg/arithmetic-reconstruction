@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[black!10] (0,0) rectangle (3.1,1.65);
+ \draw (0,0) rectangle (3.1,1.65);
+ \draw[black!70] (6.2,0) rectangle (9.3,1.65);
+ \foreach \x/\y/\v/\side in {0/0/00/left,0/1.65/01/left,3.1/0/10/right,3.1/1.65/11/right}{
+ \draw[fill=white] (\x,\y) circle (2pt) node[\side=3pt]{$\v0$};
+ \draw[fill=white] (\x+6.2,\y) circle (2pt) node[\side=3pt]{$\v1$};}
+ \fill (0,0) circle (2pt) (3.1,1.65) circle (2pt);
+ \draw (0,1.65) circle (3.8pt);
+ \draw[dashed] (.1,.054)--(2.99,1.59);
+ \node[fill=black!10] at (1.55,.825){$4$};
+ \node at (7.75,.825){$8$};
+ \draw[<->] (3.7,.825)--(5.6,.825) node[midway,above] {$+4$};
+\end{tikzpicture}

@@ -1,0 +1,1150 @@
+\input{notation}
+\section{Matching in a table defined by local constraints}\label{sec:oddNoise12}
+
+An entry of the table chooses one vertex from each of $d$ parts
+of size $n$. A matching is a set of entries sharing no vertices.
+It is perfect if it has $n$ entries. Give each vertex an independent
+uniform letter from a fixed finite alphabet. Keep a tuple if its
+letters satisfy a fixed relation. Suppose any prescription in $d-1$ places extends to an allowed tuple. 
+
+We use the matching sunflower argument of Cavalar, G\"o\"os, Riazanov, Sofronova and Sokolov \cite[Lemma~2 and \S3]{matchlower}. A change in how we count errors removes the two logarithms inside their cube root for odd cuts. The same argument works in every fixed arity $d\ge2$.
+
+\begin{theorem}\label{oddNoise12}
+Suppose a monotone circuit accepts every perfect matching and rejects the random table above with probability at least a fixed $\delta>0$. It has size at least
+\[
+                     \exp\bigl(\Omega(n^{(d-1)/(2d-1)})\bigr).
+\]
+The constants can depend on $d$, the alphabet size and $\delta$. In particular the bound holds for deciding whether the all-ones vector is in the span of the available incidence columns over any fixed finite field.
+\end{theorem}
+
+For the last assertion take the letters in that field $K$ and keep exactly the tuples whose letters sum to zero. Every available column is orthogonal to the vector of letters, but with probability $1-1/|K|$ the all-ones vector is not. A perfect matching sums to the required vector. Over $\F_2$ this gives $\exp(\Omega(n^{1/3}))$ for the even-component question and $\exp(\Omega(n^{2/5}))$ for the parity equations on triples. Marking any number of rows in the latter problem preserves the two required answers.
+
+The hypothesis about $d-1$ letters matters. For example, keep an entry if its first vertex has letter zero. With a binary alphabet, checking that every first vertex has an incident entry rejects with probability $1-2^{-n}$ using a polynomial-size monotone circuit.
+
+\subsection{Finding a common submatching by the spread lemma}
+Let $a$ be the alphabet size. An input contains a matching if it contains all its entries.
+A random set $Z$ is $L$-\emph{spread} if
+$\Pr(U\subseteq Z)\le L^{-|U|}$ for every fixed set $U$.
+The same inequality will be used for supports of tests. Here the
+sets are vertices, although the input coordinates are tuples of
+vertices. The bins in the proof let us pass from one to the other.
+
+\begin{lemma}\label{biasedpluck12}
+Fix $1\le j\le2t$. From at least $(C t^{2d-1})^j$ distinct $j$-edge matchings we can select a subfamily and a common submatching $D$ of size less than $j$ with the following property. Give vertices independent letters with each letter having probability at least $1/(2a)$ at each vertex. Then
+\[
+       \Pr(D\text{ present but no selected matching present})
+                       \le 2^{-12dt}.
+\]
+Here $C$ depends only on $a,d$. The same selection works for all these distributions.
+\end{lemma}
+\begin{proof}
+Assign each vertex independently to one of $j$ bins. A fixed matching has one edge wholly inside each bin with probability $j!/j^{dj}\ge(ej^{d-1})^{-j}$. Thus some assignment leaves more than $L^{dj}$ such matchings for $L=C_0t$, taking $C$ large after $C_0$. Each is determined by its vertex set. In each bin it uses one vertex of each part.
+
+Take a uniform surviving vertex set $Z$. Choose a largest $K$ with $\Pr(K\subseteq Z)\ge L^{-|K|}$. Then $|K|<dj$ by the strict bound on the number of sets. Select the matchings containing $K$ in their vertex sets. The bins with $d$ vertices in $K$ supply the common edges $D$. Conditional on containing $K$, the remainder $Z\setminus K$ is $L$-spread by maximality. Indeed the probability that it contains any given $i$ further vertices is at most $L^{-i}$.
+
+Expose the letters of $K$. In a partially filled or empty bin complete the exposed letters to an allowed tuple. Prescribe the resulting letter to every vertex in each missing part of that bin. Each prescription holds independently with probability at least $1/(2a)$. By the spread set lemma \cite[Lemma~3]{raospread} these successes contain a possible remainder except with probability $2^{-12dt}$. Indeed the required spread is $O_a(\log(2dt\,2^{12dt}))$. We can thin the successes independently to density $1/(2a)$ before applying the lemma. The corresponding matching is present whenever $D$ is.
+\end{proof}
+
+\subsection{Tests that err on both samples}
+We prove the theorem together with a comparison that still has content for tests accepting very few perfect matchings.
+
+\begin{corollary}\label{noisecouple12}
+Let $X$ be a uniform perfect matching and $Y$ the random table of Theorem~\ref{oddNoise12}. Fix an integer $L\ge1$. There is $c_L>0$ such that with $t=\lfloor c_L n^{(d-1)/(2d-1)}\rfloor$ every monotone circuit $C$ of size less than $2^t$ satisfies
+\[
+             \Pr(C(X)=1)\ \le\ \Pr(C(Y)=1)^L+2^{-\Omega_L(t)} .
+\]
+In the finite field case we may also condition on the total sum of the letters being nonzero, so that every $Y$ is a negative instance of the span problem.
+\end{corollary}
+\begin{proof}[Proof of the theorem and corollary]
+Apply Theorem~\ref{comparison15} to matchings with $R=Ct^{2d-1}$. The $dj$ vertex letters certify a term. After resampling, each letter has conditional probability at least $1/(2a)$, so Lemma~\ref{biasedpluck12} applies. A uniform perfect matching is given by $d-1$ independent permutations. Thus a fixed $j$-matching occurs with probability $(n(n-1)\cdots(n-j+1))^{1-d}\le(2/n)^{j(d-1)}$ for $j\le 2t\le n/2$. Take $\beta=R(2/n)^{d-1}$, choosing $c_L$ small enough that $\beta\le\min(1/16,a^{-L}/2)$. Each edge is present with probability at least $1/a$ by exposing all but one letter. Disjoint edges are independent. This proves the family comparison with $p=1/a$.
+
+In the field case conditioning on a nonzero total preserves term probabilities, since some vertex outside each term still has a uniform letter. It increases the probability of a gain at any level by at most a factor two. Both accumulated errors are $2^{-\Omega(t)}$ and raising a probability to the $L$th power costs at most a factor $L$ in error. Taking $L=1$ proves the theorem.
+\end{proof}
+
+% windows12
+\section{Information carried by negations}\label{sec:negative12}
+
+Along an increasing chain of graphs the perfect matching predicate
+changes at most once. We bound how often intermediate values must
+change in a circuit computing this predicate.
+
+% neg12
+\subsection{Information at a negation gate}\label{sec:rankneg12}
+
+On a finite ordered set $X$ fix a collection $\mathcal U$ of positive tests (upper sets), including the constants. For a bit $f$ let $d_{\mathcal U}(f)$ be the least $h$ admitting an integer $0\le w\le h$ such that
+\[
+               \text{all upper cuts of }w\text{ and } w+f\text{ belong to }\mathcal U.
+\]
+Use $\infty$ if necessary. Equivalently $r=2w+f$ increases from values at least zero to at most $2h+1$ and has parity $f$. Its even and odd cuts are precisely the two lists above, so we require them to be available.
+
+With all upper sets available the answer is Markov's largest number of falls from one to zero on a chain \cite{markovneg}. Every fall raises $w$, and taking $w(x)$ to count the most falls on a chain ending at $x$ suffices. For a monotone $f$ this is zero. Restricted tests can make the answer large even then.
+
+\subsubsection{Direct sums of ordered tests}
+Suppose $X,Y$ have least elements $0$ and $f(0)=g(0)=0$. Give $X,Y$ respective collections $\mathcal U,\mathcal V$ and their product a collection $\mathcal W$. Write $(f\lor g)(x,y)=f(x)\lor g(y)$, with the two inputs chosen independently.
+
+\begin{theorem}\label{rankdirect12}
+If all sections of the tests in $\mathcal W$ belong to $\mathcal U,\mathcal V$ respectively, then
+\[
+ d_{\mathcal W}(f\lor g)\ge d_{\mathcal U}(f)+d_{\mathcal V}(g).
+\]
+The reverse inequality holds if $\mathcal W$ contains all finite unions of rectangles $U\times V$ with $U\in\mathcal U$, $V\in\mathcal V$. Dually the lower bound holds for $f\land g$ on spaces with greatest elements $1$ when $f(1)=g(1)=1$. For the reverse bound take finite intersections of unions of two coordinate tests.
+\end{theorem}
+\begin{proof}
+Inspect $w$ along the section $(x,0)$. Take $x_*$ maximizing it among rejections, with value $a$. The two counters
+\[
+      \min(w(x,0),a),\qquad w(x_*,y)-a
+\]
+work for $f,g$ respectively. Indeed capping the first counter at $a$ simply caps the counter plus answer at $a+1$, since higher values occur only on acceptances. The second counter starts at zero. These operations use sections of single old tests and divide the budget into $a$ and $h-a$.
+
+Conversely add the two counters $u,v$. The second quantity is
+\[
+        u+v+(f\lor g)=\max((u+f)+v,u+(v+g)).
+\]
+A cut of a sum at $k$ is the union of rectangles requiring the two summands to reach $i$ and $k-i$, $0\le i\le k$. Reversing the orders and complementing tests changes the counter to $h-w$ for $1-f$, giving the dual assertions.
+\end{proof}
+
+\subsubsection{Information determined by the circuit}
+On the Boolean cube write $d_s$ for the cost with monotone circuits of at most $s$ binary gates per cut. Restrictions preserve this budget. The upper construction uses at most $2(h+1)$ rectangles per cut for total cost $h$, omitting impossible summands. Keeping all partial cuts combines $k$ factors in $O(k(h+1)(s+h+1))$ gates.
+
+For a circuit with $q$ NOT gates let $w$ be the word of their \emph{inputs} in topological order, most significant bit first. This complements the usual transcript in Markov's argument. Compare \cite[Theorem~4.3]{monotonequeries}.
+
+\begin{lemma}\label{freeze12}
+If $C$ uses $s$ binary gates and computes $f$, then $(w,f)$ increases lexicographically. For any word $u$ the tests $[w>u]$ and
+\[
+               [w+f>u]=[w>u]\lor([w=u]\land f)
+\]
+have monotone size at most $s+q$. For $u=w(x)$ the second test $B_x$ dominates $f$ above $x$ and agrees there wherever $w=u$.
+
+On a single ascending chain of rejections of an OR of independent blocks vanishing at zero, the word changes at least once per block of monotone size greater than $s+\max(q-1,0)$. Dually an AND of blocks accepting at one gives a descending chain of acceptances.
+\end{lemma}
+\begin{proof}
+Freeze each NOT output at the complement of the prescribed bit in $u$. The remaining monotone circuit gives bits $b_i$ at the removed gates' inputs, correct through the first discrepancy, and an output $b$, correct if none occurs. Compare backwards starting at zero or $b$. At bit $i$ combine the running answer with $b_i$ by OR for $u_i=0$, AND otherwise. This constructs both cuts within budget and proves monotonicity.
+
+Above $x$ we may omit the last-bit comparison in $B_x$ if we need only domination and agreement on unchanged words. Indeed any earlier discrepancy settles the result. A first discrepancy at the last bit must be a rise, so the frozen last NOT output is one instead of zero. The remaining gates are monotone.
+
+Start at zero and vary one hard block at a time, keeping previous blocks at rejections. Unless some rejection changes the word, the shortened test decides the block. Keep such a rejection and continue. Duality gives the AND case. Thus among $2^q$ disjuncts one has monotone size at most $s+\max(q-1,0)$, recovering \cite{cruznot} for equal blocks.
+\end{proof}
+
+\begin{proposition}\label{rankneg12}
+A circuit as above gives $d_{s+q}(f)\le 2^q-1$. If $f(0)=0$, it suffices in place of $2^q$ to count the distinct words $w$ on rejected inputs alone. Conversely $d_s(f)\le h$ gives a circuit using at most $\lceil\log_2(h+1)\rceil$ negations and $O((h+1)(s+1))$ binary gates.
+\end{proposition}
+\begin{proof}
+Take $r=2w+f$. To compress it, list the distinct even values in increasing order. Replace them by $0,2,4,\ldots$, and replace all odd values between successive listed values by the intervening odd number. Above the last even value use its new successor. The bottom input is negative, so no value below the first listed value occurs. The new cuts are old cuts or constants.
+
+For the converse pad the list of possible values of $\lfloor r/2\rfloor$ to a power of two. Find that integer by binary search with the even cuts. At each level the indicators of the currently active node are available. Take the OR of each indicator AND its query. This one bit and its complement determine all the next indicators by conjunction, so the level uses just one negation. At a leaf $i$, use the odd cut $r\ge 2i+1$ for the output. Summing over nodes gives the size bound.
+\end{proof}
+
+\subsubsection{Simulating one negation by two monotone circuits}
+
+For one NOT gate with input $B$, write $A,C$ for the outputs obtained by forcing its output to one and zero, respectively. Then $C\le A$, and $f$ uses $A$ on $\{B=0\}$ and $C$ on $\{B=1\}$. If $f$ is monotone we have the exact formulas
+\[
+ \begin{aligned}
+ f(x)&=C(x)\lor\bigvee_{y\in\max\{B=0\}}A(x\wedge y),\\
+ f(x)&=A(x)\land\bigwedge_{z\in\min\{B=1\}}C(x\vee z).
+ \end{aligned}
+\]
+For the first, each new term equals $f(x\wedge y)\le f(x)$, and any $x$ with $B(x)=0$ lies below some such $y$. The second follows by duality. Thus a negation of a test with a small boundary on either side is inexpensive to remove. In particular a superpolynomial saving from a single negation would require both boundary families to be superpolynomially large. This is only necessary. A middle threshold has two large boundaries and its negation may be redundant.
+
+\begin{corollary}\label{fixedneg12}
+For monotone function families with polynomial-size circuits, the hierarchy by a fixed number of negations either collapses to zero or is strict at every adjacent pair of levels.
+\end{corollary}
+\begin{proof}
+Suppose one negation always admits polynomial elimination. Take a bounded counter $w$ with polynomial-size cuts. Write $A_i=[w+f>i]$, $D_j=[w\ge j]$. For $0\le i\le j\le h$ the functions
+\[
+                           F_{ij}=A_j\lor(A_i\land f)
+\]
+equal $f$ when $i\le w\le j$, zero below and one above. Thus they are monotone, $F_{ii}=A_i$, and for $i<k\le j$
+\[
+                F_{ij}=F_{kj}\lor(F_{i,k-1}\land\neg D_k).
+\]
+Induction gives polynomial monotone size up to $F_{0h}=f$. Proposition~\ref{rankneg12} applies to every fixed budget.
+
+Otherwise take a monotone family with one negation and no polynomial-size monotone circuits. Replace constant members by the zero function so that all members vanish at zero. For fixed $q\ge0$ take the OR of $2^q$ independent copies. The upper constructions give a polynomial-size circuit with $q+1$ negations. A polynomial-size circuit with $q$ would imply, for a polynomial budget $s$,
+\[
+                            2^q d_s(f)\le 2^q-1
+\]
+by the direct sum and Proposition~\ref{rankneg12}. This would give monotone circuits for the original family. Here the new family on lengths divisible by $2^q$ can be set to zero on all other lengths.
+\end{proof}
+
+\subsection{Two chains in bipartite matching}\label{sec:matchingchains12}
+
+Write $P_n$ for perfect matching on a bipartite graph with $n$ vertices on each side. We count only binary AND and OR gates in $s$ and put $L=\log_2(s+q+2)$, where $q$ counts all NOT gates. Below, logarithms have base two.
+
+\begin{theorem}\label{pmchanges12}
+In any circuit for $P_n$ we have
+\[
+             2^q\ \ge\ \Omega(n/L^2).
+\]
+In particular a polynomial-size family needs at least $\log n-2\log\log n-O(1)$ negations. If $n/L^2$ is sufficiently large, there is a single increasing chain of graphs on which the word $w$ changes
+\[
+   \Omega(\sqrt n/L)\ \text{ times while the answer is no, and }\quad
+   \Omega(n/L^2)\ \text{ times while it is yes.}
+\]
+\end{theorem}
+
+\begin{proof}
+Rao's lower bound for $P_m$ is $2^{\Omega(\sqrt m)}$ \cite[Corollary~2]{raospread}. Choose $m=\lceil C L^2\rceil$ so this bound exceeds $s+q$. On a block diagonal graph, $P_n$ is the conjunction of $\lfloor n/m\rfloor$ independent copies of $P_m$, with any leftover vertices paired off. Theorem~\ref{rankdirect12} and Proposition~\ref{rankneg12} give $2^q-1\ge\lfloor n/m\rfloor$. This also proves the first assertion when $m>n$.
+
+To see where the changes occur, divide each part into two halves and forbid edges between different halves. Keep the first square complete. In the second use the same diagonal blocks. Lemma~\ref{freeze12} supplies the entire descending chain of positive inputs, with one change per block.
+
+Keep the second square at the bottom of that chain. Start the first square empty and write $a$ for its side. At any stage let $G$ be its current graph and $\nu(G)=a-u$ its maximum matching size. Fix a maximum matching. On its unmatched vertices insert an arbitrary $u$-by-$u$ graph $J$. We have exactly
+\[
+                       \nu(G\cup J)=a-u+\nu(J).
+\]
+The two matchings give the lower bound. For the upper bound split any matching according to the source of each edge.
+
+As long as $u\ge a/2$, apply $B_x$ at the current graph to these extensions. It accepts every $J$ with a perfect matching. Set $t=\lceil C'\sqrt u\,L\rceil<u$, taking $C'$ large and then $n/L^2$ sufficiently large. Rao's gap bound \cite[Theorem~1]{raospread} requires $2^{\Omega(t/\sqrt u)}$ gates to reject every $J$ with $\nu(J)<t$ as well. Hence some such $J$ is accepted by $B_x$. The new graph is still negative, so its word must increase. The matching size increases by less than $t$. Since words increase strictly and are finite in number, the process must leave this range. It takes $\Omega(\sqrt n/L)$ steps. Fill in the first square and follow the positive chain already constructed.
+\end{proof}
+
+The proof uses two different features of matching. A direct product fixes many positive answers independently. A maximum matching identifies, inside any negative answer, a smaller question of precisely the same kind. For $P_n$ the number of input bits is $n^2$. The first bound therefore accounts for half the leading term in the general logarithmic upper bound.
+
+\subsection{Maximal zero inputs of disjoint copies}
+For a monotone Boolean function $f$ write $z(f)$ for the number of maximal inputs on which $f=0$ and $p(f)$ for the largest size of a minimal set of ones forcing $f=1$. We consider nonconstant functions. A monotone projection substitutes constants or individual input variables, allowing repetitions.
+
+\begin{proposition}\label{hallcopies12}
+If a monotone projection of $P_n$ gives the OR of $t$ independent copies of $f$, then $z(f)^t\le\binom{2n}{n-1}$. For the AND one has $t p(f)\le n$. In particular for $f=P_m$ and $m\to\infty$, the OR requires $tm\le(1+o(1))n$, and the AND requires $tm\le n$.
+\end{proposition}
+\begin{proof}
+The minimum number of clauses in a monotone CNF is $z(f)$. Each maximal zero needs a clause falsified there, and the same clause cannot serve two distinct maximal zeros since it would reject their join. Conversely take one clause per maximal zero, using its zero positions. Thus $z$ cannot increase under projection. Minimal positive sets pull back to sets of at most the same size by substituting in the corresponding monotone DNF, so $p$ cannot increase either. Maximal zeros multiply under disjunction on independent inputs and the largest minimal positive sizes add under conjunction.
+
+For $P_n$ a maximal zero is the complete graph minus a rectangle $S\times T$ with $|S|+|T|=n+1$. Indeed Hall's theorem gives such a missing rectangle, and restoring any entry gives a perfect matching by pairing the remaining rows of $S$ outside $T$ and conversely. Summing $\binom ni\binom n{n+1-i}$ gives the stated coefficient. Also $p(P_n)=n$. Now $\log z(P_m)=2m-O(\log m)$.
+\end{proof}
+
+This obstruction concerns even very efficient constructions of independent copies. For example the same CNF bound gives a monotone circuit of size $O(n^2 2^{2n/t})$ for any test appearing in such an OR, after dropping inessential variables. Once $t\ge n/\log n$, extracting a single test this way cannot force superpolynomial size. The restriction on $t$ says nothing about methods which do not extract independent tests.
+
+% gap12
+\subsection{Minimum increase along an inclusion chain}\label{sec:gap12}
+
+The proof for negative inputs asks how small a matching number we can force in a graph accepted by a monotone test that accepts all perfect matchings. There is a limit to this argument. Even with polynomial size, such a test can insist on a matching of size at least a constant times $\sqrt{n\log n}$.
+
+\begin{proposition}\label{gap12}
+For an integer $1\le r\le n$, there is a monotone circuit of size $n^{O(1)}2^{O(r)}$ on bipartite graphs of side $n$ that accepts every perfect matching and rejects every graph with matching number less than $\sqrt{nr}/4$.
+\end{proposition}
+\begin{proof}
+Put $d=\lceil\sqrt{n/r}\rceil$. Give every vertex a colour in $\{1,\ldots,d\}$ and a label in $\{1,\ldots,4r\}$. The two endpoint colours partition the edges into $d^2$ cells. Within each cell, identify vertices on the same side with the same label. Write $M$ for the sum of the matching numbers of the resulting $4r$-by-$4r$ graphs. Accept if $M\ge n/2$.
+
+Each cell matching lifts to a matching of original edges. In the union of these lifts each vertex occurs at most $d$ times. A minimum vertex cover has size $\nu(G)$ by K\H{o}nig's theorem, so $M\le d\nu(G)$. Acceptance implies $\nu(G)\ge n/(2d)\ge\sqrt{nr}/4$.
+
+Fix a perfect matching and assign all colours and labels independently and uniformly. Two of its edges collide if they lie in the same cell and share a label on either side. The expected number of colliding pairs is at most
+\[
+               \binom n2\,\frac{2}{4rd^2}\le n/4.
+\]
+With probability at least $1/2$ we can delete at most $n/2$ edges to remove all collisions. The survivors show $M\ge n/2$. Taking the OR over $O(n\log(n+1))$ independent assignments works for every perfect matching simultaneously with positive probability, by a union bound over $n!$ matchings.
+
+Each cell edge is an OR of input bits. For the first $i$ rows of a cell, record which subsets of columns can be matched. On adding a row we may skip it or match it to an available column, using only OR and AND. This gives all threshold tests on the matching number in $2^{O(r)}$ gates. Adding the threshold counts over cells also takes only monotone gates, by testing whether some two summands have attained thresholds with the required sum.
+\end{proof}
+
+For polynomial size, the gap in the two estimates on the forced matching number is a factor of order $\sqrt{\log n}$. This limits an argument using only the monotone test at a single stage. It gives no upper bound on how often a circuit may have to change its word.
+
+% odd12
+\subsection{Recovery from the rank of the missing entries}\label{sec:odd12}
+
+There are graphs on which a negative answer to one counting question supplies many other negative answers at once. Here is the underlying observation. Suppose $x$ is a collection of observations. Write $x+e$ for adjoining one more. Let $R$ be an increasing integer in $[0,h]$ and declare $e$ redundant at $x$ when $R(x+e)=R(x)$. Suppose redundancy and the threshold tests for $R$ can be computed by small monotone circuits. For each $j$ we then have two positive tests
+\[
+          [e\text{ is redundant at }x],\qquad [R(x+e)\ge j+1].
+\]
+On the set $R(x)=j$ they are complements. Consequently \emph{every} polynomial-size computation on polynomially many redundancy answers has a monotone simulation on this set, with polynomial overhead. Compute both polarities at every gate by De Morgan's laws. If $h$ is polynomial and the tests have polynomial size, a binary search for $R$ uses $\lceil\log(h+1)\rceil$ negations, shared over all answers. For a monotone output $f$ this is the construction of Proposition~\ref{rankneg12} with $r=2R+f$. To compute the odd cut at $2j+1$, accept above $j$ and, conditional on $R\ge j$, use the simulation at $j$.
+
+\begin{theorem}\label{oddneg12}
+On a bipartite graph with $n$ vertices on either side let $O_n$ ask whether every connected component has even order. This function has polynomial-size circuits with at most $\lceil\log n\rceil-c$ negations for any fixed integer $c\ge0$ and all sufficiently large $n$. Every polynomial-size family for it requires at least
+\[
+                 \log n-3\log\log n-O(1)
+\]
+negations. The bound $\lceil\log(2n)\rceil$ holds simultaneously for any polynomial list of polynomial-size questions about the partition into components.
+\end{theorem}
+\begin{proof}
+Order the $2n$ vertices. A vertex is counted if it is connected to a smaller vertex. Reachability and this disjunction are monotone tests of polynomial size. Each component has just one uncounted vertex. The number $R$ counted is thus $2n$ minus the number of components. Its thresholds are monotone as well, by adding the bits in unary. Adding a pair of vertices as an edge increases $R$ precisely when they were disconnected. We may use all pairs in this test, even if both endpoints are on one side. The preceding observation applies with $h=2n-1$. Component sizes, for example, can be read by counting the ones in each row of the reachability matrix.
+
+For $O_n$ we can save any fixed number of negations by grouping ranks, as in the weight intervals of Karde\c{s} \cite[Lemma~5.1]{kardesnot}. Write $F_{a,b}$ for the function equal to $O_n$ on $a\le R\le b$, zero below and one above. It has polynomial monotone size for any fixed interval length. To see this, take a polynomial-size computation of $O_n$ in terms of connectivity bits, putting negations at the inputs by computing both polarities. Replace each negated connectivity bit for $e$ by $F_{a+1,b}(G+e)$, taking $F_{b+1,b}=[R\ge b+1]$. On a positive input in the interval, a disconnected pair increases rank by one and merging two even components preserves evenness. Thus the replacements dominate the true negated bits. On a negative input, adding a connected pair leaves the partition unchanged, so the replacements are at most the true negated bits. The resulting monotone computation is exact in the interval. Gate it by $R\ge a$ and accept above $b$. Induction on interval length proves the assertion.
+
+A positive input has $R\ge n$. Group the ranks from $n$ to $2n-1$ in blocks of length $2^c$, shortening the last if needed. Use the first block's circuit also below $n$. A binary search among the $\lceil n/2^c\rceil$ blocks gives the claimed count.
+
+For the converse, $O_n$ accepts every perfect matching and rejects every graph with an odd cut having no crossing edge. Theorem~\ref{oddNoise12} with binary letters and the equality relation gives monotone size $\exp(\Omega(n^{1/3}))$, since an odd total number of ones forces an odd component. Disjoint union takes $O_n$ to a conjunction. As in Theorem~\ref{pmchanges12}, use blocks of side $m=\lceil C(\log n)^3\rceil$ with $C$ sufficiently large for the polynomial budget. There are $\lfloor n/m\rfloor$ such blocks.
+\end{proof}
+
+For comparison with the parity equations, a graph has a subgraph of odd degree at every vertex precisely when every component has even order. Necessity follows by summing degrees. For sufficiency pair the vertices of each component and add paths between the paired vertices modulo two. Thus $O_n$ is exactly the unmarked problem on the triples $(i,i,j)$. Marking every row on the very same support gives $P_n$. The rank above suffices for the first question. It cannot even determine the second. A connected six-cycle has a perfect matching, whereas the connected graph consisting of all edges incident to one specified row or one specified column has none on the same three-by-three vertex set.
+
+% power12
+\subsection{The price of removing the last negation}\label{sec:power12}
+
+Write $M(g)$ for monotone circuit size and $S_q(g)$ for the least number of binary gates when $q$ negations are allowed. We count the gates computing their arguments. A large separation at a logarithmic budget forces a smaller separation at the very first step.
+
+\begin{theorem}\label{power12}
+For every fixed integer $q\ge1$ and every $1<c<2^{q/2}$, there are monotone single-output functions $g$ with $S_q(g)$ arbitrarily large and
+\[
+                                  M(g)>S_q(g)^c .
+\]
+For $q=1$ the conclusion still holds if $S_1$ is minimized over circuits whose only negated test is majority of all input bits. For $1<c<2^{1/3}$ it also holds with the negated test restricted to a threshold on the number of vertices connected to some smaller vertex.
+\end{theorem}
+
+The assertion compares two finite sizes. It leaves open whether one negation can reduce superpolynomial size to polynomial size for monotone outputs. The large jumps close to Fischer's bound discussed in \cite[\S6]{kardesnot} concern nonmonotone outputs.
+
+\begin{proof}
+Suppose $f$ has an increasing rank $r$ of parity $f$, with $0\le r\le 2h+1$, and each cut has monotone size polynomial in a parameter $n$. Take the intervals $F_{ij}$ from the proof of Corollary~\ref{fixedneg12}. Put $b=2^q$. Arrange the indices $0,\ldots,h$ in a balanced tree of intervals of height $\lceil\log_b(h+1)\rceil$, with at most $b$ children per node. The leaves have polynomial monotone size.
+
+At a node $[i,j]$ use the function of the child containing $\lfloor r/2\rfloor$, taking the first or last child for values outside the interval. This gives $F_{ij}$ by its definition. Binary search among the children uses at most $q$ negations on the even cuts, with a single shared negation per level as in Proposition~\ref{rankneg12}. For two children the test is simply $[r\ge 2k]$, where $k$ starts the second interval.
+
+Suppose all sufficiently large values of $S_q(g)$ satisfy $M(g)\le S_q(g)^c$ for these monotone functions. Bounded $S_q$ also gives bounded $M$, since only boundedly many inputs can affect the output. If the children have monotone size at most $T$, the parent has a circuit with $q$ negations of size at most $bT+n^{O(1)}$. Thus the logarithm of the maximum monotone size, with $2$ added to avoid zeros, satisfies
+\[
+                        L_{j+1}\le cL_j+O(\log n)
+\]
+at successive heights. Hence
+\[
+                   \log(M(f)+2)=O\bigl((h+1)^{(\log_2 c)/q}\log n\bigr).
+\]
+For $c<2^{q/3}$ apply this to the even-component test in Theorem~\ref{oddneg12}, using $r=2R+f$ with $R$ the number of vertices connected to a smaller vertex. Here $h\le 2n$, and the last estimate contradicts the lower bound $\exp(\Omega(n^{1/3}))$.
+
+For the full exponent use the full-rank tests of Lemma~\ref{binaryblock12} on $N$ bits and $r(x)=2|x|+f(x)$, where $|x|$ is the number of ones. Every even cut is a threshold. At a fixed weight $i$, a monotone circuit can compute the complement of $x_j$ by testing whether the other bits have weight at least $i$. Therefore a polynomial-size elimination circuit gives a monotone one correct at weight $i$, by computing both polarities at every gate. Requiring weight at least $i$ and accepting all weights above $i$ gives the odd cut $[r\ge 2i+1]$. This is the single-layer case of the construction in \cite[\S5]{kardesnot}.
+
+For general $q$ this gives the same recurrence with $h=N$. To restrict the one negation for $q=1$, note that a binary merge negates $[|x|\ge k]$. Add $N+1$ bits $y$ and fix a string $u$ of weight $N+1-k$. Replace this threshold by majority on $(x,y)$, giving an output $H(x,y)$. Use the function
+\[
+          \bigvee_{u_i=0}y_i\ \lor\
+            \left(\bigwedge_{u_i=1}y_i\ \land\ H(x,y)\right).
+\]
+On $y=u$ it is the desired parent. Off that slice the displayed gates force zero or one, preserving monotonicity. A monotone circuit for this larger function restricts to one for the parent. Thus the recurrence applies also with this restriction. Lemma~\ref{binaryblock12} gives $2^{N^{1/2-o(1)}}$ along its sequence of lengths. This contradicts the recurrence for $c<2^{q/2}$.
+\end{proof}
+
+% binary12
+\subsection{A polynomial-time family requiring almost \texorpdfstring{$\log N$}{log N} negations}\label{sec:binary12}
+
+The argument also applies to a polynomial-time predicate. For a binary matrix $A$ write $f_A$ for the test that a supplied set of columns has full row rank over $\F_2$. We give one matrix description to many separate tests.
+
+\begin{theorem}\label{binary12}
+There is a monotone family in $\mathrm P$ on $N$ bits for which every polynomial-size circuit family requires
+\[
+                   \log N-2\log\log N-\log\log\log N-O(1)
+\]
+negations. Once the matrix descriptions are specified, the inputs are lists of sets of columns. The test requires full row rank for every set.
+\end{theorem}
+
+Karde\c{s} \cite[Theorem~1.1]{kardesnot} gives a bound with loss $(4+\epsilon)\log\log N$ for a family in $\mathrm P$. The improvement here uses the full-rank problem of Cavalar, Bor\'em Fabris, Mukhopadhyay, Srinivasan and Yehudayoff \cite[\S4]{binaryrank12}. An affine restriction in the proof of Corollary~\ref{explicit16} saves a logarithm in the block size.
+
+\begin{lemma}\label{binaryblock12}
+For every sufficiently large integer $w$ one can construct a binary
+matrix with $b=O(w^2\log w)$ columns whose full-row-rank test
+requires more than $2^w$ monotone gates.
+\end{lemma}
+\begin{proof}
+Use the Vandermonde columns of Corollary~\ref{explicit16}
+with $Q=2$, $t=w$.
+A row basis preserves all column dependences, so the resulting
+matrix has full row rank. The construction is polynomial time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{binary12}]
+Use scales $j=1,\ldots,\lfloor\log\log N\rfloor$, with $w=2^j\lceil\log N\rceil$. At scale $j$ use $\lfloor N/2^{j+1}\rfloor$ inputs. Supply one matrix of the dimensions in Lemma~\ref{binaryblock12}, with two bits per entry, one for each possible value. Use the remaining inputs for disjoint lists of $b$ bits, ignoring a final short list. At any scale with insufficient space for the matrix and a list, omit that scale. For valid descriptions require every list to pass for its matrix. If any pair of description bits is $11$, accept. Otherwise if any is $00$, reject. This is monotone because distinct valid descriptions are incomparable. Gaussian elimination gives a polynomial-time algorithm.
+
+Given a polynomial size bound, choose a fixed $j$ large enough that $2^{w-2}$ exceeds the bound. The description takes only a power of $\log N$ bits. Fix it to a matrix from the lemma and set all other scales to positive instances. The conjunction that remains has $\Omega_j(N/b)$ independent factors, all equal to one on the all-ones input. Theorem~\ref{rankdirect12} and Proposition~\ref{rankneg12} imply $2^q\ge c_j N/b$, giving the bound.
+\end{proof}
+
+\emph{A random alternative.}
+The same family with block size $\Theta(w^3(\log w)^2)$ gives loss
+$3\log\log N+2\log\log\log N+O(1)$, even by padding with zeros.
+Here is another proof which uses only bounded independence
+to pass from fair bits to a random hyperplane.
+
+Set $l=\lceil\log w\rceil$, $T=\lceil A w^2 l\rceil$,
+$r=B w^2l^2$, $b=Hrw$ for large absolute integer constants,
+with $B$ large compared to $A$. In a uniform binary $r\times b$
+matrix some $T$ columns are dependent with probability at most
+$\binom bT 2^{T-r}=o(1)$. A random $2r$-set fails to span with
+probability at most $2^{-r}$, by testing nonzero orthogonal vectors.
+Fix a matrix for which every $T$ columns are independent and at
+least half the $2r$-sets span.
+
+Let $X$ be a uniform $2r$-set conditioned to span and $Y$ the
+columns orthogonal to a uniform vector. For $D\ne\varnothing$,
+$\Pr(D\subseteq X)\le2(2r/b)^{|D|}$. The bits of $Y$ are fair
+and $T$-wise independent, and $Y$ spans only for the zero vector.
+Apply Theorem~\ref{comparison15} with independent fair bits in
+place of $Y$, $t=w$, $R=C_{1/2}w$ and $\beta=4rR/b\le1/16$,
+choosing $H$ accordingly.
+
+At each level the gain is the difference of the probabilities of
+two DNFs, the old family with its replacements adjoined and the old
+family alone. Each has width $2w$ and at most $m=(b+1)^{2w+1}$ terms.
+Instead of the size bound in \cite[\S4.2]{tal12}, use the width
+bound of \cite[Theorem~3.3]{width12}. Independence of order
+$O(w\log(m2^{4w}))\le T$ for large $A$ changes either probability
+by at most $2^{-4w}$. With fewer than $2^{w-2}$ gates the total
+added error is at most $2^{w-2}\cdot 2w\cdot 2\cdot2^{-4w}$.
+The final family accepts $X$ with probability above $3/4$,
+forcing an empty term, yet accepts $Y$ with probability below
+$1/4$. This proves the weaker bound directly.
+
+The descending argument of Theorem~\ref{pmchanges12} places the changes on one chain of positive inputs.
+
+\section{Independent tests in a table of triples}\label{sec:transfer12}
+
+% loss12
+\subsection{From the size of a hard block to a negation bound}\label{sec:negtransfer}
+
+Suppose that, for a range of $b$, a restriction on $N$ input bits gives the OR of at least $cN/b$ independent copies of a monotone $b$-bit function with monotone circuit size $2^{\Omega(b^\alpha)}$. For a polynomial-size circuit with $q$ negations choose $b$ of order $N/2^q$ with $b\le cN/2^q$, whenever this is in range. By Cruz's reduction \cite{cruznot}, $b^\alpha=O(\log N)$. This costs $(1/\alpha)\log\log N$ negations. In a block of three-dimensional matching, $b=m^3$. The bipartite bound on the diagonal gives $\alpha=1/6$, and the argument using all three coordinates gives $\alpha=2/9$.
+
+ We can encode many copies of a different test, even if verifying a single copy needs more operations than it has inputs. The key is that a positive answer to a disjunction needs a verifier for only one copy. To use that verifier we must bring it the correct input.
+
+\begin{theorem}\label{transfernot}
+Let $H_n$ denote perfect matching in three parts of size $n$, with $N=n^3$ input bits. For a circuit computing $H_n$ with $q$ NOT gates and $s$ binary AND or OR gates, put $u=N/2^q$. For each fixed $0<\rho<1$ there is $\eta>0$ such that, for $b=\lfloor\min(n^\rho,\eta u)\rfloor$ sufficiently large,
+\[
+                \log_2(s+q)=\Omega\!\left(\sqrt b\right).
+\]
+Consequently every polynomial-size circuit family for $H_n$ uses at least
+\[
+           \log_2 N-2\log_2\log_2 N-O(1)
+\]
+negations. They may occur anywhere in the circuit.
+\end{theorem}
+
+Karde\c{s} \cite[Theorem~3.2]{kardesnot} obtains a loss of $2\log\log N+(2+\epsilon)\log\log\log N$ for a family built by recursive majority. All logarithms below are to base two.
+
+% induced12
+\subsubsection{Reading a matching from a short address}\label{sec:inducedpacking}
+
+An induced matching in a $d$-partite table is a set of disjoint entries such that the only allowed entries on its vertices are its own members. Consider the task of reading $b$ entries. If we can arrange them in an induced matching then specifying the requested vertices also specifies which entries must be read. The following construction uses the distance method of Alon, Moitra and Sudakov \cite{amsinduced}.
+
+\begin{lemma}\label{inducedpacking}
+Fix $d=2$ or $3$. For $B$ sufficiently large and $1\le b\le B^{1-C/\log\log B}$, with $C$ a sufficiently large absolute constant, a table with $B$ vertices per part admits $\Omega(B^d/b)$ edge-disjoint induced matchings of size $b$. Inducedness is relative to their union. Each matching has an order and a unique address of $O(\log B)$ bits.
+
+A Boolean circuit of size $O(B\log^3 B)$ checks an address and, given $b$ request bits, marks the vertices of precisely the requested entries in each part. Thus a request of weight $r$ marks $dr$ vertices.
+\end{lemma}
+\begin{proof}
+Take $m=\lfloor\log_2 B\rfloor$ and $h=\lfloor 8m/\log_2 m\rfloor$. In each part use the $2^m$ points of an integer box. Divide $m$ bits as equally as possible between the $h$ coordinates, each taking all values represented by its bits. The longest side has length $L=2^{\lceil m/h\rceil}=h^{1/8+o(1)}$.
+
+Write $\mu$ for the mean squared distance between two independent uniform points. Keep tuples in which every pair has squared distance in $[\mu-W,\mu+W]$, where $W=\lceil4L^2\sqrt h\rceil$. For each pair the variance is at most $hL^4$, by independence of coordinates. Chebyshev's inequality leaves at least $1-\binom d2/16$ of the tuples.
+
+Fix a binary linear map $S$ on the $m$ bits with $\lceil h^{9/10}\rceil$ output bits such that $Sx\ne Sx'$ whenever $x,x'$ differ in at least one and at most $2W$ coordinates. Indeed there are at most
+\[
+             \sum_{j=1}^{2W}\binom hj L^j=2^{h^{3/4+o(1)}}
+\]
+possible nonzero bitwise differences (exclusive ORs) of this kind. A uniform random linear map kills each with probability $2^{-\lceil h^{9/10}\rceil}$.
+
+Write a tuple as $(x+\delta_1,\ldots,x+\delta_d)$ with $\delta_1=0$. Partition the kept tuples by the integer differences $\delta_i$, the numbers $\langle x,\delta_i\rangle$ and the bits $Sx$. Every class is a matching. For two distinct members with first points $x,x'$ and for $i\ne j$, the constancy of the inner products gives
+\[
+ \|(x+\delta_i)-(x'+\delta_j)\|^2
+   =\|\delta_i-\delta_j\|^2+\|x-x'\|^2>\mu+W.
+\]
+Indeed equal syndromes force more than $2W$ differing integer coordinates. A mixed tuple therefore fails a pair test, proving inducedness.
+
+There are at most $2^{(d-1)(m+h)}$ choices of differences, since an integer difference uses at most one extra bit per coordinate. Each inner product has absolute value at most $hL^2$. With the syndrome this gives at most $2^{(d-1)m+O(h)}$ classes. Within each class order by $x$ and group successive runs of $b$ members, dropping the final incomplete run. The discarded fraction is at most $b\,2^{-m+O(h)}=o(1)$ for the stated choice of $C$.
+
+Hardwire $S$ into the circuit. Use the class data and the run number as the address, with fixed lengths and unique encodings. For every vertex in part $i$, recover the candidate $x$ by subtracting $\delta_i$. Check the box constraints, pair tests, inner products and syndrome. These checks take $O(m^3)$ gates per vertex by ordinary binary arithmetic. In each part sort the qualifying vertices first, in order of $x$. A sorting network \cite{batcher12} uses $O(B\log^2 B)$ comparisons of $O(m)$-bit records. Check that the entire addressed run qualifies. Place the request bits on that run and zeros elsewhere, by decoding the run number. Reverse the switches using the saved comparison bits. This returns each request bit to its vertex.
+\end{proof}
+
+\subsubsection{Many independent tests in a single table}
+Let a Boolean circuit $V$ with $w$ input bits output $b$ bits. The support of its output is the set of positions where it outputs one. For $x\in\{0,1\}^b$ put
+\[
+ A_V(x)=\#\{y\in\{0,1\}^w: V(y)\le x\},\qquad
+ f_V(x)=\mathbf 1\{A_V(x)>0\}.
+\]
+Every nonzero monotone function with a small existential verifier can be obtained this way. Guess a word $z$ and a certificate of acceptance for it. Output $z$ if the certificate passes, and otherwise output the all-ones vector. The latter can only be used on a positive input.
+
+\begin{lemma}\label{inducedtransfer}
+For every fixed $0<\rho<1$ there is $c>0$ with the following property for all sufficiently large $n$. Suppose $1\le b\le n^\rho$ and the number of gates and inputs of $V$ together is at most $cn$. A restriction of the table for $H_n$ to $L$ disjoint lists of $b$ independent bits each satisfies
+\[
+       \#\{\text{perfect matchings}\}=\sum_{\ell=1}^{L}A_V(x_\ell),
+                \qquad L\ge c n^3/b .
+\]
+Only constants and distinct free entries are used. In particular the feasibility question is the OR of $L$ copies of $f_V$.
+\end{lemma}
+\begin{proof}
+We prove a counting formula allowing several locations per bit. A list has $\ell$ rows and $Q$ symbols. The circuit may check its guess $y$ and request at most one symbol per row. Let $S(y)$ be these row-symbol pairs. Give each pair $M$ interchangeable permissions, with disjoint endpoints for these $M$ alternatives. We obtain
+\[
+         \#\{\text{perfect matchings}\}=
+         \sum_{l=1}^{L}\ \sum_{y\ \mathrm{valid}}\ 
+               \prod_{(i,a)\in S(y)}\ \sum_{j=1}^M x_{l,i,a,j}.
+\]
+Take powers of two $Q,M$ and put $T=\max(Q,M)$. On $B$ local vertices per part suppose we have $P$ edge-disjoint induced matchings of length $\ell$, with unique addresses and a marking circuit of size $W\ge B$ as in Lemma~\ref{inducedpacking}. The construction fits if $TW$ and the verifier size (including its inputs) are at most a sufficiently small multiple of $n$.
+
+In each part use $u=\lfloor c_0 n/(TB)\rfloor$ blocks of $T$ layers, each of size $B$, for a small fixed $c_0$. A list specifies three blocks, one local matching, a group of $Q$ pairs of binary shifts and a run of $M$ first layers. Use consecutive encodings to partition the $T^2$ pairs and the $T$ layers. Thus
+\[
+                    L=u^3P(T^2/Q)(T/M).
+\]
+Row $i$ uses local edge $i$. Symbol $a$ specifies its shifts $(v,w)$ within the group. For each first layer $z$ in the run take layers $(z,z\oplus v,z\oplus w)$, using bitwise addition modulo two. These triples are disjoint for fixed row and symbol. Each triple determines its blocks, local edge, shifts and first layer, hence its unique bit.
+
+Guess the list and $y$, checking validity. Independently choose $z$ for each requested row, fixing unused choices canonically. Decode the three layers by prefix trees. In each layer use the local circuit for just the rows assigned there in that part. Decode each block index by another prefix tree and AND each block indicator with the local mask. This takes $O(TW+c_0n)$ gates besides one verifier, since $\ell\le B$.
+
+Apply the count-preserving conversion of Theorem~\ref{markedspan}. Add a tautological exact-one clause $(z,\neg z)$ for any unused guess and for each mark bit $z$. At the mark's designated occurrence replace its true triple by a cycle of six fresh vertices in parts $1,2,3,1,2,3$ successively. Each consecutive pair takes one endpoint in the missing part. Even pairs take the three old endpoints, odd pairs three fresh ports. A cover must use one parity throughout, so exactly the true marks leave their ports free.
+
+For each vertex use its port in the corresponding part for the variable triples. On the other ports put two cyclically shifted copies of the table, all listed entries always allowed. No other triples are allowed. Projecting to local vertices forces exactly the requested edges by inducedness, and each requested endpoint has just one released layer. Thus all three covers are unique when the requested bits are present, including the empty request. This proves the formula. All costs are linear in the stated budgets, so we can pad with forced triples.
+
+For the lemma take $Q=M=1$, $\ell=b$, $B=\lfloor n^\tau\rfloor$ with $\rho<\tau<1$. Lemma~\ref{inducedpacking} gives $P=\Omega(B^3/b)$ and $W=O(B\log^3 B)=o(n)$. Now the inner count is $A_V$ and $L=\Omega(n^3/b)$.
+\end{proof}
+
+\subsubsection{Spanning a target with binary Toeplitz columns}
+\begin{proof}[Proof of Theorem~\ref{transfernot}]
+The test asks whether selected columns of a binary Toeplitz matrix
+$M$ span a target $v$. By the proof of Theorem~\ref{target16}, there are fixed $M,v$
+on $Bt^2$ columns with monotone cost greater than $2^t$, for an
+absolute $B$ and every sufficiently large $t$. Use
+$t=\lfloor\sqrt{b/B}\rfloor$ and ignore spare positions. Guess a
+binary vector $y$. Output $y$ if $My=v$, all ones otherwise, padding
+both with zeros. This gives the test exactly, since hardness excludes
+constant tests.
+
+Why does the verifier fit even for $\rho$ close to one? The entries
+of $My$ are coefficients of a convolution of length $O(b)$, since
+$M_{ij}$ depends on $i-j$ and $M$ has $O(t\log t)$ rows. Split
+each polynomial into $h$ equal blocks, padding with zeros. Evaluate
+the two polynomials in the block variable at $2h-1$ distinct points
+of a fixed binary extension field. Multiply the resulting pairs
+recursively, interpolate and add overlapping blocks. Apart from
+the recursive calls this costs $O_h(b)$ bit operations. The cost
+is therefore $O_h(b^{\log_h(2h-1)})=o(n)$ for fixed $h$ large
+enough that $\rho\log_h(2h-1)<1$.
+
+Choose $\eta$ so that Lemma~\ref{inducedtransfer} gives $L\ge2^q$.
+Lemma~\ref{freeze12} now forces $s+q>2^t$. For polynomial size
+$b=O((\log N)^2)$, below the cap $n^\rho$, as claimed.
+\end{proof}
+
+\subsubsection{One symbol per row}
+The next exponent, weaker by a factor $\sqrt{\log b}$, already follows from the statement of Rao's theorem on polynomial images \cite[Theorem~9]{raospread}, with the construction studied in \cite{ckrsun}. For prime input length $m$ take $k=\lfloor\sqrt{m\log m}\rfloor$ and $d=\lfloor a\sqrt{m/\log m}\rfloor$ for a small constant $a>0$. Then $kd\le\eta m$ and $3d\log m\le k$ as required there, and $\min(d,m/k)=\Theta(\sqrt{m/\log m})$. Here we need a word with one symbol per row. We give the argument for this version, projecting from a larger field to allow more rows than symbols.
+
+\begin{lemma}\label{wordspread}
+For every sufficiently large $b$ there is a circuit $V$ with $O(b\log^2 b)$ gates and inputs, $b$ outputs, $f_V(0)=0$ and monotone circuit size of $f_V$ at least $\exp(\Omega(\sqrt{b/\log b}))$.
+\end{lemma}
+\begin{proof}
+Choose the largest power of two $Q$ with $Q^2\log Q\le b$. Put $k=Q\log Q$ and $D=Q/8$. Use $k$ rows of $Q$ bits, padding with zeros in the output of $V$. A string $y$ of $2D\log Q$ bits specifies the $D$ coefficients of a polynomial of degree less than $D$ over $\F_{Q^2}$. Evaluate it at $k$ distinct fixed arguments and project each value by a surjective $\F_Q$-linear map fixed separately at each position to $\F_Q$. Output the indicator of the graph of this word, one position in each row. Horner evaluation takes $O(kD)$ field operations. In a binary basis each costs $O(\log^2 Q)$ gates, using polynomial multiplication and reduction modulo a fixed irreducible polynomial. Decode each projected value by a prefix tree of $O(Q)$ gates.
+
+We give the comparison also for words with missing entries. For any distribution on words of length $\ell$ over $Q$ symbols with support size $A$ and uniform independent letters on any $D$ positions, ask for at least $r$ entries of some word. Assume a sampled word has $r$ or more available entries with probability at least half. Unavailable entries are fixed to zero. Condition on this event and keep the first $r$ available entries as $X$. For independent bits $Y$ of density $p$ on the available positions,
+\[
+   \Pr(J\subseteq X)\le 2Q^{-|J|}\quad(1\le|J|\le D),\qquad
+   \Pr(Y\text{ passes})\le A\binom{\ell}{r}p^r .
+\]
+If the second bound is at most $1/2$, use Theorem~\ref{comparison15} with
+\[
+ 2t\le D,\qquad \lambda\ge1,\qquad
+ \epsilon=2^{-12\lambda t},\qquad R=C'\lambda t/p,
+ \qquad \beta=2R/Q\le 2^{-4\lambda}.
+\]
+Here $C'$ is a sufficiently large absolute constant. For size below $2^{\lambda t}$ both errors tend to zero as $t$ grows, forcing the empty term and giving a contradiction.
+
+For our polynomial, interpolation gives independence up to $D$. Take $r=\ell=k$, $A\le Q^{2D}$ and $p=7/16$. The second bound is at most $2^{-3k/4}$. Taking $\lambda=1$ and $t=\lfloor c_1Q\rfloor$ with $c_1$ sufficiently small proves the lemma, since $Q=\Theta(\sqrt{b/\log b})$.
+\end{proof}
+
+\subsubsection{Short words for prescribed row requests}
+\begin{lemma}\label{shortword15}
+For even $\ell\to\infty$ and a power of two $Q\ge\ell^3$ there are words for which even requesting only $\ell/2$ entries has monotone cost $Q^{\Omega(\ell)}$ on \emph{any} set of at least $3\ell Q/4$ row-symbol pairs. In fact each symbol can be the sum of just four of $m=\lfloor\ell/16\rfloor$ guessed letters over $\F_Q$. The full-word test with all positions available has the same lower bound.
+\end{lemma}
+\begin{proof}
+This uses the familiar unique-neighbour argument for expander codes \cite[\S1.3.2 of the draft]{hlw:codes}, applied to the transpose of the parity checks. Choose the four indices independently for each symbol, uniformly without replacement within that symbol. For $1\le j\le c_2\ell$ the probability that some $j$ symbols use at most $2j$ indices is at most
+\[
+            \binom\ell j\binom m{2j}(2j/m)^{4j}
+               \le (C_2j/\ell)^j .
+\]
+The sum is less than one for small fixed $c_2$. In each such nonempty selection some index appears just once. Thus the corresponding linear forms are independent, by considering the nonzero terms in any proposed dependence.
+
+Use independent uniform guesses. The expected number of unavailable entries is at most $\ell/4$, so the required conditioning event has probability at least half. At $p=Q^{-1/4}$ the second bound above is at most $Q^{m-\ell/8}2^\ell=o(1)$. Take $t=\lfloor c_2\ell/2\rfloor$ and $\lambda=(\log Q)/16$. Then $2R/Q=O(\ell\log Q/Q^{3/4})\le Q^{-1/4}$, as required. Take $r=\ell$ for the last assertion.
+\end{proof}
+
+This gives a second route to the matching bound. The verifier in
+Lemma~\ref{wordspread} has $O(n^\rho\log^2 n)=o(n)$ gates and
+inputs, so Lemmas~\ref{inducedtransfer} and~\ref{freeze12} give
+$\log_2(s+q)=\Omega(\sqrt{b/\log b})$. For polynomial size this
+forces $b=O((\log N)^2\log\log N)$ and hence costs one more
+iterated logarithm than Theorem~\ref{transfernot}.
+
+% threshold12
+\subsubsection{A threshold for the length of the words}\label{sec:spreadlimit}
+
+The word argument loses an extra $\log\log\log N$. This loss is necessary if the positive inputs are spread on small sets and the second sample is independent across bits. No bound on the number or size of the positive inputs is needed.
+
+The relevant precedent is the weighted reduction of Alweiss, Lovett, Wu and Zhang \cite[Lemmas~2.6 and~2.8, Corollary~2.9]{alwz12}. Their estimate for a fixed-size sample of density $q$ carries a factor $(4/q)^k$ for sets of size at most $k$. Their corollary transfers this estimate to independent sampling. In the independent case, retaining the exact weights of the possible remainders gives $q^{-k}$. This constant in the base determines the leading term below.
+
+\begin{theorem}\label{spreadlimit}
+Fix $0<p,\epsilon<1$ and $c>0$. Let $t\to\infty$ and $R\ge ct$. Suppose a monotone test on $b$ bits accepts a random set $X$ almost surely, with
+\[
+            \Pr(A\subseteq X)\le R^{-|A|}\qquad(1\le |A|\le t).
+\]
+If $b\le(1-\epsilon)tR\log_{1/p} R$, the test accepts a set of independent bits of density $p$ with probability $1-\exp(-\Omega(t))$ or greater.
+
+Conversely, there are such tests on at most $(1+\epsilon)tR\log_{1/p}R$ bits accepting that sample with probability at most $\exp(-\Omega(t\log R))$.
+\end{theorem}
+
+\begin{proof}
+Write $k=\lfloor(1-\epsilon/2)t\log_{1/p}R\rfloor$. By the singleton bounds $\mathbb E|X|\le b/R$. Thus $\alpha=\Pr(|X|\le k)$ is bounded below by a positive constant. Condition $X$ on this event and call its support $\mathcal F$. Each of the original probability bounds now costs a factor at most $1/\alpha$.
+
+Choose a fixed $q<p$ sufficiently close to $p$ that $q^{-k}R^{-t}\le \exp(-\Omega(t\log R))$. Draw an independent sample $W$ of density $q$. Following Rao's choice of remainder \cite[Definition~3]{raocode12}, take $F\in\mathcal F$ with $F\subseteq W\cup X$ minimizing $|F\setminus W|$, using a fixed order to break ties. Then $D=F\setminus W$ lies in $X$. We claim
+\[
+                  \Pr(|D|>t)\le \alpha^{-1} q^{-k}R^{-t}.
+\]
+Indeed, put $T=W\cup D$. The first $A\in\mathcal F$ contained in $T$ must contain $D$, since otherwise $A$ has a smaller remainder. For each fixed $T$ and candidate $D\subseteq A$ we recover $W=T\setminus D$. Compared with the probability of drawing $T$, the probability of drawing $W$ is multiplied by $((1-q)/q)^{|D|}$. If $|D|>t$, the independent condition $D\subseteq X$ costs at most $\alpha^{-1}R^{-t}$ by taking any $t$ members. Summing the multipliers over $D\subseteq A$ gives exactly $q^{-|A|}\le q^{-k}$. Summing over $T$ proves the claim.
+
+Except on a set of $W$ of probability at most twice this bound, the conditional chance of $|D|\le t$ is at least $1/2$. For such a fixed $W$, condition further on $|D|\le t$. The resulting $D$ is $(\alpha R/2)$-spread, since $D\subseteq X$ and the combined conditioning costs at most $2/\alpha$. By the spread set lemma \cite[Lemma~3]{raospread}, an independent sample of density $(p-q)/(1-q)$ contains a member of this conditional support except with probability $\exp(-\Omega(R))$. Its union with $W$ has density $p$ and then contains some $F\in\mathcal F$.
+
+For the reverse bound first suppose $R$ is a prime power and take
+\[
+    k=\lceil(1+\epsilon/2)t\log_{1/p}R\rceil,\qquad
+    d=t+\left\lceil\log_R\binom kt\right\rceil+1=(1+o(1))t.
+\]
+The last estimate follows from $\binom kt\le(ek/t)^t$. A uniform $d$ by $k$ matrix over $\F_R$ has a dependent set of $t$ columns with probability at most $\binom kt R^{t-d}<1$, by summing over nonzero relations. Fix a matrix without such a set. Multiply it on the left by a uniform row vector of length $d$. Any $t$ entries of the resulting word are independent and uniform. Take its graph as $X$, using $b=kR$ bits. The test accepts precisely the sets containing some such graph. The spread bounds hold by independence, and the acceptance probability at density $p$ is at most $R^d p^k=\exp(-\Omega(t\log R))$. For arbitrary $R$ use the next prime $R'\ge R$ and the construction with $\epsilon/2$. The prime number theorem gives $R'/R\to1$, and $R'$-spreadness implies the required inequalities.
+\end{proof}
+
+With $R$ of order $t$ and a fixed probability of rejection, the necessary number of bits is therefore of order $t^2\log t$. Theorem~\ref{transfernot} escapes this bound. The rejecting sample there is cut out by a single linear functional, so the bits need only be independent in small groups.
+
+% clique12
+\section{Negation complexity of clique}\label{sec:clique12}
+
+Write $\mathrm{Clique}(n,k)$ for the question whether a graph on $n$ vertices contains $k$ pairwise adjacent vertices. There are $N=\binom n2$ input bits. We give two constructions. The first works even for $k$ tending to infinity arbitrarily slowly. The second gives a smaller loss for large $k$. Both exploit the two endpoints of an edge. Each endpoint chooses a separate index, so $t$ choices on either side allow $t^2$ independent inputs.
+
+\begin{theorem}\label{clique12}
+Suppose $\mathrm{Clique}(n,k)$ has circuits of polynomial size with $q$ negations. For each fixed $\epsilon>0$, if $k\to\infty$ and $R=n-k\ge1$, then
+\[
+           q\ \ge\ 2\log R-(4+\epsilon)\log\log n
+                         -O_\epsilon(1+(\log n)/k).
+\]
+In particular $q\ge(1-o(1))\log N$ whenever $R=n^{1-o(1)}$. For every fixed $\gamma>0$, if $R\ge n^\gamma$ and $k/(\log n\log\log n)\to\infty$, then
+\[
+                q\ \ge\ 2\log R-2\log\log n-\log\log\log n-O_\gamma(1).
+\]
+Constants may depend on the polynomial size bound.
+\end{theorem}
+
+For comparison, Karde\c{s} \cite[Theorem~1.2(ii),(iii)]{kardesnot} obtains $\log n-(4+\epsilon)\log\log n$ at the half-size threshold and $\Omega(\sqrt{\log n}\log\log n)$ at the smaller threshold studied there. It matters here whether one takes the logarithm of the vertex count or of the input length.
+
+\Needspace{8\baselineskip}
+\subsection{Two copies of each coloured clique choice}
+Give $m$ vertices $h$ colours. The coloured problem asks for a clique with one vertex of each colour.
+
+\begin{lemma}\label{crossclique12}
+Let $2h\le k$ and $2tm\le n-k+2h$, with $h\ge2$. There is a restriction of $\mathrm{Clique}(n,k)$ to the OR of $t^2$ independent copies of the coloured problem, preserving the sum of the numbers of solutions.
+\end{lemma}
+\begin{proof}
+Make $t$ copies of the vertex set on the left and $t$ on the right. On either side put all edges between different colours in the same copy and no others. Between left copy $a$ and right copy $b$ put the following table, with rows $u$ and columns $v$.
+\[
+ E_{ab}(u,v)=
+ \begin{cases}
+ [u=v],&\text{same colour},\\
+ x^{ab}_{uv},&\text{colour of }u\text{ precedes that of }v,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+Order the colours once and for all. Each variable occurs just once. A clique of size $2h$ needs $h$ vertices on either side. All left choices lie in one copy, all right choices in another. The diagonal blocks force agreement, and the upper triangle tests every required edge. Conversely a solution for $(a,b)$ forces the whole clique. Add $k-2h$ mutually adjacent vertices joined to the entire construction, and leave any remaining vertices isolated. Every $k$-clique uses all the added vertices.
+\end{proof}
+
+\begin{proof}[First bound in Theorem~\ref{clique12}]
+For fixed $\delta>0$ in the range $4\le h$ and $h^2<m^{1-\delta}/\log m$, the monotone size of the ordinary $h$-clique problem on $m$ vertices is at least $m^{\Omega_\delta(h)}$ by B\l asiok and Meierh\"ofer \cite[Theorem~3]{bmclique12}, taking both thresholds equal. Some colouring has the same lower bound, up to the constant in the exponent. Indeed a random colouring separates any given $h$ vertices with probability $h!/h^h\ge e^{-h}$. A union bound gives $O(e^h h\log m)$ colourings covering all $h$-sets. Taking the OR of their circuits would solve the ordinary problem. The logarithm of the overhead is $o(h\log m)$.
+
+Take $t=\lceil 2^{q/2}\rceil$. Whenever the lemma applies, Lemma~\ref{freeze12} gives
+\[
+                         \log(s+q+2)=\Omega_\delta(h\log m).
+\]
+Indeed otherwise we would force at least $2^q$ changes among $2^q$ possible words. Set
+\[
+ h=\min\{\lfloor k/2\rfloor,\lceil\log n\rceil\},\qquad
+ m=\left\lceil(\log n)^{2+\epsilon/2}2^{A(\log n)/h}\right\rceil .
+\]
+Choose $\delta>0$ so that $(2+\epsilon/2)(1-\delta)>2$. This ensures the required range. Then choose $A$ large enough to contradict the assumed polynomial size. Hence $2tm>R+2h$. Since $t\le 2\cdot 2^{q/2}$, taking logs gives the first bound.
+\end{proof}
+
+\subsection{Restrictions on the visible vertices}
+
+A word of length $\ell$ asks for $\ell$ particular edges. Counting edges alone suggests that a clique on $O(\sqrt\ell)$ vertices might suffice. In fact each edge needs a vertex of its own. We use \emph{restriction} strictly here. Each bit labels one edge. Other edges are fixed.
+
+\begin{proposition}\label{private12}
+Let $\mathcal W$ be a set of words of length $\ell\ge3$ over an alphabet of at least two symbols. Suppose every prescription at three distinct positions occurs in a word. On the table of position-symbol pairs ask if the present bits contain the graph of a word in $\mathcal W$. If this test is a restriction of $\mathrm{Clique}(n,k)$ then $k\ge\ell+1$. If no two words differ at just one position, then
+\[
+                            \binom n{k-\ell}\ \ge\ |\mathcal W|.
+\]
+\end{proposition}
+\begin{proof}
+Set precisely the bits of a word to one. Every witnessing clique uses all its labelled edges, since removing any one makes the answer negative. If both ends of the edge at position $i$ lie on other labelled edges of the word, those two edges have different positions $j,k'$. Choose a word agreeing at $j,k'$ and disagreeing at $i$. Its clique must still contain the two ends of the now absent edge. This is impossible. Each labelled edge therefore has a private endpoint. The edges form a disjoint union of stars, proving the first bound.
+
+Remove one private endpoint per position from a witnessing clique. The remaining set $Z$ has $k-\ell$ vertices and all its edges are constant ones. For each position list the symbols whose edge goes from $Z$ to a vertex outside $Z$ joined by constant ones to the rest of $Z$. The original word belongs to the product of the lists. Two listed edges from different positions cannot have the same outside vertex. That vertex has just one nonconstant edge into $Z$. Also their two outside vertices must be joined by a constant one. Indeed a word using both symbols exists. If their connecting edge were a variable, its position would have to be a third one, and we could choose its symbol differently.
+
+Thus every word in the product has a witnessing clique. It must belong to $\mathcal W$. With the distance assumption each nonempty product contains just one word, proving the count.
+\end{proof}
+
+\begin{proof}[Second bound in Theorem~\ref{clique12}]
+Take a power of two $Q$ between $A\log n$ and $2A\log n$, for a sufficiently large fixed $A$. In Lemma~\ref{wordspread} put $\ell=Q\log Q$, $D=Q/8$ and $b=\ell Q$. We may choose any distinct arguments and a separate surjective linear projection at each position. Interpolation gives exactly the same bound.
+
+Use $\lfloor R/4\rfloor$ possible centres and $\lfloor R/(4b)\rfloor$ blocks of $b$ leaves. Each block has one leaf for every position and symbol. Put all centres in one colour class. Give the leaves one colour per position, shared across blocks. Two leaves of different colours are adjacent precisely when they lie in the same block. The edge from a centre to a leaf carries an independent input bit. Thus a centre and block index a table, and a choice of one leaf per colour asks for the graph of a word in that table.
+
+To check the word, use extra colour classes with no edges within a class. Join choices of different classes exactly when they pass the pairwise tests below, retaining the centre and leaf edges just described. These tests depend on the chosen symbols and are shared by all tables.
+
+% coset12
+We check the word condition with $O_\gamma((\log\log n)^2)$ further classes. Let $u$ be the largest power of two at most $(\log R)/(16\log Q)$. For large $n$, $u$ divides $D$ and $\ell$, and $h=D/u$ divides $u$. In fact $u=\Theta_\gamma(\log n/\log\log n)$ and $h=O_\gamma(\log\log n)$.
+
+Choose an additive subgroup $U$ of $\F_{Q^2}$ of order $u$. Use $\ell/u$ distinct cosets as the evaluation points, taking every point of each coset. The polynomial
+\[
+                 g(X)=\prod_{v\in U}(X-v)
+\]
+is constant on each coset $a$, with value $\gamma_a$, since translation by an element of $U$ permutes the factors. Write
+\[
+ P(X)=\sum_{i=0}^{h-1}g(X)^i P_i(X),\qquad \deg P_i<u.
+\]
+This is a unique expansion. The monic polynomials $g(X)^i X^j$ for $0\le i<h$, $0\le j<u$ have degrees $0,\ldots,D-1$ in order. On $a$ we need only the shorter polynomial $H_a=\sum_{i<h}\gamma_a^i P_i$.
+
+Split the indices $0\le j<u$ into $h$ groups of $u/h$ each. One class per group chooses the coefficients of $X^j$ in all the $P_i$ for its indices $j$. One class per coset chooses the $u$ coefficients of $H_a$. Between a group and a coset require agreement with the displayed expansion at every coefficient in that group. Both endpoints together specify everything needed for this test. Between a coset class and a position $x\in a$ require the symbol at $x$ to be the prescribed projection of $H_a(x)$. All these tests are pairwise, and each polynomial gives a unique set of consistent choices.
+
+There are $h+\ell/u=O_\gamma((\log\log n)^2)$ extra classes, each with $Q^{2u}\le R^{1/8}$ choices. They use $o(R)$ vertices in total.
+
+This uses at most $R$ vertices in total and
+$d=\ell+1+O_\gamma((\log\log n)^2)$ classes. Every $d$-clique selects one centre, one block and an allowed word there. Conversely each such selection with all required bits present extends to a clique. Since $k\ge d$ eventually, add $k-d$ joined vertices and pad with isolated vertices. We obtain the OR of $\Omega(R^2/b)$ independent tests, each harder than the polynomial budget by choice of $A$. Their number is less than $2^q$, as in the first proof. This proves the bound.
+\end{proof}
+
+For the same evaluation points we may choose the projections so that the word set has size $Q^{2D}$ and minimum distance at least two. A nonzero polynomial has fewer than $D$ roots. At each remaining argument an independent uniform surjective projection kills its value with probability $1/(Q+1)$. Thus the probability that any nonzero polynomial gives weight at most one is at most $Q^{2D}\ell(Q+1)^{-(\ell-D)}<1$. Apply linearity to differences. Proposition~\ref{private12} now gives $k\ge\ell+\Omega(\log\log n)$ for any restriction to one such test, since $n^{k-\ell}\ge Q^{2D}$. For an OR set the other tables to zero.
+
+There is a sharper comparison when each chosen symbol must be determined by a single auxiliary vertex, as in the coset construction. Suppose each such vertex prescribes fixed symbols in a set of positions, and every word is covered by prescriptions consistent with it. Put $M=\lceil 2\log_Q n\rceil<D$. Under the uniform word distribution, any vertex prescribing at least $M$ positions agrees on them with probability at most $Q^{-M}$. The union over all vertices has probability at most $1/n$. Some word therefore needs at least $\ell/M=\Omega((\log\log n)^2)$ auxiliary vertices. This matches the order of the overhead in the coset construction. Proposition~\ref{private12} also allows several lists of possibilities to determine a symbol by intersection.
+
+Both constructions force changes of the word of NOT inputs on a chain of graphs without the required clique. The same holds for the three-dimensional matching bound in Theorem~\ref{transfernot}. The output stays constant throughout the part of the chain witnessing the lower bound.
+
+% robust12
+\section{Partial access to negative inputs}\label{sec:erased12}
+
+Suppose an observer may ask any question about the inputs outside a set $E$ for free. Even their complements are available. Inside $E$ the input bits are given only positively. Write $q_E$ for the number of NOT gates whose arguments can change between two assignments agreeing off $E$. This definition uses the functions computed at the gates. A wire from an input to a gate need not give such a dependence.
+
+\begin{theorem}\label{erased12}
+Consider polynomial-size circuits for perfect three-dimensional matching on parts of size $n$, or for $\mathrm{Clique}(n,k)$ with $n-k=\Omega(n)$ and $k/(\log n\log\log n)\to\infty$. Let $N$ be the input length. For any fixed $\xi>0$ we have
+\[
+ q_E\ge\log |E|-2\log\log N-\log\log\log N-O(1)
+\]
+for every set $E$ in the following ranges.
+\[
+ \begin{array}{ll}
+  \text{Triples}&|E|\ge n^2(\log n)^{1+\xi},\\
+  \text{Clique}&|E|\ge(\log n)^9.
+ \end{array}
+\]
+For triples write $H=|E|/n^2$. Whenever $H\to\infty$,
+\[
+               q_E\ge\log|E|-O\bigl(\log\log n+(\log n)/H\bigr).
+\]
+In particular $q_E\ge(1-o(1))\log |E|$. For bounded $H$ there are sets of this size for which $q_E=0$ suffices with free questions off $E$.
+
+For clique with $n-k=\Omega(n)$, even if $k$ grows arbitrarily slowly to infinity, every nonempty $E$ satisfies
+\[
+             q_E\ge\log |E|-O\bigl(\log\log n+(\log n)/k\bigr).
+\]
+\end{theorem}
+
+Even if an arbitrary $99$ percent of the inputs are supplied in both polarities, the word bound still applies. The parity test in Theorem~\ref{neg} removes the last iterated logarithm in these two ranges. For triples there is also a converse at a different scale. If $E$ lies in $a$ rows of the first part, list all pairs of injections from those rows into the other two parts. For each choice take the AND of its $a$ bits with the free test for completion on the unused vertices. The OR has at most $n^{2a}$ terms. Taking $a=\lceil H\rceil$ proves the last assertion. This argument is specific to triples. For clique even a single star can supply all the variable edges of the second construction in Theorem~\ref{clique12}, with just one centre.
+
+\subsection{Interchanging entries in the restricted table}
+
+\begin{proof}[Proof of the lower bounds]
+Put $\delta=|E|/N$. A list will have $\ell$ rows of $Q$ symbols, so $b=\ell Q$. Give each row-symbol pair $M$ interchangeable entries. We call the pair available if some entry lies in $E$. In each usable list we retain one such entry per available pair, setting the others to zero. First we describe two tests and how many unavailable pairs they tolerate. Then we pack the lists in the original input.
+
+\subsubsection{Recovering a polynomial word after erasures}
+For the first bound take a power of two $Q$ between $A\log N$ and $2A\log N$. Put $D=Q/8$ and $\ell=Q\log Q$. Use the words of Lemma~\ref{wordspread}, requiring only $r=\ell/2$ entries of a word to be present. The test remains hard on every set of at least $3b/4$ available pairs.
+
+This is the comparison in Lemma~\ref{wordspread}. The expected number missing is at most $\ell/4$, so the conditioning has probability at least half. At $p=1-(127/128)^2$ the false acceptance bound is
+\[
+          Q^{2D}\binom{\ell}{r}(1/64)^r\le2^{-7\ell/4}.
+\]
+Take $\lambda=1$, $t=\lfloor cQ\rfloor$ with $c$ small. The cost is $2^{\Omega(Q)}$.
+
+\subsubsection{Packing disjoint tests into a table of triples}
+Take $M$ the least power of two at least $128/\delta$ and $T=\max(M,Q)$. We use the counting construction of Lemma~\ref{inducedtransfer}, choosing $A$ large enough throughout to exceed the polynomial budget.
+
+For $H\ge(\log n)^{1+\xi}$ take $B=\lceil(\log n)^{1+\xi/2}\rceil$. Then $TB\log^3 B=o(n)$ and $\ell\le B^{1-C/\log\log B}$ for any fixed $C$ eventually. Lemma~\ref{inducedpacking} supplies $P=\Omega(B^3/\ell)$ matchings, giving $\Omega(N/(Mb))$ lists.
+
+For the second bound we need only handle $H\to\infty$ below $(\log n)^{11/10}$, by the first bound with $\xi=1/10$. Use the short words of Lemma~\ref{shortword15}, with
+\[
+     \ell=2\lfloor c_3 H\rfloor,\qquad
+     Q=2^{\lceil 4\log\log n + A(\log n)/\ell\rceil}.
+\]
+Now $Q\ge\ell^3$, $Q=n^{o(1)}$, and $T=M=O(n/H)$. Use just the diagonal matching on $B=\ell$ vertices per part. Its marking circuit has size $W=O(\ell)$, so small fixed $c_3$ suffices. Taking $P=1$ costs a factor $\ell^2$ in the list count. In both cases a verifier of size $n^{o(1)}$ guesses the letters or coefficients and exactly half the rows to request.
+
+Permute the three parts independently and uniformly. If $U$ counts how many of the $M$ alternatives of a given row-symbol pair land in $E$, then
+\[
+ \mathbb EU=M\delta,\qquad
+ \mathbb E[U(U-1)]\le M(M-1)\delta^2(1+O(1/n)).
+\]
+Indeed a second entry is uniform among those avoiding the first. Thus $\Pr(U=0)\le1/(M\delta)+O(1/n)$ by the variance bound. The expected number of unavailable pairs per list is at most $b/64$ in either case. Some permutation leaves at least half the lists usable.
+
+Keep the prescribed constants. Set every variable outside $E$ and every variable of a discarded list to zero. Keep just one available alternative per pair in the remaining lists. The free questions and all NOT gates independent of $E$ become constants. We may assume $q_E<\log N$ throughout, since otherwise the conclusion holds already. On the surviving bits we have an OR of independent tests each exceeding the polynomial budget. They need not be identical. Lemma~\ref{freeze12} bounds $2^{q_E}$ below by the number of usable lists. This is $\Omega(|E|/b)$ in the first case and $\Omega(|E|/(b\ell^2))$ in the second. Taking logarithms gives the claims.
+
+\subsubsection{Clique when many edges have a common endpoint}
+In the first range for clique use the polynomial words above. For the last assertion take Lemma~\ref{shortword15} with $\ell=2\lfloor\min(k/32,\log n)/2\rfloor$ and $Q$ as for the diagonal matching. To verify them use one class per guessed letter and one per row recording its four letters. Require agreement on shared letters. The latter class specifies the symbol by addition, just as a coset class does in the polynomial case. These $m+\ell$ classes use $O(\ell Q^4)=n^{o(1)}$ vertices. We may assume $|E|>b^5$ here since $\log b=O(\log\log n+(\log n)/k)$.
+
+In both cases put $R=n-k$. Call a vertex large if its degree is at least $C b$, with $C$ a sufficiently large fixed constant depending on the lower bound for $R/n$. Suppose first that at least half the edges have a large endpoint.
+
+Use the star construction in Theorem~\ref{clique12}. Reserve $\lfloor R/8\rfloor$ possible centres. Take a power of two $T$ with $R/(32b)\le T\le R/(16b)$. For each of the $b$ position-symbol pairs use $T$ real leaves indexed by $1,\ldots,T$. The edge to a centre carries the input bit. Use one colour per position, with a single additional dummy leaf in each colour. Join leaves in different colours without restriction. Use the symbol tests for the word, letting a dummy pass every symbol and centre test. To require exactly $r$ real leaves, add one class per position recording the number of real leaves before and after that position, between zero and $r$. Require consecutive counts to agree at their common boundary, start at zero and finish at $r$. The difference must equal the indicator of a real leaf. These pairwise tests use $O(\ell^2)$ vertices.
+
+Add one more class. Its vertices are the dyadic intervals in $[1,T]$ obtained by successive bisection, fewer than $2T$ altogether. A selected interval must contain the index of every real leaf. Each centre is adjacent only to intervals of one length $M$ to be specified. For a given centre, intervals of that length partition the leaves of each symbol. Different centres use different edges, so all the resulting lists are disjoint. There are $O(\ell)$ classes and fewer than $R$ vertices for large $n$. Pad to the required clique size as before.
+
+Permute the ambient vertices uniformly. For a vertex $v$ write $z_v=\deg_E(v)/(n-1)$. Discard centres assigned a vertex that is not large by giving them no interval neighbours. For a remaining centre let $M$ be the smallest power of two at least $128/z_v$. Then $M\le T$ by choice of $C$. Conditional on this centre, the $M$ leaves of one row-symbol pair in any one of its intervals sample without replacement. The probability of seeing no edge of $E$ is at most $(1-z_v)^M\le e^{-128}$. Thus the expected number of usable lists here is at least $T/(2M)\ge Tz_v/512$. The sum of the degrees at large vertices is at least $|E|/2$. Summing over the possible centres shows that some permutation supplies $\Omega(T|E|/n)=\Omega(|E|/b)$ usable lists.
+
+\subsubsection{Clique when the degrees are small}
+Otherwise retain only the edges joining two vertices of degree below $Cb$. By taking two disjoint random groups of $\lfloor R/8\rfloor$ vertices each we obtain a bipartite graph with $\Omega(|E|)$ edges and maximum degree below $Cb$. Greedily partition its edges into $O(b^2)$ induced matchings. Indeed two edges conflict if an endpoint of one is adjacent to an endpoint of the other, giving at most $2(Cb)^2$ conflicts per edge. Discard matchings of size below $128b^2$. This loses only $O(b^4)=o(|E|)$ edges in either range.
+
+Give each vertex an independent uniform label in $G=\mathbb Z/\ell\mathbb Z\times\mathbb Z/Q\mathbb Z$. In a matching of size $m'$ the count for each ordered pair of labels has mean $\mu=m'/b^2$ and variance at most $\mu$. For each shift $g\in G$ make $\lfloor\mu/2\rfloor$ lists. For each $x\in G$ distribute distinct edges with labels $(x,x+g)$ to these lists, one per list until they run out. The probability of running out is at most $4/\mu\le1/32$. Thus some labelling makes at least half of all lists usable, by averaging the number of missing pairs. Each list has at most one edge per label on either side, and there are $\Omega(|E|/b)$ usable lists. We may cap their number at $\lfloor R/8\rfloor$ without changing this order, since the retained graph has $O(nb)$ edges.
+
+Use one class for the list and one for its shift, requiring agreement. On each side use $\ell$ classes, one per first coordinate of a label, with a dummy in each class. A list vertex is adjacent only to its own real endpoints and to the dummies in these classes. Between the two sides put a variable edge for each listed entry, with all other edges constantly present. The only variable edges between the endpoints of a single list are its own, by inducedness.
+
+Use one additional class per row $i$ recording the shift, symbol $a$ and request flag. Require agreement with the shift class. For a requested row the two classes with first coordinates specified by $x=(i,a)$ and $x+g$ must supply real vertices of those exact labels. These conditions are pairwise. If a required entry is missing, neither corresponding endpoint is available to the list. Distinct requested rows use distinct classes on both sides. For an unrequested row require dummies in both corresponding classes. Check every recorded symbol against the verifying class, and increase the running count by exactly the request flag. Require the final count to be $r$. An accepted word therefore gives a clique by using dummies elsewhere, and a clique gives all its requested entries. The auxiliary classes other than the list use $o(R)$ vertices and there are $O(\ell)$ classes in total. Pad as before.
+
+Both constructions use at most $6\ell+O(1)$ classes for short words, below $k$. In either case we have $\Omega(|E|/b)$ independent tests using only edges of $E$. Fix all other entries, including the variables in discarded lists. Counting changes on rejected inputs gives $q_E\ge\log|E|-\log b-O(1)$, as required.
+\end{proof}
+
+A useful comparison is the word listing all $\binom h2$ ordered pairs of an ordered $h$-clique on $m$ vertices, one symbol $(a,b)$ at each $i<j$. Even deleting $m^2/4$ row-symbol pairs in total leaves cost $m^{\Omega(h)}$ for $4\le h$ and $h^2<m^{1/2}/\log m$. Indeed set the diagonals to zero and substitute the edge bits under a random permutation. Any acceptance gives a clique. A fixed ordered clique loses a required entry with probability at most $m^2/(4m(m-1))\le1/2$, so $O(h\log m)$ projections cover them all. Apply the clique bound of \S\ref{sec:clique12}. The four-summand words need only linearly many rows for the same order of exponent.
+
+\subsection{Frequency of dependence on an input}
+For an input bit $i$ let $d_i$ be the number of NOT gates whose inputs can change when just bit $i$ changes. Different gates may require different assignments of the other bits.
+
+\begin{corollary}\label{union12}
+Consider either problem of Theorem~\ref{erased12} and ordinary polynomial-size circuits, with no free auxiliary inputs. Suppose they use $q\le(1+o(1))\log N$ negations. For every fixed $0<\epsilon<1/2$, all but at most $N^{1-\eta}$ inputs satisfy
+\[
+                         d_i\ \ge\ (1/2-\epsilon)q
+\]
+for some $\eta>0$ depending on $\epsilon$. In particular $\sum_i d_i\ge(1/2-o(1))N\log N$.
+\end{corollary}
+\begin{proof}
+Retain a uniformly random set of $t$ negations. Let $E$ consist of the bits influencing only retained gates. Then $q_E\le t$ and the exact identity
+\[
+        \mathbb E |E|=\sum_i\frac{\binom{t}{d_i}}{\binom{q}{d_i}}
+          =\sum_i\frac{\binom{q-d_i}{q-t}}{\binom{q}{q-t}}
+\]
+counts each bit either by inclusion or avoidance.
+
+Here $q=(1+o(1))\log N$. Omit $q-t=\lfloor\lambda q\rfloor$ gates with $0<\lambda<\min(\epsilon/2,1/6)$. Theorem~\ref{erased12} gives $|E|\le N^{1-\lambda+o(1)}$ whenever $|E|\ge N/\sqrt n$, and the bound is automatic otherwise since $N\le n^3$. Each bit below the stated degree escapes each successive omission with conditional probability at least $1/2+\epsilon/2$. Their number is thus at most
+\[
+      N^{1-\lambda+o(1)}(1/2+\epsilon/2)^{t-q}
+        =N^{1-\lambda\log(1+\epsilon)+o(1)}.
+\]
+Let $\epsilon$ tend to zero for the sum.
+\end{proof}
+
+At arbitrary polynomial size the same binomial sum is at most $O(n^2)$ for triples at $t=\lfloor\log n\rfloor$ and $(\log n)^9$ for clique at $t=\lfloor\log\log n\rfloor$, in the original ranges. Indeed for triples an unbounded $|E|/n^2$ would force $q_E\ge(2-o(1))\log n$ on a subsequence. For clique apply the first bound directly.
+
+If a fixed positive fraction of bits influence at most $d$ negations each, for fixed $d\ge1$, each of their summands is at least $(t/(2q))^d$ for large $n$. Hence $q=\Omega(n^{1/d}\log n)$ for triples and $q\ge N^{1/d-o(1)}$ for clique.
+
+\subsection{Restrictions to monotone inputs}
+For triples we can obtain a size estimate even beyond polynomial budgets. The following argument never encodes a word.
+
+\begin{proposition}\label{dense12}
+Let $u$ of the $n^3$ triples be supplied only positively, with no internal negation depending on them. If $s$ binary gates decide perfect three-dimensional matching, then
+\[
+                      \log(s+2)=\Omega\bigl((u/n^2)^{2/3}\bigr).
+\]
+For a fixed positive fraction we recover the exponent $n^{2/3}$ of Theorem~\ref{triplespread}.
+\end{proposition}
+\begin{proof}
+Write $\phi=u/n^2$. We may assume $\phi$ is large. We first find three vertex sets of the same size $m$ on which the positive entries support at least $(c\phi^2)^m$ perfect matchings. The issue is that a few vertices might account for most of the entries.
+
+Order each part by decreasing degree among the $u$ entries and group the ranks into intervals $[a,2a)$ for powers of two $a$. Consider a box formed by three intervals. Reorder the parts to write their lower endpoints as $a\le b\le z$ and let $U$ be the number of entries in the box. We claim that some box satisfies
+\[
+                         \frac{U^3 a}{bz u^2}\ge\kappa\phi^2
+\]
+for an absolute $\kappa>0$. Otherwise every box satisfies
+\[
+ U\le\min\{abz,\ \kappa^{1/3}(\phi u)^{2/3}(bz/a)^{1/3}\}.
+\]
+For fixed $b,z$ sum the first bound up to $a_0=\kappa^{1/4}\sqrt{\phi u/(bz)}$ and the second above it. The two geometric sums total $O(\kappa^{1/4}\sqrt{\phi u bz})$. Summing over dyadic $b,z$ and the six orders gives $O(\kappa^{1/4} n\sqrt{\phi u})=O(\kappa^{1/4}u)$, a contradiction for small $\kappa$.
+
+In this box every degree is at most $u/a$. Take $m=\lfloor Ua/(6u)\rfloor$. Since $U\le abz$, we have $(Ua/u)^2\ge\kappa\phi^2$. At each of $m$ steps at least $U/2$ choices avoid the vertices used so far. Averaging the resulting matchings over their three vertex sets gives some support with at least
+\[
+ \frac{(U/2)^m}{m!\binom am\binom bm\binom{z}m}
+ \ \ge\ \left(\frac{U m^2}{2e^2abz}\right)^m
+ \ \ge\ (c\phi^2)^m
+\]
+perfect matchings, as claimed.
+
+Let $X$ be uniform on these matchings and put $R=c\phi^2/2$. Choose a largest $D$ with $\Pr(D\subseteq X)\ge R^{-|D|}$. The count gives $|D|<m$. Given this event, $X\setminus D$ is $R$-spread by maximality. Its vertex sets have size $v=m-|D|\ge\sqrt R$, since each remaining vertex lies in just one chosen triple and there are at most $v^2$ possible triples through it.
+
+Fix the vertices outside those three remaining sets by disjoint forced triples. On the remaining vertices keep the supplied positive entries free and forbid the rest. The restricted circuit is monotone. In the proof of Theorem~\ref{triplespread} use this conditional matching as positive sample. Take $t$ a power of two of order $R^{1/3}$ small enough that $C_3t^3/R\le1/16$. Intersect each cover sample with the available entries, preserving every term on them. We get $\log(s+2)=\Omega(R^{1/3})=\Omega(\phi^{2/3})$.
+\end{proof}
+
+% alg12
+\section{Compatibility of two matchings}\label{sec:pair12}
+
+Fix bipartite projections on $I\times J$ and $I\times K$, with $n$ vertices in each part. A row $i$ has a permission bit for each pair of neighbours $(j,k')$. We seek two perfect matchings using only permitted pairs. The graphs are inputs for algorithms and fixed for circuit bounds. Before reading permissions reject a projection without a perfect matching and keep only \emph{live} edges, those in some perfect matching of their own projection. Call a row \emph{exceptional} if either projection gives it more than two live neighbours.
+
+\begin{theorem}\label{pairbounds12}
+With $k\ge1$ exceptional rows, feasibility reduces in polynomial time to
+choosing a clique with one vertex of each of $k$ colours. The converse
+reduction preserves the number of solutions and uses at most $k$
+exceptional rows, all in one projection.
+
+Let $S(n,k)$ be the largest minimum monotone span program size over
+projections with at most $k$ exceptional rows, in any fixed field. Then
+\[
+             \log S(n,k)=\Theta\bigl(\log^2 n+k\log(1+n/k)\bigr).
+\]
+The constants are uniform in the field. The same estimate holds for
+monotone formula size. The term containing $k$ is zero for $k=0$.
+
+With at most $k$ exceptional rows, decision takes deterministic time $2^{O(k\log(1+n/k))}n^{O(1)}$.
+For $k=\lceil n^\beta\rceil$ with fixed rational $0<\beta\le1$,
+sparse 3-SAT on $m$ variables reduces with $k\log(1+n/k)=\Theta(m)$.
+\end{theorem}
+
+In particular the projections can make linear tests expensive even when
+feasibility has polynomial-size monotone circuits. We begin with the
+reason that pair tests suffice.
+
+\subsection{Combining restrictions on the same set of coordinates}
+For a nonempty finite coordinate set $E$ let $B\subseteq\{0,1\}^E$.
+A group of observations prescribes values at any number of individual
+coordinates. A point realizes the group if it meets every prescription.
+
+\begin{lemma}\label{pairmajority12}
+The following conditions are equivalent.
+\begin{enumerate}
+\item For every nonempty finite list of groups, if each pair of groups
+      has a common realization in $B$, then all have a common realization.
+      We allow a group to be paired with itself.
+\item $B$ is closed under coordinatewise majority of three points.
+\item $B$ is defined by prohibitions on at most two coordinates at a time.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first implication take the majority of three points of $B$.
+On any two coordinates it agrees with one of them, since two subsets of
+size two in a three-element set intersect. Prescribe its coordinates
+one at a time and apply the first condition.
+
+Conversely, under majority closure induct on the length of the list.
+For at least three groups, omit each of the first three in turn and take
+a witness for each shorter list. Their majority satisfies every group.
+Taking one group per coordinate now shows that forbidding just the
+coordinate pairs missing from $B$ defines $B$. Such prohibitions are
+preserved by majority by the same intersection argument.
+\end{proof}
+
+The equivalence of the last two conditions is the Boolean characterization
+of relations definable by 2-CNF \cite[p.~3]{gopalan12}. For the edge
+indicators of the perfect matchings of a bipartite graph it has a particularly
+simple meaning. Three live neighbours at one row give three matchings whose
+majority leaves that row empty. With at most two, requiring one edge at each
+row and forbidding collisions in columns are binary conditions. Equal part
+sizes give surjectivity for free.
+
+\subsection{One vertex per exceptional choice}
+At each ordinary row use a bit per projection for the choice of neighbour, forcing single choices. Permissions and column collisions are binary constraints, giving a 2-CNF $B$. An exceptional choice $(i,j,k')$ prescribes literals excluding $j,k'$ at ordinary rows. Give each permitted choice of colour $i$ a vertex if its prescriptions extend to $B$. Join choices of different colours if they avoid collisions and extend together. By Lemma~\ref{pairmajority12} a clique meeting all colours extends to a matching. The converse is immediate. With no exceptions just test $B$.
+
+One transitive closure of the implication graph suffices. Reject mutual reachability of a literal and its complement \cite[Theorem~1]{apt}. Each set of prescriptions extends exactly when its closure contains no opposite literals. Indeed impose this closure on any satisfying assignment. Whenever a clause literal becomes false the other was forced true. This is the test in \texttt{checks/pair12.py}, which starts with the projections of the given triples.
+
+Reachability by repeated squaring is monotone in denials. Dualizing gives polynomial monotone circuits in permissions for every test, and unfolding $O(\log n)$ rounds of polynomial branching gives size $n^{O(\log n)}$ for formulas.
+
+\subsection{Reduction from clique}\label{pairconstruct12}
+We describe how an exceptional row can report its choices to any number of binary constraints, without multiplying solutions.
+
+\emph{Bits.} An even cycle in either projection reads one bit at all its rows. To allow even a single occurrence, alternate occurrence rows with rows having private opposite neighbours. Bits in opposite projections can be tested together on a shared occurrence row. For two bits in the same projection give their occurrence rows a four-cycle in the other. At the first row copy the first bit to this cycle, and at the second check the desired pair. Each allowed pair extends uniquely and a single permission controls each entry of the relation. Unary tests use private opposite neighbours.
+
+\emph{Choices.} In one projection let a selecting row take a leaf of a tree of columns. Use a tree of degree at most three and size linear in the number of leaves, padding to three leaves by forbidding extras. Each edge gives an ordinary row choosing one endpoint. Rooting at the chosen leaf forces each edge to take its child, successively from the root outwards. Thus a leaf edge takes its inner endpoint exactly when selected. Report this event by a bit in the other projection. Give all unused sides of rows private neighbours. The selecting row may also select a leaf in a second tree in the other projection.
+
+One tree per colour now realizes coloured clique. Forbid simultaneous selection at each conflicting pair, or use the edge bit as permission for $(1,1)$. Each solution extends uniquely. For $v$ candidates in nonempty colours and $p$ pair tests this uses $O(v+p)$ rows. Only selectors can be exceptional, all in the first projection. Column degrees are at most three there and two in the second.
+
+\emph{Shared coordinates.} In particular an exact table problem costs only linear size in its listed tuples, entries and alphabet sizes. For every shared coordinate introduce the ordered threshold bits $[z\ge j]$ of its value, with adjacent implications and the two constant end bits. A selected tuple assigning $a$ forces just $[z\ge a]$ and $\neg[z\ge a+1]$. These determine every threshold uniquely. Omit unused coordinates. This enforces arbitrary numbers of agreements without listing conflicting pairs.
+
+Already one exceptional row destroys every fixed bound on the size of
+a test for joint realization. In a tree with $d$ leaves prescribe that each
+leaf edge take its leaf. Every proper sublist extends, by rooting at an
+omitted leaf. The whole list leaves no choice for the selecting row.
+
+Ordinary $k$-clique reduces to the coloured version by making $k$ copies of
+the vertex set and testing adjacency across copies. Conversely deleting
+within-colour edges suffices. Thus the parameterized decision problem is
+$\mathrm W[1]$-complete \cite[Lemma~1]{multicolour12}. The implication in \cite[Theorem~5.5]{chen12} from time $f(k)n^{o(k)}$ to subexponential satisfiability no longer gives a time barrier.
+
+\subsection{Counting column sets used by exceptional rows}
+For an upper bound, record only the two sets of columns used by the
+exceptional rows. There are $\binom nk^2$ possibilities. Given the sets,
+the two problems separate. On the $k$ rows and these columns use the
+$2^{O(k)}$ monotone formula for perfect three-dimensional matching from
+Theorem~\ref{markedspan}. On the ordinary rows forbid the recorded columns
+and use the 2-CNF test. Disjoin over the sets. This proves the formula
+upper bound, hence also the span bound. For decision, the first test
+can store pairs of occupied subsets as it processes rows, at most $4^k$
+states. The second takes polynomial time.
+
+For the first lower bound take a layered directed graph with source
+$s$ and sink $t$. Impose $x_s=1$, $x_t=0$, and $x_u\le x_v$ for each
+present arc $uv$. These conditions are feasible exactly when $t$ is
+unreachable from $s$, by taking the indicator of the reachable set.
+Use the binary tests of \S\ref{pairconstruct12} with the permission for
+$(1,0)$ equal to the bit saying the arc is absent. There are no exceptional
+rows. This computes the monotone dual $f^*(x)=1-f(1-x)$ of directed
+reachability.
+
+Monotone span size is invariant under this duality. Quotient out the fixed
+vectors of a program with target $t$ and labelled vectors $a_j$. Rejection
+at $1-x$ is equivalent to the existence of a functional $\ell$ satisfying
+\[
+                 \ell(t)=1,\qquad \ell(a_j)=b_j,
+       \qquad b_j=0\quad\text{if }x_{\mathrm{label}(j)}=0.
+\]
+Read this system by columns. The coordinates of $\ell$ give fixed vectors,
+and each $b_j$ contributes one labelled vector. Applying the argument twice
+gives equality. For $m$ layers of width $m+1$, Pitassi and Robere
+\cite[Theorem~7.1]{prspan} give a lower bound $m^{\Omega(\log m)}$
+over every field. We use $O(m^3)$ rows, and can pad to $n$ with disjoint
+forced triples. This gives the $\log^2 n$ term.
+
+For the second term use the exact tables of Lemma~\ref{tablelift} with $q$ different from the characteristic. By shared coordinates these need at most $Dmb^w$ rows and $m$ selectors, one permission per tuple. Put $m=\lfloor\eta k\rfloor$ and $b=\lfloor(n/(Dm))^{1/w}\rfloor$. For small fixed $\eta$ and large $k$ this absorbs the loss $2^M$ as in Theorem~\ref{markedspan} and gives $\log b=\Omega(\log(1+n/k))$. Pad with forced triples. Bounded $k$ is covered by the first term, and both bounds hold for formulas by the span simulation.
+
+Finally the blocks in Proposition~\ref{ethpower} are themselves exact tables sharing occurrence coordinates. The same $O(m2^{3b})$ size bound, number of selectors and padding therefore work for every $\beta<1$. For $\beta=1$ allow all rows exceptional. This proves Theorem~\ref{pairbounds12}.
+
+\subsection{Repeating two fixed graphs}\label{pairfixed12}
+
+There is a sharper distinction when the projections are made of small
+pieces. Fix two finite balanced bipartite graphs $G,H$. Take the first
+projection to be disjoint copies of $G$ and the second disjoint copies
+of $H$. Identify their rows by an arbitrary bijection. We allow all
+permissions on the resulting pairs. In a size bound the identification
+is fixed before reading the permissions, and we take the worst such
+identification. Side lengths are common multiples of the two part sizes.
+
+\begin{theorem}\label{pairtemplate12}
+If either graph has at most one perfect matching, counting takes polynomial
+time and decision has polynomial-size monotone formulas. Otherwise delete
+the edges which are not live.
+\begin{enumerate}
+\item If neither graph has a row of degree at least three, every component
+is a single edge or an even cycle. Decision has polynomial-size monotone
+circuits. If all cycles have length four, counting takes polynomial time
+and decision has polynomial-size monotone formulas.
+\item In the same degree range, if either graph has a longer cycle, counting
+is $\#\mathrm P$-complete under polynomial-time Turing reductions. The
+worst monotone formula and span program sizes are $n^{\Theta(\log n)}$.
+\item If either graph has a row of degree at least three, decision is
+$\mathrm{NP}$-complete and counting is $\#\mathrm P$-complete. The two
+worst sizes are $2^{\Theta(n)}$.
+\end{enumerate}
+All span bounds hold over every field.
+\end{theorem}
+\begin{proof}
+A unique perfect matching fixes all its values, leaving independent problems
+of bounded size in the other projection. If all row degrees are at most two,
+a degree-one vertex forces its edge, hence its entire component consists
+of that edge. In what remains, every degree is at least two. Counting edges
+from the two sides shows that all degrees are two.
+
+There is now one bit per cycle. Each row gives a condition on at most two
+bits. With four-cycles only, each bit occurs at most twice. The graph of
+binary conditions has maximum degree two, with parallel edges allowed.
+Sum the counts on a path by keeping its two possible endpoint values, and
+on a cycle by fixing the first value. For decision, splitting a path at
+the middle bit gives a monotone formula with at most four recursive calls
+on paths of half the length up to rounding. This is polynomial.
+
+A partial identification suffices for lower bounds. Complete the totals to a common multiple by adding copies with one fixed matching each, then pair unused rows arbitrarily. Any separate restriction on one row is enforced by prohibiting all pairs outside it. Padding thus has linear cost and unique extension.
+
+In $H$ two perfect matchings differ on an alternating cycle. Retain one matching and the result of switching only that cycle. Their union has exactly these two matchings, so two rows transmit a Boolean predicate of a neighbour choice to any other row of $G$, as in \S\ref{pairconstruct12}.
+
+If $G$ has a cycle of length at least six, its two orientations provide
+three rows reading a common bit. Connect copies in a tree by equality
+tests through $H$. Each additional copy consumes one free row and supplies
+two, giving as many occurrences as desired at linear cost. Fix all other
+components in each copy. We can now impose any 2-CNF, with unique
+extensions of all satisfying assignments. This proves the counting
+claim by Valiant's theorem \cite[Theorem~1, problem~7]{valiant12}.
+Using the implication tests for directed nonreachability proves the size
+lower bounds in the second case. The upper bounds are those for no
+exceptional rows in Theorem~\ref{pairbounds12}.
+
+Suppose instead that $G$ has a third live choice at row $i$. Number columns by a perfect matching, giving loops at every row. Retain the loops and two other arrows $i\to j,i\to k$. Both destinations have paths back to $i$ by liveness. Elsewhere keep just one nonloop decreasing distance to $i$ wherever possible. Every nontrivial cycle goes through $i$, so exactly three permutations remain, the identity and the two cycles.
+
+These give exact-one on three distinct rows. If neither return passes through the other destination, test the loop at $i$ and nonloops at $j,k$. If the path from $j$ goes through $k$, test the nonloop at $j$, the loop at $k$ and $i\to k$, respectively singling out the first cycle, identity and second cycle. Interchange $j,k$ if needed.
+
+We can also copy a bit three times. Retain a cycle of length at least three and the identity, or if both are transpositions retain those two. In each case restricting row $i$ removes the remaining permutation, and the survivors differ on at least three rows.
+
+Use these copies for variables and exact-one clauses, transmitting the
+literals through copies of $H$. Reversing a bit or fixing a clause entry
+to zero is a row restriction. This implements the exact-one encoding
+of Boolean circuits from the proof of Theorem~\ref{markedspan}, still
+with unique extensions. It gives both completeness assertions. To
+see the span lower bound directly, take the tables of
+Lemma~\ref{tablelift} with a sufficiently large constant alphabet, choosing
+$q$ different from the field characteristic. Encode their verifier as in
+Theorem~\ref{markedspan}, restricting the guessed permission bits individually. A guessed
+bit can be ruled out at a spare row of a variable copy by setting
+permissions there to the corresponding input bit. The total number
+of rows is $O(m)$, giving the exponential lower bound. The general
+matching upper bound applies.
+\end{proof}
+
+For example, take $H$ to be a four-cycle and $G$ to have the three
+loops and the four other arrows $1\leftrightarrow 2$,
+$1\leftrightarrow 3$ in the numbering above. A single copy of $G$
+has just three matchings. Its two nonidentity matchings already make
+a bit readable at all three rows. Thus blocks on just two and three
+rows suffice for the exponential case. Replacing $G$ by a six-cycle
+gives the intermediate case, and by a four-cycle and a forced edge
+gives the polynomial counting case.
+
+% rows12
+\subsection{Rows with three eligible entries}\label{sec:rowneg12}
+
+In the polynomial cases of Theorem~\ref{pairtemplate12}, and even in the case of hard counting with binary choices, decision has polynomial-size circuits without negations. We now count the negations needed in the remaining case. For convenience set
+\[
+              D(x)=\log x-2\log\log x
+\]
+for large $x$. A lower bound for a class of projections means that there is a choice of projections giving that bound. We fix the polynomial size budget before choosing the projections. They are fixed before the permissions are supplied.
+
+\begin{theorem}\label{rowneg12}
+In the last case of Theorem~\ref{pairtemplate12}, there are alignments of the fixed pieces for which polynomial-size circuits require at least $D(n)-O(1)$ negations. The number of permission bits is $\Theta(n)$.
+
+For arbitrary projections with at most $k$ exceptional rows the number of permissions is at most $k n^2+4n$. For some absolute $C$ and every $(\log n)^C\le k\le n$, there are projections requiring at least
+\[
+                              D(kn^2)-O(1)
+\]
+negations at polynomial size. Even if $k$ grows arbitrarily slowly to infinity, the lower bound is at least
+\[
+                        2\log n-O\bigl(\log\log n+(\log n)/k\bigr).
+\]
+In particular for every $k\to\infty$ the leading term is $\log(kn^2)$. For bounded $k$ enumeration and the binary tests give monotone circuits of polynomial size.
+\end{theorem}
+
+\begin{proof}
+Use the verifier in Theorem~\ref{transfernot} with
+$t=\lceil A\log n\rceil$ and $b=Bt^2$, choosing $A$ to beat
+the polynomial budget. For the fixed pieces, guess one of $L$
+lists and a coefficient vector. AND the chosen list indicator
+with each verifier output, for every list. Including the check
+on the list index this costs $O(Lb)+(\log n)^{O(1)}$ gates.
+Implement the circuit as in Theorem~\ref{pairtemplate12}, allowing
+each request only under its own permission. Thus
+$L=\lfloor c n/b\rfloor$ independent tests fit for a small constant
+$c$. Apply Lemma~\ref{freeze12}.
+
+For the second assertion use the selector in Theorem~\ref{internalnot} on the two column parts of $m\ge2$ rows. At row $i$ a pair of leaves labelled $a,b'$ at columns $j,l$ carries permission $x^{ab'}_{ijl}$. This gives the sum of the counts of $t^2$ independent tables on side $m$. On side $(2t+1)m$ only the original $m$ rows can be exceptional. A new row sees two endpoints of a star edge in one projection and two consecutive columns of a cycle in the other.
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=0.68cm, every node/.style={font=\small}]
+\foreach \i in {0,1,2}{
+ \pgfmathtruncatemacro{\jj}{\i+1}
+ \node at (3.4*\i,1.12) {column $\jj$};
+ \coordinate (u\i) at (3.4*\i,0.38);
+ \fill (u\i) circle (1.7pt);
+ \foreach \x in {-1,0,1}{
+   \draw[black!58] (u\i)--(3.4*\i+\x,-1);
+   \fill (3.4*\i+\x,-1) circle (1.5pt);
+ }
+ \draw[very thick,teal!70!black] (u\i)--(3.4*\i,-1);
+ \fill[white] (3.4*\i,-1) circle (3pt);
+ \draw[teal!70!black,thick] (3.4*\i,-1) circle (3pt);
+}
+\draw[teal!70!black,densely dashed] (0,-1.24)--(0,-1.65)--(6.8,-1.65)--(6.8,-1.24) (3.4,-1.24)--(3.4,-1.65);
+\node[below] at (3.4,-1.7) {The same leaf is free at every column.};
+\end{tikzpicture}
+\end{center}
+In the picture the middle edge row of each star takes its centre. One cycle in the other projection enforces the agreement indicated by the dashed line.
+
+Take $m=\lfloor k/4\rfloor$ and $t=\lfloor(n/m-1)/2\rfloor$, padding with forced rows. In each of the $t^2$ tables use Lemma~\ref{inducedtransfer} with the same test and $b$ as above. A sufficiently large absolute $C$ ensures that $b$ and the verifier fit this lemma, since both have polynomial size in $\log n$. The number of independent tests is
+\[
+                    \Omega(t^2m^3/b)=\Omega(kn^2/b).
+\]
+Apply Lemma~\ref{freeze12} again.
+
+For slowly growing $k$ take the short words of Lemma~\ref{shortword15}, requesting every row. Use
+\[
+    \ell=2\lfloor\min(k,\log n)/4\rfloor,\qquad
+    Q=2^{\lceil 4\log\log n + A(\log n)/\ell\rceil}.
+\]
+At each position use two selecting rows as in \S\ref{pairconstruct12}. The first chooses a left leaf $(a,z)\in[t]\times\F_Q$ and a right leaf $b'\in[t]$. Their permission is the bit for symbol $z$ in table $(a,b')$ at this position. The second chooses one of the $Q^4$ four-letter assignments in the defining equation. Use shared coordinates for $a,b'$, the guessed letters, and the agreement of $z$ with the sum of its four letters.
+
+This gives the OR of $t^2$ independent tests using $O(\ell(tQ+Q^4))$ rows and at most $2\ell$ exceptions. Take $t=\lfloor c n/(\ell Q)\rfloor$ with small fixed $c$. Since $Q=n^{o(1)}$ and $Q^{\Omega(\ell)}$ exceeds the polynomial budget for large $A$, we have $2^q>t^2$. Taking logarithms proves the bound. If $k<(\log n)^C$ then $\log k=O(\log\log n)$, giving the claimed leading term.
+\end{proof}
+
+\Needspace{19\baselineskip}
+For comparison, the same shared coordinates implement Lemma~\ref{crossclique12} directly. Give each ordered colour pair $(i,j)$ a selecting row with leaves $(a,u),(b',v)$ where $u,v$ have colours $i,j$. Use permission $E_{ab'}(u,v)$ and share both addresses and the chosen vertex of each colour on its side. This uses $h^2$ exceptions and $O(thm)$ rows for $m$ candidates, recovering the bound with $\sqrt k$ in place of $k$ by taking $h=\min(\lfloor\sqrt k\rfloor,\lceil\log n\rceil)$, $m=\lceil(\log n)^3 2^{A(\log n)/h}\rceil$ and $t=\lfloor cn/(hm)\rfloor$.
+
+We may also choose one family of projections for all polynomial budgets. Allocate a fraction $2^{-j-1}$ of the rows and of the exceptional-row allowance to the construction for size $n^j$, for each $j=1,2,\ldots$, rounding down and omitting blocks too small to construct. Use disjoint blocks and force the remaining rows. For fixed pieces round to common multiples and pad with fixed matchings. Restrict all other blocks to positive inputs. For any fixed polynomial one can take $j$ larger than its degree, absorbing the constant rescaling of $n,k$ in the estimates. In the middle range increase the absolute exponent $C$ by one to absorb this rescaling. This gives a single family for each of the stated bounds.
+
+The parameter separates two issues. A single row with many choices can make every proper sublist of observations compatible without making the entire list compatible. Yet a bounded number of such rows never forces negations at polynomial size. With a growing number of them, an implementation of polynomial size can need almost as many negations as the general upper bound allows.
+
+% laws13
+% lawcost13

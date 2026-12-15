@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=2.5pt,font=\normalsize}]
+\node (a) at (0,1.40) {$D_i$};
+\node (b) at (2.62,1.40) {$D_j$};
+\node (c) at (0,0) {$A_i$};
+\node (d) at (2.62,0) {$A_j$};
+\draw[->] (a) -- (b) node[midway,above]{$D_\alpha$};
+\draw[->] (c) -- (d) node[midway,below]{$A_\alpha$};
+\draw[->,black,line width=.85pt] (a) -- (c) node[midway,left]{$x_i$};
+\draw[->,black,line width=.85pt] (b) -- (d) node[midway,right]{$x_j$};
+\end{tikzpicture}

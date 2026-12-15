@@ -1,0 +1,265 @@
+\newcommand{\hc}{\mathrm{HC}}
+\newcommand{\dsize}{\operatorname{size}}
+\newcommand{\vp}{\mathrm{VP}}
+\newcommand{\vnp}{\mathrm{VNP}}
+\newcommand{\raxis}{\mathbf o}
+
+\noindent
+In \eqref{cr:ratio} the first coefficient added up the values on
+all branches. We now want to add up just the walks visiting each
+vertex once. The question is how to make a proof carry that
+coefficient.
+
+Let $A$ be a matrix of $m^2$ indeterminates. The polynomial
+\begin{equation}\label{rt:walk}
+ f(X;A)=\big[(\diag(X_1,\ldots,X_m)A)^m\big]_{11}
+\end{equation}
+counts weighted closed walks of length $m$ from vertex one. Marking each departure gives
+\[
+       [X_1\cdots X_m]f(X;A)=\hc_m(A).
+\]
+Indeed, a walk using each mark once goes round a single cycle. The starting point has already been fixed, so there is no factor $m$ to remove.
+
+Introduce $Y_1,\ldots,Y_m,R,S$. The relation
+\begin{equation}\label{rt:F}
+            F=R f(X;A)-S f(Y;A)=0
+\end{equation}
+holds on setting $Y_i=tX_i$ and $R=t^m S$. With $t$ available the proof takes one line. We give equations for a larger list of coordinates in which $t$ is hidden. In proving \eqref{rt:F} from these equations one has to account for the walks without repeated vertices. In proving its square one can move the marks a step at a time, without making any distinction among walks.
+
+\section{The circuit cost of deriving a polynomial identity}
+
+Write $V$ for all the coordinates, including $X,Y,R,S$ and excluding the edge weights $A$. Work with formal polynomials over a field $K$. An ideal proof (IPS derivation) of $F$ from equations $g=(g_i)$ is an arithmetic circuit $D$ with
+\begin{equation}\label{rt:ips}
+          D(V,A,0)=0,\qquad D(V,A,g(V))=F(V,A).
+\end{equation}
+The last inputs are called placeholders. Size counts binary additions, subtractions and multiplications, with free inputs and scalars, arbitrary reuse and no degree restriction. A radical proof derives some positive power \cite[Definition~1.8]{rt:gp}.
+
+There is a small but important restriction on free extra equations
+below. They may use $V$ alone. Allowing the edge weights $A$ as well
+would let us adjoin $F$ itself and take its placeholder as the proof.
+
+\begin{theorem}\label{rt:main}
+For $m\ge3$ there is a polynomial-time list $g$ of homogeneous quadratic binomials, independent of the field, in $O(m^4)$ coordinates. It generates a prime ideal $I$. The polynomial $F$ in \eqref{rt:F} belongs to $I\,K[V,A]$ and has a circuit of size $O(m^3)$.
+\begin{enumerate}
+\item From any size-$s$ ideal proof of $F$ one obtains a circuit of size $O(s+1)$ for $\hc_m$. One may even use, as additional equations at no charge, \emph{any} polynomials of $I$ in the coordinates $V$ alone.
+\item There are ideal proofs of $RF,SF$ and $F^2$ of size $O(m^3)$. They are linear in the placeholders.
+\end{enumerate}
+\end{theorem}
+
+The reduction in the first assertion persists under limits. It uses just one directional derivative at one point. We first describe the coordinates and the derivative, then give the short proofs. The verification that the quadrics generate the entire prime ideal is independent of circuit complexity.
+
+% rootextract23
+\section{Extracting the coefficient of a single mark}
+
+There are three sorts of letters. The letter $h$ is empty, $x_i$ has colour $i$, and $p_j$ carries one state and the colours $1,\ldots,j$, for $0\le j\le m$. Thus $p_0$ has a state but no colour. For a triple of letters write $B$ for its number of states, $c=(c_i)$ for its colour counts and $C=\sum_i c_i$.
+
+Attach an integer $T$ to the triple. Ordinarily each state contributes either $0$ or $m$ and each occurrence of a colour contributes $0$ or $1$. Allow \emph{all} intermediate totals if there are two states or a repeated colour. In symbols the permitted tags are
+\begin{equation}\label{rt:tags}
+  \begin{cases}
+     [0,mB+C]\cap\Z,& B\ge2\ \text{or some }c_i\ge2,\\
+     \bigcup_{i=0}^B\big([mi,mi+C]\cap\Z\big),&\text{otherwise}.
+  \end{cases}
+\end{equation}
+Use just one variable for each record $(B,c,T)$, however obtained. Write $[uvw]_T$ for this variable when the letters are $u,v,w$. In particular put
+\[
+ \begin{array}{lll}
+ H=[hhh]_0,& X_i=[x_i hh]_0,& Y_i=[x_i hh]_1,\\
+            &R=[p_0 hh]_m,& S=[p_0 hh]_0 .
+ \end{array}
+\]
+Take $I$ to be the kernel of the monomial substitution
+\begin{equation}\label{rt:torus}
+      V_{B,c,T}\longmapsto w^B a^c h^{3+(m-1)B-C} t^T .
+\end{equation}
+The exponent of $h$ is nonnegative, since a state carries at most $m$ colours. The kernel is prime. Two monomials have the same image precisely when they have the same degree and totals $B,c,T$. Take $g$ to be all quadratic differences with this property. Both the variables and these differences can be listed by inspection of triples and pairs of triples. The images of $Y_i,R$ are $t,t^m$ times those of $X_i,S$ respectively. This proves membership of $F$.
+
+For the lower bound make a different substitution, in the finite algebra
+\[
+   E=K[w,a_1,\ldots,a_m]/(w^2,a_1^2,\ldots,a_m^2),
+   \qquad \omega=w a_1\cdots a_m.
+\]
+Keep the edge weights as indeterminates. Send $V_{B,c,T}$ to $w^B a^c$ if $T=mB$, and to zero otherwise. Denote the map by $\pi$. Its constant part is evaluation at $\raxis$, where $H=1$ and all other coordinates vanish.
+
+\begin{lemma}\label{rt:socle}
+One has $\pi(I)=K\omega$ and $\pi(F)=\omega\hc_m(A)$.
+\end{lemma}
+\begin{proof}
+Group monomials by their image in \eqref{rt:torus}. Within each group the coefficients of a member of $I$ add to zero. Suppose one monomial survives $\pi$. Then $B\le1$, every colour occurs at most once, and $T=mB$. If $B=0$, every tag has to be zero. If $B=1$ and $C<m$, the colours together cannot supply $m$. Hence the state supplies $m$ and the colours supply zero. In either case the whole group has the same projection.
+
+The only remaining image is $\omega$, and it occurs. Put $P_{j,k}=[p_jhh]_k$. The difference
+\[
+         H P_{m,m}-P_{m-1,m-1}Y_m
+\]
+maps to $\omega$. Finally $R$ goes to $w$, $X_i$ to $a_i$ and $S$ to zero. Now use \eqref{rt:walk}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rt:main}, first assertion]
+Write $\pi(g_i)=\lambda_i\omega$, including the extra equations. Since $\omega$ annihilates every element of $E$ with zero constant term, applying $\pi$ to \eqref{rt:ips} gives
+\begin{equation}\label{rt:linear}
+       \hc_m(A)=[u]D(\raxis,A,u\lambda).
+\end{equation}
+Indeed, subtract $D(V,A,0)$ before projecting. Every surviving term has just one placeholder and all its other factors may be evaluated at $\raxis$. Apply \eqref{cr:pair} with $u$ in place of $t$. The extraction costs a bounded number of operations per gate.
+\end{proof}
+
+If desired, one placeholder suffices in \eqref{rt:linear}. Join the degree-two monomials in each group by a tree and take its edge differences. In the sole group with two different projections, join each class internally before using the displayed difference as bridge. This is a minimal homogeneous generating list once generation is proved, since there are no linear relations.
+
+For a limit version take the Zariski closure over $\overline K$ of the pairs
+\[
+             \big(D(V,A,0),D(V,A,g)\big)
+\]
+at size $s$, with fixed equations. Subtract, project, read the coefficient of $\omega$ and keep degree $m$ in $A$. This is a linear map on coefficient vectors and therefore preserves passage to closures in the required direction. Even if the extra equations vary, the argument only needs convergence of this finite list of coefficients. Thus $(0,F)$ in the closure implies degree-$m$ border size $O(s+1)$ for $\hc_m$.
+
+% rootcontext23
+\section{Multiples of the consequence with short proofs}
+
+With two states the gaps in \eqref{rt:tags} disappear. Write $Q_j=[p_0p_0h]_j$ for $0\le j\le 2m$. We have
+\begin{equation}\label{rt:shift}
+ R^2=H Q_{2m},\qquad RS=H Q_m,\qquad S^2=H Q_0,\qquad
+ Q_j X_i=Q_{j-1}Y_i\quad(j>0).
+\end{equation}
+The last equation is the reason for including the intermediate tags.
+
+\begin{proof}[Proof of Theorem~\ref{rt:main}, second assertion]
+Let $u_l(X)$ be row one of $(\diag(X)A)^l$. Fix $b=m$ or $2m$. At level $l$ derive the entries of
+\[
+            W_l=Q_b u_l(X)-Q_{b-l}u_l(Y).
+\]
+Start at $W_0=0$. To pass from $l$ to $l+1$, use
+\[
+ W_{l+1}=W_l\diag(X)A+
+       u_l(Y)\diag\big(Q_{b-l}X_i-Q_{b-l-1}Y_i\big)A .
+\]
+Replace the differences in parentheses by their placeholders. This gives a proof linear in the placeholders at cost $O(m^2)$ per level. The first entry at level $m$, multiplied by $H$, gives $SF$ or $RF$ using the first three equations of \eqref{rt:shift}. Subtract $f(Y;A)$ times the first proof from $f(X;A)$ times the second.
+\end{proof}
+
+The same argument works for any small circuit $f$ homogeneous of degree $m$ in the marks, with arbitrary polynomial dependence on other inputs. Split each gate into homogeneous parts up to degree $m$. For a product of mark degrees $d,e$, use
+\begin{align*}
+ Q_b u(X)v(X)-Q_{b-d-e}u(Y)v(Y)
+   ={}&\big(Q_b u(X)-Q_{b-d}u(Y)\big)v(X)\\
+      &+u(Y)\big(Q_{b-d}v(X)-Q_{b-d-e}v(Y)\big).
+\end{align*}
+Keep all indices $d+e\le b\le 2m$ and share the answers at each gate. Here small means polynomial in the supplied circuit sizes and $m$.
+
+\begin{proposition}\label{rt:eliminate}
+Adjoin any list of such $F_i=R f_i(X)-S f_i(Y)$ to $g$ and any further equations. From a derivation of $G$ in the enlarged system one can construct a derivation of $G^2$ in the original system at polynomial cost. In particular one can eliminate all the $F_i$ from a refutation.
+\end{proposition}
+\begin{proof}
+Set the new placeholders to zero, obtaining a proof of some $A_0$. The difference $B=G-A_0$ can be written $\sum b_i F_i$ with small circuits $b_i$. Carry differences at each gate by $uv-u'v'=(u-u')v+u'(v-v')$, then substitute the equations. The cost includes circuits for the equations used.
+
+Thus $B=RP-SQ$ for small $P,Q$, and the proofs of $RF_i,SF_i$ give proofs of $RB,SB$. Derive $B^2=P(RB)-Q(SB)$ and add $A_0(G+B)$. For a refutation $G=1$.
+\end{proof}
+
+In particular the usual attempt to refute by adjoining $1-zF$ loses the lower bound. One has $1=(1+zF)(1-zF)+z^2F^2$.
+
+\subsection{Division away from the exceptional line}
+
+The point $\raxis$ in \eqref{rt:linear} lies on the line $L$ where only $H$ may be nonzero. Inverting $R$ or $S$ removes this line. We can say exactly which principal open sets avoid the difficulty. Here a proof after inverting $D$ means a proof of $D^a F$ for some integer $a\ge0$, with the exponent allowed to vary.
+
+\begin{theorem}\label{rt:divide}
+Let $D=D(V,A)$ be a polynomial.
+\begin{enumerate}
+\item If $D$ vanishes identically on $L$ with $A$ free, a circuit for $D$ gives a proof of $D^e F$ at polynomial cost. Take $e=m+1$ in characteristic zero and $e=\min(m+1,p)$ in characteristic $p>0$.
+\item Otherwise, from a size-$s$ proof of $D^a F$ one obtains a circuit over $\overline K$ for $\hc_m$ of size polynomial in $s+m$, independently of $a$, the degree of $D$ and its circuit size. The extra equations of Theorem~\ref{rt:main} are still permitted.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First suppose a coordinate $U$ contains a state $p_j$. Regroup its letters with those of $R$ or $S$, putting $p_0p_jh$ together. The other triple can receive the same tag in both products. Indeed its allowed values start at zero, end at its capacity $mB+C$ and have gaps at most $m$. Give it the largest tag at most the tag of $U$. The remainder lies between $0$ and $m+j$, leaving room for the extra $m$ from $R$ in the first triple. That triple now plays the role of $Q$ in \eqref{rt:shift}, and even $UF$ has a short proof.
+
+Now take two stateless coordinates $U,V$ sharing a colour $i$.
+Regroup a copy of $x_i$ from each with $p_0$ from $R$ or $S$.
+Distribute the original tags as unit contributions on the colours
+and keep the six remaining letters in two triples. Again the
+first triple has a full interval with room for the extra $m$.
+Thus $UVF$ has a short proof. These regroupings have degree
+at most three, so the paths of quadratic changes in the next
+section can be found by listing the monomials of that degree.
+
+Write $D=Z_0+\cdots+Z_m$ by setting coordinates other than $H$
+to zero successively and factoring each difference through the
+circuit. Group each summand by its removed coordinate, using
+group zero for a state and otherwise any one of its colours.
+This gives short proofs of $Z_0 F$ and of $Z_i^2 F$ for $i>0$.
+Now expand powers of partial sums through $m+1$, adjoining
+one $Z_i$ at a time. After multiplication by $F$ we may discard
+terms containing $Z_0$ or a square, recording their proofs.
+Only powers through $i$ can remain after step $i$. In characteristic
+$p\le m$ use $D^p=\sum_i Z_i^p$ instead.
+This is the square case of the least-power calculation in
+Proposition~\ref{tp:digits}.
+
+For the converse choose $\lambda\ne0$ in $\overline K$ such that $P(A)=D(\lambda\raxis,A)^a$ is nonzero. Multiply the substitution $\pi$ on every coordinate by $\lambda$. Equation \eqref{rt:linear} now gives a small circuit for $P(A)\hc_m(A)$ after division by $\lambda^{m+1}$. We must also recover the unknown multiplier. Set $H=\lambda$, $R=X_1=t$ and the remaining coordinates to zero. Then $F=t^{m+1} A_{11}^m$. Read the coefficient of $t^{m+1}$ from the proof with its equations substituted. This computes $P(A)A_{11}^m$ at polynomial cost, since each extra equation need only supply $m+2$ scalar coefficients in $t$.
+
+Multiply the first answer by $A_{11}^m$ and divide by the second. To implement the division, substitute $b+z(A-b)$ with $P(b)b_{11}\ne0$. Divide power series through degree $m$ by coefficient recursion and put $z=1$. The quotient has degree at most $m$ in $z$.
+\end{proof}
+
+% rootfiber23
+\section{Generating the prime ideal by quadrics}
+
+A monomial of degree $d$ is a word of $3d$ letters grouped in triples with a tag on each triple. Its fibre consists of the monomials with the same $d,B,c,T$. A move changes at most two triples, preserving these totals. Each nontrivial move uses one of our quadrics. Different descriptions of the same variable can be interchanged freely.
+
+\begin{lemma}\label{rt:fibre}
+Every fibre is connected by moves. From any monomial one can reach a prescribed representative of its fibre in time polynomial in $d+m$.
+\end{lemma}
+\begin{proof}
+First forget the tags. We may exchange letters and make the change
+\begin{equation}\label{rt:absorb}
+                    p_j x_{j+1}\ \longrightarrow\ p_{j+1}h .
+\end{equation}
+Apply it in order of increasing $j$, as often as possible at each step. The number of states of length at least $i$ is then $\min(B,c_1,\ldots,c_i)$. Indeed, every original state already of length at least $i$ counts towards both the available states and the available copies of colour $i$. The remaining copies promote as many shorter states as possible. This determines the final multiset, including all unused colours. Sort and group it in a fixed order.
+
+Call a tag ordinary if it has the form $mi+j$ with $0\le i\le B$ and $0\le j\le C$ for the triple in question. For an assignment of ordinary tags, fix choices of the two digits $i,j$. All the preceding changes can be made while keeping the sums of the two digits. Within the affected pair of triples the capacities for each digit add up to the same total as before. Redistribute either digit independently, as one can also do between any two fixed triples.
+
+We shall use twice the following observation. In a fixed grouping, suppose some triple with a state allows the full interval $[0,mB+C]$ of integers. Then \emph{all} permitted assignments with a given total tag are connected. Treat the tags of full triples as single small digits $j$ of capacity $mB+C$. On the others keep the ordinary digits. For a fixed sum of the large digits $i$, redistribute both sorts of digits independently. If the sum of large digits can increase by one, at least $m$ small units are available. Put $m$ of them in the specified full triple and exchange them with one large unit on a triple with room. The feasible sums form an interval of integers. This proves the observation.
+
+Suppose first that the total $T$ has an ordinary expression $mI+J$ with $0\le I\le B$, $0\le J\le C$ for the whole word. Any grouping admits such an assignment. A nonordinary tag can be removed by the observation. With $I,J$ fixed we have already seen how to regroup. To pass between two possible values of $I$ we must have $B\ge1$ and $C\ge m$. A state and a repeated colour, or two states, can be gathered into one triple whenever available. Otherwise there is just one state and each colour occurs once. In that case \eqref{rt:absorb} produces $p_m$. In all three cases we have a full triple with a state, and the observation applies.
+
+It remains to consider a total with no ordinary expression. Here $C<m$ and some triple contains two states or a state and a repeated colour. Keep one such triple distinguished. Its tag and that of any one other triple together fill the entire interval up to their combined capacity, since the gaps on the other triple are at most $m$.
+
+Arbitrary exchanges outside the distinguished triple are possible if the other tags are ordinary. More generally, before exchanging, redistribute the tags by the observation. If a second full triple is needed to store a nonordinary tag, this can be avoided as follows. Write $T=mi+j$ with $0\le j<m$ and $0\le i<B$. Put $j$ and as many as $B_*-1$ large units as needed on the distinguished triple with $B_*$ states, distributing the remaining large units among the other triples. Thus all tags outside can be made ordinary.
+
+To perform \eqref{rt:absorb}, gather the required letters outside the distinguished triple into a single other triple. After the change the affected pair still has the same state and colour totals. It still contains the letters for a distinguished triple, since a repeated colour needs at most two letters. Group them together and distribute the total tag. This takes us to the prescribed multiset. To choose a prescribed distinguished triple gather its at most three exterior letters in one other triple and repartition the pair once more. Sort the remaining letters and use the observation a last time.
+
+When there is only one triple its record already determines the variable. All procedures use sorts, at most $mB$ absorptions and redistributions of polynomially many units. Fixing orders for ties and a distinguished triple whenever needed gives a representative depending only on the totals.
+\end{proof}
+
+Every element of the kernel of \eqref{rt:torus} is a sum of differences within fibres with scalar coefficients. Telescoping along the paths proves $I=(g)$, completing Theorem~\ref{rt:main}.
+
+% rootcount23
+\section{How much counting is necessary?}
+
+Write $\vp_K$ for families in polynomially many variables of polynomially bounded degree and arithmetic circuit size. In $\vnp_K$ we may also sum such a polynomial over all assignments to polynomially many Boolean inputs.
+
+\begin{theorem}\label{rt:vnp}
+Every $\vp_K$ family in the ideals $I$ has ideal proofs linear in the placeholders whose certificate polynomials belong to $\vnp_K$. Here $m$ is polynomially bounded in the family index and one may adjoin arbitrary indeterminates. Conversely, polynomial-size ideal proofs for all such families imply $\vp_K=\vnp_K$. For the converse it suffices to have them for \eqref{rt:F} with $f$ any product of small sums of monomials homogeneous of total mark degree $m$.
+\end{theorem}
+\begin{proof}
+For the upper bound expand a circuit as a sum of weighted monomials. For each monomial $M$, follow Lemma~\ref{rt:fibre} to the prescribed monomial $M_0$, carrying the extra indeterminates unchanged. Replace $M$ by the proof of $M-M_0$ obtained by summing the signed multiples of the placeholders along the path. All the subtracted terms cancel since their coefficients sum to zero in each fibre.
+
+Here are details of the summation. Split gates into homogeneous parts up to the output degree, evaluating degree-zero parts as field constants. In a term of positive degree choose one child at sums, both at products, and stop at inputs. The resulting tree has polynomial size. Branches with two positive degrees split the available degree, and between branches one travels at most the circuit depth, collecting scalar factors. A fixed traversal with zero padding therefore records each choice once, even if several choices give the same monomial. Degree zero can be treated separately.
+
+A polynomial-time Boolean calculation checks the traversal, finds the path and lists the signs, factors and placeholders. Replace Boolean operations by their arithmetic formulas on bits. Select each required scalar or variable by summing over its possible addresses with the corresponding indicator. Multiply the selected factors and add the path terms, returning zero on invalid traversals. The Boolean part can be kept of polynomial formal degree by summing also over all its wire bits and multiplying the constant-degree gate checks. There is just one consistent setting. This gives the asserted $\vnp_K$ certificate.
+
+Conversely take a sum defining a $\vnp_K$ polynomial. Use the same traversal for its summand, now also guessing the Boolean inputs. Realize the Boolean checks by a network of bounded-degree vertices, using copy vertices for fan-out. Each wire carries one bit. Add vertices to contribute the selected scalars and variables, one factor at a time. Invalid choices have weight zero. At a vertex sum over its allowed local bit strings, weighting each by its contribution and by one mark for each incident wire. For wire $e$ with local bit $b$ use $X_{e,b}$ at its first end and $X_{e,1-b}$ at its second.
+\[
+ \begin{array}{c|cccc}
+   \text{two local bits}&00&01&10&11\\ \hline
+   \text{product}&X_{e,0}X_{e,1}&X_{e,0}^2&X_{e,1}^2&X_{e,0}X_{e,1}
+ \end{array}
+\]
+The product $f$ of all vertex sums has mark degree $m$ equal to twice the number of wires. Add forced wires if necessary. Its coefficient on the product of all marks is exactly the given sum. Formula \eqref{rt:linear} extracts this coefficient from the proposed proofs.
+\end{proof}
+
+\subsection{The circuit lower bound for a prescribed consequence}
+
+The extraction in Theorem~\ref{rt:main} works independently of any
+circuit lower bound. For the following numerical consequence use
+the degree-component estimate of \cite[Theorem~1.1]{cr:open} as an
+external input. For the closed walk in \eqref{rt:walk} it gives a lower bound
+\[
+                  \exp\!\left(c\,\frac{(\log m)^2}{(\log\log m)^2}\right)
+\]
+on proof size, for some absolute $c>0$ and all large $m$ in each characteristic. It applies also to the limits above and, after decreasing $c$, to the second case of Theorem~\ref{rt:divide}. This numerical rate uses the paper as an input. Its formalization note \cite{hc} states a superpolynomial exact bound without that rate. The independent result \cite[Theorem~1.1]{cr:anth} also suffices for superpolynomial exact size. The reductions here require none of these bounds.
+
+Grochow and Pitassi \cite[Observation~1.9]{rt:gp} had already excluded general small upper bounds for ideal membership in the settings specified there. The features here are a fixed explicit list of quadrics for each $m$, a prime ideal, an easy square and the extraction of a particular polynomial from \emph{every} proof. Their question about general radical proofs \cite[Open Question~1.10]{rt:gp} remains. For the present example a radical proof is short.
+
+Finally, deciding whether a specified set of edges \emph{is} a tour takes polynomial time. The hard coefficient sums over tours, even though checking a single summand is easy. An algorithm deciding whether a graph \emph{contains} a tour would still have to be converted into a circuit for this formal sum to contradict the bound. Nor can one substitute Boolean coordinates for the marks in the proof. Every idempotent in $E$ is zero or one, since its constant part is zero or one and the ideal of positive-degree terms is nilpotent. The coefficient used in \eqref{rt:linear} would lose its variables.

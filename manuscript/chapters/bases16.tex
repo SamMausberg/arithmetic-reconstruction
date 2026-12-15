@@ -1,0 +1,1014 @@
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\nul}{\operatorname{nullity}}
+
+\noindent
+Take two ordinary bases in an $n$-dimensional binary space.
+For an ordering of each, let $G$ convert the coordinates of a
+vector from one basis to the other. Changing the orderings
+multiplies the matrix on the two sides by permutations.
+The smallest rank of a change that matches the two bases is
+\[
+                  \dist(G)=\min_{P\text{ permutation}}\rk(G-P).
+\]
+In particular the answer is independent of the two orderings.
+For two permutation matrices the rank distance counts the number
+of transpositions needed to get from one permutation to the other
+\cite{median}. Indeed a permutation fixes the vectors constant
+on each cycle. Multiplication by a transposition joins two cycles
+or splits one. A cycle of length $l$ needs just $l-1$ splits.
+
+For a general $G$, the same distance has an intrinsic description
+in terms of the weights given by the two bases.
+\begin{equation}\label{code}
+ n-\dist(G)=\max\{\dim L:\ \wt(Gx)=\wt(x)\ \text{for every }x\in L\}.
+\end{equation}
+Here $\wt$ counts nonzero coordinates. This is the binary
+MacWilliams extension theorem \cite{mac}, \cite[after Proposition~2]{dy19}. On $L$
+the coordinates before and after applying $G$ are two lists of
+linear forms. Equal weights say that the two corresponding sums
+of characters $(-1)^{f(x)}$ agree. The characters are orthogonal
+under summation over $L$, so every linear form occurs equally
+often in the two lists. A permutation therefore agrees with $G$
+on $L$. Conversely $\ker(G-P)$ always works.
+
+\begin{theorem}\label{bases}
+Fix a Boolean verifier circuit $C(b,h)$. In polynomial time
+one can specify two bases in separate copies of a binary space
+and an initial identification. Each public bit $b_i$ switches
+on one transposition of a fixed auxiliary basis. The transpositions
+are disjoint. Writing $G_b$ for the resulting change of coordinates,
+there is a known $B$ such that
+\[
+ \begin{aligned}
+ \dist(G_b)&=B+\mathbf1_{\{\text{no accepting }h\}},\\
+ \#\{P:\rk(G_b-P)\le B\}
+  &=\#\{L\text{ satisfying \eqref{code}'s weight condition}:
+                            \operatorname{codim}L=B\}\\
+  &=\#\{h:C(b,h)=1\}.
+ \end{aligned}
+\]
+The bijections are computable in both directions in polynomial
+time. Every $G_b$ is an involution, the two bases have no common
+vector, and the dimension is linear in the circuit size.
+For symmetric involutions the same holds with two disjoint
+transpositions per bit and an excess of two in place of one.
+\end{theorem}
+
+Thus the question remains hard even if $G_b$ preserves the
+ordinary binary dot product. Preserving weight as an integer is
+a different requirement. For example a column of odd weight
+has square one regardless of how many coordinates it uses.
+In the symmetric case the absence of a common vector excludes
+weight one for every column.
+
+\section{Replacing an arbitrary permutation by paired swaps}
+
+Let $U:\F_2^m\to\F_2^{2m}$ double each coordinate on its own
+pair, $W=\im U=\ker U^\top$. Associate to an arbitrary binary
+$m$ by $m$ matrix $A$ the map
+\[
+            G=I+UAU^\top,\qquad
+            \delta(A)=\min_{D\ {\rm diagonal}}\rk(A-D).
+\]
+Then $G^2=I$. For each diagonal $D$, $Q_D=I+UDU^\top$
+swaps just the indicated pairs. These maps commute with $G$.
+Since $U$ is injective and $U^\top$ surjective,
+\begin{equation}\label{Y:local}
+                         \rk(G-Q_D)=\rk(A-D).
+\end{equation}
+
+\begin{theorem}\label{Y:fold}
+One has $\dist(G)=\delta(A)$. If distinct minimizing diagonals
+of $A$ always differ in at least three positions, then \emph{every}
+nearest permutation is a $Q_D$.
+\end{theorem}
+\begin{proof}
+Fix a permutation $P$. Join the coordinate positions along the
+cycles of $P$ and within the prescribed pairs. Suppose the result
+has $c$ components and put $d=m-c$. The restriction of $G-P$
+to $W$ has rank $d$, since $G$ fixes $W$ pointwise and the
+vectors in $W$ fixed by $P$ are constant on the components.
+Projection by $U^\top$ also gives rank $d$, by the identical
+argument for $P^\top$. Every $Q_D-P$ has these same restrictions
+and projections. The common-image estimate
+(Lemma~\ref{overlap}) gives
+\begin{equation}\label{rank}
+           \rk(G-Q_D)\le\rk(G-P)+\rk(P-Q_D)-2d .
+\end{equation}
+Indeed in the direct sum of the two images, requiring equal
+projections costs $d$ dimensions. Subtraction kills the
+$d$-dimensional diagonal coming from $W$.
+
+Choose the swaps so that $Q_D^{-1}P$ has at least two cycles in
+each component. To do so, first join cycles within a component.
+As long as more than one cycle remains some pair has its two
+positions in distinct cycles. Multiplying on the left by its
+swap joins them. Connectivity using the pairs is unchanged by
+such multiplication. Once a single cycle remains, multiply by
+\emph{any} one of the component's swaps to split it in two.
+It follows that $\rk(P-Q_D)=2m-2c=2d$. This proves the minimum
+claim by \eqref{rank} and \eqref{Y:local}.
+
+If $P$ is minimizing, every such choice produces a minimizing
+diagonal. On a component containing at least two pairs, the
+last split can be made in two different ways. These diagonals
+differ in exactly two positions. Under the separation assumption
+each component is therefore one pair, as required.
+\end{proof}
+
+\subsection{From diagonal completion to binary involutions}
+Use $A_b$ of Theorem~\ref{O:diagonal}. There the diagonal
+minimum is the stated budget or the stated excess above it,
+with one budget diagonal per accepting witness and distance
+at least three between distinct budget diagonals. When the
+budget is attained, Theorem~\ref{Y:fold} gives all permutations
+at that budget. The off-diagonal one in each column of $A_b$
+means every column of $G_b$ has a whole other pair of ones in
+addition to one member of its own pair. Thus the bases are
+disjoint.
+
+The map $P\mapsto\ker(G_b-P)$ is onto the weight-preserving
+subspaces of codimension $B$ by the character argument.
+If two permutations agree there, their relative permutation
+fixes that subspace pointwise. Any two positions in a nontrivial
+cycle of the relative permutation then have identical coordinate
+forms on the subspace. Interchanging them yields a further
+budget permutation differing from the first by a single swap,
+contrary to Theorem~\ref{Y:fold} and separation. The character
+argument is effective by matching the lists of forms, with no
+need to enumerate the subspace.
+
+It remains to check the public switches. Each rank-one term
+$uv^\top$ in the change of $A_b$ contributes the factor
+\[
+                         I+(Uu)(Uv)^\top
+\]
+to the change of $G_b$. Products of two added terms vanish since
+$U^\top U=0$. In the symmetric case include the transposed
+factor as well. The image vectors of these terms are independent
+and so are their linear forms, by disjointness of the original
+supports. Each form kills all the image vectors. In general for
+such vectors $a_j$ and forms $f_j$ choose vectors $w_i$ with
+$f_j(w_i)=\delta_{ij}$. Complete the $a_i$ to a basis of the
+common kernel, then replace each $a_i$ by the pair $w_i,w_i+a_i$.
+This is a basis in which $I+a_i f_i$ swaps only that pair.
+All these choices precede the public input. The auxiliary basis
+in this statement matters. Permuting either of the two measured
+bases itself would leave the distance unchanged.
+\hfill$\square$
+
+The threshold problems are in $\mathrm{NP}$, by giving the
+permutation. Counting permutations or weight-preserving subspaces
+at the specified codimension in the theorem is $\#\mathrm P$-hard
+by a parsimonious reduction. Counting subspaces of \emph{exactly}
+a given codimension is also in $\#\mathrm P$ on unrestricted
+inputs. Guess the unique reduced row basis and compare the
+coordinate multisets. For permutations one can use the rank
+test directly.
+
+The numerical cost here is different from the unit changes
+to individual subspaces in Chapter~\unitref{full16}. For two disjoint
+binary bases presented as $2n$ lines, that cost is always $n$.
+Only $n$ distinct lines can be axes of any one basis, and the
+others can be changed to zero for one unit apiece. In
+Theorem~\ref{bases} the two prices therefore give different
+answers about a single family of examples.
+
+\section{Nonuniqueness of optimal permutations}
+
+For a partition $\mathcal P$ of $[m]$ write $S$ for the matrix
+whose columns are the indicator vectors of its blocks. Let $a(A)$
+be the number of minimizing diagonals and $p(G)$ the number of
+nearest permutations. Then
+\begin{equation}\label{extras}
+ p(G)=\sum_{\mathcal P}
+          a(S^\top A S)\prod_{J\in\mathcal P}2^{|J|-1}(|J|-1)! ,
+\end{equation}
+where the sum includes just the partitions satisfying
+\[
+                2(m-|\mathcal P|)+\delta(S^\top AS)=\delta(A).
+\]
+In particular $p(G)\equiv a(A)\pmod 2$, even without separation.
+
+\begin{proof}
+At an optimum no choice of swaps can give three cycles on one
+component while giving two on every other component. This would
+improve the rank strictly by \eqref{rank}. Join to a single cycle
+in a component as in the proof of Theorem~\ref{Y:fold}, and draw
+the prescribed pairs as chords. If two chords fail to alternate
+on the circle, splitting at the first leaves the second in one
+piece. Splitting there gives three cycles. Thus every chord
+crosses every other. The two arcs between its ends each contain
+one end of every other chord, so paired positions are antipodal.
+A step of the cycle sends whole pairs to whole pairs. Undoing
+the chosen within-pair swaps preserves this fact about $P$.
+
+Write $T$ for the permutation of the pairs and $D$ for the
+within-pair flip bits at the sources. In the basis consisting
+of the pair sums followed by the second member of each pair,
+\[
+                   G-P=\begin{pmatrix}I-T&A-TD\\0&I-T\end{pmatrix}.
+\]
+Let $\mathcal P$ be the cycle partition of $T$. Then
+$\ker(I-T)=\im S$, $\im(I-T)=\ker S^\top$. Project first to the
+bottom block, then count the image with bottom block zero,
+modulo the image of the first set of columns. This gives rank
+\[
+                   2(m-|\mathcal P|)+\rk(S^\top AS-S^\top DS).
+\]
+The last diagonal records one parity per block. Every parity
+choice occurs with the same multiplicity. Taking the minimum over
+these choices cannot beat $\delta(A)$ by Theorem~\ref{Y:fold}.
+Counting cyclic orders and the flip bits now gives \eqref{extras}.
+\end{proof}
+
+For instance, with
+\[
+            A=\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}
+\]
+the minimum is two. There are three minimizing diagonals but
+five permutations at distance two. This is why it matters to
+exclude extra permutations when counting witnesses.
+
+\Needspace{5\baselineskip}\section{Counting nearby permutations}
+
+\begin{theorem}\label{fpt}
+For an $m$ by $n$ matrix $A$ over any field with $m\le n$, count the
+injections $p:[m]\to[n]$ whose matrices $P$ satisfy
+$\rk(A-P)\le r$. Here row $i$ of $P$ has its one in column $p(i)$.
+Counting and finding one such injection, when one exists, take
+$2^{O(r\log(r+2))}n^{O(1)}$ field operations and equality tests,
+with polynomial bit cost for the integer arithmetic per candidate.
+\end{theorem}
+
+The rectangular problem lets us add one row at a time. Suppose
+we can already match the first $m-1$ rows at cost at most $r$.
+Send the new row to any unused column. The resulting injection $p_0$
+has error matrix $M=A-P_0$ of rank at most $r+1$. All we need to
+know about $M$ is where its row and column spaces contain vectors
+of small weight.
+
+\begin{lemma}\label{anonymous}
+Suppose $C$ is supported in a rectangle $I\times J$.
+Let $\sigma,\tau$ permute rows and columns respectively.
+Suppose $\sigma$ fixes every index in the support of each column
+space vector of $M$ of weight at most $|I|$, and $\tau$ does the
+same for the row space at weight at most $|J|$. Then
+\[
+             \rk(M+C)=\rk(M+\sigma C\tau^\top).
+\]
+\end{lemma}
+\begin{proof}
+The matrices $M+C$ and $M+\sigma C$ have identical kernels.
+Indeed if either kills $x$, the vector $Mx$ has weight at most
+$|I|$ and hence is fixed by $\sigma$. Thus $Mx=-Cx$ if and only
+if $Mx=-\sigma Cx$. Transpose and repeat for $\tau$, since
+$\sigma C$ still uses only columns in $J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fpt}]
+Use the insertion described above, starting with no rows.
+If a prefix has no solution neither does the whole matrix.
+Put $t=4r+2$. A solution differs from $p_0$ on at most $t$ rows.
+Indeed $C=P_0-P$ has rank at most $2r+1$. Each row
+of $C$ has weight zero or two. A basis chosen from the rows
+therefore covers at most $t$ columns. Every changed row uses
+its own distinct old column among these.
+
+Mark a basis of rows of $M$, remove it and repeat on the
+remaining rows, for $t$ rounds. This marks at most $t(r+1)$
+rows and covers the support of every column space vector $Mx$
+of weight at most $t$. Indeed if an unmarked row had nonzero
+product with $x$, each of the $t$ successive bases would contain
+such a row, giving weight at least $t+1$. Do the same for the
+columns of $M$. Mark also the partners of marked
+indices under $p_0$. The remaining indices are unmarked pairs
+and unmarked unused columns.
+
+Permute the unmarked pairs arbitrarily as units, and the unmarked
+unused columns independently. These permutations preserve $P_0$.
+As $C$ uses at most $t$ rows and $t$ columns, Lemma~\ref{anonymous}
+shows that the rank test is invariant under this action.
+The permutations need not preserve $A$.
+
+Choose the set $I$ of changed rows and the set $J$ of newly
+used columns outside the image of $p_0$, requiring $|I|+|J|\le t$. Indeed the changed columns
+are exactly $p_0(I)\cup J$.
+Name the marked indices explicitly. In each unmarked class
+take the first $j$ of its $N$ members for each feasible size $j$
+and give this choice weight $\binom Nj$.
+Enumerate injections from $I$ into $p_0(I)\cup J$ changing
+every indicated row and using all of $J$. Complete each by $p_0$
+off $I$ and test the rank. Add successes with the product of
+the two weights. Every injection has unique sets $I,J$, and the
+permutations above identify the tests for any two choices
+represented by the same marked sets and sizes.
+A success supplies the next insertion with an actual injection.
+
+There are $O((r+1)^2)$ available names at each of $O(r+1)$
+positions. The integers used have polynomial bit length, taking
+$r\le m$ without loss. This proves the time bound.
+\end{proof}
+
+For binary diagonal changes alone a shorter branching argument suffices.
+Use Kogan's factor-two approximation \cite[Theorem 2 and Remark 3]{kogan}
+to obtain a diagonal giving rank at most $2r$, or reject if
+the returned rank is larger. Any target diagonal of rank at most
+$r$ differs from it at most $3r$ positions. As long as the rank
+exceeds $r$ find a nonsingular minor of order $r+1$. Branch on
+changing one of the at most $r+1$ diagonal positions in that minor,
+forbidding any second change at the same position. An empty branch
+set fails. Any target still possible requires such a change.
+Stopping at depth $3r$ gives time $(r+1)^{3r}n^{O(1)}$.
+A stronger result for the diagonal problem follows by using
+both row and column spans. One can count the completions of
+every rank up to $r$ in $2^{O(r+1)}n^{O(1)}$ time
+(\S\ref{rankcounts}). The permutation problem above allows
+changes crossing the prescribed pairs.
+
+\section{Pivot certificates}\label{sec:sidon}
+
+Fix a binary $n$ by $n$ matrix $A$ and a budget $b\le n$.
+A fixed pivot turns the diagonal problem into a collection of
+constraints on pairs of bits. 
+
+\begin{proposition}\label{pivot}
+Given a nonsingular submatrix of order $t\le b$ whose row
+and column sets are disjoint, one can express
+$\{D:\rk(A-D)\le b\}$ as the union of the solution sets of at most
+\[
+               \sum_{s=0}^{b-t}\binom{n-t}{s}^{\!2}\,4^s
+\]
+$2$-CNF formulas on the diagonal bits. In particular the decision
+problem takes time $n^{O(b-t+1)}$ with this submatrix supplied.
+\end{proposition}
+\begin{proof}
+Put $M=A-D$. Extend the given minor by $s$ rows and $s$ columns,
+guessing the diagonal bits inside the enlarged square. There
+are at most $2s$ such bits by disjointness. Fix them with unit
+clauses. Discard singular guesses and write $K=M_{R,C}$ for a
+surviving pivot. Rank $t+s$ is equivalent to
+\[
+          M_{ij}=M_{i,C}K^{-1}M_{R,j}
+                     \qquad(i\notin R,\ j\notin C).
+\]
+Only the $i$th and $j$th bits can enter an equation, so forbid
+each failing assignment by one clause of length at most two.
+Every rank $t+s$ completion occurs, since a nonzero entry of
+the Schur complement extends an invertible pivot by one until
+it reaches full rank in the completion. Apply the linear-time
+satisfiability test of \cite[p.~122]{apt} to each formula.
+\end{proof}
+
+Allow a piece of a cover to use any number $N$ of bits and
+return the image of its satisfying assignments under any binary
+affine map. The map may differ from piece to piece. Each piece uses a $2$-CNF formula. It can use
+auxiliary bits, discard coordinates and identify solutions.
+
+\begin{theorem}\label{sidon}
+There are symmetric matrices $A$ of arbitrarily large order $n$
+for which every expression of the set of minimizing diagonals as a
+union of such pieces satisfies
+\[
+                  \sum_j(N_j+1)\ \ge\ 2^{\Omega(n)}.
+\]
+The same holds for the nearest permutation matrices of
+$G=I+UAU^\top$, viewed as binary strings. In particular every
+nonsingular submatrix of $A$ on disjoint row and column sets has
+order at most $\delta(A)-\Omega(n)$.
+\end{theorem}
+
+\begin{proof}
+Call a binary set \emph{Sidon} if distinct unordered pairs
+of distinct points have distinct sums. We first show that a
+piece contained in a Sidon set has at most $N+1$ points.
+
+For a satisfiable $2$-CNF, order the strong components of its
+literal implication graph by reachability. A clause $a\vee b$
+gives $\bar a\to b$ and $\bar b\to a$, with $a=b$ allowed.
+Complementation reverses the order, and a solution is an upper
+set containing one component from each complementary pair
+\cite[p.~122]{apt}. Given distinct solutions $U,V$, choose a
+maximal $p$ of $V\setminus U$. Replace $\bar p$ by $p$ in $U$.
+All strict successors of $p$ are already in $U\cap V$.
+A strict predecessor $q$ of $\bar p$ in $U$ would lie outside
+$V$, putting $\bar q$ in $V\setminus U$ strictly above $p$.
+Thus the result is a solution closer to $V$.
+
+These moves connect all solutions and use at most $N$ different
+bit masks, one per complementary pair. After affine mapping
+each mask still gives a single difference. The distinct image
+points therefore form a connected graph with at most $N$ edges,
+since the Sidon property allows just one edge per nonzero
+difference. This proves the claim.
+
+\smallskip\noindent
+\emph{Large Sidon sets with short verifiers.}
+The usual graph criterion for almost perfect nonlinear functions
+compares pairs at a fixed nonzero difference
+\cite[p.~3]{thorn}. We allow extra output coordinates to keep
+the circuit linear in the logarithm of the set size.
+
+For even $m$ take a binary linear code $C$ of length $m$,
+dimension at least $m/2$, distance greater than $\alpha m$ for
+$\alpha=1/256$, and checks of total size $O(m)$. To see existence,
+use $m/2$ checks, toggling six independent uniform check positions
+per column, with replacement. A dependence on $s\le\alpha m$
+columns touches at most $3s$ positions, since every multiplicity
+is even. For $s\ge1$ its probability, summed over choices, is at most
+\[
+ \binom ms\binom{m/2}{3s}(6s/m)^{6s}
+       \le [216e^4(s/m)^2]^s\le4^{-s}.
+\]
+The sum is less than one. Also choose a graph $E$ of $O(m)$
+edges on the coordinates joining every two disjoint sets of
+size at least $\alpha m/2$. Indeed among
+$\lceil 8m/\alpha^2\rceil$ independent uniform ordered pairs,
+the chance of missing any prescribed two such sets is at most
+$e^{-2m}$. There are at most $3^m$ choices. Drop loops and repeats.
+
+Put $q(x)=(x_i x_j)_{ij\in E}$. For independent $x,y\in C$,
+any two of the three classes of positions of types $10,01,11$
+have combined size greater than $\alpha m$, by the weights of
+$x,y,x+y$. Two classes therefore have size at least $\alpha m/2$.
+An edge joining them makes a coordinate of the bilinear map
+\[
+                 H(x,y)=q(x+y)+q(x)+q(y)
+\]
+equal to one. Hence $S=\{(x,q(x)):x\in C\}$ is Sidon.
+Indeed equal pair sums with common first coordinate $s\ne0$
+give $H(s,x+u)=0$ for pairs starting at $x,u$.
+Thus $x+u$ is zero or $s$, giving the same pair.
+Membership in $S$ takes $O(m)$ gates by the checks and the
+individual products. These choices give a nonuniform family.
+
+\smallskip\noindent
+\emph{Reading the witnesses.}
+Apply the symmetric construction of Theorem~\ref{bases} to
+this verifier with the entire candidate point private and no
+public bits. Each private bit is a fixed coordinate of the
+minimizing diagonal. Indeed it occurs in the hole $R_1X_i$
+of \S\ref{loc:orders16-16}. A copied edge over this hole has its
+own coefficient in the first diagonal block of the Schur
+construction. The bit can also be read from the corresponding
+within-pair off-diagonal entry of $Q_D$. By Theorem~\ref{Y:fold}
+these are all the nearest permutations. Thus projecting either
+cover gives a cover of $S$ by pieces of the same sizes.
+It follows that $\sum_j(N_j+1)\ge |S|\ge 2^{m/2}$, and
+$n=O(m)$.
+
+Finally, if $b=\delta(A)$ and $b-t=o(n)$ along a subsequence,
+Proposition~\ref{pivot} gives $2^{o(n)}$ pieces on $n$ bits each,
+by $\binom ns\le(en/s)^s$ for $s>0$. This is impossible.
+\end{proof}
+
+\begin{corollary}
+For either set of optima in Theorem~\ref{sidon}, with $M$ points,
+the exact minimum number of pieces on at most $N$ bits each
+is $\lceil M/(N+1)\rceil$. There are also bounded-occurrence
+$3$-CNF formulas with linearly many clauses on $n$ variables
+whose solutions require $\sum_j(N_j+1)\ge 2^{\Omega(n)}$.
+\end{corollary}
+\begin{proof}
+The coordinate projections onto $S$ are injective on the
+two sets of optima. Thus these sets are Sidon themselves.
+Conversely one piece describes any $s+1$ points $v_0,\ldots,v_s$
+with $s\le N$. Impose $x_1\ge\cdots\ge x_s$ by binary clauses
+and return
+\[
+                 v_0+\sum_{i=1}^s x_i(v_i+v_{i-1}).
+\]
+The initial runs of ones give exactly the listed points.
+
+For the formulas use one variable per wire of the linear-size
+verifier and impose the truth tables of the two-input gates
+and a true output. Split a variable with many occurrences into
+copies around a cycle of implications, one per occurrence.
+This adds only linearly many variables and clauses and preserves
+the unique extension from an accepted input. Projecting back
+to $S$ gives the same lower bound.
+\end{proof}
+
+The bound survives any invertible affine recoding by composition
+with its inverse. It concerns descriptions retaining all solutions.
+It gives no lower bound for deciding whether a solution exists.
+
+\section{Reconstruction from rank decreases}\label{Y:probes}
+
+Until now we asked for the nearest matching of two bases.
+Suppose instead that the identification $G\in\GL(V)$ is unknown.
+We may ask how far $G$ is from particular maps $T$,
+\[
+                         d(G,T)=\rk(G-T).
+\]
+This is the reflection metric on the general linear group
+\cite[Proposition 2.16]{hlr}. Resolving sets for the rank metric
+on all rectangular matrices have been studied, for example by
+Feng and Wang \cite{fw}. A subspace transverse to the coordinate factor is the graph of a rectangular matrix. Here both the unknown and the maps used
+for comparison must be invertible. We further insist that each
+comparison be with the identity or a single elementary change.
+
+There is a reason to change which basis the elementary steps use.
+Even distances to \emph{every} permutation of one basis can
+miss distinctions. Over $\F_2$ take odd-weight vectors $a,b$
+with $b^\top a=0$. For every permutation $P$,
+\[
+           \rk(I+ab^\top-P)=\rk(I-P)+1 .
+\]
+Indeed both the row and column spaces of $I-P$ consist entirely
+of even-weight vectors. These involutions therefore have identical
+answers. For $a$ the first unit vector alone there are $2^{n-2}$
+choices of $b$.
+
+\begin{theorem}\label{unitball}
+In every finite dimension over a field $\mathbb K$, report only which invertible $T$
+with $\rk(T-I)=1$ satisfy
+\[
+                           d(G,T)<d(G,I).
+\]
+Over fields of more than two elements this list determines $G$.
+Over $\F_2$ it determines exactly $\{G,G^{-1}\}$. The tests
+then run over swaps in arbitrary bases. If the maps differ,
+one more distance to an invertible $T$ with $\rk(T-I)=2$,
+chosen after recovering the pair, decides between them.
+\end{theorem}
+
+\begin{proof}
+Put $A=G-I$ and write the test as $T=I+uv$, with $u$ a
+nonzero vector and $v$ a nonzero form. It is invertible when
+$v(u)\ne-1$. Over $\F_2$ this says $v(u)=0$. Take a basis
+of $\ker v$ starting with $u$, and replace $u$ by $z,z+u$
+for any $v(z)=1$. The test interchanges those two vectors.
+
+\smallskip\noindent
+\emph{Implications of a rank decrease.}
+Put $E_u=\{x:Ax=u\}$. Rank drops if and only if
+\begin{equation}\label{Y:fibre}
+              E_u\ne\varnothing\quad\text{and}\quad
+                       v(x)=1\ \text{for every }x\in E_u .
+\end{equation}
+Indeed a drop gives a new kernel vector, which can be scaled
+to lie in $E_u$. If $y\in E_u$ with $v(y)\ne1$, then
+$(A-uv)y=(1-v(y))u$. The image of $A-uv$ would then contain
+the image of $A$. Conversely \eqref{Y:fibre} says that the
+whole old kernel remains and at least one new vector enters.
+
+For each $u$, intersect the hyperplanes $v(x)=1$ reported
+by the favourable answers. Use the empty set if there are
+no answers for this $u$. The resulting set is
+\[
+       \begin{cases}
+        E_u & (|\mathbb K|>2),\\
+        E_u\cup(E_u+u) & (\mathbb K=\F_2).
+       \end{cases}
+\]
+Condition~\eqref{Y:fibre} puts $E_u$ in the intersection whenever
+there is a favourable answer. Over $\F_2$ every permitted
+form kills $u$, so the translate belongs too.
+For the reverse inclusion suppose $E_u$ is nonempty and $x$
+lies outside the proposed set. Take a form $f$ nonzero on
+the three vectors
+\[
+                         u,\quad Gu,\quad u-Ax .
+\]
+Over a larger field three proper hyperplanes cannot cover the
+dual space, by counting for finite fields and by multiplying
+their equations for infinite fields. In the binary case we
+require value one on all three vectors. The only possible
+odd dependence would be that their sum is zero. That would
+give $Ax=Gu$, or $A(x+u)=u$, excluded by assumption.
+Thus $v=fA/f(u)$ works. It gives a drop, $1+v(u)\ne0$
+and $v(x)\ne1$. Taking $x=0$ proves in particular that
+every nonempty fibre is detected.
+
+For a larger field this recovers all nonfixed arrows of $G$.
+Over $\F_2$ the second set records exactly the unordered edges
+$\{x,x+u\}$ of those arrows. Any other linear map with those
+edges agrees at each vector with $G$ or with $G^{-1}$.
+The two agreement subspaces cannot cover a vector space unless
+one is the whole space. Conversely inversion preserves rank
+distance and fixes the swaps.
+
+\smallskip\noindent
+\emph{Keeping track of the actual distances.}
+Write $r=\rk A$, $U=\im A$, $K=\ker A$ and $W=K^\circ$.
+Let $F:U\to V/K$ invert the induced map of $A$, and let
+$\pi:U\to V/K$ be the restricted quotient. Both $F$ and
+$F+\pi$ are invertible, since the latter is induced by
+applying $G$ to a representative of $Fu$. In the binary case
+$F+\pi$ corresponds to $G^{-1}$, as $G^{-1}-I=AG^{-1}$.
+For a swap the two exceptions to distance $r$ are
+\begin{align}
+  r+1 &\quad\Longleftrightarrow\quad u\notin U,\quad v\notin W,
+      \label{up}\\
+  r-1 &\quad\Longleftrightarrow\quad u\in U,\quad v\in W,\quad
+                         v(Fu)=1. \label{down}
+\end{align}
+For the increase, if $v$ is nonzero on $K$, the new image is
+$U+\langle u\rangle$. Otherwise the old kernel stays.
+The decrease is \eqref{Y:fibre}.
+
+\smallskip\noindent
+\emph{Breaking the binary tie.}
+Let $B:V/K\to U$ be the inverse of $F$ and $D=\pi B$.
+In a genuine tie $D\ne0$, and $I+D$ is invertible. Thus for
+some $x$, $y=Dx$ is independent of $x$. Let $X$ have columns
+$x,y$ and choose a left inverse $Y$ of $X$ killing $Dy$ if
+$Dy$ lies outside their span. Now $I_2+YDX$ is invertible.
+If the span is invariant this is restriction of $I+D$.
+Otherwise $YDX$ sends the first basis vector to the second
+and the second to zero.
+
+Write $Q:V\to V/K$ for the quotient. Then
+$T=I+BXYQ$ is invertible by the same two-dimensional test
+and $\rk(T-I)=2$. For either candidate with induced inverse
+$F'$ the distance to $T$ is
+\[
+                  r-2+\rk(I_2-YF'BX).
+\]
+Indeed on $V/K$ the kernel in question is that of $I-F'BXY$,
+which $Y$ identifies with $\ker(I_2-YF'BX)$, with inverse
+$F'BX$. For $F$ the answer is $r-2$, whereas for $F+\pi$
+it is larger by $\rk(YDX)>0$.
+\end{proof}
+
+\subsection{First steps in the absolute order}
+Denote the set of improving neighbours in Theorem~\ref{unitball}
+by $\mathcal D(G)$. Write
+\[
+             G\preceq H\quad\Longleftrightarrow\quad
+             d(I,G)+d(G,H)=d(I,H).
+\]
+This is the absolute order of \cite[Proposition 2.16]{hlr}.
+The improving neighbours are precisely the atoms below $G$,
+that is, the possible first steps of shortest paths to $G$.
+
+\begin{corollary}\label{atoms}
+Over a field of more than two elements,
+$\mathcal D(G)\subseteq\mathcal D(H)$ if and only if
+$G\preceq H$. Over $\F_2$,
+\[
+       \mathcal D(G)\subseteq\mathcal D(H)
+          \quad\Longleftrightarrow\quad
+                  G\preceq H\ \text{or}\ G^{-1}\preceq H.
+\]
+\end{corollary}
+\begin{proof}
+The reverse implications follow by the triangle inequality
+and the binary inversion symmetry. For the forward implications
+write $A=G-I$, $B=H-I$. Every nonempty fibre at $u\ne0$
+of $A$ gives an improving neighbour. Hence
+$\im A\subseteq\im B$. On the subspace $L=B^{-1}(\im A)$
+consider first $x$ with $Bx=u\ne0$. Every test reporting
+this $u$ for $G$ also reports it for $H$, so $x$ lies in
+the intersection of hyperplanes computed above. Hence $Gx=Hx$,
+with the additional binary possibility $G(Hx)=x$.
+
+For $w\in\ker B$ suppose $u=Aw\ne0$. Choose $x$ with $Bx=u$.
+Both $x$ and $x+w$ belong to the same intersection. Their
+$A$-images are therefore equal or, in the binary case, differ
+by $Au$. Equality is impossible. The other possibility gives
+$u=Au$, contradicting invertibility of $G$ in characteristic two.
+Thus $\ker B\subseteq\ker A$.
+
+The two agreement subspaces cannot cover $L$ unless one is
+all of $L$. After inverting $G$ if necessary over $\F_2$,
+which preserves $\im A$, we have $A=B$ on $L$. Now
+$\ker(B-A)=L$, of dimension $\dim\ker B+\rk A$. This is
+precisely the required rank equality.
+\end{proof}
+
+For permutations with transpositions the first steps remember
+exactly the partition into cycles. A transposition shortens the
+distance just when it splits a cycle. Thus $(1\,2\,3\,4)$ and
+$(1\,3\,2\,4)$ have the same six first steps, though neither is
+the inverse of the other. Inclusion of the lists is refinement of
+partitions. Every refinement occurs along a shortest path if we
+may choose the cyclic orders. Form the smaller cycles first, then
+join two cycles at a time within each target block. Each join
+decreases the cycle count by one.
+
+\Needspace{8\baselineskip}
+\subsection{Learning a binary identification by adaptive swaps}
+
+\begin{theorem}\label{Y:adaptive}
+Over $\F_2$ let $n\ge3$ and give the distance $r=\rk(G-I)>0$
+for free. Put $k=n-r$. To recover $\{G,G^{-1}\}$ the optimal
+worst-case number of swap distances is as follows, up to
+absolute constant factors.
+\[
+\begin{array}{lcc}
+\toprule
+ & r=1 & r\ge2\\
+\midrule
+\text{Adaptive, deterministic} &2^n&r2^k+r^2\\
+\text{Two rounds, error at most }1/3 &2^n&r2^k+r^2\\
+\text{One round, error at most }1/3 &2^n&r^2\,4^k\\
+\bottomrule
+\end{array}
+\]
+The error guarantee is for each input. The adaptive lower
+bound holds even with this error and arbitrarily many rounds.
+One round means choosing all the tests before seeing any answers.
+For one round without error, $O(\min\{4^n,nr4^k\})$ tests
+suffice. In particular, maximizing over ranks gives
+$\Theta(2^n)$ adaptive and $\Theta(4^n)$ nonadaptive tests,
+with or without randomization.
+\end{theorem}
+
+\begin{proof}
+The rank increase in \eqref{up} tests the two spaces $U,W$.
+The decrease in \eqref{down} reads the map between them.
+
+\smallskip\noindent
+\emph{Learning the map once the spaces are known.}
+Take a basis of $U$ adapted to $\ker\pi$. At each basis
+vector $u$ test a basis of the forms in $W$ killing $u$.
+This gives $Fu$ modulo $\langle\pi u\rangle$. For vectors
+with nonzero image also test their sums with the first such
+basis vector, omitting the zero sum. Since the nonzero images
+are independent, the undetermined coefficients of any difference
+of two solutions must all be equal. These $O(r^2)$ probes in
+one batch determine $F$ up to addition of $\pi$.
+
+\smallskip\noindent
+\emph{Learning the spaces.}
+For $k=0$ both spaces are full. For $k=1$ the no-increase
+test for $U\cup K$ costs at most $n-1$ probes per vector
+by using a basis of its annihilator. Take $O(n)$ coordinate
+three-spaces covering the coordinate directions. On each,
+the indicator of the hyperplane $U$ is changed at most once
+by union with $K$. Distinct restrictions of hyperplane
+indicators differ in four of the eight positions. This recovers
+$U$ in one batch. Recover $W$ dually.
+
+For $k\ge2$ find forms $v,w$ independent modulo $W$. To test
+whether a form belongs to $W$ use a basis of its kernel in
+\eqref{up}. Find a coordinate form $v$ outside $W$, then scan
+coordinate forms $w$ until $w,v+w$ are both outside $W$.
+This costs $O(n^2)$ probes. For any $u\ne0$ at least one of
+$v,w,v+w$ annihilates $u$. One such probe now tests $u\in U$.
+While the known vectors span less than $U$, take a $(k+1)$-space
+disjoint from their span. It contains a nonzero member of $U$.
+Enumerate it to find one. Recover $W$ dually. This costs
+$O(n^2+r2^k)=O(r^2+r2^k)$ probes.
+
+With randomness, all the space tests fit in the first round.
+Choose two independent uniform draws $v,w$ from $V^*$. Their
+images modulo $W$ are linearly independent with probability at
+least $3/8$. Certify this by witnessing an increase for each
+of $v,w,v+w$, using an independent uniform nonzero vector in
+the corresponding kernel. Discard triples containing zero.
+For a good triple each increase has conditional probability
+at least $1/2$. For each trial, prearrange also the membership
+tests just described on $Cr2^k$ uniform nonzero vectors.
+If the triple is certified these tests are exact. Every
+hyperplane of $U$ misses $2^{r-1}$ members of $U$, so the
+probability of failing to span is at most $2^r e^{-Cr/2}$.
+A sufficiently large absolute $C$ and a constant number of
+trials in each direction suffice. The second round learns $F$.
+
+\smallskip\noindent
+\emph{Lower bound for learning the spaces.}
+For $r\ge2$ fix an invertible $r$ by $r$ matrix $D$ with
+$I+D$ invertible. Use companion blocks for $x^2+x+1$ and
+$x^3+x+1$. In dimensions $r,k$ put
+\[
+             (G-I)(x,y)=(Dx,HDx)
+\]
+for a uniform linear map $H:\F_2^r\to\F_2^k$. The image
+is its graph and the kernel is fixed. One swap test with
+vector $(a,b)$ can be simulated by the single yes-or-no
+question $Ha=b$. In the yes case $F(a,b)$ has first component
+$D^{-1}a$. The output pair determines the graph.
+
+Fix the coins. Whenever $a$ lies in the span of earlier
+affirmative arguments, the answer can be supplied for free.
+Thus at most $r$ paid answers are affirmative. A depth $d$
+procedure has at most $\sum_{j=0}^r\binom dj$ transcripts,
+after padding with negative answers. Average success at least
+$2/3$ requires at least $(2/3)2^{kr}$ transcripts for some
+choice of coins. For $k\ge1$ this forces $d\ge r$ and then
+$(ed/r)^r\ge (2/3)2^{kr}$. This proves the $r2^k$ term.
+For $k=0$ it is absorbed by $r^2$.
+
+\smallskip\noindent
+\emph{Lower bound for learning the map.}
+For $r\ge3$ take $G-I$ equal to $D$ on an $r$-space and
+zero on a fixed complement. Keep the companion blocks on
+the diagonal and vary all blocks strictly above them.
+There are at least $2^{r(r-3)/2}$ choices. Identifying
+inverses costs at most a factor two. For $r=3$ take also
+conjugates of the companion matrix, for instance its transpose
+which is distinct and is not its inverse. For $r=2$ and $n\ge4$
+take fixed $U\subset K$ of dimension two and codimension two
+respectively. All six isomorphisms $V/K\to U$ work, giving
+involutions. Thus with $U,W$ fixed we have
+$M\ge2^{c r^2}$ distinct answers for some absolute $c>0$.
+The single exception $r=2,n=3$ needs at least one test
+since even the image can vary. Counting transcripts gives
+$\Omega(r^2)$ for arbitrary adaptation.
+
+Choose uniformly among the $M$ inputs, conjugate by a uniform
+change of basis and reveal that change after choosing the tests.
+Only probes in $U\times W$ can distinguish the inputs, each by
+one bit. By conjugacy of the $N=(2^n-1)(2^{n-1}-1)$ swaps the
+count $t$ of such probes among $d$ has $\mathbb E t\le d4^r/N$.
+For $t\le(\log_2 M)/4$ success is at most $2^t/M\le2^{-3/4}<2/3$.
+Thus success $2/3$ requires $\mathbb E t=\Omega(\log M)$,
+giving $d=\Omega(r^2 4^k)$ even with randomness.
+
+\smallskip\noindent
+\emph{One round suffices at that cost.}
+Take uniform independent swaps. Keep the pairs where rank
+decreases. For each nonzero $u\in U$, at least $2^{r-2}$
+forms $v\in W$ give a decrease, since $Fu$ is neither zero
+nor $\pi u$. The dual assertion holds as well, since $F$
+and $F+\pi$ are invertible. The probability of a decrease
+outside any specified hyperplane of either space is therefore
+at least $2^{2r-3}/N$. Thus the decreases recover the two
+spaces by taking spans once every hyperplane is escaped.
+
+To distinguish $F$ from $F+H$ for $H\notin\{0,\pi\}$,
+at least $2^{r-2}$ vectors $u$ avoid both $\ker H$ and
+$\ker(H+\pi)$. For each such $u$ at least $2^{r-2}$ forms
+in $W$ annihilate $u$ and satisfy $v(Hu)=1$. Thus the
+probability of distinguishing the two is at least
+$2^{2r-4}/N$. Take a union bound over fewer than $2^{r+1}$
+hyperplanes and at most $2^{r^2}$ maps $H$. This proves the
+one-round upper bound with error. A further union bound over
+all inputs, at most $2^{2nr}$ by rank factorization of $G-I$,
+gives the deterministic existence assertion. One can always
+ask for all $N$ distances.
+
+\smallskip\noindent
+\emph{Rank one.}
+Here $G$ is itself a swap. For each nonzero $u$ choose two
+different nonzero forms annihilating it. Neither probe increases
+the rank exactly when $u$ is the hidden vector. Recover the form
+dually. Conversely a test returns two unless its vector or
+form matches the hidden one, accounting for at most $2^n$
+possibilities. On a uniform hidden swap, following the branch
+on which every answer is two bounds the success probability
+by $(d2^n+1)/N$ for a depth $d$ procedure, also after averaging
+over its coins.
+\end{proof}
+
+\begin{corollary}\label{bits}
+Keep $r$ known but let each query say only whether the rank
+decreased. At error $1/3$ the optimal adaptive cost is
+$\Theta(4^k+r^2)$ and three rounds suffice. In a single
+round the cost is $\Theta(r^2\,4^k)$, even for $r=1$.
+\end{corollary}
+\begin{proof}
+For the adaptive lower bound it remains to prove the $4^k$
+term when $k>0$. Conjugate one example by a uniform change
+of basis. Each probe decreases rank with probability at most
+$4^r/N$. Along the branch of all negative replies the final
+guess succeeds on at most half the inputs, since the image
+is uniform among $r$-spaces. A union bound proves the claim,
+including for randomized algorithms. At rank one only the
+hidden swap gives a decrease. For larger ranks the one-round
+proof already used only decreases for its upper bound.
+
+For $r\ge2$ draw $O(4^k)$ uniform swaps in round one.
+By \eqref{down}, each succeeds with probability $\Omega(4^{-k})$.
+Hence with high constant probability we obtain any fixed
+number of independent samples conditional on success.
+The nonzero forms in $W$ then have weights within a factor two
+of each other. With high probability the spaces $U\cap\ker v$
+for the sampled forms span $U$. Indeed a zero restriction
+or two different restrictions suffice, and at most $2^{r-1}$
+of the $2^r-1$ forms have any given nonzero restriction.
+The dual statement holds for the vectors.
+
+In round two sample $Cr2^k$ uniform nonzero vectors in each
+such kernel. Successful ones are uniform on
+$\{u\in U\cap\ker v:v(Fu)=1\}$. Every linear hyperplane of
+$U\cap\ker v$ misses at least half this nonempty affine
+hyperplane. Thus each draw succeeds outside a prescribed
+hyperplane with probability at least $2^{-k-2}$.
+Union bound over at most $2^r$ hyperplanes per form.
+Dually recover $W$, then learn $F$ in round three.
+The middle cost satisfies $r2^k\le(r^2+4^k)/2$.
+\end{proof}
+
+\subsection{The query cost of one, two and three rounds}
+
+\begin{theorem}\label{Y:roundcost}
+Give $r$ for free and ask only whether each swap improves
+the distance. For all $n\ge3$, $1\le r\le n$ and $k=n-r$ the optimal
+two-round cost at error $1/3$ is
+\[
+                         \Theta(r^2+r4^k).
+\]
+More precisely, either the first round uses $\Omega(r4^k)$
+probes or the total is $\Omega(r^2 4^k)$, with worst-case
+counts. In particular, take $r=2^k$ and $n=r+k$. The costs with
+one, two and three rounds are respectively of orders
+$r^4,r^3,r^2$. Further rounds cannot improve the last order.
+\end{theorem}
+\begin{proof}
+In the first round take $O(r4^k)$ uniform independent swaps.
+The hyperplane estimate in Theorem~\ref{Y:adaptive} shows that
+the successful pairs span both spaces with high probability.
+Learn $F$ in the second round.
+
+For the converse the adaptive bound handles bounded $r$.
+Choose $U$ and $W$ independently and uniformly among the
+$r$-spaces in $V$ and $V^*$. Put $K=W^\circ$. For every
+choice fix $M=2^{\lfloor r^2/8\rfloor}$ representatives $F$
+of distinct inverse pairs and sample one uniformly. To see
+there are enough, put $\pi$ in the form $\diag(I_e,0)$.
+Take $F$ block upper triangular with the companion blocks of
+Theorem~\ref{Y:adaptive} on the first $e$ coordinates and singleton
+ones on the rest. For $e=1$ start instead with the swap matrix
+of size two. Then $F$ and $F+\pi$ are invertible, and at least
+$r(r-3)/2$ entries above the blocks are free. Pairing inverses
+loses at most a factor two.
+
+\smallskip\noindent
+\emph{A fixed batch of tests.}
+Allow conditioning on $U,W$ containing two prescribed spans
+of total dimension $q\le r/128$. In any fixed list of $d$ probes
+retain the pairs in $U\times W$, the only possible positives.
+If their tensors $u\otimes v$ span dimension $s$, there are at
+most $2^s$ possible answers for these spaces by \eqref{down}.
+With $b=\lfloor r/128\rfloor$,
+\[
+ \Pr(s\ge r^2/16\mid\text{containment})
+    \le (32d/(r^2 4^k))^b .
+\]
+Count ordered sequences of $b$ retained probes, their vectors
+and forms each independent modulo the corresponding span.
+After $j<b$ choices let $P,Q$ be the two enlarged spans.
+Excluded tensors lie in $P\otimes W+U\otimes Q$ of dimension
+at most $(q+2j)r<r^2/32$. The event therefore gives at least
+$(r^2/32)^b$ sequences. Yet each prescribed sequence survives
+with probability at most $4^{-kb}$. In each quotient a uniform
+subspace of codimension $k$ contains $b$ given independent
+vectors with probability at most $2^{-kb}$ by successive sampling.
+The two choices are independent.
+
+\smallskip\noindent
+\emph{Encoding the first answers.}
+Fix the coins and suppose the first batch costs at most
+$\epsilon r4^k$ and the total $d\le\delta r^2 4^k$.
+A positive first answer certifies two memberships, $u\in U$
+and $v\in W$. With probability at least $5/6$ the first list
+contains at most $t=\lfloor 24\epsilon r\rfloor$ probes satisfying
+both memberships and at most $2^{k+1}(t+1)$ satisfying at
+least one. This follows by Markov's inequality, since the
+expected counts are at most $\epsilon r$ and $2^{k+1}\epsilon r$.
+
+Read the first list in order and keep the two spans of the
+vectors and forms in the positives so far. For each positive
+record how many of its components are new, that is, outside
+the corresponding span. Also record its index among the probes
+of that type since the start. The partial record
+determines both spans, so these instructions decode uniquely.
+On the event just described the numbers of possible indices
+for types $0,1,2$ are at most
+\[
+       t,\qquad 2^{k+1}(t+1),\qquad \lfloor\epsilon r4^k\rfloor.
+\]
+Indeed an old component already certifies one membership.
+Within each type the indices increase. Thus for a prescribed
+string with $t_i$ positives of type $i$ and $q=t_1+2t_2$,
+the number of records is at most
+\[
+ \prod_{i=0}^2\binom{2^{ki+1}(t+1)}{t_i}
+ \le 2^{kq}\prod_{i=0}^2 \frac{(2(t+1))^{t_i}}{t_i!}
+ \le 2^{kq} e^{6(t+1)}.
+\]
+Here $q$ equals the sum of the final dimensions.
+For each record join the two batches it prescribes. The probability
+that $U,W$ contain its spans is at most $2^{-kq}$.
+Take $2t\le r/128$. Applying the fixed batch bound and summing
+over records, the factors $2^{kq}$ cancel. The probability that
+some such record has containment and $s\ge r^2/16$ is at most
+$3^{t+1}e^{6(t+1)}(32\delta)^b=o(1)$ for small absolute
+$\epsilon,\delta$.
+
+Finally, for \emph{fixed} spaces there are at most $2^t$
+possible first transcripts on the stated event, since only
+the probes satisfying both memberships can be positive.
+Outside the exceptional events the two batches therefore
+distinguish at most $2^{t+r^2/16}$ possibilities. The probability
+of success is at most $1/6+o(1)+2^{t+r^2/16}/M<2/3$,
+also after averaging over the coins. The adaptive lower bound
+supplies the $r^2$ term.
+\end{proof}
+
+For $k\le C\log_2r$ there is a shorter count. Suppose
+$d\le\epsilon r4^k$. Except with probability $1/6$ there are at
+most $6\epsilon r$ first positives, by the expectation bound.
+Listing their positions and padding gives at most
+$L=(d+1)^{\lceil6\epsilon r\rceil}$ transcripts. Join the two
+batches for each. The fixed batch estimate with $q=0$ bounds the
+probability that any has $s\ge r^2/16$ by
+$L(32\epsilon/r)^b=o(1)$ for small $\epsilon=\epsilon(C)$,
+since $d\le r^{1+2C}$. Thus the same success bound follows with
+$L$ in place of $2^t$.

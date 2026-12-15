@@ -1,0 +1,9 @@
+RB   23282 matrices with specified matchings and binary changes, orders 1 through 3
+RI   537922 decompositions and walk lengths over F2 and F3, 26 equalities
+SP   36016 marked terms on three bits over F2 and F3, 81 equalities
+ML   706 homogeneous tests at infinity, N=3 and d=2 over F3 and F5
+CR   87 pairs of cycle parameters over F2, F3, F5 and F7
+CR   512 three-bit sets recovered by prefix orders over F2 and F3
+OW   32768 public strings for a repeated generator image, 6 bad Toeplitz choices
+TC   255 nonzero differences over F4, peak normalized inner product 1/2
+TP   1372 triples of powers at most seven over F2, F3, F5 and F7

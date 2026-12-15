@@ -1,0 +1,1817 @@
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cost}{\mathcal R}
+\newcommand{\axis}[1]{\langle #1\rangle}
+\newcommand{\FF}{\F_2}
+
+\noindent
+On a cycle impose one equation $x_i+x_{i+1}=b_i$ per edge over
+$\FF$. After deleting any edge, translating the variables
+identifies any two choices of the right sides. With all edges
+present their sum matters. We ask how much more than a parity
+can be lost this way.
+
+Let $M$ be a finite dimensional space over $\FF$.
+A labelled list $K$ of subspaces is \emph{coordinate} in a basis
+if every member is spanned by a subset of that basis. Put
+\[
+ d(X,Y)=\dim X+\dim Y-2\dim(X\cap Y),\qquad
+ \cost(K)=\min_{J\ \text{coordinate}}\sum_i d(K_i,J_i).
+\]
+A basis is counted at budget $B$ when some list coordinate in it
+attains cost at most $B$. We count the basis once, without
+ordering its vectors.
+
+\begin{theorem}\label{F:main}
+Given a Boolean circuit $C(b,h)$ with $m\ge1$ public bits $b$
+and any number of witness bits $h$, one can construct in polynomial
+time two coordinate lists, $m$ disjoint transpositions of a fixed
+ambient basis, and an integer $B$. Apply transposition $i$ to
+the right list when $b_i=1$. For the combined list $K(b)$,
+\begin{align*}
+ \cost(K(b))&=B+\mathbf 1\{\text{no }h\text{ satisfies }C(b,h)=1\},\\
+ \#\{\text{bases at }B\}&=\#\{h:C(b,h)=1\}.
+\end{align*}
+The bijection in the second line is computable in both directions
+in polynomial time. A counted basis carries no choice of repair
+as part of its data. The members are distinct, and those on the
+right form a direct sum. For every proper set of labels and every
+$b,b'$ there is a linear automorphism of $M$ taking all the
+selected members of $K(b)$ to their counterparts in $K(b')$.
+\end{theorem}
+
+The automorphism may depend on the omitted label. Even the
+dimensions of the sum and the intersection on the full list
+are fixed, since the left side spans $M$ and two right members
+meet in zero.
+
+Taking a verifier for circuit satisfiability gives $\mathrm{NP}$-completeness
+of the budget decision problem. Counting bases within budget is
+$\#\mathrm P$-complete under parsimonious reductions. For membership
+we must test a fixed basis without guessing repaired subspaces.
+We give the test in \S\ref{testbasis}.
+
+Sections~\ref{warm} and~\ref{registers} measure how far one
+answer is from another. For their application to simultaneous
+choice see Proposition~\ref{section}.
+
+The proof uses the bit equations also used in \S\ref{loc:repair16-10}.
+There a missing right member lets us change the public bits by
+a translation along a path. Here we put a variable on the path
+for \emph{every left member as well}. Keeping that member
+fixes the variable at zero. To make this work we must control
+the price of moving the left spaces. Simply requiring more
+untouched copies would leave a circular count, since each copy
+now requires its own variables.
+
+\section{Low-rank changes of basis}\label{alignment}
+
+Write
+\begin{equation}\label{F:decomp}
+  M=W\oplus\bigoplus_{j=1}^p E_j,\qquad
+  S_j=E_j\oplus W_j,\qquad W_j\subseteq W ,
+\end{equation}
+where $W$ has a fixed basis and each $W_j$ is coordinate in it.
+We call the $S_j$ and the individual axes of $W$ the
+\emph{prescribed spaces}. A basis respecting them consists
+of the fixed basis of $W$ and, for each $j$, a basis of $E_j$
+lifted by a linear map $E_j\to W_j$. Indeed the vectors of
+the basis in $S_j$ outside $W$ must project to a basis of $E_j$.
+These sets of vectors for different $j$ are disjoint and their
+sizes exhaust the dimension.
+
+\begin{lemma}\label{F:align}
+Suppose each prescribed space has a coordinate approximation
+in a basis $\mathcal B$, with sum of distances $D$.
+There is an automorphism $g$ taking $\mathcal B$ to a basis
+respecting all prescribed spaces, with
+\[
+                         \rk(g-1)\le 2D .
+\]
+\end{lemma}
+\begin{proof}
+Let $S'_j$ be the approximations to $S_j$, spanned by
+$X_j\subseteq\mathcal B$. Let $d^-_j,d^+_j$ be the
+codimensions of $S_j\cap S'_j$ in $S_j,S'_j$, respectively.
+Projection to $E_j$ has rank at least $\dim E_j-d^-_j$ on
+$X_j$, already on the intersection. Choose a maximal subset
+of $X_j$ with independent projections. In concatenating these
+lists, keep all occurrences of a vector chosen more than once.
+
+Project each occurrence from list $j$ to $S_j$ by keeping its
+$E_j,W_j$ coordinates. The matrix of changes has rank at most
+$\sum_j d^+_j$, since the change on $S'_j$ vanishes on
+$S'_j\cap S_j$. The projected list is independent modulo $W$.
+The original list therefore has rank modulo $W$ at least
+\[
+               \sum_j\dim E_j-\sum_j(d^-_j+d^+_j).
+\]
+Choose a maximal sublist independent modulo $W$ before the
+projection. Its entries are now distinct. Replace each by
+its assigned projection. These replacements remain independent
+modulo $W$ and can be extended block by block.
+
+Keep also all the specified $W$ basis vectors already present.
+Each missing one costs at least one in the axis approximations.
+Thus at most $D$ positions remain to complete the basis.
+Together with the first changes the total rank is at most
+$D+\sum_j d^+_j\le2D$.
+\end{proof}
+
+Suppose now each prescribed space $S$ has $N\ge2$ designated
+left members whose pairwise intersections are $S$, with distinct
+labels for all these groups. Other left members are allowed.
+If the total left cost in a basis is $s$, intersect the two
+cheapest repairs in each group. These give approximations as
+above with
+\begin{equation}\label{estimate}
+                     D\le 2s/N.
+\end{equation}
+Indeed intersection with a fixed space is nonexpanding for $d$,
+as is seen on each of the two quotients by the intersection.
+Use the triangle inequality and the bound on the two smallest
+costs by twice the average.
+
+The approximations need no joint choice. Each is an
+intersection of subspaces coordinate in the given basis.
+
+For any subspace $J$ one has $d(J,gJ)\le2\rk(g-1)$, by
+restricting to the fixed vectors in $J$. Thus for $R+1$ right
+members the cost of any coordinate repairs increases by at most
+\begin{equation}\label{stability}
+                    \frac{8(R+1)}{N}\,s
+\end{equation}
+when we transport those repairs to the new basis. If the factor
+is less than one, any lower bound on the right cost in respecting
+bases holds for the total cost, strictly so if $s>0$. Crucially
+the factor does not involve the dimensions of the $E_j$.
+
+\section{Testing whole blocks by linear equations}\label{test}
+
+We specify rows whose span is a right member. In a basis
+respecting \eqref{F:decomp}, the freedom in a block $E$ is a
+linear map $x:E\to W_E$ and a basis of $E$. We use the values
+of $x$ on the original basis vectors as variables, even if
+the projected basis changes.
+
+A test on one, two or three variables requires their sum to
+equal $a\in W$. Each variable is attached to its own vector
+$e_i$ and has value $x_i$. Make a list of equations as follows.
+\[
+\begin{array}{c|l|l}
+  \text{arity}&\text{equation}&\text{extra equations}\\ \hline
+ 1&x_1=a&\\
+ 2&x_1+x_2=a&x_1+x_3=0\\
+ 3&x_1+x_2+x_3=a&x_1+x_4=0,\quad x_2+x_5=0 .
+\end{array}
+\]
+Each extra variable is new, with the same allowed space as the
+one it copies. For each equation $\sum_{i\in I}x_i=a_I$ put
+two rows into the member,
+\begin{equation}\label{F:rows}
+             c+\sum_{i\in I}e_i+a_I,\qquad
+             c'+\sum_{i\in I}e_i+a_I,
+\end{equation}
+using fresh private coordinates $c,c'$. These have allowed
+space zero.
+
+Several tests of the same arity can run in parallel on copies
+of $H=\FF^d$. For each variable position, including copies,
+take $d$ distinct original coordinates in a single block,
+and similarly for each private position. Different positions
+use distinct blocks. Use the rows \eqref{F:rows} separately at
+each of the $d$ indices, with arbitrary right sides.
+The same block may have other coordinates unused in this member.
+Within one member, separate batches of tests use disjoint blocks.
+
+\begin{lemma}\label{F:projection}
+Project away $W$. For a batch of arity $j$ the distance from
+the projected row space to a sum of subspaces, one in each
+block, is at least $(2j-1)d$. Equality requires precisely the
+full used part of every block. The same holds in any arity
+over a field, copying the first $j-1$ variables and allowing
+arbitrary nonzero coefficients on the indicated positions,
+constant across the batch.
+\end{lemma}
+\begin{proof}
+It suffices to work in the used parts. Intersect the proposed
+space in each block with that part. This preserves the
+intersection with the row space and saves every extra dimension.
+
+Put $r=2j-1$. In the used parts the projected row space is
+the kernel of a check matrix $C$ with $2r+1$ columns, tensored
+with $1_H$. Its first $r$ columns are the identity, with units
+$e_1,\ldots,e_j$ for the variables and $e'_1,\ldots,e'_{j-1}$
+for their copies. Each private pair contributes two copies of
+the negated coefficient vector of its equation. This follows
+by reading the coefficient of each row at its private position.
+Write $\alpha$ for the repeated vector supported on all $e_i$
+and $\beta_i$ for that supported on $e_i,e'_i$.
+
+Deleting any column leaves two disjoint bases. Indeed one copy
+of each repeated vector together with $e_1,\ldots,e_{j-1}$
+forms a basis. The remaining columns are
+\[
+               e_j,\ e'_1,\ldots,e'_{j-1},\
+               \alpha,\ \beta_1,\ldots,\beta_{j-1}.
+\]
+Their space of relations has dimension one and a generator
+uses every column. Indeed the coefficient of $\alpha$ determines
+all the others by reading the $e_i$ and then the $e'_i$.
+We may arrange that the deleted column is in this second
+list unless it is an $e_i$ with $i<j$. In that case take
+$e'_i$ in place of $e_i$ in the first basis. It is still
+a basis since $\beta_i$ belongs to it. The remaining columns
+after deletion are the second list less $e'_i$.
+
+Let $T_i$ be the proposed subspaces of the copies of $H$ and
+$\rho$ the rank of the check map on $\bigoplus T_i$. For any $\ell$
+partition the other columns into two bases. On each basis the
+restricted images are independent, so $\sum_{i\ne\ell}\dim T_i\le2\rho$.
+By rank-nullity the distance is
+\[
+ (r+1)d-\sum_i\dim T_i+2\rho\ge (r+1)d-\dim T_\ell\ge rd.
+\]
+Equality requires every $T_\ell=H$ and these spaces suffice.
+Theorem~\ref{C2:profile} and \S\ref{loc:columns17-4} give more.
+The distance is $rd+\mathcal G(T)$. The deletion condition makes the full
+set of columns uniquely optimal, so
+$\mathcal G(T)\ge\operatorname{codim}_H\bigcap_i T_i$,
+with equality whenever all $T_i$ coincide.
+\end{proof}
+
+A right member $K$ may also contain a specified space
+$D_0\subseteq W$. Then $K\cap W=D_0$, by the private positions.
+Write $\pi$ for projection off $W$. For a coordinate repair $J$
+write $A=J\cap W$. One has
+\begin{equation}\label{distance}
+ d(K,J)=d(\pi K,\pi J)+d(D_0,A)
+        +2\dim\frac{\pi K\cap\pi J}{\pi(K\cap J)}.
+\end{equation}
+This follows by taking dimensions of the three projection
+sequences. By Lemma~\ref{F:projection} the projected prices add.
+Equality at their sum forces precisely the used subspaces, so
+$\pi J$ must contain every projected row. Such a row lifts to
+the intersection if and only if its residual
+$a_I+\sum_{i\in I}x_i$ belongs to $D_0+A$. Indeed on a projected
+block the chosen lift is the linear map $x$ read on the
+original coordinates.
+
+In particular for $D_0=0$ a test with all variables and right
+side on a single axis costs at least one extra dimension if its
+principal equation fails. One extra always suffices when using
+the original projected basis. Include the axis itself, which
+also covers any failure of a copy equation.
+
+\Needspace{9\baselineskip}
+\section{The two coordinate lists and the switches}\label{construction}
+
+Use five axes in $W$,
+\[
+ W=\axis{w_0}\oplus U\oplus V,\qquad
+ U=\axis{w_1,w_2},\quad V=\axis{w_3,w_4},\quad
+ u=w_1+w_2,\quad v=w_3+w_4 .
+\]
+The axes used to store verifier bits and the two planes
+used to transmit the public bits have separate coordinates.
+Only the first right member will relate them.
+
+\subsection{Encoding the verifier by wire equations}\label{loc:full16-7}
+
+Use scalar variables on $\axis{w_0}$, written as bits.
+Give every wire a variable, including a separate one for every
+witness bit, even an unused one. Use AND, NOT and copies.
+Fix a zero wire by a unary test. Negations and copies give binary
+equations. For $z=x\land y$ require the three triples
+\[
+              (\neg x,\neg y,z),\qquad
+              (\neg z,x,0),\qquad(\neg z,y,0)
+\]
+to be not all equal. The last two force $x=y=1$ when $z=1$,
+and the first forces $z=1$ when $x=y=1$. Use fresh equal
+copies where necessary to have distinct wire indices.
+Replace each triple by its three pairwise inequalities,
+moving negations to the right. Require the output to equal one.
+
+Write $t$ for the number of triples. For each of the $n$
+verifier wires, add $t+1$ pairs of opposing unary tests against
+zero and one. These reveal the wire directions in
+Theorem~\ref{F:depth} and will also work over larger fields.
+Put $s=t+(t+1)n$. A triple contributes either one or three
+failures and each opposing pair contributes one. Thus at least
+$s$ bit equations fail. Exactly $s$ failures require all
+prescribed constants and copies, honest evaluation, and
+acceptance. Honest evaluation never has more than $s+1$ failures.
+
+For each binary bit test in this list, add a further binary test
+explicitly equating its private copy from Section~\ref{test}
+with the variable it copies. Do this once, without iterating
+on the new tests. At $s$ failures all the added tests must hold.
+They will make the basis count exact even on a failed original
+test. Number the resulting tests $1,\ldots,R$, padding by
+tests of the zero wire until $R\ge4$. Each gets its own right
+member. Use separate one-dimensional blocks for all variables
+here and throughout the construction except where grouped below.
+
+\subsection{Transmission through the right family}
+
+Write $z_i$ for the verifier bit in public position $i$.
+For $Q=U,V$ and each $1\le i\le m$ introduce variables
+$y^Q_{i,1},\ldots,y^Q_{i,R}$, with values allowed in $Q$.
+The distinguished right member, numbered zero, includes
+\[
+                D_0=\axis{w_0+u,w_0+v}
+\]
+and the ternary tests, one per public bit,
+\begin{equation}\label{public}
+           z_iw_0+y^U_{i,1}+y^V_{i,1}=b_i u.
+\end{equation}
+Here and below specifying a test always includes its private
+copies and rows. All other members have $D_0=0$.
+
+Besides its bit test, right member $r$ for $1\le r\le R$
+includes, for each $i,Q$, the binary tests
+\begin{equation}\label{F:first}
+ y^Q_{i,r}+y^Q_{i,r+1}=0\quad (r<R),\qquad
+ y^Q_{i,R}+a^Q_{i,0}=0\quad (r=R).
+\end{equation}
+The variable $a^Q_{i,0}$ begins the part of the path
+indexed by left members.
+
+\subsection{Transmission through the left family}
+
+Assign every left label to one of the two planes.
+For $Q$ order its assigned labels from $1$ to $L_Q$.
+Both numbers will be positive. At its $j$th label use a
+private space
+\[
+                  T^Q_j=\axis{t^Q_{1,j},\ldots,t^Q_{m,j}} .
+\]
+The shift of $t^Q_{i,j}$, denoted by $\tau^Q_{i,j}$,
+is allowed in $Q$. We shall arrange that keeping that particular
+left member forces this shift to be zero. Add the following tests
+to the indicated right members.
+\begin{align}
+ a^Q_{i,j-1}+a^Q_{i,j}+\tau^Q_{i,j}&=0
+       &&\text{in member 1 for odd $j$, 2 for even $j$},\label{F:second}\\
+ a^Q_{i,L_Q}&=0&&\text{in member 3}.\label{last}
+\end{align}
+All $a^Q$ take values in $Q$. The two copies in
+\eqref{F:second} copy its first two variables, never a $\tau$.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1.28cm,y=.84cm]
+ \draw[thick] (0,0)--(10.52,0);
+ \foreach \x/\lab in {0/{0},1.5/{1},3.7/{R},5.35/{1},7.65/{2},10.52/{3}}{
+    \fill[white] (\x-.23,-.24) rectangle (\x+.23,.24);
+    \draw (\x-.23,-.24) rectangle (\x+.23,.24);
+    \node at (\x,0) {$\lab$};}
+ \foreach \x/\lab in {.73/{y_1},2.19/{y_2},3.13/{y_R},4.52/{a_0},6.11/{a_1},8.43/{a_j},9.84/{a_{L_Q}}}{
+   \node[above] at (\x,.07) {$\lab$};}
+ \node[fill=white] at (2.66,0) {$\cdots$};
+ \node[fill=white] at (6.91,0) {$\cdots$};
+ \node[fill=white] at (9.11,0) {$\cdots$};
+ \foreach \x/\lab in {5.35/{1},7.65/{j}}{
+     \draw[thick] (\x,-.24)--(\x,-1.37);
+     \draw[fill=black!10] (\x,-1.51) circle (3.8pt);
+     \node[right] at (\x,-.89) {$\tau_{\lab}$};}
+ \node[right] at (8.15,-1.51) {left labels};
+ \node[left] at (4.62,-1.25) {right members};
+ \draw[->] (3.7,-1.0)--(3.7,-.36);
+\end{tikzpicture}
+\caption{One path with $i,Q$ suppressed and $j$ even.
+A box names the right member imposing an equation.
+At a circle a left member sets its variable to zero.
+Omitting that member lets a change travel from the first
+box to the circle.}
+\label{path}
+\end{figure}
+
+The number of left labels may be large. We use only a fixed
+number of blocks \emph{per path}, independent of $L_U,L_V$.
+For each $i,Q$ take the following blocks.
+\begin{enumerate}
+\item All positions $t^Q_{i,j}$ form one block, with allowed
+shifts in $Q$. Write $T^Q=\bigoplus_j T^Q_j$ for the sum of
+these blocks over $i$.
+\item The positions of $a^Q_{i,j}$ form two blocks according
+to the parity of $j$, including zero, with shifts in $Q$.
+\item All odd links of \eqref{F:second} run as one batch and all
+even links as another. Each batch uses two fresh blocks for
+the copy positions, with shifts in $Q$, and six fresh blocks
+for the private positions in \eqref{F:rows}, with zero shifts.
+\end{enumerate}
+All remaining positions use individual one-dimensional blocks.
+In a batch of \eqref{F:second} the two $a$ positions have opposite
+parities. In \eqref{F:first} at $r=R$ and in \eqref{last}
+only a single position of an $a$ block is used. Within each
+right member different test positions therefore use distinct
+blocks, since $R\ge4$. In particular the tests in members
+$1,2,3$ from \eqref{F:first} use only $y$ variables.
+
+\subsection{Explicit dimension bounds}\label{sizes}
+
+We have now named the blocks $E_1,\ldots,E_p$ of
+\eqref{F:decomp}, including every private coordinate block.
+Count both batches in \eqref{F:second} for each plane. The number
+$p$ is determined before their dimensions. Put
+\[
+             N=16(R+1)(p+5),\qquad
+             L_U+L_V=3N(p+5).
+\]
+To each prescribed space $S$ assign $3N$ left labels.
+All these labels use a plane $Q$ such that
+\begin{equation}\label{transverse}
+                   S\cap(T^Q\oplus Q)=0 .
+\end{equation}
+This choice is possible before setting any block dimensions.
+A block with shifts in one plane uses the opposite plane for
+its labels, including for the blocks forming $T^U$ or $T^V$.
+For an axis in a plane do likewise. For the other spaces use $U$. In particular $L_U,L_V\ge3N$.
+
+This determines the sizes in \eqref{F:second} and hence every
+block dimension. Each is at most $m(3N(p+5)+1)<2^N$,
+since $m\le n\le R$ and $3N^3+N<2^N$ for $N\ge16$.
+Number the positions in each block by distinct $N$-bit strings.
+Every left label has an assigned terminal $T^Q_j$. Its member
+has the form
+\begin{equation}\label{left}
+                           S'\oplus T^Q_j .
+\end{equation}
+Of the labels assigned to $S$, use $N$ ordinary ones with
+$S'=S$. Their pairwise intersections are $S$.
+For $S=E_b\oplus W_b$ use the remaining $2N$ labels for
+the two values of each bit position. Take $S'$ to be $W_b$
+plus the span of all positions in $E_b$ with that bit value.
+For a $W$ axis keep $S'=S$ throughout.
+
+This completes the polynomial construction. All the left
+members are coordinate in the original basis. The right members
+form a direct sum, since every test row has a private coordinate
+and the only pure rows in $W$ form a basis of $D_0$ at member zero.
+They are therefore coordinate in some basis. Each left member
+contains a nonzero pure terminal subspace and no right member
+does. Left members for the same plane are distinct by
+intersection with $T^Q\oplus Q$. For opposite planes,
+a member containing a terminal of the opposite plane must
+include that entire plane by construction, which distinguishes
+it from the label owning that terminal by \eqref{transverse}.
+
+Use the all-zero public input for the fixed right list.
+For each $i$ in the principal equation of \eqref{public}
+replace $c'$ of its row pair \eqref{F:rows} by $c'+u$ in the
+ambient basis used for specifying permutations. Exchanging
+$c$ with $c'+u$ sends $c'$ to $c+u$ and toggles that right
+side. These exchanges have disjoint pairs of positions.
+
+\section{Minimum cost and multiplicity}\label{full:cost}
+
+Let $B_0$ be the sum of the projected prices from
+Lemma~\ref{F:projection}, counting each batch with its multiplicity.
+Put
+\[
+                              B=B_0+2+s .
+\]
+First work in a basis respecting the prescribed spaces.
+The least distance of $D_0$ in member zero from a coordinate
+subspace of $W$ is two, attained only by zero. Indeed its three
+nonzero vectors have weights $3,3,4$, and together they use all
+five coordinates. A coordinate space meeting $D_0$ in a line
+therefore costs at least three, as does one containing $D_0$.
+By \eqref{distance}, equality at the lower bound for this
+member thus requires
+\begin{equation}\label{inputcondition}
+        z_i w_0+y^U_{i,1}+y^V_{i,1}+b_i u\in D_0
+                    \qquad(1\le i\le m).
+\end{equation}
+It also requires the copies in these tests to be exact, since
+$D_0$ meets each of $\axis{w_0},U,V$ in zero.
+
+In each positive member the verifier test and the tests for
+$U,V$ are on disjoint coordinates, even in $W$. Their costs
+add. Each failed verifier equation therefore costs at least
+one beyond the projected price. At least $s$ fail.
+This proves the lower bound $B$ on the right. For equality
+there must be exactly $s$ failures. All the tests in either plane
+must attain their projected price, forcing every equation there,
+including copies, to hold. At a true verifier test the private
+copy, when present, is forced as well. At a false binary test the
+additional explicit copy test is true and forces the same
+copy. The extra tests themselves have true principal equations,
+so their private copies are forced.
+
+Return now to an arbitrary repairing basis. If the sum of
+its left costs is positive, \eqref{stability} gives total
+cost strictly greater than $B$. Thus at budget $B$ all the
+left members \eqref{left} are coordinate. By ordinary
+intersections the prescribed spaces are coordinate. Intersecting
+a member with its prescribed space recovers $S'$ by
+\eqref{transverse}. Intersecting all bit choices for one position
+$e$ then gives $\axis e\oplus W_b$ in its block $E_b$.
+Consequently the entire basis consists of the specified $W$
+axes and one vector $e+x_e$ at each original position. This
+uses that the only nonzero scalar is one.
+
+For each $Q$ the space $T^Q\oplus Q$ is coordinate, as the
+sum of the prescribed spaces on its terminal blocks. Its
+intersection with the member owning $T^Q_j$ is exactly $T^Q_j$.
+Thus all $\tau^Q_{i,j}=0$. Equations \eqref{last}, \eqref{F:second}
+and \eqref{F:first} now force all the $a$ and $y$ variables to
+vanish, in that order. Condition \eqref{inputcondition} gives
+$z_i=b_i$, because
+\[
+                D_0\cap\axis{w_0,u}=\axis{w_0+u}.
+\]
+The verifier equations at exactly $s$ failures give a satisfying
+witness.
+
+Conversely set $z=b$, set the two paths for each bit to zero
+and evaluate the verifier honestly on any witness. Take all
+copies equal to their originals and use the shifted basis with
+these values. It keeps every left member coordinate. On the
+right use the full used projected blocks and no $W$ axes,
+except for adding $w_0$ at each failed verifier test.
+Formula \eqref{distance} gives cost $B$ on acceptance and
+$B+1$ on rejection. At budget $B$ every basis vector was forced
+by the witness, including all private copies. Each witness bit
+has its own position, so distinct witnesses give distinct
+bases. This proves both numerical assertions of
+Theorem~\ref{F:main}.
+
+\section{Isomorphism after a single deletion}\label{full:deletion}
+
+Fix two public inputs. We exhibit an isomorphism after each
+possible deletion. It suffices to toggle a single bit $i$.
+Only the paths for $i$ need to move. Moving a variable by
+$w\in W$ means adding $w$ to its original basis vector.
+Do the same for every private copy of that variable.
+These simultaneous changes are invertible shears fixing $W$.
+
+If member zero is absent, the remaining members already agree.
+If right member $r>0$ is absent, move $y^U_{i,j}$ by $u$
+for $j\le r$. This toggles \eqref{public} and preserves the
+other right members. The only affected link in \eqref{F:first}
+is in the deleted member. Every left space is preserved, since
+any prescribed space or bit restriction containing a moved
+position includes its whole allowed plane.
+
+Suppose a left member assigned to $Q$ is absent, with terminal
+$T^Q_j$. Write $w_Q=u$ or $v$ according as $Q=U$ or $V$.
+Move by $w_Q$ the positions
+\[
+       y^Q_{i,1},\ldots,y^Q_{i,R},\qquad
+       a^Q_{i,0},\ldots,a^Q_{i,j-1},\qquad t^Q_{i,j}.
+\]
+All links of \eqref{F:first} and \eqref{F:second} are preserved.
+At link $j$ the two changes are in the preceding $a$ variable
+and the terminal. The last equation stays fixed. Member zero
+is changed as required, since $v+u\in D_0$. Every remaining
+left member is preserved. In fact the only terminal summand
+in \eqref{left} on which the shear can act is the omitted one.
+Any occurrence of a moved position inside a prescribed space
+or one of its bit restrictions comes with the whole plane $Q$.
+This proves the deletion assertion and completes the theorem.
+
+\subsection{Testing a proposed basis}\label{testbasis}
+
+For one member $K$ let $v_j$ be the images of a given basis
+in $M/K$. The distance to the nearest coordinate space equals
+\[
+ \dim K-\max_{U\subseteq M/K}
+          \big(\#\{j:v_j\in U\}-2\dim U\big).
+\]
+Indeed selecting a set of basis vectors costs $\dim K$ minus
+its cardinality plus twice the rank of their images. Take their
+span in one direction and all available vectors in the other.
+Count the zero columns separately. Each remaining column
+contributes the intersection dimension with its line.
+With fewer than two remaining columns the maximum on them
+is zero. Otherwise the integer price cut in \S\ref{loc:slopes16-1}
+computes this maximum in polynomial time.
+Thus one can guess a basis in lexicographic order and test it
+in polynomial time, counting it just once.
+
+For either complexity assertion it suffices to use a circuit
+obtained by unrolling a polynomial-time test of a public string
+and a fixed length witness. One can record the nondeterministic
+choices of a polynomial-time machine by such a witness, requiring
+all unused positions to be zero. This gives exactly one witness
+per accepting path. Theorem~\ref{F:main} preserves that count
+without division.
+
+\Needspace{9\baselineskip}
+\section{Generating the image lines by sums and intersections}\label{lattice}
+
+The labels themselves generate every subspace. The depth
+needed to read the bits is determined up to a constant.
+
+\begin{theorem}\label{F:depth}
+Write $L$ for the number of labels. Each public bit can be
+read from the dimension of a subspace given by a fixed expression
+of depth $O(\log L)$ in the labels, using binary sums and
+intersections. Any such expression with nonconstant dimension
+has depth at least $\lceil\log_2 L\rceil$. For every public input
+the generated lattice is the whole subspace lattice, and the
+labelled list has trivial automorphism group.
+\end{theorem}
+\begin{proof}
+An expression omitting a label has constant dimension by
+Theorem~\ref{F:main}. A binary expression of depth $d$ uses at
+most $2^d$ labels. This proves the lower bound, also for
+circuits with shared gates, by unfolding them.
+
+We build the upper bound in a fixed number of stages. Within
+each stage take large sums and intersections by balanced trees.
+Every family used below has size polynomial in $L$, by
+Section~\ref{sizes}.
+
+The prescribed spaces and the bit restrictions give the
+$W$ axes and for every original position $e$ the space
+\[
+                       P_e=\axis e+W_e .
+\]
+Here $W_e$ denotes the allowed shifts of its block.
+This uses just the intersections in the proof of the price
+formula. We have the actual lines for all private positions
+$c$, since $W_c=0$. Intersecting $P_e$ with the terminal
+$T^Q_j$ gives the actual line for any of its positions.
+The terminal itself is obtained by \eqref{transverse}.
+
+For any row of \eqref{F:rows}, with private position $c$ and
+right member $K$, we have
+\begin{equation}\label{isolate}
+ \big(K+\axis c\big)\cap\left(W+\sum_{i\in I}P_{e_i}\right)
+       = D_0+\axis{\textstyle\sum_{i\in I}e_i+a_I}.
+\end{equation}
+Every other row has a private position outside the second
+space. In a positive member $D_0=0$. Thus the unary tests
+against zero give the original lines for the verifier wires.
+For each path take the sum of the lines obtained from all its
+principal rows in \eqref{F:first}--\eqref{last}, together with
+its terminal lines. It is the span of the corresponding original
+positions. Indeed it contains the last $a$ line and each
+preceding direction in turn by subtraction. Intersecting this
+one sum with each $P_e$ recovers all $y$ and $a$ lines in
+parallel.
+
+Each copy equation gives $D_0+\axis{e+e'}$ with $e'$ the copy.
+Add $\axis e$ and intersect with $P_{e'}$. This gives
+$\axis{e'}$, since $D_0\cap W_{e'}=0$. At most two generations
+of copies occur. We now have every original coordinate line by
+expressions independent of the input. Hence any automorphism
+preserving all the labels is the identity over $\FF$.
+
+For the input test \eqref{public} use \eqref{isolate} and
+intersect with the span of the three original variable lines.
+The dimension is one for $b_i=0$ and zero for $b_i=1$, since
+$u\notin D_0$. This proves the asserted readout.
+
+To identify the whole lattice, join two positions $e,f$ by
+an edge when $\axis{e+f}$ has been obtained. The five $W$
+positions are connected. Indeed $K_0\cap W=D_0$ and
+intersecting with $\axis{w_0}+U$ gives $\axis{w_0+u}$.
+Adding the line of one term and intersecting with the plane
+of the other two gives their pair line. Do the same with $V$.
+Each verifier wire is joined to $w_0$ by its unary test against
+one.
+
+Each private position $c$ is joined to every variable $e$ in
+its row. Add the other variable lines of the row to $K$, then
+intersect with $\axis{c,e}$. Before this intersection add $W$
+as well in a positive member, or $U$ in member zero. This
+eliminates the constant in \eqref{F:rows}. All other private
+positions are excluded by the intersection. These edges connect
+each path to the corresponding public wire and include every
+terminal and private copy. Thus the graph is connected.
+
+Along a simple path sum its pair lines and intersect with
+the plane of its endpoints. This gives their pair line, since
+the sum consists of the even coordinate sums on the path.
+For any nonempty support, equality of two coefficients within it
+is imposed by taking their pair line plus all other axes in
+that support. Intersect these spaces for pairs joining one
+chosen position to the others. We obtain the line of the
+support sum. This gives all lines, hence all subspaces.
+\end{proof}
+
+\section{Other coefficient fields}\label{F:fields}
+
+Over a field $F$ count \emph{projective bases}, meaning unordered
+sets of lines whose direct sum is the whole space. Over $\FF$
+this makes no change.
+
+\begin{corollary}\label{F:allfields}
+Over every field the price, deletion and bijection statements
+of Theorem~\ref{F:main} hold with projective bases. In particular
+the decision and parsimonious counting results hold over each
+fixed finite field. The readout and depth bounds of
+Theorem~\ref{F:depth} still hold. The generated lattice consists
+exactly of the subspaces defined over the prime field, and the
+linear automorphisms preserving all labels are the nonzero
+scalars.
+\end{corollary}
+\begin{proof}
+Use normalized representatives of lines whenever an original
+coordinate is specified. In Lemma~\ref{F:align} retain normalized
+$W$ axes already present. All its rank bounds are unchanged.
+
+Use signed equations. On bits, inequality is $x+y=1$ and
+equality is $x-y=0$. Thus comparing two negated literals still
+uses inequality and comparing a negated with an unnegated
+literal uses equality. Each of the $t+1$ opposing unary pairs
+per wire contributes at least one failure. If a wire is
+nonbinary they contribute at least $t+1$ additional failures,
+more than any saving on the $t$ triples. Thus the lower bound
+$s$ holds over $F$, and equality forces all wires to be binary.
+
+Use $x_i-x_l=0$ to copy a variable.
+In \eqref{F:first}, \eqref{F:second} subtract each next position
+from its predecessor, keeping the terminal with sign plus.
+For a signed equation $\sum_i d_i x_i=a$ use the rows
+$c+\sum_i d_i e_i+a$ and $c'+\sum_i d_i e_i+a$.
+The lift condition is now $\sum_i d_ix_i-a\in D_0+A$.
+In member zero use
+\[
+                     D_0=\axis{w_0-u,w_0-v}.
+\]
+Any nonzero vector of this plane has at least three occupied
+coordinates, and the whole plane uses five. Thus the distance
+calculation is unchanged. With the paths zero,
+$z_iw_0-b_i u\in D_0$ holds exactly when $z_i=b_i$.
+The terminal shift in a left deletion now takes the negative
+of the common shift on the preceding path. A change by
+$b'_i-b_i$ uses this multiple of $u$ or $v$.
+
+In characteristic two the original transpositions still work.
+In other characteristics make one further change. Add a fresh
+one-dimensional block $\axis{e_*}$ with shifts zero for each
+public bit. Use it as a fourth variable in the corresponding
+principal test in member zero. It occurs with sign plus for
+$b_i=0$, and sign minus for $b_i=1$. The three copies now
+duplicate the first three variables. The count of blocks in
+Section~\ref{sizes} includes these additions.
+
+Lemma~\ref{F:projection} applies also to these four-variable
+tests. Each is a separate batch of size one, so the change
+of sign from one public bit to another is allowed.
+
+For the transposition let $c$ be one private position of this
+principal row pair. Replace $e_*,c$ in the ambient basis by
+\[
+                     c+(e_*-u/2),\qquad c-(e_*-u/2).
+\]
+Swapping them fixes $c$ and sends $e_*$ to $-e_*+u$.
+This makes exactly the stated change of sign and right side.
+These pairs are disjoint. In comparing deletions also negate
+the corresponding $e_*$ upon a toggle. This preserves the left
+list since the position has zero shifts, and no other right
+member uses it. Each line of a projective basis at budget $B$
+is therefore still determined by the shift assigned to its
+original position. This proves the
+bijection. Over fixed finite fields use normalized vectors
+in the polynomial test of a proposed basis.
+
+The construction of the original lines in
+Theorem~\ref{F:depth} survives the signs. The path equations
+still determine each position from the next and the terminal.
+For a copy the isolated line now uses a difference. Any extra
+$e_*$ has $W_{e_*}=0$, giving its line immediately. To read
+the public bit intersect the isolated principal equation with
+the span of all its variable lines, including this fourth line
+when present. Again $u\notin D_0$, giving the same dimensions
+and depth bounds.
+
+The connected graph in that proof now gives a line
+$\axis{e\pm f}$ at each edge, including an edge to every
+extra $e_*$. Any automorphism preserving the labels is diagonal
+and must have equal entries at the ends of every edge. This
+gives exactly the scalars. Change signs on the axes along a
+spanning tree so that its lines are all differences. Summing
+along paths and intersecting with the endpoint planes now
+gives every difference line.
+
+The remaining argument is ordinary projective arithmetic
+with a coordinate frame, cf.\ \cite[(5.19)--(5.22)]{frame}.
+For three distinct axes $e,f,g$ use
+\[
+ (\axis{e+af}+\axis g)\cap(\axis{e-g}+\axis f)=\axis{e+af-g}.
+\]
+For $a=-1$, adding $\axis e$ and intersecting with $\axis{f,g}$
+gives $\axis{f+g}$. For general $a$, add $\axis{g\pm f}$ to
+the displayed result and intersect with $\axis{e,f}$.
+This replaces $a$ by $a\pm1$, giving all integer slopes.
+Intersecting $\axis{e+ng,f+mg}$ with $\axis{e,f}$ gives slope
+$-n/m$ when $m$ is nonzero in $F$. Thus all slopes in the
+prime field occur. As before, pair lines impose the desired
+coefficient ratios on any support, so we have all lines
+defined over the prime field and hence all subspaces defined
+over it. Conversely the initial spaces are defined over that
+field and sums and intersections preserve this property by
+row reduction.
+\end{proof}
+
+\section{A linear number of labels}
+
+\begin{proposition}
+Let $v$ count the inputs and gates in a circuit over AND and
+NOT with fan-in at most two. All the conclusions above can be
+obtained with $O(v)$ labels in dimension $O(mv)$.
+\end{proposition}
+\begin{proof}
+We reduce the number of bit tests and then the number of
+blocks. This changes neither the role of a label nor the
+transpositions. In particular the number of blocks is
+independent of their final dimensions.
+
+Put all original verifier wires, including the zero and public
+wires, in one block. For each triple give its three occurrences
+fresh wire positions in three further blocks, one block per
+position in a triple. Equate these wires to their originals by
+separate bit tests, applying any negations only in the triple.
+For each binary gate constraint outside the triples, such as
+the equation for a NOT gate, use one fresh wire in the second
+block to replace its first endpoint, with a separate equality
+to that endpoint. Thus each binary bit test uses distinct blocks.
+The new wires are among the verifier wires, which still number
+$n=O(v)$.
+
+For each verifier wire $x$ use just $1+t_x$ opposing unary
+pairs, where $t_x$ counts the triples in which it occurs.
+Set
+\[
+               s=t+\sum_x(1+t_x)=4t+n .
+\]
+If some wires are nonbinary, their opposing pairs cost
+$\sum_{x\ \mathrm{nonbinary}}(1+t_x)$ extra failures.
+Only triples meeting those wires can save a failure, at
+most $\sum_{x\ \mathrm{nonbinary}}t_x$ in all. Hence equality
+at $s$ again requires Boolean values, the prescribed copies and
+honest acceptance. The new verifier wires are then determined
+by the original ones.
+
+As before give every binary bit test an explicit test
+equating its private copy to its first endpoint. All private
+copies for the first tests use a fifth block, those for the
+extra tests a sixth. Four further blocks suffice for their
+private row positions, since each positive member contains
+just one bit test. Now $R=O(v)$.
+
+Use a single batch indexed by $i$ in \eqref{public}. In
+odd characteristic put the $m$ extra positions $e_*$ into
+one block. For the projected price calculation only, change
+the signs of its positions independently to make their
+coefficients agree. This preserves the class of arbitrary
+subspaces in that block and preserves the full block.
+
+For each $Q$ use just two $y$ blocks according to the parity
+of $r$, two $a$ blocks according to the parity of $j$, and
+one terminal block. In each member take \eqref{F:first}
+as one batch indexed by $i$. Batch \eqref{F:second} by all
+pairs $(i,j)$ of each parity of $j$ and \eqref{last} by $i$.
+Use fresh blocks for the copy and private row positions
+of each batch type, reusing those of \eqref{F:first} in the
+different members. This is a constant number of blocks.
+Within each member all positions of different types use
+distinct blocks. At $r=R$ the $a$ block is available because
+$R\ge4$. Thus Lemma~\ref{F:projection} applies throughout.
+
+Omit unused blocks. Now $p=O(1)$, so Section~\ref{sizes}
+gives $N=O(v)$ and $L_U+L_V=O(v)$. Each block has at most
+$m(3N(p+5)+1)$ positions. Addressing individual positions
+by the left labels still gives their lines modulo the allowed
+shifts. Each terminal $T^Q_j$ is still the intersection of
+its owner with $T^Q\oplus Q$. Thus the basis count, deletion
+maps and recovery by sums and intersections all work unchanged.
+\end{proof}
+
+\section{Equal-dimensional subspaces}
+
+For a group acting on a set, \emph{relational complexity} asks
+how many positions of a tuple one must compare at a time to
+determine its orbit. For linear groups acting on subspaces
+of a fixed dimension see Freedman, Kelsey and Roney-Dougal
+\cite[Theorem~C]{orbits}. We can place our tuples on a single
+Grassmannian too. We are interested here in what the different
+orbits encode.
+
+\begin{corollary}\label{grass}
+The conclusions of Theorems~\ref{F:main}, \ref{F:depth} and
+Corollary~\ref{F:allfields} hold also when all members must
+have the same dimension. In particular there are $2^m$
+distinct orbits with the same orbit on every proper subtuple.
+\end{corollary}
+\begin{proof}
+Return to Section~\ref{sizes}. Before counting $p$, add $R+1$
+blocks $P_0,\ldots,P_R$ with zero allowed shifts. Their
+labels use $U$. We can now compute $p,N,L_U,L_V$ and build
+all paths without knowing the sizes of these blocks. Write
+$M_0$ for the space excluding these blocks and $K_r$ for
+the original right member there, including all path equations.
+Put $D=\dim M_0$ and $d_r=\dim K_r$. These numbers are
+independent of the input. Give $P_r$ dimension $D-d_r$.
+For the addresses we have
+\[
+          D\le 5+p\,m(3N(p+5)+1)<2^N
+\]
+by $p+5,m\le N$ and $N\ge32$.
+
+Choose a private position $c_r$ in $K_r$'s row presentation,
+using a copy equation when $r=0$ so no transposition moves it.
+Extend $K_r$ by the rows
+\[
+                   e+c_r \qquad(e\text{ a basis vector of }P_r).
+\]
+The resulting members have dimension $D$ and still form
+a direct sum, as seen first on the new positions. In particular
+$\sum_r d_r\le D$. Also $d_r\ge m$ from the public tests or
+the paths.
+
+Extend each left member $S'\oplus T^Q_j$ by a coordinate
+subspace of dimension $D-m-\dim S'$. This is nonnegative.
+For an original prescribed space the unextended member lies
+in $M_0$, and $\dim P_r=D-d_r\le D-m$ for the others.
+For each prescribed space, including every $W$ axis, select
+four distinct new blocks, avoiding the block itself if it
+is new. This is possible since $R+1\ge5$. Split the four
+into two pairs. Either pair has combined dimension at least
+$D$, since $d_r+d_s\le D$ for distinct $r,s$. Pair the $N$
+ordinary labels of this space. Take the extension for one
+label of each pair from the first two blocks and the other
+from the last two. Use either pair of blocks for the bit labels.
+
+Each ordinary pair still intersects in its prescribed space,
+including the pairs for the $P_r$ themselves. The cheapest
+pair has total price at most $2/N$ times the price of its
+group. Thus \eqref{estimate} and \eqref{stability} hold unchanged.
+In a respecting basis $M_0$ is coordinate. Intersecting with
+$M_0$ recovers the original right members and carries coordinate
+repairs to coordinate repairs without increasing distances.
+The same lower bound therefore applies.
+
+At the budget the prescribed spaces are therefore all
+coordinate. Intersecting each owner's member with its prescribed
+space still gives $S'$, since the extension is disjoint
+from that space. This recovers the individual lines for all
+the new positions. The terminal intersections are unchanged,
+so the old argument forces exactly the same choices elsewhere.
+Conversely extend each witnessing basis by the new axes.
+The explicit right repair in the price proof contains $c_r$
+in member $r$. Adding $P_r$ to it thus adds all $e+c_r$
+to the intersection, leaving the price unchanged. Distinctness
+and the deletion maps persist, since the new blocks contain
+no terminals and the maps fix these blocks and the $c_r$.
+
+Finally $M_0$ is the sum of the original prescribed spaces.
+Intersecting the right members with $M_0$ gives the old ones.
+The bit expressions therefore still have logarithmic depth.
+No $K_r$ contains $c_r$ alone, by its private position
+and the nonzero variable part of its row. The enlarged member
+thus meets $\axis{e,c_r}$ in exactly $\axis{e+c_r}$.
+These lines attach every new axis to the connected graph of
+Theorem~\ref{F:depth}, giving the same lattice and automorphism
+conclusions in the enlarged space.
+\end{proof}
+
+\Needspace{6\baselineskip}
+In particular take one public bit and
+$C(b,h)=\neg b\lor\varphi(h)$. At zero the price is $B$
+and all $2^{|h|}$ witnesses contribute. One transposition,
+affecting just one right member, leaves the price unchanged
+exactly when $\varphi$ is satisfiable. The new count at $B$
+is its number of satisfying assignments. This holds with
+all members of the same dimension by Corollary~\ref{grass}.
+
+\subsection{What the deletion isomorphisms preserve}
+
+Allowing an omitted constraint to absorb a parity change is
+a familiar idea. In the graph construction of Cai, F\"urer
+and Immerman \cite[proof of Lemma~6.2]{cfi}, an isomorphism
+can move a twist along a path. Here every omission, including
+one used to specify the allowed basis, lets us change all the
+public bits. The two fixed coordinate lists still have their
+own bases. It is the choice of a basis minimizing the sum
+of the distances on the whole list that records the computation.
+The result gives no lower bound for general circuits and
+no hardness claim for deciding linear isomorphism.
+
+\section{Improving a basis along one prescribed direction}\label{warm}
+
+A basis is now the answer. The cost of a basis is the least price
+of a repair coordinate in it. A move of direction $w\ne0$ is
+\[
+                    I+w\phi,\qquad \phi(w)=0,\quad \phi\ne0 ,
+\]
+with $\phi$ a linear form. Over $\FF$ this is one transposition in
+some basis. Take a basis of $\ker\phi$ starting with $w$ and
+replace $w$ by $x,x+w$ for any $x$ with $\phi(x)=1$.
+
+\begin{theorem}\label{onemove}
+In Theorem~\ref{F:main} one may also supply a \emph{single} basis
+$\mathcal B_*$ of cost exactly $B+1$ at every input and one of its
+vectors $w$. At each input, the improving moves of direction $w$,
+the bases at $B$ and the accepting witnesses are in polynomial-time
+bijection. The additional data are fixed before any input bits
+are set.
+\end{theorem}
+\begin{proof}
+Add a public control bit. At control zero admit just the all-zero
+witness, and at control one run the given circuit. Take
+$\mathcal B_*$ at public word $(0,0^m)$ with its admitted witness.
+Start the right list at $(1,0^m)$ and use the original $m$ public
+switches. This restriction preserves the deletion assertions.
+
+All positive members and the left list still have the same
+repairs in $\mathcal B_*$. In member zero every new residual
+is zero or $u$ modulo $D_0$. Adding the axis $w=w_0$ to that
+repair suffices, since $u+w\in D_0$. The control wire has the
+wrong value for every new setting, so the basis cannot cost $B$.
+This proves the exact excess.
+
+In every budget basis the path shifts vanish. Only shifts along
+$w$ can differ from $\mathcal B_*$. They give the required form
+$\phi$ by specifying its values on the starting basis, with
+$\phi(w)=0$. The control position changes. The form is unique
+even for unordered bases, since the starting vectors other than
+$w$ have distinct nonzero images modulo $\axis w$.
+\end{proof}
+
+Thus finding a strict improvement whenever one exists, with
+polynomial running time also on no instances, would give
+$\mathrm P=\mathrm{NP}$. One can check the answer by
+\S\ref{testbasis}. Conversely, under this equality, extend a form one bit
+at a time by asking whether its current prefix has a successful
+completion. If existence is promised, the search statement uses
+the same accepting inputs as the original verifier. Even a time bound just on solvable
+inputs suffices for the decision consequence. Stop at the
+bound and verify the returned move. This argument uses the
+time guarantee on every solvable input of the construction. The test
+$\phi(w)=0$ leaves a space of dimension $\dim M-1$ before the
+zero form is removed. A direction specifies only part of a move.
+
+\section{Prescribing distances between answers}\label{registers}
+
+For unordered bases with column matrices $F,G$ put
+\[
+               d_{\rm b}(F,G)=\min_{P\ {\rm permutation}}\rk(F-GP).
+\]
+This is the distance of Chapter~\unitref{bases16}
+applied to $F^{-1}G$. It is a metric by rank subadditivity and
+invariance under permutations. In particular distance one means
+that a single invertible rank-one change takes one basis to the
+other. We first record why reordering cannot shorten the moves
+used below.
+
+\begin{lemma}\label{F:cancel}
+Keep the axes of $W$ and replace the remaining basis vectors
+$e$ by $e+X(e)$, for a map $X:E\to W$. The distance between
+the bases for $X$ and $Y$ is $\rk(X-Y)$.
+\end{lemma}
+\begin{proof}
+In relative coordinates the map is $(w,e)\mapsto(w+(Y-X)e,e)$.
+Test it just on $(0,e)$. Agreement with a permutation forces
+$(Y-X)e=0$, since a permutation preserves the number of nonzero
+coordinates. Hence even on this slice the difference has rank
+at least $\rk(Y-X)$. The identity attains equality.
+\end{proof}
+
+Split the data into $k$ registers. Register $s$ has a public
+word $b_s$, a private word $h_s$ and a circuit on these two
+words. Keep every input as a wire. An \emph{event} is a
+conjunction of tests on the wires. Each test prescribes a bit or
+the sum of two bits, possibly from different registers.
+Assume a nonempty list of events such that at most one holds
+on any tuple of honest evaluations. Accept if one holds.
+These descriptions include every explicit finite table, by
+one event per allowed tuple. An impossible event can be written
+as two contradictory tests.
+
+\begin{theorem}\label{metric}
+For such a description, with at least one public bit in total,
+the construction of Theorem~\ref{F:main} has a binary variant
+with the same price, bijection, disjoint public switches and
+deletion assertions. The right members have a common subspace
+of dimension $k-1$ and form a direct sum modulo it. Every tuple
+$x=((b_s,h_s))_s$ gives an explicit unordered basis $F_x$ of
+cost $B$ on acceptance and $B+1$ otherwise, at its own public
+input. These bases satisfy
+\begin{equation}\label{metricformula}
+             d_{\rm b}(F_x,F_{x'})=\#\{s:x_s\ne x'_s\}.
+\end{equation}
+All bases at $B$ occur in this way. A change in just register $s$
+uses a fixed direction $w_s^*$, known before the public input.
+The construction and both translations take polynomial time.
+\end{theorem}
+
+\begin{proof}
+\emph{Keeping separate directions at the same price.}
+Replace the axis $\axis{w_0}$ in Section~\ref{construction}
+by disjoint coordinate spaces $C_1,\ldots,C_k$. The first has
+one axis $w_1^*=w_0$. Each other space has two axes, with sum
+$w_s^*$. Write
+\[
+ D=\axis{w_1^*+w_s^*:2\le s\le k},\qquad
+ D_0=D+\axis{w_0+u,w_0+v}.
+\]
+Keep $U,V$ as before. Use $D_0$ at member zero and include $D$
+in every positive member. These spaces meet each individual
+$C_s,U,V$ in zero. Their unique nearest coordinate subspace
+is zero. Indeed $D_0$ consists of even sums of the $k+2$ vectors
+$w_s^*,u,v$ with disjoint supports. A subspace of dimension
+$l>0$ uses at least $l+1$ of them and hence at least $2l+1$
+axes. A coordinate space meeting it in dimension $l$ therefore
+cannot tie zero. This also applies to $D$.
+
+Give a wire of register $s$ the allowed shift space $C_s$.
+Its two intended shifts are $0,w_s^*$. In any test write a
+right side of one as $w_0$. On intended values, reducing modulo
+$D$ is exactly taking the bit sum. Thus by \eqref{distance} a
+positive member can test a whole conjunction for one extra
+dimension. At the projected price plus $\dim D$, all residuals
+must be in $D$. For honest copies, adding just $w_0$ covers
+\emph{every} failed bit test in the member. The transmission
+equations still use disjoint coordinates, so their costs add
+separately.
+
+\emph{Paying for one event.}
+Write $a$ for the number of events. Compute each register
+separately by the bit construction of Section~\ref{construction},
+without an output requirement. Give each occurrence in an event
+a fresh local wire tied by equality to its original. This keeps
+all test positions in that member disjoint. Repeat the circuit
+conditions, including these equalities, $a+1$ times on the
+same wires, using separate members for individual equations.
+Write $t$ for the resulting number of not-all-equal triples.
+Give each of the $n$ wires $p_*=t+a+1$ opposing unary pairs.
+Use one more positive member per event, with all its tests.
+An empty conjunction requires no bit rows there.
+As in Section~\ref{construction}, add one separate test enforcing
+the private copy in each binary test, including those inside
+events. Do this once. These last tests introduce no wire used
+in any principal condition other than the copy being checked.
+Pad to $R\ge4$ by true tests if necessary.
+
+Beyond the projected prices and the prices of the pure parts
+$D_0,D$, the lower bound is
+\[
+                           p_* n+t+a-1 .
+\]
+In fact the opposing pairs cost at least $p_*n$, with at least
+$p_*$ extra if any wire is outside its two intended values.
+On bits each triple fails at least once. A false circuit
+condition costs at least $a+1$ extra through its repetitions,
+more than can be saved on events. Otherwise all wires are
+honest for the public and private values \emph{written on them}.
+At most one event holds. Each of the others costs at least one.
+Equality forces a successful event and every explicit copy test.
+The private copy of a true test is forced even for the added tests,
+since $D$ meets its allowed space in zero. Conversely honest
+evaluation with correct copies attains the displayed bound or
+one more, according as an event holds or none does.
+
+\emph{Recovering the input and the metric.}
+Use \eqref{public} with the public wire shifted in its own $C_s$.
+In the size choices replace $p+5$ by $p+\dim W$.
+The transversality choices and the address bound are unchanged,
+since the new spaces $C_s$ meet neither transmission plane.
+The private row coordinates make the right members independent
+modulo $D$, with the extra pure part $D_0/D$ only in member zero.
+Together with a basis of $D$ this gives a common basis on the
+right. The left list is still coordinate. The same disjoint
+transpositions and the deletion shears of Section~\ref{full:deletion} work, since
+they fix the new pure parts and $u+v\in D_0$.
+
+Take $B$ to be the sum of the three lower bounds, projected,
+pure and bit. The alignment estimate \eqref{stability} again
+forces zero left cost at $B$. The path equations force zero
+path shifts, and $D_0$ identifies each $w_s^*$ with $u$
+without killing either. Thus the public bits are correct.
+Every vector is now forced by the tuple. The honest construction
+on rejection cannot cost $B$, since its own wire positions
+would then give acceptance. This proves the exact cost also in
+that case.
+
+All varying positions can be grouped by register. Each private
+copy belongs to the register it copies. No computed wire uses
+another register. On changing $x_s$ some input wire changes,
+and every change in that group is a multiple of $w_s^*$.
+Consequently the image of the difference of the two shift maps
+is precisely the span of the $w_s^*$ for changed registers.
+Lemma~\ref{F:cancel} proves \eqref{metricformula}.
+\end{proof}
+
+The quotient by $D$ is used to \emph{test} equality.
+Distances are measured before taking that quotient. This allows
+two bits to have the same effect on a test while retaining
+independent costs of movement.
+
+\section{Which cost functions can switches realize?}\label{envelope}
+
+Every switch in Theorem~\ref{F:main} changes only one right
+member. Its distance from the old member is at most two, since
+the fixed hyperplane of the switch meets it in codimension at
+most one. Thus the optimum price is $2$-Lipschitz. This constant
+characterizes the possible price functions, and equality
+characterizes a relation between \emph{sets of answers}.
+
+For a list at $b$ write $p_b(F)$ for the cost of a basis $F$,
+$p(b)=\min_F p_b(F)$ and $\mathcal O_b$ for its set of minimizers.
+Write $\delta$ for Hamming distance. Constructions are uniform,
+in polynomial time from the positive input length before the
+settings are known. A length-zero value is a single constant.
+
+\begin{theorem}\label{envelopeT}
+Let $f$ be a nonnegative integer function of binary words, with
+a given polynomial upper bound. The following are equivalent.
+\begin{enumerate}
+\item $f$ is $2$-Lipschitz on each cube and the test $f(b)\le t$
+is in $\mathrm{NP}$.
+\item Up to a polynomial-time computable offset $B$ depending
+only on length, $f$ is the unit repair price $p-B$ of two
+binary coordinate lists with disjoint switches, each affecting
+just one member. The right members form a direct sum, and every
+single deletion leaves constant labelled isomorphism type.
+\end{enumerate}
+The realization can be chosen so that
+\begin{equation}\label{answerorder}
+       \mathcal O_x\subseteq \mathcal O_b
+       \quad\Longleftrightarrow\quad
+       f(b)=f(x)+2\delta(b,x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The Lipschitz bound holds for the cost of \emph{each} fixed
+basis by the triangle inequality, hence for its minimum. A basis
+and coordinate repairs certify a price bound. For any realization,
+equality on the right of \eqref{answerorder} transports every
+optimum at $x$ to an optimum at $b$ without changing the basis.
+
+For the converse we prove a formula with witnesses. Given a
+circuit outputting an integer $c(y,h)\in[0,K]$ in unary,
+with $y$ of length $m\ge1$, we will obtain
+\begin{align}
+ p_b(F_{y,h})&=B+c(y,h)+2\delta(b,y),\label{fixedtable}\\
+ p(b)&=B+\min_{y,h}\{c(y,h)+2\delta(b,y)\}.\label{mincost}
+\end{align}
+The marked bases $F_{y,h}$ are fixed before $b$ is known.
+Every optimal basis yields a minimizing pair $(y,h)$ in
+polynomial time. When all minimizing pairs have $y=b$, the
+marked minimizers are \emph{all} the optimal bases, without
+multiplicity. All distinct marked bases differ by one move
+of the same direction.
+
+In fact the marking is a \emph{retraction}. There is one
+polynomial-time rule $T$, independent of $b$, taking arbitrary
+bases to marked bases, fixing these and satisfying
+\begin{equation}\label{alldominance}
+          p_b(TF)\le p_b(F)\qquad\text{for every }F,b.
+\end{equation}
+It cannot increase any pairwise basis distance. Equal arguments
+stay equal, and different outputs are at distance one.
+Consequently it suffices to solve the problem on the marked
+bases even when many choices are constrained together.
+
+To deduce the theorem, let $h$ propose a threshold in $[0,K]$
+and a certificate. Charge the proposed value on verification
+and $K$ on failure, so $\min_h c(y,h)=f(y)$.
+Then $f(b)=\min_y\{f(y)+2\delta(b,y)\}$ by the Lipschitz
+inequality and the choice $y=b$. A marked basis at $x$ of
+price $B+f(x)$ has price $B+f(x)+2\delta(b,x)$ at $b$,
+proving the remaining implication of \eqref{answerorder}.
+
+\subsection*{Charging for a mismatch at a moving label}
+Put $H=K+2m$, an upper bound for the entire excess of any
+marked basis at any setting. Use Sections~\ref{test}--\ref{sizes} with the following changes.
+Replace the bit axis by a coordinate plane with basis sum $w$.
+The intended shifts are $0,w$. For an ordinary bit test put
+its right side on $w$, with no pure space. Regardless of the
+two-axis support, an honest failed test still costs just one
+extra dimension. Keep \emph{none} of that projected block.
+Its dimension is $r+1$ against projected minimum $r$ in
+Lemma~\ref{F:projection}, with batch size one. The lower bound
+is unchanged. Use a separate member for each bit test.
+
+Treat $y,h$ as private wires. Add two fresh copies of each $y_i$.
+Repeat the circuit and copying conditions $H+1$ times on the
+same wires, with no acceptance condition. Charge one unary test
+against zero for each output bit. As in Theorem~\ref{metric},
+with $t$ repeated triples, use $t+H+1$ opposing pairs per wire,
+and check every private copy of a binary bit test once.
+The bit price beyond the projected prices is at least the
+number of opposing pairs plus $t$. Above this baseline a
+nonbinary wire or dishonest circuit calculation costs more
+than $H$. Honest calculation costs exactly $c(y,h)$ with the
+indicated copies. This bound applies even before checking $b$.
+
+Use separate coordinate planes $U_i,V_i$ for each $i$, with
+basis sums $u_i,v_i$. A new right label $P_i$ has pure part
+\[
+                   D_i=\axis{w+u_i,w+v_i}.
+\]
+At $P_i$ use \emph{two} copies of \eqref{public} for bit $i$,
+one for each fresh copy of $y_i$. Both have right side $b_i u_i$.
+Take disjoint positions for the two tests. For each of these
+two channels run its own paths in $U_i,V_i$ through all right
+labels except $P_i$, in any fixed order, and then through the
+left labels by \eqref{F:second}--\eqref{last}. Use at least four
+other right labels, padding if needed. All positions of
+different bits and channels are separate. At a right label the
+parts for different paths use disjoint blocks and planes,
+except that the two channels for the same bit share their
+planes. The ordinary bit tests use the original bit plane,
+and occur only outside the $P_i$.
+
+The sizes are determined exactly as in Section~\ref{sizes}.
+Use $2m$ paths per choice of side $U,V$ and $p+\dim W$ in
+place of $p+5$, where $W$ is the sum of all the planes.
+Here $R+1$ counts all right labels. Increase $N$ if needed
+to have $N\ge 8(H+1)$. Keep the terminal positions for
+different channels in distinct blocks, also when they use
+the same plane.
+A left owner is assigned the $U$ side or the $V$ side
+transverse to its prescribed space. Its terminal contains
+the $2m$ positions on that side. The block count is still
+independent of the path lengths. Private row positions and
+independence of the planes $D_i$ across $i$ give a direct
+sum on the right.
+
+The change of the two principal row pairs at $P_i$ is one
+shear of direction $u_i$. Its form is one on their four
+private positions and zero elsewhere. These forms are independent
+and kill all $u_j$, which are themselves independent. Thus
+the changes are disjoint swaps in one basis. Indeed take dual
+lifts for the forms, and in a basis of their common kernel
+replace each $u_i$ by its lift and the sum of the two.
+For a deletion use the shears of Section~\ref{full:deletion} on both channels
+at once. If the omitted member is $P_i$ the lists already
+agree for this bit. Otherwise use the path up to the omission,
+in the plane of its side for a left deletion. The difference
+$u_i+v_i$ lies in $D_i$.
+
+\subsection*{Sharpness of the Lipschitz constant}
+Take as $B$ the sum of all projected prices, the bit baseline and the
+pure prices $\sum_i\dim D_i$.
+The honest basis $F_{y,h}$ uses zero path shifts and
+the prescribed copies throughout. For $y_i\ne b_i$ both
+principal tests have the same nonzero residual modulo $D_i$.
+With the full used projection and no pure axes the last term
+of \eqref{distance} is therefore two. Thus the
+right sides of \eqref{fixedtable} and \eqref{mincost} are
+upper bounds.
+
+Fix a basis $F$. Suppose $p_b(F)\le B+H$ at even one
+setting. Write $s$ for its total left cost.
+In a basis respecting the prescribed spaces the right cost
+alone is at least $B$, without any assumption on terminal
+shifts. By \eqref{stability}, the total cost in the given
+basis is at least $B+s/2$. Thus $s\le2H$. Now \eqref{estimate} gives $D<1$ for the
+integer cost of approximating the prescribed spaces.
+Thus this very basis respects them. The bit bound forces
+honest circuit values, including the repeated equalities for
+the two fresh wires of each input bit. This does not require
+the private copies checked just once to be correct.
+These two facts about $F$ are independent of the setting.
+Starting from them, take $b$ arbitrary again. We must still
+pay for any terminal shifts. A left member need not itself be coordinate.
+
+For each left label intersect its repair with the sum of
+the terminal blocks on its side and their allowed planes.
+This sum is coordinate, and the original member meets it
+in exactly its own terminal space by \eqref{transverse}.
+Intersection does not increase distance. This charges each
+owner at least the price of the resulting terminal repair.
+These charges split by bit. For each bit project off its
+plane as in \eqref{distance}. The projected target consists
+of one position in each of two distinct channel blocks.
+Projected distance zero requires both exact lines. An excess
+of one can damage only one of them. At a fully retained line
+the terminal shift must lie in the pure part of the repair
+if the last term of \eqref{distance} is zero. This is the
+terminal version of the row test.
+
+Fix a mismatched bit $i$. Suppose its total transmission excess,
+including $P_i$ and all its terminal charges, were at most one. The last term of
+\eqref{distance} must vanish in every relevant member.
+All projected blocks then have their unique optimum except
+possibly one, by Lemma~\ref{F:projection} and the terminal
+calculation. At least one channel is therefore full in projection throughout.
+Pure coordinate additions on this bit can use at most one
+axis in total. Indeed a nonzero intersection with $D_i$ would
+already cost two extra, since a line uses at least four axes
+and the plane uses six. The path parts away from $P_i$ have
+zero pure space.
+
+Sum the principal equations along this intact channel. The path
+variables cancel and each terminal shift lies in the corresponding
+pure addition. Thus
+\[
+              y_i w + b_i u_i \in D_i + A
+\]
+for a coordinate space $A$ on at most one axis.
+This is impossible. The coset consists of odd sums of $w,u_i,v_i$,
+each with weight at least two. So every mismatch costs two.
+These bounds add across bits, since at $P_i$ the paths for
+other bits are on separate coordinates. This argument applies
+directly to a marked basis too, however large its cost, since
+it already respects the prescribed spaces and is honest.
+This proves \eqref{fixedtable}. It proves more generally
+$p_b(F)\ge B+c(y,h)+2\delta(b,y)$ simultaneously for every $b$
+whenever $F$ respects the prescribed spaces and has honest wire
+values. To compute $T$, check precisely these structural conditions.
+Spanning by subsets is tested by counting basis vectors in each
+space. Recover the linear maps on the original positions by
+projecting the block bases and solving linear systems as in
+Section~\ref{test}. Read the bit wires, checking the gates and
+the repeated wire equalities only. Ignore once-checked private
+copies and all path data. Return $F_{y,h}$ on success. On failure there
+was no setting of cost at most $B+H$, so any fixed marked basis
+works. This proves \eqref{alldominance} without computing a
+minimum in the given basis. Minimization now gives \eqref{mincost}
+and the decoding assertion.
+
+If $y=b$ attains the minimum and there are no minimizing pairs
+with another word, the right lower bound $B+c(b,h)$
+already exhausts the optimum, so $s=0$ and all transmission
+excesses vanish. The paths, terminal values and copies are then forced
+as in Section~\ref{full:cost}. The basis is exactly $F_{b,h}$. Finally
+the marked bases differ only on positions shifted along $w$,
+and their input wires record the pair. Apply Lemma~\ref{F:cancel}.
+\end{proof}
+
+At a strict slope, for example when $f$ is $1$-Lipschitz,
+one can consequently prescribe all optimal witnesses by using
+valid certificates at their actual thresholds and a failure
+charge strictly above the range of $f$. At a slope of two,
+inherited answers are compulsory. The order in
+\eqref{answerorder} detects exactly these ties.
+
+The terminal charge has an observable effect. If a switch of
+bit $i$ raises the optimum by two, take a marked optimum at
+the cheaper word. For any left label apply the deletion shear
+for that label on both channels. The right members and the
+other left labels are transported exactly. Only the omitted
+member can cost extra, by at most two since the shear has rank
+one off the identity. Hence the new basis is optimal as well.
+It moves the two terminal positions of precisely that owner.
+Different owners give distinct bases. At a maximal price increase
+the isomorphisms after deletion themselves produce additional
+solutions.
+
+\subsection{Counting optimal bases shared by several inputs}\label{inherited}
+
+For the two channels and both sides of a bit use the same order
+of the other right labels. Write $M_b$ for the set of minimizing
+pairs in \eqref{mincost}, and $I_b(y)=\{i:y_i\ne b_i\}$.
+
+\begin{theorem}\label{inheritcount}
+There is an integer $q>1$, computable in polynomial time before
+the input is set, such that
+\[
+  |\mathcal O_b|=\sum_{(y,h)\in M_b}q^{\delta(b,y)} .
+\]
+More generally, for every nonempty set $X$ of inputs,
+\[
+  \left|\bigcap_{b\in X}\mathcal O_b\right|
+  =\sum_{(y,h)\in\bigcap_{b\in X}M_b}
+                  q^{\left|\bigcap_{b\in X} I_b(y)\right|}.
+\]
+\end{theorem}
+\begin{proof}
+Even at a tie, every position has its own shift. Indeed, let
+$H$ be the sum of the terminal blocks and planes on the side of
+a left label. Its prescribed space $S$ and $H$ are disjoint
+coordinate spaces. A coordinate repair splits over $S$, $H$
+and the remaining axes. Thus the price of \eqref{left} is
+exactly the sum of the prices of $S'$ in $S$ and of the
+terminal in $H$. The lower bound in \eqref{mincost} already
+exhausts the optimum without charging for $S'$. Hence every
+$S'$ is coordinate, giving the individual positions as in
+Section~\ref{full:cost}. The pair $(y,h)$ fixes the circuit wires and all
+ordinary test copies, since equality forces the extra copy
+tests. What remains splits independently by bit.
+
+Fix a bit $i$. Group its tests at each right label other than
+$P_i$ by side. Make one more group for each left terminal,
+and one for the two public tests at $P_i$. Within a group count
+each test separately, including its copy equations in the test.
+This splits even a batch into individual tests in projection,
+since the projected basis now consists of the original positions.
+Count each of the two terminal lines as a test with its shift
+as residual. Put $D=D_i$ at $P_i$ and $D=0$ elsewhere. A test
+fails if any of its residuals lies outside $D$.
+
+The excess of a group is zero if no test fails. Otherwise it is
+one if just one test fails or if all residuals lie in $D$ plus
+one coordinate axis. In all other cases it is two. Indeed at
+excess at most one the last term of \eqref{distance} vanishes,
+and one can lose in at most one projected test or add one axis,
+by the pure price calculation above. Conversely one can drop a
+whole test for one unit, including a terminal line, or add one
+axis. Two units always suffice by adding the whole side plane,
+or by dropping both tests at $P_i$.
+
+Use as free data the terminal shifts, the principal residuals
+in \eqref{F:first}--\eqref{last}, and the residuals of all
+transmission copy equations, including those at $P_i$.
+Each ranges over its own coordinate plane. Starting at
+\eqref{last}, solve backwards for every path variable, then
+recover every copy. In each channel the principal residual
+at $P_i$ is, modulo $D_i$,
+\[
+ (y_i+b_i)w+\textstyle\sum \text{principal path residuals}
+               +\sum \text{terminal shifts},
+\]
+with both sides included. Thus these data determine the shifts
+independently of $b$, and their price depends only on whether
+the bit matches. At a match, zero excess forces precisely the
+zero data. At a mismatch let $q$ count the choices of excess
+two. The same group sizes and equations occur at each bit.
+Zero data are among these choices. In fact keeping the paths
+zero and varying just the four copy residuals at $P_i$ already
+gives $4^4$ choices, since dropping both tests costs two.
+
+To compute $q$, process one group at a time, holding $P_i$ for
+last. Within a group record the number of failed tests capped
+at two and the set of axes that still cover all residuals
+modulo $D$. Accumulate the two displayed sums together for each
+channel and keep the total excess of finished groups up to two.
+Each test has constantly many residual choices. The two sums
+over the channels take values in $U_i+V_i$, and a group uses at
+most six axes. Thus there are constantly many states. Add the
+counts of choices reaching the same state, using integers with
+polynomially many bits. At $P_i$ use the displayed formula
+with $y_i+b_i=1$ and enumerate the copy residuals. This counts
+each choice once even when several repairs attain its price.
+
+The basis determines the pair and all free data, independently
+of the input. Conversely for any minimizing pair one may choose
+the data independently at every mismatched bit and must use
+zero elsewhere. A simultaneous optimum therefore has exactly
+the choices in the second formula.
+\end{proof}
+
+\subsection{When must two inputs share an optimum?}
+
+Write $x\preceq b$ when $p(b)=p(x)+2\delta(x,b)$. This is a
+partial order by the triangle and Lipschitz inequalities.
+Adding a constant to the prices leaves it unchanged.
+
+\begin{corollary}\label{compulsory}
+In the construction of Theorem~\ref{inheritcount} the optimal
+bases split into disjoint nonempty classes $Q_x$, one per input,
+with
+\[
+  \mathcal O_b=\bigsqcup_{x\preceq b} Q_x,\qquad
+  |Q_x|=\sum_{(y,h)\in M_x}(q-1)^{\delta(x,y)}.
+\]
+Thus every principal upper set $\{b:x\preceq b\}$ occurs as
+the exact set of inputs at which some basis is optimal, and
+these are the only nonempty sets that occur.
+For every nonempty set $X$ of inputs,
+\[
+    \bigcap_{b\in X}\mathcal O_b\ne\varnothing
+    \quad\Longleftrightarrow\quad
+    X\text{ has a common lower bound}.
+\]
+These are exactly the intersections forced to be nonempty whenever
+the same prices are attained as minima of a fixed family of
+$2$-Lipschitz cost functions, one per answer.
+\end{corollary}
+\begin{proof}
+For any such realization, $x\preceq b$ transports every optimum
+at $x$ to an optimum at $b$, as in \eqref{answerorder}. Thus
+a common lower bound forces a common answer.
+
+In our construction decode an optimum at $b$ as $(y,h)$ with
+nonzero free data precisely on $D\subseteq I_b(y)$. Flip $D$
+in $y$ to obtain $x$. It lies on a shortest path from $y$ to $b$,
+so
+\[
+ p(b)\le p(x)+2\delta(x,b)
+ \le B+c(y,h)+2|D|+2\delta(x,b)=p(b).
+\]
+Thus $x\preceq b$ and $(y,h)\in M_x$. The same data are
+permitted at $x$, since $I_x(y)=D$. The basis is therefore
+optimal at $x$. This $x$ depends only on the basis, so it is
+its least optimal input.
+
+Let $Q_x$ collect the bases with least input $x$. For each
+pair in $M_x$ we must choose nonzero data at every mismatch
+and zero elsewhere. This proves the formula and nonemptiness
+since $q>1$. In particular for the prices $B+f$ of
+Theorem~\ref{envelopeT} this one realization avoids every
+intersection that is not forced.
+\end{proof}
+
+Equivalently, one can map the optimal bases of this construction
+to the answers in \emph{any} such realization, preserving every
+incidence of optimality. For a basis in $Q_x$ choose any answer
+optimal at $x$. The same answer works at every required input.
+This assertion does not give an efficient way to find it.
+
+In the abstract cost problem the converse has a simple form.
+After removing unused answers, the possible families of sets
+of optimality are precisely the covers by upper sets of
+$\preceq$. Necessity is transport. For a nonempty upper set
+$U$ assign its answer the cost
+\[
+                   g_U(b)=\min_{x\in U}\{p(x)+2\delta(x,b)\}.
+\]
+This function is $2$-Lipschitz, everywhere at least $p$, and
+equal to $p$ precisely on $U$. A cover thus gives the prescribed
+minimum. This last argument concerns abstract costs. The
+subspace construction realizes the principal upper sets
+simultaneously with the deletion requirement.
+
+\subsection{Realizing a simplicial complex by intersections of optimal sets}
+
+The \emph{nerve} of a family of sets records the subfamilies
+with nonempty intersection. Write $\Delta$ for a nonempty
+family of subsets of $[m]$ closed under taking subsets and
+containing each singleton. Define its rank by
+$r_\Delta(S)=\max\{|A|:A\subseteq S,\ A\in\Delta\}$.
+No exchange axiom is assumed.
+
+\begin{corollary}\label{answernerve}
+Every such $\Delta$ occurs as the nerve of the sets of optimal
+bases at the $m$ singleton inputs, all at the same price.
+Identifying input words with their supports, the price on the
+whole cube satisfies
+\begin{equation}\label{ranklaw}
+ p(S)-p(\varnothing)=2|S|-4r_\Delta(S).
+\end{equation}
+The construction takes polynomial time from the list of
+maximal faces, or from an NP verifier of membership in $\Delta$.
+\end{corollary}
+\begin{proof}
+For a maximal face $F$ give its indicator word $y$ the charge
+$2(m-|F|)$. Give all other words charge $4m+1$. Alternatively
+take all faces $F$, with the verifier's certificate as $h$,
+and use the larger charge for every rejected pair. A permitted
+pair contributes
+\[
+       2(m-|F|)+2|F\mathbin\triangle S|=2m+2|S|-4|S\cap F|
+\]
+above $B$. The best intersection size is exactly $r_\Delta(S)$.
+At the singleton $\{j\}$ the minimizing pairs are precisely
+the permitted ones with $j\in F$.
+
+Substitution in \eqref{ranklaw} gives
+\[
+ x\preceq\{j\}
+ \quad\Longleftrightarrow\quad
+ |x|-r_\Delta(x)+1=\mathbf1_{\{j\in x\}}
+ \quad\Longleftrightarrow\quad x\in\Delta,\ j\in x .
+\]
+Thus a subfamily has a common lower bound precisely when its
+indices form a face. Apply Corollary~\ref{compulsory}.
+Among singleton inputs, every basis in $Q_x$ for a face $x$
+is optimal at exactly those indexed by $x$.
+\end{proof}
+
+Thus $S$ is a face exactly when each of three tests succeeds.
+The singletons in $S$ have a common answer, the price falls by
+$2|S|$ from the origin to $S$, and every step of every shortest
+path between those inputs lowers the price by two. The last
+equivalence uses only the bound per step.
+
+ In the construction
+of Corollary~\ref{compulsory}, a common lower bound can be taken
+in the smallest cube face containing the questions. Set each bit
+on which all the questions agree to its common value. This moves
+along a shortest path to each question, preserving saturation
+of the price bound. Thus on adjacent questions an optimum is
+shared exactly when the prices differ by two. For equally
+priced questions at distance two we need only inspect the
+other two corners. One must be cheaper by two.
+
+\begin{corollary}\label{twogiven}
+Even for two specified inputs at distance two, deciding whether
+there is a common basis at a supplied budget is $\mathrm{NP}$-complete.
+Counting such bases is $\#\mathrm P$-complete under parsimonious
+reductions. Hardness holds when the budget is the optimum at both
+inputs and one optimum at each is supplied.
+
+\end{corollary}
+\begin{proof}
+For any $m\ge2$ accept every proper subset of $[m]$ with
+just the zero certificate. Accept $[m]$ with exactly the witnesses
+$h$ of a given circuit $C(h)$. All singleton inputs have optimum
+$B+2m-2$. For each $i$ supply the marked basis for $[m]\setminus\{i\}$.
+These $m$ bases give a common optimum for every proper subfamily.
+A basis common to all the singleton inputs must decode to $[m]$,
+and for each accepting $h$ there is exactly one such basis by
+Theorem~\ref{inheritcount}, since
+$\bigcap_i([m]\setminus\{i\})=\varnothing$.
+Take $m=2$. Membership follows by testing a sorted basis at
+both inputs as in \S\ref{testbasis}.
+\end{proof}
+
+The same rank occurs as a saving in \S\ref{sec:prices}. For the tournament and list built from one complex,
+\[
+ p(S)-p(\varnothing)=2|S|+4\bigl(\operatorname{inv}(T_S)-
+                                 \operatorname{inv}(T_\varnothing)\bigr).
+\]
+The bases common to the singleton inputs and the sets of
+inversions that can start a shortest list detect exactly the
+same faces.
+
+\subsection{How much of the question must the decoder learn?}
+
+An encoder sees a question. A decoder, who does not see it, must
+return an optimal answer. Both know the whole problem. Allow
+unlimited computation. 
+
+Fix a nonempty set $X$ of questions. For each word $x$ put
+$U_x=\{b\in X:x\preceq b\}$. Write $\tau$ for the fewest of
+these sets covering $X$, and $\tau^*$ for the least sum of
+nonnegative weights on them that cover every point to weight
+at least one. The word $x$ need not belong to $X$.
+
+Here and below the price is fixed, but we vary the answers
+and their costs subject to that price and the per-answer bound.
+The decoder is allowed to depend on the realization. In
+particular no choice of names, dictionary or computational
+method can improve the following worst case.
+\begin{theorem}\label{information}
+Among all realizations with these prices and the individual
+Lipschitz bound, the construction of Corollary~\ref{compulsory}
+simultaneously maximizes the following requirements.
+\begin{enumerate}
+\item The least number of possible messages for an exact answer
+is $\tau$. For blocks of $n$ questions from $X$, with a correct
+answer required in every position for every word, the limiting
+fixed length in bits per question is $\log_2\tau^*$.
+\item For a random question $Z$ of any law $\mu$ on $X$, the
+least mutual information $I(Z\,{;}\,A)$ in an always correct
+random answer $A$ is
+\[
+ \min_{\lambda}\sum_{b:\mu_b>0}\mu_b
+     \log_2\frac{1}{\sum_{x:b\in U_x}\lambda_x},
+\]
+where $\lambda$ ranges over probability distributions on words.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each useful answer works on a set of the form $U_x$,
+and each $U_x$ is available. In any other realization one can
+enlarge these sets by taking an optimum at $x$. Applying that
+fixed map to the output cannot increase the information it
+carries. It suffices therefore to solve the set problem.
+
+A message specifies one decoder output. Over blocks this gives
+a cover by products of $n$ sets. The fractional covering number
+of these products is $(\tau^*)^n$, by taking products both of
+optimal weights and of optimal dual point weights. Independently
+sample products using the normalized covering weights in each
+position. Each word is hit with probability at least
+$(\tau^*)^{-n}$. Thus $\lceil(1+n\ln |X|)(\tau^*)^n\rceil$
+samples suffice by the union bound. Taking logarithms proves
+the limit. This is the classical product argument
+\cite[\S1.6]{fractional}.
+
+We can replace an answer by its index $x$, and conversely fix
+one representative per index. Write $P_b$ for the distribution
+of the index given $b$. For fixed $P_b$ the mutual information
+is the minimum over $\lambda$ of
+$\sum_b\mu_b D_{\rm KL}(P_b\Vert\lambda)$ in bits, since the
+difference is the divergence of the output law from $\lambda$.
+Minimize instead over $P_b$ first. Conditioning $\lambda$ on
+the permissible indices gives the minimum, the negative logarithm
+of their total mass, infinite if that mass vanishes. This is
+the entropy of the convex corner generated by the indicators
+of the $U_x$. This variational formula is the zero-distortion
+identity of Csisz\'ar, K\"orner, Lov\'asz, Marton and Simonyi
+\cite[Lemma~15 and eq.~(9)]{entropy-splitting}, with distortion
+$\mathbf1_{\{b\notin U_x\}}$. Here the basis construction specifies
+which incidence families occur.
+\end{proof}
+
+In particular the largest of these information minima over
+all laws $\mu$ is exactly $\log_2\tau^*$. Normalizing an
+optimal fractional cover gives the upper bound. For the reverse
+normalize optimal dual weights to get $\mu$. Every $U_x$ then
+has mass at most $1/\tau^*$, so the mean of the denominators
+in part 2 is at most $1/\tau^*$. Apply Jensen's inequality.
+
+On the cube each minimal word needs its own message and these suffice.
+Thus $\tau=\tau^*$ counts the words with no neighbour cheaper by two.
+For the singleton questions of Corollary~\ref{answernerve}, $\tau,\tau^*$
+are the integral and fractional covering numbers of $\Delta$.
+Equivalently they count shortest inversion lists covering the designated
+triples, since the triples in one list can be moved to its front and any
+face can occur there. For the three pairs on three points, two messages
+suffice and one cannot cover all three. Giving each pair weight $1/2$
+reduces the limiting cost to $\log_2(3/2)$ bits.
+
+Given the maximal faces, scanning them computes both prices in
+polynomial time. Even if a basis and a shortest list are supplied for
+each maximal face, minimizing the number of messages is set cover.
+Indeed one can discard contained sets from any cover of a nonempty
+universe. The limiting cost, however, takes one polynomial-size linear
+program.
+
+The information minimum vanishes precisely when the support of $\mu$
+has a common answer. Equality forces every supported question to be
+covered with probability one. The zero set thus determines the nerve.
+The prices alone give the numerical minimum, which charges nothing
+for computing the decoder outputs.

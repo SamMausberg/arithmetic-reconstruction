@@ -1,0 +1,3 @@
+Order 2: 64 graphs, 192 cliques and as many distinct completions.
+Order 3: 64 graphs, 32 cliques and as many distinct completions.
+Order 4: 64 graphs, 1 cliques and as many distinct completions.

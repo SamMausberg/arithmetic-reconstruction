@@ -1,0 +1,457 @@
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+
+\noindent
+Consider two indices $u,v$ of a skew-symmetric matrix $X$ of rank two.
+Suppose we see the middle entry and both arms of the following array.
+Can there be two choices for the four entries in the box?
+\[
+\begin{array}{c|c|cc}
+  &v&a_1&a_2\\ \hline
+ u&X_{uv}&X_{ua_1}&X_{ua_2}\\ \cline{2-4}
+ b_1&X_{b_1v}&\multicolumn{2}{|c|}{\strut}\\
+ b_2&X_{b_2v}&\multicolumn{2}{|c|}{\raisebox{6pt}[0pt][0pt]{$D$}}\\ \cline{3-4}
+\end{array}
+\qquad
+ X_{uv}=\begin{pmatrix}X_{ua_1}&X_{ua_2}\end{pmatrix}
+ D^{-1}
+ \begin{pmatrix}X_{b_1v}\\X_{b_2v}\end{pmatrix}.
+\]
+With $D$ arbitrary and invertible this is only one equation
+on four unknowns. Suppose instead that the
+observations away from $u$ leave only finitely many choices for $D$,
+and so do the observations away from $v$. Then the choices are
+algebraic over the parameters \emph{away from both}. The two arms
+are independent variables over that field. We can read the four
+entries of $D^{-1}$ as coefficients.
+
+\begin{theorem}
+Let $r\ge2$ and $n\ge3$. In either of the following models,
+if deleting any vertex leaves a spanning set of observations, then
+the observations determine the generic matrix uniquely among complex
+matrices of the same symmetry and rank at most $r$.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item Skew-symmetric matrices, $r=2d$. The observation graph is simple.
+\item Symmetric matrices. The observation graph may include loops.
+\end{itemize}
+\end{theorem}
+
+Here $X_{ij}=x_i^\top J x_j$, where the entries of the vectors
+$x_i\in\CC^r$ are jointly algebraically independent over $\QQ$.
+For the two models respectively take
+\[
+     J=\begin{pmatrix}0&I_d\\-I_d&0\end{pmatrix}
+                 \qquad\text{or}\qquad J=I_r .
+\]
+An observation $ij$ means knowing $X_{ij}$, hence also $X_{ji}$.
+Deletion removes both the row and the column. Spanning means that
+the differentials of the observations span the differentials of
+all entries, at generic vectors. The block change of variables
+$z_i=J^\top dx_i$ gives rows
+\[
+        z_i^\top x_j \ \pm\ z_j^\top x_i ,
+\]
+with the minus sign in the skew case. A loop gives twice the
+usual row $z_i^\top x_i$. These are precisely the rank tests of
+\cite[pp.~2--3]{hc:gjjv}, up to scaling.
+
+The skew assertion gives global $2d$-hyperconnectivity in the
+sense of \cite[\S8.3, Conjecture~8.5]{hc:gjjv}. The statement there
+needs a small qualification. Two isolated vertices satisfy the
+deletion hypothesis since the one-vertex skew problem has no entries
+to determine. Their mutual entry is free. At order one the skew
+conclusion is automatic.
+
+\section{Recovering a block}
+
+Jackson, Jord\'an and Tanigawa \cite[Theorems~22, 24 and 31]{gh:jjt}
+proved the corresponding real Gram results by comparing two
+realisations in canonical position. We use their idea of varying
+the two endpoints independently. Working with the inverse block
+itself avoids choosing coordinates for a second realisation.
+In particular the argument gives the extension to complex symmetric
+matrices asked about in \cite[\S8.4]{hc:gjjv}.
+
+We shall also use the rectangular model. Its graph is bipartite
+with separate row and column vertices. Write $X_{ij}=x_i^\top x_j$
+only on opposite parts, with all vectors jointly generic. Here
+deletion removes just one row or one column. We assume both parts
+have size at least $r+1$. The conclusion in this case is the
+complex form of \cite[Lemma~1.5(b)]{hc:gjjv}.
+
+The following argument will also apply when the entries are
+volumes and the competitor is a limit of arrays of bounded rank.
+We give it for any polynomial parametrisation in characteristic zero.
+
+\begin{lemma}\label{gh:field}
+Let $x$ be algebraically independent over a field $K$ of characteristic
+zero. Write $X=\Phi(x)$ for a polynomial map over $K$. If the
+differentials of the observed coordinates span those of $X$, then
+every coordinate of any point $Y$ in the closure of the image
+agreeing with $X$ on the observations is algebraic over the field
+they generate over $K$. Every polynomial over $K$ nonzero at $X$
+is nonzero at $Y$.
+
+In particular, on a spanning deletion of $u$ all entries away from
+$u$ are algebraic over $\QQ(x_i:i\ne u)$ and every nonvanishing
+minor there stays nonzero. If deletion of $v\ne u$ also spans,
+the entries away from both are algebraic over $\QQ(x_i:i\ne u,v)$.
+\end{lemma}
+\begin{proof}
+Differential rank equals transcendence degree. Indeed, extend
+a maximal algebraically independent subfamily to a transcendence
+basis of the ambient rational function field. The partial
+derivatives extend across the remaining separable extension.
+This proves independence of the selected differentials. Minimal
+polynomials express the others in their span.
+
+Thus every polynomial in the coordinates of $X$ is algebraic over
+the observations. Clear denominators in its minimal polynomial.
+The leading coefficient is nonzero, and so is the constant
+coefficient if the value at $X$ is nonzero. The relation holds
+identically in the parameters by genericity, hence on the closure.
+At $Y$ the coefficients are unchanged.
+
+Apply this to the parametrisation on the deletion. Every competing
+matrix admits the required factorisation, by ordinary rank
+factorisation or congruence of symmetric or alternating forms over
+$\CC$, padding with zeros if necessary.
+
+Put $K=\QQ(x_i:i\ne u,v)$. An entry $y$ away from both endpoints
+is algebraic over $K(x_u)$ and over $K(x_v)$. If it were
+transcendental over $K$, each of $x_u,x_v$ would contribute at
+most $r-1$ to the transcendence degree over $K(y)$. This would
+give at most $1+2(r-1)$ over $K$, instead of $2r$.
+\end{proof}
+
+\begin{lemma}\label{gh:bridge}
+Suppose $uv$ is observed and the two deletions span. If $u,v$
+each have at least $r$ neighbours outside $\{u,v\}$, every entry
+between those two neighbourhoods is fixed.
+\end{lemma}
+\begin{proof}
+Choose $r$ such neighbours $A$ of $u$ and $r$ such neighbours $B$
+of $v$. The two sets may overlap in the square models. The block
+$D=X_{BA}$ is invertible, being a product of three invertible
+matrices. By Lemma~\ref{gh:field} so is $D'=Y_{BA}$.
+Eliminating either block gives
+\[
+                   X_{uA}\big(D^{-1}-(D')^{-1}\big)X_{Bv}=0 .
+\]
+Put $K=\QQ(x_i:i\ne u,v)$. The two outer vectors are invertible linear
+transforms of the generic vectors $x_u,x_v$ over $K$. The middle matrix has entries
+algebraic over $K$. The $r^2$ distinct bilinear monomials are
+independent even over this algebraic extension. Thus $D'=D$.
+Vary $A,B$.
+\end{proof}
+
+\begin{lemma}\label{gh:loop}
+In the symmetric case suppose $uu$ is observed, the deletion of
+$u$ spans and $u$ has at least $r$ other neighbours. Then the whole
+symmetric block on its neighbours is fixed, including the diagonal.
+\end{lemma}
+\begin{proof}
+Use the same identity with $u=v$ and $A=B$. The row $X_{uA}$
+is generic over the algebraic closure of the field away from $u$.
+Now the coefficients of its quadratic form give the diagonal and
+twice each off-diagonal entry of the symmetric middle matrix.
+Every pair of neighbours fits inside some $A$, since $r\ge2$.
+\end{proof}
+
+\subsection*{Completing the graph}
+
+Add every entry just proved fixed to the observations. The
+deletion hypotheses persist. For the square models we can assume
+$n\ge r+2$. Otherwise each deletion has at most $r$ indices,
+so its entries of the prescribed symmetry are free. A spanning
+deletion must therefore specify them all. Every pair occurs in
+some deletion since $n\ge3$. On any deletion at least $r$ observations are incident
+to each remaining vertex. Indeed the differential rows for all
+entries project onto the entire block of $r$ coordinates there,
+since $r$ other generic vectors span. Thus before deletion each
+vertex has at least $r+1$ incident observations, counting a loop
+once. The same argument applies to the rectangular model.
+
+In all models the graph is connected. If two vertices in different
+components could be observed in the full model, delete a third
+vertex and vary the two components relative to one another.
+For the square models apply a varying isometry of $J$ on one
+component. A rotation in two coordinates or reciprocal scalings
+of a symplectic pair change the cross entry for generic vectors.
+For the rectangular model rescale the vectors of one part in
+one component by $t$ and the others there by $1/t$. Either
+variation contradicts the algebraicity proved in Lemma~\ref{gh:field}.
+In the square models a loopless bipartite graph is excluded as
+well. Rescaling the two parts reciprocally changes the entry on
+two distinct vertices in the same part. Again delete a third.
+
+In the rectangular case Lemma~\ref{gh:bridge} shortens any simple
+path of length three to one edge. This gives the complete bipartite
+graph. In the symmetric case a single loop propagates by
+Lemma~\ref{gh:loop} to every vertex, whereupon every path of
+length two can be shortened. Otherwise, in either square model,
+shorten an odd cycle by Lemma~\ref{gh:bridge} until a triangle
+remains. In the symmetric case the two outside neighbours in the
+lemma may coincide, giving a loop. In the skew case a clique of
+size at least three grows to include any adjacent vertex. To join
+it to a second vertex of the clique, take a path of length three
+through the point of attachment and a third clique vertex.
+This proves the opening theorem and its rectangular version.\hfill$\square$
+
+All these uniqueness conclusions give rational recovery in the
+observations. Indeed each entry is algebraic by deletion. A
+nontrivial conjugate would extend to an embedding of the field
+of the entire matrix fixing the observations, giving a second
+completion. This says nothing about the size of the rational
+expressions.
+
+\begin{corollary}
+For each $r\ge2$ and all sufficiently large $n$, either of the
+following observation counts per row suffices for uniqueness.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item For skew-symmetric matrices of even rank $r$, at least
+$(n+r)/2$ entries off the diagonal.
+\item For symmetric matrices of rank $r$, at least $(n+r)/2$ entries,
+and at least $(n+r+1)/2$ in any row lacking its diagonal entry.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+On deletion the count can fall by at most one. Apply
+\cite[Theorem~1.2]{hc:gjjv} on $n-1$ vertices and then the opening
+theorem. The sizes needed in that result are $O(r^2)$.
+\end{proof}
+
+% deletionrandom23
+\section{The last row with too few entries}
+
+Reveal entries of an $n$ by $n$ matrix in uniformly random order.
+In the symmetric and skew-symmetric models reveal just the
+$\binom n2$ unordered pairs off the diagonal. In the ordinary model
+use all $n^2$ positions. The unknown matrix is generic of rank $r$.
+We ask for uniqueness among complex completions of rank at most $r$
+in the same model.
+
+\begin{theorem}\label{gh:random}
+Put $L=\log n$, with natural logarithms. For an absolute $C$,
+with probability tending to one, simultaneously for
+\[
+          1\le r\le \frac{L-\tfrac12\log L}{1-\log 2}-C\sqrt L,
+\]
+uniqueness first holds at the observation bringing every row and
+column to at least $r$ observations. In the skew case take only
+even $r$.
+\end{theorem}
+
+Necessity follows by varying the vector at a deficient vertex.
+The other vectors span and fewer than $r$ linear conditions leave a
+nonzero direction. For sufficiency we shall work in dimension
+$s=r+1$. A vertex of degree $r$ presents no difficulty in recovering
+a matrix once its neighbours are known. But it prevents the use of
+our deletion theorem. We take out just these vertices, apply the
+theorem and then restore them.
+
+\subsection{Spanning after a deletion in one lower dimension}
+
+For simple graphs in dimension $s$ use, as above, either sign in
+the rows $z_i^\top x_j\pm z_j^\top x_i$. We can use the minus
+sign even for odd $s$, since we only need the row span.
+For bipartite graphs use the plus sign, with pairs restricted to
+opposite parts. Call a set spanning when it spans all the rows,
+including loops in the symmetric case.
+
+If a graph spans in dimension $s$, deleting any vertex leaves a
+graph spanning in dimension $s-1$. Indeed by an invertible change
+of basis send the vector there to $e_s$, and project all the
+remaining blocks of the rows to their first $s-1$ coordinates.
+All rows incident to the deleted vertex go to zero when its
+own block is dropped. The projected remaining vectors are generic,
+since the change of basis can be chosen over the field of the
+deleted vector alone.
+
+Here are three facts about spanning. Throughout we use sets of
+size much larger than $s$.
+\begin{enumerate}
+\setlength\itemsep{3pt}
+\item If we have a spanning set on some vertices, a vertex with
+$s$ neighbours there can be adjoined. In fact the $s$ rows are
+independent on its new block and adjoining one vertex to a complete
+graph raises the rank by just $s$.
+\item The union of $s+1$ full stars spans on a simple graph's
+vertex set. On the complete bipartite graph $s$ stars on each
+side suffice.
+\item A graph of minimum degree at least $9/10$ of its order
+spans when its order is comparable to $n$ and $s=O(\log n)$.
+For bipartite graphs of comparable part sizes use $9/10$ of
+the opposite part.
+\end{enumerate}
+
+For the first two facts consider vectors $z$ annihilating the
+rows. In the simple case put the first $s$ centres at the basis
+vectors by changing coordinates. Write $z_i=T e_i$ there. The
+rows between centres make $T$ symmetric for the minus sign and
+skew-symmetric off the diagonal for the plus sign. The other
+vertices must have $z_j=\mp T^\top x_j$. For the plus sign one
+more centre forces $T+T^\top=0$. Indeed, its rows to $s$ other
+outside vertices force $(T+T^\top)x_{s+1}=0$, and all coordinates
+of $x_{s+1}$ are nonzero. This gives exactly the kernel of the
+complete system, of fixed dimension independent of the order.
+In the bipartite case take $s$ basis vectors on each side, using
+separate changes in the two parts with the contragredient change
+on opposite $z$-blocks. Now the kernel consists of an arbitrary
+$T$ on one part and $-T^\top$ on the other.
+
+For the third fact assign independent uniform colours in $[s]$
+to the vertices. There exists a colouring in which every colour
+occurs and each vertex sees over half of each relevant colour class.
+Indeed class sizes and the number of neighbours of each colour
+concentrate within a relative error of $1/10$ by the binomial
+tail bound and a union bound. Put $x_i=e_a$ at colour $a$.
+For any two distinct colours the graph between them is connected
+since any two vertices on one side have a common neighbour.
+For colours $a,b$ the equations identify the $b$-coordinates of
+$z$ at all vertices of colour $a$ with the signed $a$-coordinates
+at the other end. In the bipartite case use this also at equal
+colours, on opposite parts. In the simple case each single
+colour induces a connected graph containing a triangle, forcing
+its own coordinate to be constant for the minus sign and zero
+for the plus sign. The kernel is again exactly the one just
+calculated. Rank can only increase on passing to generic vectors.
+
+\subsection{How many rows are already in the span?}
+
+Give each possible edge an independent uniform label in $[0,1]$
+and include it at time $p$ when its label is at most $p$.
+Write $G_p$ for the graph and $\cl G_p$ for the pairs whose rows
+are in its span. We use the star comparison of Lemma~\ref{st:compare},
+based on the correlated erasures of \cite[Lemma~6]{gh:psz}.
+Here a fixed small fraction of missing pairs suffices. This saves
+a factor of $\sqrt{\log L}$ in the error term in the dimension.
+
+\begin{lemma}\label{gh:almost}
+Fix $\delta>0$. There is a constant $K$ such that, for
+$s\le 4L$ and $2s+K\sqrt L\le np\le40L$, the closure of $G_p$
+in dimension $s$ misses at most $\delta n^2$ possible edges
+except with probability $o(L^{-2})$.
+\end{lemma}
+\begin{proof}
+Put $x=p-K\sqrt L/(2n)$. At time $x$ the expected rank deficit
+from the complete graph is at most $12n\sqrt L$. Indeed, by
+Lemma~\ref{st:compare} on the corresponding host graph, replacing
+the edges by stars of parameter $u=1-\sqrt{1-x}$ can only
+increase the expected deficit.
+
+There are now $Z\sim\Bin(n,u)$ star centres on the simple graph
+or on each side of the bipartite graph. Adding at most
+$(s+1-Z)_+$ stars per side suffices, at a cost of at most $n$
+per star. Since $nu\ge nx/2\ge s+1$ for large $n$, the expectation
+of this positive part is at most $\sqrt{nu}$. Also
+$u=x/(1+\sqrt{1-x})\le 21L/n$ for large $n$. This proves the bound.
+
+Changing any one of at most $n^2$ independent edge indicators
+changes rank by at most one. The bounded differences inequality
+makes the deficit at most $14n\sqrt L$ except with probability
+at most $e^{-8L}$. With the same order of confidence at least
+$K n\sqrt L/10$ new edges arrive between $x$ and $p$, by the
+binomial lower tail bound. Conditional on the first graph and
+the number of arrivals they come in a uniformly random order
+from the absent pairs. As long as more than $\delta n^2$ pairs
+are outside the closure, each new edge increases rank with
+conditional probability at least $\delta$. Use independent uniforms
+to couple these increases from below with independent Bernoulli
+trials until the first time the desired closure size is reached.
+For $K>400/\delta$ a further binomial lower tail bound proves
+the assertion.
+\end{proof}
+
+\subsection{Putting back the vertices}
+
+\begin{proof}[Proof of Theorem~\ref{gh:random}]
+Use Lemma~\ref{gh:almost} with $\delta=10^{-7}$.
+Let $N=n-1$ in the simple case and $N=n$ in the bipartite case.
+Choose $p$ by
+\[
+           \Pr(\Bin(N,p)<r)=L^4/n,\qquad p_+=40L/n .
+\]
+For $C$ sufficiently large we have $2s+K\sqrt L\le np\le40L$.
+Indeed at $p_+$ the binomial lower tail is smaller than $L^4/n$.
+At $2r/n$ the term for $r-1$ is at least
+$c r^{-1/2}\exp(-(1-\log 2)r)$ by Stirling's formula, uniformly
+for $1\le r\le 4L$. Raising $np$ by $2+K\sqrt L$ decreases this
+lower bound by a factor at most $\exp(4+2K\sqrt L)$, by retaining
+only the changes in the factors $1-p$. The bound still exceeds
+$L^4/n$ by the hypothesis on $r$.
+
+The time $\tau$ when minimum degree first reaches $r$ lies in
+$[p,p_+]$ with failure probability $O(L^{-4}+p)$.
+For the lower endpoint count deficient vertices at $p$.
+Their expectation is at least $L^4$, and for two vertices their
+joint probability is at most $(L^4/n)^2/(1-p)^2$, by omitting
+their possible common edge. Apply the second moment bound.
+For the upper endpoint use the same binomial bound as before,
+summed over vertices.
+
+Write $D$ for the vertices of degree at most $r+1$ at $p$.
+Each has probability $O(L^6/n)$ of belonging to $D$, by taking
+two more terms in the binomial tail. Thus $|D|\le L^{10}$
+except with probability $O(L^{-4})$. With failure probability
+$O(L^{14}/n)$ no two of them are within distance two at $p_+$.
+Indeed for each possible path of length one or two test the
+endpoint degrees after omitting its edges and any edge joining
+the endpoints. The two tests are independent of one another
+and of the path, and omitting two trials costs a factor at most
+$(1-p)^{-2}$ per test. Sum over the paths, using
+$O(n^2p_++n^3p_+^2)$ for their expected number.
+
+At $\tau$ remove precisely the vertices of degree $r$. They lie
+in $D$. The remaining graph has minimum degree at least $s=r+1$,
+since other members of $D$ lose no neighbour and vertices outside
+$D$ lose at most one. More importantly, every closure relation
+on the remaining pairs survives in dimension $s$. At a removed
+vertex the incident rows are independent in its own block,
+so none can occur with nonzero coefficient in such a relation.
+
+Consequently at most $\delta n^2$ remaining pairs are missing
+from the closure. Discard temporarily all vertices missing more
+than $n/100$ neighbours there, at most $200\delta n$ vertices.
+On the rest the third spanning fact applies. Enlarge this set
+by any vertex with at least $s$ neighbours there in the remaining
+graph, repeating as long as possible. If a set $U$ of $k$ vertices
+is left over, then $2\le k\le n/1000$. Each has at least one
+neighbour in $U$ at $p_+$ and at most $r+1$ outside $U$ at $p$,
+since at most one neighbour was removed.
+
+For fixed $U$ the latter tests are independent and each has
+probability at most $O(L^6/n)(1-p)^{-k}\le n^{-2/3}$. They are
+independent of the internal edges, of which there must be at
+least $\lceil k/2\rceil$. The total probability is at most
+\[
+   \sum_{k=2}^{\lfloor n/1000\rfloor}
+      \left(\frac{2\mathrm e n}{k} n^{-2/3}
+                    \sqrt{\mathrm e k p_+}\right)^k=o(L^{-2}).
+\]
+Here the last factor may be replaced by one when it exceeds one.
+
+The remaining graph spans in dimension $s$. Projection gives
+the deletion hypotheses in dimension $r$, proving uniqueness
+there. For $r=1$ the same conclusion follows from connectedness
+and, in the symmetric case, an odd cycle, by propagating scalar
+ratios along edges. Indeed the remaining graph spans in dimension
+two. On a disconnected graph we could rotate one component in
+the symmetric case, or rescale one component reciprocally in the
+rectangular case, varying a cross entry. Reciprocal rescaling
+also excludes a symmetric bipartite graph.
+
+Finally every
+removed vertex has $r$ neighbours in the recovered graph.
+Their vectors form a basis, so the $r$ known pairings recover
+its vector. Any two factorisations of the recovered full-rank
+block agree up to a change preserving the pairing, by comparing
+bases. In the rectangular model this means an invertible change
+of basis in one part and its contragredient in the other. Summing the failure bounds over $r$ gives the theorem.
+\end{proof}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1.15cm,y=.405cm]
+\foreach \r/\x/\y in {1/1/2,2/3/4,3/5/6}{
+  \node[anchor=east] at (-.63,{.5-\x}) {Literal $\r$};
+  \node at (0,{-\x+1}) {$0$};
+  \node at (0,{-\y+1}) {$1$};
+}
+\foreach \i in {0,-3,-5}{\fill[black!14] (.38,\i-.46) rectangle (3.62,\i+.46);}
+\foreach \k in {1,2,3}{
+ \draw[black!48] (\k,.4)--(\k,-5.45);
+ \node at (\k,1.13) {$k=\k$};}
+\foreach \x/\y in {1/0,2/2,3/4,2/1,3/1,3/3}{
+ \fill (\x,-\y) circle (2.45pt);}
+\draw[thin] (-.23,-1.5)--(3.62,-1.5) (-.23,-3.5)--(3.62,-3.5);
+\draw[->,line width=.72pt] (2,-6.5)--(2,-5.67);
+\node[below] at (2,-6.42) {first true literal};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+m,t,s 2 2 0 lists 25 classes 1 rank vs Hom 10
+m,t,s 2 2 1 lists 25 classes 3 rank vs Hom 30
+m,t,s 2 2 2 lists 25 classes 10 rank vs Hom 100
+m,t,s 2 3 0 lists 25 classes 1 rank vs Hom 10
+m,t,s 2 3 1 lists 25 classes 1 rank vs Hom 10
+m,t,s 2 3 2 lists 25 classes 3 rank vs Hom 30
+m,t,s 2 3 3 lists 25 classes 10 rank vs Hom 100
+m,t,s 3 2 0 lists 125 classes 3 rank vs Hom 111
+m,t,s 3 2 1 lists 125 classes 16 rank vs Hom 592
+m,t,s 3 2 2 lists 125 classes 37 rank vs Hom 1369
+m,t,s 3 3 0 lists 125 classes 1 rank vs Hom 37
+m,t,s 3 3 1 lists 125 classes 3 rank vs Hom 111
+m,t,s 3 3 2 lists 125 classes 16 rank vs Hom 592
+m,t,s 3 3 3 lists 125 classes 37 rank vs Hom 1369
+m,t,s 4 2 0 lists 625 classes 25 rank vs Hom 3750
+m,t,s 4 2 1 lists 625 classes 92 rank vs Hom 13800
+m,t,s 4 2 2 lists 625 classes 150 rank vs Hom 22500
+m,t,s 4 3 0 lists 625 classes 3 rank vs Hom 450
+m,t,s 4 3 1 lists 625 classes 25 rank vs Hom 3750
+m,t,s 4 3 2 lists 625 classes 92 rank vs Hom 13800
+m,t,s 4 3 3 lists 625 classes 150 rank vs Hom 22500
+contraction comparisons 3100
+K2,3: dimensions 4, 1, 0

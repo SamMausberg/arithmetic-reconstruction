@@ -1,0 +1,4 @@
+Field size 2 partitions 28 invertibility, rank, all stars and involution passed
+Field size 3 partitions 28 invertibility, rank, all stars and involution passed
+Field size 5 partitions 28 invertibility, rank, all stars and involution passed
+Field size 7 partitions 28 invertibility, rank, all stars and involution passed

@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\node (a) at (0,0) {$D_{L_0}\cap D_M$};
+\node (b) at (5.7,0) {$D_{L_0}$};
+\node (c) at (0,-1.4) {$\Lambda_P/\pi\Lambda_P$};
+\node (d) at (5.7,-1.4) {$\Lambda/\pi\Lambda$};
+\draw[->] (a)--node[above]{inclusion}(b);
+\draw[->] (a)--node[left]{$a\mapsto a[w]$}(c);
+\draw[->] (b)--node[right]{$a\mapsto a[w]$}node[left]{$\sim$}(d);
+\draw[->] (c)--node[below]{inclusion}(d);
+\end{tikzpicture}

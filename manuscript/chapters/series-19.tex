@@ -1,0 +1,819 @@
+\input{notation}
+\section{Dimension from comparisons}\label{sec:observationsnine}
+
+We now forget the labels on the coordinate tests of Theorem~\ref{erasureequivalence}. Throughout this section write $\pi$ for a uniformizer of the discrete valuation ring $R$, and take $s\ge1$.
+
+% obs9
+\subsection{Dimension from an unlabelled order}\label{obsorder}
+The implication order distinguishes two successive digits of one coordinate from two independent observations.
+
+Write $A=R/\pi^s$, $k=R/\pi$ and let $C\subset A^n$ be a submodule. An observation of coordinate $i$ to precision $q_i$ reports its residue modulo $\pi^{q_i}$. A list $q$ partitions $C$ by equality of the reports. Identify lists giving the same partition. Write $X\le Y$ when agreement for $Y$ implies agreement for $X$. The resulting finite order $P$ has a bottom $0$ and a top $1$. Its join takes both lists together. Write $K_X$ for the class of zero.
+
+For $X\le Y$ let $d(X,Y)$ be the fewest additional single-coordinate observations that refine $X$ to exactly $Y$. Put $d(Y)=d(0,Y)$. Write $h(Y)$ for the maximum length of a chain from $0$ to $Y$, counting strict steps. For $X<Y$ let $b_X(Y)$ be the meet of the immediate predecessors of $Y$ in $[X,Y]$, and put $b_X(X)=X$. Meets exist since $P$ is finite with joins and bottom.
+
+\begin{theorem}\label{obsrecovery}
+Set $Y_0=Y$ and $Y_{j+1}=b_X(Y_j)$. The order alone gives
+\[
+ d(X,Y_j)=h(Y_j)-h(Y_{j+1})
+   =\#\{\text{cyclic summands of }K_X/K_Y\text{ of length }>j\}.
+\]
+In particular $d(1)$ is the minimum number of observations that distinguish the elements of $C$. Allowing the next observation to depend on previous answers does not lower this minimum in the worst case.
+\end{theorem}
+
+\begin{proof}
+Write $M=\operatorname{Hom}_A(C,A)$, with coordinate forms $f_i$. On modules of finite length, duality into $A$ is exact and preserves cyclic lengths. Indeed a cyclic module of length $a$ has dual $\pi^{s-a}A$. For an inclusion the restriction map on duals has kernel the dual of the quotient, so comparison of lengths proves surjectivity. Evaluation identifies each such module with its double dual by the cyclic calculation. In particular the $f_i$ generate $M$.
+
+Identify $X$ with the annihilator of $K_X$. Since $\pi^{s-q_i}f_i$ kills exactly the inputs passing zero test $i$, we have
+\[
+                     X(q)=\sum_i A\pi^{s-q_i}f_i .
+\]
+Joins are sums. Every cyclic term and its submodules occur separately. Hence covers have length one. Indeed for $X<Y$ multiply a generating row of $Y$ outside $X$ by the highest power of $\pi$ keeping it outside $X$, then adjoin it. Thus $h$ is length.
+
+It follows that $X+\pi Y$ occurs below every immediate predecessor of $Y$ in the interval. Choose generating rows of $Y$ giving a basis modulo $X+\pi Y$. Adding all but one to $X+\pi Y$ gives predecessors with intersection exactly $X+\pi Y$, so $b_X(Y)=X+\pi Y$. The same rows are a smallest generating list modulo $X$ by Nakayama. Now $Y_j=X+\pi^jY$ and $Y/X$ is dual to $K_X/K_Y$, giving the formula. In an adaptive procedure the path taken by zero must have zero joint kernel, so it already separates every pair.
+\end{proof}
+
+For $C$ the image modulo $\pi^s$ of a map between finite free $R$-modules the summands of positive length have lengths $s-a_i$ for the Smith exponents $a_i<s$. Thus, with $s$ given, the order recovers the Smith polynomial through degree $s-1$. If the original map has an exponent zero, the largest length equals $s$. This holds for every nonzero unital pullback on functions.
+
+\subsubsection{The smallest list of coordinates}
+A nonzero element is \emph{join-irreducible} if it is never the join of two strictly smaller elements. Here these elements are exactly the nonzero cyclic modules $A\pi^j f_i$. Each has a chain below it, and every element is a join of such modules. Keep one coordinate for each maximal join-irreducible $J$. This is a smallest list giving the whole order, unique up to the choice of representatives. Every omitted nonzero coordinate gives a member of a retained chain. Conversely no maximal join-irreducible can be omitted from all chains.
+
+For a retained coordinate the observation of precision $q_i$ is the element of height $\max(0,h(J)+q_i-s)$ on its chain. For a given $s$ this recovers the labelled implications on the smallest list up to permutation. All other lists arise by appending zeros, repetitions or members of those chains. The order cannot count them. For instance the repetition codes $(x,\ldots,x)$ all give the same chain, while the least number of erasures preventing recovery is the entire block length.
+
+Crowley, Simpson and Wang also recover the elements of a simple polymatroid as maximal join-irreducibles of their lattice of combinatorial flats \cite[Lemma~3.13 and Corollary~3.14]{obsflats}. Their Theorem~3.20 requires a unique maximal join-irreducible above each join-irreducible. Here two different coordinate chains can share an initial segment.
+
+\subsection{When observation counts satisfy the dimension inequality}\label{obsineq}
+The height always satisfies $h(U\vee V)+h(U\wedge V)\le h(U)+h(V)$ by the length formula for a sum and an intersection. For the number of observations the corresponding inequality can fail. Over $\Z/4$ take the coordinates $x$, $x+2y$ and $y$ on $(\Z/4)^2$. The first two cyclic modules meet in the common observation $2x$ and together require two observations. The proposed inequality reads $2+1\le1+1$.
+
+Imamura and Shiromoto give a submodularity criterion for the minimum number of generators on subsets of a list of columns over a chain ring \cite[Corollary~3.9 and Theorem~3.10]{obsmodular}. We include every precision and take the meet in the order of observations. In the example the first two full forms on their own have the ordinary rank function of two independent elements.
+
+For each nonzero join-irreducible $J$ denote its unique atom by $a(J)$, the element of height one below it. These atoms are lines in $M[\pi]$. For a family $\mathcal B$ of join-irreducibles put
+\[
+   r(\mathcal B)=h\left(\bigvee_{J\in\mathcal B}a(J)\right),\qquad
+   \mathcal B_j=\{J\in\mathcal B:h(J)>j\}.
+\]
+Thus $r$ is the rank of the family of lines, allowing repetitions.
+
+\begin{theorem}\label{obsflat}
+For every family $\mathcal B$ and $Y=\bigvee_{J\in\mathcal B}J$ we have
+\[
+                 d(Y)\ge r(\mathcal B),\qquad
+                 h(Y)\ge \sum_{j\ge0}r(\mathcal B_j).
+\]
+The following three conditions are equivalent.
+\begin{enumerate}
+\item $d(U\vee V)+d(U\wedge V)\le d(U)+d(V)$ for all $U,V$.
+\item The first bound is an equality for every family.
+\item The second bound is an equality for every family.
+\end{enumerate}
+If submodularity fails, it fails by one for some pair in which one member is a single observation.
+\end{theorem}
+
+\begin{proof}
+The first difference is the codimension of $\sum_{J\in\mathcal B}a(J)$ in $Y[\pi]$, since the latter has dimension $d(Y)$. The second is the sum of these codimensions for the families of nonzero $\pi^jJ$ by Theorem~\ref{obsrecovery}. Thus (2) and (3) are equivalent.
+
+If the codimensions vanish, combining presentations gives $(U+V)[\pi]=U[\pi]+V[\pi]$. Since $(U\wedge V)[\pi]\subseteq U[\pi]\cap V[\pi]$, the dimension formula gives (1). Otherwise start with the atoms of a failing family and replace them by their $J$ one by one. At a step raising the count, the old join $U$ already contains $a(J)$. Thus $d(U\wedge J)=d(J)=1$ while $d(U\vee J)=d(U)+1$.
+\end{proof}
+
+\subsubsection{Flags of flats}
+Suppose these equalities hold and every coordinate maps $C$ onto $A$. The order is precisely the set of descending flags of $s$ flats of the matroid of the lines $a(Af_i)$, with repetitions allowed, ordered by inclusion at each step. Indeed put $I_j(q)=\{i:q_i>j\}$ for $0\le j<s$. The flag consists of their closures, where closure adds all listed lines in the span. The height of $X(q)$ is the sum of their ranks. Now $X(q)\le X(q')$ exactly when taking $q\vee q'$ leaves the height of $X(q')$ unchanged. This says exactly that each flat for $q$ lies in the corresponding flat for $q'$. Every flag occurs by taking its flats themselves as the sets $I_j$.
+
+\subsection{A sharp bound from ordinary erasures}\label{obscost}
+Write $V_j(C)$ for the leading coefficients in degree $j$ of words
+divisible by $\pi^j$, including zero. Put $D_j=\dim V_j(C)$,
+$r_j(I)=\dim\operatorname{pr}_I V_j(C)$ and
+\[
+ H_C(q)=h(X(q)),\qquad E_C(q)=H_C(q)-\sum_{j=0}^{s-1}r_j(I_j(q)).
+\]
+What do the higher digits tell us beyond the separate layers?
+For example, in $(x,\pi x)$ the second coordinate is invisible
+in every $V_j$, yet on its own it reveals $s-1$ digits.
+
+\begin{theorem}\label{obsdual}
+For any submodule $C\subseteq A^n$,
+\[
+ E_C(q)=E_{C^\perp}(s-q)\ge0.
+\]
+The excess vanishes at $s\mathbf1_I$ exactly when
+$C\to\operatorname{pr}_I C$ splits. Its maximum occurs at an
+erasure vector with $D_0\le |I|\le D_{s-1}$, and the lengths
+$\ell_I=\operatorname{length} K_{X(s\mathbf1_I)}$ in this size range
+determine every labelled test implication.
+
+For $C$ free of rank $m$, put $r=r_0$ and $q(I)=\sum_{i\in I}q_i$. Then
+\begin{equation}\label{cornerexcess15}
+ E_C(q)=\max_{|I|=m}\bigl(q(I)-\ell_I\bigr)
+                 -\max_{r(J)=|J|=m}q(J).
+\end{equation}
+At an erasure the excess is then the sum of $s-a$ over Smith
+exponents $0<a<s$ of the retained rows. For free $C$ with onto
+coordinates it vanishes throughout exactly when $d$ is submodular.
+\end{theorem}
+\begin{proof}
+Put $B=K_{X(q)}$. Subtract the length of $B$ from that of $C$ by layers:
+\[
+ E_C(q)=\sum_{j=0}^{s-1}
+   \left(\dim\ker(V_j(C)\to k^{I_j(q)})-\dim V_j(B)\right).
+\]
+Each term is nonnegative,
+the gap on the right in Theorem~\ref{optimalprecision}.
+At an erasure, counting the length of the projected code instead gives
+$E_C(s\mathbf1_I)=\sum_j(\dim V_j(\operatorname{pr}_I C)-r_j(I))$.
+Again all terms are nonnegative, so equality to zero means
+surjectivity onto every projected layer.
+Successively lifting leading digits then lifts each projected word
+killed by $\pi^t$ to one killed by $\pi^t$. Lifting cyclic generators
+gives a section, and a section plainly suffices.
+
+For duality take $P=\bigoplus_i\pi^{q_i}A$.
+Then $B=C\cap P$ and $(C+P)^\perp=C^\perp\cap P^\perp$.
+Taking lengths gives the matricube identity
+\cite[\S2.6]{obsflag}
+\[
+ H_{C^\perp}(s-q)-H_C(q)=ns-\operatorname{length}C-\sum_i q_i .
+\]
+The layer sums have the same difference by ordinary dual ranks,
+since $V_{s-1-j}(C^\perp)=V_j(C)^\perp$. Orthogonality gives inclusion
+and the dimensions sum correctly over all layers.
+
+In \eqref{Ma:corners} take a minimizing $I$. Discard redundant rows
+until the retained forms minimally generate their span in $M$.
+This uses at most $D_{s-1}$ forms by the socle bound.
+If $|I|<D_0$, some $\pi^{s-1} f_i$ lies outside the span,
+since these elements generate $\pi^{s-1}M$ of dimension $D_0$
+and the span has socle dimension at most $|I|$.
+Adding $i$ lowers $\ell_I$ by $s$.
+Repeat to reach the stated range. Neither operation increases
+the objective. The restricted lengths therefore give all lengths,
+hence all implications by comparison with a join.
+For this $I$, $H_C(q)=H_C(s\mathbf1_I)-\sum_{i\in I}(s-q_i)$.
+The layer sum loses at most one per removed digit, so
+$E_C(q)\le E_C(s\mathbf1_I)$.
+
+For free $C$ all layers coincide and $D_j=m$. Greedy selection in
+decreasing precision gives a basis meeting each $I_j(q)$ in its
+rank. This proves \eqref{cornerexcess15}. Smith form gives the
+erasure value. For onto coordinates these ranks are the atom
+ranks in Theorem~\ref{obsflat}.
+\end{proof}
+
+\smallskip\noindent\emph{A determinant proof for free codes.}
+Lift the coordinate forms to rows $f_i$ over $R$. The lattice
+generated by $\pi^{-q_i}f_i$ contains $R^m$ because the reductions
+span. Scaling by $\pi^s$ identifies the quotient by $R^m$ with
+the module of observations. Thus its determinant gives
+\[
+ H_C(q)=\max_{|I|=m}\bigl(q(I)-v_R(\det f_I)\bigr).
+\]
+Truncating the Smith exponents replaces $v_R(\det f_I)$ by
+$\ell_I$ without lowering the maximum, and \eqref{Ma:corners}
+prevents any increase. Greedy selection in decreasing precision
+gives the second maximum in \eqref{cornerexcess15}. For duality
+choose generator matrices $[I_m\mid D]$ and $[-D^t\mid I_{n-m}]$
+with compatible lifts. Complementary minors agree up to sign.
+Passing from $q(I)$ to $(s-q)(I^c)$ adds $s(n-m)-\sum_i q_i$
+to both maxima, leaving the excess unchanged.
+
+The size range cannot in general be shortened. Over $k[[\pi]]$
+with $k$ infinite and $s=3$, fix $D_0\le m\le D_2$ and a particular
+$m$-set $I$, $0<m<n$. Take a flag $V_0\subseteq V_1\subseteq V_2$
+of dimensions $D_0,m,D_2$ and $C=V_0+\pi V_1+\pi^2 V_2$.
+Compare a general flag with one where just the minor $I$ of
+$V_1$ vanishes. To construct the latter take $m-1$ independent
+columns on $I$, their sum as the last, and choose all other
+columns generally. A general smaller subspace and a general larger
+extension have full projection rank on every set of their own size.
+Equal dimensions repeat the same space. Since lengths add by digits,
+only $\ell_I$ changes.
+
+Freeness matters for submodularity. At $s=2$, take all
+$(x,x+\pi y)$ with $x,y\in A$. Both projections split, so the
+excess always vanishes. Their atoms agree but together the forms
+need two generators.
+\subsubsection{A binary obstruction}
+Let $k$ have characteristic two and $e=v_R(2)$, allowing $e=\infty$. Fix a binary matroid of rank $m$, given by the dependencies of a spanning list of vectors over $\F_2$. Consider free codes as above whose reduced forms have this matroid. Call the matroid regular if it admits a totally unimodular integer representation, meaning that every square minor lies in $\{0,1,-1\}$. For the underlying distinction between the two possible foundations of a binary matroid see Baker and Lorscheid \cite[Theorems~7.32 and~7.35]{obsfound}. We give a matrix argument to keep track of the precision.
+
+\begin{corollary}\label{obsbinary}
+If the matroid is regular or $s\le e$, some lift has $E_C=0$ throughout. Otherwise every lift satisfies
+\[
+                         \max_{|I|=m}E_C(s\mathbf1_I)\ge s-e.
+\]
+For the seven nonzero binary vectors in dimension three the minimum over lifts of this maximum is exactly $\max(0,s-e)$.
+\end{corollary}
+
+\begin{proof}
+A totally unimodular representation works over $A$, as does a binary representation if $2=0$ in $A$. For the converse suppose $s>e$ and the maximum is less than $s-e$. Every exponent strictly between zero and $s$ in every subset of rows then exceeds $e$ by Theorem~\ref{obsdual}. Work over $R/\pi^{e+1}$. Every maximal minor of the matrix of forms is now either zero or a unit.
+
+Transpose and normalize a basis to get $[I_m\mid D]$. Every square minor of $D$ extends to a maximal minor up to sign. The nonzero entries of $D$ are units. Their positions are determined by single basis exchanges, so they agree with the nonzero positions in a binary representation normalized at the same basis. View the nonzero entries as edges between row and column vertices. Scale by units along a spanning forest so that its entries become one, rescaling basis columns to retain $I_m$.
+
+On a chordless cycle the corresponding determinant has two terms. It vanishes in the binary representation, hence also over $R/\pi^{e+1}$. The alternating products of entries on the cycle therefore agree up to sign. Splitting along chords and cancelling the common unit gives the same conclusion on every cycle. The cycle of each remaining edge with the forest forces its entry to be $1$ or $-1$.
+
+Lift these signs to the integers. A smallest square minor of absolute value greater than one would have absolute value two. Indeed, while the size exceeds two, pivot on an entry $\pm1$ and take the Schur complement. Each of its minors is up to sign a minor containing the pivot, so all proper minors still have absolute value at most one. At size two the assertion follows by expansion. But $\pm2$ is a nonzero nonunit modulo $\pi^{e+1}$. This contradiction proves regularity.
+
+For the seven points the determinant obstruction is explicit in the next theorem. The ordinary zero-one lift gives a single nonzero dependent determinant $\pm2$, on the three pair vectors. All independent triples are units and every pair is independent. Thus \eqref{cornerexcess15} gives sharpness.
+\end{proof}
+
+At precision two over $\Z/4$ every lift of these seven points thus violates the dimension inequality. For a failing triple take $U$ generated by its first two rows and $J$ by its third. The first two reductions span the third, so $U\wedge J$ contains its atom. The nonzero determinant gives $d(U\vee J)=3$. The inequality reads $3+1\le 2+1$. Over $\F_2[t]/t^2$ the constant lifts give equality in both bounds of Theorem~\ref{obsflat} for every family.
+
+% obs9-fano
+\subsection{All observation orders of the Fano plane}\label{obsfano}
+For the seven binary points we can prescribe how far each of the seven collinearities persists. Keep $A=R/\pi^s$ with residue characteristic two. A lift consists of seven primitive forms on $A^3$ whose reductions represent the Fano plane. Label the points by the nonempty subsets of $\{1,2,3\}$. Three distinct points form a line if their symmetric difference is empty. For each line $L$ let $b_L$ be the valuation of its determinant, truncated at $s$, with $v(0)=s$ in $A$.
+
+\begin{theorem}\label{obsfanolist}
+The unlabelled observation orders of lifts correspond bijectively to colourings of the seven lines, taken up to incidence-preserving permutations, that satisfy
+\[
+      b_L=v(z_L),\qquad z_L\in\pi A,\qquad \sum_L z_L=2\quad\text{in }A.
+\]
+For labelled points the six free entries in a normalized lift correspond bijectively to the solutions $(z_L)$, preserving these seven valuations.
+\end{theorem}
+
+\begin{proof}
+The atoms of the seven maximal coordinate chains recover the Fano plane by their join heights. Two entries of every triple are units in Smith form, so $\ell_L=b_L$ on a line and $\ell_I=0$ on an independent triple. Every subset other than a line has full-precision height $s$ times its reduced rank. Thus the order recovers the colours. Conversely \eqref{cornerexcess15} recovers all heights from them. Comparing $q'$ with $q\vee q'$ by height gives the order, equivariantly under colour-preserving incidence permutations.
+
+Use a change of basis and independent unit scalings to fix the singleton columns as the standard basis and the column $123$ as $(1,1,1)^t$. The remaining three columns, scaled to have first indicated entry one, have matrix
+\[
+           [\,p_{12}\ \ p_{13}\ \ p_{23}\,]
+         =\begin{pmatrix}
+             1&1&v_3\\
+             1+u_1&v_2&1\\
+             v_1&1+u_2&1+u_3
+           \end{pmatrix},
+       \qquad u_i,v_i\in\pi A .
+\]
+Indeed each pair point lies modulo $\pi$ in the plane of its two axes and in the span of $123$ and the remaining axis. These normalizations are unique since a diagonal matrix fixing $123$ projectively is scalar. The determinants of the six lines through singleton points are, up to sign, the six parameters. For example the two lines through $12$ and singleton points have determinants $\pm v_1$ and $\pm u_1$.
+
+Write the six parameters in any fixed order as $x_1,\ldots,x_6$. The determinant $D$ of the displayed matrix has constant term $-2$, linear part $\sum_i(v_i-u_i)$ and degree at most one in each parameter. Assign each nonconstant monomial to its last variable. We obtain
+\[
+            D=-2+\sum_{i=1}^6 x_i P_i(x_1,\ldots,x_{i-1}),
+                   \qquad P_i(0)=\pm1 .
+\]
+The six products $z_i=x_iP_i$ have the same valuations as the parameters and can be prescribed arbitrarily in $\pi A$. Solve successively by division by the units $P_i$. Taking $z_7=-D$ proves both assertions.
+\end{proof}
+
+When all six parameters vanish the three pair vectors have determinant $-2$, giving the obstruction in Corollary~\ref{obsbinary}. The colouring also gives a short formula for every mixed precision. Order the points so $q_1\ge\cdots\ge q_7$. The excess $E_C(q)$ is zero unless the first three points form a line $L$. In that case
+\[
+                   E_C(q)=\max(0,q_3-q_4-b_L).
+\]
+Indeed the sum of the reduced ranks counts $q_1+q_2+q_3$ for an independent first triple and $q_1+q_2+q_4$ otherwise. In \eqref{cornerexcess15}, only a line can improve this sum, by contributing the sum of its three precisions less its colour. Any line using a point outside the first three gives at most $q_1+q_2+q_4$.
+
+The six parameters also explain the minimality in
+Theorem~\ref{nochain}. Varying one of them over $\F_4$ breaks
+exactly its own collinearity and the one on the three pair points.
+
+The sum test counts the lifts too. If all colours are $s$ we need
+$2=0$ in $A$ and get one lift. Otherwise put $t=\min b_L<s$,
+$c=\#\{L:b_L=t\}$ and $e=v_R(2)$. We need $t\le e$.
+For a residue field of order $q$, the number of normalized lifts
+of a fixed labelled colouring is then
+\[
+ \frac{(q-1)^c+(-1)^c(q[t<e]-1)}q
+ \ q^{t+1-s}\prod_{t<b_L<s}(q-1)
+ \prod_{b_L<s}q^{s-b_L-1}.
+\]
+Indeed the $c$ leading units must sum modulo $\pi$ to
+$2/\pi^t$. The first factor counts their residues. For $c=1$
+it is immediate, and appending a unit subtracts the old count from
+$(q-1)^c$. All other unit digits are free. So are all higher digits,
+except those of one minimal term, fixed by the sum.
+
+Thus over $\F_2$ we need $c$ odd for $t=e$ and even for $t<e$.
+At depth two each allowed set of failed lines occurs once, with
+sizes $1,3,5,7$ over $\Z/4$ and $0,2,4,6$ over $\F_2[t]/t^2$.
+Over any larger field only $c\ge2$ for $t<e$ is required, since
+every scalar is a sum of two units.
+ 
+Consequently for $s\ge2$ the set of possible unlabelled orders determines exactly $s$, $\min(s,e)$ and whether $k=\F_2$. The heights of the maximal join-irreducibles give $s$. The largest attainable minimum colour is $\min(s,e)$, by the test or the zero-one lift. To distinguish residue fields prescribe the minimum colour one, attained twice if $e=1$ and three times otherwise, with every other colour $s$. This is possible exactly over the larger fields. The sum test proves sufficiency of the three data.
+
+Speyer's equal-characteristic calculation of the Fano subdivision gives the repeated minimum condition for the seven positive finite valuations in characteristic two \cite[Proposition~4.5.9]{obsspeyer}. The mixed-characteristic remark immediately following that proposition asks for a repeated minimum strictly below $v(2)$. The boundary $t=v(2)$ also occurs. For example take every $u_i=v_i=4$ in the displayed matrix over $\Z_2$. The six line determinants are $\pm4$ and the seventh is $30$. All other triples have odd determinant. The seven valuations therefore have a unique minimum equal to $v_2(2)$. In the sum test the constant $2$ supplies the second term of that valuation.
+
+% blocks9
+\section{A category from two equality tests}\label{sec:blocks}
+
+Suppose the only comparison between two maps is whether their composite attains one of two extreme Smith lists. Commuting scalars cannot realize $XY-YX=1$. We replace each projective point by a subspace and keep track of the maps between configurations.
+
+\subsection{A star with prescribed weight lists}
+Fix a prime $p$ and a complete discrete valuation ring $R$ of mixed characteristic with residue field $k=\F_p$ and normalized ramification index
+\[
+                               e=2(p-1).
+\]
+One can use the same $R$ throughout, for instance $\mathbb Z_p[\pi]$ with $\pi^{2(p-1)}=p$. All groups are commutative, finite flat and killed by $p$. All pattern arrows are generic isomorphisms. A morphism between two diagrams is any family of group homomorphisms commuting with the labelled arrows. In particular such a morphism can have a kernel.
+
+Take a star with one middle vertex and distinct outer vertices, using both directions of arrow. A positive integer $h$ specifies the order $p^{3h}$ at every vertex. With superscripts denoting repetition, require the following padded lists.
+\[
+\begin{array}{c|l}
+\text{each arrow}&(0^h,1^{2h})\\
+\text{a selected composite, incidence}&(1^{2h},2^h)\\
+\text{a selected composite, transversality}&(0^h,2^{2h})
+\end{array}
+\]
+Some composites will be left free. The same labels and choices of tests apply to all $h$. Include the zero diagram at $h=0$ when speaking of categories.
+
+\begin{theorem}\label{blockequivalence}
+Let $A$ be a finitely presented associative unital $k$-algebra. One can construct such a star from a presentation of $A$ so that its category of realizations, with the direction of morphisms reversed, is equivalent to the category of finite-dimensional left $A$-modules $V$ with a specified $A$-linear automorphism $C$. Morphisms intertwine these automorphisms. We have $h=\dim_k V$.
+
+One can instead prescribe a single generic isomorphism type at each size, independent of the equations, to obtain exactly the category of finite-dimensional left $A$-modules. A further path reads any polynomial $f$ in the generators. The number of zero weights of this path is $\rk f(V)$.
+
+More generally, replace each list by $N$ times that list and take $e=2(p-1)N$. The same equivalence holds. Over any perfect residue field $k$ of characteristic $p$ the unrestricted version gives $A$-actions on finite-dimensional $k$-spaces by $k$-linear maps, with an invertible Frobenius-semilinear map commuting with the action. Here $A$ is still presented over $\F_p$.
+\end{theorem}
+
+The link to modules is the contravariant equivalence of
+\S\ref{sec:countwall}. By Theorem~\ref{kisinsmith}, for an arrow
+between groups of order $p^{3h}$ killed by $p$, the padded weights
+are the Smith exponents of a map of free $k[[u]]$-modules of
+rank $3h$. The two extreme lists test incidence and transversality
+of the summands represented by the outer vertices.
+
+For matrix arithmetic in multilinear matroids see K\"uhne, Pendavingh and Yashfe \cite[Theorem~3.5(iii) and Remark~3.6]{kyblocks}. Here untested pairs may have any intermediate rank.
+
+\begin{proof}[Proof of Theorem~\ref{blockequivalence}]
+Apply the frame construction to the relators. At $d=0$, Lemma~\ref{constantdepth} gives $F\in\GL_{3h}(O)$ with reduction $C^{(3)}$ modulo $u^N$, where $C\sigma(x)=xC$ on the input matrices. The basis change to $F(0)$ constructed there is allowed since each iterate modulo $u^N$ is a repeated block. Now $C$ is constant, so $x=C\sigma(x)C^{-1}$ forces $x$ constant too by iteration. Conversely every constant pair works by the same lemma.
+
+The single-term calculation gives only constant rational intertwiners here. The morphism statement of the lemma therefore gives precisely all intertwiners of the actions and the semilinear maps, including singular maps between different sizes. Over $\F_p$ the latter maps are linear. Specifying the generic type of $F=1$ forces $C=1$, since closing the graph of a generic isomorphism gives a rational intertwiner on inverting $u$. Conversely $C=1$ gives this type.
+
+At $N=1$, for $r=\dim P-\dim(P\cap W)$, Proposition~\ref{pairingincidence} gives
+\begin{equation}\label{rankpath}
+                       (0^r,1^{2h-2r},2^{h+r}).
+\end{equation}
+Comparison with zero reads $\rk f(V)$. At arbitrary depth constant matrices simply multiply the list by $N$.
+\end{proof}
+
+Over $\F_p$ the sum of $1/|\operatorname{Aut}|$ over diagram classes of fixed size with all generic types allowed is the \emph{ordinary number} of module classes of that size. Indeed over $V$ the conjugacy classes of $C$ in $\operatorname{Aut}_A(V)$ contribute reciprocal centralizer orders summing to one.
+
+% natural9
+\section{Recovering operations from observations}\label{sec:natural}
+
+Keep the generic type with $C=1$ in Theorem~\ref{blockequivalence}. For each diagram retain the set of vectors in the first coordinate point of its frame. Retain also the functions between these sets induced by all morphisms, in module direction. Forget the names of the vectors and all arithmetic on them. Write $U$ for this set-valued functor. We ask what arithmetic we can recover by requiring an operation to commute with every retained function.
+
+The relevant general notion in profinite algebra is that of an implicit operation \cite[\S2]{almeidaclima}. Here the free objects are modules, so evaluating an operation on a finite list of generators will give its coefficients.
+
+The use of morphisms is important. With only objects up to isomorphism we could choose a different rule in every dimension. Even over $\F_p$, with only isomorphisms, scalar multiplication by one scalar in even dimensions and another in odd dimensions would pass every comparison.
+
+\begin{theorem}\label{naturalring}
+There is a unique natural constant on $U$, and a unique natural binary operation with this constant as a two-sided identity. They give the ordinary zero and addition. If there is a nonzero realization, the least positive number of repetitions of the identity map whose sum is zero is $p$.
+
+With pointwise addition and composition the ring of natural unary operations is
+\[
+                   \widehat A=\varprojlim_{\dim_k A/I<\infty} A/I ,
+\]
+where $I$ ranges over two-sided ideals. Each natural operation of arity $m$ has a unique expression
+\[
+                   (v_1,\ldots,v_m)\longmapsto
+                                 a_1v_1+\cdots+a_mv_m,\qquad a_i\in\widehat A .
+\]
+\end{theorem}
+\begin{proof}
+Evaluate a natural operation on the standard generators of $(A/I)^m$. Its coordinates $a_{i,I}$ are compatible under quotient maps. Every finite module $V$ is killed by an ideal in the limit, for instance the kernel of $A\to\End_k(V)$. Sending the generators to any prescribed inputs in $V$ forces the formula. Conversely the formula is natural since any two modules have a common killing ideal by intersection. Composition gives multiplication in the indicated order.
+
+Now take $m=0$ to get the constant and $m=2$ with that identity to force both coefficients to be one. This identifies addition among the retained functions without having to know it in advance. Its characteristic is $p$ on any nonzero space.
+\end{proof}
+
+In particular one recovers $A$ itself when $A$ is finite-dimensional. In general there are two separate questions. The map into the algebra of operations can have both a kernel and a proper image.
+
+\begin{proposition}\label{visibleideal}
+The elements acting as zero on all the diagrams form the intersection of the finite-codimension two-sided ideals of $A$. This intersection is zero for a finitely generated commutative algebra over $k$. Thus in the commutative case the polynomial identities forced by the diagram recover the defining ideal itself.
+\end{proposition}
+\begin{proof}
+The intersection is the kernel of $A\to\widehat A$. More generally over a finitely generated commutative $A$, every nonzero element $f$ of a finitely generated $A$-module $M$ survives modulo $IM$ for some ideal in the limit. Indeed localize at a maximal ideal $\mathfrak n$ containing $\operatorname{Ann}(f)$, then use Krull intersection \cite{krullintersection} to take $I=\mathfrak n^j$ for some $j$. Its successive layers are finite-dimensional over the residue field, finite over $k$ by the Nullstellensatz \cite{nullfinite}. Take $M=A$.
+\end{proof}
+
+Here commutation is imposed by the tests. One recovers the ideal, while its presentation can always include redundant equations.
+
+With the generators retained, an operation comes from $A$ precisely when it can be represented on each object by a polynomial of uniformly bounded degree. Indeed there are only finitely many candidates. If each failed somewhere, the direct sum of their counterexamples would defeat every candidate.
+
+For $A=k[t]$ the projection onto the eventual image of $t$ along its eventual kernel is natural. After stabilization $t$ acts bijectively on the image and nilpotently on the kernel, and intertwiners preserve both. Any representing polynomial would vanish modulo every $t^j$ by testing $k[t]/(t^j)$, yet take value one at $1$.
+
+\subsection{Dimension of a separating module}
+For $f\in A$ let $m_A(f)$ be the least dimension of a
+finite-dimensional module on which $f$ acts nontrivially,
+or $\infty$ if none exists. For a linear form $\lambda:A\to k$ write
+\begin{equation}\label{contextform13}
+                      H_\lambda(a,b)=\lambda(ab).
+\end{equation}
+Columns record which elements can be distinguished by left multiplication.
+Their span has the Hankel rank of the usual minimal representation
+of a series on words \cite[Theorem~4.3]{contextlinear}.
+
+\begin{proposition}\label{witnessrank}
+Given a subspace $U\subseteq A$ and a linear form $\ell:U\to k$,
+the least dimension of a module $V$ with $v\in V$, $\phi\in V^*$
+and $\ell(u)=\phi(uv)$ for all $u\in U$ is
+\begin{equation}\label{mincompletion13}
+                  \min_{\lambda|_U=\ell}\rk H_\lambda .
+\end{equation}
+In particular $m_A(f)=\min_{\lambda(f)\ne0}\rk H_\lambda$.
+Empty minima and infinite ranks count as $\infty$.
+For commutative $A$ this last minimum is the least dimension of
+a finite-dimensional quotient in which $f$ survives. If finite,
+it is attained by a quotient with nondegenerate multiplication pairing.
+\end{proposition}
+\begin{proof}
+Put $\lambda(a)=\phi(av)$. Its table factors through $V$.
+Conversely $J=\{b:\lambda(Ab)=0\}$ is a left ideal and
+$\dim A/J=\rk H_\lambda$. Take $v=1+J$ and let $\phi$ be induced by
+$\lambda$. A witness for $f$ amounts to choosing $v,\phi$ with
+$\phi(fv)\ne0$. In the commutative case $J$ is two-sided and both
+kernels coincide, so the induced pairing is nondegenerate.
+\end{proof}
+
+Every least commutative witness with $fv\ne0$ is cyclic by minimality, hence the regular module of $R=A/\operatorname{Ann}(v)$. Every nonzero ideal contains $f$, or we could pass to a smaller quotient. Thus the Artinian product decomposition has just one local factor. Its socle, the annihilator of its maximal ideal, is nonzero by nilpotence. Each line in it over the residue field $\kappa$ is an ideal, so the socle is $\kappa f$.
+
+The same socle counts copies of $R$ even in modules where the relations of $R$ can fail. Write $R=A/I$ for any finite-dimensional commutative local quotient with socle $\kappa f$, and take a finite $A$-module $M$. Put
+\[
+       H(M)=\operatorname{im}\bigl(\{v\in M: Iv=0\}\longrightarrow M/IM\bigr).
+\]
+Then as $A$-modules
+\begin{equation}\label{soclefree}
+             M\simeq R^r\oplus W,\qquad
+       r=\dim_\kappa fH(M),\qquad fH(W)=0 .
+\end{equation}
+In particular $r$ is maximal by additivity. For $IM=0$ this is the Artinian socle criterion \cite[Lemma~12]{soclehl}, with $H(M)=M$.
+
+Indeed lift a basis of $fH(M)$ to vectors $v_i$ killed by $I$ so that the images of $fv_i$ are that basis. The resulting $R^r\to M/IM$ is injective on the socle, hence injective since a nonzero kernel meets the socle. It splits. Choose a $k$-linear form $\lambda$ nonzero on $f$. The pairing $\lambda(ab)$ is nondegenerate since its kernel is an ideal missing $f$. Extend $\lambda$ on each coordinate, zero on the others, to a form $\lambda_i$ on $M/IM$. The identities
+\[
+               \lambda(a\pi_i(v))=\lambda_i(av)\qquad(a\in R)
+\]
+give $R$-linear retractions to the coordinates. Composing with $M\to M/IM$ splits the original map $R^r\to M$ given by the $v_i$. Additivity gives the last assertion.
+
+Here is the distinction between two families of observations. Over every field extension $K/k$ and at every $N$, the relations $x^2=y^2=0$ in $K[u]/u^N$ force $xy=0$. Commuting matrices of size four already disprove the implication, by multiplication on $k[x,y]/(x^2,y^2)$. The next section proves that size four is necessary. In this example increasing precision indefinitely and increasing the dimension of the observer give different answers.
+
+% rank9
+\section{A rank inequality with an error from the commutator}\label{sec:rankerror}
+
+A proof that uses $XY=YX$ can fail as soon as one entry changes. The rank of the commutator tells us how much of the proof survives. We first locate exactly where commutativity enters.
+
+Let $X$ be an endomorphism of a finite-dimensional vector space $V$ over any field. For a subspace $B$ put
+\[
+ r_i=\dim X^i B,\qquad
+ d=\dim (B+XB)-\dim B.
+\]
+If $B$ is the image of $Y$, then $r_i=\rk(X^iY)$ and $d\le\rk(XY-YX)$ because $YX$ has image in $B$. Thus each term of the weaker bound using the commutator can be measured by a path in Theorem~\ref{blockequivalence} over the prime field.
+
+For $d=0$ the ranks form the classical convex sequence of ranks of the powers of $X|_B$ (see \cite[\S2]{garciarank} for complex matrices). The next estimate measures what can happen without an endomorphism of $B$.
+
+\begin{theorem}\label{rankdefect}
+For $0<a<n$ one has
+\begin{equation}\label{rankchord}
+            n r_a\le (n-a)r_0+a r_n+a(n-a)d .
+\end{equation}
+Equality holds precisely when the successive drops $r_i-r_{i+1}$
+are constant for $0\le i<a$ and constant for $a\le i<n$,
+with the latter value equal to the former plus $d$.
+The coefficient of $d$ is best possible for each $a,n$, even if
+$X^n=0$ and $d$ is replaced by the rank of a commutator.
+\end{theorem}
+\begin{proof}
+Put $B_i=X^iB$, $\delta_i=r_i-r_{i+1}$ and $e_i=\dim(B_i+B_{i+1})-\dim B_i$. Then $e_0=d$, and rank-nullity gives
+\begin{equation}\label{rankbalance15}
+  \delta_i+e_i-e_{i+1}
+     =\dim\bigl((B_i+B_{i+1})\cap\ker X\bigr)
+     \ge\max(\delta_i,\delta_{i+1}).
+\end{equation}
+Indeed $\delta_i=\dim(B_i\cap\ker X)$. Thus $\delta_j-\delta_i\le e_i-e_j\le d$ for $i<j$. The slack in \eqref{rankchord} is exactly
+\[
+               \sum_{0\le i<a\le j<n}(\delta_i+d-\delta_j).
+\]
+Every summand is nonnegative. Equality forces
+$\delta_j=\delta_i+d$ for every pair across the cut, as claimed.
+For $B=\operatorname{im}Y$, equality in the commutator bound requires
+in addition $d=\rk(XY-YX)$, or equivalently
+$\operatorname{im}(XY-YX)\cap B=0$, since the commutator surjects
+onto $(B+XB)/B$.
+For sharpness let $Xe_i=e_{i-1}$ on a basis indexed $1,\ldots,n$, taking $e_0=0$ in this notation. Project by $Y$ onto the last $n-a$ coordinates. Then $d=\rk(XY-YX)=1$, $r_0=r_a=n-a$, $r_n=0$.
+\end{proof}
+
+\subsection{The least error compatible with a list of ranks}
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{rankinverse}
+Let $r_0\ge\cdots\ge r_n\ge0$ be integers, $n\ge1$, and put $\delta_i=r_i-r_{i+1}$ for $0\le i<n$. Over any field, among pairs $X,Y$ with $\rk(X^iY)=r_i$ for $0\le i\le n$, the minima are
+\begin{align*}
+  \min\dim V &= r_n+\sum_{i=0}^{n-1}\max_{i\le j<n}\delta_j,\\
+  \min\rk(XY-YX)&=\min d
+             =\sum_{i=0}^{n-2}\max(0,\delta_{i+1}-\delta_i).
+\end{align*}
+One pair attains all three minima. It has $\rk(X^iY)=r_n$ for every $i\ge n$ and simultaneously attains
+\[
+       \min\rk\bigl(X^t(XY-YX)\bigr)
+       =\sum_{i=t}^{n-2}\max(0,\delta_{i+1}-\delta_i)
+                 \qquad(0\le t<n).
+\]
+\end{theorem}
+\begin{proof}
+The numbers $q_i=\dim(\ker X\cap X^iV)$ decrease and dominate $\delta_i$. Thus
+\[
+   \dim V=\rk X^n+\sum_{i<n}q_i\ge r_n+\sum_{i<n}\max_{i\le j<n}\delta_j .
+\]
+Write $\eta_i$ for the slack in \eqref{rankbalance15}. With $C_t=\operatorname{im}X^t(XY-YX)$ we have the exact error formula
+\[
+ \dim C_t=\dim(C_t\cap B_t)+e_{n-1}+
+       \sum_{i=t}^{n-2}\bigl(\max(0,\delta_{i+1}-\delta_i)+\eta_i\bigr).
+\]
+Indeed $C_t$ maps onto $(B_t+B_{t+1})/B_t$, and the last two terms give $e_t$ by telescoping. This also bounds $d=e_0$. In particular all the commutator minima
+are attained together exactly when every $\eta_i$ vanishes,
+$e_{n-1}=0$ and $C_t\cap B_t=0$ for $0\le t<n$.
+The dimension minimum holds exactly when $\rk X^n=r_n$
+and $q_i=\max_{i\le j<n}\delta_j$ for all $i<n$.
+
+Take $X=Y=1$ on a summand of dimension $r_n$. Draw columns of heights $\delta_0,\ldots,\delta_{n-1}$. For each horizontal row use one string $Xe_j=e_{j-1}$ as before, extending from position $1$ to the last occupied position $L$ in that row. Column $i$ is in position $i+1$. If the occupied positions are $b_1<\cdots<b_t$, put
+\[
+      Ye_{L-t+j}=e_{b_j}\quad (1\le j\le t),\qquad
+      Ye_j=0\quad (j\le L-t).
+\]
+A selected vector in position $i+1$ contributes one to the drop at $i$. The number of strings reaching that position is the largest column height from there to the right. This proves both the rank prescription and the dimension assertion.
+
+The only possible nonzero columns of the commutator on this string are
+\[
+            e_{b_j-1}-e_{b_{j-1}}\qquad (1\le j\le t),
+               \qquad b_0=0,\quad e_0=0 .
+\]
+These are nonzero precisely at beginnings of runs after position one. Modulo $B$ they are distinct unselected basis vectors. They count both $d$ and the commutator rank. The rise from column $i$ to $i+1$ gives $\max(0,\delta_{i+1}-\delta_i)$ such beginnings in position $i+2$, with leading vectors in position $i+1$. Applying $X^t$ kills precisely the columns with $i<t$, and the surviving leading vectors are still distinct.
+\end{proof}
+
+For example, the ranks $4,4,2,2,0$ force dimension at least eight and commutator rank at least four. The largest single increase of a drop is only two. Both rows select positions $2$ and $4$ in a string of length four. If the observed ranks are the numbers of zero weights on the paths for $X^iY$, this gives the least possible order $p^{24}$ of the groups in Theorem~\ref{blockequivalence}, together with the least possible number of zero weights on the commutator path.
+
+\illustration{drops10}{The ranks $4,4,2,2,0$. Left arrows act by $X$. The black dots span $\operatorname{im}Y$. Each has an unselected predecessor, so the four images under $X$ remain independent modulo $\operatorname{im}Y$. The right panel gives the same $Y$ on each row.}
+
+One may even prescribe a nilpotent $X$ when $r_n=0$. Realization is possible exactly when $q_i\ge\delta_i$ for $0\le i<n$. Order its strings by decreasing length. Row $j$ fits in string $j$, and the same rule uses the last $t$ inputs of the possibly longer string. Put $Y=0$ on unused strings. The minimum error is unchanged.
+
+\subsection{Products of commuting operators}
+For square-zero factors the sharp bound below is due to Kokol Bukov\v{s}ek, Ko\v{s}ir, Novak and Oblak \cite[Theorem~2.3]{nilproducts}, who characterize the possible products. We give the argument for arbitrary exponents to compare it with the case of approximate relations.
+
+\begin{corollary}\label{monomialrank}
+If $X_1,\ldots,X_s$ commute on a space of dimension $h$ and $X_i^{n_i}=0$, then for $0\le a_i<n_i$
+\[
+     \rk\bigl(X_1^{a_1}\cdots X_s^{a_s}\bigr)
+                    \le h\prod_{i=1}^s (1-a_i/n_i).
+\]
+There is one representation attaining equality for all the monomials at once. In particular the least size detecting $\prod_i x_i^{n_i-1}$ in $k[x_1,\ldots,x_s]/(x_1^{n_1},\ldots,x_s^{n_s})$ is exactly $\prod_i n_i$.
+\end{corollary}
+\begin{proof}
+Take $B$ to be the image of the remaining factors. It is stable under $X_i$. Thus $d=0$ and $r_{n_i}=0$. Apply \eqref{rankchord} one factor at a time, skipping zero powers. In the algebra in the statement let $X_i$ multiply by $x_i$. Exactly $\prod_i(n_i-a_i)$ basis monomials survive the multiplication, with distinct outputs.
+\end{proof}
+
+Five commuting square-zero operators in dimension $31$ have
+zero product. Indeed if $X_1\cdots X_s v\ne0$, all $2^s$ partial
+products on $v$ are independent. In a relation multiply by the
+complement of a minimal support. Thus at $p=2$ detection first
+occurs at group order $2^{3\cdot 2^s}$.
+
+For a general monomial of degree $L=\sum a_i$, detection requires
+at least $L+1$ dimensions. Equality is possible exactly when
+$n_i>L$ for every active variable. Indeed a least witness is a
+local quotient by Proposition~\ref{witnessrank}. Its maximal ideal
+has nonzero $L$th power, so every layer through $L$ survives.
+At equality each such layer is a line. For $L>0$ the ideal is
+principal by Nakayama, so the quotient is $k[t]/t^{L+1}$.
+Each active variable has order one there. Conversely send all active
+variables to $t$ and the others to zero.
+
+\subsection{When one rank forces a regular summand}
+
+Put $R=k[x_1,\ldots,x_s]/(x_1^{n_1},\ldots,x_s^{n_s})$, $n_i\ge2$, $b_i=n_i-1$, $D=\prod_i n_i$. Allow arbitrary $X_i$ on $V$, with $\dim V=h$. In the free algebra on the generators take $I$ generated by the powers and commutators defining $R$. Put
+\[
+    H=H(V),\quad t=h-\dim H,\qquad
+    P_a=\prod_i(1-a_i/n_i),\quad \Delta(a)=hP_a-\rk X^a
+\]
+using the given order of factors. Write $\epsilon$ for the sum of the ranks of all defining powers and pairwise commutators, one per pair.
+
+\begin{corollary}\label{monomialfree}
+The original operators split simultaneously as $V=R^r\oplus W$ with $r=\rk(x^b\mid H)$ maximal. For each $0<a_i\le b_i$,
+\[
+  \dim W\le t+D\prod_i(b_i/a_i)
+                    \bigl(\Delta(a)+(1-P_a)t\bigr),\qquad t\le 2D\epsilon .
+\]
+Under the exact relations $t=0$, $r=\rk X^b$ and $\dim W=D\Delta(b)$. Equality $\Delta(a)=0$ at any one such $a$ then characterizes free modules.
+\end{corollary}
+\begin{proof}
+The socle of $R$ is spanned by $x^b$ by inspection of the monomial basis. Thus \eqref{soclefree} gives the splitting. On $H$ the ranks are convex in each exponent by \eqref{rankchord} applied to the image of the other factors. The corresponding deficit $\Delta_H$ is separately concave and nonnegative. Interpolating between $0$ and $b_i$ in each variable gives
+\[
+  \frac{h-t-Dr}{D}\prod_i(a_i/b_i)
+      =\Delta_H(b)\prod_i(a_i/b_i)\le\Delta_H(a)
+      \le\Delta(a)+(1-P_a)t ,
+\]
+since passage to this subquotient loses at most $t$ in rank.
+
+Let $E$ be the sum of the images of the defining errors. Then $IV=\sum_{0\le a\le b}X^a E$. Indeed left multiplication by a generator preserves this sum. Commute it past smaller indices, leaving each error multiplied on the left by an ordered prefix. An overflowing power is itself an error with such a prefix. Thus $\dim IV\le D\epsilon$. Transpose the tuple to obtain the same bound for the codimension of the vectors killed by $I$, since reversal preserves the defining ideal. This proves the bound on $t$. Compare finite-dimensional rank stability \cite[Theorem~5.1]{rankstable15}. Here the common summand is already present before any perturbation.
+\end{proof}
+
+Consequently for every polynomial $g$ and $h>0$,
+\[
+  \left|\frac{\rk(g\mid V)}h-\frac{\rk(g\mid R)}D\right|
+                        \le \frac{\dim W}h
+\]
+by additivity. If the monomial involves fewer variables, apply the assertion to their subalgebra.
+
+\subsection{An estimate independent of the regular module's size}
+For arbitrary $X_i$ set $Y_i=X_{i+1}\cdots X_s$, with $Y_s=1$. The case $a=1,n=2$ gives
+\[
+ 2\rk(X_iY_i)\le \rk Y_i +\rk X_i^2+
+                  \sum_{j>i}\rk(X_iX_j-X_jX_i).
+\]
+Indeed expand the commutator with the product by the product rule and use subadditivity of rank. Writing $\rho(T)=\rk(T)/h$ for $h>0$, iteration gives
+\begin{equation}\label{robustsquare}
+ \rho(X_1\cdots X_s)\le 2^{-s}+
+      \sum_{i=1}^s 2^{-i}\left(\rho(X_i^2)+
+                 \sum_{j>i}\rho(X_iX_j-X_jX_i)\right).
+\end{equation}
+This is a universal inequality on the corresponding path measurements, with the construction of the operations kept exact. If the left side exceeds $2^{-s}$ by $\eta>0$, some defining relation fails in rank at least $\eta h/s$, since the sum of the error coefficients is at most $s$. The argument gives this conclusion without having to find nearby commuting matrices.
+
+% gap9
+\section{Minimal counterexamples}\label{sec:gap9}
+
+The search at fixed $h$ is finite, but there is no computable bound on the least size of a counterexample.
+
+\begin{theorem}\label{gapword}
+Fix $p$ and $R$ as in Theorem~\ref{blockequivalence}. There is no algorithm to decide whether one further incidence is forced by a pattern in all positive sizes. This remains true with the prescribed generic type $C=1$, even under the promise that either the incidence is forced or a realization has at least $h/2$ zero weights on the proposed path. In particular no computable function of the pattern bounds the first size witnessing a failure.
+\end{theorem}
+\begin{proof}
+For a finitely presented group $G$, impose the inverse equations on the generators and the given relators by Theorem~\ref{blockequivalence}. Test a word $w$ against $1$.
+
+Any failure gives a finite quotient $H$ of $G$ in which $w$ survives, by taking the image in $\GL_h(k)$. For the following regular representation argument see K\"uhne and Yashfe \cite[Lemma~3.7 and Corollary~3.8]{kyexact}. Conversely take the action of $H$ by left translation on the vector space with basis $H$. If $w$ has order $m$ in $H$, its permutation has $|H|/m$ cycles. A fixed vector is constant on each cycle, in every characteristic. Hence
+\[
+                     \frac{\rk(w-1)}{|H|}=1-\frac1m.
+\]
+This amplifies every surviving word at once. Direct sums of the old action would preserve normalized ranks.
+
+If an algorithm for the proposed test existed, apply it to the finitely many generators. All would be forced to act trivially exactly when $G$ had no nontrivial finite quotient. This contradicts Bridson and Wilton \cite[Theorem~A]{bridsonwilton}. For given $h$ we can enumerate matrices, so a computable bound would decide the test too. Equivalently, already for $f=w-1$ in group algebras one cannot decide whether $m_A(f)$ is finite.
+\end{proof}
+
+At two the constant is sharp since $(T-1)^2=0$ for an involution. The regular action attains equality.
+
+Even at each fixed odd prime no larger constant works. Take the affine group of $\F_2^m$ and a nonzero translation $w$. In odd characteristic the translations diagonalize simultaneously with sign characters. On each nontrivial character exactly $2^{m-1}$ translations act by $-1$. All nonzero translations are conjugate, so averaging gives
+$\rk(w-1)/h\le 2^{m-1}/(2^m-1)$.
+The regular representation detects $w$, and the upper bound tends to $1/2$.
+
+\subsection{Realization with prescribed paths}
+
+First encode a failure by equations. In dimension $h$ a matrix $M$ satisfies
+\begin{equation}\label{doublewitness}
+                B_1 M C_1+B_2 M C_2=1
+\end{equation}
+for some four matrices precisely when $2\rk M\ge h$. Necessity is rank subadditivity. For sufficiency decompose the identity into two coordinate projections of ranks at most $\rk M$. Each factors through $M$ by a change of bases. Apply this to $M=w-1$. By Theorem~\ref{gapword} it is undecidable whether the resulting systems have solutions in some positive size.
+
+\begin{theorem}\label{completegap}
+Over the same fixed $R$, the following problem is undecidable. The input is a star with every arrow list and every composite list prescribed. All entries are $0,1,2$, with only $0,1$ on arrows. Decide whether some common positive integer multiple of the specified multiplicities is realizable by commutative finite flat groups killed by $p$. One may prescribe the generic type given by the identity operator at each size.
+\end{theorem}
+\begin{proof}
+Apply the complete intersection table construction
+of Theorem~\ref{allsubchains} with $N=1$ to the equations including \eqref{doublewitness}. Put a copy of every marked subspace on each side of a star. In dimension $n$, an incoming space of dimension $a$ gives $a$ zero entries, an outgoing space of dimension $b$ gives $n-b$, the rest ones. For intersection dimension $c$, adding one to \eqref{pairpartition} gives the composite with multiplicities
+\[
+                     a-c,\qquad n-a-b+2c,\qquad b-c.
+\]
+Diagonal pairs force the two copies to coincide. Forgetting the operator recovers the table. Conversely $F=1$ works by \eqref{operatorinterval}, since all subspaces have constant bases at depth one over $\F_p$. Thus the possible common multipliers are exactly the solution sizes.
+\end{proof}
+
+For fixed multiplicity, enumeration of subspaces decides existence for this generic type. A second proof with more labels uses the undecidability of multilinear representability \cite[Theorem~1.3]{kyexact}. For each subset $I$ of a matroid mark a space of dimension $h r(I)$, with $r$ the rank function. Prescribe intersection dimensions $h(r(I)+r(J)-r(I\cup J))$. By containment and dimension the space for $I\cup J$ must be the sum. Thus the same path table encodes multilinear representability. For approximate rank constraints see \cite[\S9.3]{kyalmost}.
+
+\subsection{Undecidability for a single chain}
+\begin{corollary}\label{chainundecidable}
+Fix $p$. Given Smith lists for every consecutive product on a chain, it is undecidable whether some common positive multiple of the multiplicities occurs over $\F_p[[u]]$. This holds for chains of square matrices. It also holds for the padded weights of generic isomorphisms between commutative finite flat groups killed by $p$ over complete mixed-characteristic discrete valuation rings with residue field $\F_p$. In the latter assertion one can prescribe the generic type $F=1$ and the ramification index $(p-1)l$ for a chain of length $l$.
+\end{corollary}
+
+\begin{proof}
+Use the same table as in Theorem~\ref{completegap}, now in its chain form \eqref{pairpartition} with $N=1$. Corollary~\ref{chainramification} gives the assertion for groups, including minimality of the ramification.
+\end{proof}
+
+The prime is fixed and the required ramification grows with the chain length. The fixed-base assertion of Theorem~\ref{completegap} concerns stars.
+
+% logic10
+\section{First-order definability of operations}\label{sec:finitelogic}
+
+Theorem~\ref{naturalring} recovered a ring of operations from the sets and the maps between them. A rule in that ring might require a different formula in every dimension. We now require a single formula, of arbitrary but finite length, valid in every dimension.
+
+Let $A$ be a finitely generated algebra over $k=\F_p$, and write $B=\widehat A$ for its completion over the two-sided ideals of finite codimension. We work on finite-dimensional left $A$-modules. The language has addition, zero and the actions of a fixed list of generators. Variables denote vectors, and there are no parameters. Every $a\in A$ acts by a term. For a finitely presented $A$ these are precisely the modules supplied by the fixed generic type in Theorem~\ref{blockequivalence}.
+
+Consider the graph of the inverse of a term $S$ that acts invertibly on every module in our class. The equation $Sy=x$ defines the graph without quantifiers. It need not give a term for $y$. To apply a generator $T$ to the answer one can write
+\[
+                \exists z\ (Sz=x\ \wedge\ y=Tz).
+\]
+We will see an example where even arbitrary Boolean combinations of equations in $x,y$ cannot eliminate this one intermediate vector.
+
+\subsection{Reduction to linear systems}
+Call a formula \emph{primitive positive} if it is an existentially quantified conjunction of equations. Here it describes the projection of a homogeneous linear system. We use the finite form of the elimination argument for modules. For the general background on these formulas see \cite[\S1.1]{5-b1}.
+For elementary classes closed under direct products, preservation under homomorphisms and products gives a primitive positive definition \cite[Theorem~1.5]{carai}. Finite modules of unbounded dimension do not form an elementary class.
+
+\begin{lemma}\label{ppcollapse}
+A first-order graph of a natural operation on finite modules is a projected linear system. More precisely,
+\begin{enumerate}
+\item An existential Boolean formula on equations with $d$ quantified vectors can be replaced by one such system with $d$ hidden vectors. This includes $d=0$.
+\item Suppose finitely many separate inquiries each count tuples of at most $d$ vectors satisfying a Boolean combination of equations. If the counts and the ambient module decide the graph, it is a conjunction of projected systems with at most $d$ hidden vectors each.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On a direct sum, membership in the graph is equivalent to membership on both projections, by naturality. This also holds for projected systems by splitting the equations.
+
+For (1) write the Boolean part in disjunctive normal form and discard impossible branches. Drop the inequations in any remaining branch. Every solution still gives a graph tuple. Indeed add it to a genuine solution of that branch in a direct sum, so every inequation holds there, and project back. One of the relaxed branches must cover the graph. Otherwise sum a missed graph tuple for each branch to defeat all of them.
+
+For general formulas, produce a finite list of projected tests whose answers determine truth \emph{within each module}. Atomic formulas and Boolean combinations are immediate. At a quantifier count the vectors giving each pattern of answers. For an intersection of tests the fibre is empty or a coset of the fibre over zero. Its nonemptiness is a further projected test and its size when nonempty depends only on the module. Inclusion and exclusion now give the counts. This works for any fixed decision from witness counts and module size. For (2) the intersections are taken before projecting, so each test uses at most $d$ vectors.
+
+Retain the tests true on the entire graph. For each discarded test take a graph tuple failing it. Their direct sum $c$ passes precisely the retained tests, using the zero module for an empty sum. If $v$ passes the retained tests, $c\oplus v$ and $c\oplus0$ have identical answers in the same module. The latter is on the graph, so projection gives the claim. Joining the systems with separate variables gives one projected system.
+\end{proof}
+
+In the unary case these are the definable scalars on the direct sum of representatives of all finite modules \cite[Theorem~7.3(i)]{prest14}. Indeed projected systems commute with direct sums by finite support and homogeneity, and any function they define is natural since homomorphisms preserve solutions.
+
+\subsection{A test in the completed algebra}
+Write $A_0$ for the image of $A$ in $B$. Its \emph{dominion} consists of the elements on which any two unital ring maps out of $B$ agreeing on $A_0$ must agree, without continuity requirements. Compare the matrix criterion of Isbell, Mazet and Silver \cite[Proposition~5.11]{mazet}. For partial primitive positive functions on classes closed under ultraproducts see Campercholi \cite{campercholi}.
+
+For $b\in B$ consider systems $P$ over $A_0$ with $d$ hidden vectors,
+\[
+       Lz+qy=rx,\qquad L\text{ with }d\text{ columns}.
+\]
+Call $P$ valid if $LZ+qb=r$ has a solution over $B$. Its left ideal of consequences is
+\[
+                 J(P)=\{Xq:X\text{ a row over }B,\ XL=0\}.
+\]
+For valid $P$, multiplying by $X$ gives $(Xq)(y-bx)=0$ on every solution.
+
+\begin{theorem}\label{logicdom}
+For $b\in B$ the following are equivalent.
+\begin{enumerate}
+\item The graph of $x\mapsto bx$ has one first-order definition on all finite-dimensional $A$-modules.
+\item It can be defined by a projected linear system.
+\item $b$ is in the dominion of $A_0$ in $B$.
+\item $b\otimes 1=1\otimes b$ in the ordinary tensor product $B\otimes_A B$.
+\end{enumerate}
+For several inputs test the coefficients separately. If $A$ is commutative every such operation is a term.
+
+With at most $d$ hidden vectors, one existential Boolean formula
+suffices precisely when $J(P)=B$ for some valid $P$. Equivalently
+there exist $z_1,\ldots,z_d\in B$ such that (4) holds already in
+\[
+              B\otimes_A(A_0+A_0b+\textstyle\sum_i A_0 z_i).
+\] Separate counting inquiries as in Lemma~\ref{ppcollapse} suffice precisely when the valid $J(P)$ sum to $B$.
+
+For valid $P$ the ideal $J(P)$ consists of \emph{all} coefficients annihilating $y-bx$ on every solution in finite modules. Thus for any finite conjunction of projected systems defining the graph and any marked nonzero vector $s$ of a finite module, one constituent alone rejects every $(0,w)$ for which $Aw$ admits a module map taking $w$ to $s$.
+\end{theorem}
+\begin{proof}
+Validity says exactly that the system accepts every correct pair. Indeed $Zx$ provides witnesses. Conversely test $x=1$ on every regular quotient $D=A/I$ of finite dimension. Compactness gives $Z$ over $B$, since any finitely many constraints hold on passing to the intersection of their ideals.
+
+Suppose $a$ kills every output at input zero. On each finite quotient the row $(0,a)$ lies in the left row span of $(L\mid q)$. Otherwise a separating $k$-linear functional gives a tuple $(z,y)$ in the left module $D^*$, with $(c\varphi)(t)=\varphi(tc)$. Vanishing on all left multiples of each row says $Lz+qy=0$, while separation says $(ay)(1)\ne0$. Compactness therefore gives $XL=0$, $Xq=a$ over $B$. This proves the exact description of $J(P)$.
+
+For a finite conjunction use separate hidden variables and stack the equations. The new ideal is the sum of the old ones. Uniqueness is equivalent to membership of $1$, which uses only finitely many terms even in an arbitrary sum. Lemma~\ref{ppcollapse} gives both cost criteria. Moreover write $1=\sum_i a_i$ with $a_i\in J(P_i)$. Some $a_i s\ne0$. The test $P_i$ forces $a_iw=0$ at input zero, impossible since maps of finite modules respect $B$.
+
+The lemma gives (1) $\Rightarrow$ (2). For a defining system put $M=(L\mid q)$, $W$ the column $Z$ extended by $b$. We have
+\begin{equation}\label{mazeteqn}
+                    MW=r,\qquad XM=(0,1),\qquad XMW=b .
+\end{equation}
+Thus
+\[
+        b\otimes1=\sum_i X_i\otimes (MW)_i
+                    =\sum_j(XM)_j\otimes W_j=1\otimes b .
+\]
+This works already in the smaller tensor product with the
+entries of $Z$ as extra generators. Conversely present its second
+factor by those generators together with $b,1$. By right exactness
+the row $(0,\ldots,0,1,-b)$ lies in the $B$-span of finitely many
+relation rows $(L\mid q\mid -r)$ over $A_0$. Thus $LZ+qb=r$ and
+$XL=0$, $Xq=1$ for some row $X$. This is the required system.
+Any equality in (4) uses only finitely many generators, since tensor
+products commute with directed unions in the sense of colimits.
+
+Finally (4) implies (3) by applying $(u,v)\mapsto g(u)h(v)$ for
+the two maps out of $B$. For necessity take triangular matrices
+with both diagonal entries $x\in B$ and upper entry in $B\otimes_A B$.
+The maps with upper entries $0$ and $x\otimes1-1\otimes x$
+are ring maps agreeing on $A_0$, by the product rule.
+For several inputs set the others to zero to recover each coefficient, or define their outputs separately and add.
+
+For commutative $A$, apply the proof of Proposition~\ref{visibleideal} to the class of $r$ in the cokernel of $M$. It vanishes modulo every ideal in the limit, hence $MW_0=r$ over $A$. Thus $(XM)W_0=b$ is a term.
+\end{proof}
+
+At $d=0$ validity just says $q_i b\in A_0$ with $r_i=q_i b$. Thus the criterion for a quantifier-free graph is $BJ_b=B$ where $J_b=\{a\in A_0:ab\in A_0\}$.
+
+The tensor product in (4) cannot be replaced by testing at every common finite quotient. In $D\otimes_A D$ the equality is automatic for every $b$. For $A=k[t]$ the projection onto the eventual image of $t$ described after Proposition~\ref{visibleideal} is natural. It is therefore an example where every finite quotient test passes but the ordinary tensor equality fails.
+
+\Needspace{5\baselineskip}\subsection{Necessity of a quantified vector}
+\begin{proposition}\label{strictlogic}
+For each finite prime field there is a single finitely presented algebra over which the following four classes of natural unary operations are successively strictly larger.
+\[
+ \text{terms}\ \subsetneq\ \text{quantifier-free graphs}\
+ \subsetneq\ \text{first-order graphs}\ \subsetneq\ \text{all natural operations}.
+\]
+The middle separation needs only one existential vector.
+\end{proposition}
+\begin{proof}
+Put $d=p+1$. Use invertible generators $u,t$ with their inverses, the relation $tut^{-1}=u^d$, and a free generator $y$. On a finite module the order of $u$ is prime to $d$ by conjugacy. Hence $S=1+u+\dots+u^{d-1}$ is invertible. Indeed $Sw=0$ implies $u^dw=w$, so $uw=w$, and now $Sw=dw=w$. Its inverse has graph $Sw=v$.
+
+For $m=dn+1$ use a basis $e_i$ indexed modulo $m$, with $ue_i=e_{i+1}$ and $te_i=e_{di}$. Put $y=0$. Then
+\[
+            S^{-1}e_0=\sum_{i=0}^{m-1}e_i-\sum_{j=0}^{n-1}e_{1+dj}.
+\]
+Indeed $S$ fixes the full sum and sends the second sum to $e_1+\dots+e_{m-1}$, in consecutive blocks of size $d$. The answer has support $m-n$. Every fixed term on $e_0$ has support bounded by its number of words, independently of $m$.
+
+Consider $yS^{-1}$. Given a finite list of atomic equations, evaluate them on the proposed pair $(e_0,0)$. For each word containing $y$, mark the index reached from $0$ by the suffix strictly to the right of its rightmost $y$, allowing the empty suffix. For large $n$ the support of $S^{-1}e_0$ contains an unmarked index $j$. Change $y$ to the map sending $e_j$ to $e_0$ and all other basis vectors to zero. Every word containing $y$ still vanishes at $e_0$, by examining its rightmost $y$. All answers are unchanged, yet $yS^{-1}e_0$ is now nonzero. The displayed formula at the start of the section defines the graph with one hidden vector.
+
+Finally take the projection onto the eventual image of $y$ along its eventual kernel. Restricting to $u=t=1$ would give a first-order definition for $k[y]$, excluded by Theorem~\ref{logicdom}.
+\end{proof}
+
+\subsection{Decidability of definability}
+For an element $a$ of a presented algebra write $P_a$ for the natural projection onto the eventual image of $a$. Finding a definition and deciding that one exists are different problems.
+
+\begin{corollary}\label{logicundecidable}
+For any fixed prime there is no algorithm which, given a finite presentation and a word $a$ in the algebra, decides whether $P_a$ has a uniform first-order graph.
+\end{corollary}
+\begin{proof}
+In fact for any finitely presented $A$ and $f\in A$, adjoin a free generator $t$ and take $a=ft$, naming it by a generator if needed. Then $P_a$ is definable exactly when $m_A(f)=\infty$, the undecidable test in Theorem~\ref{gapword}. In that case $a$ acts by zero.
+
+Otherwise take a witness $D$ and a rank-one projection $E$ onto a line in $fD$. Choose $T$ with $fT=E$. For each finite $k[y]$-module $V$ use $D\otimes_k V$ with $A$ acting on $D$ and $t=T\otimes y$. Now $P_a=E\otimes P_y$. In a basis with $E=\diag(1,0,\dots,0)$, each equation becomes coordinate equations over $k[y]$ and each vector quantifier ranges over a fixed tuple of vectors in $V$. Restriction to the first summand would define $P_y$, a contradiction.
+\end{proof}
+
+% complexity10

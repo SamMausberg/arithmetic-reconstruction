@@ -1,0 +1,332 @@
+\newcommand{\cost}{\mathcal R}
+
+\noindent
+Call subspaces \emph{coordinate} if each is spanned by a subset of a single basis.
+Three distinct lines in a plane become coordinate if we remove one line or enlarge it to the plane.
+In a finite abelian group the same picture can lie in a subquotient.
+How much does it cost to lift a change of one line? Even if the defect has length one, the answer can be arbitrarily large.
+
+\section{How far can prescribed edits reduce the defect?}\label{triples:bounds}
+
+Let $X_1,X_2,X_3$ be submodules of a finite length module $M$,
+and put $S=\sum X_i$, $T=\bigcap X_i$. Write $\ell$ for composition
+length. A \emph{repair} is a triple $Y_i\le M$ generating a distributive
+lattice under sums and intersections. Thus
+$A\cap(B+C)=(A\cap B)+(A\cap C)$ for any three members of that lattice.
+For any proposed change to $Y$, successful or not, nonnegative integer budgets
+$r_i,s_i$ prescribe
+\[
+      \ell(X_i/(X_i\cap Y_i))\le r_i,\qquad
+      \ell(Y_i/(X_i\cap Y_i))\le s_i .
+\]
+For $\{i,j,k\}=\{1,2,3\}$ set
+\[
+ D_i=\frac{X_i\cap(X_j+X_k)}{(X_i\cap X_j)+(X_i\cap X_k)},\qquad
+ u_i=\ell\frac{X_i}{X_i\cap(X_j+X_k)},\qquad
+ v_i=\ell\frac{X_j\cap X_k}{T}.
+\]
+The number $u_i$ measures what $X_i$ contributes beyond the other
+two, and $v_i$ measures what those two share outside $X_i$.
+All three quotients $D_i$ are canonically isomorphic. Projection onto
+the $i$th component identifies $D_i$ with
+\[
+ D=\ker\left(\bigoplus X_i\longrightarrow S\right)
+   \bigg/\sum_{j<k}\ker(X_j\oplus X_k\longrightarrow S).
+\]
+Surjectivity follows by writing an element of $X_i\cap(X_j+X_k)$
+as a sum. If its class is zero, subtract two pairwise relations
+to clear the $i$th component. The remaining relation is pairwise.
+Call $d=\ell(D)$ the \emph{defect} of the triple. Write $x_+=\max(0,x)$.
+
+\begin{theorem}\label{budget19}
+Put $a=\max_i(r_i-u_i)_+$ and $b=\max_j(s_j-v_j)_+$.
+Among triples with the given $d,u_i,v_i$, the largest possible
+minimum of $\ell D(Y)$ within budget is
+\begin{equation}\label{cut19}
+                         (d-a-b)_+ .
+\end{equation}
+In particular a repair is guaranteed precisely when $a+b\ge d$.
+For any seven nonnegative lengths and every prime $p$, one triple in
+a finite abelian $p$-group attains \eqref{cut19} at every budget.
+For this triple every admissible $D(Y)$ contains a cyclic subgroup
+of length \eqref{cut19}.
+\end{theorem}
+
+For the same seven lengths a split triple can cost less to repair,
+even with the same graded factors (Theorem~\ref{penalty}).
+In the augmented intersection complex, with the ambient module
+in degree zero and the singletons in degree one, $D=H_1$. Compare the
+criterion of Zharinov \cite[\S2]{zha19}, recalled by Maszczyk \cite[Theorem~1]{maszczyk} for a
+distributive lattice. Over a field the classification of minimally
+nonsplit arrangements is due to Klyachko \cite[Theorem~6.4.1]{kly}.
+The issue here is the cost of changing the submodules in $M$.
+
+\subsection{Counting the layers and choosing the edits}
+
+The length formula for sums gives
+\begin{equation}\label{account19}
+ \ell(M)=\ell(T)+\sum_i v_i+2d+\sum_i u_i+\ell(M/S).
+\end{equation}
+Indeed $\ell(X_i)=\ell(T)+v_j+v_k+d+u_i$. Add two members and
+then the third, which contributes $u_k$ if it is $X_k$.
+It will be useful to write the same count symmetrically:
+\begin{equation}\label{inc19}
+ \ell(S)+d=\sum_i\ell(X_i)-\sum_{i<j}\ell(X_i\cap X_j)+\ell(T).
+\end{equation}
+
+\smallskip\noindent\textit{The equality test.}
+For any finite list put $X_A=\bigcap_{i\in A}X_i$ and
+\[
+ e_A=\ell\left(X_A\Big/\sum_{i\notin A}X_{A\cup\{i\}}\right)
+ \qquad(A\ne\varnothing).
+\]
+Add the $X_A$ to a running sum, supersets first. Each increment
+is at most $e_A$. If $\sum e_A=\ell(S)$ every increment is exact,
+in every such order. Any upward closed family may come first, so
+the length of its sum is the sum of its $e_A$. By modularity the
+sums for two families intersect in the sum for their intersection.
+The generated lattice is therefore a distributive image. Conversely
+distributivity makes every increment exact, since $X_A$ meets
+the preceding sum in the sum of its intersections with the preceding
+terms. Over a field, bases of complements in the displayed quotients
+then fit together to give a basis of $S$ adapted to all members.
+
+For three labels the sum of the $e_A$ is the right side of
+\eqref{inc19}. Thus precisely $d=0$ allows a repair at no cost.
+
+To decrease $d$ by $h=\min(a,d)>0$, take $i$ attaining $a$.
+Replace $X_i$ by the preimage in $X_i\cap(X_j+X_k)$ of a
+submodule of $D_i$ of length $d-h$, using a composition series.
+This removes $u_i+h$ factors and preserves every pair intersection,
+hence every $v_j$. The defect now has length $d-h$.
+
+Dually, to remove another $l=\min(b,d-h)>0$, take $j$ attaining $b$.
+In the current triple, with $i,k$ the other labels, the quotient
+\[
+      \frac{(X_j+X_i)\cap(X_j+X_k)}{X_j+(X_i\cap X_k)}
+\]
+has length $d-h$ by modularity. Replace $X_j$ by the preimage
+of a submodule of length $l$. This costs $v_j+l$ additions and leaves
+both sums in the numerator unchanged. Omit either step of size zero.
+When the same label is used twice, its intermediate submodule lies
+in both the initial and final members. Thus the budgets hold in all cases.
+
+\begin{figure}[htb]\centering
+\input{figures/budgets19}
+\caption{Only $r_1,s_2$ may be nonzero. Here $d=4$, $u_1=2$ and $v_2=1$.
+Numbers give the smallest residual defect guaranteed by the budgets.
+Solid points guarantee distributivity. The group in \S\ref{sharp19} attains every entry.}
+\label{fig:budgets19}
+\end{figure}
+
+\subsection{One extremal triple for all budgets}\label{sharp19}
+
+Use cyclic indices modulo three. Start with independent elements
+$z_i$ of orders $p^{v_i}$ and adjoin $x_i$ subject to
+\begin{equation}\label{twist19}
+    p^{u_i+d} x_i=z_{i+1}-z_{i-1},\qquad
+                      \sum_i p^{u_i}x_i=0 .
+\end{equation}
+Set $X_i=\langle x_i,z_{i+1},z_{i-1}\rangle$.
+Before imposing the last relation, $A=\sum_i\langle z_i\rangle$
+embeds and the quotient is the direct sum of cyclic groups of
+orders $p^{u_i+d}$, by reducing coefficients of the $x_i$.
+The last relator has order $p^d$ both upstairs and modulo $A$, so $A$ still embeds. Any pair of the
+$x_i$ generates a direct sum of the two indicated cyclic groups
+modulo $A$, since a multiple of the last relator zero on the
+third coordinate vanishes on all three. Thus
+\[
+ X_i\cap X_j=\langle z_k\rangle,\qquad
+ X_i\cap(X_j+X_k)=\langle p^{u_i}x_i,z_j,z_k\rangle .
+\]
+This verifies all seven invariants. The ambient length is
+$2d+\sum_i(u_i+v_i)$. An independent common summand and an
+unused summand may be added to prescribe the other terms in
+\eqref{account19}.
+
+For subgroups $Y_i$ of a finite abelian group the formula
+$(w,\psi)\mapsto\psi_1(w_2)$ pairs $D(Y)$ perfectly with
+$D(Y^\perp)$. Indeed the second isomorphism theorem identifies
+$D_2(Y)$, via $w_2$, with the dual expression above for $j=1$.
+Its character dual is $D_1(Y^\perp)$ by the annihilator identities.
+
+Put $\epsilon_{ij}=\delta_{i,j+1}-\delta_{i,j-1}$ and define
+$\chi_i:M\to\mathbb Q/\Z$ by
+\[
+  \chi_i(z_j)=\frac{\delta_{ij}}{p^{v_i}},\qquad
+  \chi_i(x_j)=\frac{\epsilon_{ij}}{p^{v_i+d+u_j}} .
+\]
+Extend by zero on the added summands. The row sums verify the last relation in
+\eqref{twist19} and the column sums give $\sum_i p^{v_i}\chi_i=0$.
+Also $\chi_i(X_i)=0$.
+
+Let $Y$ satisfy the budgets. Since a group of length
+$r$ is killed by $p^r$, we obtain
+\[
+   w_i=p^{u_i+a}x_i\in Y_i,\qquad
+   \psi_i=p^{v_i+b}\chi_i\in Y_i^\perp,\qquad
+   \sum_i w_i=0,\quad\sum_i\psi_i=0 .
+\]
+These relations pair to
+\begin{equation}\label{escape19}
+       \psi_1(w_2)=-p^{a+b-d}\quad\text{in }\mathbb Q/\Z ,
+\end{equation}
+an element of order $p^{(d-a-b)_+}$. Thus the class of $w$ in $D(Y)$ has
+at least that order.\hfill$\square$
+
+\Needspace{8\baselineskip}
+\section{The price of repair and the cost of storage}
+
+\begin{corollary}\label{cost19}
+Given $0<k\le d$, the worst minimum price of reducing the defect
+by at least $k$, at nonnegative rates $\alpha_i$ per removal
+and $\beta_i$ per addition, is
+\begin{equation}\label{rates19}
+       \min\left\{\min_i\alpha_i(u_i+k),\
+                         \min_j\beta_j(v_j+k)\right\}
+\end{equation}
+for fixed $d,u_i,v_i$. At unit rates and fixed ambient length
+$n\ge2d$, the possible minima are exactly the integers from $k$
+to $k+\lfloor(n-2d)/6\rfloor$.
+\end{corollary}
+\begin{proof}
+Either single operation gives the upper bound. In the extremal group
+$a+b\ge k$. If $0<a<k$, take $i,j$ attaining the maxima. One pays
+at least $\alpha_i(u_i+a)+\beta_j(v_j+k-a)$, affine in $a$ with both
+endpoint values at least \eqref{rates19}. The other cases are immediate.
+
+Changing one submodule by a simple factor changes $d$ by at most
+one. Indeed, use $D_i$ for an unchanged index. Under an enlargement
+the numerator and denominator lengths both increase by zero or one.
+Thus a decrease of $k$ costs at least $k$ at unit rates. By
+\eqref{account19} the smallest of the six outer lengths is at most
+$\lfloor(n-2d)/6\rfloor$. Setting all six equal to any integer
+from zero to this bound and padding by an unused summand gives the
+whole range.
+\end{proof}
+
+\subsection{Which answer tuples fit in one array?}\label{pairrule19}
+A storage scheme writes an input into an array. Each reader must
+recover a prescribed answer, choosing its next address from the replies
+so far. If a reader has $q^d$ possible answers and may read only
+$d$ symbols from an alphabet of size $q\ge2$, it has no choice of path
+once the answer is known. This simple observation lets us change the
+set of inputs.
+
+Take a finite nonempty list of finite alphabets and a relation
+$R\subseteq\prod_i A_i$. Let $R^{(2)}$ consist of all tuples whose restrictions to
+at most two indices occur in $R$. The operation is idempotent, since it preserves exactly these projections.
+
+Fix the cells and, for each reader and answer, a partial assignment
+of symbols to cells. A tuple fits if one array extends all its assignments.
+Then every tuple in $R$ fits if and only if every tuple in $R^{(2)}$ fits.
+Indeed any two assignments in the latter tuple agree wherever both are
+defined, by a witness in $R$. Take their union over all readers and
+fill unused cells arbitrarily.
+
+Apply this to each reader at its own tight budget $d_i$. The
+$q^{d_i}$ leaves exhaust the tree, and the replies on each path give
+a partial assignment. For any storage budget the same deterministic
+trees work on $R$ and on $R^{(2)}$, allowing a new encoder. This applies equally to fixed addresses.
+It also applies blockwise, since taking pairs commutes with taking copies.
+
+If every answer and every pair of answers at distinct readers occurs, $R^{(2)}$ is the full product.
+Distinct tuples need distinct arrays, so $b$ cells must satisfy
+$q^b\ge\prod_i q^{d_i}$. Storing the answers separately attains
+$b=\sum_i d_i$ without any assumption of joint independence.
+For binary answers Lemma~\ref{pairmajority12} identifies the
+equality $R=R^{(2)}$ with closure under coordinatewise
+majority. For $x,y,x+y$ over $\F_2$ the three words of weight
+two have majority $111$, precisely one of the missing tuples.
+
+\noindent\textbf{What an almost optimal array remembers.}
+Suppose $R^{(2)}$ is nonempty and the number of cells is $\log_q|R^{(2)}|+r$.
+For any set of readers let $y$ be their answers under the uniform
+law on $R^{(2)}$, of probability $p_y$. If their paths together use
+$l_y$ distinct cells then
+\[
+       l_y+\log_q p_y\le r,\qquad
+       \mathbb E|l_y+\log_q p_y|\le2r .
+\]
+Indeed the fixed cells must leave room for $p_y|R^{(2)}|$ extensions
+in distinct arrays. Also $\sum_y q^{-l_y}\le1$ since different $y$
+specify disjoint sets of arrays. Hence $l_y+\log_q p_y$ has
+nonnegative mean by Jensen, proving the second bound.
+At $r=0$ the joint law fixes every union size on every tuple.
+By inclusion-exclusion it fixes the number of cells read by
+each exact set of readers.
+
+\subsection{Three quotient queries}\label{triples:quotients}
+
+Let $L$ have finite length over a discrete valuation ring with residue
+field of order $q$. An observation $U_i$ gives a coset modulo $K_i$.
+For the lattice of observations, join means taking both answers and
+meet means taking their common quotient. Write $d(U)=\log_q|U|$,
+where $|U|$ is the number of possible answers. Thus $d(U_i)=\ell(L/K_i)$.
+Identify $U_i$ with the annihilator $X_i$ of $K_i$ in the character
+module of $L$. Since characters extend from subgroups, join and meet
+become sum and intersection, and $d(U_i)=\ell(X_i)$.
+
+\begin{proposition}\label{storage19}\label{three18}
+Store an arbitrary $N$-tuple in $L$ using $q$-ary cells. Each reader
+$i$ must recover its $N$ cosets exactly with at most $Nd(U_i)$
+adaptive probes. The minimum storage is
+\[
+ N\bigl(d(U_1\vee U_2\vee U_3)+\ell(D)\bigr)
+ =N\Big(\sum_i d(U_i)-\sum_{i<j}d(U_i\wedge U_j)+d(U_1\wedge U_2\wedge U_3)\Big).
+\]
+Fixed addresses suffice. In every optimal scheme on every input, all
+cells are read and readers $i,j$ share exactly $Nd(U_i\wedge U_j)$
+addresses. The redundancy per copy equals the unit repair cost over
+a field, and is a lower bound over the ring.
+\end{proposition}
+\begin{proof}
+Write $U_{ij}=U_i\wedge U_j$, $U_{123}=U_1\wedge U_2\wedge U_3$.
+Two answers occur together exactly when they agree on their meet:
+two cosets meet if their representatives agree modulo the sum of
+the kernels. By \S\ref{pairrule19} every tuple of $R^{(2)}$ must fit.
+
+To count them choose the answer on $U_{123}$, extend independently
+to the three $U_{ij}$ and then to the $U_i$. The two incident answers
+extend since their meet is $U_{123}$. Counting the constant fibres
+gives the alternating sum in the proposition for $\log_q|R^{(2)}|$
+on $N$ inputs, hence the first expression by \eqref{inc19}.
+At equality the preceding estimate with $r=0$ shows that every
+triple uses all cells. Each compatible pair $i,j$ has exactly
+$q^{N(d(U_k)-d(U_{ik}\vee U_{jk}))}$ extensions at $k$.
+The pair is therefore uniform under the uniform law on $R^{(2)}$.
+Applying the estimate again to these two readers gives exactly
+$Nd(U_i\vee U_j)$ cells between them. Subtract from
+$N(d(U_i)+d(U_j))$ to get the overlap.
+
+The same count gives the code. Store the choices in order by numbering
+the fibres. Each reader reads the common choice, the two incident
+ones and its own, at exactly its probe budget. Over a field, extend bases from the
+common intersection to the pairs and then to the singletons.
+This makes the code linear. For a repair of price $\ell(D)$, delete
+from $X_i$ a complement of $(X_i\cap X_j)+(X_i\cap X_k)$ in
+$X_i\cap(X_j+X_k)$, keeping a complement of the latter space.
+\end{proof}
+
+There is another way to charge the excess. Under uniform inputs
+give reader one $W=U_{12}\vee U_{13}$ for free. It can skip
+every address that either of the others could use with these
+common answers. Indeed agreement on a meet suffices to realize
+both paths, so the reply there is forced. The replies still needed
+form a prefix code conditional on $W$, of mean length at least
+$N(d(U_1)-d(W))$. These are fresh addresses. The other readers
+together need at least $Nd(U_2\vee U_3)$ on average by the same
+prefix argument. Adding gives the alternating sum again. This
+proof extends to a weighted bound in Lemma~\ref{skipping}.
+
+Take the character dual over $\Z_p$ of \eqref{twist19} with $d>0$
+and $u_i=v_i=m$. Redundancy per copy is $d$, but repair costs $d+m$.
+A split example of price $d$ with the same graded factors
+is given in Theorem~\ref{penalty}.
+
+One may allow more probes but bound the information in the entire
+transcript. A different requirement is to use a single rule expressing
+each query in terms of the stored cells,
+even when the query belongs to several readers. We compare the prices
+in Proposition~\ref{shared20}. First we keep the tight probe budget
+and allow more readers.

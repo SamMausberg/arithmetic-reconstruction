@@ -1,0 +1,1 @@
+Counter({'strict interior': 213972, 'reflections': 19701, 'breakpoint': 9900, 'adjacent': 9604, 'boundary': 6567})

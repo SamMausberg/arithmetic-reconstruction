@@ -1,0 +1,650 @@
+\section{Fixing every row except the last}\label{fw:sec:normals}
+
+An independent column of length $n-1$ leaves one dimension
+to fill. If we know the final basis, Hall's theorem gives
+one inequality for each subset of columns. To accept every
+future basis over a field we need only make one determinant
+nonzero.
+
+\begin{theorem}[Universal last row]\label{fw:thm:last3}
+Over any field, in dimension $n\ge4$, take $n-3$ copies of a basis
+$E$ and two arbitrary bases $X,Y$. Each copy may use its own nonzero
+scalings and order. The $n-1$ rows can be ordered, knowing only
+these data, so that every further basis $Z$ admits an order completing
+the array. The same choices work after extending the field.
+\end{theorem}
+
+We give a quantitative version. Use a multiplicative nonarchimedean
+absolute value $|\cdot|$ taking values in a totally ordered abelian
+group with zero adjoined. Thus $|x+y|\le\max(|x|,|y|)$. Write
+the vectors of each basis as the columns of its matrix. Choose
+$E$ as coordinates and first drop the scalings of its copies.
+The matrix $N$ of \emph{normals} has row $i$ given by the form
+\[
+                   z\longmapsto \det[C_i,z],
+\]
+where $C_i$ consists of the $n-1$ vectors already placed in column
+$i$ of the array. An independent change of sign of any such form
+is immaterial.
+
+\begin{theorem}[A valuation bound for a universal prefix]\label{fw:thm:valued}
+In the setting of Theorem~\ref{fw:thm:last3}, one can achieve
+\begin{equation}\label{fw:eq:val-normals}
+                |\det N|\ \ge\ |2|^n\,|\det X|\,|\det Y|
+\end{equation}
+in the indicated coordinates. In particular if $|2|=1$, one ordering
+works for every subsequent basis with the product of the absolute
+values of the output determinants at least the corresponding input
+product.
+\end{theorem}
+
+In fact, for a fixed placement, $|\det N|$ is the largest $c$
+such that every last basis $Z$ admits a permutation $\sigma$ with
+\[
+           \prod_i |(NZ)_{i,\sigma(i)}|\ \ge\ c\,|\det Z|.
+\]
+For invertible $N$ this is the case $k=n$ of Ercan
+\cite[Proposition~37]{ErcanP}. Indeed one term of the determinant
+expansion has absolute value
+at least $|\det(NZ)|=|\det N|\,|\det Z|$. Conversely, take
+$Z=N^{-1}$ if $N$ is invertible. If $N$ is singular, include
+a nonzero vector of its kernel in $Z$. Every product then vanishes.
+
+The factors on the left are the absolute values of the output
+determinants. A change of coordinates or a scaling of an individual
+vector multiplies the input and output products by the same factor.
+Thus when $|2|=1$ the total additive valuation does not increase. The bound applies in particular to complex
+Laurent series. The associated integral-closure problem and the
+case with one more repeated row are studied by Wu and Peng
+\cite[\S4, (4.1)]{WP}. In prime dimension equal to the field
+characteristic, Ercan \cite[Theorem~36]{ErcanP} obtains the
+product guarantee for arbitrary known bases.
+The estimate with $|2|^n$ is useful also in mixed characteristic.
+In characteristic two we give a separate proof of nonvanishing.
+
+Here $X$ and $Y$ are known together. If one must fix
+each row as it arrives, the conclusion can fail over
+$\C$ in every odd dimension $n\ge3$
+\cite[Theorem~2.3]{BD}. For a fixed independent placement
+of $n-2$ copies of one basis, Ercan
+\cite[Theorem~31]{ErcanP} characterizes when the final
+two bases can be placed successively, in terms of the
+omitted cycles and the roots of unity in the field.
+In dimension five Uyar \cite[Theorem~12.1]{Uyar} allows
+the last two rows to arrive together after three successive
+choices. Correia \cite{Correia} gives a fully sequential
+rule over $\F_2$.
+
+\subsection{Normal determinants and addition}
+
+Use indices $0,\ldots,n-1$. The ordinary rows omit three coordinates
+in each column. Order this triple arbitrarily as $D_i$, requiring
+each coordinate to occur in exactly three triples. Conversely
+every such family is legal by the bipartite matching argument
+in Section~\ref{fw:sec:omit}. Given permutations $s,t$ of the
+labels of $X,Y$, we can take the row forms to be
+\begin{equation}\label{fw:eq:trial}
+ N_i(z)=\det[X_{s(i)}|_{D_i},Y_{t(i)}|_{D_i},z|_{D_i}],\qquad
+ F_D(X_s,Y_t)=\det [N_i(e_j)]_{i,j}.
+\end{equation}
+Here $X_a$ denotes column $a$ of $X$. Expansion along the ordinary
+coordinate vectors proves the formula up to the allowed signs.
+If $F_D$ is nonzero, $NZ$ is nonsingular over every extension
+whenever $Z$ is. A nonzero permutation product completes the array.
+Schubr \cite[Lemma~13 and Proposition~14]{Schubr} uses this
+criterion and verifies it for $n=4,5$ over $\F_2$.
+
+\begin{lemma}\label{fw:lem:normal-add}
+For either nonvanishing or \eqref{fw:eq:val-normals}, the dimensions
+where the assertion holds are closed under addition.
+\end{lemma}
+\begin{proof}
+Split the coordinates into two blocks. For $X$ choose a split
+of its column labels with the corresponding two square minors
+both nonsingular. In the valued case require also that the product
+of their absolute values be at least $|\det X|$. Both are possible
+by Laplace expansion. Do this independently for $Y$. Keep each
+chosen triple inside the corresponding block. The resulting matrix
+of normals is block diagonal, and the two degree-three conditions
+are preserved. Taking products proves the claim.
+\end{proof}
+This is also a way to retain an arbitrary subset of known exceptional
+rows in the block argument. Split each known basis before applying
+the local rules. Once the other bases are supplied, split each
+of those independently by the same complementary minor argument,
+retaining the first splits. Each test against a vector supported
+on one local omission set uses just the entries of that block.
+
+We need only dimensions four through seven. Every larger dimension
+is obtained by repeatedly adding four. We first treat all fields
+with $2\ne0$, keeping the valuation. Use the trivial absolute
+value for the ordinary theorem. We then give the characteristic-two
+arguments.
+
+\subsection{What alternation remembers}\label{fw:sec:marks}
+
+For a word $w$ on the coordinate alphabet of length $n$ write
+$\epsilon(w)$ for its permutation sign if all letters are distinct
+and zero otherwise. The expansion of $F_D(X,Y)$ chooses a permutation
+$h$ with $h_i\in D_i$ and either order $(w_i,z_i)$ of the other
+two coordinates of $D_i$. A term is
+\begin{equation}\label{fw:eq:word}
+     c(h,w,z)\prod_i X_{w_i,i}Y_{z_i,i},
+     \qquad c(h,w,z)=\epsilon(h)\prod_i\epsilon_{D_i}(w_i,z_i,h_i),
+\end{equation}
+where $\epsilon_D$ takes signs relative to the ordered triple
+$D$. The words $w,z$ together use each letter twice.
+
+Select a column $x=X_a$ and let $u$ be the corresponding row of
+$X^{-1}$. Then $A=xu$ is a rank-one projector of trace one. The
+projectors for a whole basis sum to the identity. Define $y=Y_b,v,B=yv$
+similarly. Alternating the columns of $X$ with label $a$ fixed
+at slot $s$ gives
+\begin{equation}\label{fw:eq:alt}
+ \sum_{\sigma(s)=a}\epsilon(\sigma)\prod_i X_{w_i,\sigma(i)}
+   =\det X\sum_j\epsilon(w[s\leftarrow j])\,A_{w_s,j}.
+\end{equation}
+To see this, use the matrix with rows $X_{w_i,*}$ except that
+row $s$ is zero outside column $a$. Its determinant is the left
+side. It is the product of a matrix of coordinate rows, with row
+$s$ replaced by $A_{w_s,*}$, and $X$. Expanding the first determinant
+in the replaced row proves the identity. Unmarked alternation
+just gives $\epsilon(w)\det X$.
+
+For slots $s,t$ apply \eqref{fw:eq:alt} independently to the two
+words of \eqref{fw:eq:word}, then divide by $\det X\det Y$. This
+gives the marked form
+\begin{equation}\label{fw:eq:bil}
+  \sum_{h,w,z} c(h,w,z)
+  \sum_{j,l}\epsilon(w[s\leftarrow j])\epsilon(z[t\leftarrow l])
+         A_{w_s,j}B_{z_t,l}.
+\end{equation}
+There is at most one nonzero term of the inner sum. All coordinate
+permutations may be applied to the two projectors simultaneously
+by relabelling the design. If every trial vanishes, all these
+forms vanish. Under failure of \eqref{fw:eq:val-normals} they
+all have absolute value strictly less than $|2|^n$. These implications
+use no division by a factorial.
+
+For the finite identities in dimensions four through six
+we use integer coefficients. In dimensions four and five
+the ordinary vectors occur in their stated order, followed
+at slot $i$ by $w_i,z_i,h_i$. The sign is the sign of this
+list of coordinates. The accompanying program
+\file{prefix/replay.py} recomputes the coefficients.
+
+\subsection{Four and six when two is nonzero}
+
+Assume $2\ne0$. Write $a\equiv b$ to mean $|a-b|<1$, even when
+the two entries have not been shown integral. We use multiplication
+of these congruences only by scalars of absolute value at most
+one.
+
+\paragraph{Four.}
+Put $e_i$ in ordinary slot $i$. There are $9\cdot 2^4$ terms in
+\eqref{fw:eq:word}. Taking the same marked slot $s$ on both sides
+gives, by \eqref{fw:eq:bil},
+\begin{equation}\label{fw:eq:fourmarked}
+           4\sum_{i,j\ne s} C_{ij},\qquad
+           C_{ij}=A_{ii}B_{jj}-A_{ij}B_{ji}.
+\end{equation}
+For instance the coefficient calculation runs over the nine derangements
+$h$ and the sixteen binary choices of the two unused letters.
+Retain the choices with both unmarked subwords injective and insert
+their missing letters in \eqref{fw:eq:bil}. The diagonal products
+for distinct $i,j\ne s$ have coefficient $4$, the switched products
+coefficient $-4$, and all others zero.
+
+Under failure, each sum after removing the $4$ has absolute value
+less than $|2|^2$. Summing over $s$ counts each off-diagonal term
+twice and $C_{ii}=0$. Summing instead over the labels $b$ replaces
+$B$ by the identity and gives $2(1-A_{ss})$. Doing the same on
+the other side yields, with $U=u(y), V=v(x)$,
+\[
+                      UV\equiv1,\qquad A_{ss}\equiv B_{ss}\equiv1.
+\]
+All three products have absolute value one. The sum in \eqref{fw:eq:fourmarked}
+without its factor $4$ is
+\[
+ (1-A_{ss})(1-B_{ss})-(U-u_s y_s)(V-v_s x_s).
+\]
+Put $z_s=y_s/(Ux_s)$. We have $|(1-A_{ss}z_s)(UV-B_{ss}/z_s)|<1$.
+If $|z_s|$ differs from one, one factor has absolute value one
+and the other greater than one. Hence $|z_s|=1$ and either small
+factor forces $z_s\equiv1$. Fix $x$ and apply this reasoning to
+all $y$. The resulting columns $z$ form a basis with dual rows
+$(B_{ss}/z_s)_s$ for their respective projectors, all integral.
+Pairing one such row with its own column and another gives $1$
+and $0$ although those columns agree modulo the maximal ideal.
+This contradiction proves \eqref{fw:eq:val-normals} in dimension
+four.
+
+\paragraph{Six.}
+The following single family, up to coordinate permutations, will
+serve in every characteristic.
+\begin{equation}\label{fw:eq:sixdesign}
+                    013,\quad125,\quad245,\quad234,\quad034,\quad015 .
+\end{equation}
+Alternate all of $X$ and mark only slot zero of $Y$. The resulting form is
+\[
+                         16(B_{00}+B_{11}+B_{33}).
+\]
+For verification there are twenty compatible $h$ and $64$ orientations
+for each. Of the $1,280$ terms, $256$ survive the marked $Y$ test.
+Weighting also by $\epsilon(w)$ leaves just the three coefficients
+$16$. Under failure this forces the displayed diagonal sum without
+the $16$ to have absolute value less than $|2|^2$. Relabel the
+triple to its complement and add. This contradicts $\operatorname{tr}B=1$.
+
+\subsection{Odd blocks with a nonarchimedean norm}
+In dimension five take the two ordinary rows $10324$ and $Q$.
+Use $Q=01243$ with marks $(0,2)$ to define $S$ and $Q=02143$ with
+marks $(2,3)$ to define $T$. Insert the two ordinary coordinates
+before the three variable ones when computing signs. Formula~\eqref{fw:eq:bil}
+leaves respectively 68 and 70 terms. The integer span of their
+simultaneous coordinate permutations contains
+\begin{equation}\label{fw:eq:oddforms}
+ 32A_{01}B_{10},\qquad 32(A_{00}-A_{11})(B_{00}-B_{11}).
+\end{equation}
+The 29 and 32 summands giving these two vectors are tabulated
+in \file{prefix/field5_short.py} and checked independently in
+\file{RotaFieldFormCert}. A check only needs to add the indicated
+signed coefficients at each four-index key of \eqref{fw:eq:bil}.
+
+In dimension seven use the following ordered triples and marks.
+\[
+\begin{array}{c|ccccccc|cc|r}
+ &0&1&2&3&4&5&6&s&t&\text{terms}\\\hline
+ U&234&345&014&013&026&256&156&0&2&172\\
+ V&345&134&024&013&026&256&156&2&3&174\\
+ W&345&134&024&013&126&256&056&2&3&174
+\end{array}
+\]
+With the signs of the triples in increasing order one obtains
+$U+(01)U=-2S$ and $W-V=2T$, viewing the five-index expressions
+on the first five coordinates. Here $(01)$ renames coordinates.
+Thus twice the expressions in \eqref{fw:eq:oddforms} suffice.
+The loop in \file{prefix/replay.py} checks this reduction by discarding
+a word as soon as any letter outside its mark repeats.
+
+Suppose \eqref{fw:eq:val-normals} fails. In either dimension division
+by the indicated power of two yields
+\[
+ |A_{ij}B_{ji}|<1,\quad |(A_{ii}-A_{jj})(B_{ii}-B_{jj})|<1\qquad(i\ne j).
+\]
+For every pair of projectors at least one has mutually congruent
+diagonal entries. If $A_{ii}\not\equiv A_{jj}$ the corresponding
+$B$ entries agree modulo the maximal ideal, and any third $A$
+entry differs modulo that ideal from at least one of the two.
+As the projectors are chosen independently, we may assume all
+projectors of $X$ have internally congruent diagonals.
+
+Put $\delta=|n|$. By trace $nA_{ii}\equiv1$, so $\delta>0$ and
+$|A_{ii}|=1/\delta$. All entries of $X,X^{-1}$ are nonzero. For
+a given $y$ choose $i$ with $|B_{ii}|\ge1$. For every $k\ne i$
+and every $x$ the first strict inequality gives
+\begin{equation}\label{fw:eq:gain}
+ |y_k x_i|<\delta\, |y_i x_k|.
+\end{equation}
+Two choices of $i$ are incompatible. Since the projectors of $Y$
+sum to the identity, every $i$ occurs. Order the columns of $Y$
+accordingly. For $p$ a permutation put $m_p=\prod_a X_{p(a),a}$,
+$M=\max_p|m_p|$ and $L=\prod_i |Y_{ii}|$.
+
+Call a pair of words balanced when the combined multiplicity of
+each letter is two. Among balanced products $\prod_i X_{w_i,i}Y_{z_i,i}$
+the maximum absolute value is $ML$, and every product with $z\ne\id$
+has absolute value strictly below $\delta ML$. Indeed some moved
+$i$ of $z$ occurs in $w$, since otherwise all moved letters would
+occur twice each in the moved positions of $z$. Exchange $w_a=i$
+and $z_i=k$ using \eqref{fw:eq:gain}. This improves a nonzero
+product by the indicated factor and reduces the number of moved
+positions. In particular $|\det Y|\le L$ and $|\det X|\le\delta M$,
+the latter by expanding a diagonal cofactor times its entry, of
+magnitude $|\det X|/\delta$.
+
+Let $c$ be an $n$-cycle. Use triples $(i,c(i),c^2(i))$, assigning
+$Y$ label $c^2(i)$ and $X$ label $p^{-1}(i)$ to slot $i$. Replacing
+$Y$ by its diagonal changes the trial determinant by less than
+$\delta ML$ since the discarded terms are balanced. The remaining
+matrix has just two cyclic diagonals. Its determinant up to sign
+is $\prod_iY_{ii}(m_p-m_{c\circ p})$. Failure of the desired bound
+therefore gives
+\begin{equation}\label{fw:eq:cycle}
+ |m_p-m_{c\circ p}|<\delta M .
+\end{equation}
+This comparison controls transpositions too. Extend the following
+words by fixed points when $n=7$.
+\[
+ m_{01234}m_{12034}m_{30421}=m_{10234}m_{02431}m_{31024}.
+\]
+The identity holds letter by letter. Each of the four words other
+than the identity and the transposition is a product of two $n$-cycles.
+For a finite check run over $n$-cycles $u$ and test whether $u^{-1}w$
+has one orbit. Apply a common relabelling and reindex the slots
+to replace the identity by any maximizing $p$ and the swap by
+$(ij)p$. By \eqref{fw:eq:cycle} the four auxiliary monomials all
+have norm $M$ and differ from $m_p$ by less than $\delta M$. Subtract
+products and cancel two factors of norm $M$ to get the same bound
+for $(ij)p$. Transpositions generate the symmetric group, so every
+$p$ maximizes.
+
+Take distinct columns $a,b$. Cancelling their common complementary factors gives
+\[
+ |X_{ia}X_{jb}-X_{ib}X_{ja}|<\delta|X_{ia}X_{jb}|
+\]
+for $i\ne j$, and trivially for $i=j$. Multiply by the $i$th
+entry of the dual row of $a$ and sum over $i$. The sum is
+$X_{jb}$, although each term has norm strictly less than
+$|X_{jb}|$. This contradiction proves the valued assertion
+when $2\ne0$. In characteristic two the bound is vacuous.
+For nonvanishing we still need an argument in that case.
+
+\subsection{Characteristic two and the six-dimensional identity}
+In characteristic two we can keep information after summing permutations
+by multiplying by another word first. For $n=4$ let $G$ be the
+sum of the 277 word monomials listed in \file{prefix/field4_certificate.py}.
+Then
+\[
+ \sum_{\sigma,\tau} F_D(X_\sigma,Y_\tau)G(X_\sigma,Y_\tau)=(\det X\det Y)^2 .
+\]
+Indeed the product of two words in $X$ summed over its column
+permutations becomes the determinant with rows the corresponding
+entrywise products of two rows of $X$. A repeated unordered pair
+kills the term. For the $277\cdot144$ products toggle a bit indexed
+by the two sets of four unordered pairs, discarding repetitions.
+Only the pair of identical sets $\{00,11,22,33\}$ survives. This
+gives the determinant of each entrywise square, as claimed.
+
+For six return to \eqref{fw:eq:sixdesign}. Mark $Y$ at slot zero,
+leaving $X$ unalternated. The 256 surviving terms reduce to 76
+keys $(w,i,j)$ modulo two for the $X$ word and $B_{ij}$. Put $\Delta=(\det X)^2$
+and let $\Delta_{ij}$ denote the determinant on squared rows of
+$X$ with row $i$ replaced by the entrywise product of rows $i,j$.
+Under failure one gets
+\[
+ \Delta B_{00}+\Delta_{01} B_{01}=\Delta B_{11}+\Delta_{12}B_{12}.
+\]
+Here is the decoding rule. For each of the 2,428 pairs $(p,r)$
+in \file{prefix/six.txt} multiply by the $X$ word $p$, apply the
+coordinate permutation $r$ to both matrices and sum over $X$ assignments.
+For each old key toggle
+\[
+ \left(\big\{\{r(w_a),r(p_a)\}:0\le a<6\big\},r(i),r(j)\right)
+\]
+when all six unordered pairs are distinct, allowing doubled letters.
+The four remaining keys are exactly the displayed terms. The kernel
+check in the \file{RotaSix} modules verifies the finite sums directly.
+
+By relabelling and chaining through a spare coordinate, for each
+column $y^b$ with dual $v^b$ there is $w_b$ such that
+\begin{equation}\label{fw:eq:flatproj}
+ w_b=y_i^b v_i^b+h_{ij}y_i^b v_j^b\quad(i\ne j),\qquad h_{ij}=\Delta_{ij}/\Delta .
+\end{equation}
+In any dimension $n\ge3$ over any field, if constants $h_{ij}$
+as in the first equation work for all columns of a basis then
+$h_{ij}=0$ and $nw_b=1$ for every $b$.
+
+Call $i$ active for $b$ if $w_b-y_i^bv_i^b\ne0$. If one column
+has no active index, its diagonal is constant and nonzero by trace,
+and \eqref{fw:eq:flatproj} forces all $h_{ij}=0$. Otherwise $\sum_b w_b=1$
+by duality, so choose $c$ with $w_c\ne0$. Every $y_i^c$ is nonzero.
+If $i$ is active for $b\ne c$, the entries $v_j^b$ are nonzero
+for $j\ne i$, and $v^c-rv^b$ is supported just at $i$ for a scalar
+$r$, by dividing the equations there. The difference is nonzero
+by independence. Thus $y_i^a=0$ for $a\notin\{b,c\}$. No second
+index can be active for $b$, since comparing the ratios at a third
+index would make the two differences identical. The unique indices
+for distinct $b\ne c$ are distinct. Taking a third label's active
+index gives $w_b=0$, hence $y_i^bv_i^b=1$ by trace. Summing the
+diagonal at $i$ over the basis forces $v_i^c=0$. This happens
+at least twice, impossible since $c$ too has an active index and
+so $v^c$ has at most one zero. Rigidity follows. In dimension
+six, characteristic two, $6w_b=1$ is impossible.
+
+\subsection{Dimension five in characteristic two}
+We give the main steps of the calculation in dimension five. Modulo
+two, $S$ above is $C_{20}+C_{21}+C_{30}+C_{31}$ with $C$ as in
+\eqref{fw:eq:fourmarked}. Thus all off-diagonal rectangles on
+four distinct indices sum to zero. Equivalently $C_{ij}=l_i+m_j$
+for $i\ne j$, as one sees by subtracting any two rows on their
+common allowed columns. Summing gives $u(y)v(x)=1$. Normalize
+each $y$ and its dual so both pairings equal one for a fixed $x$.
+With $r_i,c_i$ the row and column sums of $C$ one finds
+\[
+ r_i=x_i(u_i+v_i),\quad c_i=y_i(u_i+v_i),\quad C_{ij}=c_i+r_j+s\ (i\ne j)
+\]
+for some $s$. A zero in $x$ forces the other $r_j$ to be constant.
+Two zeros force all $r_j=0$, so all normalized $v$ restrict identically
+to the support of $x$ and this support has size one. Exactly one
+zero would put the restrictions of the $v$ on four coordinates
+in a space of dimension at most two. Each column in either basis
+is therefore a singleton or has full support.
+
+Assume both bases have full columns. For a full $x$, rescale coordinates
+so $x_i=1$ and put $a=u$, $b=v$, $z=y$, $Z=\sum z_i$. Then $r_i=a_i+b_i$,
+$c_i=z_ir_i$ and $C_{ij}=z_j(a_i b_j+b_i a_j)$. Writing $z_i C_{ij}=z_j C_{ji}$
+for the three pairs of a triple and adding shows the points $(z_i,r_i)$
+are collinear. The mixed pairings exclude proportional columns
+and proportional dual rows. Consequently
+\[
+ r_i=\lambda(z_i+Z),\qquad \lambda\ne0 .
+\]
+Pairing with another normalized column $z'$ gives $1=\lambda(\sum z_i z'_i+ZZ')$,
+so $\lambda$ is common to all $y$ for the fixed $x$.
+
+The diagonal argument in the formal proof proceeds as follows.
+\begin{enumerate}
+\item There are at most two singleton columns per basis under
+the current assumption. On a set $J$ of singleton coordinates
+of $Y$, their normalized columns are $e_j/a_j$. Dual vanishing
+at the other singleton positions implies $a_j a_k=\lambda$ for
+distinct $j,k\in J$. If $|J|\ge3$, all these $a_j$ agree. A full
+$y$ has dual zero on $J$, hence normalized entries constant there.
+Thus all full $x$ restrict proportionally to this $y$ on $J$ and
+singleton $x$ vanish there, contradicting spanning.
+\item For two full columns, $z_i^3+Zz_i^2+(Z+s/\lambda)z_i$ is
+independent of $i$ by substitution. Three distinct roots sum to
+$Z$, excluding multiplicities $2,2,1$. Some three $z_i$ agree.
+On this triple the $r_i,c_i$ agree, so comparing $C_{ik},C_{jk}$
+with $r_k\ne0$ outside $i,j$ forces $a_i=a_j$. The other projector
+diagonal agrees there too. Each full projector has at least four
+equal entries. Otherwise its unique constant triple forces every
+full column of the other basis to restrict proportionally there,
+requiring two singleton columns on the triple. All full dual rows
+then vanish on the whole triple and the two other dual rows cannot
+span there.
+\item If $a$ has four equal entries $t\ne1$ on $J$, the remaining
+entry at $i$ is one. At least three normalized columns of $Y$
+vary on $J$, since the constant restrictions span at most one
+dimension there. At most two columns are singletons. Choose a
+full varying column $y$. Its values on $J$ are $p,p,p,q$ with $q\ne p$ at $k$. The rectangle with rows $k,j$
+and columns $i,l$ for distinct $j,l\in J\setminus\{k\}$ gives
+$(b_k+b_j)(z_i+pt)=0$. Hence $z_i=pt$ and $tq=1$. At $k$ the other
+diagonal is $q(t+\lambda p(1+t))\ne1$, so its exceptional position
+is $i$ and $1=pt(1+\lambda(p+q))$. Therefore $\lambda p=1$ and
+its four equal entries are $1/t$. This excludes singleton columns
+on either side by duality, applying the argument in both directions.
+\item At least three columns vary on $J$ by spanning. A full projector
+with constant diagonal would force four equal ratios with each
+opposite column by the rectangle identity. With three opposite
+columns of the same nonconstant profile these ratios agree on
+their common four positions, impossible by independence. Thus
+all columns have nonconstant profiles. The sets of at least three
+varying columns arising from any two $x$ intersect. The rule of
+the preceding step gives identical profiles for the two $x$. Summing
+all five projectors now forces the all-ones diagonal, a contradiction.
+\item If all full diagonals were constant, each entry would be
+one, excluding singleton columns. For any opposite columns four
+ratios agree. For distinct $x,x'$ the five ratios $x'_i/x_i$ sum
+to zero by duality, so no four coincide. Their three equal positions
+obtained by intersecting the two four-sets for any $y$ are unique.
+Every $y$ would then restrict proportionally to $x$ on this same
+triple.
+\end{enumerate}
+Consequently one basis is a coordinate basis and the other, say
+$X$, has full entries. There are now three ordinary rows. Omit
+the pair $34$ twice and the three edges of the triangle $012$
+once each. On $34$ take two columns of $X$ independent there.
+The triangle normals on the remaining labels $r,s,t$ are independent
+unless $X_{0r}X_{1s}X_{2t}=X_{1r}X_{2s}X_{0t}$. If all orders
+fail, fixing two labels determines the projected direction of
+the third by the two cyclic comparisons. Each of the remaining
+labels can replace a member of the chosen pair while keeping it
+independent on $34$. The same comparisons then force that label
+to project on $012$ in the direction of the replaced member. Two
+directions cannot span three coordinates.
+
+\subsection{Seven coordinates and an order obstruction}
+This argument treats every characteristic. Suppose no plan works.
+On any triple of coordinates restrict the columns of $X$ to $x_a$
+and their dual rows to $u_a$. Call a triple of labels available
+if its $u_a$ are independent. Equivalently the complementary four
+columns are independent on the complementary four coordinates.
+Indeed a vector supported on the triple whose inverse coordinates
+vanish at the selected labels witnesses failure of either test.
+Laplace expansion gives an available triple with independent $x_a$.
+Use the same notation and construction for $Y$.
+
+Every pairing of two available triples must give dependent cross
+products on the three coordinates. Otherwise the complementary
+four-dimensional construction completes a block plan. Normalize
+an independent triple from $Y$ to the coordinate basis. The determinant
+of the three cross products is up to sign the difference between
+two cyclic permutation monomials in the projected $X$ matrix.
+As the pairing varies, the three monomials of each parity agree.
+For an invertible triple one is nonzero, whence every entry is
+nonzero. Interchange $X,Y$ to get the same property for the inverse
+transition. Moreover, replacing one of the three $X$ columns while
+preserving all equalities forces the replacement to be proportional
+to that column, possibly zero. The two unchanged full columns
+determine all three coordinates up to scale by the cyclic equalities.
+
+Fix an available independent triple. Whenever $u_a$ has nonzero
+coefficient along its $i$th selected row, we can replace that
+row, so $x_a$ lies along its $i$th selected column. Since $\sum x_a u_a=I_3$,
+applying this identity to the dual vector of the selected row
+shows that the dual vector too lies on this line. Thus each nonzero
+pair of restrictions belongs to a selected line and its dual.
+For pairs from the same basis we have either agreement of both
+directions or both cross pairings zero. For pairs from opposite
+bases both cross pairings are nonzero by the full transition matrices.
+
+Call coordinate $i$ live for an original label if the product
+of its column and dual entries there is nonzero. Every label and
+every coordinate is covered. Suppose two labels of the same basis
+are live at $i$. Independently scale their two columns and rows
+to have entries one there. Denote them by $(x,u),(x',u')$. At
+some $j$ their data differ. Put $f_k=u_kx'_k$. For every $k$ outside
+$i,j$ the triple rule gives $1+f_j+f_k=0$. There cannot be two
+such discrepancies, for then $f_k=c$ for all $k\ne i$, with $1+2c=1+6c=0$
+by global orthogonality, impossible in a field. Thus the data
+agree off $j$. If another $k$ outside $i,j$ were live, the triple
+$k,j,l$ with $l$ spare gives $f_k+f_j+f_l=0$, hence $f_k=1$. Now
+$6+f_j=2+f_j=0$ implies characteristic two and $f_j=0$. Both normalized
+self-pairings are nonzero, so both diagonal products at $j$ are
+nonzero, impossible. Therefore $f_j=-1$ and likewise for the reverse
+pairing. The live supports of both labels are exactly $\{i,j\}$.
+Three such labels would force two to agree everywhere, by the
+cross products at $j$ with the first.
+
+It follows by counting the seven labels that each basis partitions
+the coordinates into singletons and pairs, with its live labels
+supported within the parts. Choose four coordinates meeting each
+part of both partitions at most once. Indeed the union of two
+matchings is bipartite. On these four coordinates pick one live
+label at each $i$, normalized as before. For $X$ put $a_{ij}=x_j(i)$
+and $b_{ij}=u_i(j)$, and use primes for $Y$. For distinct $i,j,k$
+we obtain
+\[
+ a_{ij}b_{ji}=0,\qquad a_{ij}+b_{ij}+b_{ik}a_{kj}=0,\qquad
+ a'_{ij}+b_{ij}+b_{ik}a'_{kj}\ne0
+\]
+and the same relations with the systems interchanged.
+
+Write $i<j$ if $i\ne j$ and $a_{ij}$ or $b_{ij}$ is nonzero. Opposite
+arrows would force either both $a$ entries nonzero or both $b$
+entries nonzero, in either case forcing both cross terms through
+$k$ nonzero, against the first equation. If $i<j<k$, the equations
+for $ij,jk$ force $b_{ij}a_{jk}\ne0$ since otherwise a reverse
+arrow appears. The equation for $ik$ gives transitivity. Two incomparable
+elements in a triple must have either no outgoing or no incoming
+arrows in that triple in common, in the sense that they are both
+sinks or both sources. The mixed inequalities then give opposite
+arrows in the other system, impossible. Hence the order is total.
+For $i<j<k<l$, the equation for $ik$ through $j$ has nonzero cross
+term, whereas through $l$ it has zero cross term. This ends the
+contradiction. Together with Lemma~\ref{fw:lem:normal-add} it
+proves Theorem~\ref{fw:thm:last3}.
+
+\subsection{A separate four-row result in dimension five}
+\begin{theorem}[Two prescribed blocks]\label{fw:thm:gp}
+Split each of four rows of five vectors in dimension five into
+two labels and three labels. Suppose every five of the eight labels
+in the first block are independent and every five of the twelve
+in the second block are independent. The rows can be ordered within
+their blocks to give independent column normals. Thus any fifth
+basis can be supplied later.
+\end{theorem}
+No general position assumption is made across the blocks. We sketch
+the exterior-algebra argument. For a block of four pairs $(a_i,b_i)$
+write $n_S$ for the normal selecting the $b_i$ on $S$ and $a_i$
+elsewhere. The span $A$ of $n_S\wedge n_{\bar S}$ has dimension
+at least five. Indeed evaluation on
+$(a_2,a_1),(a_3,a_1),(a_4,a_1),(a_2,a_3),(b_1,a_1)$
+gives independent functionals. In a relation use $S=\varnothing,\{4\}$
+to eliminate the fifth and third. The tests $\{1\},\{2,3\}$ put
+a combination of $a_2,a_3$ in the span of $a_1,b_2,b_3$, hence
+kill the first two coefficients. Use $\{2\}$ for the fourth.
+
+For a normal $w$ nonzero on all eight labels, if the projected
+opposite wedges modulo $w$ span dimension at most two, some plane
+in the original vector space meets all four pair spans nontrivially.
+To see this, an opposite wedge vanishes after projection when
+its plane contains $w$. Adjacent vertices of the four-cube cannot
+both have vanishing opposite wedge, since their two opposite planes
+together have dimension four by general position. Nor can a nonvanishing
+vertex have four nonvanishing neighbours. These five normals form
+a basis by evaluation. Two adjacent projected planes span at least
+three dimensions. If they meet, all planes with wedges in the
+corresponding pencil lie in their three-dimensional sum. If they
+are complementary, the Plücker relation permits only those two
+planes in the pencil, forcing all four neighbours into one projected
+plane. Either contradicts the basis property. Each even opposite
+pair is adjacent to each odd one, so an entire parity class vanishes.
+Rename labels to make the singleton pairs vanish, normalize labels
+to $w=1$ and write $w$ as a sum of multiples of each singleton
+normal and its opposite. The singleton summands evaluate as the
+coordinate rows on the $a_i$ and the complementary rows on the
+$b_i$. Their three independent differences annihilate every $a_i+b_i$.
+These sums span the required plane.
+
+For the block of four triples call a transversal good if the remaining
+opposite wedges modulo its normal span at least three dimensions.
+With three choices fixed, at least two choices of the fourth label
+are good. A plane meeting the first three remaining pair spans
+is unique if it exists. In the direct sum of the first two spans
+its two generating directions are determined by the components
+of the intersection line with the third. If two fourth choices
+were bad, the plane would meet two different pair spans from the
+last triple, hence lie in that triple's span, since their shared
+label is outside the first two spans' sum. This contradicts general
+position.
+
+If the theorem fails, the image of $A$ modulo each good normal
+has dimension at most three by the perfect wedge pairing in dimension
+four. Choose a central good normal and four good neighbours, a
+basis by evaluation. Among the ten edge coordinates on bivectors
+choose a basis of the coordinate functionals on $A$. Deleting
+any vertex leaves at most three chosen edges. Counting gives $3\dim A\le15$,
+so equality holds and the chosen graph is a five-cycle. Each unchosen
+coordinate vanishes, since it belongs to the span of the surviving
+coordinates after each deletion avoiding its endpoints, and the
+intersection of those spans is zero. Let $i$ be adjacent to the
+centre $0$ and $j$ adjacent to neither $0$ nor $i$. The neighbour
+bound gives a good normal differing from the central choice exactly
+at $i,j$, hence with coefficients $c_i c_j\ne0$. Replace the $i$th
+basis normal by this one. The two new coordinates at $0i,0j$ are
+the old $0i$ coordinate times $1/c_i,-c_j/c_i$ respectively. They
+are proportional and nonzero, contradicting the five-cycle conclusion
+in this new good basis.

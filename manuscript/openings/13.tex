@@ -1,0 +1,19 @@
+Four independent fair bits have a fair parity. The same is true of
+every proper nonempty subset if we first condition on even parity.
+The condition takes away just one bit of entropy, and the four
+bits together now have a fixed parity. Thus it matters how many
+entries of a random table a single test can inspect.
+
+A short test prescribes values on a few entries. To compare
+a partially independent table with an independent one, we first
+erase some of the entries of the latter. The difficulty is that
+two tests may demand different values in the same position.
+Chapters~\unitref{mixed16} and~\unitref{spread16} estimate the
+weight of tests that survive. In Chapter~\unitref{lift16} a
+communication protocol can choose its next test after seeing a
+reply. The estimate \eqref{mixed-use} controls this choice.
+
+We return to parity in Chapter~\unitref{reuse23}. Now we know
+all the inputs are independent. It is the values computed
+from them and used a second time that need to be counted jointly.
+\par

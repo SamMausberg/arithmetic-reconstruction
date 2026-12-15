@@ -1,0 +1,283 @@
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+
+\noindent
+Suppose sixteen entries of a real matrix of order five are given.
+By rescaling rows and columns we have made eight of them ones.
+Can we fill the eight dots and $x$ to get rank two?
+\par\smallskip\noindent
+\begin{minipage}{.46\linewidth}
+\[
+\begin{pmatrix}
+ x &1&1&1&1\\
+ 1 &a_1&b_1&\cdot&\cdot\\
+ 1 &\cdot&a_2&b_2&\cdot\\
+ 1 &\cdot&\cdot&a_3&b_3\\
+ 1 &b_4&\cdot&\cdot&a_4
+\end{pmatrix}
+\]
+\end{minipage}
+\hspace{.02\linewidth}
+\begin{minipage}{.44\linewidth}
+\centering
+\begin{tikzpicture}[scale=.85]
+  \foreach \j in {0,...,7} {
+    \coordinate (p\j) at ({90-45*\j}:1.32);
+  }
+  \draw (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--cycle;
+  \coordinate (h) at (0,0);
+  \coordinate (k) at (2.85,0);
+  \foreach \j in {0,2,4,6} \draw (h)--(p\j);
+  \draw (p1)--(k)--(p3);
+  \draw (p7) .. controls (-.35,2.75) and (2.42,2.45) .. (k);
+  \draw (p5) .. controls (-.35,-2.75) and (2.42,-2.45) .. (k);
+  \foreach \j in {0,2,4,6} \draw[fill=white] (p\j) circle(2.5pt);
+  \foreach \j in {1,3,5,7} \fill (p\j) circle(2.5pt);
+  \fill (h) circle(2.5pt) node[below right] {$u$};
+  \draw[fill=white] (k) circle(2.5pt) node[right=2pt] {$v$};
+  \node[above=1pt] at (p0) {$1$};
+  \node[above right=-.5pt] at (p1) {$1$};
+  \node[above right=-.5pt] at (p2) {$2$};
+  \node[below right=-.5pt] at (p3) {$2$};
+  \node[below=1pt] at (p4) {$3$};
+  \node[below left=-.5pt] at (p5) {$3$};
+  \node[left=2pt] at (p6) {$4$};
+  \node[above left=-.5pt] at (p7) {$4$};
+\end{tikzpicture}
+\end{minipage}
+\par\smallskip\noindent
+Black vertices are rows and white vertices are columns.
+The first row $u$ and the first column $v$ are not joined.
+Their intersection $x$ is the one blank worth guessing.
+Write $t=1/x$. The Schur complement at $x$ must have rank one.
+On going round the octagon this gives
+\[
+          \prod_{i=1}^4(t-a_i)=\prod_{i=1}^4(t-b_i).
+\]
+The fourth powers cancel and the cubic coefficient is
+$\sum_i(b_i-a_i)$, generically nonzero. A cubic has a real root,
+and for general data each root works. Only a proper algebraic set of data is excluded.
+
+A rank is \emph{typical} if it is the minimum rank of a completion
+on a nonempty Euclidean open set of observations. The $3$-core
+of the observation graph is what remains after successively removing
+vertices of degree less than three. Bernstein, Blekherman and Sinn
+\cite[Conjecture~1.4]{cp:bbs} proposed that a nonempty $3$-core
+forces the largest typical rank to be at least three. They also
+suggested the restriction to planar graphs. The octagon example
+disproves both versions. Even adding one more edge would violate
+the planar bipartite bound.
+
+\begin{theorem}
+For $k\ge3$ replace the octagon by a $2k$-cycle, with $u$ joined
+to the columns and $v$ to the rows of the cycle. The typical ranks
+are $\{2\}$ for even $k$ and $\{2,3\}$ for odd $k$.
+The general complex data have $k-1$ completions of rank two,
+with full symmetric monodromy. Every possible number of real
+completions of the same parity as $k-1$ occurs on an open set.
+\end{theorem}
+
+\Needspace{5\baselineskip}\section{Completions as roots of a difference of products}
+
+All observations vary independently before we rescale. Provided
+the $2k$ entries at $u$ and $v$ are nonzero, we can make them
+ones by rescaling the individual outer rows and columns.
+The resulting $a_i,b_i$ are still free. Let
+\[
+       P(T)=\prod_{i=1}^k(T-a_i),\qquad
+       Q(T)=\prod_{i=1}^k(T-b_i),\qquad H=P-Q.
+\]
+For general data $H$ has degree $k-1$, has simple roots and
+has no zero in common with $TPQ$. We justify generality below.
+
+A rank-two completion with $x=0$ would make the outer block
+a sum of a row-constant and a column-constant matrix. Indeed
+the first row and any other row would span, and the coefficient
+of the latter in each outer row must be one. This gives
+$\sum a_i=\sum b_i$, contrary to the degree of $H$.
+For $x\ne0$ subtract $1/x$ from the outer observations.
+All entries of a rank-one matrix on the cycle must factor into
+row and column scalars. Their alternating products agree, so $H(1/x)=0$.
+Conversely, at every root the cycle entries are all nonzero.
+Set the first row scalar to one and solve for the other scalars
+in order. The last equation is precisely the product equality.
+The scalars determine the whole block, hence the completion.
+
+The polynomial $H$ can be prescribed almost at will. Fix $P$
+with distinct nonzero real roots. For any real polynomial $R$ of
+degree $k-1$ with simple roots avoiding those of $TP$, put
+\[
+                        Q=P-\epsilon R.
+\]
+For sufficiently small $\epsilon>0$ this still has $k$ distinct
+real roots, one near each root of $P$. This proves the generality
+assertions and realizes every admissible count by choosing suitable
+real roots and conjugate pairs of $R$. The counts persist under
+small real perturbations. Two adjacent observations in a row,
+together with the first row, give a generally nonsingular square
+of order two. Rank three always suffices for general data. Assign
+vectors in three dimensions to all the columns so the given row
+$u$ is realized and every three column vectors are independent. For example put their first coordinates equal
+to one and take distinct points on a parabola for the other two.
+The remaining rows each have three prescribed values.
+This proves the assertion about typical ranks.
+
+For monodromy start with $R$ having $k-1$ distinct roots in a
+small complex disk avoiding $0$ and the roots of $P$. Move two
+consecutive roots around one another by a half turn, leaving the
+others fixed. We may start with equally spaced roots on a line
+segment. These loops in the coefficients generate all permutations
+of the roots. For all the finitely many loops, take $\epsilon$
+so small that $Q$ always has one root in each of $k$ fixed disjoint
+disks around the roots of $P$. Each \emph{labelled} observation
+$b_i$ returns to its starting point. Hence the same permutations
+occur on completions for loops in the actual data.
+
+\subsection*{Why the counterexample needs ten vertices}
+
+A nonempty core with $s$ rows and $t$ columns has at least
+$3\max(s,t)$ edges. Rank at most two gives at most $2(s+t)-4$
+free entries, since two independent rows and the coefficients
+of the others specify the matrix. If there are more observations,
+general data admit no completion of rank at most two. Some higher
+rank is then typical, since each minimum-rank stratum is
+semialgebraic and finitely many such strata cover the open set.
+
+For $s+t<10$ the inequality $3\max(s,t)\le 2(s+t)-4$ forces
+$s=t=4$. The core must be the cube, $K_{4,4}$ minus a matching,
+which is the case $k=3$ of the theorem. Its open obstruction to
+rank two survives all further observations. This proves minimality.
+
+\section{Observation graphs of maximum degree three}
+
+The two extra observations at $u$ and $v$ can be avoided. On a
+hexagonal prism one can even dispense with finding a real root.
+
+\begin{theorem}\label{cp:three}
+Let $G$ be a connected bipartite graph of maximum degree at most
+three. Its largest typical rank is three precisely for $K_{3,3}$
+and the cube. In every other case a rank-at-most-two completion
+is given by rational functions on a nonempty Zariski open set.
+\end{theorem}
+
+The two possible ranks for the cube are also in \cite[Example~3.1]{cp:bbs}.
+Thus among connected planar graphs in this range only the cube
+has three as a typical rank. The general planar classification
+\cite[Problem~1.3]{cp:bbs} remains open.
+
+Write entry $ij$ as $f_i(z_j)$ for a linear
+form $f_i$ and a vector $z_j$ in dimension two. First suppose
+the graph can be emptied by removing vertices of degree at most
+two. Put them back in reverse order. At each step keep every
+two forms and every two vectors independent, and each nonzero.
+Two already placed neighbours determine the new object by a
+nonsingular system. Its right hand sides are fresh indeterminates,
+so it avoids the finitely many forbidden lines. With fewer neighbours,
+supply the missing equations using independent linear functionals
+and auxiliary indeterminates. We can specialize the latter to
+rational constants, keeping every required minor nonzero as a
+rational function of the observations. Indeed each nonzero
+polynomial has at least one nonzero coefficient when expanded
+in the observation variables. Avoid the zeros of a finite product
+of such coefficients.
+
+A connected noncubic graph of maximum degree three can always be
+emptied this way. Any nonempty remainder of minimum degree three
+would already be a union of components. Henceforth assume $G$
+is cubic.
+
+\subsection*{Two edges across a cut}
+
+For a vertex subset the difference between the numbers of edges
+leaving from the two parts is divisible by three, by summing degrees.
+There is no bridge. If there is a two-edge cut, each side has one
+boundary row and one boundary column. The induced graphs on both
+sides can be emptied as above. Denote the two resulting boundary
+pairs by $(f,z)$ and $(g,w)$.
+
+Suppose the two required cross values are $s,t$. Choose $y,y'$
+with $f(y)=s$ and $g(y')=t$, avoiding the lines through $z,w$
+respectively. This is possible rationally since $s,t$ are
+nonzero. Take the invertible map $T$ sending $(w,y')$ to $(y,z)$.
+Apply $T$ to the vectors on the second side and compose its forms
+with $T^{-1}$. This preserves their observations and realizes the
+cross values $f(Tw)=s$ and $g(T^{-1}z)=t$.
+
+\subsection*{Merging two columns}
+
+We can now suppose every cut has at least three edges. Look for
+a row $u$ with neighbours $a,b,c$ such that $a,b$ have no other
+common row. Force
+\[
+                    z_b=(M_{ub}/M_{ua})z_a .
+\]
+Delete $u$ and merge $b$ with $a$, dividing the observations from
+$b$ by this ratio. No row receives two prescriptions in the same
+place. Over the field generated by the observations at $u$, all
+remaining observations are still independent.
+
+The merged column has degree four and $c$ has degree two.
+All other degrees are three. After removing the merged column
+the graph is connected. Indeed each component of $G-\{a,b\}$
+sends at least three edges to $\{a,b\}$. If there were two,
+each would send exactly three. In the component containing $u$,
+two of these edges leave from $u$. Removing $u$ from this
+component gives a nonempty set with just two edges leaving it,
+one to $u$ and one to $\{a,b\}$, a contradiction.
+Deleting the leaf $u$ of $G-\{a,b\}$ leaves it connected.
+
+Start peeling at $c$. Connectivity away from the merged column
+makes every other vertex there removable in turn. In the reverse
+construction the vectors at $a$ and $c$ are independent.
+Restore $b$, then solve for $f_u$ on $z_a,z_c$. Its value on
+$z_b$ is already correct.
+
+It remains to see when the required row does not exist.
+Then every pair on any row occurs on a second row.
+If two rows have the same triple, any further row meeting it must
+have that same triple, since a shared column has degree three.
+This gives $K_{3,3}$. Otherwise the pairs $ab,ac,bc$ lie on
+three distinct further rows, each with one new column.
+The new columns on the first two rows must coincide since the
+first new column occurs with $a$ again. The same argument at $b$
+shows that all three coincide. This is the cube.
+The two exceptional graphs have the asserted ranks by the first
+theorem and the determinant of order three.\hfill$\square$
+
+\section{The hexagonal prism}
+
+The matrix on the left is a planar counterexample with three
+observations in every row and column. On the right is a rational
+completion, written as a product. Rows and columns start at zero.
+\[
+\begin{pmatrix}
+a&\cdot&b&c&\cdot&\cdot\\
+d&e&\cdot&\cdot&f&\cdot\\
+\cdot&g&h&\cdot&\cdot&i\\
+j&\cdot&\cdot&k&l&\cdot\\
+\cdot&m&\cdot&\cdot&n&o\\
+\cdot&\cdot&p&q&\cdot&r
+\end{pmatrix}
+\qquad
+\begin{pmatrix}
+ a&(c-aX)/Y\\ d&A\\ ah/b&C/b\\ j&S\\ 1&0\\ ap/b&V/b
+\end{pmatrix}
+\begin{pmatrix}
+ 1&m&b/a&X&n&o\\ 0&1&0&Y&B/A&D/C
+\end{pmatrix}.
+\]
+Writing $u_i$ for rows and $v_j$ for columns, the hexagons in corresponding order are
+$(u_0,v_0,u_1,v_1,u_2,v_2)$ and $(v_3,u_3,v_4,u_4,v_5,u_5)$. Set
+\[
+\begin{array}{llll}
+ A=e-dm,&B=f-dn,&E=l-jn,&S=EA/B,\\
+ C=bg-ahm,&D=bi-aho,&F=br-apo,&V=FC/D .
+\end{array}
+\]
+Columns zero and two are proportional. Solve $jX+SY=k$, $apX+VY=bq$. All divisions are valid and $Y\ne0$ when
+\[
+           abABCD(jFCB-apEAD)(jbq-apk)\ne0 .
+\]
+Take $a,b,e,f,g,i,j,q,r$ equal to one and the others zero. The product is one.
+Multiplication verifies all eighteen observations. For general data
+the minor $ak-cj$ on indices zero and three excludes rank one.

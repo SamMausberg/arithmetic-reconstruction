@@ -1,0 +1,2 @@
+1000 full octic determinants matched the signed index factors.
+6000 modular resultant values matched integer Sylvester determinants.

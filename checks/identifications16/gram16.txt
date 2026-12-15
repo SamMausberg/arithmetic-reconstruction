@@ -1,0 +1,7 @@
+5490 prescribed Gram counts checked against all labels.
+9834 run partitions checked against compressed span enumeration.
+n=1: 3 tagged span counts and rank tests agree with direct enumeration.
+n=2: 6 tagged span counts and rank tests agree with direct enumeration.
+n=3: 24 tagged span counts and rank tests agree with direct enumeration.
+n=4: 192 tagged span counts and rank tests agree with direct enumeration.
+n=5: 18 tagged span counts and rank tests agree with direct enumeration.

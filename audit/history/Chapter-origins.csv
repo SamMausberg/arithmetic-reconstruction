@@ -1,0 +1,126 @@
+Chapter,Former paper,Former component,Sections or appendices,Pages in edition 1,Pages in edition 2
+1,T3,Distributive-triples.pdf,,5–8,4–7
+2,4,Storage-bounds-for-exact-quotient-queries.pdf,,69–74,70–75
+3,CF,The-dimension-of-a-coordinate-factorization.pdf,,9–23,8–22
+4,ED,The-order-of-an-obstruction-to-simultaneous-coordinates.pdf,,24–32,23–33
+5,SX,Storage-and-coordinate-cost-for-a-minimally-dependent-family.pdf,,33–37,34–38
+6,BC,Coordinate-factorizations-and-Boolean-circuits.pdf,,38–43,39–44
+7,H,Subspace-optimization-by-sums-and-intersections.pdf,,361–369,365–373
+8,IA,Channel-diversity-for-vector-space-interference-alignment.pdf,,848–856,846–854
+9,X,Submodule-arrangements-and-complexes-up-to-homotopy.pdf,,383–392,387–396
+10,C,Minimum-distance-to-a-common-coordinate-system.pdf,,393–399,397–403
+11,5,Common-bases-for-tensor-powers-of-subspace-arrangements.pdf,,75–79,76–80
+12,6,Tensor-ranks.pdf,,80–87,81–88
+13,7,Tensor-products-and-the-cost-of-a-common-basis.pdf,,88–92,89–93
+14,C2,Matroid-union-and-a-tensor-rank-identity.pdf,,400–404,404–408
+15,LP,Powers-of-differences-and-the-sparsity-conjecture.pdf,,952–957,
+16,T,Discrepancy-of-greedy-matroid-base-packings.pdf,,370–382,374–386
+17,1,Comparison-of-finite-cost-structures.pdf,,44–47,45–48
+18,2,Simultaneous-optimization-of-binary-bases.pdf,,48–53,49–54
+19,F,Optimal-bases-for-arrangements-with-isomorphic-deletions.pdf,,490–507,493–510
+20,F15,Consistent-selections-of-optimal-bases-on-the-Boolean-cube.pdf,,508–515,511–518
+21,3,Minimum-proof-costs-with-private-lemmas.pdf,,54–68,55–69
+22,D,Relative-position-of-two-families-of-subspaces.pdf,,457–460,460–463
+23,Y,Rank-distance-to-permutation-matrices.pdf,,461–470,464–473
+24,O,Tournament-inversion-under-arc-reversals.pdf,,516–531,519–534
+25,PI,Which-spaces-of-interleavings-occur.pdf,,532–538,535–541
+26,M,build/complete.pdf,§§1–4,105–187,106–190
+27,M,build/complete.pdf,§§5–7,105–187,106–190
+28,M,build/complete.pdf,§§8–10,105–187,106–190
+29,M,build/complete.pdf,§§11–14,105–187,106–190
+30,M,build/complete.pdf,§§15–18,105–187,106–190
+31,8,Finite-determination-of-diagrams-of-finite-flat-group-schemes.pdf,,93–102,94–103
+32,S,Smith-weights-and-Fourier-duality.pdf,,188–196,191–199
+33,M,build/complete.pdf,app-a app-b,197–253,200–256
+34,M,build/complete.pdf,app-c app-d central8,"197–253, 254–257","200–256, 257–260"
+35,M,build/complete.pdf,app-e app-f,197–253,200–256
+36,M,build/complete.pdf,app-g app-h,197–253,200–256
+37,SC,Sums-of-self-adjoint-cubes-in-finite-rings.pdf,,258–261,261–264
+38,M,build/complete.pdf,§§19–24,262–275,265–279
+39,R,Reconstruction-of-finite-rings-from-orbits-on-triples.pdf,,276–284,280–288
+40,V,Quantified-vectors-in-uniform-definitions-on-finite-modules.pdf,,285–291,289–295
+41,M,build/complete.pdf,app-n app-o app-p app-q app-r app-s,292–320,296–324
+42,M,build/complete.pdf,§§37–38,321–331,325–335
+43,M,build/complete.pdf,defect9 circuits9,332–337,336–341
+44,W,Repeated-variables-in-arithmetic-circuits.pdf,,338–345,342–349
+45,G,Locally-isomorphic-finite-group-schemes-over-function-fields.pdf,,636–645,638–647
+46,M,build/complete.pdf,app-t,646–652,648–654
+47,M,build/complete.pdf,app-i app-j app-k app-l app-m,653–686,655–688
+48,M,build/complete.pdf,octic11,687–689,689–691
+49,MI,Large-minimum-indices-without-local-obstructions.pdf,,690–697,692–699
+50,M,build/complete.pdf,§§25–26,471–489,474–492
+51,M,build/complete.pdf,§§27–28,471–489,474–492
+52,M,build/complete.pdf,§§35–36,346–360,350–364
+53,N,Sharp-finiteness-bounds-for-Gaussian-factor-analysis.pdf,,405–431,409–435
+54,NU,The-diagonal-in-factor-analysis.pdf,,452–456,455–459
+55,NM,Monodromy-and-reality-of-diagonal-completions.pdf,,438–451,441–454
+56,NT,Arbitrarily-many-typical-ranks-in-matrix-completion.pdf,,432–437,436–440
+57,SF,Static-feedback-with-even-numbers-of-inputs-and-outputs.pdf,,970–974,
+58,GR,The-dimension-of-rigidity-of-a-random-graph.pdf,,871–885,869–882
+59,HC,Connectivity-and-the-rank-of-a-matrix-completion-problem.pdf,,927–935,
+60,GH,Vertex-deletion-and-unique-matrix-completion.pdf,,936–940,
+61,GT,The-last-deficient-slice-in-tensor-completion.pdf,,941–948,
+62,CP,The-three-core-and-typical-completion-rank.pdf,,949–951,
+63,TR,Tropical-rank-and-the-rigidity-of-every-lift.pdf,,857–863,855–861
+64,KP,Kapranov-rank-of-finite-projective-spaces.pdf,,864–870,862–868
+65,RB,The-largest-rigidity-at-minimum-border-rigidity.pdf,,706–714,708–716
+66,RE,The-degree-of-an-equation-for-matrix-rigidity.pdf,,715–724,717–726
+67,RG,Rigidity-of-group-circulants-and-repeated-matrix-blocks.pdf,,725–741,727–743
+68,RI,Matrix-rigidity-and-the-order-of-independence.pdf,,752–761,753–762
+69,ML,How-many-minors-certify-matrix-rigidity.pdf,,769–781,770–782
+70,MC,Choosing-the-coefficients-of-a-test-for-matrix-rigidity.pdf,,811–820,811–819
+71,AC,Equations-for-matrices-of-bounded-rank-in-arbitrary-coordinates.pdf,,821–831,820–830
+72,FM,A-fixed-pattern-of-changes.pdf,,832–834,831–833
+73,DP,Repeated-entries-in-a-determinant-testing-matrix-rigidity.pdf,,835–847,834–845
+74,RC,Rank-and-support-in-a-decomposition-of-a-character-table.pdf,,742–751,744–752
+75,CT,Multiplication-by-a-character-table.pdf,,886–892,883–889
+76,GP,When-puncturing-produces-a-Gabidulin-code.pdf,,975–977,
+77,FP,Frobenius-conjugates-of-a-rank-metric-code.pdf,,978–987,
+78,LF,Lifts-of-character-tables-and-sums-modulo-four.pdf,,893–897,890–894
+79,FB,The-second-bit-of-a-tensor-power.pdf,,898–899,895–896
+80,IC,Index-coding-at-logarithmic-broadcast-rate.pdf,,900–902,897–899
+81,CR,The-equation-of-a-rank-two-completion-problem.pdf,,782–788,783–789
+82,OW,Finding-a-completion-of-rank-two.pdf,,789–791,790–792
+83,RD,Recognizing-a-root-and-computing-the-equation.pdf,,792–795,793–795
+84,TC,How-much-of-a-polynomial-can-be-read-on-the-Boolean-cube.pdf,,796–799,796–799
+85,SQ,The-cost-of-deriving-a-square-root.pdf,,800–805,800–805
+86,TP,Radical-proofs-for-toric-ideals.pdf,,806–810,806–810
+87,CM,Cut-enumerators-and-Boolean-restrictions.pdf,,996–1002,
+88,WM,Weighted-model-counts-without-division.pdf,,988–995,
+89,M,build/complete.pdf,§§29–34,539–561,542–564
+90,E,Negation-bounds-for-clique-and-three-dimensional-matching.pdf,,631–635,633–637
+91,U,Rank-and-size-of-certificates-for-affine-intersection.pdf,,562–564,565–567
+92,L,Deterministic-lifting-with-dependent-table-entries.pdf,,565–570,568–572
+93,SP,Sparse-probabilistic-polynomials-for-symmetric-functions.pdf,,762–768,763–769
+94,B,Biased-parities-of-local-Boolean-maps.pdf,,602–613,604–615
+95,J,The-weight-of-satisfied-tests-under-limited-independence.pdf,,614–616,616–618
+96,A,Robust-sunflowers-under-limited-independence.pdf,,617–630,619–632
+97,RW,Recognizing-a-regular-language-on-a-random-word.pdf,,903–914,900–911
+98,RU,Reused-gates-and-changes-to-a-table.pdf,,915–926,912–923
+99,M,build/complete.pdf,§§39–44,571–592,573–594
+100,Mo,Low-rank-moment-matrices-on-the-Boolean-cube.pdf,,593–599,595–601
+101,Q,Quadratic-inequalities-and-rank-in-the-sum-of-squares-hierarchy.pdf,,600–601,602–603
+102,PM,A-symmetric-shift-in-the-exact-Rosenthal-bound.pdf,,964–969,
+103,RA,When-does-small-degree-force-a-simplicial-cocycle.pdf,,958–960,
+104,KW,Random-rotations-in-even-dimension.pdf,,961–963,
+105,Finite witnesses,Finite-witnesses.pdf,,,
+106,Finite witnesses,Finite-witnesses.pdf,,,
+107,Finite witnesses,Finite-witnesses.pdf,,,
+108,Finite witnesses,Finite-witnesses.pdf,,,
+109,Finite witnesses,Finite-witnesses.pdf,,,
+110,Finite witnesses,Finite-witnesses.pdf,,,
+111,Finite witnesses,Finite-witnesses.pdf,,,
+112,Finite witnesses,Finite-witnesses.pdf,,,
+113,Finite witnesses,Finite-witnesses.pdf,,,
+114,Finite witnesses,Finite-witnesses.pdf,,,
+115,Finite witnesses,Finite-witnesses.pdf,,,
+116,Finite witnesses,Finite-witnesses.pdf,,,
+117,Finite witnesses,Finite-witnesses.pdf,,,
+118,Finite witnesses,Finite-witnesses.pdf,,,
+119,Finite witnesses,Finite-witnesses.pdf,,,
+120,Finite witnesses,Finite-witnesses.pdf,,,
+121,Finite witnesses,Finite-witnesses.pdf,,,
+122,Finite witnesses,Finite-witnesses.pdf,,,
+123,Finite witnesses,Finite-witnesses.pdf,,,
+124,Finite witnesses,Finite-witnesses.pdf,,,
+125,Finite witnesses,Finite-witnesses.pdf,,,

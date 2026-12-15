@@ -1,0 +1,425 @@
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calS}{\mathcal S}
+
+\noindent Choose a plane $L$ uniformly in $\F_2^4$. Choose a uniformly random linear map $U$ with
+\[
+                         \operatorname{im} U\subseteq L\subseteq\ker U .
+\]
+Every square-zero matrix arises this way, since one can extend its image to a plane in its kernel. Conversely, every such $U$ is square-zero. For any $4$ by $4$ matrix $T$,
+\begin{equation}\label{eq:opening}
+              \mathbb E\,(-1)^{\tr(TU)}
+                  = \Pr(TL\subseteq L).
+\end{equation}
+Indeed, with $L$ fixed, the only free block of $U$ maps a complement into $L$. It pairs with the block of $T$ mapping $L$ to the complement. A nonzero linear form on the free block takes each value equally often.
+
+There are $35$ planes. If $T$ acts as multiplication by a generator of $\F_4^\times$ on $\F_4^2$, the invariant planes are the five $\F_4$-lines. The mean is $1/7$. If $T$ has irreducible characteristic polynomial of degree four, the mean is zero.
+
+The same calculation in dimension $b^2$, with a flag in steps of $b$ in place of the plane, gives a distribution supported on exactly the matrices with $U^b=0$. Deciding whether the mean is positive, given $T$, is $\mathrm{NP}$-complete. Both the distribution and the test arise from one problem about elementary divisors.
+
+\section{Which weights occur for a fixed special kernel?}\label{loc:defects14-1}
+
+Fix a finite commutative $p$-group scheme $G$ over a perfect
+field $k$ of characteristic $p$, and a subgroup $K$ of order $p^n$.
+We consider generic isomorphisms of finite flat groups with source
+reducing to $G$ and special kernel $K$, allowing the valuation ring
+and the lifts to vary. By Theorems~\ref{weights} and~\ref{flaglift13}
+the possible Smith polynomials are
+\[
+                 |G/K|\prod_{i=1}^n F_{d_i}(T),
+                 \qquad (d_1,\ldots,d_n)\in\calS(K),
+\]
+where $\calS(K)$ consists of the weight lists of positive Hopf
+filtrations $P$ on $A=\OO(K)$. Here $F_d(T)=\sum_{j=0}^{p-1}T^{jd}$.
+The filtration increases from $P_{-1}=0$, $P_0=k$ to $A$,
+is stable under the antipode and satisfies
+\[
+ P_iP_j\subseteq P_{i+j},\qquad
+ \Delta P_d\subseteq\sum_{i+j=d}P_i\otimes P_j.
+\]
+After removing $|G/K|$ we obtain the Hilbert series of $\gr_P A$.
+In particular the positive list depends on $K$ alone.
+All lists can use the constant lift of $G$ over $k[[\pi]]$.
+For $G=K$ the target order is simply $\sum_d\pi^d k[[\pi]]P_d$.
+A basis adapted to $P$ reads off its elementary divisors.
+Assume $K^D$ connected, since otherwise there are no lists.
+
+\subsection{The chain criterion over an algebraically closed field}
+
+Let $C=\OO(K^D)$ and let $h_i$ be the base-$p$ logarithm of the dimension of the span of the $p^i$th powers in $C$. Define a partition $\lambda$ of $n$ by its column lengths
+\begin{equation}\label{eq:shape}
+                  \lambda'_{i+1}=h_i-h_{i+1}\qquad(i\ge0).
+\end{equation}
+A $p$-chain is a sequence of positive integers in which each term after the first is at least $p$ times its predecessor.
+
+\begin{theorem}\label{th:chains}
+If $k$ is algebraically closed, a list belongs to $\calS(K)$ precisely when its entries can be divided into $p$-chains of lengths $\lambda_1,\lambda_2,\ldots$. The same holds over any perfect field if $K$ is connected.
+\end{theorem}
+
+For example, take $p=2$ and $\lambda=(3,1)$. The least list starting at one is $(1,1,2,4)$. The list $(1,3,3,5)$ dominates it term by term, yet has no chain of length three. The list $(1,3,3,6)$ does. Corollary~\ref{flagmin13} already gives necessity, even over
+an imperfect field. Here we prove sufficiency without assuming
+a tensor decomposition into the one-chain factors of
+Corollary~\ref{monogenic13}.
+
+The test can be carried out without searching through partitions of the entries. Sort $d_1\le\cdots\le d_n$. Start at the first unused entry and repeatedly take the first unused entry at least $p$ times the current one. Restart when necessary. Let $\gamma(d)$ be the resulting partition of chain lengths. Write $\rho\unlhd\eta$ when every initial sum of the parts of $\rho$ is at most the corresponding sum for $\eta$, padding by zeros.
+
+\begin{corollary}\label{cor:greedy}
+Under the hypotheses of Theorem~\ref{th:chains},
+\[
+                    d\in\calS(K)\quad\Longleftrightarrow\quad
+                         \lambda(K)\unlhd\gamma(d).
+\]
+For two such kernels of the same order in the same characteristic,
+\[
+                 \calS(K)\subseteq\calS(L)
+                      \quad\Longleftrightarrow\quad
+                       \lambda(L)\unlhd\lambda(K).
+\]
+\end{corollary}
+\begin{proof}
+Join $i<j$ if $d_j<pd_i$. The last neighbour to the right, including the vertex itself, is nondecreasing. This is the indifference graph of a Dyck path. A chain is an independent set. The greedy colouring and support theorems of Matherne, Morales and Selover \cite[Theorem 4.1 and Proposition 4.6]{mms14} say precisely that the possible colour-class partitions are those dominated by $\gamma(d)$. This proves the first assertion and one implication of the second. For the converse take $\lambda'_{i+1}$ copies of $p^i$ for every $i$. Greedy selection gives $\gamma(d)=\lambda(K)$.
+\end{proof}
+
+For ordinary nilpotent matrices the corresponding orbit
+criterion is already Theorem~1.10 of Bardestani, Mallahi-Karai, Ram
+and Salmasian \cite{bmr19}. They compare the Jordan partition with
+the Greene--Kleitman shape and compute the nilpotent full-flag count
+in Theorem~1.13. Here one must first pass from a special kernel to
+a filtered module with semilinear operators.
+
+The set of possible lists recovers all the $h_i$. It does not recover the group. In order $p$, $\alpha_p$ and the constant group $\Z/p$ already have the same lists.
+
+\section{From Witt covectors back to a filtration}
+
+Put $W=W(k)$ and write $\sigma$ for Witt Frobenius. We use Fontaine's exact anti-equivalence for finite commutative $p$-groups over a perfect field \cite[III.1.2--1.5]{font14}. The target consists of finite-length $W$-modules with $\sigma$- and $\sigma^{-1}$-semilinear operators $F$ and $V$ respectively, satisfying $FV=VF=p$. The module $M$ of $K$ has $W$-length $n$. Its elements are Witt covectors $x=(\ldots,x_{-1},x_0)$ in $A$ satisfying $\Delta x=x\otimes1+1\otimes x$ under Witt addition. On covectors $F$ raises all entries to their $p$th powers and $V$ deletes the last entry \cite[II.2.1--2.2]{font14}.
+
+The shift agrees on each coordinate with pullback by Verschiebung, the Cartier dual of relative Frobenius on $K^D$ \cite[I.7.5 and III.3.1]{font14}. As $K^D$ is connected, $V$ is nilpotent and all these covectors have finite support. On covectors supported in positions $-s,\ldots,0$, a scalar $a\in W$ acts by Witt multiplication by $\sigma^{-s}(a)$ truncated to length $s+1$, as in \S\ref{sec:horn}. Exactness gives
+\begin{equation}\label{eq:length}
+                     \length_W V^i M=h_i .
+\end{equation}
+Indeed the image of the $i$th relative Frobenius on $K^D$ has coordinate algebra the span of the $p^i$th powers, and Cartier duality preserves the order of the image. Scalar twists preserve length. This calculation also gives the converse for arbitrary finite commutative $p$-groups over $k$. If $V$ is nilpotent, a power of Frobenius kills $K^D$, so $K^D$ is connected.
+
+For connected graded bicommutative Hopf algebras Schoeller describes the $p$-typical factors by modules with $F$ and $V$ \cite[\S\S2 and 5.3]{schoeller14}. One doubles our degrees to use her even grading. Here we need filtrations on a fixed ungraded group. We shall invert the construction of Proposition~\ref{filteredwitt}
+and use the inverse to compare filtrations.
+
+\begin{theorem}\label{th:inverse}
+There is an order isomorphism, for stepwise inclusion, between positive Hopf filtrations of $A$ and increasing exhaustive filtrations by $W$-submodules of $M$ satisfying
+\begin{equation}\label{eq:admissible}
+              N_0=0,\qquad F N_d\subseteq N_{pd},\qquad
+                              V N_d\subseteq N_{\lfloor d/p\rfloor}.
+\end{equation}
+The multiplicity of weight $d$ is $\length_W(N_d/N_{d-1})$. The maps are
+\begin{align*}
+          N_d(P)&=\{x:x_{-i}\in P_{\lfloor d/p^i\rfloor}\text{ for every }i\ge0\},\\
+          P_d(N)&=\operatorname{span}_k\{
+           (x^1)_0\cdots(x^r)_0:x^j\in N_{d_j},\ \textstyle\sum_j d_j\le d\}.
+\end{align*}
+The second line includes the empty product. Allowing arbitrary Hopf filtrations with $1\in P_0$ amounts precisely to dropping $N_0=0$, counting the length of $N_0$ as the number of zero weights.
+\end{theorem}
+
+\begin{proof}
+For a finite group with connected dual the last coordinates generate its algebra. Indeed all earlier coordinates occur by applying $V$. They generate a Hopf subalgebra by Witt addition and negation. Every covector factors through the corresponding quotient, which is thus an isomorphism by the anti-equivalence. Conversely a Dieudonn\'e submodule whose last coordinates generate the algebra is the whole module, since it corresponds to a quotient containing these functions.
+
+For $N(P)$ the bounds for $F,V$ follow from their coordinate formulas. For $P(N)$, coordinate $-i$ of $x\in N_d$ is $(V^i x)_0$, of cost at most $d/p^i$. Thus Witt addition and negation, homogeneous with coordinate weights $p^{-i}$, give the required coproduct and antipode bounds. Generation gives exhaustion. Both assignments preserve order and
+\[
+                  P(N)\subseteq P\quad\Longleftrightarrow\quad N\subseteq N(P)
+\]
+by the same shift.
+
+Under this inclusion consider the map of initial forms
+\begin{equation}\label{eq:initial}
+   \bigoplus_{d\ge0}N_d/N_{d-1}
+   \longrightarrow \gr_{N(P)} M\simeq D(\gr_P A),\qquad N_{-1}=0 .
+\end{equation}
+Here $D$ takes the module of the represented group. Proposition~\ref{filteredwitt} gives the isomorphism, including the multiplicities. The graded group still has connected dual since the geometric characters are unchanged. The image is stable under $F$ and $V$. Taking coordinate $-i$ in degree $d/p^i$, zero for nonintegral degree, commutes with Frobenius into degree $pd$ and shift into degree $d/p$, the latter zero if $p\nmid d$.
+
+For $N=N(P)$ the image is everything. Its homogeneous last coordinates generate the graded algebra by the first paragraph, since all coordinates of sums are polynomials in those of the summands. Lifting generators degree by degree gives $P(N)=P$. For $P=P(N)$ the same generators already span the algebra multiplicatively by definition. Thus the map is onto and, by equal length, injective. No covector can enter $N(P)$ earlier than it enters $N$. This proves both inversions, including at degree zero.
+\end{proof}
+
+Consequently the Hopf filtrations form a modular lattice. On modules pointwise sums and intersections preserve \eqref{eq:admissible}. If $a_d(P)$ counts weights at most $d$, then for every $d\ge0$
+\[
+        a_d(P\vee Q)+a_d(P\wedge Q)=a_d(P)+a_d(Q)
+\]
+by the length formula. Thus even the two multisets of weights agree after pooling. Here one takes the greatest common Hopf filtration below $P,Q$. Simply intersecting steps on functions can fail. On $\alpha_p^2$ give $x,y$ weights $1,2$ and then $2,1$. Both third steps contain $xy$, yet the mixed coproduct terms have degree four for the intersections.
+
+For a general finite commutative group the multiplicative factor of Proposition~\ref{filteredwitt} lies in degree zero, since geometrically its characters do. The same proof applies with that factor's algebra adjoined in degree zero throughout. It contributes $h$ extra zero weights in the notation there. In the simultaneous construction of Theorem~\ref{unify13} one can therefore prescribe admissible module filtrations with $N_0=0$ independently on the successive factors $B_S$ for $S\ne I$. The weight list at a lower ideal is the union of their lists with the specified dilations and padding. Indeed the independent sums of degrees multiply the Hilbert series, so digit cancellation reads off exactly this union.
+
+\subsection{One basis for several filtrations}
+
+\begin{theorem}\label{th:common15}
+For $K$ with connected dual, finitely many Hopf filtrations $P^i$ admit one adapted basis if and only if all the steps of their module filtrations $N^i$ generate a distributive sublattice under sum and intersection. In that case the joint entering degrees on functions are the digit sums of the joint module degrees, with multiplicities. This holds over every perfect field, without requiring $pM=0$.
+\end{theorem}
+
+\begin{proof}
+Use the convolution $*$ and the pairing of
+Theorem~\ref{merge15}. On any two flags the convolution adds
+entering degrees, counted with length on the join-irreducibles
+of the lattice they generate.
+
+We claim $P(N*N')=P(N)*P(N')$. Intersections and sums in the
+convolution respect \eqref{eq:admissible}, using
+$\lfloor a/p\rfloor+\lfloor b/p\rfloor\le\lfloor(a+b)/p\rfloor$.
+For inclusion from left to right, write a covector in step $d$
+as a sum of terms in $N_a\cap N'_b$ with $a+b=d$.
+Their coordinates $-j$ have individual costs at most $a/p^j,b/p^j$.
+Witt homogeneity puts the last coordinate of the sum in the right
+side at cost at most $d$. Products respect these costs.
+The two total degrees coincide, since they add under $*$ and
+passage to functions multiplies their sum by $p^n(p-1)/2$.
+Inclusion is therefore equality.
+
+For a list of flags $X$ let $E(X)$ be the nonnegative
+difference in Theorem~\ref{merge15}, using the same order
+of multiplication for $N$ and $P$. Then
+\begin{equation}\label{transfer15}
+                E(P)=p^n\frac{p^2-1}{12}\,E(N).
+\end{equation}
+Indeed on taking a uniform basis index the digit sum has mean
+$(p-1)/2$ times the total module degree and variance $(p^2-1)/12$
+times the sum of squared module degrees. Polarize the second moment
+using $*$ for each pair. The terms from the squared means cancel
+by additivity of total degree.
+
+By Theorem~\ref{merge15} either defect vanishes precisely for
+distributivity, equivalent on functions to a common basis.
+Finally multiply the indices of each filtration by a positive integer,
+keeping steps constant between successive indices. Both assignments
+commute with this dilation by Theorem~\ref{th:inverse}.
+Taking coefficients separating the finitely many joint degrees and
+digit sums, a single application of the digit formula recovers their
+joint multiplicities.
+\end{proof}
+
+Only $1+\dim_k M/pM$ entire flags need be tested at a time.
+By Theorem~\ref{layers15}, a minimal obstruction among their steps
+has size at most one plus the dimension of the largest semisimple
+subquotient of $M$. That dimension is $\dim_k M/pM$, by the cyclic
+decomposition and the socle bound on any quotient. The bound is attained for $\alpha_p^n$,
+$n\ge2$, with the axes and diagonal as first steps and the full
+space as second step.
+
+A factor of multiplicative type just repeats the list by its order. It tensors the filtrations with its function algebra in degree zero. Tensoring preserves and reflects distributivity of step spaces, which for vector spaces is equivalent to a common basis by Theorem~\ref{merge15}.
+
+\section{Rectangles of weights}
+
+The two inequalities in \eqref{eq:admissible} act in perpendicular directions on a rectangle. We first give the data needed to draw one.
+
+When $k=\F_{p^a}$ decompose $M$ into primary summands for $F^a$, using irreducible polynomials $f\in\F_p[X]$. Explicitly, take the primary decomposition of the underlying finite abelian $p$-group under the endomorphism $F^a$. To obtain it, factor an annihilating polynomial modulo $p$ and lift its factors to monic polynomials over $\Z_p$. Sufficiently high powers of the lifted factors have product annihilating $M$, and are pairwise comaximal modulo the exponent of $M$. The Chinese remainder projections commute with $F,V$ and the $W$-action. In a summand $M_f$ write $s=\deg f$.
+
+For $k$ algebraically closed, or for $K$ connected over a perfect field, use one summand, the whole of $M$, and $s=1$. When both conventions apply the criteria agree. In either convention write $D$ for the current summand and put
+\[
+         E_i= V^iD/V^{i+1}D,\qquad r_i=\dim_k E_i .
+\]
+These are vector spaces since $p=VF$, and $V:E_i\to E_{i+1}$ is surjective and semilinear. In particular $r_i$ decreases weakly to zero. This also justifies \eqref{eq:shape} by \eqref{eq:length}.
+
+\begin{lemma}\label{lem:simple}
+Every simple factor for the semilinear operator $F$ on $E_i$ has dimension $s$.
+\end{lemma}
+\begin{proof}
+If $K$ is connected, $F$ acts nilpotently since the coordinates lie in the nilpotent augmentation ideal. The same argument with a power of $F^a$ applies when $f=X$. A simple factor then has dimension one.
+
+Over an algebraically closed field an invertible Frobenius-semilinear map has a basis of fixed vectors. To see this, choose an independent list $v,Fv,\ldots,F^{u-1}v$ ending just before the first dependence. Write $F^uv=\sum_{i=0}^{u-1}a_iF^iv$ with $a_0\ne0$. For a fixed vector with last coefficient $z$ the coefficients satisfy $c_0=a_0z^p$, $c_i=c_{i-1}^p+a_i z^p$ and $c_{u-1}=z$. The resulting equation has degree $p^u$ with nonzero derivative and has a nonzero root. Pass to the quotient by this fixed line. Fixed vectors there lift by solving $x^p-x=c$. Induction gives the claim. On a simple factor $F$ is either zero or invertible.
+
+Over $\F_{p^a}$ take a simple factor with $f\ne X$ and extend it to $\bar k$. Its $F$-fixed vectors form an $\F_p$-space of dimension the original $k$-dimension. The coefficient Frobenius $\tau:z\mapsto z^{p^a}$ preserves that space. A proper nonzero $\tau$-invariant $\F_p$-subspace would span a proper nonzero $F$-stable subspace defined over $k$, since its reduced row echelon matrix is fixed under $\tau$. In the original $k$-basis, the extended operator $F^a$ is the original matrix followed by $\tau$. Thus the original matrix acts as $\tau^{-1}$ on the fixed vectors. Since a power of $f$ kills that matrix, the fixed vectors form a simple $\F_p[X]$-module of dimension $\deg f$.
+\end{proof}
+
+\begin{theorem}\label{th:rectangles}
+Suppose $k$ is finite or algebraically closed, or $K$ is connected. For each summand $D$ and each $\ell\ge1$ draw
+\[
+                         (r_{\ell-1}-r_\ell)/s
+\]
+rectangles of height $\ell$ and width $s$. A list belongs to $\calS(K)$ if and only if it fills all rectangles, once per entry, subject to the following two rules. From bottom to top each column is a $p$-chain. From left to right each row is nondecreasing and the next entry is at most $p$ times the previous one.
+\end{theorem}
+
+For width one this proves Theorem~\ref{th:chains}. For height one the factor $p$ bounds the ratio in the opposite direction. For instance if $k=\F_2$ and $F$ has characteristic polynomial $X^2+X+1$ on $k^2$ with $V=0$, the list $(1,3)$ fails. It works after passage to $\bar k$.
+
+For a rectangle with two rows, take $M=(\Z/4)^2$ over $\F_2$, with
+\[
+           F=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},
+                   \qquad V=2F^{-1}.
+\]
+Modulo $2$ the polynomial $X^2+X+1$ is irreducible. The two layers of $V$ each have dimension two, so the required rectangle is a square. Both lists $(1,1,3,6)$ and $(1,1,3,8)$ work geometrically. Over $\F_2$ the two ones must fill the bottom row and only the first list works, since $6\le2\cdot3<8$.
+
+\subsection{Horizontal and vertical inequalities for the weights}
+
+Admissible filtrations induce admissible filtrations on submodules and quotients, and the lists concatenate by additivity of length. On direct summands they also combine by direct sum. Work in one summand, filtering $E_i$ by intersection with $V^iD$ and projection.
+
+Sort each layer's list into consecutive rows of $s$ entries. A gap $y>px$ forces the subspace through $x$ to be $F$-stable, hence of dimension divisible by $s$ by Lemma~\ref{lem:simple}. This gives the horizontal rule. Now align the lists of $E_i,E_{i+1}$ at their largest ends. The $j$th largest value $d$ in $E_i$ lies above a partner at most $\lfloor d/p\rfloor$ if matched. Indeed $V$ surjects on the quotients above these cutoffs, the first of dimension below $j$. Thus whole rows match vertically in order, making precisely the required rectangles.
+
+\subsection{Ordering the weights within the rectangles}
+
+For a cell let $h$ count its height from the bottom, starting at one, and $i=\ell-h$ its depth from the top. Number the rectangles in any order, writing $a$ for this number. Work in one summand.
+
+\begin{lemma}\label{lem:sort}
+The entries can be rearranged, keeping both rules, so that in the same column position the weight at $(h',i',a')$ is no larger than at $(h,i,a)$ whenever
+\[
+                    h'\le h,\qquad i'\ge i ,
+\]
+with $a'\le a$ required only if both comparisons are ties.
+\end{lemma}
+\begin{proof}
+Minimize lexicographically in order of increasing $(h,-i,a,\text{column})$. Within one rectangle the vertical rule suffices. Otherwise slide the rectangles to align the specified rows. On every shared row give the first rectangle the componentwise minimum and the second the maximum. Both rules persist within the overlap since min and max commute with scaling by $p$. At the top only the first rectangle can continue, and its last shared row only decreased. At the bottom only the second can continue, and its first shared row only increased. The same row comparison holds throughout the overlap, so any change improves the earlier cell, impossible.
+\end{proof}
+
+\subsection{Realizing the rectangles}
+
+The difficulty is that the action of $F$ on the group need not split into independent blocks. A choice of actual iterates confines all the undetermined terms to the last column.
+
+In $E_0=D/VD$ let $B_\ell$ be the image of $\ker V^\ell$. It is exactly the kernel of $V^\ell:E_0\to E_\ell$. Indeed if $V^\ell x=V^{\ell+1}y$, replace $x$ by $x-Vy$. The $B_\ell$ are $F$-stable. Choose an $F$-composition series of each $B_\ell/B_{\ell-1}$, assigning its successive factors to the rectangles of height $\ell$ in their numbered order. The dimension of this quotient is $r_{\ell-1}-r_\ell$.
+
+For rectangle $a$ of height $\ell$ lift a nonzero vector of its factor to an element $x_a\in\ker V^\ell$, using the corresponding step of the series. The first $s$ iterates starting with that vector give a basis of the factor by simplicity. Use the actual elements
+\begin{equation}\label{eq:cells}
+                     V^iF^t x_a ,
+                  \qquad 0\le i<\ell,\quad 0\le t<s ,
+\end{equation}
+in depth $i$ and column $t$ counted from zero. At fixed $i$ their images are a basis of $E_i$ by the description of $B_i$. Consequently every element of $D$ has a unique expansion in these cells with Teichm\"uller coefficients, obtained by successively subtracting representatives modulo $VD,V^2D,\ldots$.
+
+The expansion of an element of $\ker V^\ell$ uses only cells of height at most $\ell$. Otherwise consider the least depth $j$ of a term violating the bound. After $V^\ell$ the offending terms there remain independent in $E_{j+\ell}$, while all deeper terms vanish in that quotient and shallower terms vanish outright.
+
+Give each cell the weight from Lemma~\ref{lem:sort}, and let $N_d$ be the $W$-span of the cells of weight at most $d$. The vertical rule gives the bound for $V$. In the first $s-1$ columns the horizontal rule gives the bound for $F$. For the last column expand $F^s x_a$. All terms have height at most $\ell$. Among those of height $\ell$ and depth zero, only the same or earlier rectangles occur, by the chosen composition series. Apply $V^i$. A surviving term has height at most $\ell-i$ and depth at least $i$. The lemma and the ordering inside a row bound its weight by that of the last cell of the original row. Thus \eqref{eq:admissible} holds.
+
+To check the lengths, add the cells one at a time in increasing order of weight, taking greater depth first in a tie. For a cell $z$ of weight $d$, the expansion just used writes $Fz$ using cells of weight at most $pd$ and at least its depth. Hence $pz=VFz$ lies in the span of earlier cells. Every step adds at most one to length. There are exactly $\length_W D$ cells and they generate, so every step adds one. This proves sufficiency and Theorem~\ref{th:rectangles}.
+
+In width one the construction even gives $FN_d\subseteq N_d$. The action of $F$ from degree $d$ to $pd$ in \eqref{eq:initial} vanishes. The last coordinates generate the graded algebra, so its augmentation ideal consists of elements with zero $p$th power. For $G=K$ the target order from \S\ref{loc:defects14-1} reduces to $\gr_P A$, via the classes of $\pi^d P_d$ in degree $d$. Hence in width one the target can always have special fibre killed by Frobenius.
+
+\subsection{Dependence on the extension class}\label{sec:order}
+
+Suppose $V=0$ over an arbitrary perfect field. Cut the ordered list just at gaps $d_{i+1}>pd_i$. Existence is equivalent to having an $F$-composition series whose successive factor dimensions, in order, can be grouped into the block sizes. Indeed the cuts force invariant subspaces, which can be refined to such a series. Conversely on each simple factor take successive iterates of a nonzero vector until they span. The resulting basis moves at most one step forward under $F$ modulo earlier factors. The ratio bound permits every such move. At a repeated weight take the entire step.
+
+The \emph{order} of the factors can be essential. Let $k$ be the perfect closure of $\F_2(t)$ and take $V=0$ on $k^3$. For $c=0,t$ put
+\[
+             F_c(x,y,z)=(y^2+cz^2,x^2+y^2,z^2).
+\]
+Both operators are invertible, with the same action on the plane $z=0$ and on the quotient. The plane has no invariant line. Such a line would have $y\ne0$ and $r=x/y$ would satisfy $r^3+r+1=0$, which has no root in $k$. Indeed the cubic is separable and irreducible over $\F_2$, and $\F_2$ is algebraically closed in $\F_2(t)$.
+
+A stable line outside the plane is generated by a fixed vector $(x,y,1)$. For $c=0$ take $(0,0,1)$. For $c=t$ the equations imply
+\[
+                         y^4+y^2+y=t^2.
+\]
+This separable equation could have a root in the purely inseparable extension $k$ only if it had one in $\F_2(t)$. There the pole order at infinity of the left side, if positive, is divisible by four. Hence only $F_0$ permits the list $(1,3,3)$, while both permit $(1,1,3)$. Even with $V=0$, replacing a module by its semisimplification can change the answer.
+
+\section{Two counts of flags}
+
+Work over $k=\F_q$, where $q=p^a$. Write $\sigma(x)=x^p$ and apply it entrywise. For a sorted positive list $d$ of length $n$, a flag of type $d$ on $k^n$ is an increasing family $(L_u)_{u\ge0}$ of subspaces with $\dim L_u=\#\{i:d_i\le u\}$. It is determined by its distinct steps. For $n$ by $n$ matrices $T,U$ over $k$ put
+\begin{align*}
+ A_d(T)&=\#\{L\text{ of type }d:T\sigma L_u\subseteq L_{pu}\text{ for all }u\},\\
+ B_d(U)&=\#\{L\text{ of type }d:U\sigma^{-1} L_u\subseteq L_{\lfloor u/p\rfloor}
+                      \text{ for all }u\}.
+\end{align*}
+These count the Hopf filtrations of weight list $d$ on the groups with respective operators $(T\sigma,0)$ and $(0,U\sigma^{-1})$, without dividing by automorphisms. Indeed Theorem~\ref{th:inverse} applies when $V$ is nilpotent. Otherwise the dual group is disconnected and there are no positive Hopf filtrations by \S\ref{loc:defects14-1}. Also $B_d(U)=0$ in that case, since any flag counted by $B_d$ makes $V$ strictly lower positive indices.
+
+\begin{theorem}\label{th:dual}
+Write $e_i=pd_i-1$ and $m=\#\{(i,j):d_j<pd_i\}$. For every nontrivial additive character $\psi$ of $k$,
+\begin{equation}\label{eq:fourier}
+           \sum_{T\in M_n(k)} \psi\bigl(\tr(T\,\sigma(U))\bigr)A_e(T)
+                           = q^m B_d(U).
+\end{equation}
+The sum is a nonnegative integer. It is positive precisely when $U\sigma^{-1}$ is nilpotent and the partition given by the ranks of its powers as in \eqref{eq:shape} is dominated by $\gamma(d)$.
+\end{theorem}
+\begin{proof}
+A flag of type $d$ also gives a flag of type $e$ by relabelling its steps. Fix one such flag with adapted basis matrix $g$. Put
+\[
+             T'=g^{-1}T\sigma(g),\qquad U'=g^{-1}U\sigma^{-1}(g).
+\]
+Then $\tr(T'\sigma(U'))=\tr(T\sigma(U))$. The entry $T'_{ji}$ is free precisely when
+\[
+                   pd_j-1\le p(pd_i-1)
+                          \quad\Longleftrightarrow\quad d_j<pd_i .
+\]
+All other entries are zero. Summing over the $m$ free entries gives $q^m$ if $U'_{ij}$ vanishes at every such position, zero otherwise. This is exactly the condition that $U'_{ij}$ may be nonzero only for $pd_i\le d_j$. Sum over flags. Finally $F=0$ on the second module, so every rectangle has width one. Theorem~\ref{th:rectangles} and Corollary~\ref{cor:greedy} give the positivity test.
+\end{proof}
+
+The pairing is nondegenerate since $\sigma$ is bijective and matrix units test individual entries. Summing \eqref{eq:fourier} against the inverse character gives
+\[
+         \sum_{U\in M_n(k)}\psi\bigl(-\tr(T\,\sigma(U))\bigr) B_d(U)
+                     = q^{n^2-m} A_e(T).
+\]
+The shift in $e$ handles equality. For $p=2$ and $d=(1,2)$, $A_d$ is constant, so its transform vanishes off zero. Yet $B_d$ is positive on a nonzero nilpotent Jordan block.
+
+\subsection{Hessenberg flags}
+
+Over $\F_p$ the twist disappears. With strictly increasing $d$, the flags counted by $A_e(T)$ are exactly the rational points of the Hessenberg variety
+\[
+                    T L_{d_i}\subseteq L_{d_{h(i)}},
+                    \qquad h(i)=\max\{j:d_j<pd_i\}.
+\]
+Here we have written the steps with their original labels. Every nondecreasing function $h:[n]\to[n]$ with $h(i)\ge i$ occurs. Start with $d_1=1$ and work over the positive rationals. To insert $d_j$, let $u$ be the last index $i<j$ with $h(i)<j$, or zero if there is none. Put $d_0=0$. Choose
+\[
+              \max(d_{j-1},pd_u)<d_j<pd_{u+1},
+\]
+omitting the upper bound if $u=j-1$. When that bound is present it exceeds $d_{j-1}$ by the previous choices or by $p>1$. Clear denominators at the end.
+
+For full flags, Abreu, Nigro and Ram give the usual point count by a Hall scalar product \cite[Theorem 1.1]{anr14}. On the other side of \eqref{eq:fourier} the allowed matrices in flag coordinates form the strictly upper triangular ideal complementary to the edges of the indifference graph. For nilpotent $U$, Gagnon relates this flag count to an induced character at $1+U$ \cite[Proposition 4.1]{gag14}. Precup and Sommers relate the corresponding orthogonal spaces by a sheaf Fourier transform \cite[(1.5) and (5.5)]{ps14}. Formula~\eqref{eq:fourier} uses only character orthogonality. Theorem~\ref{th:inverse} interprets both counts arithmetically, including repeated weights and semilinear operators.
+
+\Needspace{8\baselineskip}
+\section{Complexity of a Fourier coefficient}
+
+Cut $d$ at gaps $d_{i+1}>pd_i$, giving block sizes $b_1,\ldots,b_r$.
+\begin{proposition}\label{prop:bins}
+Over $\F_{p^a}$, $A_d(T)>0$ exactly when the irreducible degrees over $\F_p$ of the characteristic polynomial of $(T\sigma)^a$, with multiplicities, fit into boxes of sizes $b_1,\ldots,b_r$.
+\end{proposition}
+\begin{proof}
+The polynomial lies in $\F_p[X]$ since Frobenius cyclically permutes the matrix factors. On each simple semilinear factor it equals the primary label $f$, by degree and Lemma~\ref{lem:simple}. Apply \S\ref{sec:order}, interleaving primary series freely.
+\end{proof}
+
+\begin{theorem}\label{th:np}
+Let $b\ge1$ and $n=b^2$. Choose a flag $(L_i)_{i=0}^b$ in $\F_2^n$ uniformly with $\dim L_i=ib$. Given the flag, choose $U$ uniformly subject to $UL_i\subseteq L_{i-1}$ for $1\le i\le b$.
+
+The support consists exactly of the matrices with $U^b=0$. For any binary matrix $T$ the bias $\mathbb E(-1)^{\tr(TU)}$ equals the proportion of flags preserved by $T$. Given $T$, deciding whether this bias is positive is $\mathrm{NP}$-complete, even for invertible semisimple $T$.
+\end{theorem}
+\begin{proof}
+Take $b$ copies each of $1,3,\ldots,3^{b-1}$. Then $B_d$ counts the prescribed flags and $\gamma(d)=(b^b)$. Dominance by this rectangle simply bounds the largest part by $b$. Thus Theorem~\ref{th:dual} gives the support. Directly, distribute the Jordan chains successively around $b$ cyclic positions. Each position receives $b$ vectors. Each chain visits distinct positions, so assign its vectors to these positions in increasing order, killed vector first. Initial spans give the flag.
+
+A uniform ordered basis and independent fair bits in the strictly upper blocks sample $U$ in expected polynomial time. By \eqref{eq:fourier}, averaging the character on those blocks tests invariance under $T$. An adapted basis certifies positivity.
+
+For hardness use unary $3$-PARTITION \cite[\S4.2, Theorem 4.4]{gj14}. The $3m$ sizes sum to $mb$, each strictly between $b/4$ and $b/2$. Multiply sizes and bound by $2m$, keeping the notation, so $b\ge m$ and sizes exceed one. Add $b-m$ items of size $b$. Use one companion block per item, for a binary irreducible of its degree, constructed in deterministic polynomial time by Shoup \cite[Theorem 3.2]{shoup14}. Repeats are allowed. This gives an invertible semisimple $b^2$ by $b^2$ matrix, polynomial in the input. By Proposition~\ref{prop:bins} a flag exists precisely for a packing. Each extra item fills a box, and every other box needs exactly three items.
+\end{proof}
+
+\subsection{Counting with distinct eigenvalues}
+
+\begin{theorem}\label{S:th:count}
+Let $N_b$ count the flags in Theorem~\ref{th:np}. Computing
+\[
+                       N_b\,\mathbb E(-1)^{\tr(TU)}
+\]
+is $\#\mathrm P$-complete under polynomial-time metric reductions. Both this hardness and the decision hardness hold for invertible $T$ with squarefree characteristic polynomial.
+\end{theorem}
+
+\begin{proof}
+The count is in $\#\mathrm P$ by guessing the unique reduced echelon matrix for each subspace of a flag and checking the required inclusions. We give a reduction using one oracle call and one exact division.
+
+We need to count partitions of \emph{distinct} unary integers into unordered triples. Start with $\#3$-SAT. This is $\#\mathrm P$-complete since a polynomial-time witness checker can be written as a Boolean circuit. Clauses of length at most three enforce its gate equations and acceptance with a unique extension of each accepting witness. To require exactly three distinct variables per clause, use three fresh variables and exclude all seven nonzero assignments by one clause each. Delete tautologies, simplify repeated literals and pad short clauses with forced zeros. Any unused input can be retained by equating it to a fresh copy.
+
+The first three steps of the proof of \cite[Theorem 3.3]{dhl14} give a parsimonious reduction from $3$-SAT to numerical three-dimensional matching. The three sets have $m$ elements each, all $3m$ integers distinct, positive and polynomially bounded. We detail the conversion to triples because the residue argument alone does not impose the strict size bounds.
+
+For matching target $t$, use the three types of sizes $8x+1,8y+2,8z-3$ in step four of that proof, with target $H=8t$. We may assume all inputs are below $t$ and the total is $mt$. Otherwise send the instance to the degree-four irreducible example in the introduction, whose answer is zero. A triple summing to $H$ must use each type once by reduction modulo eight. To enforce the strict size interval, add $2H$ to every new size and use target $7H$. Every size now lies strictly between $2H$ and $3H$. This extra shift preserves the bijection and makes the bounds automatic.
+
+Apply the padding of Theorem~\ref{th:np}, using scale factor $16m$. Only the $b-m$ extra items have repeated degree. Give them \emph{different} irreducible polynomials of degree $b$. Here is a deterministic construction. Use \cite[Theorem 3.2]{shoup14} to write $\F_{2^b}=\F_2[\alpha]$, put $v=\lceil\log_2(4b)\rceil$ and enumerate the span $W$ of the first $2v$ powers of $\alpha$, starting at $1$. We have $2v\le b$ since $b\ge48$. For each proper subfield $E$, put $J=W\cap E$. The sum $J+\alpha J$ is direct since $\alpha\notin E$, and has dimension at most $2v+1$. Thus $\dim J\le v$. There are at most $b$ proper subfields, so at least
+\[
+                      2^{2v}-b2^v\ge b^2
+\]
+enumerated elements have full degree. Each polynomial accounts for at most $b$ of them. Computing minimal polynomials by the first linear dependence of powers takes polynomial time, as does enumerating $2^{2v}=O(b^2)$ candidates.
+
+Over the algebraic closure the $b^2$ distinct eigenlines give $(b^2)!/(b!)^b$ invariant flags. Descent requires whole Frobenius cycles to enter together, by the Chinese remainder projections onto the simple factors. Their lengths are the item sizes. Thus each partition contributes exactly $b!$ rational flags, by ordering triples and distinguished extra items together. One exact division recovers the count, preserving positivity.
+\end{proof}
+
+For cycle type $\alpha$ this is the ordered set partition count $P(\alpha,(b^b))$, the square Young permutation character evaluated at $\alpha$ by Ikenmeyer, Pak and Panova \cite[Lemma 4.1]{ipp14}. Here it is realized by squarefree binary matrices.
+
+\begin{corollary}
+Deciding membership in $\calS(K)$ is $\mathrm{NP}$-complete over $\F_2$ even when $K$ is \'etale and killed by $2$, given by the matrix $T$ on its Dieudonn\'e module. The list can be fixed for each square dimension. Alternatively the kernel can be fixed in a uniform family and only the list varied.
+\end{corollary}
+\begin{proof}
+Take $(F,V)=(T,0)$ with $T$ invertible. The coordinate algebra is generated by last coordinates of covectors and Frobenius is onto on these, so the group is \'etale. The list above enforces exactly the invariant partial flag. For general input lists a basis certifies the required inclusions.
+
+For the other assertion keep the scaled bound $b$ and make a universal stock of $3b$ items of each integral size strictly between $b/4$ and $b/2$. Use one fixed direct sum of companion matrices as above. Take $m$ boxes of capacity $b$ and a separate box for each unused item of the stock, of capacity its size. No two items fit together in any of the latter boxes, so these remove exactly the unused multiset. Encode the capacities as successive multiplicities of powers of three. The index $b$ is recoverable from the list length. Use only even $b\ge6$, as given by the scaling. On replacing $b$ by $b+2$ each old size plus one is allowed, so the total dimension increases strictly. All data have polynomial size.
+\end{proof}
+
+Over the algebraic closure every list in this reduction works, since $V=0$.
+
+\needspace{12\baselineskip}
+The least positive bias is $1/N_b$. Take multiplication by $X$ in $\F_2[X]/(f^b)$ with $f$ irreducible of degree $b$. The invariant subspaces are the ideals, one in each allowed dimension. The lower block unitriangular group meets the stabilizer of the standard flag trivially, so its orbit gives
+\[
+                            1/N_b\le 2^{-b^2\binom{b}{2}}.
+\]
+This rules out a uniform inverse-polynomial gap for the experiment. It gives no separation of $\mathrm P$ from $\mathrm{NP}$.

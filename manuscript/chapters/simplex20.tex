@@ -1,0 +1,401 @@
+\newcommand{\im}{\operatorname{im}}
+
+\noindent
+Four values of a linear functional in dimension three may require
+four cells to store and five coordinates to represent consistently.
+The four values satisfy one relation. A reader can use its own cell
+without regard to this relation. A linear rule for expressing queries
+in terms of the cells must respect it. We shall see how much this
+single relation can cost.
+
+Let $L_i=kp_i\subseteq U_i\subseteq V$ for $1\le i\le m$, with
+$p_i\ne0$ and $n=\dim V$ over a field $k$. Use the coordinate
+cost $c$ of \eqref{CF:blocks}. Write $c_N$ for the
+cost after tensoring every space with $k^N$, with the same labels.
+
+For finite $k$, store $N$ inputs in $V^*$ in cells holding one field
+element each. Reader $i$ must recover all $N$ values on $p_i$ exactly.
+Its entire transcript of addresses and replies must be determined by
+the restrictions of the inputs to $U_i$. We allow arbitrary encodings
+and deterministic adaptive readers. Denote the least storage by $b_N$
+and write $b=b_1$. We take $N\ge1$ and supply no free observations.
+All storage examples below have $\bigcap_i U_i=0$.
+We have
+\[
+                 b_N\le\min\{mN,c_N\}.
+\]
+Indeed one can store all the answers. Alternatively, for each term
+of a coordinate decomposition, store the value of the joint functional
+on its vector $v$. Reader $i$ needs only terms whose forms do not
+vanish on $L_i\otimes k^N$. Their vectors belong to $U_i\otimes k^N$.
+
+\section{Four answers in dimension three}
+
+The corrected note \cite[pp.~4--5]{corrected} gives the storage argument
+over the eleven-element field and the reduction modulo primes below. Reduce the matrix $f$ of
+\S\ref{sixedges20} over $k=\F_{11}$ and write $F$ for its
+reduction. Take $V=k^4/k\mathbf 1$, $p_i=[e_i]$ and
+$U_i=\{[v]:(Fv)_i=0\}$. The minor $-7$ survives and the six
+coefficients $0,1,2,3,5,4$ remain distinct. By \eqref{opp} we can
+translate all six by a common scalar and have no other freedom.
+We can therefore kill exactly one coefficient, giving $c=5$.
+
+For a fixed input $x$, let $S_i(x)$ be the set of addresses read by
+reader $i$. Then
+\begin{equation}\label{address}
+ S_i(x)\subseteq S_j(x)\quad\Longrightarrow\quad L_i\subseteq U_j .
+\end{equation}
+Indeed, change $x$ by a functional annihilating $U_j$. Reader $j$ has
+the same transcript, so every reply on the original path of reader $i$
+is unchanged. Induction on its probes gives the same answer. Thus every
+functional annihilating $U_j$ annihilates $L_i$.
+
+All off-diagonal entries of $F$ are nonzero. The four sets of addresses
+are therefore incomparable. Three addresses admit at most three
+incomparable subsets. If one is a singleton, the others avoid its
+element, and otherwise only the three pairs can occur in an antichain
+of size greater than one. Hence
+\[
+                        n=3,\qquad b=4,\qquad c=5.
+\]
+
+For any $n\ge2$, over all sufficiently large prime fields there are
+$2n-2$ line--hyperplane pairs with $b\le 2n-2$ and $c=(n-1)^2+1$.
+To see this, use the rational construction of \S\ref{interpolate20}, with
+distinct integer nodes $t_i$. Its allowed product directions are
+\[
+       \prod_{i\in J}(x-t_i)\prod_{i\notin J}(y-t_i),
+              \qquad |J|=n-1 .
+\]
+They span a space of dimension $(n-1)^2+1$. Choose an invertible rational
+tensor requiring that many directions and clear denominators.
+Outside finitely many primes the nodes stay distinct, the tensor stays
+invertible and every subset of directions has the same rank, both with
+and without the tensor adjoined. For each positive rank it suffices to
+preserve one nonzero minor. The larger minors vanish integrally.
+The polynomial root bound still makes the list exhaustive. The
+evaluation lines span by interpolation, and the upper hyperplanes meet
+in zero. Storing the requested values gives the stated storage bound.
+
+\section{Maximum finite coordinate cost with one relation}
+
+Suppose now that $m=n+1$ and the $p_i$ span $V$, with every proper
+subfamily independent. Rescale the vectors so that $\sum_i p_i=0$.
+This is their only relation up to scalars.
+
+\begin{theorem}\label{maximum}
+If $c$ is finite, then
+\[
+ c\le h(m):=
+ \begin{cases}
+ 2d^2-2d+1 & m=2d,\\
+ 2d^2-d+1  & m=2d+1.
+ \end{cases}
+\]
+For each $m\ge2$, equality is attained over every infinite field
+and every sufficiently large finite field. For $m=2d\ge8$ over such
+finite fields, one may also require $b_N=mN$ for every $N$.
+\end{theorem}
+
+\subsection{Writing the relation as a sum of edge boundaries}
+
+Orient the edges on the $m$ labels. The boundary of $v\in U_i\cap U_j$
+on $ij$ has entries $v,-v$ at $i,j$ and zero elsewhere. Write
+\[
+ \partial:\bigoplus_{i<j}(U_i\cap U_j)\longrightarrow
+ K,\qquad
+ K=\ker\left(\bigoplus_i U_i\longrightarrow V\right)
+\]
+for the sum of the boundaries. Each edge boundary is the tuple of
+values on the $p_i$ of an allowed map of rank at most one, since
+prescribed values extend linearly exactly when they sum to zero.
+Conversely, a rank-one term gives a tuple $(a_i v)_i$ with
+$\sum a_i=0$ and $v\in U_i$ whenever $a_i\ne0$. Fix one index in
+its support and join it to every other index in the support to write
+the tuple as a sum of edge boundaries. Thus
+\begin{equation}\label{SX:finite}
+             c<\infty\quad\Longleftrightarrow\quad
+                     (p_i)_i\in\im\partial .
+\end{equation}
+If every triple intersection is zero, each nonzero term already has
+support two. In that case $c$ is the least number of edges carrying
+nonzero vectors in a preimage of $(p_i)_i$.
+
+Put $u_i=\dim U_i$, $u=u_1=\max_i u_i$ after relabelling, and
+$R=\rk\partial$. A basis of the image consisting of edge boundaries
+gives $c\le R\le\sum u_i-n$. Alternatively take all the edges at
+vertex~1 first. Their images are independent subspaces, as one sees
+at the other vertices. Their total dimension $s$ satisfies
+\[
+          s=\sum_{j>1}\dim(U_1\cap U_j)
+                  \ge\sum_{j>1}(u+u_j-n).
+\]
+Every vector in their sum costs at most $m-1$ terms, one per edge.
+Completing a basis costs at most $R-s$ more. Consequently
+\[
+ c\le \min\{mu-n,\ m(m-1)-(m-2)u-n\}.
+\]
+The two bounds agree at $u=m/2$. Maximizing the minimum over
+integer $u$ gives $h(m)$.
+
+\subsection{Pairing the labels in the even case}
+
+The case $m=2$ is immediate. Let $m=2d$, $d\ge2$, and partition the
+labels into a pair $\{x,y\}$ and $d-1$ further pairs $G_1,\ldots,G_{d-1}$.
+In $V=k^d\oplus k^{d-1}$ take $U_i$ to be the graph of
+$T_i:k^d\to k^{d-1}$ given by
+\[
+ (T_i z)_a=t_{ia}z_a+\epsilon_{ia}z_0,\qquad
+ \epsilon_{ia}=\mathbf 1_{\{i\in G_a\}},\qquad 1\le a<d .
+\]
+The parameters $t_{ia}$ are generic, in particular distinct down
+each column. We justify the field sizes at the end of the construction.
+Each pair meets in a line whose vector with $z_0=1$ has
+\begin{equation}\label{SX:line}
+        z_a=\frac{\epsilon_{ja}-\epsilon_{ia}}{t_{ia}-t_{ja}}.
+\end{equation}
+Among any three labels, some column of indicators contains two equal
+entries and one different entry. Equality of the outputs for that
+column first forces $z_a=0$ and then $z_0=0$. Thus no three graphs
+have a common nonzero vector.
+
+We claim $\im\partial=K$. By duality it suffices to extend any linear
+forms on the graphs agreeing on their pair intersections to one form
+on $V$. Write the forms as $g_i(z)$ in the first coordinates. Since
+$U_x+U_y=V$, subtract a global form agreeing with $g_x,g_y$ there.
+Now $g_x=g_y=0$. Write $g_{ia}$ for the coefficient of $z_a$ in $g_i$.
+For $i\in G_a$ the lines to $x,y$ give $g_{i0}=g_{ia}=0$. For
+$i\in G_a$, $j\in G_b$, $a\ne b$, equation \eqref{SX:line} gives
+\[
+           \frac{g_{ib}}{t_{ib}-t_{jb}}
+                  =-\frac{g_{ja}}{t_{ia}-t_{ja}} .
+\]
+If one of the four unknown coefficients is nonzero, all four are.
+Then the two-by-two matrix
+\[
+       \left(\frac{t_{ib}-t_{jb}}{t_{ia}-t_{ja}}\right)_
+          {i\in G_a,\,j\in G_b}
+\]
+has rank one. This is excluded by a nonzero polynomial condition.
+Indeed, varying $t_{ib}$ for just one row varies the ratio of its
+entries by a nonconstant fractional linear function, while the other
+row stays fixed. Thus all the forms vanish after subtraction, proving
+the claim. In particular $R=md-n=h(m)$.
+
+It remains to obtain a spanning tuple in $K$ that requires $R$ edges.
+Use the tree consisting of $xy$, one edge from $x$ to one member of
+each pair $G_a$, and one from $y$ to its partner. By \eqref{SX:line}
+the incident lines at $x$ give a basis of $U_x$, and likewise at $y$.
+Together they give a basis of $V$, counting the common line once.
+Choose one nonzero vector on each tree edge. The components of their
+boundary span $V$, since summing the components on one side of a cut
+recovers the vector on the cut edge up to sign. Thus a generic tuple
+in $K$ spans $V$. It also avoids all the finitely many spans of fewer
+than $R$ edge lines in $K$. Its entries give the required $p_i$.
+
+\subsection{Extending the construction to an odd number of labels}
+
+For $m=3$ enlarge one of three distinct lines in a plane to the whole
+plane and keep the other two fixed. Their basis gives $c=2$.
+For $m=2d+1$, $d\ge3$, start with the preceding construction on
+$2d$ labels. Choose one nonzero vector on each intersection line.
+The resulting edge boundaries have $d-1$ independent relations, since
+$\binom{2d}{2}-h(2d)=d-1$. For each $a$, the six edges on
+$\{x,y\}\cup G_a$ give one relation. In fact \eqref{SX:line} restricts
+on these edges to the construction for $d=2$, in the three coordinates
+$z_0,z_a,(T_i z)_a$. Its boundary rank is five. Every coefficient of
+this relation is nonzero, since at each vertex any two incident lines
+are independent. The $d-1$ relations are independent because their edge
+sets share only $xy$. They account for the full kernel.
+
+Choose an edge $pq$ joining two distinct pairs $G_a,G_b$. No relation
+uses this edge. There is a linear functional on the image taking value
+one on its boundary and zero on all other chosen boundaries. Extend
+the functional to $\bigoplus U_i$ and denote its components by $f_i$.
+Replace $U_i$ by the graph of $f_i$ over $U_i$ in $V\oplus k$.
+All the old intersection lines lift except that on $pq$, since
+$f_i-f_j$ vanishes on a line exactly when the functional kills its
+boundary. The two spaces at $p,q$ are now complementary.
+The remaining boundary rank is $h(2d)-1$, since the lifted boundaries
+are images under the direct sum of the graph embeddings. The tree used
+above avoids $pq$, so its lifted vectors span a hyperplane $H$.
+
+For $d=2$ start from the four-label construction and prescribe nonzero values on two opposite edges and zero on
+the rest, choosing the values to annihilate the sole relation. This
+removes both edges and leaves four independent boundary directions,
+again of rank $h(2d)-1$. Use either removed pair as $p,q$.
+A spanning path of the remaining cycle gives three independent vectors
+before lifting. Its first two lines span the plane at their common
+vertex, and the last lies outside by the zero triple intersection.
+The lifted vectors again span a hyperplane $H$.
+
+In both cases adjoin a generic $(d+1)$-plane $U_0$ in the new
+$2d$-dimensional space. It avoids all the old intersection lines
+and meets each old space in a line. The new lines span $U_0$.
+For the last assertion, select $d+1$ old vertices including $p,q$,
+and take one generic vector from each of their spaces. Modulo any
+one selected space, the other $d$ vectors form a basis. Indeed the
+available images all have dimension at least $d-1$ and together span
+the quotient by complementarity at $p,q$. If one image is the full
+quotient, use it last. Otherwise take two distinct hyperplanes, choose
+first a vector in one outside the other, and reserve the other for
+last. The intervening choices can maintain independence by dimension.
+Thus the required determinant is nonzero for each selected space,
+and the choices can be made simultaneously. The span of the chosen
+vectors witnesses the asserted spanning condition on the new lines.
+
+Projection to vertex zero now gives boundary rank at least
+$h(2d)-1+(d+1)=h(2d+1)$. The dimension of $K$ gives equality.
+Since the spaces at $p,q$ are complementary, one contains a vector
+outside $H$. Its intersection line with $U_0$ is generically outside $H$. Adjoin this edge as a leaf of the
+old tree. As before, the tree gives a basis, and a generic boundary
+tuple spans the ambient space and requires the full rank in edges.
+
+All generic choices here impose finitely many polynomial nonvanishings.
+For subspaces one may use spanning matrices, expressing intersections
+of the indicated dimensions by elimination on a nonzero minor.
+To avoid a proper span it suffices to avoid one hyperplane containing
+it. The arguments work in each characteristic, with degrees bounded
+in terms of $m$ alone after clearing denominators. A product of
+nonzero polynomials is nonzero, and it cannot vanish everywhere
+on a field larger than its degree, by induction on the number of
+variables. This proves the assertions about field size.
+
+\section{Storage with adaptive readers}
+
+Here the requested $L_i\subseteq U_i$ may have any dimension.
+For each reader choose a random subset $J_i$ of the others,
+independently of the input, and put
+$W_i=\sum_{j\in J_i}(U_i\cap U_j)$.
+
+\begin{lemma}\label{skipping}
+For every $N$ the expected number of distinct cells visited by
+$i$ and by no reader in $J_i$ on uniform inputs is at least
+$N\,\mathbb E\dim\big(L_i/(L_i\cap W_i)\big)$. Thus for weights $w_i\ge0$ satisfying
+\begin{equation}\label{SX:cover}
+       \sum_{i\in S}w_i\Pr\{J_i\cap S=\varnothing\}\le1
+                  \qquad(\varnothing\ne S\subseteq\{1,\ldots,m\})
+\end{equation}
+the weighted sum of these bounds is a lower bound for $b_N$.
+For lines this gives $b_N=mN$ if unit weights satisfy
+\eqref{SX:cover} and $p_i\notin W_i$ almost surely for each $i$.
+\end{lemma}
+\begin{proof}
+Fix $J_i$ and give reader $i$ the values on $W_i$.
+The conditional entropy of its answer, in field symbols, is
+$N\dim\big(L_i/(L_i\cap W_i)\big)$. Simulate its tree, reusing
+earlier replies. At each address check whether some $j\in J_i$
+could visit it for an upper observation agreeing on $U_i\cap U_j$.
+If so use that reader's reply for free. Indeed the two upper
+observations extend to a common input and prescribe both transcripts.
+All these checks use only the given information. Conditional on
+it, the remaining replies form a prefix code, since the simulator
+knows when to stop. Their expected number therefore bounds the
+entropy from above.
+
+At a cell with visitors $S$, reader $i\in S$ counts the cell only
+when $J_i$ misses $S$. Sum \eqref{SX:cover} over cells and average.
+\end{proof}
+
+To finish Theorem~\ref{maximum}, in the even construction with
+$d\ge4$ choose at $i$ a uniformly random pair $G_a$ not containing
+$i$. Let $J_i$ contain every other reader except this pair.
+By \eqref{SX:line} every retained intersection lies in $z_a=0$.
+We can require $p_i$ to have nonzero $z_a$ for each such $a$, since an
+edge to $G_a$ witnesses nonvanishing. For $|S|=2$ each summand in
+\eqref{SX:cover} is at most $1/(d-2)$. For $|S|=3$ at most one reader
+can miss both others, since they must form a pair. For larger $S$
+no reader misses all the others. This proves the storage assertion.
+
+\section{A quadratic cost over every fixed finite field}
+
+\begin{theorem}\label{fixed}
+Fix $k=\F_q$, $d\ge4$ and $m=2d+1+e$ with $e=0$ or $1$.
+In deterministic polynomial time one can construct $m$ minimally
+dependent lines and upper spaces in dimension $n=m-1$ such that,
+simultaneously for $N\ge1$,
+\[
+ b_N=Nm,\qquad c_N=N\big(d(d+1)+e-\mathbf1_{q=2}\big).
+\]
+For odd $m$ the ratio is exactly
+$c_N/b_N=m/4-(1+4\mathbf1_{q=2})/(4m)$.
+\end{theorem}
+\begin{proof}
+Join two labels if their upper spaces meet in a line. All
+other pairs and every triple will have zero intersection.
+Take $p_i$ to be the signed sums of edge vectors with fixed
+orientations. Suppose the $p_i$ span and each nonzero edge
+vector can be isolated by a linear form at one endpoint, killing
+all other incident lines. Then $c_N$ is $N$ times the number
+of nonzero edges. Indeed each allowed term uses exactly two
+vertices, since the forms on $p_i\otimes k^N$ sum to zero.
+At the isolating endpoint the edge terms must give a nonzero
+multiple of $I_N$, costing at least $N$ terms. The boundary
+expression attains this. Also $b_N=mN$ if each vertex has
+two isolatable nonzero edges. In Lemma~\ref{skipping} retain
+all other readers except one such neighbour chosen by a fair coin.
+The isolating form kills $W_i$ and is nonzero on $p_i$.
+Unit weights satisfy \eqref{SX:cover}. For two visitors each misses
+the other with probability at most $1/2$, and for three or more
+visitors no one misses all the others.
+
+First let $e=0$. In $K=\F_{q^d}$ take two $k$-bases
+$(a_i),(b_j)$ and add $b_{d+1}=b_1+b_2$. In $K^2$ use
+$d$ row spaces and $d+1$ column spaces
+\[
+ R_a=\{(ax,a^q x):x\in K\},\qquad
+ C_b=\{(xb,x^q b):x\in K\}.
+\]
+Distinct spaces on each side are disjoint since the parameters
+are nonproportional. The intersection across sides is the
+$k$-line on $v_{ij}=(a_i b_j,a_i^q b_j)$, since $x^q=x$
+exactly on $k$. At each column the vectors form a basis.
+At each row every edge with $3\le j\le d$ is isolatable.
+
+Orient from rows to columns. The signed sums of all $v_{ij}$
+span $H=C_{\sum b_j}+R_{\sum a_i}$, a hyperplane.
+Indeed both subscripts are nonzero. Besides the total sum the
+only relation is that column $d+1$ equals columns one and two
+added together. Some $v_{i1}$ or $v_{i2}$ lies outside $H$,
+since $C_{b_1}+C_{b_2}=K^2$. Change its coefficient from one
+to another scalar, nonzero if possible. Modulo $H$ this breaks
+the extra relation. More precisely every relation on the new
+sums has equal coefficients at those two endpoints, hence is
+an old relation and therefore constant. All the conditions above
+now hold.
+
+For $e=1$ subdivide any nonzero edge, writing its vector $v$
+as the two successive vectors $v,v+z$ with $z$ a new axis.
+Give the new vertex their span. In the old column basis
+replace $v$ by $v+z$, keeping all other spaces unchanged.
+Projection along $z$ shows the old edge disappears, all other
+old incidences persist and the new vertex meets just the two
+endpoints. The new signed sum is $z$ and the old sums still
+span modulo $z$. Both new edges are isolated at the new vertex.
+This proves the formula. Constructing $K$ takes polynomial
+time by Shoup \cite[p.~437]{shoup14}. The rest is linear algebra.
+\end{proof}
+
+One can also prescribe $c_N=NmD/2$ for every even $D\ge2$
+with $(2m-3)q^{2D-1-n}+1/q<1$, including the greatest even
+integer at most $n/2-\log_2 m$ for large $n$. On the cyclic graph
+of distances $1,\ldots,D/2$ use incident spans as upper spaces.
+It suffices that every union of two stars is independent and
+the signed sums span. Indeed two stars then meet just in their
+common edge line, if any, and every incident edge is isolatable.
+The same proof gives $b_N=Nm$ and charges $N$ per edge.
+
+Choose vectors off a spanning tree first. The tree incidence
+columns form a basis of the sum-zero hyperplane by leaf elimination.
+Write each remaining incidence column as a combination of these.
+In the signed sums this adds a known vector to each tree vector.
+Thus the signed sums span exactly when the translated tree vectors
+are independent. At each choice forbid previous spans in at most
+$2m-3$ two-star unions containing the edge, of dimension at most
+$2D-1$. On the tree also forbid one affine hyperplane to ensure
+translated independence. The displayed condition bounds the sum
+of forbidden fractions below one. Choose coordinates minimizing
+the conditional expected number of hits, computed by elimination.
+At least one choice does not increase this expectation. The final
+number of hits is an integer less than one, hence zero. This gives
+deterministic polynomial time for fixed $q$.

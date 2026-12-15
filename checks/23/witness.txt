@@ -1,0 +1,5 @@
+Ternary gates: every valid choice of shifts gives the required sum and product
+Four-product choice: two simple branches in each of four characteristics
+Toeplitz length 1 bad choices 0 of 8
+Toeplitz length 2 bad choices 8 of 128
+Toeplitz length 3 bad choices 94 of 2048

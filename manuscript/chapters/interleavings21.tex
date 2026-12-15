@@ -1,0 +1,644 @@
+\newcommand\QQ{\mathbb Q}
+\newcommand\RR{\mathbb R}
+\newcommand\IL{\mathcal I}
+\newcommand\Gm{\mathbb G_m}
+
+\noindent
+Consider the equation $x^2=2$. It has two real solutions, none
+over $\QQ$, and one over $\F_2$. The last solution has two lifts
+to $\F_2[t]/(t^2)$, but no lift to $\Z/4\Z$.
+We can specify two persistence modules by small integral matrices so
+that these are exactly the possibilities for comparing them at
+distance one. Even the failure to lift is the same.
+
+A bifiltration here assigns submodules of $R^n$ to the coordinatewise
+ordered plane, with inclusions as structure maps. We take $R$ to
+be a nonzero commutative ring with identity. The submodules are
+eventually all of $R^n$ in the northeast. A map of shift $h\ge0$
+from $M$ to $N$ is therefore a single matrix $A$ satisfying
+\[
+              A M_p\ \subseteq\ N_{p+(h,h)}\qquad(p\in\RR^2).
+\]
+Indeed any two grades have a common upper grade at which both
+modules are full. An $h$-interleaving is a map each way whose two
+composites are the structure maps of shift $2h$. In these coordinates
+this says $AB=BA=I$. Write $\IL_h(R)$ for all such pairs. Increasing
+$h$ retains the same matrices.
+
+\begin{theorem}\label{thm:filtration}
+Let $X_1\subseteq\cdots\subseteq X_l$ be closed subschemes of affine
+space over $\Z$ and $1=h_1<\cdots<h_l< h_{l+1}=3$ rational numbers.
+There are two integral bifiltrations, with scalar endomorphisms over
+every $R$, for which
+\[
+               \IL_h(R)\ \simeq\ X_i(R)\times R^\times,
+                       \qquad h_i\le h<h_{i+1}.
+\]
+Under these bijections increasing the shift induces the given
+inclusions times the identity. Changes of basis of the two modules
+act transitively on the second factor and fix the first. There
+are no interleavings below one, and at three every invertible
+matrix works.
+\end{theorem}
+
+Here $X_i(R)$ consists of the solutions in $R$ of the equations
+defining $X_i$. The extra unit records the freedom to multiply $A$
+by a unit and $B$ by its inverse. The bijections commute with
+ring homomorphisms, so they also record which solutions lift under
+reduction, as in the example $x^2=2$.
+
+This covers any finite chain of affine schemes of finite type over
+$\Z$ joined by closed immersions. Embed the last member in affine space. Equivalently one can start with a list of polynomial equations
+and erase specified equations at successive shifts. Use the equations
+for $X_i$ and all later members at stage $i$. The constructions have
+polynomial size in the circuits and the list of shifts.
+
+\begin{theorem}\label{thm:staircase}
+The same conclusions hold with $M,N$ direct sums of $n$ staircases
+each, replacing scalar endomorphisms by all diagonal matrices and
+$R^\times$ by $(R^\times)^{2n-1}$. Distinct summands on the same
+side admit no nonzero maps of shift zero between them.
+\end{theorem}
+
+Acharya, Li, Meyer and Noory \cite[\S\S2,4,6]{almn} study how the
+variety of interleavings changes for finite intervals on the line.
+The theorems concern two parameters. Bjerkevik, Botnan and Kerber
+\cite[Theorem~13]{bbk} use two families of staircases to encode
+prescribed zeros in a matrix and its inverse. We use that step in
+Theorem~\ref{thm:staircase}. To retain the whole solution space we
+have to account for every entry left free in both matrices.
+
+\section{Encoding a map of bifiltrations up to a unit}\label{sec:scalar}
+
+A useful feature of two parameters is that we can put independent
+requirements on a map at different points of an antichain. Take
+centres $(8j,-8j)$ and write height $t$ for translation by $(t,t)$
+at one centre. Use odd indices for the tests. At every intervening even
+index start both full modules at height zero. Thus a grade seeing
+two tests is already full, and every value is a direct summand.
+A submodule placed at a given height is present
+throughout its northeast quadrant. Take sums where quadrants overlap.
+All heights used lie between zero and three. At the listed generators
+and shifts at most three no other centre contributes. Checking the
+generators suffices by monotonicity.
+
+For a column $v$ and a row $u$, each with a unit entry, we can
+impose a single condition $uAv=0$ for $1\le h<b$ and release it
+at $b$, where $1<b\le3$. At one centre prescribe
+\begin{equation}\label{eq:flags}
+\begin{array}{c|cccc}
+  &0&1&2&b\\ \midrule
+ M&Rv&&R^n&\\
+ N&&\ker u&&R^n
+\end{array}
+\end{equation}
+where columns indicate heights, even if $b<2$. The reverse map is
+unrestricted for $h\ge1$. Exchange the modules to impose a condition
+on $B$. All the vectors and forms below have entries $0,\pm1$,
+with one or two nonzero entries. The construction commutes with
+base change.
+
+At a further centre start the full modules at heights zero and one
+respectively, excluding interleavings below one. To force scalar
+endomorphisms give \emph{both} modules the same line at height zero
+and the whole space at one. Do this at distinct centres for the
+coordinate lines and $R(e_i+e_{i+1})$. An endomorphism preserves
+these lines, hence is diagonal with all diagonal entries equal.
+There is no condition on a map across the two modules at shift one.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1.56cm,y=.65cm]
+\foreach \j/\t in {0/0,1/1,2/2,2.7/b,3.5/3} {
+\draw[gray!52] (\j,0)--(\j,2.92);
+\node[below] at (\j,0) {$\t$};}
+\node[left] at (-.12,2.5) {$M$};
+\node[left] at (-.12,.55) {$N$};
+\draw[-{Stealth},thick] (0,2.5)--(4.05,2.5);
+\draw[-{Stealth},thick] (1,.55)--(4.05,.55);
+\draw[very thick] (2,2.5)--(3.84,2.5) (2.7,.55)--(3.84,.55);
+\foreach \x/\y in {0/2.5,2/2.5,1/.55,2.7/.55}
+  \node[markpoint] at (\x,\y) {};
+\node[above] at (.52,2.56) {$Rv$};
+\node[above] at (2.86,2.56) {$R^n$};
+\node[below,fill=white,inner sep=1pt] at (1.5,.5) {$\ker u$};
+\node[below,fill=white,inner sep=1pt] at (3.1,.5) {$R^n$};
+\draw[->] (0,2.38)--(.98,.7);
+\draw[->] (1.03,.7)--(1.96,2.36);
+\node[left] at (.4,1.39) {$A$};
+\node[right] at (1.6,1.39) {$B$};
+\begin{scope}[shift={(4.8,.1)},x=.77cm,y=.65cm]
+\draw[-{Stealth}] (-.3,0)--(3.9,0);
+\draw[-{Stealth}] (0,-.3)--(0,3.95);
+\foreach \x/\y in {.35/3.15,1.65/1.75,2.95/.35}{
+\draw[gray] (\x,3.8)--(\x,\y)--(3.74,\y);
+\node[markpoint] at (\x,\y) {};
+\draw[->] (\x,\y)--++(.4,.4);}
+\end{scope}
+\end{tikzpicture}
+\caption{At shift one the forward arrow tests $uAv=0$. The reverse
+arrow lands in the full space. Neighbouring centres are far enough
+apart to make the tests independent.}\label{fig:flags21}
+\end{figure}
+
+\subsection{Products in the inverse of a triangular matrix}
+Use a triangular matrix
+\begin{equation}\label{eq:gate}
+        A=\begin{pmatrix}dI&L&0\\0&dI&H\\0&0&dI\end{pmatrix},
+        \qquad (A^{-1})_{13}=d^{-3}LH .
+\end{equation}
+Invertibility makes $d$ a unit. Use one first row and one last
+column per gate, and a private set of middle indices for each gate.
+Use $d$ times the following lists as the respective nonzero slots
+of that row and column.
+\[
+\begin{array}{c|cc}
+ \text{gate}& L/d&H/d\ \text{(written horizontally)}\\ \midrule
+ x+y=z&(x,y,-z)&(1,1,1)\\
+ xy=z&(x,-z)&(y,1)
+\end{array}
+\]
+Set the corresponding entry of $B$ equal to zero. Constants and
+identifications only require zeros and equalities up to sign in $A$.
+Represent a free input, even an unused one, by its own slot.
+
+Here is how to impose all these requirements with \eqref{eq:flags}.
+An entry can be set to zero. To equate entries in unrelated positions,
+make a spare two by two upper triangular block on separate indices
+$s,t$, with one off-diagonal slot $A_{st}$ and no cross entries.
+Now
+\[
+                (e_i^*-e_s^*)A(e_j+e_t)=A_{ij}-A_{st}.
+\]
+Compare each occurrence with the spare slot, changing the sign
+when needed. Use an isolated diagonal entry as the common comparison
+for all diagonal entries, including those of the spare blocks.
+Thus the only freedom in the spare slots is the original choice of
+wire values. Retain every computation to shift three and release
+only the tests that the designated outputs are zero. Dividing by
+$d$ recovers all wire values, and multiplying by $d$ gives the
+inverse correspondence. The two scalar automorphisms act by their
+ratio on $d$. This proves Theorem~\ref{thm:filtration}.\hfill$\square$
+
+\section{Encoding equations by prescribed zeroes}\label{sec:zeros}
+
+For staircases we lose the freedom to use sums of basis vectors
+in \eqref{eq:flags}. We first realize arithmetic with incidences.
+Related constructions occur in the universality theorem of Lee and
+Vakil \cite[Theorem~1.3]{lv} and in Shitov's proof of hardness for
+rank-three completion over rings \cite[Lemma~11 and Corollary~12]{cr:shitov}.
+Here coincidences of labelled points are allowed. No general position
+condition or choice of a point avoiding earlier ones will be needed.
+
+\subsection{Arithmetic with rows and columns of length three}
+Use pairs consisting of a row $P_i$ and a column $Q_i$ of length
+three, requiring $P_iQ_i=1$. In each pair specify an index $k_i$.
+One member is supported on $k_i$ alone. Thus both entries there are
+units. The other member is a point or line of the construction.
+We may prescribe further zeros in it, and incidences $P_iQ_j=0$
+for $i\ne j$. Add two pairs supported entirely on each axis.
+Allowed changes are
+\begin{equation}\label{eq:scale}
+     P_i\longmapsto s_iP_i H,\qquad
+     Q_i\longmapsto H^{-1}Q_i s_i^{-1},
+\end{equation}
+with $s_i$ units and $H$ diagonal invertible.
+
+Use a point $U=(u,v,w)$ with $w$ marked. Put it on two lines
+$(a,0,c)^\top$ and $(0,b,d)^\top$, with $a,b$ marked. To force
+$c,d$ to be units as well, use two auxiliary points $(p,0,q)$
+and $(0,p',q')$, respectively, on these lines, with $p,p'$
+marked. Indeed $ap=-cq$ and $bp'=-dq'$ are units. These points
+are unique after normalization. Hence $u,v$ are units. Use the
+ratios of $H$ to make the three entries of $U$ equal, and the
+$s_i$ to make every marked entry one. Thus $U=(1,1,1)$, and the
+two auxiliary points are $X_1=(1,0,1)$ and $Y_1=(0,1,1)$.
+This normalization is unique up to a common scalar of $H$ cancelled
+by the $s_i$.
+
+The line through $X_1,Y_1$, marked in its first coordinate, is
+$(1,1,-1)^\top$. On it take $I=(1,-1,0)$ by prescribing last
+coordinate zero and marking the first. Write lines as rows in
+the rest of the construction, with transpose understood. For a
+wire $t$ start with a point $X_t=(t,0,1)$. The line through it
+and $I$, marked first, has coordinates $(1,1,-t)$ and determines
+$Y_t=(0,t,1)$. The vertical $(1,0,-t)$ and horizontal $(0,1,-t)$
+are obtained from these two points separately. To set a wire to
+zero prescribe the first entry of its point to vanish. To set it
+to one put it on the vertical through $X_1$.
+
+Intersecting the vertical at $x$ with the horizontal at $y$ gives
+$(x,y,1)$. Put this point on the line through $X_z,I$ to impose
+$x+y=z$. For $xy=z$, take the line through $(0,0,1)$ and
+$(1,y,1)$, marking its second coordinate. It is $(-y,1,0)$.
+Require $(x,z,1)$ to lie on it. In all these descriptions a finite
+point is marked last. Every asserted uniqueness follows by solving
+for one entry with coefficient one or minus one, including when
+some wire values coincide. Use distinct labels for the objects.
+For the last test on an output $t$ use incidence of $X_t$
+with a pure column on the first axis. Erasing that equation
+removes just this incidence.
+
+Two coordinates would be insufficient for this incidence problem.
+Over a field, identify a column with its kernel line and a row
+with its span. Each incidence identifies two directions. In each
+connected component, zeros may force an axis and marked coordinates
+exclude axes. Check compatibility of these restrictions. Without
+a forced axis the direction $(1,1)$ works, even over $\F_2$.
+The private member of each pair is then determined by rescaling.
+
+\subsection{Placing the rows and columns in mutually inverse matrices}
+Stack the rows and columns to give $P,Q$ of sizes $m$ by $3$
+and $3$ by $m$. Use inverse matrices of order $n=m+3$,
+\[
+       A=\begin{pmatrix}D&P\\ R_0&S\end{pmatrix},
+       \qquad B=\begin{pmatrix}E&V\\ Q&T\end{pmatrix}.
+\]
+Require $D,T$ diagonal, keep the indicated zeros of $P,Q$, and
+set $E_{ii}=0$ and $E_{ij}=0$ for each prescribed incidence.
+Then $DE+PQ=I$ gives exactly the pair and incidence equations
+at those positions. Each $D_{ii}$ is a unit. Indeed choose
+$j\ne i$ from the two pure pairs on axis $k_i$. Then
+$D_{ii}E_{ij}=-P_iQ_j$ is a unit. Block elimination now makes
+$T$ invertible. Conversely for arbitrary invertible $D,T$ the
+remaining blocks are forced:
+\begin{equation}\label{eq:inverse}
+\begin{aligned}
+  E&=D^{-1}(I-PQ), & V&=-D^{-1}PT,\\
+  R_0&=-T^{-1}QD,  & S&=T^{-1}(I-QP).
+\end{aligned}
+\end{equation}
+Multiplication verifies the inverse identities over every ring.
+
+Scale the rows and columns of $A$, applying the inverse operations
+to $B$. The first $m$ row scales and the last three column scales
+act exactly as in \eqref{eq:scale}. Use the other scales to put
+$D=T=I$. Only the common scalar acting trivially remains. Fixing
+one of the last three column scales to be one gives a unique
+normalizing transformation. It follows that the inverse pairs
+are $X_i(R)\times(R^\times)^{2n-1}$. Every choice made in this
+description uses only fixed labels and division by units. In
+particular the normalization is unchanged when tests are dropped.
+
+\subsection{Realization by direct sums of staircases}
+A staircase is $R$ on a finite union of northeast quadrants and
+zero elsewhere. Apply \eqref{eq:flags} with $v=e_j$, $u=e_i^*$
+to prescribe the zero $A_{ij}=0$, and likewise in reverse.
+To force diagonal endomorphisms, use the extra centres for the
+coordinate lines alone. All spaces are now coordinate submodules,
+hence both bifiltrations split into staircases. At a centre singling
+out $e_i$ no distinct summand can receive a nonzero map from it at
+shift zero. This proves Theorem~\ref{thm:staircase}.\hfill$\square$
+
+\section{Realizing the same solutions by diagonal completion}\label{sec:diag}
+
+For a graph $G$ with adjacency matrix $A_G$, let $\mathcal D_b(G,R)$
+consist of diagonals $x$ for which every minor of order $b+1$ in
+$A_G+\diag x$ vanishes. Thus the rank condition makes sense even
+over rings with nilpotents.
+
+\begin{theorem}\label{thm:diagonal}
+For any affine scheme $X$ of finite type over $\Z$ there is a
+simple graph of maximum degree at most five with
+$\mathcal D_b(G,R)\simeq X(R)$ naturally in $R$. A fixed minor
+of order $b$ is a unit for every diagonal. The number of vertices
+is linear in the circuit size.
+
+Moreover there is an absolute $\epsilon>0$ such that over any
+field it is NP-hard to distinguish minimum rank $b$ from minimum
+rank at least $b+\epsilon |V(G)|$. The same reduction works
+simultaneously over all fields. In both assertions one can prescribe
+any fixed lower bound on the odd girth and require three colours
+to suffice. The size constant and $\epsilon$ may then depend on
+this bound.
+\end{theorem}
+
+For the correspondence alone one can take the normalized inverse
+problem above, with the marked entries, $D,T$ and $U$ fixed.
+In the partial matrix
+\[
+                     \begin{pmatrix}I_n&B\\ A&I_n\end{pmatrix}
+\]
+vanishing of the $(n+1)$-minors says $AB=I$. Two completions
+differing in just one row or one column must coincide, since
+the unchanged half contains an entire inverse.
+We give a sparser version with the same property.
+
+\subsection{An identity pivot in a rectangular matrix}
+Use
+\[
+                M=\begin{pmatrix}I_d&L\\ H&0\end{pmatrix}
+\]
+with independent holes and all other entries zero or one.
+Vanishing of the $(d+1)$-minors is equivalent to $HL=0$.
+We specify the rows of $H$ and the columns of $L$. Each slot
+of a row uses its own middle index among the $d$ indices except
+when sharing is explicitly prescribed. A test is a column of
+$L$. Listing slots in it means placing ones at their indices.
+
+For each wire make one row per occurrence, at least two in all.
+Give the row two slots $t,-t$, initially independent holes.
+A test listing both imposes the sign. Equate positive slots along
+a path on the rows. Here and below, to equate slots on different
+rows add a fresh middle index with a one in each of the two rows.
+List both slots in one test and put a new hole at that shared
+index in the test. Its value has to be the negative of both slots.
+For a zero test list the positive slot alone. To fix a wire at one
+list the negative slot and a private constant one in the same row.
+Give each such use its own occurrence.
+
+For $x+y=z$ put three holes in a new row and tie them respectively
+to the occurrences for $x,y,-z$ by the equality tests. List the
+three holes together. Multiplication needs two rows. The table
+shows their entries at four fresh indices, together with a test.
+Letters in the first two rows denote holes to be tied to occurrences.
+\begin{equation}\label{eq:mult}
+\begin{array}{c|cccc}
+  &p&q&r&s\\ \midrule
+ H_1&x&0&-z&0\\
+ H_2&1&-y&0&1\\ \midrule
+ \text{test}&w&1&1&0
+\end{array}
+\end{equation}
+Thus $w=y$ and $xw=z$. In the test tying $x$ to its occurrence,
+the one below $x$ makes an unwanted contribution. Put one extra
+hole at $s$ in that test. Its unique value is $-1$.
+No other test sees an unintended entry.
+
+All holes are now determined by the input values. Changing any
+wire changes at least two rows and two columns of $H$. Every row
+and column of $M$ has at most six positions with a one or a hole.
+Indeed a wire row has two signed slots, at most two path links
+and one use. An addition row has three slots and three links.
+In the top block each signed slot meets its sign test, at most two
+path tests and one use. All remaining counts follow directly
+from \eqref{eq:mult} and the equality test.
+
+\subsection{Replacing rectangular holes by diagonal entries}
+We use the two copying operations of \S\ref{loc:orders16-16}. Replace every
+row and column index of $M$ by three copies. Use this rectangle as
+the cross block of a symmetric matrix $K$ on the two index sets.
+Within each side set the off-diagonal entries to zero. Free every
+diagonal and use independent holes at the nine copies of each
+missing entry, subject to symmetry.
+
+Choose one representative per row and per column in the forward
+rectangle, and disjoint ones in the reverse rectangle. Together
+they give a submatrix which after permutation is the direct sum
+of two completions, one transposed. Both contain $I_d$.
+Vanishing of the $(2d+1)$-minors forces vanishing of the
+$(d+1)$-minors for every choice of representatives. Change one
+representative at a time. The separation just proved forces all
+copies to agree. Every free diagonal is then zero. Indeed choose
+the two rectangles avoiding that index. Adjoining its row and column
+to a unit minor of order $2d$ determines the corner uniquely,
+and repeating the completion with zero diagonal works, since $M$
+factors through $R^d$ and hence $K$ through $R^{2d}$.
+
+Write $K=K_0+U_0 Z U_0^\top$ where $K_0$ has the specified
+off-diagonal entries, zeros at free edges, and a free diagonal.
+For each free edge $ij$ take one column $e_i+e_j$ of $U_0$.
+Then $Z$ is diagonal of order $a$, with the free edge values.
+The diagonal of $K_0$ is obtained by subtracting the incident values.
+Form
+\[
+     N=\begin{pmatrix}Z&I&0\\ I&0&U_0^\top\\ 0&U_0&K_0\end{pmatrix}.
+\]
+The first two blocks have inverse
+$\left(\begin{smallmatrix}0&I\\ I&-Z\end{smallmatrix}\right)$
+on their sum. Their Schur complement is $K$, so the cutoff is
+$b_0=2a+2d$. A fixed unit minor of this order is obtained by
+bordering these blocks by the two disjoint identity minors above.
+Elimination preserves the ideals of minors by Cauchy--Binet.
+
+Make three copies of just the middle indices and free their
+diagonals. Call the resulting graph matrix $N'$. Choosing rows
+and columns from different copies retains $N$, including its unit
+minor. Border this minor with any newly freed position, using the
+other two copies. This forces the new diagonal entry to be zero,
+since repeating rows and columns gives one solution. Thus the
+bijection is exact.
+
+At the cutoff, for each coordinate of $N'$ some kernel vector
+has entry one there. For the middle indices take a difference
+of copies. For the remaining ones lift a vector $x\in\ker K$ to
+\[
+                   (-U_0^\top x,\ ZU_0^\top x,\ x)
+                       \in\ker N
+\]
+and use one middle copy. Differences of two of the original three
+copies of a coordinate lie in $\ker K$. They give a unit even at
+each first index, since the two ends of a free edge are on
+opposite sides.
+
+\subsection{Reducing the maximum degree to five}\label{sec:reduce}
+
+Here is a way to reduce the degree of a graph while keeping its
+space of diagonals. It needs only the unit minor and the property
+of the kernel just proved.
+
+Replace each vertex of degree $l>0$ by an even cycle of $6l$
+positions with one even position marked as root. Double each cycle
+edge. Add a terminal for each old incident edge and join it to
+three odd positions, partitioning the odd positions into triples.
+Call these vertices, including the root and terminals, the
+\emph{positions}. Insert a new vertex in each edge of this
+multigraph, including each parallel edge separately. Call it a
+\emph{connector}. Draw the old edges between the corresponding
+terminals without subdividing them. Isolated roots can stay as
+they are. Figure~\ref{fig:ports} shows the construction.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=.98cm,y=.86cm,
+    portvertex/.style={circle,draw,fill=white,minimum size=5.3pt,inner sep=0pt},
+    joint/.style={circle,draw,fill=black,minimum size=3.1pt,inner sep=0pt}]
+\begin{scope}[shift={(0,0)}]
+\foreach \i in {0,...,5}{\coordinate (p\i) at ({-90+60*\i}:1.3);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0}{
+ \draw (p\i) to[bend left=9] (p\j);
+ \draw (p\i) to[bend right=9] (p\j);}
+\foreach \i in {1,3,5}{\draw (p\i)--(0,0);}
+\foreach \i in {0,...,5}{\node[portvertex] at (p\i) {};}
+\node[portvertex] at (0,0) {};
+\node[above right] at (0,0) {$t$};
+\node[below=3pt] at (p0) {$r$};
+\end{scope}
+\draw[-{Stealth}] (1.65,0)--(2.5,0);
+\begin{scope}[shift={(4.6,0)}]
+\foreach \i in {0,...,5}{\coordinate (q\i) at ({-90+60*\i}:1.3);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0}{
+ \draw (q\i) to[bend left=12] node[joint,midway]{} (q\j);
+ \draw (q\i) to[bend right=12] node[joint,midway]{} (q\j);}
+\foreach \i in {1,3,5}{\draw (q\i)-- node[joint,midway]{} (0,0);}
+\foreach \i in {0,...,5}{\node[portvertex] at (q\i) {};}
+\node[portvertex] at (0,0) {};
+\node[above right] at (0,0) {$t$};
+\node[below=3pt] at (q0) {$r$};
+\end{scope}
+\draw[-{Stealth}] (6.22,0)--(7.07,0);
+\begin{scope}[shift={(9.25,0)}]
+\foreach \x/\y in {-1.46/1,-1.46/0,-1.46/-1}
+ {\node[joint] at (\x,\y) {};
+  \foreach \a in {-.48,.48}{\draw (\x,\y)--(0,\a);}}
+\foreach \a in {-.48,.48}
+ {\foreach \b in {-.48,.48}{\draw (0,\a)--(1.8,\b);}}
+\foreach \a in {-.48,.48}{
+ \node[portvertex] at (0,\a) {};
+ \node[portvertex] at (1.8,\a) {};}
+\node[above] at (0,.55) {$t$};
+\node[above] at (1.8,.55) {$t'$};
+\end{scope}
+\end{tikzpicture}
+\caption{Replacing a vertex of degree one. Left, the root $r$ and
+terminal $t$. Middle, connectors in black. Right, the two copies
+of $t$ after joining it to a terminal $t'$ at the other end of
+the old edge. Each copy has five neighbours.}\label{fig:ports}
+\end{figure}
+
+Keep each root once, with its old free diagonal. Replace every
+other position by two copies, both incident with all its neighbours.
+Edges between two doubled positions give all four edges. Free
+every diagonal. A connector has degree at most four, a position
+on a cycle at most five, and a terminal has three connectors
+and two neighbours across its old edge. The graph is simple.
+Let $q$ be the number of nonroot positions before doubling. The
+new cutoff is $b=b_0+2q$.
+
+To see this, select two edge-disjoint spanning trees in each
+multigraph. This is possible even after omitting any one connector
+edge. Use two copies of a spanning path around the cycle, dropping
+the pair containing the omitted edge if necessary. Attach each
+terminal by two different available edges, one per tree.
+
+Select all roots and one copy of each other position for rows,
+using the other copies for columns. Take the connectors on the
+first trees as further rows and those on the second as further
+columns. The selected matrix has a unit pivot of order $2q$ on
+the nonroot positions and connectors. Indeed, the connector
+block is zero, and both incidence matrices with the root deleted
+are unit triangular in tree order. Its Schur complement is $N'$.
+To see this, each connector equation sets one position equal to
+the negative of its parent. Thus on both sides a position takes
+the value of its root with alternating sign. Every terminal has
+positive sign. Equivalently subtract the forced combinations of
+the position rows and columns before eliminating the pivot.
+This also gives a fixed unit minor of order $b$.
+
+At the cutoff, any connector diagonal is forced to zero by bordering
+a unit minor omitting it. Indeed zero on all the new diagonals
+works whenever $N'$ meets its cutoff. After substituting the same
+alternating signs, the remaining connector equations follow from
+the tree equations and the copies repeat rows and columns.
+Indeed an unused connector gives the alternating sum along
+the tree path between its endpoints, which has odd length.
+For a doubled position, the unused row agrees with the selected
+row except at its own diagonal. Each kernel vector of $N'$ lifts
+to one of the selected matrix, with the indicated signs on positions,
+by solving through the pivot. Choose one with value a unit at the
+position in question. The unused row must also annihilate this
+vector, since the selected matrix has a unit minor of order $b$
+and the enlarged one has vanishing $(b+1)$-minors. Hence that
+diagonal is zero. Exchange the copies for the other diagonal.
+All operations are valid over the original ring. The size is linear
+since $N'$ has linearly many vertices and edges.
+
+Give the connectors one colour and the positions a second, changing
+one pair of terminal copies on each old edge to a third colour.
+To prescribe a lower bound $g$ on odd girth, space the attachment
+sites of consecutive terminals at least $2g$ steps apart on a
+longer cycle, keeping all sites odd and each triple consecutive
+among the chosen sites. No proof changes. An odd cycle traverses
+an odd number of old edges. After projection to the old graph
+it must pass at some vertex from one incident edge to a different
+one. The two terminals there are at distance at least $g$ inside
+the replacement.
+
+Bipartite graphs cannot give all these spaces. On the two sides
+multiply diagonal entries by $c$ and $c^{-1}$, respectively.
+This preserves the rank condition by scaling rows on the first
+side and columns on the second. Over an infinite field a finite
+solution set can therefore contain only the zero diagonal.
+
+\subsection{A rank gap from bounded occurrence satisfiability}
+Use bounded occurrence gap 3-SAT \cite[p.~10]{gjwx}. Write
+$x^2=x$ for the Boolean conditions, $x+y=1$ for complements and
+a zero product of three false indicators for each clause. Use fresh
+constants locally. Over any field a satisfying assignment gives
+rank $b$. Otherwise, in the gap case, every filling of $M$ has
+linearly many nonzero entries in $HL$. Indeed round each variable
+using one fixed occurrence, retaining its value if Boolean. Each
+clause whose Boolean, link and gate tests hold is true after rounding,
+and each test belongs to a bounded number of clauses.
+
+Every row and column of $HL$ has at most $36$ possible nonzeros.
+Greedily choosing a nonzero and excluding all rows meeting its
+column and columns meeting its row gives a diagonal submatrix of
+linear order. Each step discards at most $2\cdot36^2$ nonzeros.
+Thus the rank of $M$ exceeds $d$ by a linear amount. The disjoint
+rectangles in $K$, the retained copy of $N$ and the tree pivots
+carry this lower bound to every diagonal. This proves Theorem~\ref{thm:diagonal}.
+\hfill$\square$
+
+\section{What survives a change of coefficients?}
+
+For a single equation $f=0$ the distance in either construction
+is one or three according as $f$ has a zero in $R$ or does not.
+For example, take an irreducible polynomial of degree $d$ over
+$\F_p$ and lift its coefficients to integers. Over $\F_{p^j}$
+the distance is one exactly for $d\mid j$. Taking instead $x^a=0$
+gives just one orbit over every field. Over $k[t]/(t^l)$ the
+orbits form the ideal $(t^{\lceil l/a\rceil})$. Thus comparisons
+over all fields together can miss the order of a condition.
+
+\begin{corollary}
+For either family of bifiltrations, deciding whether the distance is
+one is polynomial-time equivalent to solving finite systems of
+polynomial equations over the coefficient ring. Over $\Z$ and
+$\QQ$ the reduction from a single polynomial still works under
+the promise of distance one over $\RR$ and every $\Z_p$.
+\end{corollary}
+\begin{proof}
+The reverse reduction uses the two inverse equations and the
+finitely many prescribed linear tests. For the promise replace
+$f(x)$ by
+\[
+                  f(x)(y^2-13)(y^2-17)(y^2-221).
+\]
+None of the three new factors vanishes over $\QQ$. At an odd prime
+away from $13,17$ at least one of the three units is a square
+modulo the prime and lifts. Use $17$ at $13$, $13$ at $17$ and
+$17\equiv1\bmod 8$ at two.
+\end{proof}
+
+Undecidability over $\Z$ follows from the Davis--Putnam--Robinson--%
+Matiyasevich theorem \cite{dprm}. Over $\QQ$ the corresponding
+conclusion follows assuming either rational undecidability claim in
+\cite[main theorem]{oai} or \cite[Corollary~1.2(3)]{bb}.
+Both reductions preserve the gap from one to three. The constructions
+lose all equations at three and give no larger approximation gap.
+
+\subsection{Counting interleavings with weights}
+Over $\F_2$ no units remain to be chosen. In
+Theorem~\ref{thm:staircase} each input bit appears as an actual
+entry of $A$, the first coordinate of its point $X_t$. Given a
+Boolean circuit one can therefore sum the monomial of its selected
+input positions over all interleavings at shift one. For AND use
+multiplication, for NOT add one, and require output one. Each
+accepting input contributes once.
+
+For instance use the $m(m-1)$ possible arcs on $m\ge2$ labelled
+vertices and accept exactly the incidence vectors of directed
+Hamiltonian cycles. Checking the degrees and following successors
+from the first vertex takes a polynomial-size circuit. Every pair
+of modules so obtained has distance one. Nevertheless the sum
+\[
+               \sum_{(A,B)\in\IL_1(\F_2)}
+                     \prod_{ij:\,A_{\alpha(i,j)}=1} Z_{ij}
+\]
+is the Hamiltonian cycle polynomial, where $\alpha(i,j)$ is the
+marked input position for the arc. Each cycle gives one monomial
+regardless of its starting vertex. Assuming the formal polynomial
+lower bound of \cite[Theorem~1.1]{cr:anth} or
+\cite[Hamiltonian cycle]{hc}, this family requires superpolynomial
+arithmetic circuit size over any field.
+Here the field of the circuit is independent of the binary field
+used to list the interleavings. Evaluation on the Boolean cube alone falls outside this lower bound.

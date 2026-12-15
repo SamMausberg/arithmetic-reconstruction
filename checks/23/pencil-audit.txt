@@ -1,0 +1,16 @@
+Laurent supports: 110592
+base grids in char 2: 5
+base grids in char 65521: 5
+binary rank augmentation triples: 62475
+coherence equalities: 10
+complex Gram examples: 24
+fiber differentials in char 2: 24
+fiber differentials in char 65521: 24
+negative cycles with uncancellable minors: 59157
+no augmenting path: 4024
+nontrivial group couplings in char 2: 9
+nontrivial group couplings in char 65521: 9
+peeling charges and ratios: 1696539
+shortest path length 1: 55475
+shortest path length 2: 2784
+shortest path length 3: 192

@@ -1,0 +1,125 @@
+\section{Equality and attainment at eight}\label{fw:sec:decision}
+
+Suppose we know the fractional rank exactly. Can we decide if
+some finite matrix attains it? For group presentations the
+related question is whether a word survives in a finite quotient.
+For the equality of a limiting rank with a given integer we
+will instead use approximate permutation actions. The distinction
+occurs in the work of K\"uhne and Yashfe on matroid representability
+\cite[\S1.4]{kyalmost}. For another use of exact finite quotients see
+Theorem~\ARthm{gapword}.
+
+We use the tests of \S\ref{fw:subsec:grouptests} with two slots
+per axis. We first turn a permutation that moves enough points
+into an interchange of the two slots.
+
+\begin{lemma}[Turning movement into a swap]\label{fw:lem:swap}
+Let $w$ be a permutation of a set of $n$ elements with at most
+$n/4$ fixed points. Use four disjoint copies of the set and adjoin
+an extra bit to each point. Let $w$ act without changing the copy
+or the bit. There exist permutations $U,B$ of these $8n$ points
+such that
+\begin{equation}\label{fw:eq:swap}
+ D_0=UwU^{-1}w^{-1},\qquad Z=D_0BD_0B^{-1}
+\end{equation}
+give $Z$ equal to the bit flip $R$ on the whole set.
+\end{lemma}
+\begin{proof}
+On the $4n$ underlying points choose $S$ maximal with
+$S\cap wS=\varnothing$. Every moved point belongs to
+$S\cup wS\cup w^{-1}S$, since otherwise we could add it to $S$.
+At least $3n$ points move, so $|S|\ge n$.
+
+Choose $T\subseteq S$ of size $n$. Let $U$ flip the bit over $T$.
+Then $wU^{-1}w^{-1}$ flips it over $wT$. Thus $D_0$ flips the bit
+over exactly half the points. Choose $B$ to exchange $T\cup wT$
+with its complement, preserving the bit. Now $D_0$ and $BD_0B^{-1}$
+flip the bit over complementary sets.
+\end{proof}
+
+\begin{theorem}[Attainment with known value]\label{fw:thm:attain}
+Fix any field $k$. No algorithm decides, for all finite graphs promised to satisfy
+\[
+ \hf(G;k)=8,\qquad 8N\le r_N(G;k)\le 8N+1\quad(N\ge1),
+\]
+whether some $N$ attains the value. The promise may even be required
+simultaneously over every field.
+\end{theorem}
+\begin{proof}
+Take a finite presentation $\Gamma$ and a word $w$. Include
+its relators and the words \eqref{fw:eq:swap}, with $U,B$ free.
+Change the last product in \eqref{fw:eq:obst} to $CA=RZAC$.
+In \eqref{fw:eq:tests} this amounts to evaluating $L=AC$ and
+$G=ZL$ in place of $G=AC$, retaining the comparison $(G,R,F)$.
+Add copy tests for the new letters. The $R$ frame still
+interchanges the two halves.
+
+Suppose $w$ dies in every finite quotient of $\Gamma$.
+Every exact finite-dimensional representation sends $w$ to
+the identity. For if the image were nontrivial, it would survive in a finite
+quotient of the image group, by Mal'cev's residual finiteness
+theorem \cite{MalcevLinear,kyalmost}. Hence $Z=I$, and the contradiction
+in \eqref{fw:eq:obst} excludes rank $8N$ at every size.
+
+If $w$ survives in a finite quotient of order $n$, its regular
+permutation action has no fixed points. Apply Lemma \ref{fw:lem:swap}
+with bit as half-label. Take $N=4n$, so each $2N$-dimensional
+axis carries this action. Choose $A=T=C=I$. Then $RZ=I$ and all
+equations are satisfied by permutations in every field. This realizes
+$8N$.
+
+For the promise, use the trivial assignment to the presented group,
+with $U=B=I$. Thus $Z=I$ and the assignments in \eqref{fw:eq:perms}
+satisfy all the extra tests. The two possible defective comparisons
+are exactly as before. Their changes in \eqref{fw:eq:tilt} are
+invisible to any additional correct test. Hence $r_N\le8N+1$ always.
+The anchors supply the other inequality.
+
+An algorithm for the promised graphs would decide whether $w$
+survives in a finite quotient. Applying it to each generator would
+decide whether a finitely presented group has a nontrivial finite
+quotient, contradicting Bridson--Wilton \cite[Theorem A]{bridsonwilton}.
+\end{proof}
+
+\begin{corollary}\label{fw:cor:no-finite-bound}
+Over a fixed finite field there is no computable bound, in terms
+of graph size, on the least attaining size for the attaining instances
+in Theorem \ref{fw:thm:attain}.
+\end{corollary}
+\begin{proof}
+With such a bound one could enumerate all completions through that size.
+\end{proof}
+
+\begin{theorem}[Equality to a fixed integer]\label{fw:thm:eight}
+For each field it is undecidable whether $\hf(G;k)=8$ even for
+graphs supplied with eight independent anchors.
+\end{theorem}
+\begin{proof}
+Fix a finitely presented sofic group with undecidable word problem,
+as in \cite[Theorem 2.11]{kyalmost}. Encode its relators, \eqref{fw:eq:swap},
+and just the condition $Z=R$ with $R$ exchanging the two halves.
+No $A,T,C$ are needed.
+
+If $w$ is trivial, it is a finite product of conjugates of the
+relators and their inverses in the free group. For any fitting
+of rank $8N+d$, the induced matrices therefore satisfy $|w-I|=O_w(d)$
+by the group-word estimates. Consequently $|R-I|=O_w(d)$. But
+$(R-I)$ is injective on the first half since $R$ takes it to the
+second, giving $N\le C_w d$ with $C_w$ independent of $N$. This
+forces a strictly larger limiting value.
+
+If $w$ is nontrivial, soficity gives permutations on sets of sizes
+$n$ whose relators fail on $o(n)$ points while $w$ fixes only
+$o(n)$ points. Apply the defining finite-set approximations to
+the relator and word prefixes, and repeat disjoint copies if necessary
+to let sizes grow. Lemma \ref{fw:lem:swap} supplies $Z=R$ exactly
+for all sufficiently good approximations. The rank of the difference
+of two permutation matrices is at most the number of inputs on
+which they differ. Lemma \ref{fw:lem:approx} therefore gives fits
+of rank $8N+o(N)$, with $N=4n$. The anchors give equality in the
+limit.
+\end{proof}
+
+The number of conjugates in a proof of triviality may depend
+on $w$. The argument supplies no uniform positive gap, so it
+leaves the problem of numerical approximation open.

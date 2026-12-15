@@ -1,0 +1,14 @@
+Degree 2, 600 matrices, 240 permitting (0,0)
+  16 distinct 2 by 2 restrictions, all required patterns present
+  288 signed clauses with assignments, including repeated literals
+  Unique 6 by 6 pin array, 12 feasible left prefixes including empty
+Degree 3, 600 matrices, 360 permitting (0,0)
+  16 distinct 2 by 2 restrictions, all required patterns present
+  49 distinct 2 by 3 restrictions, all required patterns present
+  1728 signed clauses with assignments, including repeated literals
+  Unique 9 by 9 pin array, 65 feasible left prefixes including empty
+Degree 4, 120 matrices, 96 permitting (0,0)
+  7 distinct 2 by 2 restrictions, all required patterns present
+  13 distinct 2 by 3 restrictions, all required patterns present
+  1728 signed clauses with assignments, including repeated literals
+  Unique 18 by 18 pin array, 5530 feasible left prefixes including empty

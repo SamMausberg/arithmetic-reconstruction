@@ -1,0 +1,38 @@
+P=(preperiod,period), lengths are Witt colengths of I_b,J_b,C_b,C_0.
+rank2 extra F_p length counts excess log_p size of scalar-soluble z over C_0 modulo u^s.
+p=2 f=1 n=1 E=[2, 1]                    b=2 s= 3 P=(1,1) L= 2 lengths=[3, 3, 3, 3] rank2 extra F_p length=1
+p=2 f=1 n=2 E=[2, 1]                    b=2 s= 4 P=(3,1) L= 4 lengths=[7, 6, 6, 6] rank2 extra F_p length=3
+  20 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=2 f=1 n=3 E=[2, 0, 1]                 b=3 s= 9 P=(5,1) L= 6 lengths=[21, 18, 17, 15] rank2 extra F_p length=8
+  45 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+  z1={4: 2, 6: 1, 3: 4, 5: 2}, z2={3: 4, 5: 2, 4: 4} as sparse coefficients by degree. Both strict witnesses verified.
+p=2 f=1 n=3 E=[2, 2, 1]                 b=3 s= 9 P=(5,1) L= 6 lengths=[21, 18, 17, 16] rank2 extra F_p length=8
+  45 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=2 f=1 n=2 E=[2, 0, 1]                 b=5 s= 9 P=(4,1) L= 5 lengths=[16, 14, 14, 10] rank2 extra F_p length=5
+  45 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=2 f=1 n=2 E=[2, 0, 0, 1]              b=4 s=10 P=(5,1) L= 6 lengths=[17, 15, 15, 15] rank2 extra F_p length=8
+  80 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=2 f=1 n=3 E=[2, 0, 0, 1]              b=4 s=13 P=(8,1) L= 9 lengths=[30, 25, 25, 24] rank2 extra F_p length=14
+  80 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+  A separate rank-two diagonal perturbation detects z, also by a residual coefficient of 4 mod 8.
+  Scalar unit twists all miss C_0+(z). The two-cycle separates z by a residual coefficient of 4 mod 8.
+p=3 f=1 n=3 E=[3, 1]                    b=1 s= 4 P=(4,1) L= 5 lengths=[9, 7, 7, 7] rank2 extra F_p length=4
+  Q=(1) misses (u^2-6u,u^4). The two-cycle detects it.
+p=3 f=1 n=1 E=[3, 1]                    b=1 s= 2 P=(1,1) L= 2 lengths=[2, 2, 2, 2] rank2 extra F_p length=1
+p=3 f=1 n=2 E=[3, 1]                    b=1 s= 3 P=(3,1) L= 4 lengths=[5, 4, 4, 4] rank2 extra F_p length=2
+p=3 f=1 n=2 E=[3, 0, 1]                 b=2 s= 6 P=(3,1) L= 4 lengths=[10, 8, 8, 8] rank2 extra F_p length=3
+  20 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=3 f=1 n=2 E=[3, 0, 0, 1]              b=2 s= 8 P=(4,1) L= 5 lengths=[13, 11, 11, 10] rank2 extra F_p length=4
+  20 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=3 f=1 n=1 E=[3, 0, 2]                 b=2 s= 4 P=(1,2) L= 2 lengths=[4, 4, 4, 4] rank2 extra F_p length=2
+p=3 f=1 n=2 E=[3, 3, 2]                 b=2 s= 6 P=(3,6) L= 6 lengths=[10, 8, 8, 8] rank2 extra F_p length=4
+  20 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=5 f=1 n=2 E=[5, 0, 1]                 b=1 s= 5 P=(3,1) L= 4 lengths=[8, 6, 6, 6] rank2 extra F_p length=2
+p=2 f=2 n=2 E=[2, (2, 2), (0, 1)]       b=3 s= 7 P=(3,2) L= 4 lengths=[12, 11, 11, 10] rank2 extra F_p length=10
+  45 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=2 f=2 n=3 E=[2, (0, 2), (1, 1)]       b=3 s= 9 P=(5,2) L= 6 lengths=[21, 18, 17, 16] rank2 extra F_p length=18
+  45 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+p=3 f=2 n=2 E=[3, (0, 3), (1, 1)]       b=2 s= 6 P=(3,12) L=12 lengths=[10, 8, 8, 8] rank2 extra F_p length=8
+  20 direct Hom image checks on (p,u^d) to (p,u^r) passed.
+PASS. 18 parameter sets, 72 cyclic comparisons at s and s+2, 485 Hom image checks.
+Lifetime bounds verified by direct Laurent multiplication through D_5 for each p-layer.

@@ -1,0 +1,12 @@
+F2^3: 9261 ordered triples of full flags. 4137 split in a common basis.
+F2^3: 3367 families of 3 to 5 proper nonzero subspaces. 112 minimal obstructions.
+Exterior example k=3, t=1: dimension 2, gap 2.
+Exterior example k=4, t=1: dimension 3, gap 2.
+Exterior example k=4, t=2: dimension 3, gap 2.
+Exterior example k=5, t=1: dimension 4, gap 2.
+Exterior example k=5, t=2: dimension 6, gap 4.
+Exterior example k=5, t=3: dimension 4, gap 2.
+Exterior example k=6, t=1: dimension 5, gap 2.
+Exterior example k=6, t=2: dimension 10, gap 6.
+Exterior example k=6, t=3: dimension 10, gap 6.
+Exterior example k=6, t=4: dimension 5, gap 2.

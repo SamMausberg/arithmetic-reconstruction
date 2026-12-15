@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\i/\h in {0/0/0,1/1/2,2/2/0,3/3/2}{
+  \node at (\x,1.65){$\h$};
+  \node at (\x,-.25){$\i$};
+  \foreach \y in {.4,1.0}{
+    \ifnum\h=2 \fill (\x,\y) circle (3pt);
+    \else \draw (\x,\y) circle (3pt); \fi
+  }}
+\node[left] at (-.46,1.65){$\delta_i$};
+\node[left] at (-.46,-.25){$i$};
+\foreach \y in {.4,1.0}{
+  \foreach \i in {1,2,3}{\draw[->] (\i-.15,\y)--(\i-.85,\y);}}
+\begin{scope}[xshift=5.05cm]
+ \node at (1.64,1.65){On each string};
+ \foreach \i in {1,2,3,4}{
+ \node at (\i-1,1){$e_{\i}$};}
+ \foreach \i/\v in {1/0,2/0,3/e_2,4/e_4}{
+  \draw[->] (\i-1,.73)--(\i-1,.14);
+  \node at (\i-1,-.14){$\v$};}
+ \node at (3.65,.44){$Y$};
+\end{scope}
+\end{tikzpicture}

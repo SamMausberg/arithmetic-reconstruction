@@ -1,0 +1,433 @@
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+
+\noindent
+A real system with $n$ states has equations
+\[
+       \dot x=Ax+Bu,\qquad y=Cx,\qquad u=Ky .
+\]
+Here $B$ has $p$ columns, $C$ has $m$ rows and the gain $K$ is a real
+$p$ by $m$ matrix. The poles are the roots of
+$\det(zI-A-BKC)$. There are $mp$ numbers to choose in $K$.
+When $n=mp$, one might hope to put the poles anywhere, subject to
+complex conjugation. For $m,p$ even, Eremenko and Gabrielov
+\cite[Theorem~1.1]{sf:eg} showed that this can fail on an open set.
+They asked whether one could at least make all the real parts negative
+\cite[p.~306]{sf:eg}.
+
+\section{Excluding every stabilizing gain}
+
+\begin{theorem}\label{sf:main}
+For all positive even $m,p$ and $n=mp$, there is a nonempty Euclidean
+open set of triples $(A,B,C)$ such that for every real $K$ at least one
+pole has nonnegative real part.
+\end{theorem}
+
+The example $A=-I$, $K=0$ also gives an open set of stabilizable systems.
+Thus neither stabilizability nor its failure is dense. This answers
+the question of Eremenko and Gabrielov for every positive even
+pair $m,p$ at $n=mp$. We use Eremenko's convention
+\cite[p.~1]{sf:e} for the letters $m,p$, interchanged from \cite{sf:eg}.
+
+Here is the smallest example of the calculation. Take the complex row
+$v(z)=(1+iz^2,z)$ of \cite[Example~4.5(a)]{sf:f}. For real $z$ the four
+entries of $v^*v$, written as two diagonal entries and the real and imaginary
+parts of the upper entry, are
+\[
+                 1+z^4,\qquad z^2,\qquad z,\qquad -z^3.
+\]
+They are independent modulo $z^4$. Thus if $x,y\in\CC^2$ and
+$\imag(\overline{vx}\,vy)$ vanishes modulo $z^4$, then
+$\imag(\overline{wx}\,wy)=0$ for \emph{every} complex row $w$.
+This forces $x,y$ to be dependent over $\RR$. Indeed if they are complex
+independent, prescribe $wx=1$, $wy=i$. If $x\ne0$ and $y=cx$, take
+$wx=1$ to see that $c$ is real.
+
+For larger sizes the corresponding entries need no longer be
+independent. We count just the relations that could come from a real plane.
+Multiplying the plane by $e^{i\theta}$ saves one parameter unless the plane
+itself is complex. The difficulty occurs when only part of the plane is
+complex. We eliminate that part, keeping track of the degrees in a basis
+of the polynomial kernel. One low degree can make singularity unusually
+easy. It also permits more changes of basis. We will see how the two
+counts fit together.
+
+\subsection{The determinant test}
+Write $m=2a$, $p=2b$ and $d=p$. For an $a$ by $a+b$ complex polynomial
+matrix $V$ of degree at most $d$, let $W$ be its real matrix, replacing each
+coefficient $u+iv$ by $\left(\begin{smallmatrix}u&-v\\v&u\end{smallmatrix}\right)$.
+For $X$ a real $m$-plane in $\CC^{a+b}$ we also write $X$ for a real
+matrix of basis columns. We prove
+\begin{equation}\label{sf:test}
+           \det(WX)\notin\RR z^{n}\qquad\text{for every }X
+\end{equation}
+for all $V$ outside a semialgebraic set of positive real codimension.
+In particular no determinant in \eqref{sf:test} vanishes identically.
+Section~\ref{sf:systems} recalls why this implies Theorem~\ref{sf:main}.
+
+Ferudun \cite[Theorems~1.2 and~1.3]{sf:f} established the result when
+one of the two even numbers is $2$ or $4$. The curve $V$, the action
+of the circle and the division into cases by $\dim_\CC(X\cap iX)$
+are his. The new step is the count for arbitrary intermediate dimensions
+in \S\ref{sf:mixed}. The general classification \cite[p.~2]{sf:e} remains
+open. So does Rosenthal and Sottile's Conjecture~2.5 \cite{sf:rs} on
+failure of generic surjectivity when $n=mp$ and the Grassmannian degree
+is even, apart from known cases including all even $m,p$ \cite{sf:eg}.
+For the positive argument of \cite[p.~305]{sf:eg}, odd \emph{degree}
+suffices. The condition $m+p$ odd printed on p.~306 does not. At
+$(2,5)$ the degree is $42$ and \cite[Theorem~1.1]{sf:f} gives an open
+set of systems that cannot be stabilized.
+
+We use semialgebraic dimension. For a projection, the dimension of the
+source is bounded above by the dimension of the image plus the largest
+fibre dimension, and below by the same sum with the smallest fibre dimension.
+These facts follow by trivializing over a finite partition of the image
+\cite[Theorem~4.1]{sf:c}. Counts over $\CC$ are in complex dimensions,
+equivalently half the real count. Write $x_+=\max(x,0)$.
+
+\section{Unequal row degrees}\label{sf:rows}
+
+Let $F$ be $\RR$ or $\CC$. The degree of zero is $-\infty$.
+A column $v$ has degree $\max_i(\deg v_i-h_i)$ relative to the bounds
+$h_i$. For relative degree $l$, its leading vector consists of the
+coefficients of $z^{h_i+l}$ in the respective entries. A coefficient at
+a negative power is zero.
+
+\begin{lemma}\label{sf:bases}
+For a subspace $L\subset F(z)^r$, the module $L\cap F[z]^r$ has a basis
+$u_1,\ldots,u_q$ with independent leading vectors. If the relative degrees
+are $\kappa_j$, the relative degree of $\sum_j u_j f_j$ is
+$\max_j(\kappa_j+\deg f_j)$. The maximal minors of the basis matrix have
+greatest common divisor one.
+\end{lemma}
+\begin{proof}
+The quotient by this intersection is torsion free, so the intersection is
+a direct summand over the principal ideal domain $F[z]$. Its basis extends
+to a basis of the ambient module, giving the assertion about minors.
+This is the saturation step used locally in the proof of Lemma~\ref{par-derivative}. Here we must also control the degree at infinity.
+If there is a dependence among leading vectors, choose a participating
+column of largest degree. Subtract multiples of the others by suitable
+constants times powers of $z$ to lower that degree. This stops since the
+degrees are bounded below by $-\max_i h_i$. Independence of the leading
+vectors now gives the formula.
+\end{proof}
+
+\begin{lemma}\label{sf:prices}
+Let $T$ run over square polynomial matrices of order $r$ with bounds
+$h_i\ge1$ on the row degrees. Put $H=\sum h_i$ and $h_*=\min h_i$.
+The condition $\det T=c z^H$, $c\ne0$, has codimension at least $H$.
+The condition $\det T=0$ has codimension exactly
+\begin{equation}\label{sf:loss}
+      H+1-\sum_i(h_i-h_*-1)_+
+       = r(h_*+1)-\#\{i:h_i=h_*\}+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first assertion, the matrix of row leading coefficients is
+invertible. Normalize it to $I$ by constant right multiplication.
+The leading matrix is a free parameter, so this does not change the
+codimension. The $rH$ remaining coefficients give the relations in
+\[
+             F[z]^r/T F[z]^r,\qquad
+             z^u e_i\quad (0\le u<h_i).
+\]
+The displayed vectors form a basis. Reduction by the columns lowers the
+relative degree until it is negative, and a nonzero column combination has
+nonnegative relative degree by the leading vectors. Multiplication by $z$
+is nilpotent by the adjugate identity.
+
+Nilpotent operators on $F^H$ have dimension at most $H^2-H$, since one
+can choose a full flag and a strictly triangular matrix, each with
+$H(H-1)/2$ parameters. Mark $r$ vectors whose successive images, in
+strings of the prescribed lengths $h_i$, form a basis. The relations for
+the next images determine all $rH$ coefficients above. Conversely each
+normalized $T$ in question arises in this way. Simultaneous change of
+basis acts freely on the marked operators since it acts freely on the
+strings. The dimension is at most $H^2-H+rH-H^2=rH-H$.
+
+For the singular locus take first rank $r-1$ over $F(z)$, with primitive
+left kernel row $\lambda$. Put $M=\max_i(\deg\lambda_i+h_i)$. We claim that
+\begin{equation}\label{sf:surj}
+     v\longmapsto\lambda v,\qquad
+     \bigoplus_i F[z]_{\le h_i}\longrightarrow F[z]_{\le M}
+\end{equation}
+is onto. Indeed, take a basis $U$ of the polynomial kernel as in
+Lemma~\ref{sf:bases}. Every $\kappa_j$ is nonpositive, since the columns
+of $T$ have relative degree at most zero and span the kernel over $F(z)$.
+The signed maximal minors of $U$ give $\lambda$ up to a nonzero constant.
+Deleting row $i$ bounds the degree of the minor by
+$H-h_i+\sum_j\kappa_j$. At least one bound is attained by independence
+of the leading vectors. Thus $M=H+\sum_j\kappa_j\le H$.
+The kernel in \eqref{sf:surj} has dimension $\sum_j(1-\kappa_j)$,
+leaving $H+r-\sum_j(1-\kappa_j)=M+1$ for the image.
+
+It follows that each of the $r$ columns satisfies $M+1$ independent
+equations. Choosing $\lambda$ up to scale takes at most
+$\sum_i(M-h_i+1)_+-1$ parameters. Thus the codimension is at least
+\[
+       1+\sum_i\min(h_i,M+1)\ \ge\ 1+\sum_i\min(h_i,h_*+1).
+\]
+There are only finitely many possible $M$. The same bound holds on the
+closure, which contains every lower rank. Indeed keep $q<r-1$ independent
+columns and perturb $r-1-q$ others by adding small multiples of constant
+vectors extending the first $q$ over $F(z)$. The rank becomes exactly
+$r-1$. The case $r=1$ is immediate.
+
+Finally the rows of least bound, written as vectors of $r(h_*+1)$
+coefficients, may already be dependent over $F$. This locus has exactly
+the codimension on the right in \eqref{sf:loss}, by choosing all but one
+of these rows independently and the last in their span on a dense
+subset of that locus. This proves equality.
+\end{proof}
+
+\section{Eliminating the complex columns}\label{sf:mixed}
+
+Fix $X$ and put $j=\dim_\CC(X\cap iX)$, $k=a-j$.
+Choose a complex basis $\xi_1,\ldots,\xi_j$ of $X\cap iX$, and complete
+the pairs $\xi_l,i\xi_l$ to a real basis of $X$ by $\eta_1,\ldots,\eta_{2k}$.
+Together the $\xi_l$ and $\eta_i$ are complex independent.
+Indeed in the quotient by $X\cap iX$ the image of $X$ meets its multiple
+by $i$ just in zero. The matrices
+\[
+           S=(V\xi_l)_{l=1}^j,\qquad Q=(V\eta_i)_{i=1}^{2k}
+\]
+therefore vary freely over the complex polynomial matrices of degree at
+most $d$ of their respective sizes. A real determinant of complex columns
+means that each entry is written as a pair of real coordinates. Up to sign
+the determinant we need is $\det_\RR[S,iS,Q]$.
+
+\begin{proposition}\label{sf:fixed}
+For fixed $X$ the condition $\det_\RR[S,iS,Q]\in\RR z^{2ad}$ has real
+codimension at least $2ad$.
+\end{proposition}
+
+\begin{proof}
+If $j=0$, the matrix is arbitrary over $\RR$ and we use
+Lemma~\ref{sf:prices} with all bounds $d$. If $j=a$, the determinant
+is, up to sign, $(\det S)\overline{\det S}$ with conjugation on
+coefficients. Thus $\det S\in\CC z^{ad}$ and the same lemma over
+$\CC$ suffices. For $0<j<a$, the locus where $S$ has rank less than $j$
+costs at least $ad+1$ complex conditions. Indeed adjoining any $k$ more
+columns of degree at most $d$ gives a singular square matrix.
+
+Suppose now that $S$ has full column rank. Let $U$ have as columns a
+basis of the saturation of its column space, and $P$ as rows a basis
+of its polynomial left kernel. Use Lemma~\ref{sf:bases} with all shifts
+zero for both. Let $\epsilon_l$ be the column degrees of $U$ and
+$\delta_i$ the row degrees of $P$. Every $\epsilon_l\le d$ since the
+columns of $S$ generate the rational span. We have
+\[
+        s=\sum_i\delta_i=\sum_l\epsilon_l,\qquad t=jd-s\ge0 .
+\]
+In fact complementary maximal minors of $P$ and $U$, with signs, are
+proportional over $\CC(z)$ by orthogonality. This follows at once on
+writing one space as a graph and its annihilator as the negative transpose
+graph. The factor is constant by primitivity of both lists. Their largest
+degrees are the two displayed sums, by leading independence. This is the
+degree identity for dual minimal bases \cite[Theorem~2.12]{sf:d}.
+
+For one column $q$ of $Q$ the map
+\[
+       q\longmapsto Pq,\qquad
+       \CC[z]_{\le d}^a\longrightarrow
+       \bigoplus_{i=1}^k\CC[z]_{\le d+\delta_i}
+\]
+is onto. Its kernel consists of combinations of the columns of $U$
+with coefficients of degrees at most $d-\epsilon_l$, of total dimension
+$j(d+1)-s$. This leaves exactly $k(d+1)+s$ dimensions for the image.
+
+\subsection*{The cost of a list of degrees}
+For a fixed list $\delta$, put
+\[
+                   u=\sum_{i,l=1}^k(\delta_i-\delta_l-1)_+ .
+\]
+The complex codimension of the corresponding $S$ is at least
+\begin{equation}\label{sf:cost}
+                            kt+u .
+\end{equation}
+Indeed $P$ takes at most $a(k+s)$ parameters. For fixed $P$ the $j$
+columns of $S$ take at most $j(j(d+1)-s)$ by the preceding kernel count.
+For fixed $S$ we have counted at least
+\[
+               \sum_{i,l}(\delta_i-\delta_l+1)_+=k^2+u
+\]
+parameters of bases. To see this, replace $P$ by $LP$ with
+$\deg L_{il}\le\delta_i-\delta_l$, a negative bound forcing zero.
+Order the degrees increasingly. The matrix $L$ is block lower triangular,
+and we require invertibility on the constant diagonal blocks. It has
+constant nonzero determinant and the new leading rows are independent
+by the same block triangular form. Different $L$ give different bases.
+Subtracting the fibre dimension from the parameter count gives
+\[
+    aj(d+1)-a(k+s)-j\big(j(d+1)-s\big)+k^2+u=kt+u .
+\]
+All lists are bounded by $jd$. The conditions used here are semialgebraic,
+since the basis property is expressed by orthogonality, independence
+of leading vectors and the absence of a common complex root of the maximal
+minors. The last condition is equivalent to their generating the unit
+ideal. It is semialgebraic by projection, with the root represented by
+two real coordinates.
+
+\subsection*{Factoring off the determinant of the kernel coordinates}
+Write $S=UB$. The maximal minors give $\deg\det B\le jd-s=t$.
+Since $P$ is a split surjection with kernel generated by $U$, choose a
+polynomial right inverse $J$. Then $[U,J]$ is invertible over $\CC[z]$.
+In these coordinates the two blocks of $S$ and $Q$ give
+\begin{equation}\label{sf:factor}
+    \det_\RR[S,iS,Q]
+      = c\,(\det B)\overline{\det B}\,\det_\RR(PQ),\qquad
+          c\in\RR\setminus\{0\}.
+\end{equation}
+Indeed the lower block of the inverse is $P$, and the upper left real
+block represents $B$ as a complex linear map. The determinant of the
+change of basis is constant.
+
+The last matrix in \eqref{sf:factor} is arbitrary with row bounds
+$d+\delta_i$, each repeated twice. Their sum is $H=2(ad-t)$.
+If the product is a nonzero multiple of $z^{2ad}$, its last factor is a
+nonzero multiple of $z^H$, by the degree bounds and unique factorization.
+If the product vanishes, the last factor vanishes. For
+$\delta_*=\min_i\delta_i$ we have
+\[
+            \sum_i(\delta_i-\delta_*-1)_+\le u
+\]
+by retaining just one minimum column of the double sum.
+Lemma~\ref{sf:prices} gives real codimension at least $H-2u$ in either
+case. With \eqref{sf:cost} this gives at least
+\[
+                 2(kt+u)+2(ad-t)-2u
+                 =2ad+2(k-1)t\ \ge\ 2ad .
+\]
+The singular case has one further condition by \eqref{sf:loss}.
+\end{proof}
+
+\begin{example}
+For $a=b=3$, $j=1$, take $S=(1,z^6,0)^\top$. The rows
+$(0,0,1)$ and $(-z^6,1,0)$ of $P$ give degrees $0,6$.
+The four bounds on the last matrix are $6,6,12,12$.
+The singular locus has codimension $27$, although $H=36$.
+But $u=5$ here. It takes at least ten real conditions on $S$ to
+produce these bounds, leaving at least $37$ in all.
+To see the surjection in this case, write $Pq=(q_3,q_2-z^6q_1)^\top$.
+The two contributions to the last row overlap at one power.
+\begin{center}
+\begin{tikzpicture}[x=.46cm,y=.42cm,font=\small]
+  \foreach \j in {0,...,12} \node at (\j+.5,2.75) {\scriptsize\j};
+  \node[anchor=east] at (-.12,2.75) {\scriptsize degree};
+  \foreach \y/\x/\lab in {1.5/0/{q_2},.5/6/{-z^6q_1}}{
+     \node[anchor=east] at (-.12,\y) {$\lab$};
+     \fill[black!7] (\x,\y-.42) rectangle ++(7,.84);
+     \fill[black!28] (6,\y-.42) rectangle ++(1,.84);
+     \draw (\x,\y-.42) rectangle ++(7,.84);
+     \foreach \j in {1,...,6}\draw[black!50] (\x+\j,\y-.42)--++(0,.84);
+  }
+  \draw[thin] (6.5,0)--++(0,-.3) node[below] {\scriptsize one free coefficient};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsection{Dimension of the incidence of exceptional planes}
+Let $D$ denote the real dimension of the space of $V$. The real
+Grassmannian of the $X$ has dimension $4ab=2ad=n$. By
+Proposition~\ref{sf:fixed} the incidence of exceptional $(V,X)$
+has dimension at most $D$. If $j<a$, every nonempty fibre over $V$
+in this part has dimension at least one. It contains $e^{i\theta}X$,
+since complex linearity rotates the image by a real matrix of determinant
+one. Only $\pm1$ stabilize $X$, as invariance under any nonreal scalar
+would imply $iX=X$. Thus this part projects to dimension at most $D-1$.
+If $j=a$, the $X$ themselves take only $2ab$ real parameters, as they
+form $\Gr_\CC(a,a+b)$. The image has dimension at most $D-2ab$.
+This proves \eqref{sf:test}.
+
+\section{From a missing polynomial to an open set of systems}\label{sf:systems}
+
+We give the argument of \cite[Proposition~2.3]{sf:f}, following the
+criterion of Byrnes and Anderson \cite[Theorem~1]{sf:ba}.
+The point of excluding the zero polynomial is to allow unbounded gains.
+
+Let $M$ be the row of maximal minors of a matrix $W$ satisfying
+\eqref{sf:test}. Let $x$ range over the compact set of unit decomposable
+vectors in $\bigwedge^m\RR^{m+p}$, the wedges of orthonormal $m$-frames.
+By Cauchy--Binet no $Mx$ belongs to the line $\RR z^n$.
+There are a neighbourhood of $M$ in the full coefficient space of rows
+of polynomials of degree at most $n$ and an $\varepsilon>0$ such that
+no pairing in this neighbourhood vanishes or has degree $n$ with all
+roots in $|z|\le\varepsilon$. Otherwise take rows converging to $M$,
+radii tending to zero and a convergent subsequence of the unit vectors.
+The leading coefficients stay bounded. Every coefficient of degree
+$l<n$ tends to zero by the bound $\binom nl\varepsilon^{n-l}$ times the
+absolute leading coefficient. The limiting pairing would lie in
+$\RR z^n$.
+
+Shrink $\varepsilon$ so $W(\varepsilon)$ has full row rank, possible
+since some maximal minor is nonzero. Take a real invertible $g$ with
+$W(\varepsilon)g=[I,0]$. Form
+\[
+       [D(s),N(s)]=(s-1)^d W\left(\varepsilon
+                          \frac{s+1}{s-1}\right)g .
+\]
+The row of maximal minors undergoes an invertible linear change on
+the full coefficient space. On the test vectors the action of
+$\bigwedge^m g$ preserves decomposability and one can normalize again.
+On the polynomials the substitution has multiplier $(s-1)^n$.
+A polynomial of degree less than $n$ thus gives a zero at $s=1$, and
+$\real s<0$ implies $|\varepsilon(s+1)/(s-1)|<\varepsilon$.
+Consequently no pairing near the transformed row has degree $n$ with
+all roots in the open left half-plane.
+
+Write $D=s^d I+\sum_{l<d}D_l s^l$ and $N=\sum_{l<d}N_l s^l$.
+Take $C=[I,0,\ldots,0]$, put $N_{d-1},\ldots,N_0$ down the block
+column $B$ and $-D_{d-1},\ldots,-D_0$ down the first block column
+of $A$. Set the superdiagonal blocks of $A$ to $I$ and the rest to
+zero. Block elimination in this companion matrix gives
+\[
+   \det(sI-A-BKC)=\det(D-NK)=
+   \det\left([D,N]\binom{I}{-K}\right).
+\]
+The test vector here consists of the maximal minors of $\binom{I}{-K}$,
+up to normalization. These are, with fixed signs, all the minors of $K$
+including $1$. They are linearly independent as polynomials, since
+each monomial records its two index sets.
+
+For an arbitrary triple expand
+\[
+     \det\begin{pmatrix}sI-A&B\\KC&I\end{pmatrix}
+         =\det(sI-A-BKC)
+\]
+along the last $p$ rows, using $[KC,I]=[K,I]\diag(C,I)$.
+The coefficients in the same list of minors are polynomials in $s$
+and the entries of the triple. By independence and Cauchy--Binet,
+at our companion triple they equal the transformed row. Continuity
+therefore gives the required open set in the space of \emph{all}
+triples. This proves Theorem~\ref{sf:main}. Translating $A$ by $\rho I$
+gives, for any prescribed $\rho>0$, an open set on which every gain
+leaves a pole with real part at least $\rho$.
+
+\section{Five values for a system with four states}
+
+In the smallest case one can check the obstruction without a change
+of variable. Take the companion construction above for
+\[
+   D(s)=(s^2-s+1)I+sJ,\qquad N(s)=(s-2)I-sJ,\qquad
+   J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Write $(q,x,y,z,w,h)=(1,K_{11},K_{12},K_{21},K_{22},\det K)$
+and allow a common rescaling. The polynomial $\det(D-NK)$ rescales to
+\[
+  F(s)=\big((s^2-s+1)^2+s^2\big)q
+     -\big((s^2-s+1)(s-2)-s^2\big)(x+w)
+     +s(s^2-1)(y-z)+\big((s-2)^2+s^2\big)h .
+\]
+Every stable polynomial satisfies $|F(t)|\le|F(1)|$ on $[-1,1]$ by
+comparing distances to each root. Yet $F(-1)=5F(1)$, so testing at
+$-1,-\frac12,0,\frac12$ gives five distinct zeros including $1$.
+The four coefficient polynomials above are independent by comparison
+of powers, so $q=h=x+w=y-z=0$. The relation $qh=xw-yz$ now gives
+$x^2+y^2=0$. This excludes even a unit limit of rescaled gain vectors.
+The same compactness argument as in \S\ref{sf:systems}, applied just
+to these inequalities, proves failure on an open neighbourhood.

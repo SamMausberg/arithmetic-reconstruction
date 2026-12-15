@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,inner sep=2pt]
+\node (k) at (0,0) {$\ker(c-ba)$};
+\node (x) at (2.7,0) {$W_0$};
+\node (y) at (5,1.35) {$W_1$};
+\node (z) at (7.3,0) {$W_2$};
+\draw[{Hooks[right]}-{Stealth}] (k)--(x);
+\draw[->] (x)--node[above left] {$a$} (y);
+\draw[->] (y)--node[above right] {$b$} (z);
+\draw[->] (x)--node[above] {$c$} (z);
+\node at (0,-.64) {$u$};
+\node at (2.7,-.64) {$u$};
+\node at (7.3,-.64) {$cu=bau$};
+\draw[|->,black!68] (.24,-.64)--(2.46,-.64);
+\draw[|->,black!68] (2.94,-.64)--(6.5,-.64);
+\end{tikzpicture}

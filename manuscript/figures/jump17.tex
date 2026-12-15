@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.244cm,y=.138cm,font=\small]
+\draw[->] (0,0)--(48,0) node[right] {$n$};
+\draw[->] (0,0)--(0,23.8);
+\node[above right] at (0,22.6) {factors};
+\draw[gray!45,dashed] (0,10)--(47,10);
+\draw[gray!45,dashed] (0,21)--(22,21);
+\foreach \y in {10,21}{\node[left=2pt] at (0,\y){$\y$};}
+\draw[line width=1pt,black] (2,1)--(22,21);
+\foreach \a/\b/\y in {23/30/20,31/36/19,37/40/18,41/42/17,43/47/10}
+  \draw[black,line width=1.05pt] (\a,\y)--(\b,\y);
+\foreach \x/\y in {22/21,30/20,36/19,40/18,42/17}{
+ \draw[gray!58,dotted] (\x,0)--(\x,\y);
+ \fill[black] (\x,\y) circle (2.1pt);}
+\foreach \x in {22,30,36,40}{\node[below=2pt] at (\x,0) {$\x$};}
+\node[below right=2pt] at (41.4,0) {$42$};
+\node[font=\small,align=left,anchor=west,fill=white] at (19,4.3){Every deletion uses at most ten.};
+\end{tikzpicture}

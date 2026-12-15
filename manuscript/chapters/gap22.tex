@@ -1,0 +1,637 @@
+\newcommand{\CC}{\mathbb C}
+
+\noindent
+Take two invertible matrices $A,B$ of order $n$. How many entries of
+$\diag(A,B)$ must one change to reduce its rank to $n$? If changes are allowed on a nearby matrix the answer is at most $n$. Indeed
+\[
+ \begin{pmatrix} A&0\\tBA&B\end{pmatrix}
+ \quad\longmapsto\quad
+ \begin{pmatrix} A&t^{-1}I\\tBA&B\end{pmatrix}
+\]
+works for every $t\ne0$. The changes have no finite limit. One can see why before calculating them. The transposed block of the inverse is zero. A diagonal block there would also work, with the reciprocal of each nonzero diagonal entry giving a finite correction.
+
+Write $D_r$ for the matrices of rank at most $r$, and $E_S$ for those supported on $S$. The rigidity $R_M(r)$ is the least $s$ such that
+\[
+                       M\in\bigcup_{|S|=s}(D_r+E_S).
+\]
+For the border rigidity $\bar R_M(r)$ take the closure of this union. Over $\CC$ the ordinary and Zariski closures agree since the union is constructible. We work over $\CC$ unless otherwise indicated.
+
+\begin{theorem}
+Let $0\le r<N$, $q=N-r$ and $k=\min(q,r)$. Among invertible matrices of order $N$ the least value of $\bar R_M(r)$ is $q$. Among those attaining this minimum the largest value of $R_M(r)$ is
+\begin{equation}\label{gap:answer}
+                   q-k+kq-\lfloor k^2/4\rfloor .
+\end{equation}
+The maximum is attained by integral matrices, even when arbitrary complex changes are allowed.
+\end{theorem}
+
+At order $2n$ and rank $n$ the maximum in \eqref{gap:answer}
+is $n^2-\lfloor n^2/4\rfloor=\lceil3n^2/4\rceil$.
+At order $100$ and rank $50$ the two costs can be $50$ and
+$1875$, against an unrestricted maximum of $2500$.
+Section~\ref{gap:grid} gives examples by repeated squaring,
+and entries of bounded algebraic degree suffice to approach
+the maximum at half rank. For earlier strict gaps including
+target rank one see \cite[\S5]{eq:klps}.
+
+\section{The rank cost of a prescribed zero corner}
+
+First recall two counts. Among $u$ by $v$ matrices those of rank $c$ have codimension $(u-c)(v-c)$. On choosing an invertible minor of order $c$ the remaining rectangle is determined by its Schur complement. The same calculation gives an upper bound on the number of changes needed to reach rank at most $c$ from any matrix. If the original rank is below $c$, do nothing.
+
+The upper bound applies also to the restriction of a matrix to a prescribed $v$-dimensional space in its domain. Choose $v$ coordinate functions which restrict to a basis of the dual space. Use the dual basis in the domain of the restriction. Each change in the restricted matrix now costs a single change in the original one.
+
+\begin{lemma}\label{gap:cross}
+In the space of matrices
+\begin{equation}\label{gap:form}
+               X=\begin{pmatrix}A&B\\ C&0\end{pmatrix},
+       \qquad A\text{ of order }a,\quad 0\text{ of order }d,
+\end{equation}
+the conditions $\rk C=x$, $\rk X\le h$ have codimension
+\begin{equation}\label{gap:codim}
+          (a-x)(d-x)+(a-h+x)_+(a+d-h)_+
+\end{equation}
+for $0\le x\le\min(a,d,h)$. Here $u_+=\max(0,u)$.
+If $a\le d$, every $X$ in \eqref{gap:form} can be brought down to rank at most $a$ by changing at most $ad-\lfloor a^2/4\rfloor$ entries outside the zero corner.
+\end{lemma}
+\begin{proof}
+After fixing $C$, restrict $[A\ B]$ to the kernel of $[C\ 0]$. Its rank on this space of dimension $a+d-x$ must be at most $h-x$. Restriction is surjective on the space of linear maps, so the two counts add.
+
+For the second assertion put $x=\lfloor a/2\rfloor$. Reduce $C$ to rank at most $x$ at a cost of at most $(a-x)(d-x)$. Take any $(a+d-x)$-dimensional subspace of the new kernel. On it reduce the top map to rank at most $a-x$ at a cost of at most $xd$. The remaining directions add at most $x$ to the rank. The sum of the costs is $ad-x(a-x)$.
+\end{proof}
+
+\section{Which changes go to infinity?}
+
+Fix $s$ positions in distinct rows and distinct columns. Write their
+changes as $-U\Delta V^\top$, with columns of $U,V$ the corresponding
+coordinate vectors and $\Delta$ diagonal. For invertible $M$ put
+$K=V^\top M^{-1}U$. Thus $K$ uses the columns of the pattern as
+rows, and vice versa.
+
+\begin{proposition}\label{gap:inverse}
+The largest rank drop on this pattern equals the largest dimension
+of the solution space in $z\in\CC^s$ of
+\[
+             (z_i,(Kz)_i)\in L_i\qquad(1\le i\le s),
+\]
+where each $L_i$ is a line through zero other than the horizontal
+axis. For the border drop allow all lines.
+\end{proposition}
+\begin{proof}
+For $L_i=\langle(\delta_i,1)\rangle$ the equations are
+$z=\Delta Kz$. The map $z\mapsto M^{-1}Uz$ identifies this kernel
+with that of $M-U\Delta V^\top$, with inverse $x\mapsto\Delta V^\top x$.
+Allowing all lines gives a closed condition for each prescribed
+minimum drop, by the minors and projectivity of $(\mathbb P^1)^s$.
+Conversely replace each horizontal line by $\langle(1,t)\rangle$
+and add $t$ to the corresponding diagonal entry of $K$. This
+leaves the equations unchanged. Make these additions in $M^{-1}$
+and invert again. The new matrix tends to $M$ as $t\to0$.
+\end{proof}
+
+These are exactly the projective diagonal completions
+of \S\ref{nm:compact}. Here the slope is the reciprocal of the correction.
+For instance, on a prescribed matching of
+size nine in any order $N\ge9$, a general matrix admits exactly
+$42$ repairs dropping three ranks. Indeed $K$ is general, the
+$42$ completions of Theorem~\ref{nm:tableaux} avoid the original diagonal
+values, since these are free. A vertical line would require corank
+three on a smaller principal square with fewer than nine unknowns,
+excluded by codimension nine.
+Reciprocation gives all repairs. The same argument transfers every
+even real count from $0$ to $42$ on open sets by Theorem~\ref{typical}.
+
+Rank subadditivity requires at least $q=N-r$ changes, and at
+equality their positions must form a matching. For $s=q$ the
+equations must hold for \emph{every} $z$. Thus
+\[
+  \bar R_M(r)=q \iff K\text{ is diagonal for some matching of size }q.
+\]
+For $R_M(r)=q$ require also that its diagonal entries be nonzero.
+The number $\ell$ of zeroes counts exactly the changes forced
+to infinity on this matching.
+
+Make the $q-\ell$ finite corrections to obtain $M'$. Delete the
+rows and columns of the other $\ell$ positions. The remaining
+square has rank $r-\ell$. Indeed its kernel consists of the
+vectors $x$ vanishing on the deleted columns with $M'x$ supported
+on the deleted rows. These are precisely $x=M^{-1}Uz$ for
+arbitrary $z$, by diagonality of $K$. Hence $\ell\le\min(q,r)$.
+
+One can also see the rank $r-\ell$ directly. On a convergent
+sequence of matrices, pass to a subsequence on which every
+correction converges in the Riemann sphere. The block of the
+$\ell$ divergent corrections is a divergent diagonal plus a
+bounded matrix after permuting rows and columns. Its inverse
+tends to zero by row scaling. Its Schur complement therefore
+tends to the complementary square of $M'$ and has rank at most
+$r-\ell$. Conversely $\rk M'\ge r+\ell$ and deleting $\ell$
+rows and columns costs at most $2\ell$ in rank.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.89,font=\small]
+\draw (0,0) rectangle (3,3) (.94,0)--(.94,3) (0,2.06)--(3,2.06);
+\draw[fill=black!12] (.94,0) rectangle (3,2.06);
+\foreach \v in {.15,.47,.79}{\fill (\v,{3-\v}) circle (1.8pt);}
+\node at (1.97,1.03) {$\rk=r-\ell$};
+\node at (.47,3.33) {$\ell$};
+\draw[->] (3.24,1.5)--(4.02,1.5);
+\begin{scope}[xshift=4.26cm]
+\draw (0,0) rectangle (3,3) (.94,0)--(.94,3) (0,2.06)--(3,2.06);
+\draw[fill=black!24] (.94,1.27) rectangle (1.73,2.06);
+\draw[thin,dashed] (1.73,0)--(1.73,3) (0,1.27)--(3,1.27);
+\node at (1.335,1.665) {$P$};
+\node at (1.335,3.33) {$r-\ell$};
+\end{scope}
+\draw[->] (7.5,1.5)--(8.28,1.5);
+\begin{scope}[xshift=8.52cm,yshift=.395cm]
+\draw (0,0) rectangle (2.21,2.21) (.94,0)--(.94,2.21) (0,1.27)--(2.21,1.27);
+\draw[fill=black!12] (.94,0) rectangle (2.21,1.27);
+\node at (.47,1.74) {$A$}; \node at (1.575,1.74) {$B$};
+\node at (.47,.635) {$C$};\node at (1.575,.635) {$0$};
+\node at (.47,2.54) {$\ell$};\node at (1.575,2.54) {$q$};
+\end{scope}
+\end{tikzpicture}
+\caption{The dots correspond to the zeroes on the diagonal of $K$. In the complementary square choose a pivot $P$ of full rank. Eliminating $P$ leaves a zero square of order $q$.}
+\end{figure}
+
+Take the Schur complement of this pivot in $M'$. Each change in the result lifts to a single change outside the pivot rows and columns. Lemma~\ref{gap:cross} with $a=\ell$, $d=q$ now gives a total cost at most
+\[
+                 q-\ell+\ell q-\lfloor\ell^2/4\rfloor .
+\]
+This is nondecreasing up to $\ell=k$ since the increment from $\ell-1$ to $\ell$ is $q-1-\lfloor\ell/2\rfloor$.
+
+Conversely $C(A+t^{-1}I)^{-1}B$ in place of the zero block
+in \eqref{gap:form} gives the required limit by changing $a$
+diagonal entries. This lifts across a fixed pivot.
+
+\section{Attaining the largest gap by a dimension count}
+
+The following observation allows arbitrary changes, even in the prescribed part of a matrix. Dimensions here are algebraic dimensions.
+
+\begin{lemma}\label{gap:cone}
+Let $W$ be a closed cone of matrices. For every fixed matrix $H$,
+\[
+                \dim\bigl(W\cap(H+D_r)\bigr)\le \dim(W\cap D_r).
+\]
+Consequently, if $W$ is irreducible, a general member has rigidity at least $\operatorname{codim}_W(W\cap D_r)$.
+\end{lemma}
+\begin{proof}
+For each nonempty irreducible component $Z$ on the left take the closure of $(tM,t)$ for $M\in Z$ and $t\ne0$. This has dimension $\dim Z+1$ and contains the origin. Cutting by $t=0$ leaves dimension at least $\dim Z$ by the principal ideal theorem. At the cut the conditions $tM\in W$, $tM-tH\in D_r$ give the claim. For the consequence, varying $H$ on a fixed set of $s$ positions adds at most $s$ to the dimension by the fibre dimension bound. There are only finitely many such sets.
+\end{proof}
+
+For the reverse bound we need the following observation, also
+useful when the target is a prescribed set of replies to tests.
+
+\begin{lemma}\label{gap:coordinatecost}
+In a coordinate space $W$ over an algebraically closed field, the
+fewest coordinates of a general point one has to change to reach a
+fixed nonempty constructible subset $Z$ is $\operatorname{codim}_W Z$.
+\end{lemma}
+\begin{proof}
+Allowing $s$ changes adds at most $s$ to the dimension, since
+there are only finitely many supports. Conversely, on a largest
+component of the closure choose a transcendence basis from the
+coordinate functions. The projection of $Z$ on these coordinates
+contains a dense open set by constructibility. Keep them and
+change the rest.
+\end{proof}
+
+With $Z=W\cap D_r$ we obtain equality in Lemma~\ref{gap:cone}
+for coordinate spaces, even though the changes there could be
+made outside $W$. For the two blocks
+in the opening example this gives
+$\min_{i+j\le n}((n-i)^2+(n-j)^2)=\lceil n^2/2\rceil$.
+
+\subsection{One family for all ranks}
+
+We prove sharpness for each prescribed number $k$ of infinite
+changes, $0\le k\le\min(q,r)$. Divide the rows into $q,r$
+and the columns into $k,N-k$. Take $W$ to
+be the coordinate space whose free positions are
+\begin{equation}\label{gap:shape}
+          j\le k\quad\text{or}\quad i>q\quad\text{or}\quad
+                    k<i=j\le q .
+\end{equation}
+This space contains the identity. In block sizes $k,q-k,r$ its
+invertible members are lower block triangular with diagonal
+middle block. Their inverses have the same form. Match the
+first $k$ columns with the last $k$ rows and use the middle
+diagonal as the remaining positions. Then $K$ is diagonal with
+exactly $k$ zeroes. Hence the border cost is $q$.
+
+To compute the codimension of $W\cap D_r$, suppose $j$ of the $q-k$
+indicated diagonal entries are nonzero. Let $x$ be the rank of the
+first $k$ columns on the other $q-j$ upper rows. The upper $q$ rows
+have rank $j+x$. On their kernel the lower $r$ rows must have rank
+at most $r-j-x$. For $j+x\le r$ the three conditions together cost
+\begin{align*}
+       q-k-j+(q-j-x)(k-x)+q(j+x)
+          &=q-k+qk+j(q-k-1)-x(k-j-x)\\
+          &\ge q-k+qk-\lfloor k^2/4\rfloor .
+\end{align*}
+Indeed $j=0$ if $q=k$. Equality holds for $j=0$ and
+$x=\lfloor k/2\rfloor$. Lemma~\ref{gap:cone} now gives sharpness.
+Integral points are Zariski dense in $W$ and the border construction
+works over the reals at real points. This includes $r=0$ and proves
+the theorem by taking $k=\min(q,r)$. We use that value henceforth.
+
+% closed22
+\section{When is the sum closed?}\label{gap:closed}
+
+Let $\mathcal L_{m,n}(r,s)$ be the $m$ by $n$ matrices repairable
+to rank at most $r$ in at most $s$ changes. Tanner, Thompson and Vary
+\cite[Theorem~1.1, Conjecture~2.1]{gap-ttv} proved nonclosedness
+in two square ranges. We settle their conjecture and the rectangular
+case.
+
+\begin{theorem}\label{gap:ttv}
+Over $\mathbb R$ or $\CC$, with the ordinary topology, $\mathcal L_{m,n}(r,s)$ fails to be closed exactly when
+\[
+            r\ge1,\qquad a=m-r\ge2,\qquad b=n-r\ge2,
+                    \qquad 1\le s<ab.
+\]
+In this range put $t=ab-s+1$ and
+\[
+          l=\max\bigl(2,\max\{j\le\min(a,b):j(j+1)/2\le t,\ j\in\mathbb N\}\bigr).
+\]
+There is a family of dimension $mn-ab+s-1$ whose general member has
+\[
+                   \bar R_M(r)=s,\qquad R_M(r)=s-1+l.
+\]
+One can take rational matrices with these same costs over $\CC$ and with a real approximating sequence.
+\end{theorem}
+
+At $s=ab-1$ the examples have maximum rigidity $ab$. At $s=1$ the exact cost is $\min(a,b)$. The proof uses just one entry tending to infinity in every case.
+
+\begin{proof}
+If $r=0$ or $s=0$ the set is closed. For $r\ge\min(m,n)$ it is the whole space. Otherwise at most $ab$ changes always suffice, by taking a Schur complement at a pivot of order $r$, unless the rank is already smaller. If $a=1$, a matrix belongs to the set precisely when some nonzero row vector annihilates all but at most $s$ columns. Indeed one entry per remaining column suffices, using a nonzero coordinate of the vector. This is a finite union of closed rank conditions on submatrices. Transpose for $b=1$.
+
+Suppose now that the displayed conditions hold, and transpose if necessary to have $a\le b$. Work on the chart where the upper left square of order $r-1$ is invertible, using the empty pivot for $r=1$. Write the Schur complement as
+\[
+                           \begin{pmatrix} c&v^\top\\ u&Z\end{pmatrix},
+                              \qquad Z\text{ of size }a\text{ by }b .
+\]
+Impose $t$ zeroes on $Z$. If $t=2$ take $(1,1),(2,2)$. Otherwise include the staircase
+\begin{equation}\label{gap:stairs}
+                i+j\le l+1,\qquad i,j\ge1,
+\end{equation}
+and take any further zeroes in the first $l$ rows. There is room, since if $l<a$ one has $t<(l+1)(l+2)/2$, whence $t\le l(l+3)/2\le lb$. Denote by $W$ the complex Zariski closure of this family. The pivot and its two adjacent rectangles, together with the free Schur entries, give independent parameters. Thus $W$ is an irreducible cone of dimension $mn-t$.
+
+An entry change in the Schur complement can be made in the same position of the original rectangle. Replace $Z$ by $zuv^\top$ for $z\ne0$ and $c$ by $1/z$. The resulting Schur complement has rank one. Restore $c$ and the $ab-t$ free entries of $Z$ at a cost of $s$ changes. The result tends to the original matrix as $z\to0$. For an exact repair keep $c\ne0$ and $v$ fixed. Set the first $l$ entries of $u$ to zero and make $Z=uv^\top/c$ with this new $u$. All $t$ prescribed zeroes agree, so this costs at most $l+ab-t$.
+
+We prove the matching lower bound against changes anywhere in the matrix. Put $D=\{M:\rk M\le r\}$, of dimension $mn-ab$. The key estimate is
+\begin{equation}\label{gap:two}
+                      \dim(W\cap D)\le\dim D-l.
+\end{equation}
+The locus of rank below $r$ already costs $a+b+1$ dimensions in $D$. At rank $r$ write $M=XY$ with $X,Y$ of sizes $m$ by $r$ and $r$ by $n$, of full rank. Every fibre has dimension $r^2$, corresponding to a change of basis. Thus codimensions can be counted on pairs $(X,Y)$.
+
+For $t=2$ the two indicated zeroes each force an $r$ by $r$ minor to vanish, adjoining its row and column to the pivot. Each minor factors as a maximal minor of $X$ times a maximal minor of $Y$. The two products are coprime, since the row sets differ, the column sets differ and each determinant is irreducible. Thus their simultaneous vanishing has codimension at least two.
+
+For \eqref{gap:stairs} let $I_i$ be the pivot rows together with the first $i$ rows belonging to $Z$, and define $J_j$ in the same way on columns. For $i+j=l+1$ with $i,j\ge1$, the rectangle $I_i\times J_j$ has rank less than $r$ throughout $W$, by the zero Schur complement there and closedness. Hence either $X_{I_i,*}$ or $Y_{*,J_j}$ has rank less than $r$. Let $p,q$ be the largest indices between $0$ and $l$ giving these drops on the two sides. Since $i\le p$ or $j\le q$ whenever $i+j=l+1$, we have $p+q\ge l$. The two independent rank conditions cost $p$ and $q$ dimensions. This proves \eqref{gap:two}.
+
+By Lemma~\ref{gap:cone}, the same dimension bound holds for $W\cap(E+D)$ for any fixed matrix $E$. Allowing $s+l-2$ entries of $E$ to vary gives dimension at most
+\[
+                 mn-ab-l+s+l-2=\dim W-1 .
+\]
+There are only finitely many supports. This excludes every cheaper exact repair on a nonempty open subset of $W$.
+
+For the border cost, the closure for any fixed $s-1$ positions is irreducible, contains $D$ and has dimension at most $mn-ab+s-1=\dim W$. It cannot contain $W$, since equality would put $D$ in $W$, contrary to \eqref{gap:two}. Hence the border cost is exactly $s$ for general parameters. Rational choices are Zariski dense in the parametrization. Both repairs above work over the reals for real data, whereas the two lower bounds allow complex entries.
+\end{proof}
+
+The missing part of $\mathcal L_{m,n}(r,s)$ in its complex closure has the largest possible dimension. Indeed the set is constructible and dense in that closure, whose dimension is at most $mn-ab+s$. Its complement there has dimension at most $mn-ab+s-1$, attained in Theorem~\ref{gap:ttv}. For the real examples the distance to $\mathcal L_{m,n}(r,s)$ is zero and no closest matrix exists.
+
+% binary22
+\section{One binary matrix over every field}\label{gap-binary}
+
+The two independent blocks in the opening example can be binary. We can even require the same pair to work in all characteristics. To keep the determinant equal to one, put the random bits strictly above the diagonal.
+
+\begin{theorem}\label{gap-allfields}
+Let $A,B$ be upper unitriangular matrices of order $n$ with independent fair bits above their diagonals. Put $M=\diag(A,B)$. With probability $1-2^{-\Omega(n^2)}$, simultaneously over every field,
+\[
+                    \bar R_M(n)=n,\qquad R_M(n)>n^2/4096 .
+\]
+Here the border is taken over the algebraic closure and the lower bound allows arbitrary changes over that closure.
+\end{theorem}
+
+The inverse is block diagonal in every characteristic. Its
+upper right block gives $K=0$ in Proposition~\ref{gap:inverse},
+whose proof works over every algebraically closed field.
+
+\subsection{Long chains in two random triangular supports}
+A chain of positions is strictly increasing in both indices. Take independent uniform subsets of the two strict upper triangles, and let $L_1,L_2$ be their longest chain lengths. We first show
+\begin{equation}\label{gap-tail}
+            \Pr(L_1+L_2\le n)\le 2^{-n^2/120+O(n)}.
+\end{equation}
+
+Use the first $4m$ indices with $m=\lfloor n/4\rfloor$, dividing each array into tiles of order four. In a whole tile the longest chain length $X$ has counts
+\[
+\begin{array}{c|rrrrr}
+  X &0&1&2&3&4\\ \midrule
+  \text{number of subsets}&1&1007&23824&36608&4096 .
+\end{array}
+\]
+One can check the five counts by running through the $2^{16}$ arrays $b$ of bits. With zero boundary values, fill
+$u_{ij}=\max(u_{i-1,j},u_{i,j-1},u_{i-1,j-1}+b_{ij})$ and count $u_{44}$. The recursion considers the last row, the last column and the corner. Thus
+$\mathbb E\,4^{-X}=9319/2^{18}<2^{-24/5}$.
+
+Along the $j$th tile diagonal above the main diagonal the chains concatenate. The sum $Y_j$ of the $2(m-j)$ lengths on this diagonal in the two arrays is therefore at most $L_1+L_2$. Consequently
+\[
+            \Pr(Y_j\le n)\le 4^n\mathbb E\,4^{-Y_j}
+                      \le 2^{2n-48(m-j)/5}.
+\]
+The different tile diagonals use disjoint sets of bits. Multiply these bounds for $1\le j\le\lfloor m/6\rfloor$. The exponent is $-2m^2/15+O(m)$, giving \eqref{gap-tail}.
+
+\subsection{Encoding a repair by polynomial coefficients}
+Fix a set $S$ of $s=\lfloor n^2/4096\rfloor$ positions that may be changed. Use a free variable at each of these positions. Put a binary variable at every remaining random position and keep the other entries fixed. Write $D=n(n-1)$ for the original number of bits. Over the integers impose all minors of order $n+1$ and the equations $x^2=x$ on binary variables.
+
+Give a variable in position $(i,j)$ weight $ij$, using the indices of the whole matrix. In a monomial, replace repeated binary factors by a single copy. If the binary factors include a chain of length $n+1$, use the minor on its rows and columns to replace the chain product by the other terms with appropriate signs. Its coefficient is one. Its weight is strictly largest by the rearrangement inequality, since the rows and columns are paired in increasing order. Constants in other terms can only decrease their weight. Chains from the two diagonal blocks may be concatenated.
+
+Both rules preserve values on every solution in any field. They strictly decrease weight and never increase degree. Thus a polynomial of degree at most $D$ reduces to an integral combination of at most
+\begin{equation}\label{gap-monomials}
+               H=\binom{D+s}{s}\,2^{D-n^2/120+O(n)}
+\end{equation}
+possible monomials. Indeed the first factor counts the choices of exponents on the free variables. The remaining factors form a squarefree subset with $L_1+L_2\le n$, counted by \eqref{gap-tail} even if all original bit positions are allowed.
+
+For each assignment of the remaining bits form its indicator, the product of $x$ on the ones and $1-x$ on the zeroes. Reduce these polynomials by the rules just given, choosing any fixed order. Arrange their coefficients as the columns of an integer matrix $W$ with at most $H$ rows. Every entry has $O(n^5\log(2n))$ bits. Indeed, an indicator starts with at most $2^D$ terms. Each term has weight at most $4n^2 D$ and each replacement produces at most $(n+1)!$ terms of coefficient $\pm1$ before collection.
+
+\subsection{Varying the characteristic}
+A successful assignment gives, by evaluation at a completion, a row vector whose product with $W$ is the unit row selecting its column. For one field this already bounds the number of successful assignments by $H$. Different assignments, however, may succeed in different characteristics.
+
+Choose $a=\rk_{\mathbb Q} W$ basis columns over $\mathbb Q$, forming $W_0$, and take a nonzero maximal minor $\Delta$ of $W_0$. If $a=0$ there are no successes. Every successful column outside this basis must succeed in positive characteristic. Assign it one such prime $p$. The columns assigned to $p$ are independent modulo the span of $W_0$ over $\F_p$, by the selecting rows, even if the evaluations require different extensions. Hence their number is at most
+\[
+          \rk_{\F_p} W-\rk_{\F_p} W_0
+                   \le a-\rk_{\F_p} W_0\le v_p(\Delta).
+\]
+The last inequality follows by reducing the chosen square minor to Smith form. Summing over all primes contributes at most $\log_2|\Delta|$. By the entry bound and the determinant expansion this is $H$ times at most a polynomial in $n$.
+
+Finally there are at most $2^s$ choices of the bits originally in $S$, and any smaller set of changes can be padded to size $s$. Dividing by $2^D$ and summing over $S$ bounds the failure probability by
+\[
+        \binom{4n^2}{s}2^s\binom{D+s}{s}\,
+                     2^{-n^2/120+O(n)} .
+\]
+The three initial factors together are at most $2^{31s}$ for large $n$, by $\binom ab\le(ea/b)^b$. Since $31/4096<1/120$, this proves Theorem~\ref{gap-allfields}.\hfill$\square$
+
+If all entries of $A,B$ are independent fair bits, the same lower bound argument gives $R_M(n)>n^2/2048$ with probability $1-2^{-\Omega(n^2)}$ simultaneously over all fields. Use tile diagonals on both sides in \eqref{gap-tail}, doubling the exponent, and put $D=2n^2$. In this case the border upper bound still holds, but invertibility is no longer automatic.
+
+% grid22
+\section{The degree of the entries and of the equations}\label{gap:grid}
+
+One can prescribe all the entries and come within any fixed fraction of
+the maximum at half rank using algebraic numbers of bounded degree.
+Compare the square roots of primes in \cite[Corollary~2.19]{lokam}.
+The construction uses the conjugates of the entries, as in
+\cite[\S3]{eq:klps}. We count on the full product of conjugates.
+
+\subsection{Entries of bounded degree}
+
+\begin{theorem}\label{gap:radicals}
+Write $G$ for the maximum in \eqref{gap:answer}. Put zeroes outside
+the positions \eqref{gap:shape}. In those positions put the positive
+real numbers
+\[
+                   p_i^{1/2^b},
+\]
+using distinct odd primes and any positive integer $b$. Then $M$ is
+invertible and over $\CC$
+\[
+          \bar R_M(r)=q,\qquad
+          G-\left\lfloor N^2/b\right\rfloor\le R_M(r)\le G.
+\]
+In particular $b>N^2$ gives the exact maximum.
+\end{theorem}
+
+For $N=2n$ and $r=n$ the lower bound is
+$\lceil 3n^2/4\rceil-\lfloor 4n^2/b\rfloor$. Thus for every
+$\epsilon>0$ we may take $b=\lceil4/\epsilon\rceil$ to lose at most
+$\epsilon n^2$. The degree bound $2^b$ is for each entry separately.
+The degree of the field generated by all the entries grows exponentially
+in the number of free positions.
+
+\begin{proof}
+Let $x$ denote the $D$ free entries in \eqref{gap:shape}. Fix a
+support $S$ of size $s$ and let $V_S$ be the Zariski closure in
+$\CC^D$ of the parameters for which $M(x)$ can be brought down to
+rank $r$ or less by changes in $S$. We claim
+\begin{equation}\label{gap:grid-dim}
+               \dim V_S\le D-G+s,\qquad
+               \deg V_S\le 2^{N^2},
+\end{equation}
+where degree denotes the sum over irreducible components. The first
+inequality follows from Lemma~\ref{gap:cone} and the codimension
+calculation for \eqref{gap:shape}.
+
+For the degree estimate introduce a matrix $E$ supported on $S$ and
+two matrices $P,Q$ of sizes $N$ by $r$ and $r$ by $N$. Impose
+\[
+                      M(x)+E=PQ .
+\]
+These are $N^2$ equations of degree at most two. By B\'ezout each
+equation at most doubles the sum of the degrees, retaining any
+components it contains. Taking the closure of a linear projection
+cannot increase this sum. Indeed on each component lift general
+linear sections cutting its image down to points, then cut the fibres
+over those points to dimension zero by general affine linear
+equations. This proves \eqref{gap:grid-dim}.
+
+Put $K=2^b$. The conjugates of the specified tuple of free entries
+fill the product of the $K$ roots of each $X^K-p_i$. To see this,
+adjoin the radicals in order. Each preceding field is unramified at
+the next odd prime, since the discriminants of the preceding
+polynomials involve only $2$ and their respective primes. Thus the
+next polynomial is Eisenstein at a prime above $p_i$, giving relative
+degree $K$. The resulting $K^D$ embeddings give the entire product.
+The determinant of $M(x)$ is multilinear and equals one at the
+identity. It cannot vanish at our tuple, since it would then vanish
+on the entire product, impossible for $K\ge2$. Hence $M$ is
+invertible and the inverse criterion gives the claimed border cost.
+
+A variety of dimension $u$ and total degree $\Delta$ meets a product
+of sets of size $K$ in at most $\Delta K^u$ points. On an irreducible
+component of positive dimension slice at the $K$ possible values of
+a nonconstant coordinate. Each slice has smaller dimension and total
+degree at most that of the component, so induction gives the bound.
+If our tuple admits changes on $S$, all its conjugates belong to
+$V_S$ since the equations have rational coefficients. Indeed one can choose the changes over $\overline{\mathbb Q}$ by the Nullstellensatz and extend each embedding to those entries. Hence
+\[
+                        K^D\le 2^{N^2}K^{D-G+s}.
+\]
+Taking logarithms proves the lower bound. The opening theorem gives
+the upper bound.
+\end{proof}
+
+\subsection{Integer entries given by repeated squaring}
+
+There is also a short arithmetic description of integers attaining
+the exact maximum. Their binary expansions are very long.
+
+\begin{proposition}\label{gap:squaring}
+Number the $D$ positions in \eqref{gap:shape} from $0$ to $D-1$ in
+any order. Put
+\[
+        L=2^{4N^2},\qquad B=2^{2^{20N^4}},\qquad x_i=B^{L^i},
+\]
+and put zeroes elsewhere. Then $M$ is invertible,
+$\bar R_M(r)=q$ and $R_M(r)=G$ over $\CC$. Starting at $2$, all the
+nonzero entries can be obtained with at most $24N^4$ squarings.
+\end{proposition}
+
+\begin{proof}
+We count monomials as in \S\ref{gap-binary}. A subset of the free
+positions containing no increasing chain of length $r+1$ omits at
+least $G$ of them. Indeed each diagonal $i-j=u$ contains at most $r$
+members of the subset. For $u\ge0$ the resulting number of compulsory
+omissions on that diagonal is
+\[
+          \min(k,(q-u)_+)+(q-k)\mathbf 1_{\{u=0\}} .
+\]
+For $u=-v<0$ there are $(k-v)_++(r-v)_+$ free positions, forcing
+$(k-2v)_+$ omissions. The sum of the two bounds is
+\[
+      q-k+kq-\frac{k(k-1)}2+\left\lfloor\frac{(k-1)^2}{4}\right\rfloor
+       =G .
+\]
+
+Fix any $s=G-1$ allowed changes. Use $s$ variables for the additive
+errors, keeping all the $x_i$ as variables too. Give the errors
+weight zero and the original free entries weight equal to the product
+of their row and column numbers. A product on a chain of length
+$r+1$ can be replaced using the corresponding minor of the corrected
+matrix. Even if an error occurs at a position of the chain, the
+original product still has coefficient one and strictly largest
+weight. Thus reduction preserves values on solutions, never increases
+degree and strictly decreases weight.
+
+Put $d=L-1$. Reduce all monomials of degree at most $d$ in the $D$
+original variables. A resulting monomial uses at most $D-G$ of those
+variables and at most $s$ errors. The number of possible outputs is
+therefore at most
+\[
+                    2^D\binom{d+D-1}{D-1}<\binom{d+D}{D}.
+\]
+The strict inequality follows from $2^D D<d+D$. Hence a nonzero
+integer polynomial in the original variables of degree at most $d$
+vanishes whenever these changes suffice.
+
+For completeness, we bound its coefficients. Each input monomial
+has weight at most $N^2d$, and a single reduction produces at most
+$2^N N!$ terms before collection. Thus the matrix of reductions has
+entries of absolute value at most $(2^N N!)^{N^2d}$. It has at most
+$H=L^D\le2^{4N^4}$ columns. A dependence is given by minors, by
+expressing one column in a basis of the others and clearing
+denominators. Its coefficients have absolute value at most
+\[
+             H!\,(2^N N!)^{HN^2d}< B ,
+\]
+as is seen by taking binary logarithms.
+
+Substitution of $x_i=B^{L^i}$ gives distinct powers of $B$ for all
+monomials of degree at most $d$, by uniqueness of base $L$ digits.
+The coefficient of the least power present is nonzero modulo $B$,
+so the polynomial cannot vanish. The same argument applies to the
+determinant in the preceding proof. This excludes every support
+of size $G-1$ and establishes the two costs. The squaring count is
+$20N^4+4N^2(D-1)$. Already $B$ has $2^{20N^4}+1$ bits.
+\end{proof}
+
+\subsection{Degree in a single variable}
+
+For $N=2n$, $r=n$, write $M=\left(\begin{smallmatrix}
+C&0\\ A&B\end{smallmatrix}\right)$ in \eqref{gap:shape}.
+Put $h=\lfloor n/2\rfloor$. Suppose $(n-h)^2-1$ changes on $B$
+give rank $h$ with leading square of order $h$ invertible.
+If $C$ has invertible leading square of order $n-h$, change
+its trailing square of order $h$ to give rank $n-h$.
+Now $\ker C$ projects isomorphically onto its last $h$
+coordinates and $\operatorname{im}B$ onto its first $h$.
+Thus changing the last $n-h$ rows of $A$ in its last $h$
+columns suffices to arrange $A\ker C\subseteq\operatorname{im}B$.
+This gives rank $n$ at cost $(n-h)^2-1+h^2+h(n-h)=G-1$.
+
+Lemma~\ref{eq:many} with deficit one gives such a
+fixed pattern on $B$ with $2^{\Omega(n^2)}$ successful values
+of one unchanged coordinate for general values of the others.
+We may take its pivot first. Thus on \eqref{gap:shape} every
+nonzero equation for success on this pattern of $G-1$ positions
+has degree at least $2^{\Omega(n^2)}$ in that coordinate.
+
+% integers22
+\section{One integral matrix and all its reductions}
+
+Random choices give much smaller entries and control all primes.
+Write $R_0,R_p$ for the costs over the algebraic closures of
+$\mathbb Q,\F_p$ at rank $r$. They are unchanged on extending
+the algebraically closed field.
+
+\begin{theorem}\label{gap:allints}
+Write $K=2^{8N^2\lceil\log_2(2N)\rceil}$. Divide rows and columns into $k,q-k,r$, omitting empty blocks. Take
+\[
+       M=\begin{pmatrix}
+           C&0&0\\ X&I&0\\ Y&Z&B
+          \end{pmatrix},\qquad C=L_1U_1,\qquad B=L_2U_2,
+\]
+where $L_i,U_i$ are unit lower and upper triangular, respectively. Choose their strict triangular entries and all entries of $X,Y,Z$ independently and uniformly from $1,\ldots,K$. Then $\det M=1$ and the border cost is $q$ in every characteristic. With probability $1-2^{-\Omega(N^2)}$ one has simultaneously
+\[
+ R_0=G,\qquad R_p\ge G-\left\lceil\frac{4N^2}{\log_2 p}\right\rceil
+                   \quad\text{for every prime }p .
+\]
+When $N=2n$ and $r=n$ the same sample also has $R_p>n^2/2048$ at every prime with the same probability guarantee.
+\end{theorem}
+
+All entries have $O(N^2\log(2N))$ bits and the sampling takes polynomial time. At any prime larger than $K$ the loss in the general estimate is at most one. At small primes the general estimate alone can be vacuous.
+
+\begin{proof}
+The leading principal minors of $B,C$ are one. The inverse test for \eqref{gap:shape} gives the border cost and the exact upper bound over every algebraic closure.
+
+\subsection*{An open set of the coordinate space}
+Write $D=\dim W$ in \eqref{gap:shape} and $\theta$ for the $D-N$
+sampled parameters. For $t_i\ne0$ the map $(t,\theta)\mapsto\diag(t)M(\theta)$
+is an isomorphism onto the open set of $W$ where the middle diagonal
+and the leading principal minors of both outer blocks are nonzero.
+For either scaled block $P=\diag(t_i)LU$, write $\Delta_i=\det P_{[i],[i]}$,
+$\Delta_0=1$. Elimination in local indices gives
+\[
+\begin{aligned}
+ t_i&=\Delta_i/\Delta_{i-1},\qquad
+ U_{ij}=\det P_{[i], [i-1]\cup\{j\}}/\Delta_i &&(i<j),\\
+ L_{ij}&=
+ \frac{\det P_{[j-1]\cup\{i\},[j]}\,\Delta_{i-1}}
+      {\Delta_{j-1}\Delta_i} &&(i>j).
+\end{aligned}
+\]
+Divide each remaining entry by its row scale. Thus each inverse coordinate is $f_a/g_a$ with integer numerator and denominator of degrees at most $2N$, each having coefficient absolute sum at most $(N!)^2$.
+
+Row scaling preserves success on a fixed set of $s$ positions. By \eqref{gap:grid-dim} its successful locus in $\theta$ therefore has closure of dimension at most $D-N-G+s$. Its total degree is at most $2^{N^2}$, by the same quadratic incidence calculation, since even the entries of $M(\theta)$ are at most quadratic. Both calculations hold in arbitrary characteristic.
+
+\subsection*{The finite range of primes}
+In characteristic zero apply the grid bound at $s=G-1$ and sum over at most $2^{N^2}$ supports. The failure probability is at most $2^{2N^2}/K$. For $p\le K$ each residue has probability at most $2/p$ independently for every parameter. The same bound on the residue grid, summed over supports, gives probability at most $2^{3N^2}p^{s-G}$. Take
+$s=G-1-\lceil4N^2/\log_2 p\rceil$, omitting negative values. The sum of the resulting bounds is at most $2^{-N^2}\sum_{j\le K}1/j$.
+
+\subsection*{The remaining primes}
+Take $s=G-2$, with nothing to do if $G<2$. Fix a support and allow also the $N$ scales to range over $1,\ldots,K$. For each of the $K^D$ tuples $a=(t,\theta)$ use the polynomial
+\[
+       I_a(x)=\prod_{\nu=1}^{D}
+       \prod_{\substack{1\le j\le K\\ j\ne a_\nu}}
+                  \bigl(f_\nu(x)-j g_\nu(x)\bigr)
+\]
+in the free entries of $W$. Over every prime $p>K$ its values on the tuples vanish except at $a$, where the denominators and the differences of distinct grid values are all nonzero.
+
+The degree is at most $d=2ND(K-1)$. Reduce by chains as in Proposition~\ref{gap:squaring}, retaining the original entries and using $s$ additive errors. Each reduced monomial uses at most $D-G+s=D-2$ variables. Thus the integer matrix of reduced coefficients has at most
+\[
+ H=2^D\binom{d+c}{c}\le 2^D(2\mathrm e N)^D K^c,
+                                       \qquad c=D-2
+\]
+rows, using $(\mathrm e D/c)^c\le \mathrm e^D$ for $c>0$. Its entries have at most $K\operatorname{poly}(N)$ bits. Indeed the initial coefficient absolute sum is at most $((K+1)(N!)^2)^{D(K-1)}$ and each term undergoes at most $N^2d$ successive reductions, each producing at most $2^N N!$ terms.
+
+For a successful tuple evaluate at a completion and divide by the nonzero indicator value. We have a selecting row as in \S\ref{gap-binary}. Choosing a column basis and a nonzero maximal minor over $\mathbb Q$, the successes outside that basis, each charged to just one prime, number at most the binary logarithm of the absolute determinant of the minor. The rank zero case has no successes. Including the basis this gives at most $HK\operatorname{poly}(N)$ successful tuples by the determinant expansion, since $\log H$ is polynomial in $N$.
+
+Each successful $\theta$ gives all $K^N$ tuples at the same support and prime. Divide by $K^D$ and sum over supports. The bound is
+\[
+      2^{N^2+D}(2\mathrm e N)^D\operatorname{poly}(N)/K
+                            =2^{-\Omega(N^2\log(2N))}.
+\]
+
+\subsection*{Small primes at half rank}
+Here $N=2n$. For $p>2^{32}$ the general estimate gives at least $n^2/4-1$. For each remaining prime first make the three blocks $C,B,Y$ independent uniform matrices over $\F_p$. Conditional on $Y$, write the entries of $C,B$ as independent uniform offsets plus independent fair bits. Condition on the offsets. The last calculation in \S\ref{gap-binary} applies unchanged. In each minor a term using an offset or a constant from $Y$ only loses weight, and chains from $C$ and $B$ concatenate. Thus at $s=\lfloor n^2/2048\rfloor$ the failure probability is $2^{-\Omega(n^2)}$.
+
+Independent uniform parameter residues map injectively to our normalized matrices by the triangular formulas. Passing from all $p^{3n^2}$ matrices to this subset costs at most a factor $p^{2n}$. Using the actual residue probabilities costs at most $(1+p/K)^{3n^2-2n}=1+o(1)$ more. Summing over the fixed finite set of primes proves the last assertion.
+\end{proof}

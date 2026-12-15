@@ -1,0 +1,35 @@
+rank 2 identical pair partitions, 15 orbits
+rank 2 full groups conjugate, order 96
+rank 3 identical pair partitions, 15 orbits
+F2 2 full and primitive 4 3 recovered (commutant order, exponent) [(2, 2)]
+  fixing a basis, (all, each orbit separately) (1, 1) (1, 1)
+F4 2 full and primitive 16 15 recovered (commutant order, exponent) [(4, 2)]
+  fixing a basis, (all, each orbit separately) (2, 1) (2, 1)
+split 2 full and primitive 16 9 recovered (commutant order, exponent) [(4, 2)]
+  fixing a basis, (all, each orbit separately) (2, 1) (2, 1)
+dual 2 full and primitive 16 12 recovered (commutant order, exponent) [(4, 2), (4, 4)]
+  fixing a basis, (all, each orbit separately) (1, 1) (1, 1)
+Z4 2 full and primitive 16 12 recovered (commutant order, exponent) [(4, 2), (4, 4)]
+  fixing a basis, (all, each orbit separately) (1, 1) (1, 1)
+Z8 2 full and primitive 64 48 recovered (commutant order, exponent) [(8, 8), (8, 8)]
+  fixing a basis, (all, each orbit separately) (2, 1) (4, 1)
+F2[t]/t^3 2 full and primitive 64 48 recovered (commutant order, exponent) [(8, 2), (8, 4)]
+  fixing a basis, (all, each orbit separately) (2, 1) (4, 1)
+UT2 2 full and primitive 64 36 recovered (commutant order, exponent) [(4, 4), (8, 2)]
+  fixing a basis, (all, each orbit separately) (2, 1) (72, 1)
+F3 2 full and primitive 9 8 recovered (commutant order, exponent) [(3, 3)]
+  fixing a basis, (all, each orbit separately) (1, 1) (1, 1)
+Z6 2 full and primitive 36 24 recovered (commutant order, exponent) [(6, 6)]
+  fixing a basis, (all, each orbit separately) (1, 1) (2, 1)
+Z9 2 full and primitive 81 72 recovered (commutant order, exponent) [(9, 9)]
+dual 3 full and primitive 64 56 recovered (commutant order, exponent) [(4, 2)]
+Z4 3 full and primitive 64 56 recovered (commutant order, exponent) [(4, 4)]
+primitive pair filtrations and ranks 10
+rank 3 split subgroup 168, reductions 168
+Mat_2(F_2) primitive rows 210 connected translated graphs 31
+square-zero radical example, ring isomorphism on all 64 input pairs
+binary unit order distributions agree at lengths [2, 4, 5] among 2 through 10
+length 3 residue F2 rank 2 idempotent and square-zero counts 8 4
+length 3 residue F2 rank 3 idempotent and square-zero counts 58 22
+length 3 residue F4 rank 2 idempotent and square-zero counts 22 16
+equal diagonal upper triangular 3 by 3, generators 46 commuting scalars [16, 8, 16, 8]

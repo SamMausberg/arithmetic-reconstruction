@@ -1,0 +1,6 @@
+d=1: 160 quotient run comparisons, all 2 subspaces.
+d=2: 400 quotient run comparisons, all 5 subspaces.
+d=3: 1280 quotient run comparisons, all 16 subspaces.
+d=4: 5360 quotient run comparisons, all 67 subspaces.
+d=5: 29920 quotient run comparisons, all 374 subspaces.
+5193 successful scans, 1682 nontrivial directions, 15579 coset products checked.

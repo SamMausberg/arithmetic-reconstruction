@@ -1,0 +1,5 @@
+S3 over F2: subgroup lines 6 inclusions 15
+E[2] chart: a+cc, ac, ac+cd, ad, cc+d, cd
+Weyl dimension 2 over F3: 25 ordered pairs
+Weyl dimension 3 over F7: 36 ordered pairs
+alpha_2^2: F2 points 3 dual-number points 6

@@ -1,0 +1,395 @@
+\section{Filling vacancies by triangles}\label{fw:sec:dense}
+
+Suppose a point lies in almost every input row and we know
+which output columns should contain it. Its occurrences must
+be matched to those columns, one per vacant cell. Either
+incidence list by itself is easy to meet. To meet both at
+once we shall decompose a tripartite graph into triangles.
+
+Let $\mu(x)$ count the rows containing $x$. Equal points in
+different rows have different labels. In this section the
+matroid has no girth restriction.
+
+\begin{theorem}[Frequent points]\label{fw:thm:rare-rows}
+Let $B_i$ be $n>0$ bases of rank $n$. Let $T$ be a set of points
+with $|B_i\cap T|\le t$ for each row, and assume
+\[
+ \mu(x)\ge n-\delta \qquad (x\in {\textstyle\bigcup_i} B_i\setminus T).
+\]
+If $2\cdot10^9\delta\le n$ and either $2t+1\le\delta$ or $t=0$,
+the square has a solution. The same conclusion holds with the
+row bound and its relation to $\delta$ replaced by $r_M(T)\le\delta$.
+\end{theorem}
+
+For example we can allow $t$ exceptional points per row
+and $t$ missing occurrences per other point when
+$6\cdot10^9t\le n$, by taking $\delta=3t$. No separate bound
+on the total number of exceptional points is required.
+
+\begin{theorem}[Few parallel classes]\label{fw:thm:few}
+A square solution exists for all $n$ when the union of the $n$
+bases meets at most $(1+10^{-18})n$ parallel classes.
+\end{theorem}
+
+For sufficiently large $n$, Lin
+\cite[Theorems~1.1 and~1.2]{LinSeries} allows up to
+$(1+10^{-6})n$ parallel classes, or more generally at most
+$10^{-4}n$ classes of multiplicity less than $0.99n$.
+The argument also ends with a dense incidence problem.
+Our smaller range for the number of classes applies at
+every rank. Theorem~\ref{fw:thm:rare-rows} allows the exceptional
+points to be controlled by rank or by counting in each row.
+
+\subsection{The three sets of incidences}
+Call the degrees of a tripartite graph \emph{balanced}
+if every vertex has the same number of neighbours in the two
+opposite parts. Call this number its cross-degree.
+\begin{theorem}[Triangle decomposition]\label{fw:thm:triangles}
+Let $d$ be a nonnegative integer. In a simple tripartite graph
+with part sizes $n,n,s$, let $n-d\le s\le n+d$
+and $10^9d\le n$. If the degrees are balanced and the minimum
+cross-degree is at least $n-d$, the edges can be partitioned into
+triangles.
+\end{theorem}
+For three equal parts Barber, K\"uhn, Lo, Osthus and Taylor
+\cite[Theorem~1.2(i)]{BKLOT} allow minimum cross-degree
+$(24/25+\varepsilon)n$ for fixed $\varepsilon>0$ and
+sufficiently large $n$. For an explicit bound we use a
+dihedral group and small changes to a Latin square, as in
+Bartlett \cite[Lemmas~2.1--2.2]{Bartlett}.
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:rare-rows} from Theorem~\ref{fw:thm:triangles}]
+Apply Theorem~\ref{fw:thm:linear-rows} to all occurrences of $T$.
+Indeed $8t\le n$, and when $t=0$ the initial partition suffices.
+Under the rank hypothesis use Theorem~\ref{fw:thm:partial} instead.
+Each input and output has at most $\delta$ designated occurrences.
+Fix these in their cells of the square. Regard the other output
+assignments as provisional.
+
+Use as the three parts the rows, the columns, and the $s$ points
+of the union outside $T$. Join rows to columns at vacant cells.
+Join each point to the rows and provisional columns containing
+it. Since all columns are bases, a point occurs in at most one
+label per column. Cross-degrees are balanced and at least $n-\delta$.
+Thus $s\ge n-\delta$ and $s(n-\delta)\le n^2$, giving $s\le n+2\delta$.
+Apply Theorem~\ref{fw:thm:triangles} with $d=2\delta$. Each triangle
+gives the column for one row-point incidence. Every vacant cell
+is used once, and every provisional column retains its set of
+points, hence is a basis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:few} from Theorem~\ref{fw:thm:triangles}]
+First pass to one representative per parallel class.
+More generally, suppose a map $p$ into a matroid $N$ of
+the same rank sends each input basis to a basis and satisfies
+$r_N(pA)\le r_M(A)$ on all subsets of the union. A solution
+in $N$ assigns each original occurrence since $p$ is injective
+on each row. The resulting columns have full rank in $M$.
+The map to parallel class representatives preserves every rank.
+
+Write $X$ for the resulting set of representatives. Put $d=\lfloor n/10^9\rfloor$
+and $T=\{x\in X:\mu(x)< n-d\}$. Then
+\[
+ (d+1)|T|\le \sum_{x\in X}(n-\mu(x))=n(|X|-n)
+ \le n^2/10^{18}<(d+1)^2 .
+\]
+Thus $|T|\le d$. Apply Theorem~\ref{fw:thm:partial} to its occurrences
+using $4d\le n+3$. The three-part construction now has $n-d\le |X\setminus T|\le n+d$,
+with $n\le|X|$ when $n>0$. Use Theorem~\ref{fw:thm:triangles}
+at $d$ itself. The empty instance is immediate.
+\end{proof}
+
+\subsection{Deleting the missing edges}
+We first prove the triangle theorem for three equal parts
+of even size $n$ with $n\ge10^7$ and $150\,000\,000d\le n$.
+Let $K=\lfloor n/1200\rfloor$. We shall use
+\begin{equation}\label{fw:eq:booking-parameters}
+ K\ge100,\qquad 1200K\le n,\qquad 100nd\le K^2,
+\end{equation}
+where the last bound follows from $n\le1201K$ and
+$100\cdot1201^2<150\,000\,000$.
+
+Index the three parts $A,B,C$ independently by the group $\Gamma$
+of order $n$ given by the cyclic group of order $n/2$ extended
+by an involution acting by inversion. Write $\chi$ for the sign
+homomorphism with that cyclic subgroup as kernel. Every negative
+element squares to $1$. The reference triangles are the triples
+satisfying $abc=1$. They form a Latin square, meaning that each
+pair of indices from distinct parts has exactly one completion.
+Cyclic rotation preserves this equation. In any cyclic order let
+$L(R,C)=(RC)^{-1}$ be the symbol in row $R$ and column $C$. For
+rows $U,Q$ of opposite signs
+\begin{equation}\label{fw:eq:intercalate}
+ L(U,C)=L(Q,D)\quad\Longrightarrow\quad L(U,D)=L(Q,C)
+\end{equation}
+because $Q^{-1}U$ is an involution.
+
+Write $H$ for the missing edges. Its degrees are balanced, so
+each pair of parts has the same number $h_0\le nd$ of missing
+edges. Let $P_0$ be all reference triangles meeting $H$. We choose
+the indexings to have at most $K$ members of $P_0$ through any
+vertex.
+
+\paragraph{Choosing the three indexings.}
+Consider at most $2n$ zero-one matrices of order $n$,
+each with at most $d$ ones per row. In one matrix let $X$
+be the number of ones selected by a permutation $\pi$,
+and $h$ the total number of ones. Choose a single $\pi$
+minimizing the sum over all matrices of
+\[
+ nX^2+2(n-h)X .
+\]
+In the matrix with columns now in order $\pi$, swapping columns
+$i,j$ changes $X$ by $\Delta=a_{ij}+a_{ji}-a_{ii}-a_{jj}$. Over
+ordered pairs including $i=j$ we have
+\[
+ \sum\Delta=2(h-nX),\qquad \sum\Delta^2\le4(h+nX),
+\]
+since $\Delta^2$ is at most twice the sum of the four entries.
+Thus the sum of changes in this matrix's contribution is at most
+\[
+ (2nX+2n-2h)\,2(h-nX)+4n(h+nX)
+   =8nh-4(nX-h)^2 .
+\]
+The total change over all matrices and swaps is nonnegative. Consequently
+each matrix has $(nX-h)^2\le 2n\sum h\le4n^3d$, so $X\le d+2\sqrt{nd}$.
+
+Index $A$ arbitrarily. For each possible symbol of $C$, a $B$
+index has one opposite $A$ index in the reference table. Use the
+missing incidences from that $A$ vertex to the possible actual
+$B$ vertices as a matrix row. Applying the indexing result to
+these $n$ matrices chooses the indexing of $B$. Next index $C$
+using the $2n$ matrices for missing $BC$ and $CA$ edges opposite
+the fixed indices in $A$ and $B$. At each vertex there are at
+most $2d$ incident missing edges and at most $d+2\sqrt{nd}$ opposite
+missing edges in the reference triangles through it. Their sum
+is at most $K$ by \eqref{fw:eq:booking-parameters}.
+
+Delete $P_0$ provisionally. Its edges consist of $H$ and an additional
+graph $G_0$ of present edges. The latter has balanced cross-degrees
+at most $K$, with
+\[
+ h=|P_0|-h_0\le 2h_0\le 2nd
+\]
+edges per pair of parts. We will construct two lists of triples
+$P,N$ such that, writing $\partial$ for the multiset of the three
+pairs in each triple,
+\begin{equation}\label{fw:eq:signed-triangles}
+ \partial N=E(G_0)+\partial P .
+\end{equation}
+The aim is to place $P$ in a Latin square still containing $P_0$,
+disjoint from it. Then removing $P_0,P$ and inserting $N$ solves
+the problem.
+
+\subsection{A signed identity on formal vertices}
+Orient $G_0$ from $A$ to $B$ to $C$ to $A$. Pair incoming and
+outgoing edges bijectively at every vertex. Starting at the $AB$
+edges indexed by $i\in I$, $|I|=h$, yields consecutive edges
+\[
+ a_i b_i,\qquad b_i c_i,\qquad c_i a_{\sigma(i)}
+\]
+with $\sigma$ a permutation. These actual vertices are called
+anchors. Introduce new distinct formal vertices $\alpha_i,\beta_i,\gamma_i$
+in the respective parts. For each $i$ put the following triples
+in the indicated lists.
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+$N$ & $P$\\
+\midrule
+$(a_i,b_i,\gamma_i)$ & $(\alpha_i,b_i,\gamma_i)$\\
+$(\alpha_i,b_i,c_i)$ & $(\alpha_i,\beta_i,c_i)$\\
+$(a_{\sigma(i)},\beta_i,c_i)$ & $(a_{\sigma(i)},\beta_i,\gamma_{\sigma(i)})$\\
+$(\alpha_i,\beta_i,\gamma_i)$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Cancellation gives \eqref{fw:eq:signed-triangles} except for an
+extra signed matching in $\partial N-\partial P$,
+\[
+ \sum_i\big[(\beta_i,\gamma_i)-(\beta_i,\gamma_{\sigma(i)})\big].
+\]
+Here the brackets are formal edge sums. Write $\sigma=u\circ v$
+for involutions $u,v$ both fixing the fixed points of $\sigma$.
+On each cycle, number its entries modulo the length so that $\sigma$
+adds one. Use $v(a)=-a$ and $u(a)=1-a$ on that cycle.
+
+For each transposition of $u$ take a fresh common vertex $\eta$
+in $A$. For both moved indices $i$ in that transposition add $(\eta,\beta_i,\gamma_{u(i)})$
+to $N$ and $(\eta,\beta_i,\gamma_i)$ to $P$. Do the same for each
+transposition of $v$ with new vertices, this time adding $(\eta,\beta_i,\gamma_{u(v(i))})$
+to $N$ and $(\eta,\beta_i,\gamma_{u(i)})$ to $P$. Edges incident
+to the new vertices cancel in each round. The $BC$ contributions
+change the identity matching first to $u$, then to $\sigma$, cancelling
+the extra term. This proves \eqref{fw:eq:signed-triangles}, which
+persists under any assignment of formal vertices to actual ones
+within their parts.
+
+Each triple of $P$ has at most one anchor. An anchor occurs at
+most $K$ times by the degree bound. Every fresh vertex occurs
+at most four times. No pair of formal vertices is used twice in
+$P$. For the only delicate pair, $\beta_i$ can meet $\gamma_{\sigma(i)}$,
+also $\gamma_i$ if $u$ moves $i$, and $\gamma_{u(i)}$ if $v$ moves
+$i$. The indices present are distinct because fixed points of
+$\sigma$ are fixed by both involutions and $u$ is injective. Finally
+$p=|P|\le5h\le10nd$, so $10p\le K^2$.
+
+\subsection{Placing a sparse list of triples}
+We give the construction for any list $P$ having the properties
+just proved. Its anchors have distinct prescribed values within
+each part. The other formal vertices can be assigned values one
+at a time. Their values need not be globally distinct.
+
+\paragraph{A change in ten cells.}
+Use any cyclic order for one target triple, writing it as $(R,C,S)$.
+Put $a=L(R,C)$ and suppose $S\ne a$. Let $B$ be the column of
+$S$ in row $R$, $U$ the row of $S$ in column $C$, and $V$ the
+row of $a$ in column $B$. These specifications give four reference
+triangles, called roots. The signs of $U$ and $V$ coincide by
+applying $\chi$ to their defining equations. Choose a row $Q$
+of opposite sign different from $R$. Write $u=L(Q,C)$, $v=L(Q,B)$,
+and take $D,E$ to be the columns of $S,a$ in row $Q$. They are
+distinct from each other and outside $\{C,B\}$ by Latin uniqueness.
+By \eqref{fw:eq:intercalate} the following changes are possible.
+\begin{center}
+\begin{tabular}{c@{\quad}cccc}
+\toprule
+ & $C$ & $B$ & $D$ & $E$\\
+\midrule
+$R$ & $a\to S$ & $S\to a$ & &\\
+$U$ & $S\to u$ & & $u\to S$ &\\
+$V$ & & $a\to v$ & & $v\to a$\\
+$Q$ & $u\to a$ & $v\to S$ & $S\to u$ & $a\to v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All ten cells are distinct. Even if $U=V$, the column
+pairs used in those two lines are disjoint. Each row and
+column retains its multiset, so all three pair projections
+are unchanged. The four roots are the changed cells in the
+upper left $3\times2$ rectangle. The other six are auxiliary
+cells, one on each fixed line $U,V,C,B,S,a$. On each such
+line the two moving coordinates are injective functions of $Q$.
+
+\paragraph{Reserving the four roots.}
+In each target rotate the order so that the last formal vertex
+assigned is its symbol. When a second vertex of a triple is assigned,
+reserve the reference triangle on the two assigned vertices. At
+the third placement this is $(R,C,a)$ and we reserve the other
+three roots. No reservation can meet $P_0$ or a reservation of
+a different target. Maintain the further condition that distinct
+formal neighbours of the same vertex, in the same part as each
+other, have distinct values whenever assigned. Two formal vertices
+are neighbours when together in a target. The condition holds
+initially on the anchors.
+
+For a target $t$ let $R_t$ consist of its at most four reserved
+reference triangles. A vertex in one actual part is touched by
+$t$ when it is an assigned coordinate of $t$ or belongs to a member
+of $R_t$. Count the number of touching targets, once each. We
+keep this load at most $2K+4$, starting at most $K$. Consequently
+at most $K+4(2K+4)\le12K$ booked triangles, including $P_0$, go
+through an actual vertex. The total load in one part is at most
+$5p\le K^2/2$. Call vertices with load at least $2K$ heavy. There
+are at most $K$ of them per part.
+
+Consider a new formal vertex and a proposed value $z$ for it.
+In the cyclic order with this part last, write $r_t,c_t$ for the
+other values of an incident target $t$, using arbitrary placeholders
+for unassigned vertices when forming exclusions. We make four
+exclusions.
+\begin{enumerate}[label=\arabic*.]
+\item Avoid heavy $z$. This costs at most $K$.
+\item For each incident target, each of its three vertices, and
+each target containing that vertex, avoid the current value of
+its coordinate in the part of $z$. This enforces neighbour distinctness
+at cost at most $4\cdot3K$.
+\item For every ordered pair $t,t'$ of incident targets exclude
+$z=L(r_t,c_{t'})$. This costs at most $16$ and includes $S\ne a$
+on completion.
+\item For an incident target consider the reference triangles
+determined by $(z,r_t)$, $(c_t,z)$ and $(B,a)$, respectively,
+using $B$ for the column of $z$ in row $r_t$ and $a=L(r_t,c_t)$.
+Each moves on a fixed line, respectively $r_t,c_t,a$. Its other
+two coordinates vary injectively with $z$. Avoid previous reservations
+and avoid heavy values on moving coordinates. This costs at most
+$4\cdot3(12K+3K)$, even testing all three coordinates for heavy
+values where they vary.
+\end{enumerate}
+The total is at most $193K+16<n$. Book only triangles ready to
+be reserved, so the first two moving triangles are booked if the
+respective neighbour is assigned, and the third only if both are
+assigned. In each case the fixed coordinate was already touched
+by this target, through an assigned vertex or the first reserved
+triangle. No heavy vertex gains load, and a nonheavy vertex gains
+at most four.
+
+To see that new reservations do not collide, first consider two
+triangles containing $z$. Neighbours on the same side must be
+distinct by linearity of the list of formal triples, hence have
+distinct values. Neighbours on opposite sides are covered by the
+third exclusion. An extra triangle through $(B,a)$ cannot coincide
+with one through $z$, again by the third exclusion. Two extra
+triangles have distinct $B$ because their rows $r_t$ differ. This
+proves the induction.
+
+\paragraph{Reserving the six other cells.}
+Take the targets one at a time. Count each target once at every
+vertex it uses on a moving coordinate of an auxiliary cell. Total
+count in each part is at most $6p\le K^2$, so at most $K$ vertices
+per part have count at least $K$. Avoiding them when making the
+next choice keeps this count at most $K$. Any fixed coordinate
+used by an auxiliary cell was already used by one of that target's
+roots. Thus at a vertex at most $12K$ targets can use a fixed
+auxiliary coordinate. The total number of booked triangles there
+is bounded by
+\[
+ 12K+6(12K+K)=90K .
+\]
+Restrict $Q$ to the required sign class. The six fixed lines cost
+at most $6(90K+3K)=558K$ exclusions for avoiding old reservations
+and high counts on moving coordinates. Excluding also $R$ leaves
+a choice since $558K+1<n/2$.
+
+Perform all trades on their disjoint sets of reference triangles.
+Each original pair is covered exactly once after its trade. This
+argument works independently for each projection even when different
+targets use different cyclic orders. Thus we have a Latin square
+containing the list $P$ with distinct entries, and containing
+$P_0$ disjointly. Remove both and insert $N$. The resulting multiplicity
+of a pair $e$ is
+\[
+ 1-\mathbf1_{e\in\partial P_0}-\operatorname{mult}_{\partial P}(e)
+ +\operatorname{mult}_{\partial N}(e)
+ =1-\mathbf1_{e\in\partial P_0}+\mathbf1_{e\in E(G_0)} .
+\]
+This is one for every present edge and zero for every missing
+one. In particular repeated edges in the inserted list are impossible.
+This proves the equal even case.
+
+\subsection{Reducing to the even case}
+\begin{proof}[Completion of the proof of Theorem~\ref{fw:thm:triangles}]
+For $d=0$ take a cyclic Latin square, or the empty solution if $n=0$. Otherwise put
+\[
+ m=2\lfloor(n-d)/2\rfloor,\qquad k=2n+s-3m,\qquad D=6d .
+\]
+All three parts have size at least $m$ and together have
+$3m+k$ vertices. We have $m\ge n-d-1$, so $m\ge10^7$,
+$150\,000\,000D\le m$, and
+\[
+       m+k=2(n-m)+s\le n+3d+2\le n+5d .
+\]
+Thus the minimum cross-degree is at least $m+k-D$.
+
+If $k>0$, remove a vertex from a part larger than $m$. Its two
+neighbourhoods have equal size at least $m+k-D\ge2D$. In each,
+every vertex misses at most $D$ vertices of the other, since no
+part exceeds $m+k$. These neighbourhoods admit a perfect matching
+by Hall's theorem. A nonempty set of at most $D$ vertices sees
+at least $D$ vertices, and a larger set sees all. Save the triangles
+using that matching at the removed vertex, deleting their edges.
+Every remaining vertex loses one neighbour in each other part
+or none, so balance persists and the lower bound holds with $k$
+reduced by one. Continue until all parts have even size $m$, apply
+the equal case and restore the saved triangles.
+\end{proof}

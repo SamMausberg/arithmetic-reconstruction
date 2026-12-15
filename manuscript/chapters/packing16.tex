@@ -1,0 +1,1304 @@
+\newcommand{\RR}{\mathbb R}
+\newcommand{\base}{\mathcal B}
+
+\noindent
+At each step choose a spanning tree minimizing the sum of the
+previous uses of its edges. The limiting frequency of a bridge is
+one. Other edges need not have a common limiting frequency.
+Our first result bounds the difference between the number of
+uses of any edge by time $n$ and $n$ times its limiting frequency.
+
+With a suitable choice at ties we can instead make the error
+smaller than one on every interval, even if the starting time
+is chosen after seeing the sequence.
+
+\section{Greedy orders with an error allowance}
+
+Let $E$ have $m\ge1$ elements. For $x\in\RR^E$ write
+$x(S)=\sum_{i\in S}x_i$. Let $f:2^E\to\RR$ be submodular,
+$f(\varnothing)=0$. A base vector satisfies
+\[
+                x(E)=f(E),\qquad x(S)\le f(S)\quad(S\subseteq E).
+\]
+Every order of $E$ gives a greedy base vector $g$. At $i$ with
+predecessor set $P$ put $g_i=f(P\cup\{i\})-f(P)$.
+Indeed along a subset the marginal increments can only increase
+when preceding elements outside it are removed.
+
+For $c\in\RR$ take the largest minimizer of $f(S)-c|S|$.
+As in \S\ref{slopes:exist}, these sets increase from the empty
+set to $E$. Write $u_i$ for the first $c$ at which $i$ enters.
+If the successive sets are $P_0=\varnothing,P_1,\ldots,P_l=E$,
+then $u$ on $D_j=P_j\setminus P_{j-1}$ is the constant
+\[
+               \rho_j=\frac{f(P_j)-f(P_{j-1})}{|D_j|}.
+\]
+This is the ideal load. We recall the short argument identifying
+it with the minimum-norm base used in \cite{hqc}.
+The tie at $\rho_j$ gives
+\begin{equation}\label{T:support}
+ f(P_{j-1}\cup A)-f(P_{j-1})\ge \rho_j|A|\qquad(A\subseteq D_j).
+\end{equation}
+By diminishing returns, summing with $A=S\cap D_j$ gives
+$f(S)\ge u(S)$, with equality for each $P_j$. Thus $u$ is a base.
+For every base $x$ and weights $w$ constant on $D_j$ and
+nondecreasing with $j$,
+\begin{equation}\label{parts}
+                          w\cdot(x-u)\ge0
+\end{equation}
+by summation by parts on the tight sets $P_j$.
+Taking $w=u$ proves that $u$ uniquely minimizes the squared norm.
+
+Start with $L(0)=0$. At pass $t$ choose an order and set
+$L(t)=L(t-1)+g$. In the next theorem the order need only
+approximately sort the loads \emph{after} the update.
+
+\begin{theorem}\label{loads}
+Suppose on every pass
+\begin{equation}\label{allow}
+               i\text{ before }j\quad\Longrightarrow\quad
+                       L_i(t)\le L_j(t)+\Delta
+\end{equation}
+for some fixed $\Delta\ge0$. Then for every $S\subseteq E$ and
+every $t\ge0$,
+\[
+       |L(t)(S)-t u(S)|\le \frac{\Delta}{2}|S|(m-|S|).
+\]
+\end{theorem}
+\begin{proof}
+Fix $t$. Set $z=L(t)-tu$ and let $A$ consist of the $j$ largest
+coordinates of $z$. Suppose the gap from the last of these to
+the next is greater than $\Delta$, with $0<j<m$.
+We claim that $g(A)\le u(A)$.
+
+Sort the order used on this pass by increasing $u_i$, putting
+elements outside $A$ first in each tie. No element $i\in A$
+that originally preceded $h\notin A$ can move behind it.
+Indeed \eqref{allow} and $z_i-z_h>\Delta$ imply $u_i<u_h$.
+Thus in a sort by adjacent inversions, interchanges across
+the boundary only bring elements of $A$ earlier. The sum of
+their increments can only increase, by submodularity.
+In the sorted order their contribution on $D_b$ is
+\[
+           f(P_b)-f(P_{b-1}\cup(D_b\setminus A))
+                         \le \rho_b |A\cap D_b|
+\]
+by \eqref{T:support}. This proves the claim.
+
+Let $F_j(t)$ be the sum of the $j$ largest errors $z_i$.
+At a gap as above,
+\[
+             F_j(t)\le L(t-1)(A)-(t-1)u(A)\le F_j(t-1).
+\]
+Elsewhere $2F_j(t)-F_{j-1}(t)-F_{j+1}(t)$ is the gap, at
+most $\Delta$. The endpoints are zero. The comparison
+\eqref{curvature} therefore applies to the errors themselves, with
+$D=\Delta/2$, and gives $F_j(t)\le\Delta j(m-j)/2$. Taking
+complements proves the lower bound.
+\end{proof}
+
+The same proof works when $f=\sum_b f_b$ is a sum of normalized
+submodular functions and a pass uses one greedy base of each
+$f_b$, with possibly different orders satisfying \eqref{allow}
+against the \emph{same} final $L(t)$. Sort every order to the
+same target order, breaking all remaining ties in a fixed way.
+The resulting greedy vectors sum to the greedy vector for $f$.
+
+\subsection{Peeling and tree packing}
+
+For a normalized supermodular function $h$, put
+$f(S)=h(E)-h(E\setminus S)$. At each step of a pass remove an
+element $i$ of the remaining set $T$ minimizing
+\[
+             L_i(t-1)+h(T)-h(T\setminus\{i\}).
+\]
+Record this value as $L_i(t)$. This is the peeling rule of
+SuperGreedy++ \cite[Algorithm~3]{hqc}, completed here by removing
+the last singleton. The printed rule stops just before that update,
+which is vacuous when singletons have value zero.
+The added values are precisely the greedy increments of $f$.
+For $i$ before $j$, comparison at the removal of $i$ gives
+\eqref{allow} with
+\[
+       \Delta=\max_j\{h(E)-h(E\setminus\{j\})-h(\{j\})\},
+\]
+since the possible marginal of $j$ decreases by at most this
+amount before its own removal. Hence
+\begin{equation}\label{peel}
+       \|L(t)/t-u\|_\infty\le\frac{\Delta(m-1)}{2t}.
+\end{equation}
+For the number of induced edges, $\Delta$ is the maximum
+degree of a loopless graph. Harb, Quanrud and Chekuri
+\cite[Theorem~1]{hqc} prove convergence for nonnegative monotone
+supermodular functions with an iteration
+bound proportional to the inverse square of the desired
+Euclidean error. Formula~\eqref{peel} is a fixed-dimension
+estimate for every coordinate. Its dimension factor matters.
+
+Now let $f$ be the rank function of a matroid. A greedy vector
+is the indicator of a basis. Sorting by the old loads gives
+a minimum-weight basis and \eqref{allow} with $\Delta=1$.
+Every minimum-weight basis can be obtained in this way, by
+favoring its members at ties. Indeed it saturates the rank of
+every strict initial weight segment, by the equality condition
+in summation by parts. Thus the estimate holds for arbitrary
+tie choices, including choices made after seeing the past.
+
+\subsection{Time-dependent matroids}\label{moving}
+
+At time $t$ a matroid of rank function $r_t$ on $E$ is revealed.
+Choose one basis irrevocably. The ranks and even the loops may
+change arbitrarily. For maintaining an approximation to the base packing
+number under insertions and deletions, see \cite{dynamic}.
+Let $x_t\in[0,1]^E$ be a desired increment revealed with the matroid.
+It need not itself be feasible. Write
+\[
+ z_t=\sum_{s\le t}x_s-L(t),\qquad
+ B_t(S)=\sum_{s\le t}\big(r_s(S)-x_s(S)\big).
+\]
+The following test compares demand on a set with what could be
+given to that set, ignoring all the others.
+
+\begin{theorem}\label{movingtest}
+For any infinite sequence, the following are equivalent.
+\begin{enumerate}
+\item Some choice of bases, even knowing the future, keeps $z_t$
+bounded.
+\item For some $D\ge0$,
+\begin{equation}\label{daytest}
+ B_t(S)-B_a(S)\ge-D\quad(S\subseteq E,\ 0\le a\le t),\qquad
+ B_t(E)\le D\quad(t\ge0).
+\end{equation}
+\item Choosing a maximum-weight basis for $z_{t-1}+x_t$ keeps
+$z_t$ bounded, however ties are resolved.
+\end{enumerate}
+Given \eqref{daytest}, the last rule guarantees
+\[
+             \|z_t\|_\infty\le (m+1)D+(m-1)/2.
+\]
+If each $x_t$ is a fractional base, one can take $D=0$. The
+resulting $(m-1)/2$ is optimal against an adaptive adversary.
+\end{theorem}
+
+\begin{proof}
+A basis uses at most $r_s(S)$ elements of $S$, with equality on $E$.
+Thus a bound $R$ in the first assertion gives the second with
+$D=2mR$. For the converse use the same correction as for an
+arbitrary sequence of subspaces in Theorem~\ref{stream},
+\[
+ q_t(S)=B_t(S)-\max_{a\le t}B_a(S),\qquad
+ F_j(t)=\max_{|S|=j}\{z_t(S)+q_t(S)\}.
+\]
+Here the maximum over $a$ includes zero. Thus $-D\le q_t(S)\le0$,
+$F_0=0$ and $F_m\le0$. Choose a maximizing $S$ at an interior
+index. If its smallest $z_t$ exceeds the largest outside by
+more than one, $S$ is a strict initial segment in decreasing
+order of the weights. Indeed these weights are $z_t$ plus the
+basis indicator. So the basis saturates $S$. The increase of
+$z_t(S)$ is $x_t(S)-r_t(S)$ and that of $q_t(S)$ is at most
+its negative. Hence $F_j(t)\le F_j(t-1)$.
+
+Otherwise, deleting a smallest element and adjoining a largest
+outside element give competitors showing
+$2F_j-F_{j-1}-F_{j+1}\le1+2D$.
+The comparison \eqref{curvature} gives $F_j\le
+(D+1/2)j(m-j)$. Use $j=1,m-1$ and $z_t(E)=-B_t(E)\ge-D$
+to conclude.
+
+Sharpness already follows from the generalized carpool problem of
+Coppersmith and coauthors \cite{carpool}. In their construction
+only two elements are eligible, the rank is one and the two
+current deficits differ by $g<1$. Give the larger deficit demand
+$(1-g)/2$ and the smaller $(1+g)/2$. Either choice spreads the
+two deficits to distance one about their old mean, increasing
+the sum of squares by $(1-g^2)/2$. Under a uniform bound
+$R<(m-1)/2$, some adjacent pair in sorted order has
+$g\le2R/(m-1)<1$ for $m>1$. Repetition contradicts boundedness.
+The case $m=1$ is immediate.
+\end{proof}
+
+Coppersmith and coauthors also give the subset bound
+$j(m-j)/2$ for rank one in the generalized carpool problem
+\cite{carpool}. Mneimneh and Farhat \cite[Theorem~1]{multiple}
+allow several distinct choices from the eligible elements.
+For feasible daily targets, qualitative boundedness follows
+more generally from Tresser's theorem on error diffusion
+\cite{tresser}. There are only finitely many base polytopes on
+$E$. Each day's vertices have equal norm, so a nearest vertex
+to $z_{t-1}+x_t$ is precisely a maximum-weight basis.
+Here the bound is explicit and targets may be infeasible on
+individual days. The rule need not know $D$ or test
+\eqref{daytest}. It uses one greedy sort and at most $m$
+independence tests per day.
+
+\subsection{Greedy updates without a target vector}
+
+For a common constant rate the weights of Theorem~\ref{movingtest}
+choose precisely a minimum basis for the old loads. Thus
+\emph{every} greedy packing keeps bounded error whenever any
+packing can. Unequal rates require a qualification. A fixed
+rank-one matroid on two eligible elements admits the rates
+$(1/3,2/3)$ with bounded error. Every least-loaded rule gives
+both elements limiting rate $1/2$.
+
+\begin{corollary}\label{targetfree}
+Let $x_t=\rho$ be fixed. For each distinct value $v$ of $\rho$
+let $P_v=\{e:\rho_e\le v\}$. The least-loaded rule has bounded
+error for some resolution of ties if and only if it does for
+every resolution, and precisely when \eqref{daytest} holds with
+$B_t(P_v)\le D$ for all $v,t$. The same error bound holds.
+\end{corollary}
+\begin{proof}
+If the error is bounded, the loads eventually separate distinct
+rates. Every later basis saturates each $P_v$, giving necessity.
+For sufficiency use the two cuts of Theorem~\ref{stream}.
+To bound the largest load inside $P=P_v$ and the smallest
+outside $P=\{e:\rho_e<v\}$ respectively, take
+\begin{align*}
+ F_j&=\max_{A\subseteq P,\,|A|=j}
+ \{L(t)(A)-tjv-B_t(P)+q_t(P\setminus A)\},\\
+ F_j&=\max_{A\subseteq E\setminus P,\,|A|=j}
+ \{tjv-L(t)(A)-B_t(P)+q_t(P\cup A)\}.
+\end{align*}
+At zero both equal $-\max_{a\le t} B_a(P)$. At the other
+endpoint use $L(t)(P)\le\sum_{s\le t}r_s(P)$ and exact total
+size to get a nonpositive value. For a maximizing $A$, unless
+its loads are separated in the indicated direction from the
+remaining candidates by more than one, the same two competitors
+as above give second difference at most $1+2D$.
+
+At a larger gap the groups were already strictly ordered before
+the update. The new basis uses at most
+$r_t(P)-r_t(P\setminus A)$ elements of $A$ in the first row and
+at least $r_t(P\cup A)-r_t(P)$ in the second, by diminishing
+returns. Thus the increases in the two expressions are at most
+$\rho(A)-jv$ and $jv-\rho(A)$, both nonpositive.
+The same comparison at $j=1$ proves the bound.
+\end{proof}
+
+\subsection{Which families admit the greedy discrepancy bound?}
+
+Let $\mathcal B$ be a nonempty family of $r$-sets of $E$ and
+write $r_{\mathcal B}(S)=\max_{B\in\mathcal B}|B\cap S|$.
+Permit this family as one day's choices. On other days choose
+one element from a specified pair or singleton, using its
+rank-one matroid.
+
+\begin{theorem}\label{recognition}
+The family $\mathcal B$ is the set of bases of a matroid if and
+only if the interval inequalities \eqref{daytest} suffice for
+bounded error in every such periodic sequence with a common
+constant rate. It suffices to test periods of length $m-r+1$
+using $\mathcal B$ once and asking for one use of each element
+per period on average.
+\end{theorem}
+
+\begin{proof}
+Sufficiency of the inequalities for matroids follows from
+Theorem~\ref{movingtest}. In the short periods it also follows
+from the matroid union theorem \cite[Theorem~4]{union}. Indeed
+the inequalities reduce to the sum of the ranks on $S$ being
+at least $|S|$ over a period. The total rank is $m$, so covering
+$E$ partitions it.
+
+Suppose basis exchange fails at $A,B\in\mathcal B$ and
+$a\in A\setminus B$. Put $C=A\setminus\{a\}$ and $W=B\setminus A$.
+No $C\cup\{w\}$ with $w\in W$ is allowed. Take one day for each
+edge of a path through $W$, choosing an endpoint. Force a
+singleton day at each element outside $C\cup W$. With the
+$\mathcal B$ day this is the required length.
+
+Every proper subset of $W$ meets at least its size in path
+edges, by pointing each vertex towards a fixed omitted vertex.
+So for $W\nsubseteq S$ the rank test passes using $A$ on $C$.
+For $W\subseteq S$ the path is one short, but $B$ supplies at
+least $|S\cap C|+1$ since $|C\setminus B|=|W|-1$.
+This proves the inequalities on a whole period, hence up to
+bounded errors on every interval.
+
+Yet at every $\mathcal B$ day some member of $C$ is missed or
+some forced singleton is used again. No other day serves $C$.
+The sum of these shortfalls and excesses therefore grows by
+at least one per period. Even a choice knowing the entire sequence
+cannot keep the errors bounded.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1.65cm,y=.82cm,inner sep=2pt]
+\foreach \x/\i in {0/1,1/2,2/3,3/4}
+  \node at (\x,3.02) {$\i$};
+\foreach \y/\i in {2/1,1/2,0/3}
+  \node[left] at (-.53,\y) {$t=\i$};
+\draw[line width=.85pt] (0,2)--(1,2) (2,2)--(3,2) (2,1)--(3,1);
+\foreach \x in {0,1,2,3}{\fill (\x,2) circle(2pt);}
+\foreach \x in {2,3}{\draw[fill=white] (\x,1) circle(2pt);}
+\fill (0,0) circle (2pt);
+\node[right] at (3.52,2) {$\{1,2\}$ or $\{3,4\}$};
+\node[right] at (3.52,1) {$\{3\}$ or $\{4\}$};
+\node[right] at (3.52,0) {$\{1\}$};
+\end{tikzpicture}
+\caption{A period of length $4-2+1$. On day one take a whole edge.
+On day two take one endpoint. Day three is forced. The only way to
+use $2$ also uses $1$ twice.}
+\label{pathwitness}
+\end{figure}
+
+For example take $\mathcal B=\{\{1,2\},\{3,4\}\}$ and $a=1$ in
+the proof. Then $C=\{2\}$ and $W=\{3,4\}$, giving Figure~\ref{pathwitness}.
+The same obstruction occurs with pairs on all three days if the target
+counts are allowed to differ. On each of the last two days choose
+$\{1,3\}$ or $\{1,4\}$, and ask for $(2,1,1,2)$ uses per period.
+Indeed the two compulsory uses of $1$ leave no room for the pair
+$\{1,2\}$. Yet the subset bounds hold. After subtracting these
+compulsory uses, a set meeting $W$ gets a bound of at least three,
+the entire remaining demand on $W$. If it also contains $2$, then
+either it contains $W$, giving a bound of four, or its demand is
+at most three. Sets missing $W$ need at most the one use of $2$.
+
+\subsection{Queues with unused service}
+
+Start with empty cups $c_0=0$. Add $x_t$, choose a basis $I_t$
+and remove up to one unit from each chosen cup, leaving
+\[
+ c_t=(c_{t-1}+x_t-\mathbf 1_{I_t})^+ .
+\]
+Greedy maximizes the weight of $I_t$ for $c_{t-1}+x_t$.
+For a fixed matroid and $x_t$ in its independent set polytope
+this is the greedy rule of Im, Moseley and Zhou
+\cite[Definitions~1.2 and~1.3]{cups}. They ask whether greedy
+keeps the total bounded without reducing the allowed inputs
+\cite[p.~406]{cups}.
+
+\begin{theorem}\label{cups}
+Some schedule keeps all cups bounded if and only if
+$B_t(S)-B_a(S)\ge-D$ for some $D\ge0$ and all $S,0\le a\le t$.
+Then every greedy schedule satisfies, for $|S|=j$,
+\[
+ c_t(S)\le b_j+D,\qquad b_j=(D+1/2)j(2m-j-1)+Dj .
+\]
+In particular no cup exceeds $m-1+2mD$. For $D=0$ the bounds
+on the sums of the $j$ largest fills are simultaneously sharp
+against adaptive inputs with changing matroids.
+\end{theorem}
+\begin{proof}
+If all fills are bounded by $R$, then
+$mR\ge c_t(S)\ge c_a(S)-B_t(S)+B_a(S)$, giving necessity.
+Use $q_t,F_j$ from Theorem~\ref{movingtest}, replacing $z_t$
+by $c_t$. The same interior alternatives hold. Indeed each
+weight lies between the new fill and that fill plus one.
+At a gap greater than one the maximizing set is saturated
+and none of its entries was clipped, so $F_j$ cannot increase.
+Without such a gap the two neighbouring competitors still
+give second difference at most $1+2D$.
+
+If all cups finish positive, $F_m$ cannot increase, by exact
+total service. Otherwise deleting an empty cup gives
+$F_m\le F_{m-1}+D$. Now $b_m-b_{m-1}=D$ and the second
+difference of $b_j$ is $1+2D$. At the first time any $F_j-b_j$
+is positive, choose the smallest index attaining its maximum.
+Here $F_j$ has increased, so $j>0$. At $m$ the previous index
+would also maximize. In the interior the curvature bound forces
+both neighbours to maximize. Thus $F_j\le b_j$, giving the
+claim since $q_t(S)\ge-D$.
+
+For $m>1$ use the same two-cup adversary as in
+Theorem~\ref{movingtest}, choosing a pair of minimum gap $g$
+while $g<1$. The sum of their old fills is at least $g$,
+so clipping costs at most $(1-g)^2/4$ in the sum of squares.
+The gain is therefore at least $(1-g)(1+3g)/4$.
+Since the sum of squares is bounded, the minimum gap reaches
+or tends to one. In increasing order the $i$th fill is at
+least $(i-1)g$, forcing all the stated upper bounds to be
+approached together. For $m=1$ the bound at $D=0$ is zero.
+\end{proof}
+
+In the original cup game $D=0$, so after service the total
+fill is at most $m(m-1)/2$. Im, Moseley and Zhou
+\cite[Theorem~1.6 and \S5]{cups} give a different strategy
+with total $O(rm)$ on a fixed rank-$r$ matroid and ask whether
+greedy has the same guarantee. The answer is negative already
+in rank two.
+
+\begin{theorem}\label{cupslow}
+For each fixed $r\ge2$ there are rank-$r$ laminar matroids on
+$m$ cups and finite input lists fixed in advance that force
+every greedy schedule to reach total fill $\Omega(m\log m)$
+after service. The matroids are simple for $r\ge3$.
+\end{theorem}
+\begin{proof}
+Take two sets $A,B$ of $n$ cups each, with $r-1$ dividing $n$.
+Impose capacity $r$ on the whole set and $r-1$ on $A$.
+Thus the bases are precisely the $r$-sets meeting $B$.
+Put
+\[
+       T=\sum_{j=r}^n\frac1j,\qquad L=\lfloor T\rfloor-1,
+\]
+taking $n$ large enough that $L>0$. We shall raise all of $A$
+one level at a time to $L$. Divide $A$ into groups of $r-1$.
+At level $h=0,\ldots,L-1$, raise each group in turn from $h$
+to $h+1$, starting and ending each operation with $B$ empty.
+
+For a single operation put
+\[
+             \alpha=\frac{h+1}{T-1/(2r)}\in(0,1).
+\]
+Start with all of $B$ active. In successive rounds with
+$k=n,n-1,\ldots,r$ active cups, add $\alpha/k$ to each active
+cup and an extra $1-\alpha$ to the first active cup in a fixed
+order. Before the last round, also give one unit each to the
+$r-1$ fullest cups of $A$, using a fixed order at ties.
+In the last round give these units to the group being raised.
+Each input is a convex combination of bases.
+
+Write $s_k=\alpha\sum_{j=k}^n1/j$. In each round $k>r$ the
+first active cup has weight $s_k+1-\alpha$, the other active
+cups have weight $s_k$, and earlier retired cups have less.
+Indeed
+\[
+              s_{r+1}=h+1-\alpha/(2r)<h+1 .
+\]
+The boosted cups are strictly above all other cups of $A$,
+and only the first active cup of $B$ can match or exceed them. Every maximum-weight basis takes
+exactly that first cup and all the boosted cups, leaving $A$
+unchanged. Retire the first cup, now at $(s_k-\alpha)^+<s_k$.
+This proves the description inductively.
+
+In the last round all $r$ active cups have weight at least
+$s_r=h+1+\alpha/(2r)$, strictly above every cup of $A$.
+Greedy takes all of them. The designated group has gained one
+unit per cup and every cup of $B$ now has less than $h+1$.
+For $n(h+1)$ further rounds give one unit each to the group just
+raised and nothing else. Greedy must serve that group and one
+fullest cup of $B$. The sum of the rounded-up fills in $B$
+falls by one per round until zero. These inputs are independent
+sets, and the length of the clearing phase is fixed. Thus no
+part of the list depends on the service choices. The final
+total is $nL$, as claimed.
+\end{proof}
+
+Even for a fixed matroid both orders of growth in Theorem~\ref{cups}
+are sharp. A quadratic number of rounds suffices.
+
+\begin{theorem}\label{cupnested}
+For $m=2r$ and $0<d<1/2$ a fixed laminar matroid of rank $r$
+admits a list of $(r-1)^2$ inputs fixed in advance that forces
+total fill $dr(r-1)$ and maximum fill $d(r-1)$ after service.
+Every greedy basis is unique.
+\end{theorem}
+\begin{proof}
+Use $r$ blocks of two cups, with capacity $i$ on the first
+$i$ blocks. In phase $p=1,\ldots,r-1$ bring both cups of
+each block $i$ to
+\[
+                     a_i=d(p+1-i)^+ .
+\]
+Thus each $i\le p$ starts the phase at $a_i-d$.
+
+For $1\le j\le k\le p$ act on blocks $k,k+1$ in round
+$p+k-2j$ of the phase, numbering from zero.
+Simultaneous pairs are disjoint since their $k$'s differ by
+at least two. Bring both cups of $k$ to $a_k$ and add $1/2$
+to each cup of $k+1$. In each unpaired block give one unit
+to its first cup. We claim greedy serves both cups of $k+1$
+for every pair, and the first cup of every unpaired block.
+
+To check the resulting heights, fix $i\le p$. Its actions
+as the left block occur at times
+$p-i,p-i+2,\ldots,p+i-2$. Its actions as the right block
+occur exactly in the intervening rounds. Thus the first
+left action adds $d$ per cup. Each right action starts at
+$a_i$ and leaves $(a_i-1/2)^+$, restored in the next round
+by adding at most $1/2$ per cup. Block $p+1$ stays empty
+after service. Unpaired blocks are unchanged. In particular
+the inputs are prescribed in advance and give at most one
+unit per block, hence are feasible.
+
+To verify the claim inductively, group each simultaneous pair
+together and leave the other blocks single. The proposed basis
+takes two cups per pair and one per single block. Each cup
+taken strictly outweighs all omitted cups in its group and
+later groups. Indeed the omitted cups in or after a group
+starting at $i$ weigh at most $a_i$. The chosen cups in a
+pair weigh $a_{i+1}+1/2>a_i$, and in a single block the
+chosen cup weighs at least $a_i-d+1>a_i$. By the prefix
+capacities, any alternative basis must replace missing choices
+by cups from the same or later groups, matching them in order.
+This proves uniqueness. Summing the $2p-1$ rounds per phase
+and the final heights gives the result.
+\end{proof}
+
+We can even insist on fractional bases. Take $7/16\le d<1/2$.
+In each round of phase $p$ give all unused input to the second
+cup of block $p+1$. Every deficit occurs in the first $p$
+blocks, so all prefix constraints hold and the total is $r$.
+A left block uses $2d$ on its first action and one unit
+thereafter, except at $k=p$ where every action uses $2d$.
+There is at most one first action in a round, at time $p-k$,
+so the extra mass per round is at most $2(1-2d)\le1/4$.
+Block $p+1$ is paired at precisely the even times. When
+single its second cup weighs at most $1/4$, below every
+chosen cup. When paired both its cups are chosen and emptied,
+since their weights are at most $1/2+2(1/4)=1$. This
+includes the last round. The basis stays unique and all
+phase endpoints are unchanged.
+
+The time scale is sharp for both conclusions. Suppose all
+inputs lie in the respective independent set polytopes and all ranks at most $r$, allowing the
+matroid to change. With $w=c+x$ and chosen basis indicator
+$y$, nonnegative weights and greedy optimality give
+\[
+ \|(w-y)^+\|_2^2-\|c\|_2^2
+ \le 2w\cdot(x-y)+\|y\|_2^2-\|x\|_2^2\le r.
+\]
+Thus $U_j=\max_{s\le t}F_j(s)\le\sqrt{jrt}$ for the sums of
+the $j$ fullest cups, since here $D=0$ and $q_t(S)=0$. At the first attainment of a positive
+$U_j$, $0<j<m$, the gap is at most one as in
+Theorem~\ref{cups}. Hence $2U_j-U_{j-1}-U_{j+1}\le1$,
+also true when $U_j=0$. Summing gives
+\[
+                U_j\ge jU_1-j(j-1)/2 .
+\]
+If $U_1>0$, use $j=\lceil U_1\rceil\le m$ to obtain
+$U_1^3\le4rt$. Since $r\le m$, either linear maximum or
+quadratic total requires $\Omega(m^2)$ rounds.
+
+\Needspace{10\baselineskip}
+\section{Balanced packings on all intervals}
+
+\begin{theorem}\label{T:intervals}
+Every finite matroid has a periodic sequence of bases with
+the following property. For each consecutive interval of $t$
+bases, the number $a_i$ of occurrences of element $i$ belongs
+to $\{\lfloor tu_i\rfloor,\lceil tu_i\rceil\}$.
+For an infinite sequence this property is equivalent to minimizing
+$\sum_i a_i^2$ on every interval among all lists of the same length.
+It gives simultaneous minimality for every convex cost $\sum_i\phi(a_i)$,
+and greediness from any position in either direction.
+The least period is forced, the least common multiple of the
+denominators of the $u_i$.
+\end{theorem}
+
+\begin{proof}
+On $D_j$ use the minor obtained by restricting to $P_j$ and
+contracting $P_{j-1}$. Its rank on $A\subseteq D_j$ is the
+left side of \eqref{T:support}. Thus the constant vector $\rho_j$
+is a base of the minor. Any choice of one basis from each
+minor gives a basis of the original matroid by successive
+extension. Each resulting basis contains exactly $f(P_j)$
+elements from $P_j$.
+
+Write $\rho_j=a/b$ in lowest terms, omitting the trivial levels
+zero and one for the moment. By the cyclic interval theorem
+of van den Heuvel and Thomass\'e \cite[Theorems~1.5 and 2.1]{vht},
+assign to each element of this minor $a$ consecutive positions
+on a circle of $b$ positions. The elements covering any given
+position are independent. The hypothesis for their theorem
+is exactly $a|A|\le b\,\rk(A)$, which is \eqref{T:support}.
+Every position must then give a basis by counting total coverage.
+
+Read these bases at positions
+\[
+                         0,\ a,\ 2a,\ 3a,\ldots\pmod b.
+\]
+An element covering the positions $c,\ldots,c+a-1$ is selected
+at step $s$ just when $sa$ lies in that interval modulo $b$.
+Equivalently the interval of $a$ integers ending at $sa$
+contains an integer congruent to $c$ modulo $b$. Consecutive
+steps inspect consecutive disjoint intervals. In $t$ steps
+the count is therefore a rounding of $ta/b$, regardless of the
+start. Combine the levels at each time, always taking no
+elements or all elements at levels zero and one.
+
+Write $b_*$ for that least common multiple. In any such sequence
+every $b_*$ consecutive bases have counts $b_*u$. Subtracting
+successive windows gives period $b_*$, and any period clears the
+denominators by averaging. Each basis saturates each $P_j$,
+since the average does.
+
+Linearly interpolate $\phi$ at the integers and support this
+interpolation at $tu_i$ by a line of slope $w_i$, taking the mean
+of its one-sided slopes. Write $d_i$ for the vertical gap at $a_i$.
+For arbitrary counts from $t$ bases the exact excess over our
+cost is, by summation by parts,
+\[
+ \sum_i d_i+\sum_{j<l}(w_{j+1}^*-w_j^*)
+             \big(tf(P_j)-a(P_j)\big),
+ \qquad w_j^*=w_i\ (i\in D_j).
+\]
+Both sums are nonnegative. Thus equality holds precisely when each
+point $(a_i,\phi(a_i))$ lies on its supporting line and every $P_j$ at which
+$w^*_{j+1}>w^*_j$ is tight. Our rounding satisfies both conditions.
+For $\phi(x)=x^2$, $d_i\ge1$ at each incorrect rounding. This proves
+the converse.
+
+Adding a basis $B$ to counts $a$ changes
+the squared sum by $2\sum_{i\in B}a_i+f(E)$. Optimality of the longer
+interval forces the adjoining basis to have minimum current
+weight, at either end.
+\end{proof}
+
+The interval assignment is classical. The order of reading
+the positions and the simultaneous convex comparison give the
+greedy conclusion. The result neither requires nor gives a
+cyclic ordering of the \emph{elements} with every run of rank
+many elements a basis. Several intervals may start together.
+
+\subsection{Computing a sequence balanced on prefixes}
+
+The bound below the first integer permits an explicit polynomial
+preprocessing rule when only prefixes are required. Given a
+rank oracle, the levels themselves can be recovered by running
+ordinary greedy packing for $2m^3+1$ steps. Round each relative
+load to the nearest rational in $[0,1]$ of denominator at most
+$m$. Theorem~\ref{loads} and the separation $1/m^2$ of distinct
+candidates guarantee uniqueness.
+
+Mendoza-Cadena and coauthors \cite[\S3]{perpetual} use
+matroid intersection to round prescribed rational loads on
+a fixed matroid with prefix errors below one. We apply this
+construction separately to the ideal-load levels, so each
+array needs at most $m$ columns.
+
+For a level of load $a/b$ form an array of $b$ columns of
+positions, one row for each element of the level. In each column
+require a basis of its minor. In each row require exactly $a$
+ones, with every prefix of length $s$ containing between
+$\lfloor sa/b\rfloor$ and $\lceil sa/b\rceil$ ones.
+The row condition prescribes a basis of a lattice path matroid
+\cite[Theorem~3.3]{bdmn}. These are the paths between the two
+indicated cumulative bounds. Independence can be tested by
+dynamic programming on prefix length and current count,
+requiring all proposed positions to be ones.
+
+The two direct sums, by columns and by rows, have the same rank.
+The constant array $a/b$ satisfies the column rank inequalities
+by \eqref{T:support}. It satisfies those for the rows too. Indeed
+round the cumulative sums $\lfloor sa/b+\xi\rfloor$ with one
+uniform random offset $\xi\in[0,1)$ and difference to obtain
+a row of the given kind with those marginals. Matroid
+intersection \cite[Theorem~1]{union} therefore gives a common
+basis. Use the usual polynomial augmenting algorithm for the
+two independence oracles.
+
+Repeat each level's array periodically. The prefix roundings
+continue to hold through all periods, so the convex comparison
+again proves greediness. One stores only the individual arrays
+and counters. The algorithm does use the ideal loads in its
+preprocessing. It gives no claim about a fixed priority order
+on the elements. The all-interval assertion above uses the
+stronger cyclic construction.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1.24cm,y=.54cm]
+\foreach \x in {0,...,6}{
+ \pgfmathtruncatemacro{\p}{mod(3*\x,7)}
+ \node at (\x,.9) {$\p$};
+ \foreach \y in {0,...,6}{
+   \pgfmathtruncatemacro{\h}{mod(\p+7-\y,7)}
+   \ifnum\h<3
+       \fill (\x,-\y) circle (2.55pt);
+   \else
+       \draw[black!40] (\x,-\y) circle (1.7pt);
+   \fi
+ }
+}
+\foreach \i in {0,...,6}\node[left] at (-.34,-\i) {$\i$};
+\draw[black!55] (-.23,.43)--(6.23,.43);
+\draw[black!55] (-.27,.43)--(-.27,-6.38);
+\node[right,align=left] at (6.44,-3) {three uses\\in seven};
+\end{tikzpicture}
+\caption{A level of slope $3/7$ with seven elements. Each row
+is an interval of three positions in the cyclic order of the
+numbers at the top. Reading columns from left to right spreads
+these uses over the entire period.}
+\label{packingfigure}
+\end{figure}
+
+\section{How large can the final discrepancy be?}
+
+The choice at ties is consequential. Arkhipov and Kolmogorov
+\cite[Theorem~3.2 and equation~(21)]{packing-arkhipov} exhibit a multigraph
+on $n$ vertices with $m=2n-1$ edges and constant ideal load
+$(n-1)/m$. For a particular greedy packing and every
+$1\le k<n^2/4$, some edge has relative error at least
+$c/\sqrt{k}$, for an absolute $c>0$. This is their example
+with edge connectivity three. They also ask for a simple greedy
+procedure giving packings with error of order $1/k$
+\cite[p.~5]{packing-arkhipov}. Theorem~\ref{T:intervals} settles the existence of a greedy sequence
+with this error. Our algorithm prepares ties in advance. Whether
+one can dispense with that preparation is a separate question.
+
+\begin{corollary}\label{late}
+For all sufficiently large $m$ and all $t\ge m^2$ the largest
+possible error in relative load on one edge of a greedy
+spanning-tree packing on $m$ edges is $\Theta(m/t)$, allowing
+parallel edges and variable choices at ties.
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem~\ref{loads}. For odd $m$ take the
+graph above. Choose $k\equiv t\pmod m$ in
+$[n^2/8,n^2/4)$. This is possible for all large $n$.
+During the first $t-k$ steps use Theorem~\ref{T:intervals}.
+All loads at the end are equal integers, so one can start
+the cited greedy packing afresh. Its first $k$ steps have a
+count error of at least $c\sqrt{k}=\Omega(m)$, which is still
+the count error at time $t$. For even $m$ add a bridge to the
+example with $m-1$ edges. It belongs to every spanning tree and
+changes no other load or greedy comparison.
+\end{proof}
+
+Thus a bound of order $1/t$ at fixed ground set size is compatible
+with errors of order $1/\sqrt{t}$ on a family of growing graphs.
+The two quantifiers over tie choices give different answers even
+on the same graph.
+
+\subsection{Refining a cyclic order of pairs}
+
+There is a small obstruction to a tempting refinement of the
+cyclic construction. Suppose $2l$ elements of a rank $2a$
+matroid have been put into $l$ pairs $P_i$ on a circle, every
+$a$ consecutive pairs forming a basis, with $\gcd(a,l)=1$ and
+$1\le a<l$. We seek an ordering within each pair for which every $2a$ consecutive elements form a basis.
+
+Choose the first element in each pair. For the window beginning
+at the second element of $P_i$, contract the intervening $a-1$
+pairs. We need the second element of $P_i$ and the first of
+$P_{i+a}$ to be independent. Each pair is a basis in this
+rank-two minor, so the two-by-two allowed-pair table contains
+a perfect matching. These tables are composed around a single
+cycle, in steps of $a$. If one table has at least three entries
+allowed, choose matchings in all other tables. At least one of
+the two resulting ways to close the cycle is allowed.
+Otherwise the tables are permutations. A refinement exists
+exactly when their product is the identity.
+
+B\'erczi, J\'anosik and M\'atrav\"olgyi \cite[Example~15]{bjm} give a
+sparse paving obstruction on five pairs in rank four.
+Here is a binary example. Take the following pairs of columns over $\F_2^4$,
+writing a column as the integer specified by its four binary digits,
+least significant digit first.
+\[
+                 (1,2),\ (4,8),\ (1,14),\ (4,7),\ (6,10).
+\]
+Every two adjacent pairs give a basis. For $i=0,\ldots,4$
+the tables from $i$ to $i+2$ are
+$\id,\id,\id,(12),\id$, respectively. They can be checked by testing the two
+possible replacements in each four-column basis.
+Thus no refinement of these fixed pairs works.
+The arrangement is uniformly dense, since averaging the five
+bases gives the constant load $2/5$. The cyclic order
+$1,2,4,8,1,10,7,4,6,14$ works once the pairs are released.
+Thus the example obstructs only the specified refinement.
+The general cyclic ordering problem is \cite[Conjecture~1.3]{vht}.
+
+\section{Integral bases and prescribed loads}\label{secprescribed}
+
+\subsection{Rounding the ideal load}
+
+The interval theorem has an integral submodular version.
+Let $f$ be integer-valued, submodular and normalized, without any
+monotonicity assumption. There is a periodic sequence of integral base vectors
+such that, on every interval of length $t$, each coordinate of the
+sum rounds $tu_i$ up or down. On every such interval the sum
+minimizes every separable convex cost with the same function in
+all coordinates, among lists of $t$ integral bases.
+
+Indeed, on a level $D_j$ put
+\[
+ h(S)=f(P_{j-1}\cup S)-f(P_{j-1})-\lfloor\rho_j\rfloor |S|,
+ \qquad \alpha=\rho_j-\lfloor\rho_j\rfloor .
+\]
+Then $h(S)\ge\alpha |S|$ with equality at $D_j$.
+The function
+\[
+         r(S)=\min_{T\subseteq D_j}\{h(T)+|S\setminus T|\}
+\]
+is a matroid rank function. It is normalized, integral and
+nondecreasing with increments at most one. For submodularity take
+minimizers for two sets and use their union and intersection as
+competitors. The cardinality terms obey the required inequality
+element by element. Also $r(S)\ge\alpha |S|$, with equality at
+$D_j$, so the ideal load for $r$ is constant $\alpha$.
+
+Use Theorem~\ref{T:intervals} for this matroid and add
+$\lfloor\rho_j\rfloor$ in every coordinate. Since $r\le h$,
+we obtain integral bases of the level minor. Combining levels
+gives integral bases of $f$ by diminishing returns, as in the
+argument following \eqref{T:support}. The same supporting lines as in
+Theorem~\ref{T:intervals} prove the convex comparison.
+
+Linear greediness can fail. For $f(S)=2$ on all nonempty subsets
+of a three-element set, the first vector must be a permutation of
+$(1,1,0)$. The next linear minimum in that order is $(0,0,2)$,
+which already violates the requirement on intervals of length one.
+
+\subsection{Rounding a prescribed fractional base}
+
+The word \emph{ideal} matters even for a matroid of rank one.
+Prescribe $(1/2,1/3,1/6)$ on three elements. Every interval
+of two positions must use the first element exactly once.
+Every interval of three must use the second exactly once.
+The two resulting residue classes meet.
+
+Call a sequence \emph{balanced for $x$} if all its interval counts
+round the corresponding multiples of $x$ up or down. The following
+obstruction persists when every nonempty proper rank inequality has slack.
+
+\begin{theorem}\label{prescribed}
+It is NP-hard to decide whether a prescribed rational point in
+the relative interior of a spanning-tree polytope admits a
+balanced sequence of spanning trees, even for simple planar
+bipartite graphs of maximum degree three. Each coordinate can
+be required to have the form $1/a$ or $1-1/a$, with $a$ at most
+the number of vertices. On the explicit family below the problem
+is NP-complete.
+\end{theorem}
+\begin{proof}
+We reduce exact pinwheel packing. Given $n$ positive integers
+$d_i$, choose pairwise disjoint residue classes, one modulo
+each $d_i$. Mok and coauthors proved NP-completeness even for unary input.
+It suffices here to use the stronger density-one result of
+Kobayashi, Lin and Swernofsky \cite[\S1 and Theorem~1.1]{pinwheel}.
+At density one the disjoint classes partition the timeline. Assume $n\ge2$ and
+$\sum_i1/d_i\le1$. A single task is trivial and instances of
+larger density can be replaced by the fixed no instance $(2,3)$.
+
+Write $D=\max_i d_i$. Take the least integer $L>4D^2$ with
+$n+L$ odd, and put $T=2L$. Use two disjoint cycles of length
+$T+2$ with vertices numbered cyclically from zero. Join
+corresponding vertices by
+\begin{itemize}
+\item a special rung at zero, of load $1/2$,
+\item ordinary rungs $e_i$ at $i+1$, of load $1/(2d_i)$
+      for $1\le i\le n$,
+\item one path of $n+L-4$ edges at $n+2$. Its first $n$ edges
+      $f_i$ have load $1-1/(2d_i)$, the others $1-1/T$.
+\end{itemize}
+All cycle edges have load $1-1/T$. The cycles have even length,
+the path has odd length, and these connections can be drawn
+between concentric cycles in order. The construction has
+polynomial size since $n\le D$ and the input is unary.
+
+\emph{Necessity.}
+An edge of load $1/a$ occurs in a single residue class modulo
+$a$, by subtracting consecutive counts in windows of length $a$.
+Likewise an edge of load $1-1/a$ is omitted on one class.
+Every tree omits at least one edge of each cycle. In $T$ steps
+each cycle therefore has just two omissions beyond this minimum.
+Two simultaneous rungs require an extra omission, as otherwise
+the two remaining paths on the cycles connect their endpoints.
+If two rung classes meet, they meet with frequency at least
+$1/(2D^2)>4/T$, by the least common multiple of their periods.
+This is impossible. Thus the special rung reserves one parity,
+and on the other parity the ordinary rungs give the desired
+disjoint classes modulo $d_i$.
+
+\emph{Sufficiency.}
+At step $2s+1$ use $e_i$ if $s$ belongs to its given class
+modulo $d_i$, and on every even step use the special rung. Omit $f_i$ precisely when $e_i$ is used.
+On the even steps other than $0,2,4,6\bmod T$, omit one of the
+$L-4$ other path edges, assigning them bijectively to those
+residues.
+
+On the first cycle omit two edges at each of $0,2\bmod T$.
+First omit the two edges incident with zero, then the two
+boundary edges of the arc $-1,0,1$. On the second cycle do
+likewise at $4,6\bmod T$. On each cycle assign the remaining
+$T-2$ edges bijectively to the remaining $T-2$ residues for
+single omissions. Ordinarily each cycle becomes a path, and
+a rung, if present, replaces a missing edge on the joining
+path. At the four exceptional residues that path is intact
+and the special rung reconnects the separated arc.
+These are spanning trees. Every edge is used or omitted on
+a single residue class of its required period, so every interval
+is balanced. Pairwise disjointness is checkable by comparing
+residues modulo pairwise greatest common divisors. This proves
+membership in NP on this family.
+
+\emph{Interiority for every input.}
+Here we need only a distribution on single trees. A cycle normally
+omits one edge. With probability $2/T$ for each side, on disjoint
+events, give that side a second omission and use the special
+rung with the joining path intact. Choose the two omissions
+uniformly, one from each arc between zero and $n+2$. As each
+arc has length greater than two, every individual edge has
+received omission probability strictly below $1/T$. On all
+occasions when the side is normal, distribute its single omission
+to fill the remaining probabilities. They sum to $1-2/T$.
+Choose these normal omissions independently of all other choices.
+
+When both sides are normal, match one rung to one omitted path
+edge using the following unconditional masses. Give each $e_i$
+mass $1/(2d_i)$ and the special rung mass $1/2-4/T$.
+Give each path edge its prescribed omission probability.
+The totals agree, so use the product of the two mass vectors
+divided by their common total. In the remaining mass
+$(1-\sum_i 1/d_i)/2$ use no rung and keep the joining path
+intact. This realizes all marginals.
+
+We may ensure positive mass on a tree with no rung even if the
+remaining mass vanishes. Take a supported tree with a
+double omission isolating zero on the first cycle, and one with
+normal cycles in which $e_1$ replaces $f_1$. Exchange $f_1$
+and $e_1$ between the trees on a small equal mass, retaining
+both old trees in the support. The first tree stays connected
+since $e_1$ meets the component containing the path endpoint.
+
+Finally, join two edges when some supported trees differ by
+exchanging them. All edges within each cycle communicate by
+varying its normal omission. Every rung communicates with
+every path edge by comparison with the no-rung tree.
+On either cycle its omission in the no-rung tree can be paired
+with a second cut on the opposite arc, adding the special
+rung. Thus the exchange graph is connected.
+An edge set tight for the rank bound must have constant count
+on the support, so cannot separate an exchange pair. Only the
+empty and full sets are tight. Equivalently the supported
+differences span the hyperplane of coordinate sum zero, proving
+relative interior.
+\end{proof}
+
+\section{The complexity of balancing prescribed edge frequencies}\label{secphases}
+
+For the preceding family, pairwise disjointness of the rung classes
+suffices. The proof then prescribes the other edges.
+In general one must also check what happens when \emph{many} classes
+meet. A single cycle suffices to detect such a meeting.
+
+\begin{theorem}\label{quantified}
+Deciding whether a graph has a sequence of spanning trees balanced
+for a prescribed rational vector is $\Sigma_2^{\rm P}$-complete.
+Hardness holds on simple planar bipartite graphs of maximum degree
+three and bounded pathwidth, with the vector in the relative
+interior of the spanning-tree
+polytope. Every entry can be required to be $1/a$ or $1-1/a$ with
+$2\le a\le |V|$, even written in unary, where $V$ is the vertex set.
+\end{theorem}
+
+Here $\Sigma_2^{\rm P}$ means that a polynomial-length choice must
+pass a polynomial-time test for \emph{every} polynomial-length
+challenge. Both the choice and the challenge have simple meanings
+in this problem. If one row has frequency $\alpha=p/q$ in $[0,1]$
+and prefix counts $A(t)$, the errors $A(t)-t\alpha$ differ pairwise
+by less than one. They lie in $\frac1q\Z$ and include zero. Taking
+their maximum $\theta$ gives
+\[
+                  A(t)=\lfloor t\alpha+\theta\rfloor,
+                  \qquad 0\le\theta<1 .
+\]
+Conversely any such offset gives the required interval counts by
+subtraction. Choose one offset in multiples of $1/q$ per edge.
+The challenge is a time in a common period, whose bit length is at
+most the sum of those of the denominators. Difference the floors
+and test the resulting edge set for being a spanning tree.
+This proves membership.
+
+Related scheduling problems already exhibit both quantifiers.
+Short \cite[abstract]{monitors} reports $\Sigma_2^{\rm P}$-completeness
+for periodic monitoring with a peak demand bound. Jacobs and Longo
+\cite[Lemma~26 and proof of Theorem~27]{jacobs} test simultaneous
+occurrence by pairwise congruences and assign a separate prime to
+each conflicting pair. We use the latter device. Here the feasibility
+condition is that each edge set be a spanning tree.
+
+\subsection{Encoding a quantified formula by residue classes}
+
+Start with the question whether there is a choice of $x$ for which
+a given CNF $C(x,y)$ has no satisfying $y$. Clauses have one to three
+literals. This suffices for every problem in $\Sigma_2^{\rm P}$.
+Unroll the polynomial-time test into a circuit, one layer per step
+of the computation, and encode its \emph{failure} by clauses. Include
+the challenge and all gate values in $y$. Each two-input gate needs
+at most four clauses forbidding the wrong input-output triples.
+Require failure by a unit clause.
+
+We may bound occurrences by three. Give each occurrence of a variable
+its own copy and join the copies by implications in a directed cycle,
+including the original variable on the cycle if it belongs to $x$.
+New copies belong to $y$. For fixed $x$ this preserves satisfiability.
+Omit trivial cycles and add tautologies on fresh variables if needed
+so there are at least two clauses and the number of groups below
+is odd.
+
+Arrange $k\ge3$ nonempty groups of options in cyclic order.
+\begin{itemize}
+\item Group zero consists of one reference option.
+\item Each variable in $x$ gives a group of two options carrying
+      its two opposite literals. They form a designated pair.
+\item Each clause gives one group. For each literal occurrence
+      make a designated pair of options both carrying that literal.
+\end{itemize}
+Call two options conflicting if they belong to the same group
+and are not a designated pair, or if they are in distinct groups
+and carry opposite literals. Each option has boundedly many
+conflicts by the occurrence and clause bounds.
+
+Let $N$ be the number of options. Give option $e$ a private odd
+prime $p_e$, and give each conflicting pair $\{e,e'\}$ its own
+odd prime $p_{ee'}$. All primes are distinct and larger than $4N$.
+The period of $e$ is
+\[
+             a_e=2p_e\prod_{e'\text{ conflicting with }e}p_{ee'}.
+\]
+These periods are polynomial in $N$. For clarity, polynomially many
+polynomial-size primes can be listed by trial division. The inequality
+$2^s\le\binom{2s}{s}\le (2s)^{\pi(2s)}$ suffices, where $\pi$ counts
+primes. The lower bound follows from the product formula, and in
+the factorial valuation each power of a prime contributes at most
+one to its exponent.
+
+Choose one class modulo $a_e$ per option, calling $e$ active at
+the times in its class. Impose two rules at every time.
+\begin{enumerate}
+\item Each group has at most one active option.
+\item At least one group has no active option.
+\end{enumerate}
+
+\begin{lemma}\label{phaserules}
+The rules are feasible exactly when some $x$ makes $C(x,y)$
+unsatisfiable in $y$. In that case each class can also be required
+to be $1$ modulo its private prime.
+\end{lemma}
+\begin{proof}
+The two periods of a designated pair have greatest common divisor
+two. By the first rule the classes must have opposite parities.
+In each variable group take the literal of the reference parity
+to be true. If some $y$ satisfies the clauses, choose a true literal
+in every clause and its option of the reference parity. These
+choices together with the true variable options and the reference
+have no conflicts. Their periods share only the factor two, and
+the Chinese remainder theorem makes them active simultaneously.
+
+Conversely, given $x$ with no satisfying $y$, give the true variable
+options the reference parity and arrange opposite parities in every
+designated pair. At each conflict prime assign the residues zero
+and one to the two options. Set each private residue to one.
+This determines classes and enforces the first rule. Simultaneous
+activity in all groups would select consistent literals in every
+clause agreeing with $x$, and hence a satisfying assignment.
+\end{proof}
+
+\subsection{Realizing the residue classes on cycles}
+
+Write $m_i$ for the size of group $i$, indexing groups from zero
+modulo $k$. First imagine a wheel. At rim position $i$ put $m_i$
+parallel edges from $i$ to $i+1$, one for each option in group $i$.
+Use a path $F_i$ from the centre to $i$, with one edge $f_e$ per
+option in group $i$. A choice of rim edges is acyclic precisely
+under the two rules. It extends to a tree by omitting $f_e$ for
+each chosen $e$. Indeed, from a rim vertex follow the chosen edges
+forward until reaching a vertex with an intact spoke. Each broken
+spoke has only one break.
+
+We expand the wheel to keep the degrees small. Begin with a tree
+$B$ containing the central path
+\[
+                u_0,v_0,u_1,v_1,\ldots,u_{k-1},v_{k-1}.
+\]
+The spoke $F_i$ now runs from $u_i$ to $s_i$. Continue it by a path
+$P_i$ from $s_i$ to $w_i$. Attach the incoming rim edges and then
+the outgoing ones to distinct internal vertices of $P_i$.
+Add $k+1$ further edges
+\[
+             b_i=w_i v_i\quad(0\le i<k),\qquad c=v_{k-1}s_0.
+\]
+We call these bypasses. All edges of $B$ outside the $F_i$
+will be called connecting edges.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\j in {0/i,5/{i+1}} {
+ \begin{scope}[shift={(\dx,0)}]
+ \draw (0,0)--(2.8,0);
+ \draw[line width=1.15pt] (0,0)--(0,.75);
+ \draw (0,.75)--(0,2.3)--(2.8,2.3)--(2.8,.75);
+ \draw[dashed] (2.8,.75)--(2.8,0);
+ \foreach \x in {0,2.8}
+   \foreach \y in {0,.75,1.18,1.76}
+     \fill (\x,\y) circle (1.6pt);
+ \node[below] at (0,0) {$u_{\j}$};
+ \node[below] at (2.8,0) {$v_{\j}$};
+ \node[above right] at (0,.65) {$s_{\j}$};
+ \node[above left] at (2.8,.65) {$w_{\j}$};
+ \node[right] at (0,.31) {$F_{\j}$};
+ \node[left] at (2.8,.31) {$b_{\j}$};
+ \node[below] at (1.4,2.3) {$P_{\j}$};
+ \end{scope}
+}
+\draw (2.8,0)--(5,0);
+\draw (-.8,0)--(0,0) (7.8,0)--(8.6,0);
+\foreach \y in {1.18,1.76}{
+ \draw[line width=1.15pt] (-.8,\y)--(0,\y) (2.8,\y)--(5,\y)
+ (7.8,\y)--(8.6,\y);
+}
+\node at (3.9,1.47) {group $i$};
+\end{tikzpicture}
+\caption{Two successive parts of the expanded wheel. Heavy lines
+are spokes and rim options. The dashed edges close the local cycles.
+Subdivisions are suppressed.}\label{figphase}
+\end{figure}
+
+For planarity place the local cycles
+$u_i,F_i,s_i,P_i,w_i,b_i,v_i,u_i$ around a circle in this order
+on their boundaries. In each gap match the two lists of rim ends
+in reverse boundary order, with $v_i u_{i+1}$ innermost.
+In the final gap use $c$ instead, meeting $s_0$ before the first
+incoming end. All degrees are at most three. Subdivide the link
+$v_0u_1$ three times. As $F_0$ has one edge, $s_0$ and $v_{k-1}$
+are now opposite in the two-colouring of $B$. By subdivisions along $P_i$ make the incoming
+ends one colour, the outgoing ends the other, and $w_i$ opposite
+$v_i$. These subdivisions take linear size and all added path
+edges are connecting edges. The resulting graph is simple, planar
+and bipartite. Each branch, including $u_i,v_i$ and the
+subdivision vertices on its following link, has bounded size.
+Bags containing branch zero and two successive branches give
+a path decomposition of bounded width.
+
+\subsection{Removing bridges while preserving the loads}
+
+Assign to $b_i$ the connecting edges of $P_i$ and $u_i v_i$.
+Assign to $c$ the remaining links between successive local cycles,
+including subdivisions. Each assigned edge lies on the path in $B$
+between its bypass endpoints. Write $l_b$ for the number assigned
+to a bypass $b$. Let $I(b_i)=i$ and $I(c)=0$.
+
+Choose a fresh prime $Q$ larger than the number of connecting edges
+and $4(k+1)$. Put
+\[
+         R_b=Q\prod_{e\text{ in group }I(b)} p_e.
+\]
+There are at most six factors besides $Q$, so these numbers
+remain polynomial. Prescribe loads
+\[
+\begin{array}{c|c|c|c}
+ e & f_e & b & \text{edge assigned to } b\\ \hline
+ 1/a_e & 1-1/a_e & 1/R_b & 1-1/(l_bR_b).
+\end{array}
+\]
+
+Suppose first there is a balanced sequence. Each rim edge is present
+on one class of its period. If either rule fails at some time, the
+same rim edges recur after every multiple of the product of the rim
+periods. This product is coprime to $Q$. Each connecting edge can
+be missing on only one residue modulo $Q$, and there are fewer
+than $Q$ of them. A recurrence therefore has all connections present.
+Two rim edges in one group, or a full circuit of the rim, now give
+a cycle using the paths $P_i$. This contradicts the tree property.
+
+Conversely use Lemma~\ref{phaserules} with private residues one.
+Omit $f_e$ when $e$ is used. Give the bypasses distinct residues
+modulo $Q$, and prescribe zero at all other prime factors of $R_b$.
+Thus at most one bypass is active, and if it is $b$ the spoke
+$F_{I(b)}$ is intact. Distribute successive activations of $b$
+cyclically among its $l_b$ assigned edges, omitting the indicated
+edge. Every required single-class condition holds. Before this
+last exchange the selected edges form a spanning tree by the
+wheel argument, contracting the connecting edges. The path in $B$
+between the active bypass endpoints is still present, since it
+uses no spoke except $F_{I(b)}$. The exchange preserves the tree.
+This proves both implications, with all periods polynomially
+bounded.
+
+\subsection{Strict feasibility of the prescribed point}
+
+Even without any feasible classes, the prescribed vector is a
+strict convex combination of a family of trees. Start with $B$.
+Give each exchange $e$ for $f_e$ mass $1/a_e$, and each exchange
+of $b$ for one of its assigned edges mass $1/(l_bR_b)$. These
+are tree exchanges. The total mass is below one by the choices of
+the private primes and $Q$. Give the remainder to $B$.
+
+As in the preceding proof we want a connected graph of supported
+exchanges. Within group $i$ every rim edge can replace any edge
+of $F_i$. Redistribute the masses on these pairs by the product
+of the marginals divided by their total. To link the groups,
+choose one rim edge $e_i$ in each and redirect a common small
+positive mass from replacing $f_{e_i}$ to replacing $f_{e_{i+1}}$.
+This preserves the totals since the groups run cyclically, and
+$F_{i+1}$ also lies on the path in $B$ between the ends of $e_i$.
+
+Finally $b_i$ and $e_i$ can each replace both $f_{e_i}$ and the
+first edge of $P_i$. Move a small equal mass from the two supported
+pairs to the two crossed pairs. Do the same for $c$ and $e_0$
+using $f_{e_0}$ and the first edge on the link from $v_0$ to $u_1$.
+Keep positive mass on every previously supported pair. This
+connects all bypasses and all their assigned edges to the rim
+and spokes. The exchange argument of Theorem~\ref{prescribed}
+now proves relative interior.
+
+\subsection{Bounding the denominators by the vertex count}
+
+The link $v_0u_1$ has an edge $g$ with both ends of degree two.
+Its load is $1-1/d$ for $d=l_c R_c$. Here $l_c=k+2$, so $d$
+is odd and at least five. Replace $g$ by two internally disjoint
+paths of lengths $3$ and $d-2$, all new edges having this same
+load. Both lengths are odd. This preserves planarity, the
+two-colouring and the degree bound.
+
+A spanning tree omits either one edge of the new cycle or two,
+one in each path. The cycle meets the rest only at its terminals,
+so the latter case represents the absence of $g$. Every $d$
+steps the cycle has $d+1$ omissions, forcing exactly one step
+of the latter kind. Thus a balanced sequence projects to one
+on the old graph. Conversely give the two paths one common
+omission residue, that of $g$, and distribute the other $d-1$
+residues bijectively over their remaining edges. This lifts any
+balanced sequence.
+
+Relative interior is also preserved. Lift the supporting
+distribution on trees. When $g$ is absent omit one uniformly
+chosen edge of each path, independently. When present, omit one
+edge in a path of length $j$ with probability $(j-1)/(d-1)$,
+uniformly within that path. Each new edge is then omitted with
+probability $1/d$, and every possible lift has positive mass.
+Varying the single omission connects the new cycle edges by
+exchanges. Every old supported exchange survives, since a
+second omission in the other path can represent removing $g$.
+
+Repeat on the middle edge of the length-three path until
+the vertex count reaches the largest denominator. That number
+was polynomially bounded and stays fixed. To see that pathwidth
+stays bounded, begin at a bag containing the original terminals.
+Insert bags retaining that bag and scanning the long path in
+order, two consecutive vertices at a time. Keep the current
+terminals through this scan, then pass to the next two terminals
+in a bag containing both pairs. Old pairs other than the original
+ones can now be dropped. This adds at most four vertices to the
+width, completing the proof of Theorem~\ref{quantified}.
+
+\begin{corollary}
+Checking specified offsets is coNP-complete on the same graph
+and load class.
+\end{corollary}
+\begin{proof}
+One bad time certifies failure. In the construction take no outer
+variables. Give the reference parity zero, give the two copies
+of each literal opposite parities, and use the conflict and private
+residues of Lemma~\ref{phaserules}. Choose the bypasses and
+omissions as in the proof, lifting through the last subdivisions
+by the same residue assignment whether or not all edge sets are
+trees. These classes give offsets in polynomial time. An unsatisfiable
+formula gives trees throughout. A satisfying assignment forces
+a rim cycle at a time with all connections present. Expanding
+an edge by the two paths preserves connectivity between its
+terminals exactly when that edge was present, so cannot destroy
+this cycle.
+\end{proof}
+
+\begin{corollary}
+Even in this class, a balanced prefix of superpolynomial length
+need not extend to any infinite balanced sequence. In fact the
+same vector need not admit an infinite sequence with any first tree.
+\end{corollary}
+\begin{proof}
+Take no outer variables and $k-1$ tautological clauses on distinct
+variables for odd $k$. Use the preceding offsets with every private
+residue changed to zero and the corresponding bypass residues
+changed to one. Begin at time one. A rim cycle would require
+one distinct private prime per group to divide the time, each
+prime greater than $4N$. The first $(4N)^k-1$ times therefore
+give trees. The single classes, including those in each inserted
+cycle, give balanced counts on every interval of this prefix.
+The graph size is polynomial in $k$. No infinite sequence exists
+since the formula is satisfiable.
+\end{proof}

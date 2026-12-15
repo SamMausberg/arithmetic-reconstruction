@@ -1,0 +1,513 @@
+\section{Strict comparison}\label{fw:sec:strict}
+Write $m_G(N)=r_N(G;k)$ and $v_G=\hf(G;k)$. The input is
+a vertex count and a list of forbidden pairs. The constructions
+below are primitive recursive on such codes. A strict rational
+upper bound on $v_G$ can be verified by exhibiting a size, a
+fit and a factorization of sufficiently small inner dimension.
+By restriction of scalars as in \S\ref{fw:sec:time}, it suffices
+to enumerate these witnesses over the prime field. In particular
+we need no effective presentation of $k$.
+
+\subsection{A strict inequality from one extra dimension}
+Let $O$ be the graph of Theorem~\ref{fw:thm:94}. For $a,b\in\N$
+take $D=O\sqcup bG$ and write $M_D(X)$ for a formal fitting matrix
+with independent variables in its holes. Set
+\[
+ F=M_D(X)-UV,\qquad U,V\ \text{with }a+3\text{ inner blocks}.
+\]
+Then the minimum rank of $F$ at size $N>0$ is
+\[
+ d_N=(1+b\,m_G(N)-aN)_+ .
+\]
+The lower bound follows from the rank triangle inequality.
+For equality split a minimum rank factorization at $(a+3)N$
+inner coordinates and use the first part for $UV$, padding with
+zeros if necessary. The extra dimension in the profile of $O$
+has turned the strict comparison into the equation $F=0$.
+Indeed $1+b\,m_G(N)\le aN$ if and only if $b\,m_G(N)<aN$.
+
+Theorem~\ref{fw:thm:switch}, the direct construction of Section~\ref{fw:sec:ternary}
+and the exact transfer of Theorem~\ref{fw:thm:trans} give three
+graphs, respectively, with profiles
+\begin{align*}
+ m_S(N)&=3N+1_{\{b\,m_G(N)\ge aN\}},\\
+ m_T(N)&=3N+e_N,\qquad e_N\le d_N\le C e_N,\\
+ m_U(N)&=B N+d_N .
+\end{align*}
+Here $B,C$ are effective integers independent of $N$ and $k$.
+Since $m_G(N)/N\to v_G$, we have $\inf d_N/N=(bv_G-a)_+$.
+The graph $S$ always has value three. The graph $T$ distinguishes
+three cases.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Comparison & $v_T$ & Witness at rank $3N$ for some $N$\\
+\midrule
+$bv_G<a$ & $3$ & exists\\
+$bv_G=a$ & $3$ & none\\
+$bv_G>a$ & greater than $3$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{fw:thm:strict}
+For each field the problem $v_G<q$ with rational input $q$ is
+complete among recursively enumerable problems. So is attainment
+under the promise $m_G(N)\in\{3N,3N+1\}$ for every $N\ge1$.
+The same holds under the sole promise $v_G=q$ for any fixed
+rational $q>2$. On either family no total computable function
+of the graph bounds the first attaining size when it exists.
+\end{theorem}
+\begin{proof}
+In the search of Section~\ref{fw:sec:time} use the same given
+halting computation for every candidate. If it halts there are
+infinitely many pulses. If it does not, after the initial loading
+and reset there are none. Let $t$ be a computable cutoff covering
+this startup in the slowed machine. The constructed graph satisfies
+$v_G<B+1-b_t$ exactly on halting. Clearing denominators with $b=4^t$
+gives the strict comparison and hence the graph $S$. Membership
+follows by witness enumeration.
+
+Given a proposed computable bound $L$ evaluated on this $S$, there
+is a halting instance with $b_{t+L}=b_t$, since otherwise that
+finite test would decide halting. No $N\le L$ can witness the
+strict comparison on it. Such a witness would imply
+\[
+ 1/(bN)\le a/b-m_G(N)/N\le a/b-v_G
+         \le 4^{-t-L}/3<1/(bN).
+\]
+The case $L=0$ is immediate.
+
+Now write $q=t/m>2$. Under the promise $v_G=q$ it suffices to
+enumerate witnesses to $m\,m_G(N)\le tN$ as above. For hardness, apply
+Lemma~\ref{fw:lem:denom} to the forbidden graph of $S$. This
+finite construction is effective. The new minimum at $md$ is
+$td$ or $td+1$, with equality to $td$ exactly when $d$ attains
+the old value. The new value is therefore $t/m$, and
+Lemma~\ref{fw:lem:kneser} rules out attainment at other sizes.
+Thus the set of attaining sizes is multiplied by $m$. A computable
+bound for the new graph would bound the first attaining size
+of $S$ as well.
+\end{proof}
+
+The threshold two is sharp, since at values at most two the
+scalar size suffices by Theorem~\ref{fw:thm:rational}. For an
+integer $b\ge3$ one can simply adjoin $b-3$ isolated vertices to
+$S$. This adds $(b-3)N$ to every minimum rank and preserves the
+attaining sizes. It gives a second proof of
+Theorem~\ref{fw:thm:attain} and removes the finite-field
+restriction in Corollary~\ref{fw:cor:no-finite-bound}.
+
+There is a related reduction for equality. In the same
+computation, emit at every physical step while the candidate
+counter is zero. The reward is $1/3$ precisely on nonhalting,
+and every finite prefix has smaller reward. Apply the direct
+comparison $T$ at $B+2/3$. Its value is three on nonhalting and
+strictly larger on halting. Neither case has a witness of rank
+$3N$. Compare the group construction in \S\ref{fw:sec:decision}.
+
+\subsection{A numerical equivalence}
+Suppose $G,H$ are nonempty. For the disjoint union, join and
+strong product one has
+\begin{align*}
+ m_{G\sqcup H}(N)&=m_G(N)+m_H(N),&
+ m_{G\vee H}(N)&=\max\{m_G(N),m_H(N)\},\\
+ m_G(m_H(N))&\le m_{G\boxtimes H}(N),&
+ m_{G\boxtimes H}(NM)&\le m_G(N)m_H(M).
+\end{align*}
+The first equality follows from the prescribed off-diagonal zero
+blocks. For the join, pad both rank factorizations to the larger
+inner dimension and stack them. The two cross blocks are free.
+The product upper bound follows by tensoring fits. For the
+lower bound compress each principal $H$-fibre by separate left
+and right maps to an identity of size $m_H(N)$. Applying these
+block maps to the full matrix gives a fit of $G$.
+
+Taking limits gives addition, maximum and multiplication,
+respectively. The product identity is the theorem of Bukh and
+Cox \cite[Theorem~3]{bc}. At a product optimum of size $N$,
+\[
+ Nv_Gv_H\le v_Gm_H(N)\le m_G(m_H(N))
+             \le m_{G\boxtimes H}(N)=Nv_Gv_H .
+\]
+Thus $H$ attains at $N$ and $G$ at $m_H(N)$. Interchanging the
+factors gives the other two assertions. Conversely tensor any
+two optima. A join attains exactly when every factor of maximal
+value attains. Choose a common multiple of their attaining sizes
+large enough for each remaining ratio to be below that value.
+
+\begin{theorem}\label{fw:thm:numeric}
+For any fixed field, uniform numerical approximation of $v_G$
+to arbitrary additive precision is equivalent to each of the following
+conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $v_G>3$ is recursively enumerable.
+\item $v_G=3$ is co-recursively enumerable.
+\item The relation $v_G\le v_H$ is co-recursively enumerable.
+\item The relation $v_G=v_H$ is co-recursively enumerable.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Numerical approximation semidecides strict separation.
+The pair relations reduce to each other by
+\[
+ \begin{aligned}
+  v_G\le v_H &\iff \max(v_G,v_H)=v_H,\\
+  v_G=v_H    &\iff 2\max(v_G,v_H)\le v_G+v_H .
+ \end{aligned}
+\]
+Comparison with $O$ gives the single-graph tests. Conversely
+either single-graph condition semidecides $bv_G>a$ by using
+$T$, whose value is always at least three. Strict comparisons
+in the other direction are enumerable. Run both searches
+concurrently for rational intervals shorter than the desired
+precision until one interval passes both tests. The empty
+graph has known value zero.
+\end{proof}
+Whether these conditions hold remains open here. Unconditionally,
+both pair problems are hard for the co-recursively enumerable
+sets by the nonhalting example above. They are in $\Pi^0_2$.
+For example, failure of $v_G\le v_H$ is witnessed by a rational
+strict upper bound for $v_H$ which is no strict upper bound for
+$v_G$.
+
+To test algebraicity, evaluate an integer polynomial at $v_G$
+by Horner's rule, representing a signed quantity by the
+difference of two graph values. The strong product multiplies
+by $v_G$. Disjoint union with an edgeless graph adds an integer
+to the chosen side. The polynomial vanishes precisely when the
+final two values agree. Quantifying over nonzero polynomials,
+or just over linear ones for rationality, puts both predicates
+in $\Sigma^0_3$. They are $\Sigma^0_2$-hard by
+Theorem~\ref{fw:thm:sigma} and would be $\Sigma^0_2$-complete
+under any of the equivalent conditions.
+
+\section{Dependence on the characteristic}\label{fw:sec:fields}
+List primes in increasing order starting at index zero. Write
+$v_i$ for the value at prime $p_i$ and $v_*$ for characteristic
+zero. The scalar restriction argument makes these independent
+of the chosen field of that characteristic.
+
+\begin{theorem}\label{fw:thm:prime}
+The sets of prime indices at which a single graph attains its
+fractional Haemers bound are precisely the $\Sigma^0_2$ sets.
+Attainment in characteristic zero can independently be chosen
+either way. In these realizations the prime sets for rationality
+and algebraicity agree with that for attainment.
+
+If the graph is required to have value three in all characteristics,
+the attainable prime sets are precisely the recursively enumerable
+sets. With characteristic-zero attainment required as well, they
+are precisely the cofinite sets.
+\end{theorem}
+\begin{proof}
+The upper bounds are uniform versions of the finite witness arguments
+above. For the value-three assertion enumerate rank-$3N$ witnesses.
+Every fixed characteristic-zero witness over the prime field survives
+all sufficiently large primes by clearing the finitely many denominators
+in its factorization. Applied to strict upper bounds the same
+argument shows $\limsup_i v_i\le v_*$ for every graph.
+
+Add letters $O',Q,Q'$ to the register system, with
+\[
+ O'P=P,\qquad O'J_l=J_l(O'+I)\ (l=1,2),\qquad
+ QO'=0,\qquad Q'O'=I-Q.
+\]
+Add $O'x=(j+1)x$ to the good-space conditions. On this space $Q$
+is the identity exactly at a multiple of the characteristic and
+zero otherwise, with no hit in characteristic zero. Use $\mathcal U_{\rm hit}Q+\mathcal U_{\rm miss}(I-Q)$
+in the update. The induction for Proposition~\ref{fw:prop:prefix}
+is unchanged since the equation on $J_l$ transports the new condition,
+and the exact witnesses use diagonal dates and their partial inverses.
+
+At a time $m!-1$ the test asks whether the characteristic
+divides $m!$. The first positive answer in characteristic $p$
+occurs at $m=p$. Until then write the old logical time into an
+input register and reset the remaining work cells. At the first
+hit the input is $p-2$, including $p=2$ by initialization.
+From then on ignore the test and run the search of
+\S\ref{fw:sec:time} for the index $\#\{\ell<p:\ell\text{ prime}\}$.
+The parameter in this search can be chosen so that non-totality
+expresses any prescribed $\Sigma^0_2$ condition on the index.
+The output has finitely many pulses exactly at the chosen
+primes.
+
+We can choose the behaviour in characteristic zero in two ways.
+In both versions emit initially. In the first, also emit one
+tick after every factorial test up to and including the first
+hit, then suppress the next pulse before starting the search.
+Characteristic zero gives infinitely many pulses and an
+unattained Liouville value. In characteristic $p$ the first
+missing digit is at $t=(p+1)!$. In the second version wait
+until the first hit and then emit one tick later. Now
+$v_*=B+3/4$ is attained and the first extra digit in
+characteristic $p$ is at $t=p!$. The streams in characteristic
+$p$ are respectively contained in and contain the stream in
+characteristic zero. The two bounds are therefore
+\[
+ 4^{-t-1}\le v_i-v_*\le 4^{-t}/3,\qquad
+ 4^{-t-1}\le v_*-v_i\le 4^{-t}/3 .
+\]
+At successive primes the intervals on the right are disjoint
+and shrink towards zero. The first sequence decreases strictly
+to $v_*$ and the second increases strictly to $v_*$.
+
+For a recursively enumerable set, start a halting test at the
+first hit. Emit on every physical step until acceptance. The
+reward $R$ is at most $1/3$, with equality in characteristic
+zero and at each prime outside the set. Complement the digits,
+delay by one tick and precede them by a one. The new reward
+$R'$ satisfies
+\[
+          R'=\frac14+\frac14\bigl(\tfrac13-R\bigr).
+\]
+Thus $B'+1-R'<B'+3/4$ exactly at accepted primes.
+Use the graph $S$ for this comparison. It has value three in
+all characteristics. At accepted primes the original ratios
+are eventually below the strict threshold, so its profile is
+eventually $3N$. Elsewhere it is always $3N+1$. On the original
+digits the direct comparison $T$ at $B+2/3$ gives a graph of
+value strictly above three exactly at the accepted primes,
+with every finite rank strictly above $3N$.
+
+Finally, take $a$ to be the product of the finitely many
+excluded primes, with empty product one. Apply
+Theorem~\ref{fw:thm:switch} to $aX=I$. This gives the required
+cofinite set with attainment in characteristic zero.
+\end{proof}
+
+The same argument with $F=0$ realizes every recursively
+enumerable prime set by positive-size solvability of a single
+integer polynomial matrix equation. Taking the non-totality
+problem itself gives a single graph with
+$\Sigma^0_2$-complete prime sets for attainment, rationality and
+algebraicity. The proof of Corollary~\ref{fw:cor:growth} applies
+to its last pulse as a function of the prime. Even for this
+fixed graph no total limit-computable function of the prime
+bounds the reduced denominator on the attaining instances.
+
+\section{Limits of rational values}\label{fw:sec:tape}
+The preceding estimates distinguish a prime from its
+characteristic-zero limit by a very small rational difference
+when both values are rational. We now prescribe a limit of
+rescaled differences while keeping every individual value
+rational and attained. Put
+\[
+ D_i(G)=4^{p_i}\big(v_*(G)-v_i(G)\big).
+\]
+Call a graph effective here if one primitive recursive function
+of the characteristic returns an exact rational value in every
+characteristic. The prime index is always counted from zero.
+
+\begin{theorem}[Scaled differences]\label{fw:thm:tape}
+For $x\in[0,1]$ an effective graph attaining over all fields can
+have $D_i\to x$ exactly when $x$ is the limit of a computable
+rational sequence, without any prescribed modulus. For $0\le x<1$
+imposing eventual nonincrease gives exactly the reals with recursively
+enumerable strict upper cut.
+\end{theorem}
+
+We prove a more precise sampling assertion. Given a primitive
+recursive integer sequence $0\le a_t<4^t$, one can construct a
+graph with characteristic-zero value $B$ and value
+\begin{equation}\label{fw:eq:sample}
+             B-a_{f(p)}4^{-p-f(p)}
+\end{equation}
+in characteristic $p>0$. All values are attained. The function
+$f$ is nondecreasing, unbounded and primitive recursive, with
+$f(p)\le p-1$.
+
+\subsection{Storing a finite word}
+
+First consider a word of bits. A program keeps a work word and
+a saved word, both initially empty. A write prepends one bit.
+A save replaces the saved word by the work word and clears
+the latter. At the first time $j$ with $p\mid j+1$ the reader
+takes the old saved word. Beginning at time $p$, it emits one
+bit per tick, followed by zeros. In characteristic zero it
+never starts. The control of the program never tests a stored
+bit.
+
+Here are the additional equations for one such program.
+Use seven maps $\ell,\tau,r,w,c,o,h$, for the link, bit, empty
+word, work word, saved word, output and indicator that the
+first hit has occurred. A vector $z$ stores a stream $\eta$
+relative to $x$ if, for every $i\ge0$,
+\[
+       \ell^iz=0\ \Longrightarrow\ x=0,\qquad
+       \tau\ell^iz=\eta_i\ell^iz .
+\]
+At the initial clock level take $\ell,r,w,c,o$ to be the
+identity and $\tau,h$ zero. The empty word is thus a loop
+labelled zero.
+
+Let $U_1$ be the first column of $U$ and $J_1$ the first row
+of $J$ in Proposition~\ref{fw:prop:prefix}. Write $P_1=U_1J_1$.
+Use the notation $[A;Y,Z]=YA+Z(I-A)$. On an input where $A$
+is one or zero this selects $Y$ or $Z$. Let $A,B,C$ now denote
+the save, write and bit flags of the program, obtained as
+$I-B_i$ from the corresponding zero tests. With the date test
+$Q$ above, impose
+\[
+ \begin{aligned}
+  \ell J_1 &= wP_1, & \tau J_1&=J_1C, & rJ_1&=rP_1,\\
+  wJ_1 &= [A;rP_1,[B;J_1,wP_1]], &&
+  cJ_1=[A;wP_1,cP_1],\\
+  oJ_1 &= [h;\ell oP_1,[Q;cP_1,rP_1]], &&
+  hJ_1=[h;J_1,J_1Q].
+ \end{aligned}
+\]
+The initial conditions mean the corresponding equalities after
+right multiplication by $P$. The indicator $h$ is zero until
+the first hit and one thereafter. Use $\tau oR_1=oR_1$ for
+readout in place of the two register tests.
+
+Indeed along the chosen branch $x=U_1y$, $J_1x=y$, so $P_1x=x$.
+Prepending a bit $b$ uses $\ell y=wx$ and $\tau y=by$.
+An old pointer may be copied since $x=0$ implies $y=0$.
+Applying $\ell$ deletes the first bit. These observations
+prove the invariant by induction. In the coordinate model of
+Proposition~\ref{fw:prop:prefix} define the seven maps successively
+on the disjoint levels. The work and saved pointers involve
+only earlier levels and the current vector. Define the output
+after the link has been defined on all levels. On unused
+coordinates set all seven maps to zero. The factors $P_1$
+make the equations valid also on the complement of the first
+branch.
+
+For completeness, the cost of checking this history is bounded
+independently of the program. Let $\delta$ now be the sum of
+the ranks of the old and new stacks of residuals. At level $j$
+require the clock equations on $G[m_j]$, the new equations on
+their common kernel and the same conditions recursively on the
+predecessor $U_1y$. Intersecting with a preimage costs at most
+the codimension of the original subspace. Thus the loss is at
+most $\sum_{i=0}^j(i+1)^2\delta\le(j+1)^3\delta$. On a zero
+digit the readout condition forces every vector surviving
+these tests to vanish. On a one digit use the old clock bound.
+Consequently
+\[
+ t_j\le N\epsilon_j2^{-j-1}+2(j+1)^3\delta,\qquad
+ 2v_j\le t_j+v_{j+1}+2(j+1)^2\delta .
+\]
+Dividing the second inequality by $2^{j+1}$ and summing gives
+$v_0\le N\gamma+64\delta$, since
+$\sum_{j\ge0}2^{-j}((j+1)^3+(j+1)^2)=64$.
+Hence $64$ copies of the two stacks suffice. The finite
+realizations and restriction of scalars give attainment for
+each finite output.
+
+\subsection{Reading a base-four digit}
+
+Write $a_t$ in exactly $t$ base-four digits, with initial zeros
+as needed. A digit $d$ is the sum of the three bits
+\[
+                   \mathbf1_{d\ge1}+\mathbf1_{d\ge2}+\mathbf1_{d\ge3}.
+\]
+Run three copies of the preceding construction in synchrony.
+Compute the successive words in reverse order, testing these
+three inequalities before each write. Save all three words at
+the same times. Taking the disjoint union of the three graphs
+adds their rewards. The last word saved before the first hit
+has length $f(p)$, the index reached in $p-1$ steps. This
+function is primitive recursive by bounded simulation, is
+nondecreasing and unbounded, and cannot exceed the number of
+steps. The first digit has weight $4^{-p-1}$. Summing over
+the word proves \eqref{fw:eq:sample}.
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:tape}]
+Slow a computable sequence of rationals to a primitive recursive
+one by simulating longer and longer initial segments for bounded
+time and keeping the last completed term. Clip to $[0,1]$ and
+round down to $t$ digits, using $1-4^{-t}$ at one. The sampled
+terms $a_{f(p)}/4^{f(p)}$ still converge. For an enumerable
+strict upper cut, take the running minimum of the enumerated
+upper bounds and one. Round upwards on the nested meshes
+$4^{-t}\Z$. The rounded numbers are nonincreasing and eventually
+below one since $x<1$. Change the finitely many earlier terms
+if necessary. Conversely the differences form a computable
+sequence. For an eventually nonincreasing sequence the limit
+is below a rational $q$ precisely when some term beyond the
+fixed threshold is below $q$.
+\end{proof}
+
+For example the limit
+\[
+          \frac12-\sum_{e:\,\varphi_e(0)\ {\rm halts}}4^{-e-1}
+\]
+is possible. Each summand exceeds the sum of all later ones,
+so an algorithm for arbitrary precision would decide halting.
+Even a computable selection of indices giving error at most
+$4^{-k}$ for all sufficiently large $k$ is impossible, since
+a finite exceptional threshold could be built into an algorithm.
+
+\subsection{Reading a subsequence from a denominator}
+
+One may arrange that every word occurs at a prime. Run the
+writer at factorial times, delaying its flags by one tick.
+At prime $p$ the number of steps available is then
+$\#\{j\ge1:j!\le p-2\}$. This takes every nonnegative value.
+Use $p=2,3$ for zero and one. For $j\ge2$ Bertrand's postulate
+gives a prime between $j!+1$ and $2(j!+1)$, hence below or
+equal to $(j+1)!+1$. Thus $D_i=a_{s_i}/4^{s_i}$ with $s$ a
+nondecreasing primitive recursive surjection, provided every
+word is saved in order.
+
+For a terminating nonnegative base-four number $z$ let
+$r(z)=\min\{t:4^tz\in\N\}$. Give $D_i$ the label $e$ which is
+the first component of the inverse pairing at $r(D_i)$, where
+\[
+ \langle a,b\rangle=
+ \begin{cases} b^2+a & a<b,\\ a^2+a+b & a\ge b.\end{cases}
+\]
+
+\begin{proposition}\label{fw:prop:labelvalues}
+For any $\Sigma^0_3$ set $S$ there is one effective graph
+attaining in all characteristics with the following properties.
+Each label occurs infinitely often and, after a common finite
+threshold, the values on each label decrease weakly to a limit.
+The limits on labels in $S$ are rational. All the other limits
+are Liouville. Conversely the rational and algebraic loci in
+any such convergent effective partition are $\Sigma^0_3$.
+\end{proposition}
+
+\begin{proof}
+Write membership in $S$ as the existence of a total row in a
+partial computable array. Indeed for a predicate
+$\exists a\,\forall j\,\exists t\,P(e,a,j,t)$ with decidable
+$P$, let row $a$ search on input $j$ for a suitable $t$.
+With a halting oracle start in row zero. If the current entry
+halts, advance to the next entry in the row. Otherwise switch
+to the next row and start at its first entry. Record a one for
+each switch, a zero otherwise, spacing the digits at factorial
+positions. The limit is rational if a total row is reached
+and Liouville otherwise, by the gap argument of
+\S\ref{fw:sec:time}.
+
+Replace the oracle by simulation for $t$ steps at each query.
+Let $b(e,t,k)$ be the integer represented by the first $k$
+digits. For fixed $k$ it eventually stabilizes. Increasing the
+time allowance can only change the first differing digit from
+one to zero, since through that query both runs have visited
+the same entries. Thus $b(e,t,k)$ is nonincreasing in $t$.
+Set
+\[
+        w(e,0)=0,\qquad w(e,t+1)=4b(e,t,t)+3 .
+\]
+The final $3$ bounds every possible continuation by zeros and
+ones. It makes the fractions $w(e,t)/4^t$ nonincreasing from
+$t=1$ onwards and gives them clearing exponent exactly $t$.
+They converge to the oracle value by stabilization of each
+prefix. Publish $a_t=w(e,t)$ with $e$ the first component
+decoded from $t$. The surjection above and the infinitely
+many codes of each $e$ prove the assertions.
+
+Conversely a nonzero integer polynomial $P$ vanishes at the
+limit on label $e$ if and only if for every $k$ there is an
+$i\ge k$ on that label with $|P(D_i)|<1/(k+1)$. Quantify
+over $P$, restricting to degree one for rationality.
+\end{proof}
+
+All values of the graph in this example are computable rationals.
+It is the limit of rescaled differences which can fail to be
+computable.

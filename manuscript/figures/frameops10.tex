@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.09cm,y=1.09cm]
+\begin{scope}
+\draw[->] (-.12,0)--(4,0);
+\draw[->] (0,-.12)--(0,2.5);
+\draw[densely dashed] (1.38,0)--(1.38,1.96)--(0,1.96);
+\draw[thick,->,shorten >=2.4pt] (1.38,1.96)--(3.34,0);
+\foreach \x/\y/\lab/\where in {0/0/0/below left,1.38/0/P_a/below,3.34/0/P_{a+b}/below,0/1.96/Q_b/left,1.38/1.96/C/above}
+   \node[markpoint,label=\where:$\lab$] at (\x,\y) {};
+\node at (1.9,-.93) {Addition};
+\end{scope}
+\begin{scope}[xshift=6.68cm]
+\draw[->] (-.12,0)--(4,0);
+\draw[->] (0,-.12)--(0,2.5);
+\draw[densely dashed] (1,0)--(1,.6)--(0,.6) (3.4,0)--(3.4,2.04)--(0,2.04);
+\draw[thick] (0,0)--(3.4,2.04);
+\draw[thick,->,shorten >=2.4pt] (0,2.04)--(2.04,0);
+\foreach \x/\y/\lab/\where in {0/0/0/below left,1/0/I/below,2.04/0/P_{ab}/below,3.4/0/P_a/below,0/.6/Q_b/left,1/.6/R/above left,3.4/2.04/C/above,0/2.04/Q_{ab}/left}
+   \node[markpoint,label=\where:$\lab$] at (\x,\y) {};
+\node at (1.9,-.93) {Multiplication};
+\end{scope}
+\end{tikzpicture}

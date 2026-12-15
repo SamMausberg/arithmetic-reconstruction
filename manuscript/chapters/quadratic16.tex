@@ -1,0 +1,142 @@
+\newcommand{\VC}{\mathcal V}
+
+\section{The fewest quadratic inequalities at a prescribed rank}
+
+Take the real moment pairing of Theorem~\ref{th:cube}, with
+$\VC_j$ the functions of degree at most $j$ on the Boolean cube.
+Here a positive semidefinite pairing need only pass the inequalities
+after multiplication by low-degree squares. At order $d$ we ask for a functional $\ell$ on $\VC_{2d}$
+with $\ell(1)=1$, $\ell(f^2)\ge0$ for $f\in\VC_d$ and
+$\ell(g f^2)\ge0$ for each inequality $g\ge0$ and $f\in\VC_{d-1}$.
+The rank is that of the pairing $(f,h)\mapsto\ell(fh)$ on $\VC_d$.
+
+\begin{theorem}
+Let $k\ge1$, $d\ge\max(k+1,2k-4)$ and $r=2^{d+1}-2^{d+1-k}$.
+Among infeasible Boolean systems of inequalities of degree at most
+two that pass the tests at rank $r$, the least number of inequalities
+is $\lceil r/k\rceil$. It is attained in $d+1$ variables.
+\end{theorem}
+
+At $d=3$ and $k=2$ this says that six inequalities suffice on four
+bits at rank twelve, while five cannot suffice on any number of bits.
+The ratio $r/k$ arises because one inequality can remove at most
+$k$ points of the support in the construction.
+\begin{proof}
+Since $r\le2^{d+1}-3$, by Theorem~\ref{th:ineq} the number
+$m$ of inequalities satisfies $mj\ge r$ for some positive integer
+$j$ with $r\ge2^{d+1}-2^{d+1-j}$. Thus $j\le k$, giving the lower
+bound.
+
+Write a point as $x=(b,u)$, with $k$ bits in $b$ and $a=d+1-k$
+in $u$. Take the uniform measure on $X=\{(b,u):b\ne0\}$ for the
+functional. On the full cube the annihilator of $\VC_d$ is spanned
+by the alternating sign $\chi(x)=(-1)^{\sum_i x_i}$, so restriction
+to $X$ is onto. This gives rank $|X|=r$. The relations in degree $d-1$ are exactly the
+linear combinations of $\chi b_i$. Indeed on the whole cube they
+are $\chi$ times affine functions, by summation and dimension,
+and extension by zero requires vanishing at $b=0$.
+
+A single passing inequality can be negative on $S\subseteq X$
+only if its $b$ vectors are independent over $\mathbb R$.
+This says exactly that no nonzero function of $\VC_{d-1}|_X$
+is supported on $S$. Conversely, suppose they are independent.
+Solve $|S|$ independent equations from the relations above
+for $f|_S$ in terms of $f|_{X\setminus S}$. Each coefficient has
+absolute value at most $k!$ by Cramer's rule, as the denominator
+is a nonzero integer. Hence by Cauchy--Schwarz
+\[
+       \sum_{x\in S} f(x)^2\le kr(k!)^2\sum_{x\in X\setminus S}f(x)^2 .
+\]
+If an integer-valued nonnegative quadratic $Q$ vanishes on $X$
+exactly at $S$, we may therefore impose $Q\ge1/(1+kr(k!)^2)$.
+It passes the tests and excludes $S$.
+
+We partition $X$ into groups of size $k$, with a possibly shorter
+last group. Their $b$ vectors will be independent, and each will
+be cut out on $X$ by such a quadratic. The first group will have
+$b$ vectors $e_1,\ldots,e_k$, the unit vectors. For its points
+$(e_i,u^{(i)})$ use
+\[
+           Q(b,u)=\sum_i b_i\,\operatorname{dist}_{\rm Ham}(u,u^{(i)})
+                        +\sum_{i<j}b_i b_j .
+\]
+This also vanishes off $X$, so the resulting system is infeasible.
+
+\section{Partitioning the support into independent groups}
+
+For the other groups $\{x^{(j)}\}$ it suffices to find integer
+affine functions with $\lambda_j(x^{(i)})=\delta_{ij}$ and $\sum_j\lambda_j=1$. The quadratic
+\[
+        Q(x)=\Big\|x-\sum_j\lambda_j(x)x^{(j)}\Big\|^2+
+                    \sum_j\lambda_j(x)(\lambda_j(x)-1)
+\]
+is nonnegative on the cube and vanishes exactly on the group.
+Indeed every term is nonnegative by integrality, and vanishing
+requires the list of $\lambda_j$ to be a unit vector.
+
+List the $N=2^k-1$ nonzero $b$ vectors in order of powers of a
+primitive element $\alpha$ of $\F_{2^k}$, in the basis
+$1,\alpha,\ldots,\alpha^{k-1}$. Repeat the list once per row
+$t\in\{0,1\}^a$, in Gray order so successive rows differ in
+one bit. Cut the concatenation into groups of $k$, allowing a short
+last group. Every group is independent over $\F_2$ by multiplication
+by a power of $\alpha$, hence also over $\mathbb R$. The first
+group has the prescribed unit vectors.
+
+We may leave up to four points in each group without indicators.
+Indeed, among these points complement bits of $b$ to move one to zero.
+The remaining at most three vectors are independent modulo two.
+An odd maximal minor is $\pm1$ since a binary determinant of size at
+most three has absolute value at most two. Its inverse gives integer
+affine indicators on the remaining set, including the base point
+by subtraction from one. Subtract multiples of the known indicators
+to clear their values elsewhere in the group, taking the last
+indicator by subtraction from one.
+
+For $k\le4$ take $u=t$ throughout. Otherwise put $h=k-3\le a$.
+Break the $N$ columns into blocks of lengths $k$ and $k+1$, ending
+with length $k$. This is possible since $N\ge k^2$, so we can
+distribute the remainder one per block, leaving the last untouched.
+In each block put
+\[
+     u=t\oplus e_i\quad\text{in position }1\le i\le h,
+     \qquad u=t\quad\text{thereafter}.
+\]
+Each column still sees every $u$ exactly once. A group lying within a
+row sees each flip at most once and at most four
+unflipped positions. The corresponding bits of $u$, complemented
+as necessary, give all the required indicators. Across a row
+boundary the pattern runs from a block of length $k$ into the
+first $k$ positions of the next block. There are at most three
+unflipped positions. Ignore the one bit in which the rows differ,
+losing at most one indicator. This leaves at most four points
+in every case.
+\end{proof}
+
+\smallskip\noindent\emph{A second partition by Hamming balls.}
+When more coordinates are available one can read all the indicators
+from $u$ alone. Let $K$ be the least power of two at least
+$\max(k,2)$ and suppose $a=d+1-k\ge K$. Keep the same cyclic list
+of $N=2^k-1$ nonzero vectors $b$.
+
+Label the first $K-1$ bits of $u$ by the nonzero vectors of
+$\F_2^{\log_2 K}$. A centre has sum of occupied labels zero.
+Every noncentre is one flip from a unique centre, at the position
+labelled by that sum. These balls of size $K$ partition the cube
+with the later bits fixed. Order the balls so that bit $K$
+alternates, possible since the two values occur equally often.
+
+In each ball cycle simultaneously through the $b$ list and through
+the centre and its neighbours in flip order. Since $(N,K)=1$, the
+$NK$ pairs occur once each. Restart both lists at the next ball.
+Divide the concatenation into groups of $k$ as before. The first
+group still has $b$ vectors $e_1,\ldots,e_k$.
+
+A group meets at most two balls, distinguished when necessary by
+$u_K$. Each bit of its centre is therefore an integer affine function
+of $u_K$ on the group. Subtract this function from the corresponding
+bit of $u$. Up to sign the result picks out the unique neighbour
+flipped there, if present, since $k\le K$. At most one centre
+occurs. Leave it for last if present and take the last indicator
+by subtraction from one. This proves the same bound for
+$d\ge k+K-1$, without a Gray order.

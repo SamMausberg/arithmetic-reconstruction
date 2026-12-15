@@ -1,0 +1,25 @@
+A general matrix of order nine has $42$ complex completions of
+corank three when the diagonal is missing. Here is a second way
+to meet the same $42$. Take a general invertible matrix of
+\emph{any} order at least nine. Mark nine entries in different
+rows and columns. How many ways are there to lower the rank by
+three by changing only those entries?
+
+Write the correction as $-U\Delta V^\top$, using coordinate
+columns in $U,V$ and a diagonal matrix $\Delta$. For invertible
+$\Delta$ the two equations
+\[
+   (M-U\Delta V^\top)x=0,\qquad
+   (\Delta^{-1}-V^\top M^{-1}U)z=0
+\]
+have isomorphic kernels, via $z=\Delta V^\top x$.
+The second equation asks for a diagonal completion of order nine.
+For general data all $42$ answers work. At exceptional matrices
+a required reciprocal can be zero. Proposition~\ref{gap:inverse}
+explains why this still gives a limiting repair. Formula~\eqref{gap:answer}
+measures how much more a finite repair can cost at minimum border rigidity.
+
+Once we are allowed to choose the positions as well, even
+certifying that a repair is impossible becomes a question of
+cost. Theorem~\ref{ml:fixed} counts tests chosen in advance.
+In \eqref{ct:threshold} the coefficients can depend on $M$.

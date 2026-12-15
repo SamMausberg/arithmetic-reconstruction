@@ -1,0 +1,4 @@
+n=1, pivot size -> support patterns {1: 1}
+n=2, pivot size -> support patterns {1: 15, 2: 7}
+n=3, pivot size -> support patterns {1: 511, 2: 478, 3: 247}
+n=4, pivot size -> support patterns {1: 65535, 2: 65431, 3: 62519, 4: 37823}

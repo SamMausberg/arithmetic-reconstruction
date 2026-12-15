@@ -1,0 +1,253 @@
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pub}{\mathcal A}
+
+\noindent
+A missing entry can be difficult to find for two reasons.
+Perhaps one completion gives zero there and another gives one.
+Or perhaps every completion gives the same answer, but we cannot
+work it out. We ask how far the second difficulty can go when
+the rank is as small as two.
+
+Here is one part of the answer. The locations of the given
+entries will depend only on $n$. All but $8n-1$ of their
+values will be fixed in advance. If we fill these $8n-1$ places
+with independent fair bits, the probability of a completion
+will be at most $2^{-2n}$. We will also have a way to fill
+them which always gives a completion. Under the one-way
+function assumption no polynomial-time test can tell the
+two distributions apart with nonnegligible advantage.
+
+\section{Sampling completions and inverting one-way functions}
+
+We use classical probabilistic polynomial time throughout.
+Algorithms are uniform and receive $1^n$. A probability is
+negligible if it is eventually less than $n^{-a}$ for every
+fixed $a>0$. Indistinguishability means that the difference
+in acceptance probabilities is negligible for every such test.
+
+Use the usual ensemble convention for one-way functions.
+A polynomial-time map $f_n$ on uniform strings of a prescribed
+polynomial length is one-way if, given $f_n(S)$, the probability
+of finding \emph{any} $S'$ with $f_n(S')=f_n(S)$ is negligible
+for every polynomial-time algorithm. One can use exactly $n$
+input bits instead. Pad the random tape to $n^c$ bits for
+an integer $c$, use the largest such power fitting the available
+length and ignore the rest. An inverter at one of the polynomially
+many intermediate lengths can be tried at all of them.
+
+\begin{theorem}\label{ow:main}
+The following assertions are equivalent.
+\begin{enumerate}
+\item One-way functions exist.
+\item A polynomial-time algorithm samples a partial square
+matrix $\pub$ over $\F_3$ and a completion of rank two. Given
+only $\pub$, every polynomial-time algorithm has negligible
+probability of producing a completion of rank at most two.
+\item The sampler in part 2 can be chosen with the following
+additional properties. The pattern is fixed for each $n$, of
+order $N=\operatorname{poly}(n)$ with $(N-2)^2-1$ blanks.
+All observations are bits. The distribution has the comparison
+with independent bits described above. In the sampled completion
+a prescribed list of $n$ blanks contains a uniform string $B$.
+With probability at least $1-2^{-2n}$ every completion of rank
+at most two over every field extension gives $B$ there. Even
+$H(B\mid\pub)<2^{-2n}$ in bits. Moreover
+\begin{equation}\label{ow:hide}
+             (\pub,B)\quad\text{and}\quad(\pub,U_n)
+\end{equation}
+are indistinguishable, where $U_n$ is uniform and independent.
+\end{enumerate}
+\end{theorem}
+
+The entropy and the indistinguishability in \eqref{ow:hide} refer to
+different tests. A complete enumeration of the witnesses usually
+determines $B$. An efficient test given even a proposed value of $B$
+cannot reliably tell it from an independent word.
+
+The implication from part 2 to part 1 applies to any efficiently
+sampled pair consisting of a question and a valid answer. Map the
+random tape to the question alone. An inverse tape, run through
+the sampler, supplies an answer. For the other direction we
+need to know what is preserved when a Boolean computation is put
+into a matrix.
+
+\section{One completion per accepting witness}
+
+\begin{lemma}\label{ow:matrix}
+Let $C(a,w)$ be a Boolean circuit. In polynomial time we can make
+a pattern of the size in Theorem~\ref{ow:main}, with one specified
+place for each bit of $a$ and one blank for each bit of $w$.
+The remaining observations are fixed zeros and ones. For every
+$a$, the completions of rank at most two correspond bijectively
+to the strings $w$ for which $C(a,w)=1$. Either direction is
+computable in polynomial time. Extending the field from $\F_3$
+adds no completions.
+\end{lemma}
+
+\begin{proof}
+Use the identity pivot in \S\ref{cr:build}. Supply each public
+bit $a$ in a column $(a,1)$. Each copy of \eqref{cr:cycle}
+gives a witness bit $u$ with $v=u$ and $x=y=1-u$.
+The equation $u(1-u)=0$ leaves exactly these two choices in
+every extension. The triangular solves in \S\ref{cr:two}
+require only products zero and one. On bits
+$a,b$ use
+\[
+        ab=(a+1)(b+1)-(a+1)-(b+1)+1,
+        \qquad 1-ab=(1+1)-(ab+1).
+\]
+All required divisors are nonzero in $\F_3$. This gives
+NAND. Each new blank in $U,V$ has used one product, including
+the four blanks per witness bit. One extra product with a new
+row $(1,0)$ requires the output to be one. Pad to a square
+with fixed rows or columns, taking no more products.
+Of the $(N-2)^2$ entries in $R$, exactly one more has been
+specified than there are blanks elsewhere. Every remaining
+entry of $R$ is forced. This proves the count and the bijection.
+\end{proof}
+
+Already the circuit $f_n(w)=a$, with $a=f_n(S)$, proves
+$1\Rightarrow2$. If $f_n$ is injective this gives a unique
+completion on every sample. We make no injectivity assumption
+in proving part 3.
+
+\section{Hiding entries determined by the public data}
+
+\begin{proof}[Proof of $1\Rightarrow3$]
+By the theorem of H{\aa}stad, Impagliazzo, Levin and Luby
+\cite{ow:hill}, take a pseudorandom generator
+$G\colon\bits^n\to\bits^{4n}$. We use Naor's random shift
+\cite{ow:naor}, choosing all the shifts by one binary matrix.
+
+Let $T$ be a $3n$ by $n$ Toeplitz matrix over $\F_2$ with
+$4n-1$ independent fair diagonals, and put
+$R=\left(\begin{smallmatrix}I_n\\T\end{smallmatrix}\right)$. Independently choose
+uniform strings $S,B$ of length $n$. Publish
+\begin{equation}\label{ow:shift}
+             R,\qquad Y=G(S)+RB
+\end{equation}
+by giving the diagonals and the $4n$ bits of $Y$.
+All operations in \eqref{ow:shift} are binary. Use the lemma
+for the circuit checking this equality with witnesses $S,B$.
+The sampler knows both witnesses.
+
+Write a word as $(u,v)$ in blocks of lengths $n,3n$, and
+put $\pi_T(u,v)=v+Tu$. We have the exact equivalence
+\begin{equation}\label{ow:fibre}
+   Y=G(s)+Rb
+   \quad\Longleftrightarrow\quad
+   \pi_TG(s)=\pi_TY,\qquad b=Y_1+G(s)_1,
+\end{equation}
+where the subscript denotes the first block. Indeed, solve
+the first block and substitute in the second. Two such seeds
+give the same $b$ precisely when their images under $G$ agree.
+Thus exactly $2^n|\pi_T(\operatorname{im}G)|$ words $Y$ admit
+a completion, and every feasible $Y$ determines $b$ precisely
+when $\pi_T$ is injective on $\operatorname{im}G$.
+
+For $d\ne0$, $Td$ is uniform. If $j$ is the first nonzero
+coordinate of $d$, row $i$ introduces one fresh diagonal
+$i-j$ after all earlier diagonals have been exposed
+(Figure~\ref{ow:diagonal}). Two distinct images therefore
+collide under $\pi_T$ with probability $2^{-3n}$ if their
+first blocks differ, and zero otherwise. A union bound over
+unordered pairs gives failure probability at most
+$\binom{2^n}{2}2^{-3n}<2^{-n-1}$ for simultaneous recovery
+at \emph{all} $Y$.
+
+For the sampled seed only $2^n-1$ competitors matter. Let
+$k$ count those with different image but the same projection,
+and let $a=|G^{-1}(G(S))|$. Given the public data the
+compatible seeds are equiprobable by \eqref{ow:fibre}, so
+the sampled string has posterior mass $a/(a+k)$. Hence
+\[
+  \Pr(k>0)\le \mathbb E k,\qquad
+  H(B\mid\pub)=\mathbb E\log_2(1+k/a)
+     \le \mathbb E k\le (2^n-1)2^{-3n}.
+\]
+We used $1+k\le 2^k$. No bound on seed multiplicities is needed.
+
+Replace $G(S)$ by $4n$ fresh random bits. This changes no
+efficient test's probability by more than a negligible amount,
+even when the test sees $B$, since the reduction chooses
+$R,B$ itself. After replacement the public bits are uniform and
+independent of $B$. The same argument with $B$ withheld proves
+\eqref{ow:hide} by comparison with this common distribution.
+By \eqref{ow:fibre} at most $2^{2n}$ words $Y$ have
+openings, giving the claimed bound for independent public bits.
+
+Finally test whether an algorithm given $\pub$ produces a
+completion agreeing with the supplied string in \eqref{ow:hide}.
+With the independent string its success is at most $2^{-n}$.
+With $B$ it succeeds whenever it finds a completion, apart from
+the exceptional choices of $R$. This proves part 2 for the
+same sampler.
+\end{proof}
+
+\begin{center}
+\input{figures/witness23}
+\captionof{figure}{The first five rows for $n=4$ when $d=(0,1,0,1)^\top$.
+The shaded column introduces the new diagonal at each step.
+For instance the last sum uses $t_3$ for the first time.}
+\label{ow:diagonal}
+\end{center}
+
+\section{Recovering hidden bits with adaptive questions}
+
+Suppose we may ask $q$ yes or no questions about $B$,
+choosing each question after seeing $\pub$ and the preceding
+answers. How many guesses do we then need?
+
+\begin{proposition}
+Given $0\le q\le n$ and $\ell$, an observer returning at most
+$\ell$ strings after $q$ replies has
+\[
+       \Pr(B\text{ is on the list})
+          \le \min\{1,\ell\,2^{q-n}\}+\varepsilon(n)
+\]
+for some negligible $\varepsilon$. The observer runs in polynomial
+time. So must the rule for answering a question, using only
+$\pub$, $B$ and the question itself. The main term is attained
+for every polynomial list size.
+\end{proposition}
+\begin{proof}
+Given a pair in \eqref{ow:hide}, use its second member to answer
+the questions and check whether it occurs on the list.
+For the independent string fix the public data and all coins.
+There are at most $2^q$ transcripts, each accounting for at most
+$\ell$ strings. Indistinguishability gives the bound.
+For equality in the main term, ignore $\pub$, read the first
+$q$ bits and list distinct continuations until the list is full
+or there are none left.
+\end{proof}
+
+In particular, even knowing $n-1$ entries of our choice, we can
+predict the last one with at most negligible advantage over
+$1/2$. The same counting argument bounds the probability of
+guessing $B$ within $k$ errors. For one guess replace $\ell$
+by $\sum_{i=0}^k\binom ni$, since testing the distance takes
+polynomial time even when the ball is large.
+
+Exhaustive search recovers the whole string except with
+probability at most $(2^n-1)2^{-3n}$ by \eqref{ow:fibre}.
+
+There is another converse. Suppose one can sample just the
+public bits, always giving a feasible matrix and indistinguishable
+from uniform bits, while uniform bits give negligible probability
+of feasibility. Again map the random tape to the public output.
+A purported inverse can be checked by running the sampler on it.
+The check accepts uniform bits only on feasible inputs. Thus
+even this public sampler gives a one-way function.
+
+Rank two is the first possible rank for this phenomenon.
+At rank one, propagate row and column factors along each
+connected component of the specified nonzero entries, starting
+with one arbitrary nonzero factor. Check consistency and the
+specified zeros. A zero between two forced nonzero factors
+is impossible, and all factors not yet assigned may be set to
+zero. This finds a completion whenever one exists.
+
+If $\mathsf P=\mathsf{NP}$, one could fill the blanks successively by testing
+whether a partial choice extends. Conversely worst-case
+hardness supplies no distribution in the proof above. The
+distribution enters precisely through the generator.

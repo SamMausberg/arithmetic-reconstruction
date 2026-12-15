@@ -1,0 +1,7 @@
+1 1 complexes, 0 strict fractional savings
+2 2 complexes, 0 strict fractional savings
+3 9 complexes, 1 strict fractional savings
+4 114 complexes, 19 strict fractional savings
+triangle length 1 minimum messages 2 fractional value 3/2
+triangle length 2 minimum messages 3 fractional value 9/4
+triangle length 3 minimum messages 5 fractional value 27/8

@@ -1,0 +1,4 @@
+Graph formula: 56 weighted parity classes checked.
+All 11160 affine 3-flats in six bits checked for 20 weighted sign laws.
+Odd hyperplanes on four bits (number: functions): {0: 2048, 15: 32768, 16: 30720}
+Three failures: 101171 rank and loss patterns at x = 33/32.

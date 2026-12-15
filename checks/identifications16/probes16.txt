@@ -1,0 +1,7 @@
+F2, n=3: 95 reduced profiles. All drop frequencies and pairwise separation bounds passed.
+F2, n=3: 95 distinct drop sets, 1029 inclusions, each a shortest path up to inversion.
+F2, n=3: 168 invertible, 21 swaps, 95 complete and adaptive profiles, 73 two-element inverse pairs split by the constructed test.
+F2, n=4: 10238 reduced profiles. All drop frequencies and pairwise separation bounds passed.
+F2, n=4: 10238 distinct drop sets, 1253455 inclusions, each a shortest path up to inversion.
+F2, n=4: 20160 invertible, 105 swaps, 10238 complete and adaptive profiles, 9922 two-element inverse pairs split by the constructed test.
+F3, n=3: all 11232 invertible matrices separated by strict decreases alone.

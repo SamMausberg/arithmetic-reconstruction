@@ -1,0 +1,5 @@
+F2^3, multisets of three or four subspaces, all unordered ambient bases
+  configurations 4692 passes 327828 rational cuts 76500
+  price comparisons 14076 minimal failures 112
+F2^2, ordered matrix pairs by noncommutative rank [(0, 1), (1, 63), (2, 192)]
+Q, F3 and F5, exact cuts on either side of 3/2 and an extremal shrunk space

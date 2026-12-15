@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.05cm,y=.64cm]
+\foreach \n in {0,1,2,3,4,5,6,7}{\node at (\n,1) {$\n$};}
+\node[anchor=east] at (-.48,1){order $n$};
+\foreach \y/\t in {0/M_4,-1/S_4,-2/M_5,-3/S_5}{\node[anchor=east] at (-.48,\y){$\t$};}
+\foreach \y in {0,-1,-2,-3}{\foreach \n in {0,...,7}{\draw (\n,\y) circle (2pt);}}
+\foreach \n in {0,...,3}{\fill (\n,0) circle (2.1pt);}
+\foreach \n in {1,3}{\fill (\n,-1) circle (2.1pt);}
+\foreach \n in {0,...,4}{\fill (\n,-2) circle (2.1pt);}
+\foreach \n in {1,3,5}{\fill (\n,-3) circle (2.1pt);}
+\draw[thin] (3.64,.38) rectangle (4.36,-1.38);
+\draw[thin] (4.64,-1.62) rectangle (5.36,-3.38);
+\end{tikzpicture}

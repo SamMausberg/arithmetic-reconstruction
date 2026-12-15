@@ -1,0 +1,166 @@
+\section{A graph with rank \texorpdfstring{$8N+1$}{8N+1}}\label{fw:sec:sharp}
+
+Here is the obstruction. If $A$ is similar to $A^2$, the inclusion
+$k[A^2]\subseteq k[A]$ is an equality. The two spaces have the
+same finite dimension. Hence every $C$ commuting with $A^2$
+commutes with $A$.
+
+This argument is related to the group constructions of
+Slofstra \cite[\S5]{SlofstraNC} and Slofstra and Vidick
+\cite[Proposition~3.2 and Lemma~3.8]{SVProfile}.
+Their relations include $TA=A^2T$ and, on specializing a central
+involution to $-I$, the equation $CA=-AC$. The sign cannot
+distinguish the two orders in characteristic two. We replace it
+by an interchange of two summands. We will need the rank of the
+error in each equation at each size.
+
+\subsection{The 922 vertices}
+Take $s=2$ in \S\ref{fw:subsec:graph}. A test denoted by $(x,y,z)$
+uses $x_{01},y_{12},z_{02}$ in this order. Use one two-slot frame
+for each distinct occurrence of a letter on an axis pair, reusing
+it in every test where it occurs. There are two exceptions. For
+$1_{12}$ take one frame on $(W_{1,h},W_{3,0},W_{2,h})$ for each
+$h=0,1$, and for $R_{12}$ take $(W_{1,h},W_{3,0},W_{2,1-h})$.
+Thus $1_{12}$ preserves the halves and $R_{12}$ exchanges them.
+The $17$ tests are
+\begin{equation}\label{fw:eq:tests}
+\begin{array}{ll}
+ (x,1,x),\ (1,x,x)& x=A,C,T,D,\\
+ (A,A,D),\ (A,T,E),\ (T,D,E),&\\
+ (C,D,H),\ (D,C,H),&\\
+ (A,C,F),\ (C,A,G),\ (G,1,G),\ (G,R,F).&
+\end{array}
+\end{equation}
+There are $18$ ordinary frames and four one-slot frames. Only
+the $22$ labels other than the three anchors contribute new
+vertices per slot. Including the test vertices gives
+\[
+               8+18\cdot44+4\cdot22+17\cdot2=922 .
+\]
+The forbidden pairs specified above give $7\,373$ nonedges.
+
+At rank $8N$, identify the first three axes using $1_{01}$ and
+$1_{12}$. We need no $1_{02}$. The first eight tests identify
+the copies of $A,C,T,D$. The remaining tests give
+\begin{equation}\label{fw:eq:obst}
+ D=A^2,\quad TA=DT,\quad CD=DC,\quad CA=RAC,\quad R\ne I .
+\end{equation}
+For example $E=TA=DT$, $G=AC$ in both its positions, and $F=CA=RG$.
+Since $A$ is similar to $A^2$, the preceding algebra argument
+yields $CA=AC$. Invertibility gives $R=I$, a contradiction. The
+anchors already force rank at least $8N$. This proves $r_N\ge8N+1$.
+
+\subsection{Two errors of rank one}
+Set $m=2\lfloor N/2\rfloor$. In each half of the $2N$ positions
+use the first $m$ positions as active. Enumerate the active positions
+in the two halves consecutively from $0$ to $2m-1$. On this cycle
+use the following permutations, reducing outputs modulo $2m$.
+\begin{equation}\label{fw:eq:perms}
+\begin{aligned}
+ A(i)&=i+1, & R(i)&=i+m,\\
+ C(i)&=\begin{cases} i+m&i\text{ even},\\i&i\text{ odd},\end{cases}
+ &T(i)&=2(i\bmod m)+\lfloor i/m\rfloor .
+\end{aligned}
+\end{equation}
+When $m=0$ the cycle is empty. If $N$ is odd, $A,T,C$ fix the
+two reserved positions while $R$ swaps them. On the full set put
+\[
+ D=A^2,\quad E=TA,\quad F=CA,\quad G=AC,\quad H=DC .
+\]
+We identify a permutation with its column-action matrix.
+
+On the active positions $m$ is even. Thus $C$ preserves parity
+and commutes with $D$. Exactly one of $i,i+1$ is even, so
+$CA=RAC$ there. The permutation $T$ lists all even positions,
+then all odd ones. At the two ends of these lists the outputs
+$0$ and $1$ are interchanged. Thus
+$TAT^{-1}=(0\ 1)A^2$ if $m>0$. On the reserved pair only $R$
+acts nontrivially. Consequently the only possible failures in
+\eqref{fw:eq:tests} are a transposition in $(T,D,E)$ on the active
+cycle and one in $(G,R,F)$ on the reserved pair. At $N=1$ only
+the second occurs. The two tests use disjoint sets of frames.
+
+\illustration{parity-cycles}{For $m=4$, interchanging the images
+of $6$ and $7$ joins the two cycles of $A^2$. The difference of
+the permutation matrices has rank one.}
+
+\subsection{One extra coordinate}
+We now change the factors in \eqref{fw:eq:model} on one new coordinate.
+Write $e_*$ for its unit vector and $s_*$ for the corresponding
+coordinate functional. Initially extend the factors by zero.
+For a defective test $(a,b,c)$ let $u,v$ be its two erroneous
+inputs. With $f=e_u^*-e_v^*$ and $t=e_{c(u)}-e_{c(v)}$ we have
+\[
+ c-ba=tf,\qquad (ba)^{\mathsf T}t=-f^{\mathsf T},\qquad
+ (ba)^{\mathsf T}c=I-f^{\mathsf T}f .
+\]
+Change only the row map of the $b$ selector and the column map of the $c$ selector by
+\begin{equation}\label{fw:eq:tilt}
+ P_b(w)\ \longmapsto\ P_b(w)+b^{-1}t s_*,
+ \qquad Q_c(y)\ \longmapsto\ Q_c(y)- e_* f y ,
+\end{equation}
+For $b=R$ distribute the row correction over the two source slots.
+Each modified selector still satisfies $P_xQ_x=I$, since we have
+changed only one of its factors. Every other label of its frame
+has zero spare component in both directions. All forbidden products
+inside the frame and with exterior anchors therefore stay zero.
+There are no forbidden pairs between the modified selectors.
+
+For the defective test use
+\begin{equation}\label{fw:eq:spare}
+ X=\begin{pmatrix}I\\a\\c\\0\\f\end{pmatrix},\qquad
+ Y=\begin{pmatrix}I&-a^{\mathsf T}&(ba)^{\mathsf T}&0&f^{\mathsf T}\end{pmatrix}.
+\end{equation}
+Then $YX=I-a^{\mathsf T}a+(ba)^{\mathsf T}c+f^{\mathsf T}f=I$.
+The modified row at $b$ kills $X$ by $a-b^{-1}c+b^{-1}tf=0$. The
+modified column at $c$ is killed by $Y$ by $I-(ba)^{\mathsf T}c-f^{\mathsf T}f=0$.
+In the other orders $P_cX=0$ and $YQ_b=0$. The unchanged $a$ selector
+and auxiliary anchors give zero in both orders as required. These
+calculations restrict componentwise to the split frames. For correct
+tests put $f=0$ in \eqref{fw:eq:spare}. They do not see the changes
+in \eqref{fw:eq:tilt}.
+
+Finally split all double labels and test factors into two groups
+of $N$ coordinates. A prescribed zero product restricts to zero on
+each subblock. All these computations are integral, including the
+case of two simultaneous errors. This proves $r_N(G_\star;k)\le8N+1$
+over every field.
+
+\subsection{Consequences for a single graph}
+The anchors give a specified $8\times8$ identity submatrix. Retaining
+just that rectangle gives a triangular pattern. By \cite[Theorem
+2.6]{GW},
+\[
+ 8\le\tmr\le\fmr=8<9=\mr.
+\]
+This completes Theorem \ref{fw:thm:main}. Independence number
+and Shannon capacity also equal eight, since
+\[
+ 8\le\alpha(G_\star)\le\Theta(G_\star)\le \hf(G_\star;k)=8
+\]
+by the fractional Haemers bound \cite[Theorem~1]{bc}. Thus eight
+vertices already witness the capacity. To approximate the fractional
+rank to within $\epsilon>0$ one needs exactly
+$N\ge\lceil1/\epsilon\rceil$.
+
+\subsection{Products and inverses}\label{fw:subsec:grouptests}
+We record how to use this construction for an arbitrary finite
+list of group equations. Give intermediate products and inverses
+their own names and write each relation as $c=ba$, allowing the
+symbol $1$. Use the test $(a,b,c)$ and install $(1,1,1)$.
+Whenever $x$ occurs in two or more positions, give it all three
+copies and impose $(x,1,x)$ and $(1,x,x)$. To compare two long
+words evaluate each with new names
+and compare the outputs by multiplication by $1$. A prescribed
+interchange $R$ used only on $12$ needs no other copies.
+
+At rank $4sN$ the tests are equivalent to the equations with the
+given restrictions on slots. At rank $4sN+d$ we get rank error
+$O(d)$ in any fixed relation. Indeed choose coordinates so that
+$1_{01},1_{12}$ are identities. By Lemma~\ref{fw:lem:approx},
+$1_{02}$ is within rank $(567s+1)d$ of the identity and the two
+other occurrences of each $x$ are within that rank of $x_{02}$.
+Replacing a letter in a product costs at most its rank error.
+An inverse test gives the same estimate for the difference from
+the actual inverse by multiplication by an isomorphism. The
+constants depend on the words and the frame data alone.

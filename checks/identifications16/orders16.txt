@@ -1,0 +1,11 @@
+n=1: 3 counts checked, 7 valid label lists.
+n=2: 6 counts checked, 42 valid label lists.
+n=3: 24 counts checked, 438 valid label lists.
+n=4: 192 counts checked, 6552 valid label lists.
+n=5: 30 counts checked, 1604 valid label lists.
+n=6: 12 counts checked, 772 valid label lists.
+All tournament minimum rank decisions agree through n=4 for k=0,1,2.
+74460 exhaustive comparisons on 2 letters, length <= 7, slots <= 3.
+200508 exhaustive comparisons on 4 letters, length <= 4, slots <= 2.
+4000 seeded comparisons on 8 letters, 159 acceptances, 1409/20000 letters retained.
+612 successful scans, 2214 sampled loop letters, 1193 omitted marks.

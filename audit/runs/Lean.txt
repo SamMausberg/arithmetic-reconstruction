@@ -1,0 +1,101 @@
+bash lean/verify.sh -j 8
+1733 modules including the joint import. No forbidden markers.
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checked 50 of 1733
+Checked 100 of 1733
+Checked 150 of 1733
+Checked 200 of 1733
+Checked 250 of 1733
+Checked 300 of 1733
+Checked 350 of 1733
+Checked 400 of 1733
+Checked 450 of 1733
+Checked 500 of 1733
+Checked 550 of 1733
+Checked 600 of 1733
+Checked 650 of 1733
+Checked 700 of 1733
+Checked 750 of 1733
+Checked 800 of 1733
+Checked 850 of 1733
+Checked 900 of 1733
+Checked 950 of 1733
+Checked 1000 of 1733
+Checked 1050 of 1733
+Checked 1100 of 1733
+Checked 1150 of 1733
+Checked 1200 of 1733
+Checked 1250 of 1733
+Checked 1300 of 1733
+Resuming the clean build after the terminal stopped. Keeping 1198 completed prerequisites and rechecking all leaves.
+Checked 1200 of 1733
+Checked 1250 of 1733
+Checked 1300 of 1733
+Checked 1350 of 1733
+Checked 1400 of 1733
+Checked 1450 of 1733
+Checked 1500 of 1733
+Checked 1550 of 1733
+Checked 1600 of 1733
+Checked 1650 of 1733
+Checked 1700 of 1733
+Checked 1733 of 1733
+Exact match: 922 vertices, 7373 nonedges, 417208 edges.
+Exact match with the canonical 94-vertex graph.
+Traversing the transitive dependencies of all local declarations.
+{
+  "local_modules": 1733,
+  "local_declarations": 63682,
+  "theorem_constants": 50832,
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "graph_exports": [
+    "Exact match: 922 vertices, 7373 nonedges, 417208 edges.",
+    "Exact match with the canonical 94-vertex graph."
+  ],
+  "warnings_as_errors": true,
+  "local_build": "fresh",
+  "resolution_traces": 7
+}
+
+Affected component 9 modules including the joint import.
+Checked Arithmetic.Arrangements.Triples.TripleDefect
+Checked Arithmetic.Arrangements.Triples.TripleGraph
+Checked Arithmetic.Arrangements.Triples.TripleBasis
+Checked Arithmetic.Arrangements.Triples.TripleAxes
+Checked Arithmetic.Arrangements.Triples.TripleCost
+Checked Arithmetic.Arrangements.Triples.TripleCut
+Checked Arithmetic.Arrangements.Triples.TripleBlocks
+Checked Arithmetic.Arrangements.Triples.TripleInterval
+The eight modules depend only on each other and the pinned libraries.
+
+Affected component 9 modules including the joint import.
+Matched 1724 unaffected objects to the clean run.
+Checked Arithmetic
+Exact match: 922 vertices, 7373 nonedges, 417208 edges.
+Exact match with the canonical 94-vertex graph.
+Traversing the transitive dependencies of all local declarations.
+{
+  "local_modules": 1733,
+  "local_declarations": 63682,
+  "theorem_constants": 50832,
+  "transitive_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "graph_exports": [
+    "Exact match: 922 vertices, 7373 nonedges, 417208 edges.",
+    "Exact match with the canonical 94-vertex graph."
+  ],
+  "warnings_as_errors": true,
+  "local_build": "fresh",
+  "resolution_traces": 7
+}

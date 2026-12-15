@@ -1,0 +1,4 @@
+p 3 nonsquare 2 socle degrees 6 6 6
+p 5 nonsquare 2 socle degrees 10 11 12
+p 7 nonsquare 3 socle degrees 14 16 18
+p 11 nonsquare 2 socle degrees 22 26 30

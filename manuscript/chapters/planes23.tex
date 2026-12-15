@@ -1,0 +1,469 @@
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\kap}{\operatorname{Kapr}}
+\newcommand{\sr}{\mu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+
+\noindent
+Write $1$ when a point of a finite projective plane lies on a line, and $0$ otherwise. How small can the rank of this matrix be if we replace each $1$ by a series of order one and each $0$ by a series of order zero?
+
+The tropical rank is always three. Kim and Roush \cite[final paragraph]{kr} asked whether the minimum rank over complex series tends to infinity for planes over finite fields. Guterman and Shitov asked for its order of growth, allowing the coefficient field and the sequence of planes to be specified \cite[Remark~2.12]{kim}. For classical planes over $\CC$ the rank tends to infinity
+at order $\sqrt q$. The lower bound uses only the axioms of a
+projective plane. The upper bound uses the field. Write $I_{d,q}$ for the point--hyperplane incidence matrix of the $d$-dimensional projective space over $\F_q$, with the same convention for zeros and ones.
+
+\begin{theorem}
+For every prime power $q$ and every $d\ge2$,
+\begin{equation}\label{uniform}
+             \kap_{\CC} I_{d,q}\asymp q^{(d-1)/2}
+\end{equation}
+with absolute constants. In the plane, writing $q=p^m$ with $p$ prime, we have
+\begin{equation}\label{plane}
+       1+\frac{q+1}{\sqrt q}<\kap_{\CC} I_{2,q}
+                \le 2\lceil\sqrt{q-1}\rceil+m+4.
+\end{equation}
+The lower bound in \eqref{plane} holds for every projective plane of order $q$.
+\end{theorem}
+
+A consequence of a sign-rank theorem of Alon, Moran and Yehudayoff \cite[Corollary~14]{amy} already gives divergence. Indeed, a complex matrix $A$ of rank $r$ vanishing precisely on incidences gives a real sign representation of rank at most $r^2+1$. Subtract a sufficiently small positive constant from every $|A_{ij}|^2$. Their bound gives $r=\Omega(q^{1/4})$. We shall use the fact that an incidence gives an exact zero, and gain a second factor $q^{1/4}$.
+
+For arbitrary tropical matrices of order $N$, Shitov \cite[Theorem~3]{shitov} obtains Kapranov rank at least $(1-\alpha)N$ and tropical rank at most $4\sqrt N\log N/\alpha^2$ for $N>1000$ and $0<\alpha<1/10$. The matrices considered here are prescribed and take just two values. In the plane $N=q^2+q+1$ and the answer has order $N^{1/4}$.
+
+\section{The zero pattern}
+
+Keep the minimum convention of Chapter~\unitref{tr23}. Write
+$\kap_K M$ for the least rank of a lift over the series field
+with coefficients in $K$ and well-ordered real supports.
+We use $t$ for the parameter. The lifts below only need exponents
+in $\{0,\tfrac12,1,\tfrac32,2\}$.
+
+For a zero--one matrix $M$ write $\sr_K(M)$ for the least rank of an ordinary matrix over $K$ whose \emph{zeros} occur precisely at the ones of $M$. Reducing a lift modulo the maximal ideal shows that
+\begin{equation}\label{KP:one}
+                    \sr_K(M)\le\kap_K M\le\sr_K(M)+1.
+\end{equation}
+For the second inequality add $t$ to every entry of an ordinary witness. Over an infinite field equality holds on the left if no row of $M$ consists entirely of ones. Indeed take a rank factorization $A=UV$ of a witness. None of the rows of $U$ vanishes. Choose $B$ so that $UB$ has no zero entry, by avoiding finitely many proper hyperplanes, and use $U(V+tB)$.
+
+For $I_{d,q}$, the points are nonzero columns $x\in\F_q^{d+1}$ up to scaling, the hyperplanes are nonzero linear forms $y$ up to scaling, and incidence means $yx=0$. The matrix is a cocircuit matrix in the sense of Develin, Santos and Sturmfels \cite[\S7]{develin-santos-sturmfels}, up to transposition. Its tropical rank is $d+1$ by their Proposition~7.2. The same result gives tropical rank three for every finite projective plane. Their Theorem~7.3 relates equality of the two ranks to representability over $K$, with a converse when $K$ is infinite. We return to the qualification on $K$ in \S\ref{three}.
+
+\section{Counting pairs on a hyperplane}
+
+Take a complex matrix witnessing $\sr_{\CC}(M)$, of rank $r$. Factor it by assigning a vector $u_x\in\CC^r$ to each point and a linear form $v_H$ to each hyperplane, so that
+\begin{equation}\label{inc}
+                         v_H(u_x)=0\quad\Longleftrightarrow\quad x\in H .
+\end{equation}
+If unit vectors representing the points are well distributed, a hyperplane containing many of them must introduce a measurable deviation from their average. The sum of the squared deviations is determined by the incidence numbers. The difficulty is that the given vectors may be very far from well distributed.
+
+\subsection{Choosing the points}
+
+For a nonempty set $S$ of points put $k(S)=\dim\langle u_x:x\in S\rangle$. Choose $S$ maximizing $|S|/k(S)$ and, in case of ties, of least size. Write $s=|S|$, $k=k(S)$ and let $N$ be the total number of points. Thus
+\begin{equation}\label{density}
+       s/k\ge N/r,\qquad
+       |T|/k(T)<s/k\quad(\varnothing\ne T\subsetneq S).
+\end{equation}
+This choice is the first slope of the configuration of lines, with the smallest subconfiguration attaining it. The strict inequality gives the following form of radial isotropic position. We include the short argument by bases, cf.\ Barthe's theorem in \cite[\S6.3, Theorem~75]{franks}.
+
+\begin{lemma}\label{radial}
+After an invertible change of coordinates on the span of the $u_x$, $x\in S$, and individual rescalings, they are unit vectors satisfying
+\begin{equation}\label{KP:balance}
+                    \sum_{x\in S}u_xu_x^*=(s/k)I_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify their span with $\CC^k$. Minimize
+\[
+       \log\det B(z),\qquad B(z)=\sum_{x\in S}\exp(z_x)u_xu_x^*,
+                   \qquad \sum_{x\in S}z_x=0 ,
+\]
+over real $z$. By Cauchy--Binet the determinant is a sum over bases $J$ of positive multiples of $\exp(\sum_{x\in J}z_x)$. Order the indices so that $z_1\ge\dots\ge z_s$. The greedy basis has $k([i])$ elements in each prefix $[i]$. Its weight is
+\[
+             \sum_{i=1}^{s-1}(z_i-z_{i+1})
+                        \bigl(k([i])-ik/s\bigr),
+\]
+by summation by parts and the zero sum. The coefficients are strictly positive by \eqref{density}. There are only finitely many orders, so the objective tends to infinity with $z_1-z_s$ and a minimum exists.
+
+There all the partial derivatives $\exp(z_x)u_x^*B(z)^{-1}u_x$ are equal. They sum to $k$, by taking the trace. Thus the vectors $\sqrt{s/k}\exp(z_x/2)B(z)^{-1/2}u_x$ have norm one and satisfy \eqref{KP:balance}.
+\end{proof}
+
+\subsection{The second moment of the hyperplane sums}
+
+For $\PG(d,q)$ each point lies on $D$ hyperplanes and each pair of distinct points lies on $\lambda$ hyperplanes, where
+\[
+        N=\frac{q^{d+1}-1}{q-1},\qquad
+        D=\frac{q^d-1}{q-1},\qquad
+        \lambda=\frac{q^{d-1}-1}{q-1}.
+\]
+These counts follow by passing to the quotient by the point or the pair. For any plane of order $q$ they hold with $d=2$, by the axioms of a projective plane.
+
+\begin{proposition}\label{projectors}
+For these incidence systems, including all projective planes,
+\[
+             r>1+\frac D{\sqrt{D-\lambda}} .
+\]
+\end{proposition}
+\begin{proof}
+Write $h$ for the number of hyperplanes containing $S$.
+If $s\le q+1$, then $r\ge 2N/(q+1)$ by \eqref{density}
+(distinct points are independent, and for $s=1$ we have $r\ge N$).
+This exceeds $1+\sqrt{1+N}$ since $4N>(q+1)(q+5)$.
+The desired bound follows from $D^2=D-\lambda+N\lambda$
+and $\lambda<D-\lambda$.
+
+Otherwise use Lemma~\ref{radial}. Put $P_x=u_xu_x^*$,
+$s_H=|S\cap H|$ and $B_H=\sum_{x\in S\cap H}P_x$.
+Counting each diagonal term $D$ times and each other term
+$\lambda$ times gives, in Hilbert--Schmidt norm,
+\[
+ \sum_H\|B_H\|^2=(D-\lambda)s+\lambda s^2/k,\qquad
+ \sum_H s_H^2=(D-\lambda)s+\lambda s^2 .
+\]
+For $H$ missing a point of $S$, let $Q_H$ project orthogonally
+onto the kernel of $v_H$ in the chosen span. Its rank is $k-1$,
+$Q_HB_H=B_H$ and $\tr B_H=s_H$. Subtract the squared norms
+of the scalar parts, using $B_H=(s/k)I$ on the $h$ exceptions.
+This leaves the exact error
+\begin{equation}\label{moment}
+ \sum_{H:S\not\subseteq H}\left\|B_H-\frac{s_H}{k-1}Q_H\right\|^2
+   =\frac{s}{k(k-1)}
+     \left((D-\lambda)k(k-2)-(\lambda-h)s\right).
+\end{equation}
+Thus equality in the count requires and suffices for the points
+on each remaining hyperplane to have scalar second moment there.
+
+If $h=0$, use $s/k\ge N/r$ and $k\le r$ to obtain
+$(D-\lambda)r(r-2)\ge N\lambda$. This gives the claim, strictly
+since $D$ is coprime to $D-\lambda=q^{d-1}>1$.
+If $h>0$, three noncollinear points in $S$ give
+$\lambda-h\ge q^{d-2}$ by passage to their quotient.
+Now $k\le sr/N\le Dr/N<r/q$, so
+$N/r\le s/k\le q(k-2)<r-2q$. This gives even
+$r>q+\sqrt{q^2+N}$.
+\end{proof}
+
+The same lower bound holds over any field of characteristic zero. The entries of a witness generate a finitely generated field over $\mathbb Q$, which embeds in $\CC$ by choosing algebraically independent images of a transcendence basis and then extending algebraically. The argument with projectors gives no such conclusion in positive characteristic.
+
+\section{Choosing the characters}
+
+Let $K$ be an infinite field containing a primitive $p$th root of unity, where $q=p^m$. We first construct the matrix in an affine chart of the plane. A point $(a,b)$ lies on the nonvertical line of slope $s$ and intercept $c$ when
+\[
+                                      as-b=-c.
+\]
+For $q$ prime, an additive character $\chi$ of order $q$ would detect this equality by the vanishing of $\chi(as-b)-\chi(-c)$. But the first term uses all $q$ frequencies in $s$. We can multiply the equality by any nonzero scalar before testing it. Choose these scalars so that the number of frequencies in $s$ and the number of different tests on $c$ are both about $\sqrt q$.
+
+Fix a nontrivial additive character $\chi:\F_q\to K^\times$, obtained by composing a nonzero $\F_p$-linear form with a character of $\F_p$. For any $\F_p$-basis $\alpha_0,\ldots,\alpha_{m-1}$ of $\F_q$,
+\begin{equation}\label{detect}
+           \chi(\alpha_t u)=\chi(\alpha_t v)\quad(0\le t<m)
+                         \quad\Longleftrightarrow\quad u=v .
+\end{equation}
+Indeed, if $u-v\ne0$, its multiples by the basis span the field, and the kernel of $\chi$ is a proper $\F_p$-subspace.
+
+\begin{lemma}\label{KP:intervals}
+On the affine chart there is a matrix over $K$ vanishing precisely on incidences, of rank at most
+\[
+                           L+m+B,\qquad
+               B=\lceil(q-1)/L\rceil ,
+\]
+for each integer $1\le L\le q-1$.
+\end{lemma}
+\begin{proof}
+Choose a generator $g$ of $\F_q^\times$. Divide the powers of $g$ into $B$ consecutive intervals of length $L$, shortening the last if necessary. Write
+\[
+                    a=g^{Li+j},\quad 0\le j<L,\qquad
+                    \alpha_{i,t}=g^{t-Li}\quad(0\le t<m).
+\]
+Include $a=0$ in interval $i=0$. For each $i$ the $\alpha_{i,t}$ form a basis, since $g$ generates the field over $\F_p$. Consider the matrix with entries
+\begin{equation}\label{witness}
+   \sum_{t=0}^{m-1}z_t\left(
+         \chi(\alpha_{i,t}as)\chi(-\alpha_{i,t}b)
+                       -\chi(-\alpha_{i,t}c)\right).
+\end{equation}
+For each nonincidence the expression is a nonzero linear form in the $z_t$, by \eqref{detect}. Choose a common point avoiding their finitely many kernels. Every incidence gives zero.
+
+In the first sum the dependence on the column is through the functions $s\mapsto\chi(us)$, with
+\[
+                   u=\alpha_{i,t}a\in
+                   \{0\}\cup\{g^{j+t}:0\le j<L,\ 0\le t<m\}.
+\]
+There are at most $L+m$ such frequencies. The second sum depends on the row only through $i$, so has rank at most $B$. It is important to sum over $t$ before counting these rows.
+\end{proof}
+
+The points at infinity, against all lines, give a repeated point--hyperplane pattern in dimension one, with the possible addition of an identically vanishing column in the witness. The remaining points against the omitted lines give a restriction of the same kind. Indeed if a coordinate on one side is zero, delete it on both sides and projectivize any nonzero vector on the other side. The incidence pattern in dimension one is equality up to relabelling. Differences of distinct labels in $K$ give rank at most two. Extending these two matrices and \eqref{witness} by zeros outside their separate rectangles and adding proves \eqref{plane}, on taking $L=\lceil\sqrt{q-1}\rceil$.
+
+\subsection{Splitting the coordinates in higher dimensions}
+
+Write $R_d=\sr_K(I_{d,q})$. In an affine chart the equation is $a\cdot s-b=-c$, with $a,s\in\F_q^{d-1}$. The same removal of a coordinate bounds the cost outside the chart by $2R_{d-1}$.
+
+If $d-1=2h$, split $a=(u,v)$ and $s=(w,z)$ into halves. Compare $u\cdot w-b$ with $-v\cdot z-c$ by the characters of a fixed basis, using a general linear combination of the differences as in \eqref{witness}. The first sum has at most $q^h$ different columns, indexed by $w$, and the second at most $q^h$ different rows, indexed by $v$.
+
+If $d-1=2h+1$, write $a=(u,a_0,v)$, $s=(w,s_0,z)$ and compare
+\[
+                    u\cdot w+a_0s_0-b\qquad\hbox{with}\qquad
+                    -v\cdot z-c .
+\]
+Choose the basis by the interval of $a_0$. The first sum uses frequencies $(\alpha_{i,t}u,\alpha_{i,t}a_0)$ on $(w,s_0)$, at most $q^h(L+m)$ possibilities. The second sum has rows indexed by $(v,i)$, at most $q^hB$ possibilities.
+
+With $L$ as above this gives $R_d\le2R_{d-1}+6q^{(d-1)/2}$, using $m\le2\sqrt q$. For $q\ge5$, division by $q^{(d-1)/2}$ gives a geometric sum of ratio at most $2/\sqrt5$. For $q\le4$ simply split the original $d+1$ homogeneous coordinates into two nearly equal parts and compare one partial dot product with the negative of the other. The rank is at most $q^{\lfloor(d+1)/2\rfloor}+q^{\lceil(d+1)/2\rceil}\le10q^{(d-1)/2}$. This proves \eqref{uniform}.
+
+The upper bounds apply in particular over $\CC$. Over $\RR$ we lose at most a factor of two by taking a general real linear combination of the real and imaginary parts of a complex witness. We have used multiplication in a finite field in the construction. The upper bound for an arbitrary plane does not follow.
+
+\section{When is the rank three?}\label{three}
+
+For a plane defined over $\F_q$ the dot product gives a rank-three witness in that field. A lift asks in addition that each zero become nonzero to \emph{exactly} first order. Over an infinite field this costs nothing by \eqref{KP:one}. Over the smallest field it costs one rank.
+
+\begin{theorem}\label{KP:finite}
+Let $M$ be the incidence matrix of a finite projective plane of order $q\ge2$. For any field $K$, $\kap_K M=3$ if and only if the plane is $\PG(2,q)$, the field $\F_q$ embeds in $K$, and $|K|>2$. Over $\F_2$ the Fano plane has Kapranov rank four.
+\end{theorem}
+
+For the necessity of the first two conditions, a rank-three lift gives \eqref{inc} in dimension three on reduction. The points and lines are distinct in the projective plane over $K$, by their incidences. They are closed under joining two points and intersecting two lines, since these operations are unique. We recall the coordinate argument. Send a quadrangle to the origin, $(1,1)$ and the two coordinate points at infinity. Horizontal and vertical projection, using the diagonal to identify the axes, gives an affine grid $S\times S$ with $0,1\in S\subset K$, $|S|=q$. The slopes of the nonvertical lines through the origin are precisely the elements of $S$, by intersecting with $x=1$. Parallels through $(0,b)$ and intersection with a vertical line give $mx+b\in S$ for $m,x,b\in S$. Thus $S$ is a finite subfield, and the plane is the plane over $S$.
+
+\subsection{A lift over the field of definition}
+
+Write points as columns $x$ and lines as covectors $y$ over $\F_q\subseteq K$. We seek corrections $a_x,b_y$ so that
+\begin{equation}\label{KP:lift}
+            (y+t b_y)(x+t a_x)
+               = yx+t(b_yx+ya_x)+t^2 b_ya_x
+\end{equation}
+has order one whenever $yx=0$. It suffices to choose the $b_y$ so that each point $x$ has just one or two incident lines $y$ for which $b_yx\ne0$.
+
+To do this, choose a point $O$, a line $\ell$ missing it, and one line $L$ through $O$. Put $Z=L\cap\ell$. Use only the pencil through $O$ and the line $\ell$, setting every other $b_y$ to zero. On each line of the pencil other than $L$ choose $b_y$ vanishing at $O$ and at no other point of that line. On $L$ choose its zero at $Z$, and on $\ell$ choose its zero at a point $W\ne Z$. Such a covector is obtained by taking another line through the prescribed zero. Now $O$ has just $L$ and $Z$ has just $\ell$. Every other point has its line to $O$ and possibly also $\ell$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=.64cm]
+\coordinate (O) at (0,0);
+\coordinate (Z) at (3,1.62);
+\coordinate (W) at (3,-.54);
+\foreach \h in {.54,-.54,-1.62}{
+  \draw[black!65] (O) -- (3.44,{\h*3.44/3});
+  \draw[black!65,->] (O) -- (1.92,{\h*.64});
+}
+\draw (O) -- (3.44,1.8576) node[right] {$L$};
+\draw[->] (Z) -- (1.35,.729);
+\draw (3,-2.05) -- (3,2.05) node[above] {$\ell$};
+\draw[->] (W) -- (3,.99);
+\draw[->] (W) -- (3,-1.12);
+\node[markpoint,label=left:$O$] at (O) {};
+\node[markpoint,label={[label distance=2pt]below right:$Z$}] at (Z) {};
+\node[markpoint,label={[label distance=2pt]above right:$W$}] at (W) {};
+\end{tikzpicture}
+\caption{On each selected line the arrow points away from the zero of its correction. The ordinary lines of the pencil have their zero at $O$, the line $L$ at $Z$, and $\ell$ at $W$. Thus $O$ and $Z$ each receive one nonzero correction.}
+\end{figure}
+
+At $x$ choose one such line $y$ and a vector $z\in\ker y$ independent of $x$. Put $a_x=\tau z$. The first-order term on $y$ stays nonzero. For any other line $y'$ through $x$, $y'z\ne0$, so all lines with $b_{y'}x=0$ require just $\tau\ne0$. At most one more nonzero value is forbidden. Since $|K|>2$ we can choose $\tau$ as required. Formula \eqref{KP:lift} gives a rank-three lift.
+
+\subsection{Which first-order corrections are necessary?}
+
+% planecoeff23
+Put $n=d+1\ge3$.
+The test in \eqref{KP:lift} is exact in every dimension.
+\begin{lemma}\label{tangent24}
+$\kap_K I_{d,q}=n$ if and only if $\F_q$ embeds in $K$ and,
+using this embedding, we can choose columns $a_x$ and
+rows $b_y$ over $K$, with $a_{e_i}=0$, such that
+\[
+                     ya_x+b_yx\ne0\qquad(yx=0).
+\]
+\end{lemma}
+\begin{proof}
+Multiply the factors in \eqref{KP:lift} for sufficiency.
+The normalization costs nothing. Subtract $Mx$ from $a_x$ and
+add $yM$ to $b_y$, with $M$ having columns $a_{e_i}$.
+Conversely take the coordinate columns of a rank-$n$ lift as
+the left factor, indexing rows by hyperplanes. The coordinate
+minor is a unit since its reduction is diagonal with nonzero
+diagonal. Solving there gives integral factors $u_y,v_x$
+with $v_{e_i}=e_i$.
+
+Work modulo elements of valuation at least one. Incidences vanish
+and all other entries are units. The coordinate rows are therefore
+unit multiples of coordinate forms, so $u_y,v_x$ have precisely
+the prescribed supports. A diagonal change and rescaling the
+coordinate columns keep $v_{e_i}=e_i$ exactly and give
+$v_{\mathbf1}=\mathbf1$ in the quotient.
+
+Testing the form $-a,1$ on coordinates $i,j$ shows that whenever
+$x_j=a x_i$, $x_i\ne0$, the ratio $(v_x)_j/(v_x)_i=f_{ij}(a)$
+depends only on $a$ for these indices. It fixes zero and one.
+On three distinct coordinates $1,a,ab$ we get
+$f_{ik}(ab)=f_{ij}(a)f_{jk}(b)$, trivially also for $a=0$.
+Putting either argument equal to one identifies all maps with one
+multiplicative $f$. The row for $1,1,-1$ is proportional to that
+form by testing $1,0,1$ and $0,1,1$. Testing $a,b,a+b$ gives
+additivity. This embeds $\F_q$ into $K$, since each value minus
+its residue satisfies $z^q=z$ and has positive valuation, hence
+vanishes in the quotient.
+
+Unit scalings now give $v_x=x$ and $u_y=y$ there, the latter by
+testing $\ker y$. Lift these operations, keeping $v_{e_i}=e_i$.
+Write $v_x=x+t a_x$, $u_y=y+t b_y$ with integral corrections.
+On incidences the order-one coefficient is
+$y\bar a_x+\bar b_yx\ne0$, as required.
+\end{proof}
+
+\begin{proposition}\label{KP:binary}
+For $d\ge2$ we have $\kap_{\F_2}I_{d,2}=d+2$.
+\end{proposition}
+\begin{proof}
+Over $\F_2$ every required value in Lemma~\ref{tangent24} is one.
+Sum over all incidences. At either fixed index the opposite vectors
+sum to zero, being the nonzero vectors of a binary space of
+dimension $n-1\ge2$. Yet $(2^n-1)(2^{n-1}-1)$ is odd.
+Now apply \eqref{KP:one}.
+\end{proof}
+
+This proves Theorem~\ref{KP:finite}. For first-order constraints
+in the plane see also Kim \cite[\S\S4--5]{kim}. Here we first
+normalize the whole configuration below order one.
+
+\subsection{How large a coefficient field suffices?}
+
+If $[K:\F_q]\ge d$, take $a_x=0$ and let each $b_y$ embed
+$\ker y$ linearly into $K$ over $\F_q$. We can do much better. A polynomial of degree $r$
+has at most $r$ roots. The point correction need only handle
+these exceptions.
+
+\begin{proposition}\label{extension24}
+Let $K=\F_{q^m}$, $d=m+t$, $t>0$. Then
+$\kap_K I_{d,q}=d+1$ if some $1\le r<m$ satisfies
+\[
+         d+1\le(r+1)m,\qquad
+         t+1<\frac{q^{m-r+1}-1}{q-1}.
+\]
+In particular $m\ge\lceil(d+1)/2\rceil$ suffices. For large $d$
+one can take $m=\sqrt d+O(1+\log_q d)$.
+\end{proposition}
+\begin{proof}
+Work over $\F_q$. Embed the point space linearly into the
+polynomials of degree at most $r$ over $K$, writing $f_x$ for
+the image of $x$. Take a space $S$ of covectors of dimension
+$l=t+r+1$. Choose $l$ distinct $z_j\in K$, possible by the
+second inequality. Set $b_y=0$ off $S$. For $y\in S$ normalize
+its first nonzero coordinate $j$ to one and set $b_y x=f_x(z_j)$.
+
+Fix $x$. Say $k\le r$ of these values vanish. Choose a $k$-space
+of $K$ missing every nonzero value. Indeed, when extending an
+$i$-space already chosen, the quotient has
+$(q^{m-i}-1)/(q-1)$ lines and at most $l-k$ are forbidden.
+At $i=k-1$ this suffices by the second inequality, since decreasing
+$k$ increases the line count by at least one per step.
+
+Use a basis of this space as the coefficients of $y\mapsto ya_x$
+on the $k$ exceptional coordinates of $S$, with zeros elsewhere.
+If the leading coordinate is exceptional then $ya_x\ne0$.
+Otherwise $b_y x$ is outside the chosen space. In either case
+the sum is nonzero. Map a complement of $S$ in the whole dual
+injectively into a complement of the chosen space. This is possible
+since $m-r\le m-k$. Hence $ya_x+b_yx$ is nonzero for
+\emph{every} pair, even off the incidences. Apply
+Lemma~\ref{tangent24}.
+
+For the first consequence take $r=1$ when $m<d$.
+For the second take $r=m-1-2\lceil\log_q m\rceil$.
+This works up to $d=m(m-2\lceil\log_q m\rceil)-1$.
+\end{proof}
+
+This leading constant is sharp for the rule just used. Put the
+coordinates outside $S$ first. Before adjusting $a_{e_i}$, the
+row depends only on the first nonzero index of $y$, normalized
+there to one. Any such rule for all pairs requires $n\le m^2$.
+Otherwise a nonzero $x$ kills the last $m$ rows. On these indices
+$y\mapsto ya_x$ must be bijective onto $K$, so varying this tail
+cancels the sum for any earlier leading index. For $m\ge2$ and
+$q\ge m^2-m$, $r=m-1$ attains $n=m^2$.
+
+For incidences alone suppose $n>m^2+1$, $m\ge2$. Eliminate the last
+nonzero index $h$ of $x$ in $yx=0$, preserving the leading index
+of $y$. At most $m-1$ rows from index three onwards, excluding $h$,
+kill $x$. Otherwise the same cancellation works with a free earlier
+index. Thus rows $3,\ldots,m+3$ have zero common kernel. Omit each
+in turn. The resulting kernels are supported on the first $m+3$
+indices since $h$ must be retained. They sum directly by applying
+each omitted row, giving $(m+1)(n-m^2)\le m+3$, impossible.
+
+The next bound needs no restriction on the rule.
+
+\begin{proposition}\label{finitecoefficients}
+Let $n=d+1$, $d\ge2$, and let $K=\F_{q^m}$. If
+\[
+          n> m+1 + m\left(\frac{q^{m+1}-1}{q-1}-(m+1)\right),
+\]
+then $\kap_K I_{d,q}=d+2$. In particular this holds over $\F_q$ for every $d\ge q+1$.
+\end{proposition}
+\begin{proof}
+The dot product and \eqref{KP:one} give the upper bound. Suppose a lift has rank $n$. Take $a_x,b_y$ from Lemma~\ref{tangent24}.
+Let $X$ be the projective points of the first $m+1$ coordinates. Choose a nonzero covector $y$ over $\F_q$ vanishing on this coordinate space and satisfying $ya_x=0$ for all $x\in X$. This imposes at most $m+1+m(|X|-m-1)$ scalar conditions since $a_{e_i}=0$, so the assumed bound on $n$ permits the choice. But $b_y$ maps this $(m+1)$-dimensional space into the $m$-dimensional $\F_q$-space $K$. Its kernel contains a nonzero point $x\in X$, a contradiction.
+\end{proof}
+
+\section{A change of value group}\label{half}
+
+Over $\F_2$ there is a further distinction. In the plane a lift may need nonintegral exponents even though its prescribed valuations are all integers. Write $\kap_{\F_2}^{\Z}$ for the minimum when the lift must have entries in $\F_2((t))$.
+
+\begin{theorem}\label{binaryplanes}
+Let $M$ be the point--line incidence matrix of a finite projective plane of order $q$. Put $B=J-M$ and $R=\rk_{\F_2} B$, with $J$ all ones. Then
+\[
+\begin{array}{lcc}\toprule
+ &\kap_{\F_2} M&\kap_{\F_2}^{\Z} M\\ \midrule
+ q\ \text{odd}&R&R\\
+ q=2&R+1&R+1\\
+ q>2\ \text{even}&R&R+1\\ \bottomrule
+\end{array}
+\]
+In the last row every additive subgroup of $\RR$ strictly
+containing $\Z$ gives the first answer. For $q$ odd we have $R=q^2+q+1$. For $\PG(2,2^m)$ we have $R=3^m$.
+\end{theorem}
+
+Over $\F_2$ the reduction of a lift is forced to be $B$. If $q$ is odd then $BB^\top=I$ over $\F_2$, since $q^2$ lines avoid a point and $q^2-q$ avoid two distinct points. This proves the first row. The case $q=2$ follows from Proposition~\ref{KP:binary} and \eqref{KP:one}, since the plane of order two is the Fano plane.
+
+For the rest of the proof take $q$ even. Let $E$ be the set of incidences. We change the rows and columns of $B$ separately. To first order, the changes visible on $E$ are given by the linear map
+\[
+                    T(P,Q)=(PB+BQ)|_E ,
+\]
+where $P$ and $Q$ are arbitrary square matrices on points and lines respectively.
+
+\begin{lemma}\label{parity}
+The image of $T$ consists of exactly the even-weight vectors of $\F_2^E$.
+\end{lemma}
+\begin{proof}
+Fix $x$ and restrict the rows of $B$ to the pencil through $x$. Row $x$ is zero. Every other row is one except on the line joining its point to $x$. Thus each row has even weight on this pencil. The sum of any two such rows with distinct exceptional lines changes just those two positions. We may add it to row $x$ by choosing $P$ supported on that row.
+
+Dually, using $Q$ we can change any two incidences on one line. All changes have even weight. Since any two points lie on a line, successive pairs with a common point or line connect any two incidences. Adding the changes along a path leaves just its endpoints. These pairs span the even-weight space.
+\end{proof}
+
+Why does this test every integral-exponent lift of rank $R$? As above, a unit minor supplies an integral factorization. Write it to first order as
+\[
+                    (U+tU_1)(V+tV_1)\pmod{t^2},\qquad UV=B .
+\]
+Since $U$ has full column rank and $V$ full row rank, we may write $U_1=PU$ and $V_1=VQ$. Thus the coefficient of $t$ on $E$ belongs to the image of $T$. Yet it must be the all-ones vector, of odd weight $(q^2+q+1)(q+1)$. Adding $tJ$ to $B$ gives the matching upper bound $R+1$.
+
+\begin{lemma}\label{KP:pair}
+If $q>2$, for each incidence $(x,H)$ there are matrices $P_0,Q_0$ with $T(P_0,Q_0)=0$ such that $P_0 B Q_0$ is the matrix unit at $(x,H)$.
+\end{lemma}
+\begin{proof}
+Choose a second line $L$ through $x$ and distinct points $a,b$ on $L$ away from $x$. Choose $w\in H$ away from $x$. Let $A$ be the line $wa$, and choose a fourth line $C$ through $w$ distinct from $H,wa,wb$. This uses $q+1\ge4$.
+
+In $P_0B$ put the sum of rows $a,b$ in row $x$, all other rows zero. In $BQ_0$ put the sum of columns $A,C$ in column $H$, all other columns zero. The two rows agree on the pencil at $x$ and the two columns agree on $H$. Hence neither change is visible on $E$. But the only possible nonzero entry of $P_0 B Q_0$ is the sum of the four entries of
+\[
+                         B[\{a,b\},\{A,C\}]
+                               =\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+It is one.
+\end{proof}
+
+Now choose $P,Q$ with $T(P,Q)=\mathbf1_E-(P_0 B Q_0)|_E$, by Lemma~\ref{parity}.
+Choose any $0<\theta<1$ in the value group, possible by subtracting
+an integer from any noninteger. In
+\begin{equation}\label{halfsolve}
+              (I+t^\theta P_0+tP)\,B\,(I+t^{1-\theta}Q_0+tQ)
+\end{equation}
+both $P_0B$ and $BQ_0$ vanish separately on $E$, so every
+term below order one vanishes there. The coefficient at one is
+$\mathbf1_E$, including when $\theta=1/2$. Both outer matrices reduce to the identity. Thus the rank is $R$ and the last row of the table follows.
+
+Finally, on $\PG(2,q)$ with $q=2^m$, extend scalars from $\F_2$ to $\F_q$ and write
+\[
+             B_{xy}=(y x)^{q-1}
+               =\prod_{i=0}^{m-1}
+                    \bigl(y_1^{2^i}x_1^{2^i}+y_2^{2^i}x_2^{2^i}
+                                      +y_3^{2^i}x_3^{2^i}\bigr).
+\]
+Expansion pairs $3^m$ distinct monomials on one side with the same monomials on the other. Their evaluation columns are independent. A linear combination vanishing on projective representatives vanishes on all vectors by homogeneity of degree $q-1$. Its degree in each variable is less than $q$, so it vanishes as a polynomial by univariate interpolation in succession. This gives $R=3^m$ and completes the proof of Theorem~\ref{binaryplanes}.

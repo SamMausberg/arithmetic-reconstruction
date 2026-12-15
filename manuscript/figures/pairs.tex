@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab in {0/{e_i},4.8/{e_j}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[thin] (-1.25,-1.25) rectangle (1.25,1.25);
+ \draw[->] (-1.58,0) -- (1.6,0) node[right] {$e_i$};
+ \draw[->] (0,-1.45)--(0,1.56)node[above]{$e_j$};
+ \draw[thick] (-1.35,-1.35)--(1.35,1.35) (-1.35,1.35)--(1.35,-1.35);
+ \ifdim\x pt=0pt
+  \draw[->,thick] (.84,.84) arc[start angle=45,end angle=135,radius=1.188];
+  \node at (0,-1.84) {$e_i\mapsto-e_i,\quad e_j\mapsto e_j$};
+ \else
+  \draw[->,thick] (.35,.35)--(.97,.97);
+  \draw[->,thick] (-.35,-.35)--(-.97,-.97);
+  \node at (0,-1.84) {$e_i\mapsto-e_i,\quad e_j\mapsto-e_j$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,1187 @@
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\hits}{\mathcal H}
+
+\noindent
+The ordinary determinant, when nonzero, certifies that
+bringing a matrix of order $N$ down to half rank takes at least
+$N/2$ changes. Can a larger determinant do much better if it
+may use any constants but each entry only once?
+
+There is a reason to use this class. From any nonzero determinant
+of this kind one can construct a binary matrix at which it is
+nonzero. Start with all bits zero. If the rank is too small,
+a shortest path tells us which bits to flip. At most as many
+steps as the order of the determinant suffice (\S\ref{pc:paths}).
+An equation certifying rigidity would thus give a rigid matrix.
+We show that at half rank the gain over the ordinary determinant
+is bounded by an absolute constant factor.
+
+Let $R_M(r)$ be the least number of entries one must change to
+bring $M$ down to rank at most $r$. For a nonzero polynomial $P$
+in $x=(x_{ij})_{i,j=1}^N$ over a field $k$ put
+\[
+             b_r(P)=\min_{P(M)\ne0} R_M(r),
+\]
+where the entries and the changes are taken in $\bar k$. We take
+determinants of affine pencils
+\begin{equation}\label{pc:pencil}
+                 A+\sum_{i,j}x_{ij}A_{ij}.
+\end{equation}
+Count a position $(i,j)$ once if $\rk A_{ij}>1$. Write $\hits_r(h)$
+for the largest $b_r(P)$ for such determinants with at most $h$
+counted positions. This is the same extremum as for arrays of
+constants and variables with at most $h$ different variables repeated.
+Indeed, decompose each $A_{ij}$ of rank $a$ into $a$ rank-one
+matrices. Writing the pencil as $A+UDV$ with $D$ diagonal in the
+variables, use
+\[
+              \det\begin{pmatrix}A&U&0\\
+                      0&I&D\\ V&0&I\end{pmatrix}
+                       =\det(A+UDV).
+\]
+
+\begin{theorem}
+For $1\le r<N$ and $0\le h\le N^2$, with an absolute constant $C$,
+\begin{equation}\label{pc:main}
+  \max\{N-r,(\lfloor\sqrt h\rfloor-r)_+^2\}
+  \ \le\ \hits_r(h)\ \le\
+          (\sqrt h-r)_+^2+C N(N/r)^2 .
+\end{equation}
+When $r\ge4\sqrt N$ the error term can be replaced by $CN^2/r$.
+The upper bounds also hold if, after fixing all variables except
+uncounted positions of any one row or column, the resulting polynomial
+is always a determinant using those variables at most once. Here we
+allow specializations and representations over extension fields.
+\end{theorem}
+
+At $r=\lfloor N/2\rfloor$ and $s=\lfloor N^{1+\delta}\rfloor$,
+$0<\delta<1$, the least number of different variables one must repeat
+to force more than $s$ changes is consequently
+\[
+                  \frac{N^2}4+(1+o(1))N^{(3+\delta)/2}.
+\]
+This counts variables which occur at least twice, with no charge
+for further occurrences. The first term is independent of $\delta$. The second records the
+cost of increasing the repair budget.
+
+Kumar and Volk \cite[Theorem~1]{eq:kv} give equations of polynomial
+degree in a range where $r$ and $s$ can be fixed positive fractions of
+$N$ and $N^2$, respectively. In \S\ref{pc:sharp} we give an elementary
+count for which the equation can even be multilinear. Thus a bound on
+how often variables occur in the determinant has consequences which
+a bound on individual degrees need not have. Hrube\v{s} and Joglekar
+\cite{pc:hj} bound the number of reads needed to represent particular
+polynomials, including the permanent. Here the polynomial may be
+chosen freely, subject to vanishing on a prescribed set.
+
+To handle one row we first recover all the translation
+symmetries of a determinant. For example on a general five-plane
+in nine coordinates a determinant may require two positions to
+be freed before it can be made nonzero. On a general six-plane
+one always suffices. At fixed plane dimension the problem becomes
+one of interference alignment. To put the rows together we use
+the positions of the repetitions to decide when to switch to
+columns. The result limits this route to Valiant's problem
+\cite[Problem~4]{val} even if the equation itself is free.
+
+% pencilrow23
+\section{What can happen on a single row?}\label{pencil-row}
+
+Let $W$ be any subspace of $k^n$. We must choose a row in $W$ and
+would like to keep a given determinant nonzero. We may need to free
+a few positions. Consider an affine pencil
+\begin{equation}\label{pc:one}
+            L(x)=A+C\diag(x)D=A+\sum_{j=1}^n x_j c_j d_j
+\end{equation}
+in which $c_j$ is a column, $d_j$ a row. We allow extension fields
+for coefficients and points throughout this section, extending
+$W$ by scalars. All vanishing assertions are polynomial identities.
+
+For a nonzero determinant $P$ of this form write $m_W(P)$ for the
+least number of coordinates one needs to free. Thus we take a
+general $w\in W$ and add independent variables in the freed positions.
+Equivalently $m_W(P)$ is the order of vanishing of $P$ along $W$.
+Indeed $P(w+y)$ is multilinear in $y$, so a term of least degree
+uses just that many coordinates.
+
+We compare this question with a simpler one. How large a square
+matrix of linear forms can vanish entry by entry on $W$, yet have
+nonzero determinant? Continue to require that each coefficient
+matrix have rank at most one. Write $\nu(W)$ for the largest order
+of such a matrix, allowing order zero.
+
+\begin{theorem}\label{pc:oneexact}
+For every $W$ the following three numbers are equal.
+\begin{enumerate}
+\item The maximum of $m_W(P)$.
+\item The largest drop in generic rank on restricting an affine pencil
+\eqref{pc:one} of any rectangular size to $W$.
+\item The number $\nu(W)$.
+\end{enumerate}
+\end{theorem}
+
+It is easy to raise the rank of a matrix in several steps without
+raising it at the first step. At the origin the determinant of
+$\left(\begin{smallmatrix}1&x_1\\x_2&0\end{smallmatrix}\right)$
+has order two but the matrix has corank one. The theorem says that
+even such orders of vanishing can be witnessed by a different
+pencil, in which all the contributing rows vanish at once.
+
+We need an observation on principal minors. It is related to the
+closure argument for determinants under rank-one restriction of
+Chatterjee, Ghosh, Gurjar and Raj \cite{pc:cgg}. We give the
+short argument we use, including in positive characteristic.
+
+\begin{lemma}\label{pc:cycles}
+Suppose all principal minors of a matrix $B(t)$ of rational functions
+are regular at zero. Every directed cycle product of its entries
+is then regular there. By diagonal conjugation with powers of $t$
+all entries can be made regular at once.
+\end{lemma}
+\begin{proof}
+Give an arc $i\to j$ the order at zero of the nonzero entry $B_{ij}$.
+If there were a negative cycle, let $\mu<0$ be the least mean
+weight of a cycle. Subtract $\mu$ from all weights. All cycles now
+have nonnegative weight, and some have weight zero. Add to each
+weight the difference of the distances to its initial and final
+vertices from a new source with zero arcs to all vertices. The
+new weights are nonnegative by the shortest path inequalities.
+
+Choose a shortest cycle of zero-weight arcs. On its vertices
+the only zero-weight arcs are those of the cycle, since any
+other one would close a shorter cycle. Thus the cycle term in the
+corresponding principal minor is the unique term of least order,
+equal to the cycle length times $\mu$. This contradicts regularity.
+Loops count as cycles of length one.
+
+Now apply the same distance construction to the original integer
+weights. The distances are integers and conjugation by the diagonal
+matrix of the corresponding powers of $t$ gives the assertion.
+\end{proof}
+
+\subsection*{Recovering all translation symmetries}
+
+Write $F(y)=\det(I+\diag(y)B)$. Discard the entries of $B$
+between different strongly connected components of its directed
+graph. This preserves every principal minor, hence $F$. With
+the resulting $B$ we have the polynomial identity criterion
+\begin{equation}\label{pc:periods}
+ F(y+zv)=F(y)\quad\Longleftrightarrow\quad B\diag(v)B=0.
+\end{equation}
+Write $E=\diag(v)$. Invariance gives $\det(I+zEB)=1$, and
+$B(z)=B(I+zEB)^{-1}$ has the same principal minors as $B$.
+Indeed factor $I+zEB$ on the right in $I+(\diag(y)+zE)B$.
+Every entry of $B(z)$ is a polynomial. By Lemma~\ref{pc:cycles}
+at infinity every cycle product is constant. Each nonzero entry
+at zero lies on a cycle, so is constant itself. A new entry would
+close a cycle with an existing return path in its block. Thus
+$B(z)=B$, giving $BEB=0$. Conversely $BEB=0$ gives $B(z)=B$
+and $(EB)^2=0$, so the same factorization proves invariance.
+
+For the pencil \eqref{pc:one} take $x$ with $P(x)\ne0$.
+Then $P(x+y)/P(x)=F(y)$ for $B=DL(x)^{-1}C$, by the determinant
+lemma. After the indicated deletions,
+\[
+            \dim\langle B_{*,j}B_{j,*}:1\le j\le n\rangle
+\]
+is the fewest linear forms through which $P$ factors. Indeed
+their common kernel must consist of invariant directions, and
+one may quotient by all those directions by choosing a linear
+section. For a determinant with no repetitions on matrices
+of order $N$ and $b_r(P)>s$, this dimension is at
+least $r^2+r\lceil2\sqrt{s+1}\rceil+s+1$ by Theorem~\ref{ac:linear}.
+
+\begin{proof}[Proof of Theorem~\ref{pc:oneexact}]
+A pencil witnessing $\nu(W)$ drops that many ranks. In the other
+direction take a minor of maximum unrestricted order with nonzero
+determinant. Restoring its full rank from $W$ requires at least
+as many free positions as the drop in rank, since one position
+adds at most one rank. It remains to prove $m_W(P)\le\nu(W)$.
+
+Let $m=m_W(P)$ and $G(y)$ be the first nonzero homogeneous part
+of $P(w+y)$ in $y$. Then
+\begin{equation}\label{pc:invariance}
+                   G(y+v)=G(y)\qquad (v\in W).
+\end{equation}
+Indeed compare the coefficient of $t^m$ in $P(w+t(y+v))$ obtained
+directly and by first moving the base point to $w+tv$. All lower
+terms vanish identically on $W$.
+
+Take $x$ independent of the preceding data. By the determinant
+lemma,
+\[
+   \frac{P(w+t(x+y))}{P(w+tx)}
+       =\det(I+\diag(y)B(t)),\qquad
+                 B(t)=tD L(w+tx)^{-1}C .
+\]
+The coefficients on the left are regular at zero. On the right
+they are precisely the principal minors of $B(t)$. Conjugate as in
+Lemma~\ref{pc:cycles} and set $t=0$. The resulting matrix $B$ satisfies
+\begin{equation}\label{pc:principal}
+              \frac{G(x+y)}{G(x)}=\det(I+\diag(y)B).
+\end{equation}
+Discard blocks off the diagonal as above. By
+\eqref{pc:invariance} and \eqref{pc:periods},
+$B\diag(v)B=0$ for every $v\in W$. Take a set
+$J$ of $m$ indices on which the principal minor is nonzero. Then
+\[
+                      B_{J,*}\diag(y) B_{*,J}
+\]
+vanishes on $W$. The coefficient of $\prod_{j\in J}y_j$ in its
+determinant is $\det(B_{J,J})^2\ne0$. This is the promised pencil.
+\end{proof}
+
+Equivalently $\nu(W)$ is the largest number of indices on which
+both lists $a_j,b_j$ are linearly independent, among relations
+\begin{equation}\label{pc:rel}
+                \sum_j w_j\,a_j\otimes b_j=0\qquad(w\in W).
+\end{equation}
+Indeed Cauchy--Binet tests exactly this independence after restricting
+the two factors to suitable coordinates. This last description is
+what makes the order of vanishing accessible.
+
+% pencilrelation23
+\section{A general space of rows}\label{pc:general}
+
+Let $W=(w_{sj})$ be a general $r$ by $n$ basis matrix for the
+row space. Thus its entries are independent indeterminates over
+$k$. All coefficients may depend on $W$, and we allow extension
+fields. In a relation \eqref{pc:rel} some of the vectors on one
+side must be concentrated in a small space. We need to compare
+its dimension with the number it contains.
+
+\begin{lemma}\label{pencil-relation}
+Suppose $4\sqrt n\le r\le n$. Let
+$C_j=a_j\otimes b_j$ be nonzero for $j$ in a nonempty subset
+$J\subseteq\{1,\ldots,n\}$. If
+\[
+                  \sum_{j\in J} w_{sj} C_j=0
+                               \qquad (1\le s\le r),
+\]
+there is a nonempty $I\subseteq J$ with
+\[
+   \min\bigl(\dim\langle a_i:i\in I\rangle,
+             \dim\langle b_i:i\in I\rangle\bigr)
+                      < 4|I|/r.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $h=\lceil r/4\rceil$ and $\lambda=r/4$.
+Project each list to dimension $h$ by a general linear map.
+Every sublist of rank $p$ now has rank $\min(p,h)$, since
+some minor of that order remains nonzero. As $\lambda h\ge n$,
+if the conclusion fails, every sublist of either projected
+list has rank at least its size divided by $\lambda$.
+Keep the same letters for the images and call the two
+target spaces $U,V$. Put
+\[
+   S=\langle C_j:j\in J\rangle,\quad d=\dim S,\qquad
+   T_j=S\cap(a_j\otimes V+U\otimes b_j),\quad t_j=\dim T_j .
+\]
+For any $\lambda$ satisfying this sublist condition we claim
+\begin{equation}\label{pc:weighted-tangents}
+                       \sum_{j\in J} (t_j+1)\le 2\lambda d .
+\end{equation}
+On any set $P$ independent on both sides, take the $C_j$ in
+$P$ to diagonal units by a change of bases. Each $T_j$ there
+is supported on the row and column through its unit. Project
+$S$ injectively onto $d$ coordinate positions. They must include
+the $|P|$ diagonal units, each counted in just one of the crosses.
+All other positions occur at most twice. Thus
+$\sum_{j\in P}(t_j+1)\le 2d$.
+
+To average, take nonnegative weights $x_j$ subject to
+$\sum_{j\in I}x_j\le\rk(I)$ for every subset $I$, using the two
+rank functions separately. Every vertex of this polytope is integral.
+Here is the usual matroid intersection argument. Restrict to the
+positive support. For either rank function the sets giving equality
+are closed under unions and intersections, by submodularity. The
+indicators of a maximal chain of these sets span all their indicators.
+Indeed a tight set cannot split a successive difference in the chain,
+as intersecting with the larger set and adjoining the smaller would
+refine the chain. Subtract successive equations in each chain and
+negate those of the second chain. Each column now has at most one
+$1$ and one $-1$. Every nonsingular square submatrix has determinant
+$\pm1$ by expansion in a column with just one entry, since otherwise
+its rows sum to zero. At a vertex the equations determine the positive
+coordinates, proving integrality. Thus $x_j=1/\lambda$ is a convex
+combination of indicators of common independent sets. This proves
+\eqref{pc:weighted-tangents}.
+
+Choose a basis of $S$ from the $C_j$. Each member takes at most
+$2h-1$ parameters, since we can normalize a nonzero coordinate
+of one factor. Over the field $K$ generated by their entries
+each remaining $C_j$ takes at most $t_j$ further parameters.
+To see the latter assertion, put
+$F=K(C_j)$. A $K$-derivation of $F$ into itself is determined by
+its value on $C_j$. This value lies in $S$ and in
+$a_j\otimes V+U\otimes b_j$, by differentiating a rank-one
+factorization over $F$. Such a factorization is obtained from any
+nonzero entry. The space of these derivations has dimension at
+least $\operatorname{trdeg}_K F$ in every characteristic. Indeed,
+on a transcendence basis the values are free, and adjoining one
+algebraic generator introduces one unknown and one linear equation,
+obtained by differentiating its minimal polynomial.
+
+The relations determine all $rd$ entries of $W$ in the basis
+columns from its other entries and the $C_j$. Algebraic
+independence and $t_j\ge1$ now give
+\[
+ rd\le (2h-2)d+\sum_{j\in J}t_j
+        \le (2h-2+2\lambda)d-|J|<rd,
+\]
+since $h\le r/4+3/4$. This is a contradiction.
+\end{proof}
+
+A greedy argument suffices for the weaker conclusion
+$\min(\rk a_I,\rk b_I)\le8|I|/r$ when $r>6\sqrt n$.
+Set $h=\lfloor r/4\rfloor$, $\lambda=r/8$, so $\lambda h>n$.
+If the assertion fails, after projection any $p$-space on
+either side contains fewer than $\lambda p$ vectors for $p>0$.
+Read the indices in decreasing order of $t_j$, retaining an
+index if both lists stay independent. In any nonempty initial
+segment with $p$ indices retained, every index belongs on at
+least one side to their span. The segment has length less than
+$2\lambda p$. Sum over the nonempty segments $t_j\ge u$ for
+positive integers $u$. The cross count on the retained set gives
+\begin{equation}\label{pencil-tangents}
+               \sum_j t_j<4\lambda d.
+\end{equation}
+Even counting $2h$ parameters per basis vector now gives
+$rd<(2h+4\lambda)d\le rd$. The averaging in
+\eqref{pc:weighted-tangents} saves the factor two lost by taking
+the union of the two spans.
+
+% pencilbounds23
+\begin{theorem}\label{pc:rowhit}
+Let $1\le r\le n$. For a general $r$-plane $W$ in $n$ coordinates,
+\begin{equation}\label{pc:simple}
+    \left\lfloor\frac n{r+1}\right\rfloor
+          \le\nu(W)<\left\lceil\frac{2n}r\right\rceil^2,
+         \qquad \nu(W)\le 4n/r \quad (r\ge4\sqrt n).
+\end{equation}
+All the upper bounds hold over every field extension of $k(W)$.
+\end{theorem}
+
+\begin{proof}
+Each group of $r+1$ positions supplies a nonzero linear form on
+these positions vanishing on $W$. Take disjoint groups and put
+the forms on the diagonal of a pencil.
+
+Here is an elementary upper bound valid at all ranks. Put
+$m=\lceil 2n/r\rceil$. Suppose the two lists in \eqref{pc:rel}
+are both independent on some $m^2$ indices. By linear maps on the
+two factors send their tensors to the $m^2$ matrix units, in any
+order. The remaining images take at most $2m(n-m^2)$ parameters.
+The relations determine the $rm^2$ entries of $W$ in the chosen
+columns from its other entries and these parameters. This contradicts
+$rm\ge2n$.
+
+For the sharper bound start with two lists independent on $l$
+common indices. Omit any zero tensors. Apply
+Lemma~\ref{pencil-relation}, and on the side giving the smaller
+span quotient by that span. This disposes of all indices in $I$.
+Of the $l$ indices one can retain at least $l-4|I|/r$ on which
+both images are still independent, by taking a basis of the
+projected list on the affected side. Repeat with the remaining
+nonzero tensors. Each index is disposed of at most once, so
+$l\le4n/r$.
+\end{proof}
+
+The qualifier \emph{general} can be read in the usual geometric
+sense for these bounds. Existence of a relation with specified
+independent sublists is a constructible condition on the basis
+matrix, since we may take both factors to have the size of the
+sublists. Equivalently one can use the indeterminate matrix as
+above throughout the construction.
+
+\subsection*{Why the range of ranks matters}
+
+We record what happens at the other end. For each fixed $r\ge2$,
+\begin{equation}\label{pc:fixed}
+                        n-2\nu(W)=\Theta_r(n^{1-1/(r-1)}).
+\end{equation}
+For $r=1,2$ the exact values are $\lfloor n/2\rfloor$ and $\lfloor(n-1)/2\rfloor$, respectively.
+These assertions hold in every characteristic. In particular there
+is no absolute $C$ with $\nu(W)\le Cn/r$ for all $r,n$.
+
+Scale the coordinates to make the first basis vector of $W$ the
+all-ones vector. Identify $W$ with a space of diagonal operators
+spanned by $I$ and $g=r-1$ general diagonal matrices. By
+\eqref{pc:rel}, $\nu(W)$ is the largest $l$ for which there exist
+an $l$-dimensional space $V$ and an invertible diagonal $D$ with
+\begin{equation}\label{pc:align}
+                              WV\cap DV=0 .
+\end{equation}
+In fact, write the pencil as $C\diag(y)B$ of order $l$. Then
+$V=\operatorname{im}B$ works with a general $D$, since $C$ kills
+$WV$ and is invertible on $DV$. Conversely, for a basis matrix $B$
+of $V$ choose $C$ killing $WV$ and invertible on $DV$. This proves
+the equivalence. For $r=1$ it gives the upper bound $2l\le n$.
+
+For $r=2$ we need $\dim WV\ge l+1$ when $l>0$.
+Otherwise $V$ is invariant under a diagonal with distinct
+eigenvalues, hence under all diagonals, contradicting
+\eqref{pc:align}. The monomial construction below attains
+this bound for every $n\ge3$.
+
+For $g>0$ and $V\ne0$ choose nonzero $X\subseteq V$ minimizing
+$\alpha=\dim WX/\dim X$. Then $\dim W^b X\le\alpha^b\dim X$
+by the linear Pl\"unnecke inequality \cite[Theorem~4.2]{ia:lecou}.
+See Lemma~\ref{ia:growth} for the short proof.
+For $b=\lceil g n^{1/g}\rceil$ we have $\binom{b+g}g\ge n$,
+so $W^b$ spans all diagonal matrices. Indeed any fixed $n$
+different monomials of degree at most $b$ have an invertible
+evaluation matrix on $n$ general points of the $g$-space, by the
+determinant expansion. As $X\oplus DX\subseteq W^bX$ we obtain
+\[
+                      2\le\alpha^b\le ((n-l)/l)^b.
+\]
+This gives the lower bound on $n-2\nu(W)$.
+
+For the other direction use the monomial construction of
+interference alignment \cite[\S IV]{ia:choi}. With
+$m(a)=\binom{a+g}g$, take the largest $a$ such that
+$m(a)+m(a+1)\le n$, for $n$ sufficiently large. Let $V$ consist
+of the evaluations through degree $a$. Then $WV$ consists of the
+evaluations through degree $a+1$. Including the extra coordinate
+from a general diagonal $D$ gives \eqref{pc:align} by the same
+determinant expansion. Now $l=m(a)$ and $n-2l<
+2(m(a+2)-m(a))=O_g(n^{1-1/g})$, proving \eqref{pc:fixed}.
+
+% pencil-sharp
+\subsection{The constant for a general row}\label{pc:sharp-row}
+
+For a positive integer $l$ put
+\[
+                         f(l)=\frac{l^2}{2l-1}.
+\]
+When $r$ is large compared with $l$, the number of positions we
+need in order to free $l$ of them is about $rf(l)$. In particular
+we can improve on disjoint groups of $r+1$ positions.
+
+\begin{theorem}\label{pc:rowconstant}
+For a general $r$ by $n$ basis matrix $W$, in every characteristic,
+\begin{align*}
+ \nu(W)\ge l\quad&\Longrightarrow\quad
+                    n\ge l+(r-2l+2)f(l),\\
+ n\ge l^2+l\left\lceil\frac{rl}{2l-1}\right\rceil
+         \quad&\Longrightarrow\quad \nu(W)\ge l .
+\end{align*}
+In consequence, if $\sqrt n=o(r)$ and $r=o(n)$, then
+\[
+                          \nu(W)=(2+o(1))n/r.
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the necessary bound by induction on $l$. For $l=1$ it is
+the independence of every $r$ columns. Take a relation as in
+\eqref{pc:rel} with $l$ common independent indices. Discard zero
+tensors, decreasing $n$ if necessary. Map both lists into dimension
+$l$, sending the chosen vectors to the standard bases and keeping
+all the others nonzero. This is possible with general extensions
+of the prescribed maps. Write $b=r-2l+2$ and suppose
+$n<l+b f(l)$, so $b>0$.
+
+If a nonempty set $I$ has rank $p<l$ on either side, quotient by its
+span there. As in the proof of Theorem~\ref{pc:rowhit}, at least
+$l-p$ common independent indices survive. Induction gives
+\[
+  |I|<p+b\bigl(f(l)-f(l-p)\bigr)\le (1+b/2)p,
+\]
+since $f(u)-u/2$ decreases for $u\ge1$. We can therefore use
+\eqref{pc:weighted-tangents} with
+$\lambda=\max\{1+b/2,n/l\}$.
+
+The $l$ chosen diagonal units extend to a basis of $S$ among the
+tensors. Each of the $d-l$ added elements takes at most $2l-1$
+parameters, since one nonzero factor coordinate can be made one.
+Each other element takes at most $t_j$ further parameters by the
+derivation argument above. As $t_j\ge1$, counting all the parameters
+gives
+\[
+ rd\le (2l-2)(d-l)+\sum_j t_j-l
+       \le (2l-2+2\lambda)d-n-l(2l-1).
+\]
+If $\lambda=1+b/2$ this would give
+$n\le 2d-l(2l-1)\le l$, impossible since a nonzero relation requires
+more than $l$ positions. Otherwise $d\le l^2$ gives
+$b\le 2n/l-(n+l(2l-1))/l^2$, the desired contradiction.
+
+For sufficiency let $t=\lceil rl/(2l-1)\rceil$.
+Choose nonnegative integers $m_{ab}$ in an $l$ by $l$ array with
+row and column sums $t$ and maximum $\lceil t/l\rceil$. For instance
+distribute a row as evenly as possible and take its cyclic shifts.
+At cell $(a,b)$ take $1+m_{ab}$ copies of $e_a\otimes e_b$.
+In $W$ take $m_{ab}$ general columns there and one more column
+equal to the negative of their sum. This gives the required relations
+for a special $W$. Unused indices may have zero tensors.
+
+Vary the two factors in each tensor. In the differential of the
+relations, a copy at $(a,b)$ can contribute its column of $W$
+independently to each output position in row $a$ or column $b$.
+For any output position $(i,j)$ we have at least
+\[
+                  2t-m_{ij}\ge 2t-\lceil t/l\rceil\ge r
+\]
+general columns available. The differential in the factors alone
+is therefore onto. To see the conclusion in any characteristic,
+perturb all entries of $W$ by independent indeterminates. Correct
+the factors successively in each positive total degree of these
+indeterminates. At every degree we solve with the same surjective
+linear map. The resulting formal series give a solution over an
+extension of the rational function field in the perturbed entries.
+One copy from each diagonal cell is still independent on both sides,
+by its constant terms. This proves sufficiency.
+
+Finally $l=\nu(W)=O(n/r)$ by Theorem~\ref{pc:rowhit} when
+$\sqrt n=o(r)$. The necessary bound now gives
+$l\le(2+o(1))n/r$. In the sufficient bound the right hand side is
+$rf(l)+O(l^2)$. Taking $l=\lfloor(2-\epsilon)n/r\rfloor$ for
+each fixed $0<\epsilon<2$ proves the reverse estimate when also
+$r=o(n)$.
+\end{proof}
+
+% pencil-exact-final
+\subsection{The exact threshold for a general row}\label{pc:row-threshold}
+
+For the planes in nine coordinates the dividing line is $3n=4r+7$.
+
+\begin{theorem}\label{pc:rowexact}
+Let $W$ be a general $r$ by $n$ basis matrix. In every
+characteristic, for $r\ge4\sqrt n$ and every positive integer $l$,
+\[
+                  \nu(W)\ge l
+             \quad\Longleftrightarrow\quad
+                  (2l-1)n\ge (r+2)l^2-1 .
+\]
+For a prescribed $l$ the equivalence holds whenever $r\ge8l-4$,
+and sufficiency holds for $r\ge4l-3$ or any odd $r\ge2l+1$.
+For $l=2$ both hold for all $r$.
+\end{theorem}
+
+Write $E$ for the space of $l$ by $l$ matrices,
+$d=l^2$, $D=2l-1$ and $\theta_l=((r+2)d-1)/D$.
+We work over extensions throughout. The case $l=1$ is clear.
+
+\begin{proof}[Proof of necessity]
+Take a relation with $l$ common independent indices, both lists
+in dimension $l$ and no zero tensors, discarding unused columns
+as before. Write $C_i=a_i\otimes b_i$, $S=\langle C_i\rangle$,
+$q=\dim S$ and $e=d-q$. We have $n\ge r+q$, by the relations.
+
+Take $r\ge8l-4$. By induction on $l$,
+\[
+             n\ge\theta_{l-1}\ge4l^2-3l,
+\]
+since at $r=8l-4$ the excess in the second inequality is
+$3(l-1)/(2l-3)$. For $l=2$ we also treat $r\ge3$, needing
+only $n\ge r+2\ge5$ in that case. The two smaller ranks
+follow from \eqref{pc:align} and the values above.
+
+Suppose $n<\theta_l$. By induction, a set of rank $p<l$
+on either side has at most $np/l$ members. Indeed quotient by
+its span as before. At least $\theta_{l-p}$ positions must remain,
+and $\theta_u/u$ decreases with $u$ since
+\[
+             \theta_u=(r+2)(u/2+1/4)+\frac{r-2}{4(2u-1)}.
+\]
+Thus the averaging in \eqref{pc:weighted-tangents} uses common
+\emph{bases}, since their expected size is $l$.
+Choose a common basis $P$ maximizing $\sum_{i\in P}t_i$.
+Put $\Delta=2q-l-\sum_{i\in P}t_i\ge0$. Then
+\begin{equation}\label{pc:off-basis}
+              \sum_{i\notin P}t_i\le(n/l-1)(2q-l-\Delta).
+\end{equation}
+
+Send the $C_i$ on $P$ to the diagonal units. We claim that
+specifying $S$ now takes at most
+\begin{equation}\label{pc:span-cost}
+                          e+(4l-4)\Delta
+\end{equation}
+parameters. For this, project $S$ bijectively on $q$ pivot
+positions. These include the diagonal, so each of the $e$
+remaining entries is a linear functional on the off-diagonal
+pivots alone.
+
+View the off-diagonal pivots as directed edges on $l$ vertices.
+Write $U_i$ for the coordinate space on edges incident with $i$
+in either direction. Each of the $l$ spaces $T_i$ on $P$, indexed
+by its diagonal position, projects on the off-diagonal pivots to
+a subspace $V_i\subseteq U_i$ of dimension $t_i-1$. Put
+$\delta_i=\dim U_i-\dim V_i$. Each edge is counted twice, so
+$\sum_i\delta_i=\Delta$. For $l=2$ both crosses see every
+off-diagonal position, hence $\Delta=0$. In general write $p_i=\dim U_i$.
+Give a reduced echelon basis for the annihilator of $V_i$
+in $U_i^*$. Each of its $\delta_i$ rows costs at most
+$p_i-\delta_i$ parameters.
+
+For a set of vertices $I$ let $R_I=\sum_{i\in I}V_i$ and
+$c_I$ be its codimension in $\sum_{i\in I}U_i$. Write $R,c$
+for the full set. A functional annihilating $R_I$ on this latter
+coordinate space amounts to functionals on $U_i$, $i\in I$,
+annihilating $V_i$ and agreeing on every edge internal to $I$.
+Thus $c_I$ is $\sum_{i\in I}\delta_i$ less the rank of these
+agreement equations. For the full set select a basis of
+$\Delta-c$ equations. Those on edges internal to $I$ stay
+independent, so
+\[
+ c_I-c\le
+   \#\{\text{selected edges with at least one end outside }I\}.
+\]
+
+For a nonpivot entry $(a,b)$ take $I$ to omit just $a,b$.
+Its functional vanishes on $R_I$, since the crosses at the other
+vertices miss that entry. Its restriction to $R$ therefore takes
+at most $\dim R-\dim R_I\le1+c_I-c$ parameters. Indeed only the
+reverse edge $(b,a)$ can be missing from the union of the crosses
+in $I$. This accounts for $e$ parameters and one
+further parameter each time a selected edge meets an omitted pair.
+
+Count these with the echelon rows. Match the $\Delta-c$
+selected equations to distinct unknowns occurring in them
+by taking a nonzero term of a maximal minor. Each unknown
+is the coefficient of one echelon row at one endpoint of
+the selected edge. An edge $ij$ matched at $i$ meets at most
+$4(l-1)-p_i-p_j$ omitted pairs, by counting the nonpivots
+incident to each end. Including the row itself thus costs at
+most $4(l-1)$. For each of the $c$ unmatched rows allow also
+one further rank-one tensor at cost $2l-1$. These tensors can
+be taken from the spanning list to complete $S$, since
+$R$ has codimension $c$ among the off-diagonal pivots. The combined cost per
+unmatched row is at most $(2l-3)+(2l-1)=4(l-1)$.
+This proves \eqref{pc:span-cost}.
+
+Finally, diagonal conjugation saves $l-1$ parameters. Indeed
+the undirected graph of all off-diagonal positions occurring in
+$S$ must be connected. Otherwise each nonzero rank-one tensor
+lies in one diagonal block, and induction in the blocks gives
+at least $\sum_j\theta_{l_j}\ge\theta_l$ positions, where $l_j$
+are the block sizes. Conjugate by a general diagonal with first
+entry one, independent over the field of $W$ and the tensors.
+Its entries can be recovered from the old and new tensors along
+a spanning tree. Hence even over the field of $W$ the new tensors
+take at least $l-1$ parameters. Their diagonal units and tangent
+dimensions are unchanged. Counting $W$ and the tensors by
+\eqref{pc:span-cost}, \eqref{pc:off-basis} and the derivation
+argument in Lemma~\ref{pencil-relation} now gives
+\[
+ rq+l-1\le e+(4l-4)\Delta+(n/l-1)(2q-l-\Delta)
+          \le e+(n/l-1)(2q-l).
+\]
+Subtracting the left side from the right and using
+$nD<(r+2)d-1$ gives strictly less than $e(1+1/d-n/d)\le0$.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency]
+As in Theorem~\ref{pc:rowconstant} it suffices to arrange
+$\sum_i w_i\otimes C_i=0$ with $l$ common independent indices
+and surjective differential in the factors. Here $w_i$ are the
+columns of $W$. The image of the differential is the sum of
+$w_i\otimes T_i$, where now $T_i=a_i\otimes k^l+k^l\otimes b_i$.
+
+First take $n_0=(l+1)^2$ tensors from all pairs of the $l$
+standard vectors and the all-ones vector on either side. Use
+as the first $r_0=2l+1$ rows of $W$ a basis of their relations,
+extended by zeros. The kernel of the differential on these rows,
+viewed on $\bigoplus_{i\le n_0}T_i$, consists of tuples
+$(H C_i)_i$ for a single linear $H:E\to E$, since they must respect
+all relations. Testing the matrix units shows their images are
+supported on the corresponding rows and columns. Testing an entire
+row of ones shows that the coefficients moving it to other rows
+do not depend on the column. The same holds with rows and columns
+interchanged. After subtracting left and right multiplication only
+entrywise scaling remains. Testing the all-ones matrix shows that
+these scalars are sums of a row and a column scalar. This leaves
+at most $2l(l-1)+2l-1=2d-1$ parameters. Since
+$n_0D=r_0d+2d-1$, the differential on these rows is onto.
+
+When $l=2$ and $r=3,4$, delete $5-r$ cells
+outside the four matrix units. The nine
+conditions on $H$ were independent, each of codimension one
+and together of codimension nine. Thus the remaining $r+4$
+tensors still give a surjective differential on their $r$
+relations, since $3(r+4)-(16-(r+4))=4r$. This is the
+required number of positions $\lceil\theta_2\rceil$.
+
+There remain $h=r-r_0$ rows and at least $m=\lceil hd/D\rceil$
+positions, where $h$ is even or $h\ge2l-4$. If $h=0$ we are
+done. On these positions
+it suffices to find $w_i\in k^h$ and $a_i,b_i\in k^l$ with
+\begin{equation}\label{pc:fiber-goal}
+                   \sum_{i=1}^m w_i\otimes T_i=k^h\otimes E .
+\end{equation}
+Indeed the new rows can then be completed on the first $n_0$
+positions to make the relations hold since the first tensors
+span $E$. Any unused positions can have zero tensors.
+
+Take a monic degree $l$ polynomial $\psi(z)$ with nonzero
+derivative and general scalars $z_i$. Put
+\[
+ b_i=(1,z_i,\ldots,z_i^{l-1}),\qquad
+ w_i=(1,\psi(z_i),\ldots,\psi(z_i)^{h-1}).
+\]
+Identify $k^h\otimes k^l$ with the dual of polynomials of degree
+less than $hl$, using the basis $\psi(z)^j z^a$ for $j<h$, $a<l$.
+Then $w_i\otimes b_i$ is evaluation at $z_i$. Quotient by the span
+of all these evaluations. The quotient is dual to polynomials of
+degree less than $p=hl-m$, by removing the common factor
+$\prod_i(z-z_i)$ from the polynomials vanishing there.
+The image $K_i$ of $w_i\otimes k^l$ in the quotient is spanned by
+evaluations on the $l-1$ other points of the fibre of $\psi(z_i)$.
+Indeed the full fibre gives a Vandermonde basis before projection,
+and the removed factor is nonzero on the other points.
+All these fibres are disjoint and simple. Thus \eqref{pc:fiber-goal}
+asks us to make the following map onto, with $H$ the quotient,
+\[
+       \bigoplus_i K_i\longrightarrow k^l\otimes H,\qquad
+                   (y_i)\longmapsto \sum_i a_i\otimes y_i .
+\]
+
+Write $m=lt+s$, $0\le s<l$.
+Initially group the $a_i$ at the $l$ standard vectors, using $t+1$
+copies at $s$ vectors and $t$ at each of the others. Put
+$u=p-t(l-1)$. If $u\le0$ we are done by interpolation.
+Otherwise $lu\le s(l-1)$ since $mD\ge hd$. Thus $u<s$ and
+$v=l-1-u\ge l-s$. Each small group has cokernel of dimension $u$
+and each large group has kernel of dimension $v$.
+
+We will vary the $a_i$ linearly in one parameter. It suffices that
+the first variation induces a surjection from kernel to cokernel.
+Indeed after putting the original map in pivot form the first
+coefficient of its Schur complement is precisely that induced map.
+We seek pairings $f(c)g(c)$ from large to small groups, where
+$f,g$ parameterize the
+kernel and dual cokernel by polynomials of degrees less than $v,u$.
+
+For a group $A$ put
+\[
+ F_A(z)=\prod_{i\in A}(z-z_i),\qquad
+ P_A(z)=\prod_{i\in A}\frac{\psi(z)-\psi(z_i)}{z-z_i}.
+\]
+The roots of $P_A$ are the evaluation points in that group.
+For a large group $A$ the relations among its $p+v$ evaluations
+have coefficients $f(z)/P_A'(z)$ at the roots, by Lagrange
+interpolation. For a small group $B$ the polynomials annihilating
+its evaluations are $P_B(z)g(z)$. Hence varying the component
+toward $B$ of $a_i$ for $i\in A$ gives the functional on $L=fg$
+\[
+       \sum_{\substack{\psi(z)=\psi(z_i)\\z\ne z_i}}
+                    L(z)\frac{P_B(z)}{P_A'(z)}.
+\]
+Up to a nonzero factor depending only on $i$, this is
+\[
+       -\sum_{j\in B}\frac{F_A(z_j)L(z_j)}
+                 {F_B'(z_j)(\psi(z_j)-\psi(z_i))}.
+\]
+Indeed add the simple pole coefficients in the partial fraction
+expansion of
+\[
+           \frac{F_A(z)L(z)}{F_B(z)(\psi(z)-\psi(z_i))}.
+\]
+They sum to zero since $\deg L\le u+v-2=l-3$, and $z_i$ is
+not a pole. The coefficients at the other points of its fibre
+give the preceding functional after a common rescaling.
+The Cauchy matrix on the values $\psi(z_i)$ and $\psi(z_j)$
+has full column rank. Thus from $A$ to $B$ we can obtain
+$f(c)g(c)$ at any $c=z_j$, $j\in B$.
+
+We need just $u$ distinct points per small group. For even $h$
+we have $t\ge h/2$, so $u=(h-2t)l+t-s\le t$ and the points in
+$B$ suffice. Otherwise $t\ge l-2$ since $h\ge2l-4$, so by
+interpolation on $L$ we can take arbitrary points.
+Use disjoint sets of points for the small groups. For each,
+assign its $u$ points to distinct incoming large groups, setting
+the unused variations to zero. From any large group at most
+$l-s\le v$ values of $f$ are requested, all at distinct points.
+They can be prescribed independently. At each small group the
+$u$ evaluations form a basis of the dual, proving surjectivity.
+\end{proof}
+
+Finally let $r\ge4\sqrt n$ and put $j=\lfloor(r+4)/8\rfloor$.
+Then $r\ge8j-4$, while $\theta_j>(r+2)r/16>n$ by the
+formula above. Necessity gives $\nu(W)<j$. For $l<j$ both
+directions apply, and for $l\ge j$ both sides are false since
+$\theta_l$ increases with $l$.
+
+% pencilpeel23
+\section{Where to put the repetitions}\label{pc:peel}
+
+With no repetitions, impose the same general $r$-plane
+one row at a time. This gives rank at most $r$, apart from
+the positions freed by Theorem~\ref{pc:rowhit}. With $d\le r$
+repetitions in a row we can prescribe their values using $d$
+parameters. If this leaves too little freedom, switch to columns.
+
+Make a bipartite graph on the $N$ rows and $N$ columns, with one
+edge for each counted position. Delete a vertex of minimum degree
+until no vertices remain. Assign the vertices in the reverse order.
+When a vertex is to be assigned, let $e$ be the number of edges in
+the graph just before its deletion and $d$ its degree there. Thus $d$
+counts its edges to earlier vertices in the assignment. Let $n$
+be the number of earlier vertices on the opposite side to which it
+has no edge. Then
+\begin{equation}\label{pc:graph}
+       d\le\sqrt e,\qquad n\le N,\qquad d(n+d)\le e.
+\end{equation}
+Indeed each of the $n+d$ opposite vertices had degree at least $d$,
+and when $d>0$ both sides had at least $d$ vertices.
+
+Attach an independent row of $r$ indeterminates to each vertex.
+The entry at an assigned pair will be the scalar product of the
+two rows, except at positions we explicitly free. At a free position
+use a new independent variable, equivalently add a new variable to the
+scalar product. Throughout the assignment, entries with an unassigned
+end remain independent indeterminates. We shall keep the polynomial
+nonzero as a polynomial in all these parameters.
+
+\subsection*{How much to pay at a vertex}
+
+Free any $t$ of its $d$ counted positions, where
+\[
+                t=\left\lceil d(1-r/\sqrt e)_+\right\rceil
+                     \quad(e>0),\qquad t=0\quad(e=0).
+\]
+On the other $d-t\le r$ counted positions the scalar products are
+independent coordinates in the new row, over the field of the other
+parameters. Retain these as coordinates. After prescribing them there
+remain $p=r-d+t$ free coordinates in the row. The $n$ uncounted
+positions then run through a translate of the row space of a general
+$p$ by $n$ matrix.
+
+Indeed the change of basis uses only the $d-t$ prescribed
+opposite vectors. The last $p$ coordinates of the other $n$
+vectors remain algebraically independent over $k$, even though
+assigned entries may involve them. The pencil coefficients
+may depend on these indeterminates.
+
+If $n>0$ we have $p>0$ and
+\begin{equation}\label{pc:ratio}
+                         \frac np\le\frac{3N}{r}.
+\end{equation}
+Indeed for $e=0$ or $d\le\sqrt e/2$ we have $p\ge r/2$.
+Otherwise
+\[
+          n\le\frac{e-d^2}d\le3(\sqrt e-d),\qquad
+          p\ge \frac r{\sqrt e}(\sqrt e-d).
+\]
+Here $n>0$ forces $\sqrt e>d$. This proves \eqref{pc:ratio}.
+
+When $n\le p$ no additional position need be freed. Otherwise apply
+Theorem~\ref{pc:rowhit} to the translated row space with parameters
+$n,p$. The polynomial in these $n$ entries was nonzero before
+restriction, since the prescribed scalar products were independent.
+By \eqref{pc:ratio} freeing $O((N/r)^2)$ additional entries suffices.
+Translations only change the constant matrix of the pencil.
+If $r\ge4\sqrt N$, we can do better. Whenever $p<4\sqrt n$, free
+further counted positions until $p\ge4\sqrt n$. This is possible
+since $p$ can be increased to $r$. It costs at most
+$4\sqrt n+1\le16n/p+1=O(N/r)$ positions, with $p$ on the right
+denoting the old value. By the sharper part of
+Theorem~\ref{pc:rowhit} the cost on the uncounted positions is
+now $O(N/r)$ as well.
+
+The same argument works for the more general hypothesis in the
+theorem, since all but uncounted positions of a single row or column
+have been fixed over a field extension.
+
+\subsection*{Summing the row and column charges}
+
+Put $G(e)=(\sqrt e-r)_+^2$. At each deletion
+\[
+                       t\le G(e)-G(e-d)+2.
+\]
+For $e\le r^2$ there is nothing to prove. For $e>r^2$ put
+$u=\sqrt e$ and $v=\sqrt{e-d}$. If $v\ge r$, then
+\[
+    d(1-r/u)-G(e)+G(e-d)=\frac r u (u-v)^2\le 1
+\]
+since $d\le u$. If $v<r$, then $u-r\le u-v\le1$ and
+$d(1-r/u)\le1$. Summing over at most $2N$ vertices proves the
+upper bound in \eqref{pc:main}. The resulting nonzero polynomial
+can be made nonzero over the algebraic closure, and over the
+original field whenever it is infinite. Before the indicated changes
+the whole matrix factors through $r$ coordinates.
+
+\section{Sharpness and the role of the representation}\label{pc:sharp}
+
+For the first lower bound take the ordinary determinant. An invertible
+matrix needs at least $N-r$ changes and the identity needs just that
+many. For the second put $m=\lfloor\sqrt h\rfloor$ and suppose $m>r$.
+Use only an $m$ by $m$ square. The matrices of rank at most $r$ there
+have dimension $m^2-(m-r)^2$, as one sees by specifying a nonsingular
+pivot, its rows and its columns on each rank stratum. Allowing fewer
+than $(m-r)^2$ changes gives a finite union of images of smaller
+dimension than $m^2$. A nonzero polynomial vanishes on their union.
+We can take its coefficients in $k$, since vanishing after substitution
+of a rank factorization and each allowed change gives linear equations
+over $k$ on its coefficients.
+
+Every polynomial can be written as a determinant with constants and
+repeated variables. For instance, make a directed path for each
+monomial, with its coefficient on a separate edge. Share the start
+and end vertices and no others. With the vertices in forward order
+and $B$ the weighted adjacency matrix, the corresponding entry of
+$(I-B)^{-1}$ is the polynomial. Since $\det(I-B)=1$, a cofactor
+suffices, with signs absorbed by constants or by the block construction
+at \eqref{pc:pencil}. This proves the second lower bound. No estimate
+on the size of this determinant is intended.
+
+\subsection*{Multilinear equations}
+
+Let $v=N^2$ and $r=\lfloor N/100\rfloor$. There exists a nonzero
+multilinear polynomial with $b_r(P)>\lfloor v/100\rfloor$ for all
+large $N$. Put $s=\lfloor v/100\rfloor$. Substitute $UV+E$ into all
+$2^v$ squarefree monomials, with inner dimension $r$ and $E$ supported
+on a prescribed set of $s$ positions. The outputs have degree at most
+$2v$ in $w=2Nr+s\le 3v/100$ variables. Over all choices of support
+the total number of coefficients is at most
+\[
+       \binom vs\binom{2v+w}w
+     \le (100\mathrm e)^{v/100}
+             (203\mathrm e/3)^{3v/100}<2^v.
+\]
+A nontrivial linear dependence gives the asserted polynomial, in
+every characteristic.
+
+On the other hand, any determinant giving this polynomial must
+repeat at least $(r+\sqrt{s-O(N)})^2$ different variables by
+\eqref{pc:main}. The distinction persists for limits of determinants
+with no repetitions over $\mathbb C$, by the closure theorem of
+Chatterjee, Ghosh, Gurjar and Raj \cite[Theorem~1.1]{pc:cgg}.
+Multilinearity alone therefore cannot explain the bound
+in \eqref{pc:main}.
+
+% pencilpaths23
+\section{Forcing a nonzero determinant by changing entries}\label{pc:paths}
+
+If a square matrix has rank one less than full, how many entries
+might we have to change to make it invertible? The example of
+$\left(\begin{smallmatrix}1&x_1\\ x_2&0\end{smallmatrix}\right)$ can be extended to require arbitrarily
+many changes by putting the variables round a longer cycle and ones
+at all but one diagonal position. It is still easy to find the changes.
+
+First take any matrix $M$ of rank $R$ and consider
+\[
+                    M+\sum_j u_j c_jd_j.
+\]
+Use constant changes of bases to make $M=I_R\oplus0$ in rectangular
+notation. Write $c_j=(p_j,a_j)^\top$ in blocks and
+$d_j=(q_j,b_j)$, with $p_j$ a column and $q_j$ a row on the pivot
+of order $R$. Make a directed graph with one vertex for each index
+$j$. Start at any $i$ with $a_i\ne0$, end at any $j$ with $b_j\ne0$,
+and draw $i\to j$ if $q_i p_j\ne0$. Count the vertices of a path,
+including its ends.
+
+\begin{lemma}\label{pc:path}
+The least number of variables needed to increase the rank is the
+length $\ell$ of a shortest such path, with infinity allowed.
+For finite $\ell$ every minor of order $R+1$ has order of vanishing
+at least $\ell$ at $u=0$. Some such minor has a nonzero part of
+degree $\ell$, using exactly one variable from each of $\ell$
+disjoint sets in every monomial of this part.
+\end{lemma}
+
+\begin{proof}
+In formal power series the Schur complement at the pivot is the
+sum over directed walks from a start to an end, with summands
+\begin{equation}\label{pc:walks}
+  (-1)^{t-1}u_{i_1}\cdots u_{i_t}\,
+          a_{i_1}(q_{i_1}p_{i_2})\cdots(q_{i_{t-1}}p_{i_t})b_{i_t}.
+\end{equation}
+This follows by expanding the inverse of $I_R+\sum u_jp_jq_j$.
+Every minor of order $R+1$ belongs to the ideal generated by the
+entries of this complement, by block elimination and Cauchy--Binet.
+If there is no path, the minors therefore vanish identically.
+
+On a shortest walk the distance of $i_j$ from the starts, counting
+vertices, is $j$. Otherwise we could shorten the walk. Thus the
+distance sets are disjoint and the monomial recovers the order of
+the indices. The displayed term cannot cancel. A nonzero entry in
+its coefficient gives a bordered minor with that leading term,
+since the determinant of the pivot has constant term one. Returning
+to the original bases preserves the span of all the minors.
+
+Keep just the variables on one shortest path. The indicated bordered
+minor in the changed bases has degree at most one in each, since each
+coefficient matrix has rank at most one. It is thus a nonzero multiple
+of the product along the path. Any nonzero values on the path suffice.
+With fewer variables there is no path.
+\end{proof}
+
+This is the rank augmentation used in identity testing for these
+determinants, a problem with a long history
+\cite[pp.~1--3]{pc:cgg}. It gives the construction mentioned in the
+introduction. At a current binary point take $M$ to be the value of
+the pencil. Add $1$ or $-1$ on each variable of a shortest path so
+as to flip its bit. Either the rank goes up or the initial graph
+had no path and the rank was already maximal. Gaussian elimination
+and shortest paths suffice. For rational input the matrices at
+successive steps are evaluations of the original pencil at bits,
+so ordinary rational linear algebra takes polynomial bit cost.
+
+% pencil-global
+\section{Using both families of tangent directions}\label{pc:global}
+
+For a single determinant over a field of characteristic zero
+we can improve the error term when $r$ is small compared with
+$\sqrt N$. Here we do need the joint representation in
+\eqref{pc:pencil}. Let $\mu$ be an upper bound on the absolute
+inner products of distinct members of some list of $N$ unit
+vectors in $\mathbb C^r$.
+
+\begin{theorem}\label{pc:coherence}
+In characteristic zero
+\begin{equation}\label{pc:two-sides}
+                   \hits_r(0)\le
+                       N^2\left(\frac{\mu}{1+\mu}\right)^2.
+\end{equation}
+Consequently, for $1\le r<N$ and $0\le h\le N^2$,
+\begin{equation}\label{pc:global-error}
+ \hits_r(h)\le (\sqrt h-r)_+^2+
+   O\left(\frac{N^2}{r}
+       \min\left\{r,\log(2N),
+                   \frac{\log^2(2N)}{\log^2(2r)}\right\}\right).
+\end{equation}
+In particular the error is $O_\epsilon(N^2/r)$ whenever
+$r\ge N^\epsilon$, for every fixed $\epsilon>0$.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be a nonzero determinant with no repetitions. Take two
+general $r$ by $N$ matrices $U,V$ with columns $u_i,v_j$, and put
+$X=U^\top V$. Write $m$ for the first degree in $Y$ occurring
+in $P(X+Y)$. By multilinearity, $m=b_r(P)$.
+The first form is invariant under translation by
+$A^\top V+U^\top B$ for arbitrary $A,B$.
+Indeed compare the coefficient of $t^m$ in
+\[
+                  P((U+tA)^\top(V+tB)+tY)
+\]
+by expanding at the moving point and at $X$.
+All lower forms vanish identically at every rank factorization.
+
+Apply the proof of Theorem~\ref{pc:oneexact} to this first form.
+The principal minor argument only used translation invariance
+after taking the first form. Thus we have $m$-vectors $a_{ij},b_{ij}$
+with $m$ common independent positions and, for $C_{ij}=a_{ij}\otimes
+b_{ij}$,
+\begin{equation}\label{pc:two-relations}
+       \sum_j v_j\otimes C_{ij}=0\quad(\text{each }i),\qquad
+       \sum_i u_i\otimes C_{ij}=0\quad(\text{each }j).
+\end{equation}
+Assume $m>0$. We may work over $\mathbb C$ and take both lists
+of columns arbitrarily close to the given unit vectors.
+In fact the field generated over $\mathbb Q$ by these finite data
+embeds in $\mathbb C$ by first choosing algebraically independent
+entries of $U,V$ in the prescribed neighbourhoods and extending
+a transcendence basis. Normalize the columns, absorbing their
+lengths into the $C_{ij}$. We use $\mu$ for the resulting bound
+on inner products, taking the limit at the end.
+
+Index positions by $e=(i,j)$ and write $A,B$ for the two matrices
+of columns $a_e,b_e$. We can multiply their respective columns by
+reciprocal positive scalars so that the orthogonal projections
+$P_1,P_2$ onto their respective adjoint images have arbitrarily
+close diagonals. Indeed minimize
+\[
+        \log\det(A D^2 A^*)+\log\det(B D^{-2} B^*)
+               \qquad (D=\diag(\exp x_e)).
+\]
+The infimum is finite by the common independent positions and
+Cauchy--Binet. The derivative in $x_e$ is twice the difference
+of the diagonal entries of the projections after scaling.
+The second derivative is bounded by two, since each logarithm
+on a coordinate line is of the form $\log(c+d\exp(\pm2x_e))$
+with $c,d\ge0$. Thus the differences tend to zero on a minimizing
+sequence. Write $p_e$ for the common diagonal in a subsequential
+limit, so that $\sum p_e=m$.
+
+Write $R$ for the entrywise product of the two limiting projections.
+For each scaling this product is the Gram matrix of the $C_e$
+after invertible maps on both factors, obtained by making the rows
+of $AD$ and $BD^{-1}$ orthonormal. The reciprocal scalings cancel.
+Hence all Gram identities from \eqref{pc:two-relations} persist
+in the limit. Put $L=\sum_e p_e^2$. By Cauchy--Schwarz,
+\[
+         L\ge m^2/N^2,\qquad
+         \sum_{e\ne f}|R_{ef}|\le m-L,
+\]
+since each projection has squared Frobenius norm $m$.
+
+Consider the sum
+\[
+      \sum_{i,j,k,l}\langle u_i,u_k\rangle
+          \langle v_j,v_l\rangle R_{ij,kl}.
+\]
+It vanishes by \eqref{pc:two-relations}, as do the subsums
+with $i=k$ and with $j=l$ separately. The diagonal contributes $L$.
+Thus the terms with just the row equal contribute $-L$, those with
+just the column equal contribute $-L$, and those with both indices
+different contribute $L$. Their weights have absolute values at most
+$\mu,\mu,\mu^2$, respectively. Counting these three disjoint sets
+gives
+\[
+                      m-L\ge (2/\mu+1/\mu^2)L,
+\]
+which proves \eqref{pc:two-sides}.
+
+We record two choices of unit vectors. Independent random signs
+divided by $\sqrt r$ give $\mu=O(\sqrt{\log(2N)/r})$ by a union
+bound. Indeed the probability of a given pair exceeding $t$ in
+absolute inner product is at most $2\exp(-rt^2/2)$ by
+$\cosh z\le\exp(z^2/2)$. For $r\ge4$ take instead the largest
+power $q$ of two at most $\sqrt r$, and $N$ distinct polynomials
+of degree less than $\lceil\log_q N\rceil$ over $\mathbb F_q$.
+Use the normalized indicators of their graphs on $q^2$ positions,
+padding by zeros. By the root bound their inner products are at
+most $\log_q(N)/q$. This gives the last term of the minimum,
+and $\mu=1$ is always available.
+
+Finally free all counted positions, specializing their entries to
+constants in the infinite ground field so that the resulting
+determinant stays nonzero. We can therefore use
+$\hits_r(h)\le h+\hits_r(0)$. For $r<4\sqrt N$ we have
+$h-(\sqrt h-r)_+^2\le2rN\le32N^2/r$. For larger $r$
+use the main theorem. This proves \eqref{pc:global-error}.
+\end{proof}
+
+When $r\le N/2$ the order $N^2/r$ is necessary already at $h=0$.
+Take the product of the ordinary determinants on
+$\lfloor N/(2r)\rfloor^2$ disjoint squares of side $2r$.
+Each such square costs at least $r$ changes, and their product
+is a single determinant without repetitions.
+At the other end take the first $r$ rows of the input general
+and then work in their span. This gives
+$\hits_r(0)\le(N-r)\nu(W)$ over every field.
+By Theorem~\ref{pc:rowexact}, $\hits_r(0)=N-r$ when
+$3N<4r+7$.
+
+\subsection*{A limitation of the two systems of relations}
+
+Choosing better unit vectors in \eqref{pc:two-sides} alone cannot
+remove the dependence on $\epsilon$. For if $\mu\le c/\sqrt r$,
+take a fixed integer $t>4\mathrm e c^2$ and $r\ge t$.
+The Gram matrix of the $t$-th tensor powers has rank at most
+$D=\binom{r+t-1}t\le(2\mathrm e r/t)^t$. Cauchy--Schwarz on its
+eigenvalues gives $N^2\le D(N+N(N-1)\mu^{2t})$, and hence
+$N\le2D$. Thus for fixed $c$ we get only polynomially many vectors.
+
+More generally, one cannot deduce an absolute bound $CN^2/r$ from
+\eqref{pc:two-relations} and common independence alone.
+Take witnesses for $\nu(U)$ and $\nu(V)$ separately and tensor
+the two lists of columns on each side. This gives both systems
+and $\nu(U)\nu(V)$ common independent positions.
+For fixed $r$ and $N$ tending to infinity this is asymptotic to
+$N^2/4$ by \eqref{pc:fixed}. Even $\log N=o(r)$ does not suffice.
+Put $a=\lfloor r^{3/4}\rfloor$ and
+$N=m(a)+m(a+1)$ with $m(b)=\binom{b+r-1}{r-1}$ as in the
+monomial construction. Then $\log N=O(a\log r)=o(r)$,
+whereas $m(a)/N=(a+1)/(2a+r+1)$.
+The two lists therefore have at least a constant times
+$N^2/\sqrt r$ common independent positions.
+These are witnesses for the tangent relations. Their realization
+by an initial form along the entire rank variety is a further
+requirement.

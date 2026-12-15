@@ -1,0 +1,4 @@
+Integral coproducts. Errors in the first two cube relations have valuation at least 15 10
+A1 Smith entries 81 weights (2, 4, 4) index 810 row error at least 10
+A2 Smith entries 81 weights (2, 3, 5) index 810 row error at least 10
+Kernel ideals and their sum have the same 80 exponents {0: 54, 2: 18, 3: 6, 4: 2}

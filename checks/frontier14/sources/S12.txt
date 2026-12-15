@@ -1,0 +1,3 @@
+Formalization scope in docs/378.md. Canonical input, fixed width.
+Lean proves that a deterministic machine exactly counts satisfying assignments
+The displayed bound is subexponential in the number of variables at polynomial input length.

@@ -1,0 +1,4 @@
+Tile counts [(0, 1), (1, 1007), (2, 23824), (3, 36608), (4, 4096)] E[4^-X] 9319/262144
+Subset inversion 1326 cases
+Schur zero patterns 46874 sizes
+Extremal codimensions 3160 sizes and ranks

@@ -1,0 +1,8 @@
+depth=1 mixed=True normalized lifts=1 labelled lists=1
+depth=1 mixed=False normalized lifts=1 labelled lists=1
+depth=2 mixed=True normalized lifts=64 labelled lists=64
+depth=2 mixed=False normalized lifts=64 labelled lists=64
+depth=3 mixed=True normalized lifts=4096 labelled lists=1093
+depth=3 mixed=False normalized lifts=4096 labelled lists=1030
+depth=4 mixed=True normalized lifts=262144 labelled lists=8128
+depth=4 mixed=False normalized lifts=262144 labelled lists=7099

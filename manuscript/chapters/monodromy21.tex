@@ -1,0 +1,688 @@
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\LG}{\operatorname{LG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\ds}{D_s}
+\newcommand{\as}{A_s}
+
+\noindent
+Suppose ten random variables are linear combinations of six common factors, with independent noise of unknown variance. Can the population covariances determine the ten noise variances?
+
+There are twelve possibilities for general data over $\CC$. One might expect reality, or positivity, to help. Yet there is an open set of positive definite covariance matrices on which all twelve possibilities work. On another open set just one works. Even there, for a dense set of rational data, any one of the noise variances generates a field of degree twelve with Galois closure of group $S_{12}$.
+
+Here is the matrix problem. We know every entry of an $n$ by $n$ matrix $H$ except the diagonal. We seek the missing entries so as to give the matrix nullity at least $s$. We call this a \emph{completion}. In the symmetric case the condition has codimension $\binom{s+1}{2}$, and without symmetry it has codimension $s^2$. In each case make the number of unknowns equal to this codimension. Write
+\begin{equation}\label{numbers}
+ h=\binom{s+1}{2},\qquad
+ \ds=\frac{h!}{\displaystyle\prod_{i=0}^{s-1}(s-i)!\binom{2i+1}{i}},
+ \qquad
+ \as=(s^2)!\prod_{i=0}^{s-1}\frac{i!}{(s+i)!}.
+\end{equation}
+
+\begin{theorem}\label{NM:count}\label{nm:tableaux}
+For general complex data all completions are simple and have corank exactly $s$. Their number and geometric monodromy group are
+\[
+\begin{array}{lccc}
+ &n&\text{number}&\text{group}\\ \midrule
+\text{symmetric matrices}&h&\ds&S_{D_s}\\
+\text{arbitrary matrices}&s^2&\as&S_{A_s}.
+\end{array}
+\]
+In either problem some nonempty real open set has all completions real. In the symmetric problem they can all be positive semidefinite.
+\end{theorem}
+
+Here and below, general data lie outside a proper algebraic subset. The open sets of real data are Euclidean open. Monodromy means the permutations obtained by continuing the completions along loops in the complex data avoiding exceptional values.
+The two counts have a common interpretation. Fill a diagram by the
+integers from one to its size, increasing along rows and columns.
+For $D_s$ the rows have lengths $s,s-1,\ldots,1$, each starting
+one place to the right of the previous row. For $A_s$ the diagram
+is an ordinary $s$ by $s$ square. The two sequences begin
+\[
+\begin{array}{c|rrrrr}
+s&1&2&3&4&5\\ \midrule
+D_s&1&1&2&12&286\\
+A_s&1&2&42&24024&701149020.
+\end{array}
+\]
+
+For a positive definite covariance matrix $\Sigma$, a positive diagonal $\Delta$ is admissible for $m$ factors if $\Sigma-\Delta$ is positive semidefinite of rank at most $m$. Indeed this is equivalent to $\Sigma=\Delta+\Gamma\Gamma^\top$ for an $n$ by $m$ loading matrix $\Gamma$. We count diagonals, so orthogonal changes of the factors play no role.
+
+\begin{theorem}\label{factor}
+Take $n=h$, $m=h-s$ and $s\ge2$. For every $k$ from $0$ to $D_s$ there is a nonempty open set of positive definite covariance matrices with exactly $k$ admissible noise diagonals. Within each of these sets there are densely many rational examples for which every diagonal entry of every rank-$m$ completion generates a totally real extension of degree $D_s$ with Galois closure of group $S_{D_s}$.
+\end{theorem}
+
+For $s=1$ the sole completion is zero. For $s\ge4$ even a unique admissible answer can therefore be impossible to express by radicals. The equality $n=h$ is the Ledermann bound in this parametrization. Sturma, Kranzlmueller, Portakal and Drton \cite[following Theorem 3.7]{skpd} singled out the equality case for identifiability. An earlier manuscript \cite[Theorem 1]{de} gives open sets of uniqueness and ambiguity at the remaining equality pairs. Theorem~\ref{factor} counts all the possibilities.
+
+Without symmetry a different question arises. Can a real matrix be forced to use nonreal entries to achieve its generic complex rank? Call a minimum rank \emph{typical} if it occurs on a nonempty open set of real observations. Its complement in the order of the matrix is a typical corank.
+
+\begin{theorem}\label{typical}
+With the diagonal missing in orders nine and ten, the typical coranks are exactly two and three.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item In order nine every even number from $0$ to $42$ occurs on a nonempty open set as the number of real completions of corank three.
+\item In order ten the projective completions of corank three form, for general data, a smooth irreducible curve of genus $211$. Each coordinate projects with degree $42$ and monodromy $S_{42}$. On a nonempty real open set this curve has no real points.
+\end{enumerate}
+In order five, with positions $(i,i)$ and $(i,i+1)$ missing cyclically, the only typical corank is three.
+\end{theorem}
+
+This answers Questions 3.15, 5.1 and 4.6 of Dressler and Krone \cite{dressler-krone}. In Question 5.1 each missing entry must take infinitely many complex values, yet the data must have no real completion of the required rank. The assertion concerns general observations in a real open set. There are also open sets with real completions. Aluffi \cite[Theorem 4.8 and Example 4.9]{st:aluffi} computed degrees of projections away from a matching and recorded the first five $A_s$, including $42$. Our proof of the counts keeps track of each real solution. The main step adds one row and column at a time. The positions of the new solutions are indexed by the corners of a diagram. In a second argument, a tangent hyperplane at a branch value determines the unique completion where two solutions coalesce.
+
+\section{A compact space of diagonals}\label{NM:space}\label{nm:compact}
+
+The line choices in \eqref{lines} describe the closure by
+Lemma~\ref{projective}. We now keep track of the lines themselves.
+Write $A$ for the data, with arbitrary diagonal. In the direct
+sum $E$ of the coordinate planes put
+\[
+       L=\{(x,Ax)\},\qquad W=\ell_1\oplus\cdots\oplus\ell_n,
+       \qquad \ell_i=\langle (1,w_i)\rangle .
+\]
+Then $\dim(L\cap W)$ is the corank of $A-\diag(w)$. Allowing
+vertical lines $\ell_i=\langle(0,1)\rangle$ gives the space
+$Z=(\PP^1)^n$ of \emph{projective completions}. Each vertical
+line removes one principal position and costs one unit of rank.
+
+Equip $E$ with the alternating form $\sum_i dx_i\wedge dy_i$. Every $W$ is Lagrangian, that is, isotropic of dimension $n$. The graph $L$ is Lagrangian precisely when $A$ is symmetric. In the symmetric problem let $Y=\LG(n,E)$ be the variety of all Lagrangians, and in the ordinary problem let $Y=\Gr(n,E)$ be the variety of all $n$-planes. Graphs form a dense open chart in either case.
+
+\begin{lemma}\label{incidence}
+The incidence
+\[
+       X=\{(L,W)\in Y\times Z:\dim(L\cap W)\ge s\}
+\]
+is irreducible, of codimension $h$ in the symmetric case and $s^2$ in the ordinary case. It is smooth at exact intersection dimension $s$. The locus of larger intersections has codimension at least $s+1$ in $X$.
+\end{lemma}
+
+\begin{proof}
+Choose $W$, then an $s$-plane $K\subset W$, then $L$ containing $K$. The last choice is a Lagrangian in $K^\perp/K$, or an $(n-s)$-plane in $E/K$. These choices form a smooth irreducible tower mapping onto $X$. Over exact intersection dimension $s$ the inverse takes $K=L\cap W$. Counting dimensions gives the two codimensions, and replacing $s$ by $s+1$ gives the last assertion.
+\end{proof}
+
+In the two square counts of Theorem~\ref{NM:count}, $\dim X=\dim Y$. Once the projection $X\to Y$ is dominant, a general fiber is finite and misses every prescribed proper closed subset of $X$. In particular all its lines are finite. Diagonal translations of $A$ merely translate the finite slopes, fixing the points at infinity. Thus generic assertions on the graph chart descend to observations off the diagonal.
+
+\section{A real solution for every tableau}\label{NM:flags}
+
+To see where the numbers in \eqref{numbers} come from, allow a flag condition in place of the single intersection condition. Use $N$ coordinate planes for this construction. In the symmetric case take a flag $F_1\subset\cdots\subset F_N$ in a Lagrangian $F_N$. In the ordinary case take a complete flag, stopping at $F_{2N-1}$. Subscripts are dimensions. Denote the final subscript by $T$.
+
+For a partition $\lambda=(\lambda_1,\ldots,\lambda_r)$ of $N$ with positive parts, use the following indices.
+\[
+\begin{array}{lll}
+\text{symmetric}&\lambda_1>\cdots>\lambda_r,&j_i=N+1-\lambda_i,\\
+\text{ordinary}&\lambda_1\ge\cdots\ge\lambda_r,&j_i=N+i-\lambda_i.
+\end{array}
+\]
+We ask for
+\begin{equation}\label{flagproblem}
+             \dim(W\cap F_{j_i})\ge i\qquad(1\le i\le r).
+\end{equation}
+For $\lambda=(s,s-1,\ldots,1)$ in the symmetric case and $\lambda=(s,\ldots,s)$ with $s$ rows in the ordinary case, the final condition is $\dim(W\cap F_N)\ge s$. It implies all the preceding ones by dimension.
+
+Call row $p$ removable if subtracting one from $\lambda_p$ gives another partition of the indicated kind, deleting a final zero. Let $f(\lambda)$ count the paths to the empty diagram by such removals. Equivalently it counts standard tableaux, shifted in the strict case.
+
+\begin{theorem}\label{flagcount}
+For a general flag, \eqref{flagproblem} has exactly $f(\lambda)$ complex solutions, all simple and finite. One real flag can be chosen so that, simultaneously for every $\lambda$, all these solutions are real. In the symmetric case $F_N$ can be chosen as the graph of a matrix $A$ for which every resulting $A-\diag(w)$ is positive semidefinite of corank $r$.
+\end{theorem}
+
+\subsection{Counting the conditions on an adapted flag}
+Include in the unknowns a flag $U_1\subset\cdots\subset U_r$, with $\dim U_i=i$, $U_i\subset F_{j_i}$, and impose $U_r\subset W$. Choose a basis $v_1,\ldots,v_r$ adapted to the $U_i$. Successive choices of $v_i$ up to scale and previous vectors give $\sum_i(j_i-i)$ variables, in addition to the $N$ slopes.
+
+In the ordinary case membership $v_i\in W$ gives $N$ equations. In the symmetric case it gives $N-i+1$ new equations. Indeed pair $v_i$ with a basis of $W$ using the alternating form. Once the previous vectors belong to $W$, the first $i-1$ pairings, with those vectors, vanish by isotropy. For the other tests use vectors varying locally with $W$ which complete the preceding vectors to a basis at the solution. This gives equivalent equations, including to first order.
+
+In either case the number of variables minus equations is $N-|\lambda|$, where $|\lambda|=\sum_i\lambda_i$. This dimension count also applies to general flags with other sizes and with trailing zero parts whenever the indices are valid. To justify it, fix $W$ and vary the ambient flag. The selected $U_\bullet$ then range smoothly over all flags of these dimensions, isotropic in the symmetric case, by transitivity of the linear or symplectic group. Inside this flag space the condition $U_r\subset W$ has precisely the codimension just counted. At step $i$ the possible new lines in $U_{i-1}^\perp/U_{i-1}$ in the symmetric case are restricted to $W/U_{i-1}$, and in the ordinary case start in $E/U_{i-1}$. Thus sizes greater than $N$ have no solutions for a general flag.
+
+In particular, at size $N$ the spaces $W\cap F_{j_i}$ for a general flag have dimension exactly $i$ and meet $F_{j_i-1}$ in dimension $i-1$. Otherwise one could lower $j_i$ by one, lowering earlier indices as necessary to keep them strictly increasing. The extra conditions follow by dimension, and the size would increase. An index below $i$ is impossible. The auxiliary flag is therefore unique. We call a solution simple when the square system above has invertible Jacobian. Near these points the auxiliary flag can also be recovered by solving linear equations with nonzero pivots.
+
+\subsection{Adding one coordinate plane}
+We prove Theorem~\ref{flagcount} by induction. At $N=1$ take the horizontal line as $F_1$. At $N-1$ start with a real flag as in the theorem, in general position for all the preceding dimension counts. Such a choice is possible at each stage. Finitely many simple solutions with no others persist in a neighborhood by compactness and the implicit function theorem. The symmetric ranks are preserved there by the incidences and the nonzero eigenvalues. We can therefore perturb into general position.
+
+Write $E'$ for the old planes. Let $f'_1,\ldots,f'_{T-1}$ be a basis adapted to the old flag, extending it to a basis of $E'$ in the ordinary case. Set $f'_T=0$. Fix real $c_1<\cdots<c_T$ and put $a_j=\varepsilon^{T-j}$ for small $\varepsilon>0$. On the new plane give $f_j$ the component $a_j(1,c_j)$. In the ordinary case use $f'_j$ on $E'$.
+
+In the symmetric case we need a small correction for isotropy. Write $f'_j=(b_j,A'b_j)$, including $b_N=0$. Choose $d$ by $b_j^\top d=a_j(c_j-c_N)$ for $j<N$, and put
+\begin{equation}\label{augment}
+ A=\begin{pmatrix} A'&d\\ d^\top&c_N\end{pmatrix},\qquad
+ f_j=\bigl(f'_j+a_j(0,d),\ a_j(1,c_j)\bigr)\in E'\oplus\RR^2.
+\end{equation}
+Thus $d\to0$ and the $f_j$ form a basis of the graph of $A$. In both cases take $F_j=\langle f_1,\ldots,f_j\rangle$.
+
+\subsection{Limiting flags after adjoining a coordinate plane}
+Let $\varepsilon$ tend to zero through any sequence of complex solutions. Pass to limits of $W$, the auxiliary flag, and the coordinates of that flag in the varying frame $f_j$. Write $W'$ for the limiting product on $E'$ and $z\in\PP^1$ for the limiting last slope.
+
+For a vector $\sum_{k\le j} u_k f_k$ in the flag, membership of its last component in the last line of slope $w_N$ gives, after division by $a_j$,
+\begin{equation}\label{scaled}
+       \sum_{k\le j}\varepsilon^{j-k}u_k(c_k-w_N)=0 .
+\end{equation}
+Use homogeneous coordinates if the line is vertical. In the limit this forces $u_j=0$ unless $z=c_j$. For $j<T$ all last components vanish in the limit, and $f_T$ tends to a vector entirely on the last plane. Consequently the old conditions are
+\[
+ \dim(W'\cap F'_{q_i})\ge i,\qquad
+ q_i=\begin{cases} j_i&z=c_{j_i},\\j_i-1&\text{otherwise}.\end{cases}
+\]
+There is one exception. If $q_r=T$, omit that last condition, since the last vector may lie on the new plane.
+
+If no equality $z=c_{j_p}$ occurs, these are conditions of size $N$ on $N-1$ planes, impossible. If $p$ is not removable then $q_p=q_{p+1}$. Lowering $q_p$ by one is automatic by dimension, again giving the impossible case. Thus $p$ is removable, and the indices describe precisely $\lambda-e_p$ on $N-1$ planes. When $q_r=T$, the removed part was $1$. In the ordinary case a final zero may also occur with $q_r<T$. Its old condition is automatic, and the corresponding space $U_r$ is still unique by the dimension count for trailing zeros.
+
+The limiting flag is now determined. For $q_i<T$ it is $W'\cap F'_{q_i}$. If $q_r=T$, the earlier vectors span $W'\cap F'_{T-1}$, of dimension $r-1$. In the symmetric case this follows from the old exact corank, and in the ordinary case $r=N$. The last space adds the new line.
+
+\subsection{One lift per corner}
+Work near any of these limits, with $z=c_{j_p}$. Write
+\[
+ v_i=\sum_{k\le j_i}u_{ik} f_k,\qquad
+ u_{i,q_i}=1,\qquad u_{i,q_a}=0\quad(a<i).
+\]
+The old flag has the required pivots by the dimension count. The $r$ equations \eqref{scaled} at $\varepsilon=0$ solve nonsingularly for $w_N=c_{j_p}$ and $u_{i,j_i}=0$ for $i\ne p$, since the $c_j$ are distinct.
+
+After these equations, impose membership of the old components in the product on $E'$. In the symmetric case they are pairwise isotropic, since the new components are collinear. Drop the redundant tests as before. The preceding old vectors remain independent at every step. At $\varepsilon=0$ the remaining system is exactly the old one, with a possible extra final vector. A trailing zero with $q_r<T$ adds a linear system with unique solution modulo the earlier vectors and normalization, by the pivot statement. If $q_r=T$ the free old coefficients of the last vector must all vanish since the old intersection is spanned by the predecessors. In both cases this extra linear system is square and nonsingular.
+
+The implicit function theorem gives exactly one nearby solution for small $\varepsilon$. It is real by uniqueness. Compactness and the limit argument exclude any other solutions. Different corners give distinct limiting last slopes, and for a fixed corner the old slopes distinguish the solutions. The count is therefore $\sum_p f(\lambda-e_p)=f(\lambda)$.
+
+Finally the symmetric completion tends to
+\[
+          \bigl(A'-\diag(w')\bigr)\oplus [c_N-c_{j_p}].
+\]
+The last scalar vanishes exactly when $q_r=T$. In either case there are $N-r$ positive eigenvalues in the limit. They persist, and the $r$ independent vectors in the intersection account for all the remaining eigenvalues. This proves the positive semidefinite assertion. The simple finite count holds for general complex flags as well, since the incidence is projective over the flags and the exceptional conditions of a nonisolated, singular or vertical solution are closed. This completes the induction.\hfill$\square$
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1.85cm,y=1.4cm, every node/.style={inner sep=2pt}]
+\newcommand{\shapeat}[5]{%
+ \node (#1) at (#2,#3) {$#4$};
+ \node[below=1pt of #1,inner sep=0pt,font=\footnotesize\bfseries] {#5};}
+\shapeat{a}{0}{0}{(2)}{1}
+\shapeat{b}{1}{.5}{(3)}{1}
+\shapeat{c}{1}{-.5}{(2,1)}{1}
+\shapeat{d}{2}{.5}{(4)}{1}
+\shapeat{e}{2}{-.5}{(3,1)}{2}
+\shapeat{f}{3}{.5}{(4,1)}{3}
+\shapeat{g}{3}{-.5}{(3,2)}{2}
+\shapeat{h}{4}{.5}{(4,2)}{5}
+\shapeat{i}{4}{-.5}{(3,2,1)}{2}
+\shapeat{j}{5}{.5}{(4,3)}{5}
+\shapeat{k}{5}{-.5}{(4,2,1)}{7}
+\shapeat{m}{6.15}{0}{(4,3,1)}{12}
+\foreach \u/\v in {a/b,a/c,b/d,b/e,c/e,d/f,e/f,e/g,f/h,g/h,g/i,h/j,h/k,i/k,j/m,k/m}
+ \draw[->,shorten <=1pt,shorten >=1pt] (\u.east)--(\v.west);
+\end{tikzpicture}
+\caption{The twelve completions in order ten. Each arrow adds a box, and the number below a shape counts paths to it. The first two and the last two steps are forced. The two arrows into $(4,3,1)$ give five and seven solutions, separated by their last slopes.}\label{paths}
+\end{figure}
+
+\subsection{Counting ordinary and shifted tableaux}
+For strict shapes and ordinary shapes respectively the answers are
+\begin{align}
+ f(\lambda)&=\frac{N!}{\prod_i\lambda_i!}
+                 \prod_{i<j}\frac{\lambda_i-\lambda_j}{\lambda_i+\lambda_j},
+                     \label{strict}\\
+ f(\lambda)&=\frac{N!}{\prod_i l_i!}\prod_{i<j}(l_i-l_j),
+                \qquad l_i=\lambda_i+r-i.\label{ordinary}
+\end{align}
+For a quick verification put $y_i=\lambda_i(\lambda_i-1)$. In \eqref{strict} the ratio of the proposed answer after removal from row $i$ to the current answer is $-1/(2N)$ times the residue at $y_i$ of
+\[
+                 \prod_j\left(1-\frac{2\lambda_j}{y-y_j}\right).
+\]
+For \eqref{ordinary} the ratio is $-1/N$ times the residue at $l_i$ of
+$y\prod_j(1-1/(y-l_j))$. Nonremovable rows give zero. A trailing zero part does not affect either formula. The coefficients of $y^{-1}$ at infinity are $-2N$ and $\binom r2-\sum l_i=-N$, respectively. Thus both formulas obey the removal recurrence and start at one.
+
+For the staircase and the square we recover \eqref{numbers}. In these two cases the auxiliary flag is recovered from the intersection, and the flag conditions amount to the corank test on $F_N$ alone. Since $F_N$ is general, this proves the counts and reality in Theorem~\ref{NM:count}.
+
+\section{The branch and its tangent hyperplane}\label{branch}
+
+We now show that continuation gives every permutation of the completions. Work over $\CC$ at the orders in Theorem~\ref{NM:count}. The cases of degree one are immediate, so assume $s\ge3$ in the symmetric case and $s\ge2$ in the ordinary case. Write $\pi:X\to Y$ for the projective map of Lemma~\ref{incidence}.
+
+\subsection{The equation for a critical completion}
+Suppose first that $L$ and $W$ are graphs and the intersection has dimension $s$. Put $M=A-\diag(w)$. Let $V$ and $U$ be $n$ by $s$ frames for the right and left kernels of $M$, taking $U=V$ in the symmetric case. Write $v_i^\top,u_i^\top$ for their rows. In bases starting with these frames, $M$ has a zero upper block of size $s$ and an invertible complementary block. The Schur complement of the latter gives local equations for the rank condition. Their differential is
+\begin{equation}\label{diff}
+       U^\top\dot A V-\sum_{i=1}^n\dot w_i u_i v_i^\top=0 .
+\end{equation}
+Thus the critical equation is linear dependence of the $n$ matrices $u_i v_i^\top$ in the space of $s$ by $s$ matrices, symmetric as appropriate. Intrinsically the right kernel is $K=L\cap W$. The ordinary left kernel is $T=(L+W)^\circ$, the annihilator in $E^*$, and corresponds to $U$ by projecting covectors onto the $y$-coordinates.
+
+One must also test criticality at the boundary, where the graph calculation need no longer apply. At fixed $W$ and exact intersection dimension $s$, the $s$-plane $K$ in $W$ is arbitrary. In the ordinary case $T$ is an independent $s$-plane in $W^\circ$. Given these data the choices of $L$ are an affine space. Indeed $L/K$ complements $W/K$ in $K^\perp/K$ in the symmetric case, with the complement Lagrangian, and in $T^\circ/K$ in the ordinary case. In the latter description $T^\circ$ is the annihilator of $T$ in $E$.
+
+Choose a basis on each line of $W$, and a dual coordinate on the quotient of its plane by that line. A variation of one line sends its basis vector to that quotient coordinate. Restricting to $K$ and projecting to $E/(L+W)$ gives the rank-one map $u_i v_i^\top$ in \eqref{diff}, with $u_i=v_i$ in symplectic coordinates. To see this normal-space description, write the map $L\to E/W$ in bases beginning with its kernel and ending with a complement to its image. Elimination of the invertible block leaves precisely the map from kernel to cokernel. The symplectic pairing identifies that cokernel with $K^*$ in the symmetric case. In particular there is no extra critical divisor at a vertical line.
+
+\begin{lemma}\label{critical}
+On the stratum of exact intersection dimension $s$ the critical locus is an irreducible divisor. Generally on it the dependence is unique, every coefficient is nonzero, and the hyperplane spanned by the rank-one maps has an invertible normal $Q$.
+\end{lemma}
+\begin{proof}
+Use frames for the two planes $K,T$, or one frame in the symmetric case. The rows are free, subject only to the open frame conditions. The rank-one maps can form a basis, using pairs of coordinate vectors in the ordinary case, or squares of coordinate vectors and of their pairwise sums in the symmetric case. Dependence is therefore a determinant equation. Adjoin a projective matrix $Q$ normal to all the maps, using the trace pairing with transpose. Its equations are
+\[
+                     u_i^\top Q v_i=0\qquad(1\le i\le n).
+\]
+For invertible $Q$ these are a product of irreducible quadrics, since the individual quadratic ranks are $2s$ and $s$ respectively. This family is irreducible, for invertible $Q$ are equivalent under changes of bases. Singular nonzero $Q$ lower the base dimension without increasing any fiber dimension. Their incidence has dimension at most the dimension of the frame space minus two. It cannot supply another component of the determinant hypersurface.
+
+For each invertible $Q$ the rank-one maps satisfying the equation span its hyperplane. A second annihilating form would give a quadratic polynomial vanishing on an irreducible quadric, hence proportional to its equation. Thus $n$ general points have every $n-1$ independent. Their rows span the required frame spaces since the projections of the quadrics span each factor. Descending from frames and using the affine spaces of complements proves the lemma.
+\end{proof}
+
+\subsection{Simple branching}
+Take a general critical point in the graph chart. If $(\alpha_i)$ gives the dependence, put $P=\diag(\alpha_i)$. The map $PV$ is injective and its image is annihilated by $U^\top$. Thus in the same block bases as above $P$ has the form
+\[
+   \begin{pmatrix}0&C_1\\ C_2&*\end{pmatrix},
+       \qquad \rk C_1=\rk C_2=s,
+\]
+where $C_1=C_2^\top$ in the symmetric case. Write $B$ for the invertible block of $M$. The quadratic coefficient of the Schur complement along $M-tP$ is
+\[
+                            -C_1 B^{-1}C_2.
+\]
+With fixed kernels, $B$ is an arbitrary invertible matrix of its type. The displayed coefficient has nonzero pairing with $Q$ for general $B$. Indeed as $B^{-1}$ ranges over all matrices, or over all symmetric matrices, the product maps onto the entire corresponding space of $s$ by $s$ matrices.
+
+The derivative in the missing entries has rank $n-1$. Solve for $n-1$ of them by the implicit function theorem. In the remaining equation the quadratic coefficient just computed survives, since changes in the solved variables to second order contribute only to the hyperplane annihilated by $Q$. The derivative in the base is nonzero by \eqref{diff}. Moving the critical point of this one-variable equation to zero and taking a local square root of the resulting unit gives the analytic form
+\begin{equation}\label{NM:fold}
+                         (t,z)\longmapsto(t^2,z).
+\end{equation}
+
+Let $\mathcal B\subset Y$ be the closure of the critical image. By Lemma~\ref{critical} and \eqref{NM:fold} it is an irreducible divisor. At a general point of this divisor all critical preimages have the properties just proved. Indeed exceptions in the critical divisor and the higher-intersection locus have images of codimension at least two. The same is true of the locus of positive-dimensional fibers, since $\pi$ is projective and generically finite with irreducible source.
+
+\begin{proposition}\label{NM:one}
+At a general point of $\mathcal B$ there is exactly one ramified completion.
+\end{proposition}
+\begin{proof}
+We may work on the graph chart with finite slopes at every critical preimage, since the dense open part of the critical divisor has this property. The tangent hyperplane to $\mathcal B$ there has normal
+\[
+                              U Q V^\top
+\]
+by \eqref{diff}. This matrix has rank $s$, so its row space recovers the right kernel. Hence it recovers $K\subset L$, by taking the graph of $A$ on this kernel. The projection of $K$ onto each coordinate plane is nonzero, since every $v_i$ is nonzero. That projection must be $\ell_i$. Thus the tangent hyperplane determines the entire completion.
+\end{proof}
+
+\subsection{Monodromy}
+Restrict to the affine graph chart of $Y$, deleting $\mathcal B$ and the exceptional sets of codimension at least two. The finite unramified cover there is connected by irreducibility. Its monodromy is generated by small loops around general smooth points of $\mathcal B$, transported to a base point. Indeed any loop bounds a disk in the affine chart. Perturb the disk relative to its boundary so that it avoids the sets of complex codimension at least two and meets the smooth divisor transversely. Cutting out small disks about the intersection points gives the assertion.
+
+Each generator is a transposition by \eqref{NM:fold} and Proposition~\ref{NM:one}. A transitive group generated by transpositions is the full symmetric group, since the graph of the transpositions must be connected. Restricting further to avoid vertical completions preserves the group by perturbation of loops. The graph chart problem is the pullback of the off-diagonal problem with extra independent diagonal coordinates, via translation of slopes. This proves Theorem~\ref{NM:count}.
+
+\section{The degree of the branch equation}\label{degree}
+
+Here the compactification distinguishes the branch locus from the locus where a solution escapes to infinity. Let $D$ denote the degree of the cover and put
+\[
+ b=\begin{cases}
+ D\big((s-3)n+s+1\big)/2&\text{in the symmetric case},\\
+ D\big((s-2)n+s\big)&\text{in the ordinary case}.
+ \end{cases}
+\]
+\begin{proposition}\label{discr}
+If $D>1$, the reduced branch equation in the observed entries is irreducible and homogeneous of degree $nb/2$. Its degree on a general rank-one pencil is $b$. In particular, the first two symmetric branch degrees are $12$ and $450$.
+\end{proposition}
+
+\begin{proof}
+Take a general line in $Y$ in its Pl\"ucker embedding. In the graph chart it is $A_0+tuv^\top$, with $u=v$ in the symmetric case. Indeed such a pencil fixes an $(n-1)$-plane and varies the last direction in a two-dimensional quotient. Conversely this description of the line follows on a graph chart since all two-row minors must be linear in $t$. Translates of a fixed such line by the linear or symplectic group sweep out $Y$ with smooth evaluation, by transitivity. Thus a general line avoids the bad sets of codimension at least two and meets $\mathcal B$ transversely. Its inverse image $C$ is a smooth curve, possibly disconnected.
+
+Use the same letters $L,W,K$ for the corresponding vector bundles on $C$. Put $l=c_1(L^*)$, $w=c_1(W^*)=\sum w_i$, with $w_i=c_1(\ell_i^*)$. Then
+\begin{equation}\label{NM:line}
+                         \int_C l=D,\qquad \int_C w_i=D.
+\end{equation}
+The first equality follows from the Pl\"ucker degree of a line. For the second fix a general finite slope at $i$. The remaining $n-1$ diagonal directions together with $uv^\top$ become the $n$ diagonal directions by changes of row and column bases, a congruence in the symmetric case. Indeed the coordinate vectors except the $i$th form a basis together with $u$, and likewise with $v$. The constant matrix is general. This counts $D$ transverse solutions. No point is lost at another vertical slope, since fixing one line and making another vertical has image of codimension at least two in $Y$. Nor is one lost at the infinite point of the pencil. The image of the fixed-slope incidence is irreducible of dimension at most $\dim Y-1$ and meets the graph chart, so its intersection with the complement of that chart has codimension at least two.
+
+The determinant of the map from $T_Z$ to the space of normal equations in \eqref{diff} vanishes simply at the ramification points by \eqref{NM:fold}. In the symmetric case the target is $\Sym^2 K^*$ and
+\[
+ 0\longrightarrow K\longrightarrow L\longrightarrow W^*
+                 \longrightarrow K^*\longrightarrow0 .
+\]
+Thus $2c_1(K^*)=l+w$, and the degree of the determinant is the integral of $(s+1)(l+w)/2-2w$. In the ordinary case the target is $\Hom(K,E/(L+W))$. The sequence from $K$ to $L\oplus W$ to $E$ gives $c_1(E/(L+W))=l+w-c_1(K^*)$. The corresponding class is $s(l+w)-2w$. Using \eqref{NM:line} gives $b$ in both cases. Each ramification point counts one branch value.
+
+Let $F(A)$ define the reduced branch in the graph chart. It is independent of the diagonal by translations and homogeneous by scaling. The complement of the chart is an irreducible divisor, since a nonzero vertical intersection can be parametrized by first choosing a vertical line and then a plane containing it. A general pencil therefore has its infinite point off $\mathcal B$, giving $\deg_t F(A_0+tuv^\top)=b$.
+
+Simultaneous quarter-turns of the coordinate planes preserve $Z$ and replace $A$ by $-A^{-1}$. In the polynomial ring localized at $\det A$ the two branch equations are associates. Since the determinant is irreducible and $F$ is independent of the diagonal, this gives
+\[
+                        F(-A^{-1})=c(\det A)^e F(A)
+\]
+for a nonzero constant $c$ and an integer $e$. On the pencil the determinant has degree one, and the inverse tends to a general matrix of rank $n-1$, by the rank-one inverse formula and changes of bases. The limit of the left side is therefore finite and nonzero. Hence $e=-b$, and scaling $A$ gives $2\deg F=nb$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{The curve obtained by adjoining one diagonal entry}
+The number $b$ determines the curve obtained by adjoining one more row and column with one more missing entry.
+
+\begin{proposition}\label{NM:curve}
+Keep the threshold order $n$ and assume $D>1$. For a general matrix of order $n+1$ the projective completions of corank at least $s$ form a smooth irreducible curve of genus $1-D+b/2$. Each coordinate has degree $D$ and monodromy $S_D$ on this curve.
+\end{proposition}
+\begin{proof}
+First restrict $\pi$ to a general line in $Y$. We claim the monodromy is still $S_D$. Consider pairs consisting of a line and a point on it. Over the point this is a fiber bundle with connected fibers. Indeed a line through $L$ amounts to a hyperplane in $L$ and a line in $E/L$, with the latter determined by the former in the Lagrangian case. Take points in $Y$ off $\mathcal B$ and the exceptional loci of codimension at least two, allowing points outside the graph chart. Monodromy is full already on the chart. It stays full on pairs by connectedness of the fibers. We can further require the lines to meet $\mathcal B$ transversely and avoid the exceptional loci, since loops can be perturbed off a proper complex subvariety.
+
+Over the lines the same pairs form a locally trivial bundle of projective lines punctured in $b$ distinct points, since the punctures move locally without collisions. The image of the fundamental group of a fiber is therefore normal in the fundamental group of the total space. Its monodromy is normal in $S_D$ and contains a transposition around any puncture. This proves the claim. The inverse curve is smooth by transversality, connected by monodromy and hence irreducible. Its genus follows by Riemann--Hurwitz.
+
+Write the larger matrix as
+$\left(\begin{smallmatrix}A&u\\v^\top&a\end{smallmatrix}\right)$,
+with $v=u$ for symmetry. For last slope $z$, elimination gives the graph of $A+(z-a)^{-1}uv^\top$ on the old planes. At $z=\infty$ the last horizontal coordinate vanishes, giving the graph of $A$. At $z=a$ the reduced plane is
+\[
+          \{(x,Ax+tu): v^\top x=0,\ t\in\CC\}.
+\]
+This is exactly the point at infinity of the pencil. At every slope the eliminated coordinate is recovered uniquely from the old horizontal and vertical components since $u\ne0$. More precisely, projection on the old planes identifies the subspace satisfying the last line with this family of $n$-planes by a vector bundle isomorphism. Thus the incidence over all last slopes is the pullback to the general line just considered. Any coordinate can serve as the last one.
+\end{proof}
+
+\section{One missing entry generates the others}\label{NM:fields}
+
+At the critical order, knowing just one of the missing values generically determines all the others. It is helpful to prove this below the critical order as well.
+
+\begin{proposition}\label{NM:partial}
+In a matrix of order $n\ge s$ and corank $s$, leave any $p$ diagonal entries unknown. In the symmetric case suppose $p<h$, and in the ordinary case $p<s^2$. A general such matrix is the unique completion of its observed entries to corank at least $s$.
+\end{proposition}
+\begin{proof}
+The differential of the projection from the rank locus is injective at a general point by independence of the $p$ rank-one maps of \eqref{diff}. In the normal space of the image, lifted by zeros at the missing entries, there is a matrix $UQV^\top$ with $Q$ invertible. To see this, take general rows subject to $u_i^\top Qv_i=0$ on the $p$ positions for one fixed invertible $Q$. The argument of Lemma~\ref{critical} gives $p$ independent maps there, and one can complete the rows to frames. In the exceptional symmetric case $s=2$, the two isotropic directions of a nonsingular binary form give two independent squares. For $s=1$ there are no missing entries. Independence is open, and on this locus the annihilators form a vector bundle, so existence of an invertible normal persists on an open set.
+
+By generic finiteness, a general image point is smooth and all its preimages have the stated general properties. Any such lifted normal has row space in the right kernel at every preimage, by the tangent equations for the rank locus. A rank-$s$ normal therefore recovers the whole right kernel. Each coordinate is nonzero on some kernel vector, so the missing diagonal entries are forced by the kernel equations.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{factor}}
+On the real open set of Theorem~\ref{NM:count}, shrink to ensure that the completions have pairwise different entries at every diagonal position, by Proposition~\ref{NM:partial}. Their own diagonal entries are positive since a zero diagonal in a positive semidefinite matrix forces its row to vanish. Choose $\sigma_{11}>0$ so exactly $k$ of the first entries are less than it, avoiding equality. Choose the remaining variances larger than every corresponding entry and large enough for positive definiteness of $\Sigma$ by the Schur complement. These strict choices persist in a neighborhood.
+
+For rational specialization work first over the field of rational functions over $\QQ$ in the observations. A given completed diagonal entry is a primitive element for the finite extension of degree $D_s$, by separation of all the geometric points. The other entries are rational functions of it and the observations. Analytic continuation preserves every algebraic relation with rational function coefficients among the roots. Thus the Galois group contains the geometric monodromy and is $S_{D_s}$.
+
+In any real open box in the good locus take a rational center $a$ and substitute $a_i+1/T_i$ for each observation. This preserves the function field. Clear denominators and take the primitive irreducible polynomial for the distinguished entry. Almost all integer specializations of the $T_i$ in growing boxes preserve its Galois group \cite[Theorem 1 and Corollary 1]{cd}. We may require all $|T_i|$ large and avoid the proper algebraic exceptional sets for degree, separation and the rational expressions. Hence such rational data are dense in the box. Choose the observed variances rational as well. Every conjugate is real, and subtracting a completed entry from the corresponding rational variance leaves its field unchanged. This proves Theorem~\ref{factor}.\hfill$\square$
+
+\begin{corollary}\label{NM:allfields}
+Over any field $k$ of characteristic zero, every symmetric array of order $n\ge h$ has a projective completion of corank at least $s$ over an extension of degree at most $D_s$. Without symmetry the corresponding bounds are $n\ge s^2$ and degree at most $A_s$. Both degree bounds are sharp over $\QQ$ at the stated threshold orders.
+\end{corollary}
+\begin{proof}
+At the threshold, deform the data along a line over $k$ with general direction through the given point. Over $k((t))$ the fiber has degree $D_s$ or $A_s$, so one closed point has at most that degree. Extend the $t$-adic valuation to its field. The residue field has degree at most the extension degree. Scale each pair of line coordinates to be integral with at least one unit and reduce. The closed incidence condition survives, giving the claimed projective point.
+
+For larger orders, choose diagonal entries in $k$ making the complementary principal block invertible and use its Schur complement. Elimination preserves nullity also with vertical lines on the remaining coordinates. Sharpness follows from the specialization argument above, which applies verbatim to the ordinary case. For general data no vertical completion is available.
+\end{proof}
+
+\subsection{Degrees of the projected rank varieties below the threshold}
+The same projections also compute the degree of the variety of observations. For $n\ge s$ put
+\[
+             g_s(n)=\prod_{i=0}^{s-1}
+                \frac{\binom{n+i}{s-i}}{\binom{2i+1}{i}},
+          \qquad g_s(n)=0\quad(n<s).
+\]
+For $n>s$ this is the degree of the symmetric rank locus by Harris and Tu \cite[Proposition 12(b)]{ht}. We count the degree of a zero cone as one.
+
+\begin{proposition}\label{NM:proj}
+For $p\le\min(n,h)$ the degree of the closure of the symmetric observations, multiplied by the generic number of completions, is
+\begin{equation}\label{projdegree}
+                      \sum_{j=0}^{p}(-1)^j\binom pj g_s(n-j).
+\end{equation}
+In particular the degree for nine variables and four factors, marked by a question mark in \cite[Table 1]{drton-sturmfels-sullivant}, is $4368$.
+\end{proposition}
+\begin{proof}
+For $n=s$ only the zero matrix occurs, and the formula holds. Suppose $n>s$ and forget one diagonal position after $p-1$ positions have already been forgotten. By Proposition~\ref{NM:partial} the preceding projection is birational onto its image. The next projection is from the rank-one coordinate point of the new position. Its multiplicity on the preceding image is the degree of the corresponding image of order $n-1$, with $p-1$ positions forgotten. Indeed normalize the new pivot to one, write the cross column as $x$, and subtract $xx^\top$ from the remaining observed entries. By the Schur complement, followed by closure, this identifies the chart with the product of a free $x$ and that smaller cone, the point corresponding to its vertex.
+
+Projection from a point subtracts its multiplicity from the degree, giving the degree of the image times the degree of the map. Indeed intersect with general hyperplanes through the point, as many as the dimension. The local intersection number there is its multiplicity, and the other intersections count the fibers over a general linear section. Here the projection is generically finite by \eqref{diff}. Subtraction gives the successive backward differences \eqref{projdegree}.
+
+At $p=h$ the image is the whole space by the differential. Taking the $h$th difference of a polynomial of degree $h$ multiplies the leading coefficient by $h!$, recovering $D_s$. For $n=9$ and $s=5$ take $p=9$. Free covariance diagonals do not change the degree.
+\end{proof}
+
+\section{Missing pairs and disjoint blocks}\label{blocksec}
+
+In a symmetric array one may lose a covariance instead of a variance. Losing both symmetric copies of a covariance doubles the count when its two indices occur nowhere else among the missing positions.
+
+\begin{theorem}\label{NM:blocks}
+Let $p=h$ in the symmetric problem and $p=s^2$ in the ordinary problem. In matrices of order $n$ consider
+\[
+                         A-\sum_{i=1}^p t_i B_i,
+\]
+where the $B_i$ have positive ranks $d_i$ and their column spaces form a direct sum, as do their row spaces. Use symmetric $A,B_i$ in the symmetric case. For general $A$ the number of choices of $t$ giving corank at least $s$ is
+\[
+                              D\prod_i d_i,
+\]
+where $D=D_s$ or $A_s$, respectively. For real directions all choices can be real on an open set. If $D>1$, the monodromy is the full symmetric group on these choices.
+
+In particular, for $h$ missing symmetric positions with disjoint index sets, of which $q$ are off-diagonal pairs, all $2^q D_s$ completions can be positive semidefinite at once.
+\end{theorem}
+
+\begin{proof}
+By separate changes of bases, or by congruence in the symmetric case, put the directions on disjoint diagonal blocks. On each block the diagonal coefficients can be taken to be signs $\sigma_{ij}$ over $\RR$ and all ones over $\CC$. Thus one parameter controls $d_i$ slopes at a time, with the other slopes fixed at zero. This defines a product $Z_0$ of $p$ projective lines in $Z=(\PP^1)^n$.
+
+The class of the curve in each block is the sum of the $d_i$ coordinate-line classes. Indeed its projection to each factor has degree one, and the coordinate lines form a basis of second homology. Taking products, $[Z_0]$ is the sum of the classes obtained by varying just one slope in each block. Intersect with the codimension-$p$ locus $\dim(W\cap L)\ge s$ in $Z$ for general $L$. These intersections are transverse and avoid the higher strata or vertical lines. In fact the incidence of Lemma~\ref{incidence} over any of the smooth products in question is smooth at exact intersection dimension $s$ by the same tower construction. Generic smoothness for its projection to $Y$ gives the assertion, allowing empty fibers. For each coordinate product the count is $D$ by eliminating the fixed coordinates with a Schur complement. This proves the formula.
+
+For monodromy the maps in \eqref{diff} become $U_i^\top V_i$, with the frames restricted to the rows of the block. At vertical lines use reciprocal slope coordinates throughout the block. The individual equations with fixed invertible normal are quadrics of ranks $2sd_i$ or $sd_i$. Their images still span the normal hyperplane, by taking all but one row of each block zero. Thus Lemma~\ref{critical} applies without change when $D>1$. The matrices $P$ of the fold calculation are invertible on the active coordinates and zero elsewhere. The restricted frames on the active coordinates have full column rank generically on the critical divisor, again by the one-row specialization. This gives the same two cross-block ranks. A nonzero component of $K$ in any plane of the block determines the block parameter. Such a component occurs in every block generically, so Proposition~\ref{NM:one} and the monodromy argument apply.
+
+For reality choose a real $p$ by $p$ matrix $H$ as in Theorem~\ref{NM:count}. Start $A$ at a diagonal matrix with entries $a_{ij}$ such that $a_{ij}/\sigma_{ij}$ are distinct within each block. Use ones outside the blocks. Perturb by $\varepsilon R^\top H R$, where $R$ sends each coordinate vector in block $i$ to $e_i$ and all unused ones to zero. Select one index $j_i$ in each block and set
+\[
+                  t_i=(a_{i j_i}-\varepsilon x_i)/\sigma_{i j_i}.
+\]
+The unselected principal block is invertible at $\varepsilon=0$. Its Schur complement, divided by $\varepsilon$, tends smoothly to $H+\diag(x)$. Each of the $D$ simple real solutions lifts, and distinct selections have different limits of $t$.
+
+For a missing symmetric pair the direction on its two coordinates has eigenvalues $1,-1$. Take both $a$'s equal to one. Whichever index was selected, the other diagonal tends to two. All unselected pivots are therefore positive for small $\varepsilon>0$. Taking $H$ from the positive semidefinite open set leaves the Schur complements positive semidefinite as well, by their exact corank. This proves the last assertion.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Real completions above the threshold}\label{odd}
+
+The flag calculation has a second use. Extra conditions can force an odd number of choices, even when the original finite count is even.
+
+\begin{theorem}\label{oddresult}
+A general real array of order $n$ admits a real diagonal completion of corank at least $s$ if
+\[
+                 n\ge 2^{s+1}-3
+       \quad\text{or, for symmetric data,}\quad n\ge 2^s-1.
+\]
+At these orders every real array of the indicated kind admits a real projective completion.
+\end{theorem}
+
+For ordinary data this improves $(4^s-1)/3$ in \cite[Proposition 4.1]{dressler-krone}. For instance corank three is guaranteed for general data in order thirteen instead of twenty-one. No positivity assertion is made here.
+
+\begin{proof}
+It suffices to prove the generic statement at the displayed orders. For larger orders use a Schur complement as in Corollary~\ref{NM:allfields}. Passing to limits in the compact product of real projective lines then gives the statement for all data.
+
+For symmetric arrays take $N=2^s-1$ and $\lambda=(2^{s-1},\ldots,2,1)$. The last condition gives $\dim(W\cap F_N)\ge s$. The number \eqref{strict} is odd. The multinomial coefficient is odd since the parts add without carries in base two, and each ratio of a difference to a sum has odd numerator and denominator after cancellation.
+
+In the ordinary case start with $(1)$ and form $\lambda$ at step $s\ge2$ by adding one to every old part and prepending a part $2^s-s+1$. The resulting $s$ parts sum to $N=2^{s+1}-3$, and the last part is $s$, so again $j_s=N$. In the notation of \eqref{ordinary}, the new $l$'s are $2^s$ followed by the old ones increased by one. The ratio of the new count to the old is
+\[
+                  \binom{2^{s+1}-3}{2^s}
+                  \prod_{i=1}^{s-1}\frac{2^s-(l_i+1)}{l_i+1},
+\]
+where the $l_i$ in the product are the old values. The binomial coefficient is odd by binary expansion, and the factors have odd numerator and denominator after cancellation since $0<l_i+1<2^s$.
+
+For a general real flag, nonreal solutions occur in pairs. Thus there is a real solution. The flags with $F_N$ a graph and the genericity properties in Theorem~\ref{flagcount} form a Zariski open set whose image contains a nonempty Zariski open set of graphs. Over any real graph in that open set, the choices of the remaining real flag are Zariski dense in the flag fiber. This proves the assertion for general real data.
+\end{proof}
+
+\section{Three questions on typical coranks}\label{dksection}
+
+\subsection{Ten missing diagonal entries}
+For the ordinary problem with $s=3$ we have $n=9$, $D=42$ and $b=504$. Thus Proposition~\ref{NM:curve} gives a smooth irreducible curve of genus $211$ in order ten. On the affine part where all entries are finite, each missing entry can take all but finitely many complex values. We will give real data for which even the projective curve has no real points.
+
+A three-plane $K\subset\RR^{10}$ gives a projective completion precisely when the coordinate form $x_i$ and the row form $(Ax)_i$ restrict to dependent forms on $K$ for every $i$. Equivalently, the restriction map to $K^*$ sends each of the ten planes spanned by these pairs into a line. Conversely every rank-three quotient of the space of forms arises this way, up to a change of basis. We give a construction by perturbing ten planes, followed by an explicit integer example with a bound on the perturbation.
+
+% quartets21
+\subsubsection{Two quartets}\label{sec:twoquartets}
+
+We construct ten real planes in $E=\CC^2\oplus\CC^2\oplus\CC$ which
+no real rank-three map sends into lines. All dimensions and maps
+are real unless otherwise indicated. We use complex multiplication
+to rotate the planes together.
+
+Call the three summands $A,B,C$. In each copy of $\CC^2$ use the
+four planes given by the coordinate axes and the graphs of $1$ and
+$i$. A map sending all four into lines has rank at most one.
+Otherwise the axis images are independent lines, so the two real
+forms on the axes must be proportional both before and after
+rotating one of them through a right angle.
+
+Take as the last two planes $C$ and
+\[
+            \{((h,-h),(h,-h),h): h\in\CC\}.
+\]
+Perturb only the graph planes. For vectors $(u,u)$ and $(w,iw)$
+in these planes on the $A$ side, add the corrections
+\[
+    \epsilon (4ic-m,m)\in B,\qquad \epsilon c\in C,\qquad
+    c=(-2+i)u-(1+i)w,\quad m=5u+3iw.
+\]
+Here and below the first plane receives the terms in $u$, the
+second those in $w$. Use the same rule from $B$ to $A$ with $m$
+replaced by $m-4\delta(m+w)$. We take $\delta=1/16$ and then
+$\epsilon>0$ sufficiently small.
+
+Suppose there are rank-three maps $T_\epsilon:E\to\RR^3$ sending
+these planes into lines for a sequence $\epsilon\to0$.
+Use orthonormal rows and take a limit. At the limit $A,B,C$
+have independent one-dimensional images by the four-plane
+observation. Rotate all coordinates by the same complex unit so the
+limit kills $1\in C$. Normalize the maps by sending fixed vectors
+$h_A\in A,h_B\in B,i\in C$ with independent limiting images to the
+standard basis. The limit now has rows $x,y,\operatorname{Im}$
+on the three summands. The last plane gives
+$x(1,-1)=y(1,-1)=0$. Write $x=(s,t,s,v)$ in real coordinates.
+
+Pick one nonzero vector killed by $T_\epsilon$ in each plane on
+the $A$ side. Multiply them by scalars, not all zero, so the sum
+of their $A$ components belongs to $\RR h_A$, possible by dimension
+modulo $\RR h_A$. Normalize the tuple to length one and pass to a
+limit. Its four $A$ components now sum to zero, since each belongs
+to $\ker x$. In particular the limiting graph arguments $u,w$ cannot
+both vanish. Apply the second and third rows to the sum before
+passing to the limit and divide by $\epsilon$. We obtain
+\[
+              y(4ic-m,m)=0,\qquad \operatorname{Im} c=0 .
+\]
+
+Write $u=p+iq,w=r+iz$, so $p=2q+r+z$. The two graph vectors and
+the cancelling vector on the first axis all lie in $\ker x$. Thus
+\begin{align*}
+ E_1&=2sp+(t+v)q=0,\\
+ E_2&=(s+v)r+(t-s)z=0,\\
+ E_3&=s(p+r)+t(q+z)=0 .
+\end{align*}
+Put $L=5q+3r=\operatorname{Im}m$. We have $\operatorname{Re}c=-(L+z)$.
+We claim that the two projective numbers
+\[
+              b=(v-t)/t,\qquad a=4(L+z)/L
+\]
+are either both infinite or both finite with $0<a-b<K$ for a
+fixed constant $K=16$.
+
+Indeed the determinant of the equations in $(q,r,z)$ at $t=0$ is
+$s(4s^2+3sv+v^2)$. Thus $t=0$ forces $s=q=r=0$. Conversely
+when $L=0$ substitute $r=-5q/3$. The determinant in $(s,t,v)$ is
+$q(15q^2+13qz+12z^2)/9$, so $q=r=s=t=0$. In the finite case set
+\[
+ P=16s^2+2sv+v^2+15t^2-2st,\qquad
+ Q=8s^2+6sv+2v^2+3t^2+tv .
+\]
+The leading minors of $P,Q,16Q-P$ are respectively $(16,239,224)$, $(8,24,19)$ and $(112,3695,35232)$. We get $a-b=P/Q$ by expanding
+\begin{align*}
+ \tfrac12\big[(L(v-5t)-4tz)Q+tLP\big]
+ &= (9sv-19st+3t^2-18tv+5v^2)E_1\\
+ &\quad +(10sv-14st-3t^2-12tv+3v^2)E_2\\
+ &\quad +(t-v)(8s-3t+7v)E_3 .
+\end{align*}
+Thus $0<a-b<16$.
+
+Write $a',b'$ for the corresponding numbers on the $B$ side.
+The two transverse conditions, the first being $y(4ic-m,m)=0$,
+now read
+\[
+                      b'=a,\qquad b=\frac{a'}{1-\delta a'} .
+\]
+If one number is infinite, the first equation and the claim make all four infinite, contrary to the second equation.
+Thus all are finite. Put $g=a'-b=(a'-b')+(a-b)\in(0,2K)$. Then
+\[
+            g=-\delta b(b+g)\le \delta g^2/4 ,
+\]
+impossible for $\delta<2/K$.
+
+Finally the ten planes admit independent representatives. At
+$\epsilon=0$ take $1$ on each axis and the vectors of argument $i$
+on the graphs, then $1\in C$ and the last vector of argument $i$.
+Independence persists. Use the representatives as coordinate vectors
+and a second vector of each plane as the corresponding row,
+after subtracting the diagonal coordinate. The obstruction persists
+on an open set by compactness of the orthonormal frames.
+
+\Needspace{4\baselineskip}
+\subsubsection{A circulant example}
+Number the coordinates modulo ten. Let $H$ be the circulant matrix
+\begin{equation}\label{circ}
+       H_{ij}=h_{j-i},\qquad h=(0,2,6,14,-8,11,-16,-2,-12,10).
+\end{equation}
+Suppose a three-plane $K\subset\RR^{10}$ is carried by $x\mapsto(x,Hx)$ into a product of lines. Write $p_{ijk}$ for its alternating Pl\"ucker coordinates. The two forms $x_i$ and $(Hx)_i$ restrict to dependent forms on $K$. Taking their determinant with $x_k$ gives
+\[
+         L_{ik}=\sum_j H_{ij}p_{ijk}=0\qquad(0\le i,k<10).
+\]
+A second set of equations comes from the Pl\"ucker relations
+\[
+ R_{ij}(a,b,c,d)=
+ p_{ija}p_{bcd}-p_{ijb}p_{acd}
+ +p_{ijc}p_{abd}-p_{ijd}p_{abc}=0.
+\]
+These follow by applying the determinant with rows $i,j$ to the alternating dependence of four rows of a frame for $K$. Put
+\[
+ P(r,abcd)=\sum_{i=0}^9 R_{i,i+r}(i+a,i+b,i+c,i+d),
+\]
+where the four digits indicate the offsets in order.
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{certificate}
+On the space of alternating arrays $p$, of dimension $120$, the form
+\begin{equation}\label{form}
+               1000\sum_{i,k}L_{ik}^2+2\sum_{(r,abcd,w)}w P(r,abcd)
+\end{equation}
+is at least $\tfrac19\sum_{i<j<k}p_{ijk}^2$ for the following twenty terms.
+\[
+ \begin{array}{crr@{\qquad}crr@{\qquad}crr@{\qquad}crr}
+  r&abcd&w&r&abcd&w&r&abcd&w&r&abcd&w\\ \midrule
+1 & 0369 & -10 & 2 & 0579 & -9 & 3 & 2579 & 10 & 4 & 1256 &  7\\
+1 & 0469 & -12 & 2 & 3589 &  5 & 3 & 2679 & -8 & 4 & 1459 &  4\\
+1 & 2379 & -20 & 3 & 1259 & -15 & 3 & 5689 & -16 & 5 & 0138 & 16\\
+1 & 3589 & -4 & 3 & 1689 &  9 & 3 & 5789 & 14 & 5 & 0289 &  5\\
+1 & 4579 & 22 & 3 & 2368 & 14 & 4 & 0127 & 13 & 5 & 2489 & -5\\
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Index the rows and columns of $M$ by increasing triples in lexicographic order. Represent $p_{abc}$ by its signed unit column, zero for a repeated index. Start $M$ at zero. For each $L_{ik}$, with column $v$, add $1000vv^\top$. For each term $2c p_{abc}p_{def}$ in the second sum, with signed columns $u,v$, add $c(uv^\top+vu^\top)$.
+
+The $120$ leading minors of $M$ are positive, the first two being $388000$ and $178576000000$. Those of $9M-I$ are also positive. To check either array, denote it by $M$ and start at $d=1$. For $k=1,\ldots,120$ put $a=M_{kk}$, check $a>0$, replace
+\[
+             M_{ij}\ \gets\ (aM_{ij}-M_{ki}M_{kj})/d\qquad(k<i\le j\le120),
+\]
+then put $d=a$. These divisions are exact. Successive Schur complements identify the pivots with the leading minors. Apply Sylvester's criterion to $9M-I$.
+\end{proof}
+
+In fact the linear residuals give an exact distance for any real
+$H$ of order at least three. The infimum squared Frobenius change
+in the observations allowing corank three or more is
+\[
+ \min_{V^\top V=I_3}\ \sum_{i:\,v_i\ne0}
+           \frac{\|L_{i\bullet}\|^2}{\|v_i\|^2},
+\]
+with $v_i$ the rows of $V$ and $p$ its maximal minors. Indeed
+$r_i=(HV)_{i\bullet}$ must become parallel to $v_i$ for a projective
+completion, with no condition if $v_i=0$. Now $L_{i\bullet}$ lists
+the inner products of $v_i\times r_i$ with the rows of $V$. Since
+$V$ is isometric, the summand is the squared length of the component
+of $r_i$ perpendicular to $v_i$. Subtract that component times
+$V^\top$ from row $i$. This is the shortest correction, with zero
+diagonal. The minimum exists by lower semicontinuity. Vertical
+slopes cost nothing in the infimum. Give their principal block
+large diagonal entries and compensate the vanishing Schur
+correction on the remaining block.
+
+For \eqref{circ}, Cauchy--Binet gives $\|p\|=1$, so
+$\sum_i\|L_{i\bullet}\|^2\ge1/9000$ by Lemma~\ref{certificate}.
+Since $\|v_i\|^2\le1$ and their sum is three, every repair has
+Frobenius norm at least $1/\sqrt{9000}$ and changes some row by
+at least $1/\sqrt{27000}$.
+Intersecting with the general locus gives the asserted smooth curves without real points. Real completions of corank three also occur on an open set, by prescribing one nonzero finite pivot and applying Theorem~\ref{NM:count} to the Schur complement.
+
+\subsection{Nine missing diagonal entries}
+Delete any principal position in \eqref{circ}. A real projective completion of corank three would extend to one for $H$ by adjoining a vertical line. This obstruction persists by compactness. At both orders Theorem~\ref{oddresult} supplies real corank at least two for general data, and no corank greater than three is typical by Lemma~\ref{incidence}.
+
+In order nine Theorem~\ref{NM:count} gives an open set with all forty-two solutions real. Join general points of the two open sets by a real path, counting projective completions along it. By a small perturbation the path misses the exceptional sets of complex codimension at least two and crosses the smooth branch transversely at finitely many points. Indeed their real loci have at least the corresponding real codimensions, and we may use a general polygonal path. At each crossing the sole ramified point is real by conjugation. The real version of \eqref{NM:fold} changes the number of real solutions by two. Thus every even count occurs between crossings, on an open set. General points of each such set have only finite solutions.
+
+\Needspace{14\baselineskip}
+\subsection{Two missing cyclic diagonals in order five}
+Write $U_i=\langle e_i,e_{i+1}\rangle$ in $\CC^5$, with indices modulo five. A candidate row space $V\in\Gr(2,5)$ must project modulo $U_i$ to a space containing the three given entries of row $i$. If $V\cap U_i=0$, this is one linear equation in Pl\"ucker coordinates, obtained by taking a determinant in $\CC^5/U_i$. When $V\cap U_i\ne0$ the same equation vanishes identically, so it is essential to exclude these spurious solutions.
+
+\begin{lemma}\label{NM:boundary}
+The locus of planes meeting a specified nonempty set of $k$ of the $U_i$ nontrivially has codimension greater than $k$ in $\Gr(2,5)$, or is empty.
+\end{lemma}
+\begin{proof}
+In $\PP^4$ we count lines meeting $k$ specified edges of the coordinate pentagon. For one edge the dimension is at most $1+3=4$. For two, choosing two distinct points gives dimension at most two, and lines through a common vertex have dimension three.
+
+For three edges a line through a common vertex of two must also meet the third, leaving at most one parameter. If the three points are distinct, their coordinate vectors satisfy a dependence with all coefficients nonzero. Among the three edges any vertex used by just one edge must have zero coordinate in its chosen point. Thus there is no isolated edge and the edges form a path of length three. The two outer points are the two inner vertices, so the line is the middle edge.
+
+For four edges the preceding argument forces a common vertex of two, since a coordinate edge meets only three edges including itself. The remaining two edges lie in the hyperplane omitting that vertex. The line meets this hyperplane once, hence goes through their common vertex as well. There are finitely many such lines, and none meets the fifth edge.
+\end{proof}
+
+Intersect the five linear equations with one more general real Pl\"ucker hyperplane. This gives a proper zero-dimensional intersection avoiding the spurious locus for general data. Indeed at a plane with $k$ bad rows the other $5-k$ conditions are independent linear conditions on distinct rows of the data. Including the extra hyperplane gives $6-k$ independent conditions on the parameters. Lemma~\ref{NM:boundary} makes the incidence over $k>0$ too small to dominate. Over $k=0$ its dimension equals the parameter dimension.
+
+To compute the degree of $\Gr(2,5)$, let $d(a,b)$ denote the degree of the locus $V\subset\CC^b$ meeting $\CC^a$ nontrivially, $1\le a<b\le5$. The hyperplane $p_{ab}=0$ on this locus has the two components obtained by lowering $a$ or $b$ by one, omitting invalid pairs. Indeed a basis adapted to the coordinate flag has last pivot positions at most $a,b$. The top minor vanishes exactly when some pivot drops. At each allowed single drop the missing pivot entry is a free local coordinate and the minor vanishes to first order. Thus $d(a,b)=d(a-1,b)+d(a,b-1)$ with $d(1,2)=1$, giving $d(4,5)=5$.
+
+The intersection therefore has odd length, so conjugation fixes a point. All its projected row spaces have dimension two, giving a real rank-at-most-two completion. Two adjacent rows have a fully observed two by two minor which is generically nonzero. This completes the proof of Theorem~\ref{typical}.\hfill$\square$
+
+The last argument finds a real completion by parity. It even
+admits a rational choice. The graph is connected, cubic and has ten
+vertices, so Theorem~\ref{cp:three} applies. This also gives a
+counterexample to the three-core conjecture. The octagon in
+Chapter~\unitref{prism23} gives a planar one of the same order.

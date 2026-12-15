@@ -1,0 +1,5 @@
+n=1 constructed=1 all_graph_orders_diags=2 same_rank=2 lower_rank=0 optimal=1 optimal_order_changed=0
+n=2 constructed=12 all_graph_orders_diags=96 same_rank=36 lower_rank=60 optimal=4 optimal_order_changed=2
+n=3 constructed=480 all_graph_orders_diags=30720 same_rank=2596 lower_rank=28124 optimal=116 optimal_order_changed=102
+n=4 constructed=40320 all_graph_orders_diags=41287680 same_rank=456028 lower_rank=40831652 optimal=4376 optimal_order_changed=4224
+n=5 constructed=5806080 all_graph_orders_diags=0 same_rank=0 lower_rank=0 optimal=0 optimal_order_changed=0

@@ -1,0 +1,13 @@
+Z/4 rows in dimension two, all 512 subsets of nine cyclic modules
+families 42363 strict intervals 17755 unordered distinct pairs 28219 orders violating submodularity 296
+Free rank two in length four, identity chart with 256 matrices, all 81 precision lists and their complements
+maximum excess counts [(0, 73), (1, 177), (2, 6)]
+Integral mixed-characteristic example, seven signed minors [4, 4, -4, -4, 4, 4, 30] all other triples odd
+Z/4 normalized lifts 64 valuation lists 64
+  broken lines and multiplicities [(1, 7), (3, 35), (5, 21), (7, 1)]
+F2[t]/t^2 normalized lifts 64 valuation lists 64
+  broken lines and multiplicities [(0, 1), (2, 21), (4, 35), (6, 7)]
+Z/8 normalized lifts 4096 valuation lists 1093
+F2[t]/t^3 normalized lifts 4096 valuation lists 1030
+Z[u]/(u^2-2,u^3) normalized lifts 4096 valuation lists 1030
+F4[t]/t^2 normalized lifts 4096 valuation lists 121

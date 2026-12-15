@@ -1,0 +1,13 @@
+Two facts, prices 1 or 2: 243 systems, 387 retained rule occurrences.
+  Single-head systems: 81, free tree and shared costs differ in 0.
+Three facts, unit prices: 524288 systems, 1002496 retained rule occurrences.
+  Single-head systems: 4096, free tree and shared costs differ in 192.
+Three facts, fixed mixed prices: 524288 systems, 1270528 retained rule occurrences.
+  Single-head systems: 4096, free tree and shared costs differ in 320.
+Hidden construction, two visible facts: 424 tables reproduced among 1024 systems.
+  Only free-goal test passes: 25, only last-goal test passes: 136, neither: 439.
+Two-fact tree systems: 3364 have a shared response, 3197 do not.
+Forks n=2: 4 distinct active inequalities, 400 plans checked.
+Forks n=3: 8 distinct active inequalities, 7688 plans checked.
+Forks n=4: 16 distinct active inequalities, 163216 plans checked.
+Forks n=5: 32 distinct active inequalities, 3095072 plans checked.

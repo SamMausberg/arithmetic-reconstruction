@@ -1,0 +1,5 @@
+2517 families of size at most four agree under both inversions
+7232 meet-closed families, 1152 with equality, nonnegative W and a law at q=9/10
+430 generated lattices checked by subfamilies of at most four at q=3/4
+Every triple in the six-element lattice passes. The four-event atom is q(1-q)(1-2q).
+1099 labelled simple graphs on one to five vertices, all independent-set digits recovered

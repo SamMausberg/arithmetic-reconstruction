@@ -1,0 +1,9 @@
+m=1, p=4, selected minors=2, nonsingular Jacobian minor of order 2
+m=1, p=6, selected minors=9, nonsingular Jacobian minor of order 9
+m=2, p=6, selected minors=4, nonsingular Jacobian minor of order 4
+m=2, p=8, selected minors=13, nonsingular Jacobian minor of order 13
+m=3, p=8, selected minors=7, nonsingular Jacobian minor of order 7
+m=3, p=10, selected minors=18, nonsingular Jacobian minor of order 18
+m=4, p=10, selected minors=11, nonsingular Jacobian minor of order 11
+m=4, p=12, selected minors=24, nonsingular Jacobian minor of order 24
+m=2, p=6, P nonzero, all selected minors vanish, omitted border nonzero

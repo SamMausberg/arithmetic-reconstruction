@@ -1,0 +1,5 @@
+F2, n=5, m=1: 120 instances, 45 feasible, 107 lifts.
+F3, n=5, m=1: 27 instances, 10 feasible, 15 lifts.
+F2, n=7, m=2: 9 instances, 6 feasible, 33 lifts.
+Seven clique-dimension tests at ranks two and four: 9 lifts.
+All selected deletions and extensions passed.

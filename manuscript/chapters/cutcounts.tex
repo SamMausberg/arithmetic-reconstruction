@@ -1,0 +1,666 @@
+\newcommand{\cut}{\mathrm{Cut}}
+\newcommand{\hc}{\mathrm{HC}}
+\newcommand{\vnp}{\mathrm{VNP}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\ind}{\mathbf1}
+
+\noindent
+Put $d=q-1$ for a prime power $q=p^e$. Give each edge $uv$ of the
+complete graph on $0,\ldots,N-1$ one variable $X_{uv}=X_{vu}$.
+Bürgisser's polynomial \cite[(28)]{cm:b} is
+\[
+ \cut_N^q(X)=
+ \sum_{\substack{x\in\bits^N\\ x_0=0,\ x\ne0}}
+ \ \prod_{u<v:\,x_u\ne x_v} X_{uv}^{d}.
+\]
+For a triangle and $q=2$ this is $XY+XZ+YZ$. Over $\F_2$ a zero
+forces the endpoints to agree and every other edge can be erased.
+Add one to the answer to include the constant assignment.
+
+Now take $\lambda\in\F_4$ of order three. Sum over the middle
+bit $z$ of the following star, keeping $x$ and $y$ fixed.
+The labels give the factors for unequal bits.
+\[
+\begin{tikzpicture}[baseline=(z.base)]
+ \node (x) at (0,.57) {$x$};
+ \node (y) at (0,-.57) {$y$};
+ \node (z) at (1.25,0) {$z$};
+ \node (r) at (2.7,0) {$0$};
+ \draw (x)--node[above] {$\lambda$}(z)
+       (y)--node[below] {$\lambda$}(z)
+       (z)--node[above] {$-\lambda^2$}(r);
+\end{tikzpicture}
+\qquad
+ \begin{pmatrix}
+ 1-\lambda^4 & \lambda(1-\lambda^2)\\
+ \lambda(1-\lambda^2)&0
+ \end{pmatrix}.
+\]
+Only the last entry vanishes. Three stars with separate middle
+bits cube the entries, so the resulting table is NAND.
+
+\begin{theorem}
+Let $K=\F_{p^b}$. If $b\mid e$ or $|K|=9$,
+evaluation of $\cut^q$ at $K$-points takes deterministic polynomial
+time. For every other $b$ the family is $\vnp$-complete over $K$
+under $c$-reductions. One oracle gate suffices, with polynomial
+inputs of bounded degree. For $b>e$ the inputs can be affine.
+\end{theorem}
+
+The exponent stays $q-1$ when we enlarge the field. This is
+essential. With exponent $p^b-1$ we would be back to erasing edges.
+In particular, among proper extensions of $\F_q$ the only easy
+evaluation case in the first clause is $\F_9/\F_3$. Here $e\mid b$
+and $b>e$, so $b\mid e$ is impossible.
+
+\section{What one oracle gate must compute}
+
+Here a $c$-reduction is a polynomial-size arithmetic circuit
+with oracle gates for members of polynomially bounded order. All
+identities are polynomial identities, even over finite fields.
+Pointwise evaluation alone would give a weaker conclusion.
+In particular the two conclusions of the theorem are not stated
+to be mutually exclusive.
+
+Over $\F_q$, Bürgisser \cite[Theorem 6.1]{cm:b} proved conditional
+nonmembership in $\mathrm{VP}$ and conditional incompleteness
+under $c$-reductions. His proof uses extensions of growing
+degree to read off coefficients \cite[(32)]{cm:b}. Our first
+task is to dispense with the growth. We will use the following
+form of a Boolean verifier twice.
+
+\begin{lemma}\label{cm:marks}
+Every $\vnp$ family over a field $K$ has a representation
+\[
+                 \sum_{b:\,F(b)=1}\ \prod_{j:\,b_j=1} A_j,
+\]
+where $F$ is a CNF of width at most three, $A_j$ is a scalar or
+an indeterminate, and the number of bits and clauses is polynomial.
+Marks $A_j$ may repeat.
+\end{lemma}
+\begin{proof}
+Write the family as a sum over Boolean witnesses of a polynomial
+computed by a polynomial-size arithmetic circuit. Take the
+homogeneous parts through its degree $D$, counting witness
+variables as well. This costs a polynomial in $D$ per gate by
+convolution at products. Collapse degree-zero parts to constants,
+and write subtraction using $-1$.
+
+Choose one output degree. At a sum choose one incoming wire,
+even when the two have the same source. At a product visit both
+children in order. The resulting trees have polynomial size.
+At any one depth the positive degrees sum to at most $D$.
+Depth is at most the size of the new circuit, and constant
+children are leaves. A constant output needs just one leaf.
+
+A Boolean circuit checks a proposed tree in traversal order,
+with unique zero padding, together with the witness. Reject a
+tree containing a witness leaf of value zero. Other witness leaves
+contribute one. For each leaf position and each possible scalar
+or indeterminate there is a bit saying that this factor occurred
+there. This uses only polynomially many positions and labels.
+Mark those bits accordingly and all other bits by one.
+Expansion of the arithmetic circuit gives precisely the claimed sum.
+Encode the Boolean circuit by forbidding each incorrect row of each
+binary gate's truth table and require acceptance. Each valid input
+extends uniquely to the gate bits.
+\end{proof}
+
+Conversely the cut enumerator belongs to $\vnp$. On binary spins
+the inequality indicator is $x_u+x_v-2x_ux_v$. Use it to select
+between $1$ and $X_{uv}^d$ on every edge, sum over all nonroot
+bits and subtract one.
+
+\section{The available edge weights}\label{loc:cutcounts-3}
+
+Put $Q=p^b$ and suppose $b\nmid e$. The nonzero constant factors
+available on a cut edge form the cyclic group
+\[
+         H=(K^\times)^d,\qquad h=|H|
+           =\frac{p^b-1}{p^{\gcd(b,e)}-1}>\sqrt Q .
+\]
+Indeed, the gcd in the denominator is a proper divisor of $b$.
+A factor $w$ on the edge to the root gives the unary table $(1,w)$.
+Unspecified edges have factor one. Tables with disjoint internal
+bits multiply on their common terminals, by distributivity.
+Repeated factors on a single edge are implemented by multiplying
+the inputs to that edge. We allow a common nonzero scalar on a
+table, removing the accumulated scalar by a single multiplication
+outside the oracle.
+
+\begin{lemma}\label{cm:sign}
+The unary table $(1,-1)$ is available up to a nonzero scalar.
+\end{lemma}
+\begin{proof}
+Let $U$ be the set of obtainable nonzero ratios of unary entries,
+second over first. It contains $H$ and is closed under products.
+By finiteness it is a group. Suppose $-1\notin U$. Choose
+$\lambda\in H$ with $\lambda^2\ne1$, possible since $h\ge3$.
+
+Given a bit with unary ratio $t\in U$, join it to a new terminal
+by a factor $\lambda$ and sum over the old bit. The resulting
+ratio is
+\[
+                          \frac{t+\lambda}{1+\lambda t}.
+\]
+Neither entry vanishes by the assumption on $-1$. Thus the ratio
+belongs to $U$. Put $r=|U|$. The polynomial
+\[
+                   (T+\lambda)^r-(1+\lambda T)^r
+\]
+vanishes on $U$ and has degree less than $r$ since $\lambda^r=1$.
+Yet its coefficient of $T^{r-1}$ is
+$r(\lambda-\lambda^{-1})\ne0$, a contradiction.
+\end{proof}
+
+Choose a generator $\lambda$ of $H$. We have $h\ge3$, with $h=4$
+only for $Q=9$. Outside that case the first three entries
+of the star at the start of the chapter are nonzero. Its negative unary factor
+is available by Lemma~\ref{cm:sign}. Take $Q-1$ copies to give
+the NAND table. To impose a positive clause on bits $x_i$, sum
+over another bit $z$ to obtain
+\[
+      \sum_{z=0}^1(-1)^z\prod_i\mathrm{NAND}(z,x_i)
+                   =1-\prod_i(1-x_i).
+\]
+A positive two-bit clause together with NAND says that the bits
+are complementary. Supply a complement for any bit used negatively.
+This implements arbitrary CNFs.
+
+\section{Writing a variable as a sum of powers}\label{loc:cutcounts-5}
+
+It remains to mark a bit by $X$ instead of $X^d$. This is the
+unrestricted polynomial Waring problem. The strategy of
+representing the indeterminate goes back to Paley, as discussed
+by Liu and Wooley \cite[p.~2]{cm:w}. Here is a proof for precisely
+the exponents we need.
+
+\begin{lemma}\label{cm:waring}
+Suppose $b\nmid e$. Every polynomial in $K[X]$ is a sum of
+$d$th powers in $K[X]$. When $b>e$, the polynomial $X$ itself
+is a sum of $d$th powers of affine polynomials.
+\end{lemma}
+\begin{proof}
+In every finite extension $E$ of $K$ the $d$th powers span $E$
+additively. Indeed the estimate for $h$ in \S\ref{loc:cutcounts-3} applies with
+$b$ replaced by any multiple of $b$, since no such multiple
+divides $e$. The additive span is closed under products and
+contains one. It is a subfield of size greater than $\sqrt{|E|}$.
+
+If $b>e$, interpolate $(X+T)^d$ in $T$ at $d+1$ distinct
+points $a_i$ of $K$. The coefficient of $T^{d-1}$ is $dX$, with
+$d$ invertible. Thus $X=\sum_i c_i(X+a_i)^d$. Expand each $c_i$
+as a sum of $d$th powers in $K$ and absorb each power into its
+affine factor.
+
+For the general case let $A$ be the subring of sums of $d$th
+powers in $K[X]$. It contains $K$. Its fraction field contains
+$X^d$ and $(X+1)^d$, hence $X$. Indeed any conjugate $Y$ of
+$X$ must satisfy $Y=\zeta X$ and $Y+1=\eta(X+1)$ for $d$th
+roots of unity $\zeta,\eta$. Transcendence gives $\zeta=\eta=1$
+and $X$ is separable over $K(X^d)$.
+
+Clear common denominators of $1,X,\ldots,X^{d-1}$ in this
+fraction field. Since $X^d\in A$, some nonzero $f\in A$ then
+satisfies $fK[X]\subseteq A$. We need only work modulo $f$.
+The Chinese remainder theorem gives a product of finite local
+rings, and we can represent one component at a time with zero
+in all the others. In each component first represent the residue
+by the finite field argument and lift the summands arbitrarily.
+The error lies in the maximal ideal $\mathfrak m$.
+Every element of $\mathfrak m$ has the form $(1+y)^d-1$ since
+$1+\mathfrak m$ is a finite $p$-group. This too is a sum of
+$d$th powers, using $p-1$ copies of one for the minus sign.
+\end{proof}
+
+To apply a mark, introduce one selector per summand in its
+representation. Require exactly one when the marked bit is set
+and none otherwise, using clauses. An empty list forces the bit
+to zero. For the summand $P(X)^d$ give the selector's edge to
+the root input $P(X)$. The ability to sum these representations
+is precisely what the clause construction supplies.
+
+The field and exponent are fixed. All the lists and tables have
+bounded size per use, and the nonconstant inputs occur on separate
+edges. Adding one to the oracle output and removing the overall
+scalar gives Lemma~\ref{cm:marks} with the requested marks.
+This proves the one-call assertion.
+
+\section{Evaluating cuts by components and quadratic sums}
+
+If $b\mid e$, every nonzero element of $K$ has $d$th power one.
+The zero edges form equality constraints. If their
+graph has $c$ components, including isolated vertices, the answer
+is $2^{c-1}-1$ in the field \cite[Lemma 6.2]{cm:b}.
+
+Over $\F_9$ with $e$ odd, contract the same equalities and multiply
+parallel factors. Choose $i$ of order four. The sum, including
+the constant assignment, is
+\[
+    \sum_x i^{A(x)},\qquad
+    A(x)=a_0+\sum_v a_v x_v+2\sum_{u<v} b_{uv}x_ux_v\pmod4,
+\]
+because $[x_u\ne x_v]=x_u+x_v-2x_ux_v$. Eliminate a bit with
+terms $cx+2xL(y)$, where $L$ is a parity. Its sum contributes
+\[
+ 1+i^c(-1)^L=
+ \begin{cases}
+ (1+i^c)i^{-cL},& c\text{ odd},\\
+ 2\,[L=c/2\bmod 2],& c\text{ even}.
+ \end{cases}
+\]
+For odd $c$, lift the parity to the sum of its bits minus twice
+the sum of their pair products modulo four. This identity follows
+by adjoining one bit at a time. For even $c$, check a constant
+constraint or solve for one remaining bit and substitute its
+affine parity. That substitution preserves the displayed form.
+In a linear term use the lift just given, including a constant
+bit if needed. In a doubled product only parity matters. Reduce
+$y_j^2$ to $y_j$.
+
+Each step removes at least one bit, with only a quadratic table
+of coefficients to update. Finally subtract one. This completes
+the proof of the opening theorem.
+
+\section{Recovering coefficients from the formal enumerator}\label{cm:coeff}
+
+A circuit for the formal enumerator gives access to quantities
+which the two evaluation algorithms need never compute. Here
+is a direct reduction with all powers and multiplicities retained.
+It also handles infinite fields.
+
+\begin{theorem}\label{cm:formal}
+Let $K$ be any field in which $d=q-1$ is invertible. A circuit
+for $\cut^q$ yields circuits for each fixed $\vnp$ family with
+polynomial overhead in the family index and circuit size, at
+polynomially bounded oracle orders. If $K$ is infinite, $\cut^q$
+is $\vnp$-complete under $c$-reductions.
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{cm:marks} replace scalar marks other than one by
+indeterminates. Denote the resulting polynomial by $V(Z)$.
+Make one group of choices for each bit (zero or one) and one
+for each clause (its satisfying local assignments). Join choices
+in the same group and choices which disagree on a common bit.
+In the resulting graph $G$ on $m$ vertices, an independent set
+of size the number $g$ of groups picks exactly one choice per
+group. The clause choices are forced once the bit choices are
+known. Mark only the chosen-one alternatives of bit groups.
+
+Write $x_v$ for the bit selecting vertex $v$. For $M=m+1$,
+\[
+  2\sum_v x_v-2M\sum_{uv\in E(G)}x_ux_v
+   =\sum_v(2-M\deg v)x_v + M\sum_{uv\in E(G)}[x_u\ne x_v].
+\]
+The left side equals $2g$ exactly for the desired sets.
+Make a cut with a root and an extra bit $a$. Use input $t^M$
+on graph edges. Positive unary coefficients give powers of $t$
+on root edges. For a negative coefficient $-b_v$, put $t^{b_v}$
+on the edge from $a$ to $v$. At $a=1$ this adds the constant
+$b_v$ to the required unary exponent. Multiply root inputs by
+the appropriate marks, starting with one on unused edges.
+
+Give the edge from the root to $a$ input $t^B$, where $B$ is one
+more than the sum of all the preceding nonnegative edge exponents.
+With $b$ the sum of the $b_v$, it follows that
+\[
+              [t^{d(B+b+2g)}]\cut_{m+2}^q=V(Z^d).
+\]
+Here $Z^d$ means coordinatewise power. The requested exponent
+excludes $a=0$, and all degrees are polynomially bounded.
+
+To remove the powers let $D$ bound $\deg V$. Compute
+$R_j(u)^d=1+uZ_j\bmod u^{D+1}$ with $R_j(0)=1$. The unknown
+coefficient at each successive order occurs with multiplier
+$d$, so this uses only division by $d$. Substitute these roots
+in $V(Z^d)$ and retain terms through degree $D$ in $u$.
+The result is exactly $V(1+uZ)$. Set $u=1$, shift $Z$ by $-1$,
+and restore the scalar marks.
+
+Given the gates of a circuit, perform both coefficient operations
+by truncated convolution. Even gates of very high degree present
+no difficulty. Over an infinite field we can instead interpolate
+at polynomially many points, first in $t$ and then in $u$.
+The second degree before truncation is at most $dD^2$.
+This gives the oracle reduction.
+\end{proof}
+
+Bürgisser asks about $\cut^2$ over the rationals
+\cite[p.~86]{cm:b}. De Rugy-Altherre gives a completeness proof
+with nonsymmetric variables \cite[Lemma 7]{cm:r}. The reduction
+above uses the original symmetric convention. It requires
+access to the gates for the coefficient argument over small
+fields. The one-call construction in \S\S\ref{loc:cutcounts-3}--\ref{loc:cutcounts-5} avoids this requirement
+by summing auxiliary bits.
+
+\section{Hamiltonian cycles and restrictions}\label{loc:cutcounts-10}
+
+Let $\hc_n$ sum $\prod_i Z_{i,\pi(i)}$ over permutations consisting
+of a single cycle. Use a verifier listing the cities in order,
+starting with city one. Check that every city occurs once.
+Mark the bits for successive ordered pairs including the return.
+There is one encoding per permutation, with no factor $n$.
+
+\begin{corollary}\label{cm:lb}
+Assume Theorem~1.1 of \cite{cr:open} for exact circuits. Over every
+field in which $d$ is invertible, exact circuits for $\cut_N^q$
+have size at least
+\[
+            \exp\!\left(\Omega_q\left(
+                    \frac{(\log N)^2}{(\log\log N)^2}\right)\right)
+\]
+for all sufficiently large $N$ at fixed characteristic.
+\end{corollary}
+\begin{proof}
+The external bound is $\exp(c(\log n)^2/(\log\log n)^2)$ for
+$\hc_n$, for an absolute $c>0$ and all sufficiently large $n$
+depending on characteristic. Gates are binary addition,
+subtraction and multiplication, with free variables and scalars.
+We use only its exact-circuit consequence. Theorem~\ref{cm:formal}
+and the verifier above cost a polynomial factor in $n$ per gate,
+with order at most $n^C$ for some constant $C$. Extra vertices
+are tied to the root by zero inputs, all other new inputs one.
+Take $n=\lfloor N^{1/C}\rfloor$ and absorb the polynomial loss.
+\end{proof}
+
+The reduction is independent of that recent lower bound. The
+superpolynomial bound for $\hc_n$ in \cite[Theorem 1.1]{cr:anth}
+would also suffice for nonmembership in $\mathrm{VP}$.
+
+How much does the Boolean decision problem see of this?
+Take one bit $z_{uv}$ per unordered pair. For $0<u<v$ impose
+\[
+                   z_{uv}=z_{0u}\mathbin{\mathrm{xor}}z_{0v}
+\]
+by four clauses each. Its weighted model count with weights
+$(1,X_{uv})$ is $1+\cut_N^2(X)$. The number of clauses is
+linear in the number of bits.
+
+Under \emph{any} partial assignment of the bits, label the
+prescribed edges by their parities. Propagate spins from one
+vertex per component. Contradiction on a cycle means no solution.
+Otherwise flip each component independently except the root's.
+Thus consistency, construction, verification, uniform sampling
+and exact counting all take polynomial time. There are exactly
+$2^{c-1}$ solutions for $c$ components. Even allowing every
+coordinate restriction leaves this shortcut intact. As in the
+tour example (Chapter~\unitref{tour23}), a lower bound on a formal polynomial
+does not oblige a decision algorithm to construct it.
+
+\section{Four more graph enumerators}
+
+Mahajan and Saurabh \cite[\S3]{cm:m} give five examples of
+conditional intermediate complexity over $\F_q$. Consider first
+$\mathrm{VC}^q$, $\mathrm{Sat}^q$, $\mathrm{CIS}^q$ and
+$\mathrm{3DM}^q$. As before, every weight means the $d$th power
+of the supplied input.
+
+\begin{theorem}\label{cm:more}
+For $K=\F_{p^b}$ with $b\nmid e$, each of these four
+enumerators is $\vnp$-complete over $K$ by one oracle call,
+even when $K=\F_9$. For $b\mid e$ their evaluations are in
+polynomial time.
+\end{theorem}
+\begin{proof}
+In $\mathrm{VC}^q$ sum over all subsets of vertices, marking
+selected vertices and covered edges. A pair weight $w$ contributes
+$w^{x\lor y}$. For $w\in H$ this gives the interaction
+$\theta^{xy}$ with $\theta=w^{-1}$ by cancelling the two unary
+factors $w^x,w^y$. Choose $\theta$ of order at least three.
+We can obtain unary ratio $-1$. Indeed the argument of
+Lemma~\ref{cm:sign} now uses the map
+$t\mapsto (1+\theta t)/(1+t)$. If $-1$ is missing, the polynomial
+$(1+\theta T)^r-(1+T)^r$ vanishes on the group of $r$ ratios,
+has degree below $r$ and has nonzero linear coefficient.
+The same reasoning applies since nonzero unaries on a terminal
+can be multiplied, using fresh internal vertices each time.
+
+Sum out a bit $z$ with unary ratio $-\theta^{-2}$ and two such
+interactions to get $1-\theta^{x+y-2}$. Powering by $Q-1$
+gives NAND. The construction of \S\S\ref{loc:cutcounts-3}--\ref{loc:cutcounts-5} applies, with selector
+weights on the vertices themselves. The polynomial
+$\mathrm{Sat}^q$ sums over truth assignments, marking true
+variables and satisfied three-clauses. It contains this vertex
+cover sum. Use $x\lor y\lor f$ for an edge and force $f=0$
+with two auxiliary bits by giving their positive three-clause
+weight zero. All unused weights are one.
+
+For $\mathrm{CIS}^q$ sum over subsets of edges, marking used
+edges and their incident vertices once each. With edge factors
+$w_{uv}$ and vertex factors $y_v$ the result is
+\[
+     \sum_{S\subseteq V}\prod_{v\in S}y_v
+               \prod_{v\notin S}(1-y_v)
+               \prod_{uv\subseteq S}(1+w_{uv}).
+\]
+Indeed expand each vertex contribution as $y_v$ plus
+$1-y_v$ times the indicator of isolation. Unused graph edges
+now have weight zero. We will only need bipartite graphs.
+
+The nonzero $1+w$ for $w\in H$ generate $K^\times$. Their group
+contains $H$, since a generator $\lambda$ of $H$ is
+$(1+\lambda)/(1+\lambda^{-1})$. If the group were proper, take a
+nontrivial complex multiplicative character $\chi$ trivial on
+it and put $\chi(0)=0$. All sums of two elements of $H$ would
+have character one unless zero. Hence
+\[
+ h^2(h-1)^2
+ \le\left|\sum_{x,y\in H}\chi(x+y)\right|^2
+ \le h\sum_{x\in K}\left|\sum_{y\in H}\chi(x+y)\right|^2
+ =h(Qh-h^2).
+\]
+The diagonal correlations are $Q-1$. Off the diagonal,
+$(x+y)/(x+y')$ takes every value except one as $x$ runs through
+$K\setminus\{-y'\}$, giving correlation $-1$.
+The inequality contradicts $h\ge1+\sqrt Q$.
+
+Set $y_v\in H\setminus\{1\}$ at any ordinary vertex.
+Its unary ratio $y_v/(1-y_v)$ can now be changed to any nonzero
+ratio by joining it to leaves pinned in $S$ by $y=1$. Choose
+$\theta=1+w$ with $\theta^2\ne1$ and $\theta\ne0$.
+Such a $w\in H$ exists since only $-1,-2$ can be excluded.
+We have the interaction $\theta^{xy}$ again. All logical bits
+can lie on the left and all NAND centres on the right.
+For polynomial marks use a pinned leaf with edge $P(X)^d$,
+giving $1+P(X)^d$. Insert these summands together with $-1$
+summands in the selector construction. Thus only constant
+unaries are needed elsewhere.
+
+Finally $\mathrm{3DM}^q$ sums over arbitrary subsets of triples
+and marks the touched vertices once. Use the two parts of the
+bipartite graph and a single vertex of weight one in a third
+part. Allow only triples corresponding to edges and this vertex.
+Pad the parts with isolated vertices. This gives exactly the
+bipartite $\mathrm{CIS}^q$ sum.
+
+Membership follows in each case by summing the indicated
+Boolean indicators with their marks. When $b\mid e$, every
+factor at a field point is zero or one. In the first two sums
+a forbidden covered edge or satisfied clause fixes its literals,
+and forbidden vertices fix further bits. Check consistency and
+count free bits. In the last two sums delete forbidden edges
+or triples and any meeting a forbidden vertex. Every remaining
+subset is allowed.
+\end{proof}
+
+\section{Forcing one successor in a walk}
+
+For the last polynomial in \cite[\S3]{cm:m} we specify the
+direction convention. A closed walk of length $N$ on $N$ vertices
+starts at its least vertex and visits it only once before returning.
+The polynomial $\mathrm{Clow}^q$ marks every edge on every use
+and every visited vertex on its \emph{first} use only. In the
+next theorem the edges are directed and opposite entries are
+independent. Edges absent from a construction now have
+input zero. Unlabelled vertices and present edges have weight one.
+
+\begin{theorem}\label{cm:walk}
+For $b\nmid e$ directed $\mathrm{Clow}^q$ is $\vnp$-complete over
+$\F_{p^b}$ under $c$-reductions. Two oracle calls suffice.
+\end{theorem}
+\begin{proof}
+Use the directed Hamiltonian cycle polynomial, with one tour
+per cyclic ordering, complete under projections over every
+field \cite[p.~2, \S1.1]{cr:open}. We give the reduction explicitly.
+First consider one piece of a walk with a specified entrance and
+exit. We want its contribution when traversed $k$ times to equal
+\[
+         f(0)=1,\qquad f(k)=[k\equiv1\bmod (Q-1)]\quad(k>0).
+\]
+For each internal vertex of weight $\lambda$ allow a binary
+availability variable $\xi$ with weights $1-\lambda,\lambda$.
+A path through that vertex is allowed only when $\xi=1$.
+Sum over the availabilities \emph{after} all traversals.
+A vertex never used contributes one. A vertex used any positive
+number of times contributes $\lambda$, as required.
+
+Take a chain of $l$ such vertices, with $\lambda$ generating $H$.
+Provide a separate exit after each prefix, including the empty
+one. For instance, here is the chain with three tests. Each
+sloping arrow denotes the sum over its own set of exit paths.
+\[
+\begin{tikzpicture}[x=1.35cm,y=1cm,baseline=(o.base)]
+\node (a) at (0,0) {in};
+\node (b) at (1,0) {$\xi_1$};
+\node (c) at (2,0) {$\xi_2$};
+\node (d) at (3,0) {$\xi_3$};
+\node (o) at (1.5,-1.05) {out};
+\draw[->] (a)--(b);
+\draw[->] (b)--(c);
+\draw[->] (c)--(d);
+\foreach \v/\n/\side in {a/0/left,b/1/left,c/2/right,d/3/right}{
+ \draw[->] (\v)--node[pos=.42,\side]{$c_{\n}$}(o);
+}
+\end{tikzpicture}
+\qquad
+\begin{array}{c|l}
+ \text{first unavailable}&\text{sum of paths}\\\hline
+ 1 & c_0\\
+ 2 & c_0+c_1\\
+ 3 & c_0+c_1+c_2\\
+ \text{none}&c_0+c_1+c_2+c_3
+\end{array}
+\]
+With availabilities fixed, the sum from entrance to exit is
+\[
+             c_0 + c_1\xi_1+c_2\xi_1\xi_2+\cdots+
+                        c_l\xi_1\cdots\xi_l.
+\]
+Each $c_j$ can be any scalar by summing parallel paths with
+weights from $H$, using fresh vertices of weight one.
+Pad with unit edges to give all paths equal length.
+Thus the value $a_j=\sum_{i\le j}c_i$ when the first unavailable
+vertex is $j+1$ can be prescribed arbitrarily.
+The weight of that case is $(1-\lambda)\lambda^j$.
+
+These weights repeat with period $h$ and span $K$ additively.
+For every $a\in K^\times$ use disjoint positions $j<l$ of
+total weight $a^{-1}/(Q-1)$ and prescribe $a_j=a$ there.
+Use zero elsewhere, including at $l$. This needs only constant
+length since $K$ and $d$ are fixed. For $k>0$ the $k$ traversals
+are independent once availability is fixed. Their sum is
+\[
+                   \frac1{Q-1}\sum_{a\in K^\times}a^{k-1}=f(k).
+\]
+If there is no traversal, summing all availabilities gives one.
+Every path through a piece of the walk is counted separately.
+We can sum over its internal choices because all the possible
+routes have equal length and share no internal vertices with
+any other piece. Repeated traversals of the same piece use one
+common availability assignment.
+
+At each city use a fresh copy of the piece. Follow it by a binary
+tree choosing one outgoing arc. Put another copy on every tree
+edge and pad so that every trip between cities has the same
+length. A leaf leads to its destination with mark $Z_{ij}^d$.
+Make city one the least vertex, with a mandatory path before
+its piece. The city piece and tree edges all have fresh internal vertices.
+We want exactly $n$ trips. Let $T$ be their total
+length including the mandatory path, which is traversed just
+once. There can be more than $T$ vertices in the construction.
+
+Choose $P$ larger than both $T$ and the current vertex count.
+At one internal vertex of the mandatory path attach a directed
+cycle of length $P$ with all weights one. It can be taken any
+number of times. Use order $N=T+2P$, padding with isolated
+vertices. Subtract the oracle value with the head weight zero
+from that with weight one to require the head.
+
+At any used branch the number arriving is one modulo $Q-1$.
+Each of the two outgoing counts is zero or one modulo $Q-1$,
+and a positive count must be one modulo $Q-1$. Hence exactly
+one outgoing edge is used. This holds also at the root of a
+choice tree by the city piece. Each visited city therefore has
+a single successor. Repeating a city before the return would
+trap the walk on a cycle missing its head. Consequently at most
+$n$ trips survive. Their length including the mandatory path,
+but omitting the optional cycle, is at most $T$ and congruent
+to $T$ modulo $P>T$. It is exactly $T$. The optional cycle is
+traversed twice, in only one way. The answer is $\hc_n(Z^d)$.
+
+For actual completeness replace every arc by parallel equal-length
+paths whose weights sum to $Z_{ij}$ using Lemma~\ref{cm:waring}.
+Choose $T,P,N$ after this replacement.
+Each arc of a surviving tour is traversed exactly once.
+The same argument now gives $\hc_n(Z)$. Membership follows by
+checking the walk and its first visits. For $b\mid e$ all edge
+and vertex weights are zero or one. Delete forbidden vertices
+and edges and count walks by matrix powers for each possible
+head, allowing only larger vertices internally.
+\end{proof}
+
+\section{Formal lower bounds over the original fields}
+
+There is a short way to import a formal circuit lower bound for
+all five families over their original fields. A circuit over
+$\F_{p^b}$ works unchanged in a fixed extension $\F_{p^{bm}}$
+with $bm>e$. Apply Theorems~\ref{cm:more} and~\ref{cm:walk}
+there with the tour verifier. The call orders and arithmetic
+overhead are polynomial in $n$. Subject to the same external
+bound as Corollary~\ref{cm:lb}, all five therefore lie outside
+$\mathrm{VP}$, with the directed convention for walks. This
+consequence concerns formal computation. Incompleteness under
+$c$-reductions over the original fields is a separate question.
+
+What if opposite edges of a walk are given the same variable?
+The preceding argument for directed walks no longer applies.
+In fact, if the characteristic is two the contribution of
+Hamiltonian tours of length greater than two cancels in pairs.
+Here too a formal circuit would give one for $\hc_n$.
+
+In odd characteristic, replace every city $j$ by a path
+$j^-\,j^0\,j^+$ and put an edge of weight $Z_{ij}^d$ from
+$i^+$ to $j^-$ for each arc $ij$ with $i\ne j$. Use unit
+weights on path edges and zero elsewhere. Give each vertex
+input $t$. The coefficient of $t^{3nd}$ in order $3n$ requires
+a visit to every vertex. Every middle vertex forces traversal
+of its path. The two directions of traversal give
+$2\hc_n(Z^d)$.
+
+In characteristic two the surviving walks of order $2r$ are
+precisely the walks equal to their reverse, i.e.\ a path of
+$r$ steps, possibly with repetitions, followed by its reverse.
+The head still cannot recur. Split city one into $1^+,1^-$.
+Attach a starting leaf $s$ to $1^+$ by a chain with $n^2$
+new internal vertices, and a final leaf to $1^-$. Use the
+three-vertex paths above for the other cities. Call all these
+$B$ vertices mandatory. Subdivide each possible arc edge by
+one optional vertex $v_{ij}$. All present edges have weight one.
+
+Set $r=B+n-1$. The chain ensures we have room in order $2r$
+for all optional vertices. Pad with isolated vertices and make
+$s$ the least vertex. Give mandatory vertices input $t$ and
+$v_{ij}$ input $uZ_{ij}$. Extract
+\[
+                           [t^{dB}u^{dn}].
+\]
+The first half must visit $B+n$ distinct vertices in $B+n$
+positions. Its two leaves force its endpoints and $s$ must
+be first. The paths through the other cities force their
+orientations successively, starting at $1^+$. Thus one such
+half occurs for each directed tour. Each optional vertex pays
+only once, giving $\hc_n(Z^d)$ even in characteristic two.
+
+The coefficient and power operations of \S\ref{cm:coeff} finish
+the transfer in either case. We have made no assertion here of
+a finite-field oracle reduction for symmetric walks.

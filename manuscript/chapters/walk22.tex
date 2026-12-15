@@ -1,0 +1,730 @@
+\newcommand{\EE}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\noindent
+How many entries of a random matrix must be jointly uniform before one can infer that the matrix has large rank? Suppose, for instance, that we want rank greater than $n^{3/4}$ over $\F_2$. Up to constant factors the answer is
+\[
+                         \frac{n^{3/2}}{\log^2 n}.
+\]
+At a sufficiently large constant times this order one can let someone see the entire matrix and then change fewer than $c n^{5/4}\log^2 n$ entries of their choice. The same rank conclusion holds with probability tending to one.
+
+What happens between this bound and quadratic distance? There are two affine spaces whose uniform laws agree on every set of $\lfloor c'n^{3/2}\rfloor$ entries. In one space every matrix has distance of order $n^{5/4}\log^2 n$ from rank at most $\lfloor n^{3/4}\rfloor$. In the other every matrix has distance of order $n^2$. To construct the first space we start with matrices of low rank and allow arbitrary changes on a fixed set of positions. One set has to meet the support of every short linear relation.
+
+For a matrix $M$ over $\F_q$ write
+\[
+ R_M(r)=\min_{\rk L\le r}\wt(M-L),\qquad
+ \wt(E)=|\{(i,j):E_{ij}\ne0\}|.
+\]
+Fix the prime power $q$. Logarithms are to base $q$ unless specified, and constants may depend on $q$.
+
+\begin{theorem}\label{ri:involution}
+A deterministic algorithm, given $n$, constructs in time polynomial in $n$ a matrix $M$ over $\F_q$, with $M^2=I_n$, such that simultaneously for $1\le r<n$,
+\begin{equation}\label{RI:bound}
+             R_M(r)\ge c n^2\min\left\{1,\frac{\log^2(n/r)}r\right\}.
+\end{equation}
+In characteristic two one may also require $M=M^\top$ with every diagonal entry equal to one.
+\end{theorem}
+
+Say a law on matrices is $k$-wise uniform if its projection to any $k$ or fewer entries is uniform. No independence of the rows or columns is assumed.
+
+\begin{theorem}\label{ri:uniform}
+There are constants $a,b,c,C>0$ such that, for all sufficiently large $n$ and $\log n\le r\le a n$, the following hold. Put $D=r/\log(n/r)$.
+\begin{enumerate}
+\item If the law of $M$ is $\lceil CD^2\rceil$-wise uniform, then \eqref{RI:bound} holds with probability at least $1-q^{-r}$.
+\item There is a linear space $H$ of matrices of rank at most $r$ whose uniform law is $\max(1,\lfloor bD^2\rfloor)$-wise uniform. Some translate of $H$ consists entirely of matrices satisfying \eqref{RI:bound}.
+\end{enumerate}
+\end{theorem}
+
+The matrix in Theorem~\ref{ri:involution} supplies the translation in Theorem~\ref{ri:uniform}. Theorem~\ref{sparse:thm} below gives the two spaces in the opening example for general ranks. Their existence proof uses a count of the short words in a linear code supported on a prescribed set of coordinates.
+
+\subsection*{Comparison of the bounds}
+
+Alon and Cohen \cite[Theorem~3 and Claim~4.2]{ac} use sums of elements of a small-bias set to bound distances to subspaces. Here we put a small-bias set on each side of a bilinear form. Each side accounts for one logarithm. The lists suited to one rank may span too small a space for another. We combine the matrices in one square and recover any summand by subtracting a simultaneous translate of the rows and columns.
+
+Alman \cite[Theorem~1, Lemma~2]{al} uses powers of correlations of random signed column sums for the Walsh--Hadamard matrix over $\F_3$. Zhou and Li \cite[Theorems~1.1--1.2]{zl} obtain, at orders $n=q^d$, the lower bound of order $n^2\log^2 n/r$ over fixed finite fields at $r=\lfloor n^\alpha\rfloor$ for $0<\alpha<1/2$. Their bound at $\lfloor\sqrt n\rfloor$ is $\Omega(n^{3/2}\log n\log\log n)$. Theorem~\ref{ri:involution} gives $\Omega(n^{3/2}\log^2 n)$ there and continues through $1/2<\alpha<1$.
+
+Using the spectral plane hypothesis in \cite[Hypothesis~F]{tom}, Tomar \cite[Corollary~5.13]{tom} obtains the larger bound $(n^2/r)2^{\Omega(\sqrt{\log r})}$ at polynomial ranks, in particular for a binary family. For constant error, Kominers and Thaler \cite[Theorem~1.2]{kt} use spectral methods to reach rank $2^{\Omega(\sqrt{\log n})}$ for Walsh--Hadamard matrices in characteristic different from two. The proofs below use elementary finite field estimates. At $r=\lfloor\gamma n\rfloor$ with $0<\gamma<1$ fixed, \eqref{RI:bound} gives only a linear lower bound. In particular this misses the $n^{1+\epsilon}$ target at half rank in Valiant's Problem~4 \cite{val}.
+
+\section{A test using both sides of the matrix}
+
+Choose a nontrivial additive character $\chi$ of $\F_q$. One step is $a e_i$, where $i$ is uniform on $[n]$ and $a$ is independently uniform on $\F_q^\times$. Let $X,X',Y,Y'$ be independent, each the sum of $t\ge1$ independent steps, with repetitions allowed. Put
+\begin{equation}\label{walk}
+ B_t(M)=\EE\chi\big((X-X')^\top M(Y-Y')\big).
+\end{equation}
+For fixed $X,X'$ the average over $Y,Y'$ is an absolute square. In particular $B_t(M)$ is real and nonnegative.
+
+For one step $U$ put
+\[
+      \beta(z)=\EE_U\chi(U^\top z)
+              =1-\frac{q\,\wt(z)}{(q-1)n}.
+\]
+Indeed averaging $\chi(ab)$ over $a\ne0$ gives $w(b)=1$
+for $b=0$ and $w(b)=-1/(q-1)$ otherwise.
+
+\begin{lemma}\label{RI:price}
+Suppose $M=L+E$, $\rk L\le r$ and $\wt(E)=\delta n^2$.
+Put $a=1-q\delta/(q-1)$ and $p_0=\Pr(X=X')$. Then
+\begin{equation}\label{priceeq}
+  B_t(M)\ge q^{-r} B_t(E)\ge q^{-r}a^{4t^2}.
+\end{equation}
+More precisely, for either the row or the column space $C$ of $L$,
+\begin{equation}\label{ri:loss}
+ q^r B_t(M)-a^{4t^2}
+  \ge p_0\left((1-a^{2t})^2+
+            \sum_{0\ne v\in C}\beta(v)^{2t}\right).
+\end{equation}
+Equality throughout \eqref{priceeq} holds exactly when
+$\rk L=r$, $E=0$ (or the all-ones matrix if $q=2$), and
+every nonzero vector of both spaces has weight $(1-1/q)n$.
+\end{lemma}
+\begin{proof}
+Write $H=X-X'$, $Z=Y-Y'$ and $l=\rk L$. Both differences
+are sums of $2t$ independent steps. Split according to whether
+$L^\top H=0$. On this event replace $M$ by $E$ and express its
+indicator as $q^{-l}\sum_{v\in\operatorname{im}L}\chi(H^\top v)$.
+Averaging first in $Z$ off the event and in $H$ on it gives
+\[
+ B_t(M)=\EE_H\mathbf1_{L^\top H\ne0}\beta(M^\top H)^{2t}
+           + q^{-l}\sum_{v\in\operatorname{im}L}
+                      \EE_Z\beta(EZ+v)^{2t}.
+\]
+The summand for $v=0$ inside the sum is $B_t(E)$.
+Every other contribution is nonnegative. This is the reason
+for using differences of two independent walks. For the others
+keep just $Z=0$. Transpose to exchange the two spaces.
+
+Now $A=\beta(EZ)$ has $\EE A=\EE_U\beta(E^\top U)^{2t}
+\ge a^{2t}$ by convexity. Put $d=a^{2t}\in[0,1]$.
+In $B_t(E)=\EE A^{2t}$ subtract the tangent to $x^{2t}$ at
+$d$. Its mean is at least $d^{2t}$ and the excess is nonnegative.
+At $Z=0$ the excess is
+$1-d^{2t}-2t d^{2t-1}(1-d)\ge(1-d)^2$, by the geometric sum.
+This proves both bounds.
+
+As $B_t(E)\ge p_0>0$, equality requires $l=r$. The two
+remainders force $|a|=1$ and the stated weights. Conversely
+either allowed $E$ kills all differences $Z$ and its transpose
+kills all $H$, so the displayed identity gives equality.
+\end{proof}
+
+The sum in \eqref{ri:loss} measures a familiar deviation from
+uniformity. For $C=\operatorname{im}L$ it is
+$q^l\sum_{u\in\operatorname{im}L^\top}
+(\Pr(L^\top X=u)-q^{-l})^2$ by character orthogonality.
+
+Thus a single small value of $B_t(M)$ excludes all the proposed changes of a given size. In particular, if $B_t(M)\le q^{-r-u}$ for $u>0$, then
+\begin{equation}\label{consequence}
+ \frac{R_M(r)}{n^2}\ge(1-q^{-1})\left(1-q^{-u/(4t^2)}\right).
+\end{equation}
+
+\section{How much independence suffices?}
+
+\begin{proof}[Proof of Theorem~\ref{ri:uniform}, first part]
+For fixed values of the four vectors in \eqref{walk}, the character uses at most $4t^2$ entries. Its mean under a $4t^2$-wise uniform law is zero unless $X=X'$ or $Y=Y'$, by averaging at a single nonzero coefficient. Hence
+\[
+        \EE_M B_t(M)\le 2\Pr(X=X')\le 2\binom nt(t/n)^{2t}
+           \le 2(\mathrm e t/n)^t \qquad(t\le n).
+\]
+For the middle inequality, no position can occur just once among $2t$ steps summing to zero. All positions therefore lie in some set of size $t$.
+
+Write $l=\log(n/r)$ and take $t=\lceil 12r/l\rceil$. Since $r\ge\log n$, we have $t\le13r/l$. Taking $a$ sufficiently small gives $\log(n/(\mathrm e t))\ge l/2$, so the mean is at most $2q^{-6r}$. Except with probability at most $q^{-r}$, we have $B_t(M)\le q^{-3r}$. Use \eqref{consequence} with $u=2r$ and $1-q^{-v}\gg_q\min(1,v)$ for $v\ge0$.
+\end{proof}
+
+For the converse we prescribe a space for the columns of one summand and a space for the rows of another. The minimum weights of the two sets of relations will multiply.
+
+\begin{lemma}\label{RI:space}
+Let $A$ and $B$ have $n$ rows and respectively $a_1,a_2$ columns. Let $d_1,d_2$ be the minimum weights of nonzero vectors in $\ker A^\top,\ker B^\top$, assumed nontrivial. The space
+\[
+ H=\{AU+VB^\top:U\in\F_q^{a_1\times n},\ V\in\F_q^{n\times a_2}\}
+\]
+has upper rank at most $a_1+a_2$. Its uniform law is $(d_1d_2-1)$-wise uniform and fails to be $d_1d_2$-wise uniform.
+\end{lemma}
+\begin{proof}
+Every sum has rank at most $a_1+a_2$. A projection of a uniform linear space is uniform on its image. This image is proper exactly when there is a nonzero linear relation supported in the chosen positions. For $H$ the matrices $P$ of relations satisfy
+\[
+                        A^\top P=0,\qquad PB=0.
+\]
+A nonzero column forces at least $d_1$ nonzero rows, each of weight at least $d_2$. Conversely the outer product of two minimum weight vectors gives equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ri:uniform}, second part]
+Take $a_1=a_2=\lfloor r/2\rfloor$. There is an $A$ with $d_1>j=\lfloor\rho D\rfloor$ for a sufficiently small constant $\rho>0$. Indeed for uniform $A$ each nonzero vector is killed by $A^\top$ with probability $q^{-a_1}$. For $j\ge1$ there are at most $(\mathrm e q n/j)^j$ vectors of weight at most $j$, by covering their supports by $j$-sets. The logarithm of this bound is at most
+\[
+         \rho r\left(1+\frac{\log(\mathrm e q l/\rho)}l\right)<r/3,
+             \qquad l=\log(n/r)\ge1,
+\]
+by monotonicity of $x\log(\mathrm e q n/x)$ and choice of $\rho$. For $j=0$ no condition is needed. Take $B=A$ in Lemma~\ref{RI:space} and $b=\rho^2/2$. For $j=0$ take $H$ to be the space of constant matrices, which already gives uniform single entries.
+
+For any $T$, every $M\in T+H$ satisfies $R_M(r)\ge R_T(2r)$, since subtracting an element of $H$ costs at most $r$ in rank. Apply Theorem~\ref{ri:involution} at $2r$, decreasing $a,c$ if necessary. Translation preserves uniform projections.
+\end{proof}
+
+The same projections give identical transcript laws for any adaptive inspection of at most $\max(1,\lfloor b D^2\rfloor)$ entries. Fix the internal randomness. Each leaf prescribes values on at most that many entries. Likewise the expectations agree for every sum of functions each depending on at most that many entries. Over $\F_2$ this includes every real multilinear polynomial of that degree. The conclusion concerns its mean, and does not assert agreement after thresholding the polynomial.
+
+\section{A construction for one rank}
+
+Call a list $(v_i)_{i\le n}$ in $\F_q^m$ of bias at most $\eta$ if
+\begin{equation}\label{bias}
+          \left|\frac1n\sum_i w(f(v_i))\right|\le\eta
+            \quad\text{for every nonzero linear form }f.
+\end{equation}
+Equivalently, after multiplying a uniform member by a uniform nonzero scalar, every nontrivial additive character has mean of modulus at most $\eta$.
+
+\begin{lemma}\label{RI:gram}
+Let $(v_i),(v'_j)$ be lists as in \eqref{bias}, in spaces of dimension $m$ with a nondegenerate bilinear pairing. For $K_{ij}=\langle v_i,v'_j\rangle$ one has
+\[
+                            B_t(K)\le q^{-m}+2\eta^{2t}.
+\]
+\end{lemma}
+\begin{proof}
+Let $S$ be the sum of $2t$ independent, independently scaled members of the second list. Character orthogonality gives
+\[
+                \Pr(S=0)=q^{-m}\sum_f\EE\chi(f(S))\le q^{-m}+\eta^{2t},
+\]
+where $f$ runs through all linear forms. This is precisely the random sum with coefficients $Y-Y'$. Conditional on $S\ne0$, each fixed value of $S$ defines a nonzero linear form on the first list. The average contributed by the $2t$ steps of $X-X'$ is then at most $\eta^{2t}$.
+\end{proof}
+
+For instance take $m=8r$ and $\eta\le(r/n)^\kappa$ for a fixed $\kappa>0$. With
+\begin{equation}\label{length}
+              t=\left\lceil\frac{2r}{\kappa\log(n/r)}\right\rceil
+\end{equation}
+we get $B_t(K)\le3q^{-4r}$. For $q^r\ge3$, \eqref{consequence} gives
+\begin{equation}\label{RI:one}
+          \frac{R_K(2r)}{n^2}\ge (1-q^{-1})(1-q^{-r/(4t^2)}).
+\end{equation}
+We retained a factor two in the rank for the subtraction in the next section.
+
+\begin{lemma}\label{inner}
+Let $U$ be a power of $q$ and $1\le k\le U$. In time polynomial in $U$ one can construct a list of length $U$ in $\F_q^k$ of bias $O_q((k/U)^{1/4})$.
+\end{lemma}
+\begin{proof}
+Here are details so that only polynomial time in the matrix order is required. For a rational $0<\eta\le1/2$ we first obtain bias at most $2\eta$ with length a power of $q$ at most $C_q k/\eta^3$. Choose the least $s\ge1$ with $s q^s\ge k/\eta$. Thus $s q^s=O_q(k/\eta)$.
+
+In $\F_q^s$ construct a list of length $L$, the least power of $q$ at least $16 q s/\eta^2$. For successive choices $c_i$ keep the sum
+\[
+          \sum_{f\ne0}\sum_{\sigma=\pm1}
+          \prod_{i\text{ chosen}}(1+\sigma(\eta/2)w(f(c_i)))
+\]
+from increasing. The average multiplier under a uniform choice is one for each summand. Enumerate the $q^s$ choices and all forms, using rational arithmetic. If any absolute mean in \eqref{bias} were at least $\eta$, one product would be at least $\exp(L\eta^2/4)>2q^s$, by $\ln(1+x)\ge x-x^2$ for $|x|\le1/2$. This exceeds the initial sum.
+
+Identify the $k$ coordinates of a message with the first $k$ base field coordinates of $\lceil k/s\rceil$ polynomial coefficients over $\F_{q^s}$, filling any excess with zeros. Evaluate at all $q^s$ points and apply the $L$ linear forms with coefficients $c_i$ to every value. A nonzero message has a zero evaluation on a fraction at most $(\lceil k/s\rceil-1)/q^s\le\eta$. At each other point the inner mean has modulus at most $\eta$. The resulting $q^s L$ linear forms on the messages give the desired list by taking their coefficient vectors.
+
+Take $\eta$ a power of two between $(k/U)^{1/4}$ and $2(k/U)^{1/4}$. For $k/U$ small enough this gives $q^s L\le U$, so equal repetitions fill the list. For larger ratios even the zero list satisfies the asserted bound on increasing the implicit constant. One can use this fallback whenever the length exceeds $U$ or $\eta>1/2$. All fields here have polynomial size in $U$, so even finding irreducible polynomials by trial division takes polynomial time. The rational products also have polynomial bit length.
+\end{proof}
+
+\section{One matrix for all ranks}
+
+We explain the subtraction first. Let $Q=q^h$ and number rows and columns by $(x,u)\in\F_Q\times[U]$. Suppose we have $h$ matrices $K_j$ unchanged by replacing $x,y$ by $x+z,y+z$ in their row and column indices. Write $x=\sum_{j=0}^{h-1}x_j e_j$ in a fixed basis over $\F_q$. Form
+\begin{equation}\label{simul}
+       D_{(x,u),(y,v)}
+         =\sum_{j=0}^{h-1} x_j(K_j)_{(x,u),(y,v)}.
+\end{equation}
+Denote simultaneous translation by $z$ by $\tau_z$. Then
+\[
+       \tau_{e_j} D-D=K_j,\qquad
+       R_D(r)\ge\tfrac12 R_{K_j}(2r).
+\]
+Indeed the difference of two permuted copies of an error has at most twice its weight, even if its support was chosen after seeing every summand.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.59cm,y=.59cm]
+\foreach \a/\b/\c in {0/0/0,1/0/1,2/1/0,3/1/1}{
+  \node at (\a+.5,4.45) {$\b\c$};
+  \node at (-.55,3.5-\a) {$\b\c$};
+  \node at (\a+9.5,4.45) {$\b\c$};
+  \node at (8.45,3.5-\a) {$\b\c$};
+}
+\foreach \x/\y in {0/0,1/1,2/2,3/3}{
+  \fill[black!13] (\x,3-\y) rectangle ++(1,1);
+  \fill[black!13] (\x+9,3-\y) rectangle ++(1,1);
+}
+\foreach \k/\l in {0/0,1/1,2/2,3/3}{
+\foreach \i in {0,1,2,3}{
+  \pgfmathtruncatemacro{\p}{mod(\i+\k,2)+2*mod(floor(\i/2)+floor(\k/2),2)}
+  \node at (\i+.5,3.5-\k) {$\p$};
+  \node at (\i+9.5,3.5-\k) {$\p$};
+}}
+\foreach \off in {0,9}{
+ \begin{scope}[shift={(\off,0)}]
+ \draw[step=.59cm,black!50] (0,0) grid (4,4);
+ \draw (0,0) rectangle (4,4);
+ \end{scope}}
+\draw[very thick] (0,2) rectangle ++(1,1);
+\draw[very thick] (11,0) rectangle ++(1,1);
+\draw[->] (4.45,2) -- (7.65,2) node[midway,above] {$+10$};
+\end{tikzpicture}
+\caption{Four elements of $\F_4$, written in binary coordinates. The entries label the four possible differences $x-y$ by $0,1,2,3$. The marked pair moves from $(01,00)$ to $(11,10)$. Its difference stays fixed and the first coordinate of $x$ changes by one.}
+\end{figure}
+
+\subsection{Translation invariant pairings}
+
+Take a power $d$ of $q$, with $1\le d\le Q$, and a list $a(u)\in\F_Q^p$, $u\in[U]$, of bias at most $\eta$ as vectors in dimension $ph$ over the base field. Write
+\begin{equation}\label{trans}
+         K_{(x,u),(y,v)}
+         =\Tr_{\F_Q/\F_q}\left((x-y)^{d-1}
+                              \sum_{i=1}^p a_i(u)a_i(v)\right).
+\end{equation}
+For $d=1$ the first factor is identically one. This matrix is translation invariant and satisfies Lemma~\ref{RI:gram} with
+\[
+                        m=pdh,\qquad \text{bias at most }\eta+(d-1)/Q .
+\]
+To see this, use the lists $\big(a_i(u)x^j\big)_{i\le p,\,0\le j<d}$ on both sides. The identity
+\[
+                (x-y)^{d-1}=\sum_{j=0}^{d-1}x^j y^{d-1-j}
+\]
+follows by multiplying by $x-y$. Thus the pairing reverses the $d$ positions in each block and applies the trace pairing, which is nondegenerate. Indeed $\Tr(z)=z+z^q+\cdots+z^{q^{h-1}}$ is a nonzero polynomial of degree less than $Q$ and multiplication by any nonzero scalar permutes the field.
+
+Every nonzero linear form on the list is consequently of the form
+\[
+        \Tr\left(\sum_i a_i(u) f_i(x)\right)
+\]
+where the $f_i$ have degree less than $d$ and at least one is nonzero. At most $d-1$ values of $x$ kill all the $f_i$. For each remaining $x$ use the bias bound on $a(u)$.
+
+\subsection{Choosing the scales for a single involution}
+
+\begin{proof}[Proof of Theorem~\ref{ri:involution}]
+First take $n=Q^4$ with $U=Q^3$, and construct $D$ of order $n$. For $0\le j<h$ set
+\[
+                  m_j=h q^{4j},\qquad \beta=m_j/n.
+\]
+Use $K_j=0$ if $\beta$ exceeds a sufficiently small constant $\beta_0$ depending only on $q$. Otherwise let $d$ be the largest power of $q$ not exceeding
+\[
+              \min\{m_j/h,\ \max(1,Q\sqrt\beta)\},
+         \qquad p=\left\lceil\frac{m_j}{dh}\right\rceil .
+\]
+Then $m_j\le pdh\le2m_j$ and
+\[
+          d/Q\le\beta^{1/4},\qquad ph/U\le 2q\sqrt\beta .
+\]
+For the first inequality use $1/Q\le\beta^{1/4}$. For the second, if $d=m_j/h$ then $p=1$ and $h/U\le\sqrt\beta$ since $h\le Q^2$. Otherwise $d\ge Q\sqrt\beta/q$ and $ph/U\le2\beta Q/d$.
+
+Choose $a(u)$ by Lemma~\ref{inner} in dimension $ph$ and use \eqref{trans}. The two lists for $K_j$ have bias at most $C_q\beta^{1/8}$. Decreasing $\beta_0$ gives bias at most $\beta^{1/16}$. All cutoffs can be fixed rational constants for fixed $q$.
+
+For $h\le r\le c_0 n$ take the least $j$ with $m_j\ge 8r$. For large $h$ such an index exists since $m_{h-1}=hn/q^4$. We have $\beta<8q^4r/n$. Choose $c_0$ small enough that $\beta\le\beta_0$ and $\beta^{1/16}\le(r/n)^{1/32}$. Apply \eqref{length}--\eqref{RI:one} with $\kappa=1/32$, which only needs $m\ge 8r$. Since $r\ge h=(\log n)/4$, we have $t=O_q(r/\log(n/r))$. The subtraction in \eqref{simul} proves \eqref{RI:bound} for $D$ throughout this range. For smaller $r$ use monotonicity at $h$.
+
+Finally, for arbitrary large order $N$, take the largest $n=q^{4h}$ with $4n\le N$. Thus $n\asymp_q N$. Use the involution
+\[
+                       \begin{pmatrix} I_n&D\\0&-I_n\end{pmatrix}
+\]
+and adjoin an identity to reach order $N$. In characteristic two one can instead take
+\[
+           S=\begin{pmatrix}0&D\\D^\top&0\end{pmatrix},\qquad
+           P=\begin{pmatrix}I_{2n}\\I_{2n}\end{pmatrix},\qquad
+           I_{4n}+P S P^\top .
+\]
+This has the stated properties since $P^\top P=0$ and the diagonal of $S$ vanishes. In either case restriction to $D$ preserves the lower bound up to a constant for $r\le c_0 n$, since $\log(N/r)=\log(n/r)+O_q(1)$. For larger $r$ use $R_M(r)\ge N-r$, as a single change costs at most one rank. Indeed $\log(N/r)\ll_q (N-r)/N$ in this range. The finitely many smaller orders are covered by the identity on decreasing $c$.
+\end{proof}
+
+\needspace{12\baselineskip}
+\section{Explicit affine spaces and the limits of the walk test}
+\subsection{An explicit pair of affine spaces}
+
+For $r\le n^{1-\alpha}$ with fixed $0<\alpha<1$ the two spaces in Theorem~\ref{ri:uniform} can both be constructed in polynomial time, allowing $b$ to depend on $\alpha$. Take $s=\lceil\log n\rceil$ and $j=\lfloor r/(2s)\rfloor$. For $j\ge1$ form the columns
+\[
+                (1,x,\ldots,x^{j-1})^\top
+                \qquad (x\text{ in a list of } n \text{ distinct elements of }\F_{q^s}).
+\]
+Expand each entry over $\F_q$ to obtain $A^\top$ with $js\le r/2$ rows. Any $j$ columns are independent, by the Vandermonde determinant. Take $B=A$ in Lemma~\ref{RI:space}. Here $j+1>r/(2s)\gg_\alpha D$. For $j=0$ again use constant matrices. Translate by the matrix of Theorem~\ref{ri:involution}. Thus even given the two spaces in advance one cannot tell from these inspections which space was sampled uniformly.
+
+If one gives up the algorithm for finding the translate, the distance can be raised to $c' n^2$ for all $r\le a n$ with $a$ sufficiently small. Indeed there are at most $q^{4nr}$ products of an $n$ by $2r$ matrix with a $2r$ by $n$ matrix. For $u=\lfloor c'n^2\rfloor\ge1$ each has at most $(\mathrm e q n^2/u)^u$ neighbours within $u$ changes. For small $a,c'$ their union has size less than $q^{n^2}$. Take any $T$ outside the union. Every matrix in $T+H$ then has $R_M(r)>u$. In particular, at small fixed positive $r/n$ two distributions agree on every projection to a sufficiently small positive fraction of the square, while the distance between their supports is a positive fraction of the square.
+
+\subsection{Why the walk test loses logarithms}
+
+The logarithms in \eqref{RI:bound} are forced if one uses only \eqref{consequence}, even with exact knowledge of $B_t$ for every $t$. The terms with $X=X'$ alone give
+\[
+      B_t(M)\ge \Pr(X=X')\ge |\supp X|^{-1}
+          \ge \left(\frac{t}{\mathrm e q(n+t)}\right)^t .
+\]
+Indeed $X$ is specified by a multiset of $t$ positions and $t$ scalars. To get a positive bound at rank $r$, one needs $r<t\log(\mathrm e q(1+n/t))$. For $1\le r\le n/2$ this implies $t\gg_q r/\log(n/r)$. To check this, substitute $t=\lambda r/\log(n/r)$ in the increasing right hand side and take $\lambda$ sufficiently small. Hence the exponent $u/(4t^2)$ in \eqref{consequence} is at most
+\[
+           \frac{\log(\mathrm e q(1+n/t))}{4t}
+                     \ll_q\frac{\log^2(n/r)}{r}.
+\]
+The collision is present for every matrix, including a uniform random one. Any further gain by this method would have to use more information than the unconditioned mean in \eqref{walk} and its lower bound in \eqref{priceeq}.
+
+% sparsewalk
+\section{How much independence forces a larger distance?}\label{sec:sparse}
+
+For $r=\lfloor n^{3/4}\rfloor$, Theorem~\ref{ri:uniform} forces a distance of order
+$n^{5/4}\log^2 n$ at independence of order $n^{3/2}/\log^2 n$.
+Increasing the independence by a factor of order $\log^2 n$ need
+not improve the distance at all. A further constant factor forces
+quadratic distance.
+
+\begin{theorem}\label{sparse:thm}
+Put $L=\log(n/r)$ and $\delta=L^2/r$. There are constants $C,c,a>0$
+depending only on $q$ such that for all sufficiently large $n$ and
+$CL^2\le r\le an$ the following hold.
+\begin{enumerate}
+\item Every $64r^2$-wise uniform law has
+$R_M(r)\gg n^2$ except with probability $q^{-\Omega(r^2)}$.
+\item There is a linear space $H$ whose uniform law is
+$\lfloor cr^2\rfloor$-wise uniform and for which
+$R_M(r)\ll\delta n^2$ for every $M\in H$.
+There are translates $T+H$ and $T'+H$ on which respectively
+\[
+                 R_M(r)\asymp\delta n^2,\qquad
+                 R_M(r)\asymp n^2
+\]
+hold for every member.
+\end{enumerate}
+\end{theorem}
+
+For the first part choose a uniform square of order $m=8r$ by
+selecting rows and columns independently. The entries of this
+submatrix are jointly uniform. The number of matrices of order $m$
+within $\epsilon m^2$ changes of rank at most $r$ is at most
+\[
+                   q^{2mr}(\mathrm e q/\epsilon)^{\epsilon m^2},
+\]
+by factoring the rank summand and counting the errors. Thus for
+small fixed $\epsilon>0$ this event has probability
+$q^{-\Omega(r^2)}$. If $R_M(r)\le\epsilon n^2/2$, a fixed successful
+set of changes meets the random square in at most $\epsilon m^2$
+positions with probability at least one half. This proves the claim.
+
+For the second part we allow arbitrary entries on one additional
+set $S$ in Lemma~\ref{RI:space}. A relation must now vanish on $S$.
+We need one small set meeting every nonzero relation of weight at
+most $cr^2$. For this we first count the possible rows of such a
+relation once a set of columns has been fixed.
+
+\subsection{Words in a prescribed set of positions}
+
+For $B\subseteq[n]$ let $V(B,u)$ denote the vectors supported in $B$
+of weight at most $u$. Take $a$ small enough that $L\ge1$.
+There is an $n$ by $\lfloor r/2\rfloor$ matrix $A$ for which
+$\mathcal C=\ker A^\top$ has minimum weight at least $d=\eta r/L$,
+with $\eta>0$ a small constant, and
+\begin{equation}\label{sparse:rank}
+ |V(B,u)|\le q^{r/8}
+ \quad\Longrightarrow\quad
+ \dim\langle \mathcal C\cap V(B,u)\rangle\ll |B|L/r
+\end{equation}
+simultaneously for all $B,u$. Indeed take $A$ uniform. The minimum
+weight estimate fails with probability $q^{-\Omega(r)}$ by the count
+in the proof of Theorem~\ref{ri:uniform}. For $b=|B|\ge d$, there are at most
+$(\mathrm e n/b)^b=q^{O(bL)}$ choices of $B$. Use the largest integral
+radius at most $b$ satisfying the hypothesis. For a fixed $B$ the
+probability that $j$ independent words in this ball belong to
+$\mathcal C$ is at most
+\[
+               q^{rj/8-j\lfloor r/2\rfloor},
+\]
+by a union bound over ordered lists. Taking $j=\lceil KbL/r\rceil$
+for a sufficiently large constant $K$ and summing over $b\ge d$
+proves existence. Here $d$ tends to infinity uniformly, since either
+$r\ge\sqrt n$ or $L\ge(\log n)/2$ and $r\ge CL^2$. Smaller sets
+contain no nonzero word.
+
+\begin{lemma}\label{sparse:list}
+For a sufficiently small constant $c>0$ and every $B$ of size $b\ge1$,
+\[
+                  |\mathcal C\cap V(B,2cr^2/b)|\le q^{O(L)}.
+\]
+\end{lemma}
+\begin{proof}
+Put $u=2cr^2/b$. The larger ball $V(B,2u)$ has logarithmic size
+$O_q(\sqrt c\,r)$. This is immediate for $b\le2\sqrt c\,r$.
+Otherwise write $x=b/(2\sqrt c\,r)>1$ and bound the logarithm by
+\[
+             2u\log(\mathrm e qb/(2u))
+                   =2\sqrt c\,r\,\log(\mathrm e q x^2)/x .
+\]
+Choose $c$ so that \eqref{sparse:rank} applies to this ball and
+all its restrictions to subsets of $B$. For $b\le r$ that estimate
+suffices on its own.
+
+Let $h=b/r>1$ and take $Z$ uniform on the list in question. We
+bound its entropy in base $q$. Write $p_i=\Pr(Z_i\ne0)$, so
+$\sum_i p_i\le u=2cr/h$. The entropy of a coordinate is
+$O_q(p_i^{2/3})$, by separating its zero value from the others.
+
+We expose the coordinates in three groups. If the positions in $I$
+are already known, differences of possible words agreeing there
+lie in $\mathcal C\cap V(B\setminus I,2u)$. By
+\eqref{sparse:rank}, to read any next group it suffices to read
+$O(|B\setminus I|L/r)$ of its coordinates. Indeed choose a basis
+among the coordinate functions of that group restricted to the
+span of these differences. The same basis works for every fixing
+on $I$. The conditional entropy added is at most the sum of the
+unconditional entropies of the chosen coordinates, by the chain rule
+and conditioning.
+
+First expose the coordinates with $p_i\le h^{-3/2}$. Their cost
+is $O(hL\cdot h^{-1})=O(L)$. At most $u h^{3/2}=O(r\sqrt h)$
+coordinates remain. Next expose all remaining coordinates with
+$p_i\le h^{-1}$. Their cost is $O(\sqrt h L\cdot h^{-2/3})=O(L)$.
+Finally at most $uh=O(r)$ positions remain, so their cost is also
+$O(L)$. The entropy of $Z$ is the logarithm of the list size.
+\end{proof}
+
+\subsection{One set meeting all the short relations}
+
+Let $H$ be the sum of $\{AU+VA^\top\}$ and the matrices supported
+on $S$, where $S$ selects each position independently with probability
+$\gamma=K'\delta$. Choose $K'$ sufficiently large, then $C$ so large
+that $\gamma<1/2$. By Lemma~\ref{RI:space} a relation on $H$ has every
+row and column in $\mathcal C$ and vanishes on $S$.
+
+Suppose there is a nonzero such relation of weight at most $cr^2$.
+Transposing if necessary, it has $b$ nonzero rows and at most $b$
+nonzero columns, with $b\ge d$. Enlarge the column set to a set $B$
+of size $b$. At least $b/2$ of the nonzero rows have weight at most
+$2cr^2/b$. For fixed $B$ and a fixed row, the probability that some
+nonzero word of this kind vanishes in the selected positions is at most
+\[
+           q^{O(L)}(1-\gamma)^d
+             \le q^{O(L)}\exp(-K'\eta L),
+\]
+by Lemma~\ref{sparse:list}. These events are independent in distinct
+rows. The choices of $B$ and of $\lceil b/2\rceil$ rows together cost
+$q^{O(bL)}$. Thus summing over both orientations and $b\ge d$ gives
+probability less than $1/2$ on choosing $K'$ large enough. We may
+also require $|S|\le 2\gamma n^2$ by Markov's inequality. This
+proves the independence and upper bound for $H$.
+
+\subsection{Translating the space}
+
+For $M\in T+H$ we have
+\[
+              R_T(2r)-|S|\le R_M(r)\le\wt(T)+|S|.
+\]
+Taking $T'$ at quadratic distance from rank $2r$ by the counting
+argument of the first part gives the second translate, on increasing
+$C$ and decreasing $a$ if needed. For the first translate we need a
+sparse $T$ which still costs a fixed fraction of its weight to repair.
+
+Take $D=\lceil 1000\gamma n\rceil$ and $l=\lfloor n/D\rfloor$.
+We may suppose $l$ is larger than any prescribed constant depending
+only on $q$, by our choices of $C,a$. In a square of order $Dl$ take
+a $D$ by $D$ array of arbitrary permutation matrices of order $l$,
+padding the remaining rows and columns by zeros. Each such $T$ has
+weight $w=D^2l\asymp\gamma n^2$ and at most $D$ ones in any line.
+There are at least $(l/\mathrm e)^w$ choices.
+
+Suppose $T$ is within $w/100$ entries of a matrix $F$ of rank at most
+$2r$. Discard the rows and columns containing more than $D$ errors
+each. At most $w/(100D)$ of each are discarded. On the remaining
+rectangle $F$ has at most $2D$ entries per line different from zero.
+It is determined there by at most $2r$ rows and $2r$ columns meeting
+in a pivot of full rank. Record these lines, then record the errors
+on the rectangle and the ones of $T$ outside it. The last two lists
+together have at most $3w/100$ entries. Hence the number of such $T$
+is at most
+\[
+       2^{4n}\left(\frac{\mathrm e q n}{2D}\right)^{8rD}
+           \left(\frac{100\mathrm e q n^2}{3w}\right)^{3w/100}.
+\]
+The first factor chooses the discarded lines and the pivot lines.
+Since $Dl\ge n/2$, the logarithm of this bound divided by $w$
+is at most
+\[
+         O_q(1)+(16r/n+3/100)\log l .
+\]
+For small $a$ and large $l$ this is less than $\log(l/\mathrm e)$.
+Thus some $T$ has $R_T(2r)>w/100$. Since $w\ge500\gamma n^2$,
+this proves the remaining assertion of Theorem~\ref{sparse:thm}.
+
+% tests22
+\section{Testing rank with adaptive queries}\label{sec:tests}
+
+Suppose we can ask for entries of an unknown matrix, choosing each
+position after seeing the previous answers. How many queries distinguish
+rank at most $r$ from distance at least $\epsilon n^2$ to that set?
+Li, Wang and Woodruff \cite[\S2]{walk-lww} gave the adaptive upper
+bound over the reals. Balcan, Li, Woodruff and Zhang \cite[Theorem~3.11]{walk-blwz}
+gave a lower bound of order $r^2/\epsilon$ for nonadaptive entry queries
+over finite fields for $r\le\sqrt\epsilon n$ in their testing model.
+We allow two-sided error over any field. The complexity changes at
+different ranks according to whether the positions can depend on the
+answers. The two subspaces of rows and columns
+in Lemma~\ref{RI:space} have different jobs here. One conceals which rows
+matter. The other conceals the answer until enough such rows have been
+examined.
+
+\begin{theorem}\label{walk:test}
+Let $1\le r\le n/32$ and $1/n\le\epsilon\le1/1024$. For a matrix
+$M$ of order $n$ over any field, distinguishing
+\[
+               \rk M\le r\qquad\text{from}\qquad R_M(r)\ge\epsilon n^2
+\]
+with probability at least $2/3$ on each promised input takes
+$\Theta(\min\{r^2/\epsilon,nr\})$ adaptive entry queries in the worst
+case. Nonadaptive tests require $\Omega(\min\{r^2/\epsilon,n^2\})$ queries.
+\end{theorem}
+
+For instance take $\epsilon=1/n$ and $r=\lfloor\sqrt n\rfloor$.
+The costs are of orders $n^{3/2}$ and $n^2$, respectively.
+
+\begin{proof}
+For the upper bound maintain a known nonsingular minor on rows $I$
+and columns $J$, initially empty. Sample an independent uniform pair
+$(i,j)$ and read the entries bordering the minor in row $i$ and
+column $j$. Enlarge the minor if
+\[
+              M_{ij}\ne M_{i,J}(M_{I,J})^{-1}M_{I,j},
+\]
+taking the right side to be zero initially. This inequality makes
+the enlarged minor nonsingular by the Schur complement formula.
+Stop and reject when the order reaches $r+1$. In the second case
+the right sides form a matrix of rank at most $r$ until we stop.
+Hence each trial succeeds conditionally with probability at least
+$\epsilon$. The expected number of trials to rejection is at most
+$(r+1)/\epsilon$. Accept if still running after
+$\lceil3(r+1)/\epsilon\rceil$ trials, each using at most $2r+1$
+queries. Markov's inequality bounds the error. Alternatively read and
+store the entire new row and column at each successful enlargement.
+Now each trial costs at most one further entry. The total cost is
+$O(nr+r/\epsilon)=O(nr)$. Both algorithms work over every field.
+
+\emph{The two distributions.}
+First take a finite field of order $q$. Put $m=16r$, $k=\lfloor r/2\rfloor$ and $t=\lfloor r/64\rfloor$.
+Take an $m$ by $k$ matrix $A$ for which any $t$ rows are independent.
+For $t>0$ a uniform choice fails with probability at most
+$(\mathrm e qm/t)^t q^{-k}<1$, by a union bound over nonzero
+relations of weight at most $t$. Indeed
+$t\log(\mathrm e qm/t)\le(r/64)\log(1024\mathrm e q)<r/4$.
+For $t=0$ there is no requirement. Take a fixed square $D$ of order
+$m$ with $R_D(2r)>m^2/100$. Such a matrix exists by counting, since
+\[
+                 q^{4rm}(100\mathrm e q)^{m^2/100}<q^{m^2}.
+\]
+For $e\in\{0,1\}$ choose a uniform $k$ by $m$ matrix $U$ and form
+\[
+                               F_e=AU+eD .
+\]
+Any $t$ rows of $F_e$ are independent uniform vectors under either law.
+
+Partition the $n$ columns into $m$ nearly equal classes. Independently
+of $U$, assign labels $1,\ldots,m$ to the rows, using each label
+$b=\lceil400\epsilon n/m\rceil$ times, uniformly without replacement.
+The other rows have label zero. Call the labelled rows with positive
+label active. Their fraction satisfies
+\[
+                   400\epsilon\le\pi=bm/n\le400\epsilon+16r/n<1.
+\]
+Put $F_e(i,j)$ in the positions of row label $i>0$ and column class
+$j$, using zeros for label zero. Finally add to each row an independent
+uniform vector in the row space of $A^\top$, repeated on the same
+column classes. This last matrix has rank at most $k$.
+
+For $e=0$ the result has rank at most $2k\le r$. For $e=1$, subtracting
+both random summands from any rank-$r$ approximation leaves an
+approximation of rank at most $2r$ to the repeated copy of $D$.
+Select independently one row of each positive label and one column
+of each class, uniformly within those sets. The resulting square
+must contain more than $m^2/100$ errors. Each error is selected with
+probability at most $1/(b\lfloor n/m\rfloor)$. Thus the original
+number of errors exceeds
+\[
+             b\lfloor n/m\rfloor m^2/100
+                  \ge\pi n^2/200\ge\epsilon n^2 .
+\]
+
+\emph{What a query reveals.}
+Even conditional on the labels and $F_e$, the answers in any $t$
+distinct classes in one row are independent uniform scalars, because
+of the last summand. The random vectors used there are independent
+from row to row. A repeated query in the same row and class just
+returns the old value.
+
+We can therefore give the answers in the following order. Until a
+row reaches its $(t+1)$st distinct class, give fresh uniform answers
+for new classes. When it reaches that class, draw its label from the
+remaining multiset of labels. If positive and previously unseen,
+draw the corresponding row of $F_e$ conditionally on the rows of
+$F_e$ drawn so far. Complete the row using the last summand conditioned
+on the answers already given. This has exactly the original law, since
+the probability of the earlier answers was the same for every label
+and every value of $F_e$. The extra information drawn in this procedure
+is kept private.
+
+The two procedures can use identical draws until more than $t$
+distinct positive labels are needed. With a budget of $Q$ queries
+at most $u=\min(n,\lfloor Q/(t+1)\rfloor)$ rows reach the point of
+drawing a label. Use a uniform shuffle of the multiset, drawing
+from its beginning. The first $u$ labels contain $u\pi$ positive
+labels in expectation, whether or not all $u$ are used. Thus the
+chance of different transcripts is at most
+\[
+                 \frac{u\pi}{t+1}\le\frac{Q(400\epsilon+16r/n)}{(t+1)^2}.
+\]
+This holds also for a randomized tester by using the same coins.
+Its rejection probabilities must differ by at least $1/3$.
+Since $t+1>r/64$, we obtain $Q\gg r^2/(\epsilon+r/n)$.
+
+\emph{Nonadaptive tests.}
+Hide a square of side
+$h=\max\{16r,\lceil24\sqrt\epsilon n\rceil\}\le n$
+on independent uniform subsets of rows and columns. Put zero outside
+it. Inside, use the same two distributions with every row active and
+all multiplicities, of labels and classes separately, as equal as
+possible. The distance in the second case exceeds
+$\lfloor h/m\rfloor^2m^2/100\ge h^2/400\ge\epsilon n^2$ by the
+same sampling argument. Fix the queries. Unless at least $(t+1)^2$
+of them meet the square, at most $t$ rows can reach their $(t+1)$st
+distinct class. Thus the answer laws agree for each such placement.
+The expected number meeting the square is $Qh^2/n^2$. Markov's
+inequality gives $Q\gg r^2 n^2/h^2$, as required.
+
+\emph{Infinite fields.}
+We explain the change needed because there is no uniform law on
+the field. Use a Vandermonde matrix for $A$. Take $D$ as before.
+Indeed the matrices of rank at most $2r$ plus a correction on any
+fixed set of at most $m^2/100$ positions are parametrized by fewer
+than $m^2$ scalars, so satisfy a nonzero polynomial identity. The
+product of these identities cannot vanish everywhere on an infinite
+field.
+
+Given a finite list of shifts in any vector space and $\eta>0$, there
+is a finitely supported probability law within total variation $\eta$
+of each of its translates by these shifts. Add the shifts with
+independent coefficients uniform on $0,\ldots,L-1$ for $L\ge1/\eta$,
+mapping integers into the field. A translation changes one interval
+by one step before taking the image. This works also in positive
+characteristic.
+
+For every set $J$ of at most $t$ labels solve $A_J U_J=D_J$, where
+the subscript on $A,D$ selects rows. Use the preceding law on $U$
+for the shifts $U_J$. The two laws of $(F_e)_J$ now differ by at most
+$\eta$ for each $J$. Next consider every possible signal row $y$
+from either of these finite supports, including zero. For each set
+$I$ of at most $t$ classes choose $c$ with $A_I c=y_I$. Use all
+these shifts in choosing a common law for a column $v$ of $k$
+coefficients. Add independent copies of $(Av)^\top$ as the row
+noise. For each fixed signal, the law of the first answers on any
+specified set of at most $t$ classes is within $\eta$ of its law
+with zero signal.
+
+Here is a justification for adaptive choices. Modify the experiment
+by answering the first $t$ distinct classes of each row from the
+zero-signal noise law. On asking for more, complete the row from
+its true conditional distribution given the earlier answers,
+putting zeros at unseen classes for a prefix of probability zero.
+For fixed labels, signals and a fixed sequence of positions the
+joint answer laws differ by at most $n\eta$, by the common
+completion kernels and independence across rows. For a deterministic
+adaptive procedure, intersect any transcript event with each
+possible sequence of positions. On that event the procedure follows
+the sequence precisely when the answers at those positions direct it
+to do so. Summing gives an error at most $n(n^2+1)^Q\eta$, allowing
+a stop symbol. This bound is uniform in the coins of the procedure.
+
+In the modified experiment the labels may again be drawn only when
+needed. Stop just before more than $t$ distinct positive labels
+would be used. Conditional on the assignment of labels, partition
+the stopped transcripts by the set $J$ of signal rows actually used.
+The probability of an event in each part depends only on the law of
+$(F_e)_J$, since we may stop with failure for that part if any other
+row is requested before the stopping rule applies. The stopped laws
+therefore differ by at most $2^m\eta$. In either experiment the
+probability of stopping early is at most $u\pi/(t+1)$ by the shuffle
+argument. In the nonadaptive case it is at most the probability of
+at least $(t+1)^2$ queries inside the square. The ranks and distances
+are unchanged by the choice of coefficient laws. Letting $\eta$
+tend to zero gives both lower bounds, with absolute constants.
+\end{proof}

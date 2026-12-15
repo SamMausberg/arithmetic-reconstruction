@@ -1,0 +1,3 @@
+Rank generated from 1 27
+Lagrangians 1120 projections 28 distinct unit tests 1120
+Intersection dimension with the coordinate algebra and count [(1, 729), (3, 351), (9, 39), (27, 1)]

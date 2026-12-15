@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=0.88cm,y=.47cm,every node/.style={font=\small}]
+\foreach \i in {0,...,4}{
+  \foreach \j in {0,...,3}{
+    \pgfmathtruncatemacro{\indexd}{\i-\j}
+    \ifnum\j=1 \fill[black!13] (\j-.48,-\i-.5) rectangle (\j+.48,-\i+.5);\fi
+    \ifodd\j \node at (\j,-\i) {$t_{\indexd}$};
+    \else\node[text=black!61] at (\j,-\i) {$t_{\indexd}$};\fi
+  }
+  \pgfmathtruncatemacro{\idx}{\i-1}
+  \pgfmathtruncatemacro{\idy}{\i-3}
+  \node[anchor=west] at (6,-\i) {$t_{\idx}+t_{\idy}$};
+}
+\draw (-.4,.55)--(-.53,.55)--(-.53,-4.55)--(-.4,-4.55);
+\draw (3.4,.55)--(3.53,.55)--(3.53,-4.55)--(3.4,-4.55);
+\foreach \i/\v in {0/0,1/1,2/0,3/1} \node at (4.23,-\i-.5) {$\v$};
+\draw (4.04,0)--(3.92,0)--(3.92,-4)--(4.04,-4);
+\draw (4.42,0)--(4.54,0)--(4.54,-4)--(4.42,-4);
+\node at (5.34,-2) {$=$};
+\draw (6,.55)--(5.87,.55)--(5.87,-4.55)--(6,-4.55);
+\draw (7.97,.55)--(8.1,.55)--(8.1,-4.55)--(7.97,-4.55);
+\end{tikzpicture}

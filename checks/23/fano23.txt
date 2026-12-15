@@ -1,0 +1,1 @@
+Fano witness passed. Leading minor = 1 and D has weight 9.

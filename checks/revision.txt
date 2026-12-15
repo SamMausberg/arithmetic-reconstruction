@@ -1,0 +1,7 @@
+I. Minimum weighted covering costs: 100 admissible cases.
+IV. Both entries of the truncated pair recovered from 312 shuffled orders.
+VI. Class criterion for cyclic groups: 161862 cases.
+XIV. Reduction images of cyclic summands: 224 cases.
+XV. The end dimensions violate the Gorenstein bound for every odd prime below 200.
+XVI. The product agrees with the incidence recurrence in 153 cases.
+XVIII. Multiplicities [84, 717, 207] index length 1131 discriminant exponent 3018

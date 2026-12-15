@@ -1,0 +1,7 @@
+g=3, l=3, m=3, critical sum=49/50: strict=9, boundary=0, failed=0
+g=3, l=3, m=3, critical sum=1: strict=8, boundary=1, failed=0
+g=3, l=3, m=3, critical sum=51/50: strict=8, boundary=0, failed=1
+g=3, l=4, m=4, critical sum=49/50: strict=12, boundary=0, failed=0
+g=3, l=4, m=4, critical sum=1: strict=11, boundary=1, failed=0
+g=3, l=4, m=4, critical sum=51/50: strict=11, boundary=0, failed=1
+Exact groups, rescalings, SPD, margins, residual ranks and Gram checks passed.

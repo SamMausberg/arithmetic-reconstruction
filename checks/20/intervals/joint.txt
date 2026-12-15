@@ -1,0 +1,2 @@
+All 525 pairs of surviving tests in the 3-bit enumeration obey the 7/16 contraction.
+A nonconstant affine partner was found in each of 8 cases of insufficient rank.

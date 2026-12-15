@@ -1,0 +1,453 @@
+\newcommand{\ML}{\operatorname{ml}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rep}{\mathcal R}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\price}{\mathcal L}
+
+\noindent
+On $n\ge2$ vertices, with loops allowed, one can test whether the directed edges form a single tour by checking all degrees and the first return to vertex one. Asking whether the graph \emph{contains} a tour gives an $\mathrm{NP}$-complete problem. The two tests agree on graphs with at most $n$ edges.
+
+Write $\ML g$ for the polynomial obtained by reducing each positive exponent to one. Its coefficient on $S$ is $\sum_{T\subseteq S}(-1)^{|S|-|T|}g(\mathbf1_T)$ by inclusion--exclusion. Hence the cube values determine this unique multilinear representative. For either test all smaller sets have answer zero, giving the same degree-$n$ part
+\begin{equation}\label{eq:low}
+ [\ML g]_n=\HC_n(X)=\sum_{\sigma\text{ an }n\text{-cycle}}
+                          \prod_{i=1}^n X_{i,\sigma(i)}.
+\end{equation}
+The issue is the cost of passing to $\ML g$. Even $x^2$ and $x$ have different linear parts.
+
+\section{Supports of repeated variables}
+
+Over any field $K$ use division-free arithmetic circuits with binary $+,-,\times$ and free scalar and variable inputs. For $g=\sum_\alpha c_\alpha X^\alpha$ in $m$ variables put
+\[
+ R(\alpha)=\{i:\alpha_i\ge2\},\qquad
+ \Rep(g)=\{R(\alpha):c_\alpha\ne0\}.
+\]
+These are sets in the \emph{output polynomial}, after all cancellations. Exponents and intermediate degrees are unrestricted.
+
+\begin{theorem}\label{th:repeat}
+Given the family of marks, put $r=|\Rep(g)|\ge1$ and $\ell=1+\log_2 r$. Computing $\ML g$ from a size-$s$ representation of $g$ costs
+\[
+               O\big((s+1)r^{\log_2 6}\ell^a\big)
+\]
+in the same model, with $a=2$ for circuits and $a=1$ for algebraic branching programs. In coefficientwise limits $a=0$ works for both and for formulas.
+
+If only coefficients on a downward closed family of supports matter, count only the sets of marks on those supports. The output may then be arbitrary on other supports.
+\end{theorem}
+
+Limits allow constants in $K(t)$ and evaluate regular output coefficients at $t=0$. A formula forbids reuse and may even have affine leaves. A branching program sums products of affine labels along source--sink paths in a directed acyclic graph, charging vertices and edges. Finding the marks is a separate question.
+
+In the part $g_R$ with marks exactly $R$, set those variables to one and restore their squarefree product. This works even for a thousand common marks.
+\begin{equation}\label{eq:restore}
+             \ML g=\sum_{R\in\Rep(g)}
+                \left(\prod_{i\in R}X_i\right)g_R\big|_{X_i=1\ (i\in R)} .
+\end{equation}
+To separate the parts we weight the missing-pattern argument of Theorem~\ref{price13}.
+
+\begin{lemma}\label{lem:moment}
+On any $r$ distinct subsets $U$ of $[m]$ the functions $[S\subseteq U]$ have a basis indexed by sets $S\in\mathcal D$ of size at most $\lfloor\log_2 r\rfloor$ with
+\[
+        \sum_{S\in\mathcal D} b^{|S|}\le r^{\log_2(1+b)}
+                      \qquad(b\ge1).
+\]
+The bound is attained on a full cube.
+\end{lemma}
+\begin{proof}
+Split on the last bit and erase it. Recursively take the basis on the union of the two resulting families, and the last bit times the basis on their intersection. Indeed first fit the differences on the double fibres, then the common values on the projection. There are exactly $r$ functions. At zero bits use the constant for a singleton and no functions for the empty family.
+
+For union and intersection sizes $a\ge d$ we have $a+d=r$. Adding a bit only on the intersection gives the size bound since $d\le r/2$. For $p=\log_2(1+b)$ the cost is at most $a^p+bd^p\le(a+d)^p$ by induction, since $(x+1)^p-x^p\ge 2^p-1$ for $x=a/d\ge1$ when $d>0$. The full cube uses every subset.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:repeat}]
+Modulo $X_i^2$ for $i\in S$, the squarefree remainder in those variables is $\sum_{R:S\cap R=\varnothing}g_R$. Apply the lemma to the complements of the marks and invert the scalar matrix. This works within any downward closed family. Filtering preserves surviving supports $W$, and restoration in \eqref{eq:restore} sends $W$ to $W\cup R$, so ignored terms cannot enter. If no monomials remain, output zero. Even computing afresh for each $R$ takes only $r\sum_{S\in\mathcal D}2^{|S|}\le r^{\log_2 6}$ copies with the overhead below.
+
+Put $d=|S|\le\ell-1$. Carry the $2^d$ coefficients indexed by subsets of $S$ at each gate. Multiplication is disjoint subset convolution \cite[Theorem~1]{bhkk15}. For every $T\subseteq S$ multiply
+\[
+      \left(\sum_{U\subseteq T}a_U z^{|U|}\right)
+      \left(\sum_{V\subseteq T}b_V z^{|V|}\right).
+\]
+M\"obius inversion in $T$ keeps $U\cup V=T$. Taking degree $|T|$ now forces disjointness. Subset sums and inversion add or subtract along one coordinate at a time in each degree. Including the products this costs $O(2^d(1+d)^2)$ gates. Recombine the coefficients at the output by multiplying by their squarefree monomials. The formal convolution circuits of \cite[Theorem~5.1]{zhao15} even replace $\ell^2$ by $\ell^{1+\epsilon}$ for any fixed $\epsilon>0$, using the transform bounds cited there.
+
+In a branching program copy each vertex for each subset already used. Along an edge the part of its label independent of $X_S$ preserves the subset. Each term $cX_i$ with $i\in S$ adds $i$ if absent and is forbidden otherwise. Start at the empty subset and sum all final states. This costs $O(2^d(1+d))$ per edge.
+
+For limits compose the one-variable filters
+\[
+           h|_{X_i=0}+(h|_{X_i=tX_i}-h|_{X_i=0})/t .
+\]
+Each positive $X_i$-degree $j$ gains a factor $t^{j-1}$ and constants are unchanged. Thus one $t$ suffices. Collecting scalar weights uses two copies per step with scaled leaves charged once at the end. For branching programs compose in parallel and scale at entry. This costs $O(2^d(s+1))$ per $S$.
+
+Restoration costs $O(s+1)$ per $R$ apart from the scalar combinations. Circuits use at most $2s+1$ variables. Even with affine inputs a formula or branching program has degree at most $s+1$.
+\end{proof}
+
+Repeating at most $k$ variables per monomial gives $r\le\sum_{j\le k}\binom mj$, yet even $k=m$ allows $r=1$. For vector outputs, \emph{Biased parities of local Boolean maps}, \S\ref{loc:frontier14-5}, forces many singleton sets from agreement through weight one.
+
+\subsection{Small families of supports}
+
+Let $G$ be a nonempty finite loopless multigraph and $q\ge2$. At each vertex $v$ a Boolean table has an entry for each assignment of labels in $[q]$ to its incident edges. Accept if exactly one entry per table is selected and the two ends of each edge agree on its label.
+
+\begin{theorem}\label{th:tables15}
+Fix a field and a class of graphs. A single polynomial in $|V(G)|+q$ bounds both the size and the number of sets of marks of some representative for each test precisely under the indicated boundedness conditions.
+\[
+\begin{array}{ll}
+\text{Formula}&\text{maximum degree and largest component order}\\
+\text{Branching program}&\text{cutwidth}\\
+\text{Circuit}&\text{maximum degree and treewidth}
+\end{array}
+\]
+It suffices to require correctness and count sets of marks only on supports of size at most $|V(G)|$. In all positive cases one can achieve full correctness without repetitions.
+\end{theorem}
+\begin{proof}
+By the inversion in \eqref{eq:low}, the degree-$|V(G)|$ component after multilinearization is the state sum of \cite[Theorem~7.1]{grid15}. Each consistent choice contributes the product of its entries. Theorem~\ref{th:repeat} therefore gives polynomial degree-component border size, since every polynomial relation on attainable coefficient vectors over the infinite algebraic closure persists at $t=0$. The cited theorem gives necessity, even allowing affine leaves in formulas. Each entry is essential even on the promise, since every local choice extends.
+
+Conversely the cited theorem gives small exact state sums under the listed conditions. In each table replace each entry $x$ by $x\prod_{y\ne x}(1-y)$ over that table. This gives the full multilinear test in every model by substitution, using series composition for products in a branching program. Table sizes are polynomial since cutwidth bounds half the maximum degree. Thus even affine formula leaves in the cited construction expand at polynomial cost.
+\end{proof}
+
+\section{Consequences for arithmetic circuits}
+
+Write $L_K(n)=\size(\HC_n)$. OpenAI \cite[Theorem~1.1]{cr:open} gives, for absolute $c>0$ and all large $n$ depending only on the characteristic,
+\begin{equation}\label{eq:HC}
+       L_K(n)\ \ge\ \exp\!\left(c\,\frac{(\log n)^2}{(\log\log n)^2}\right),
+\end{equation}
+even for limits on the degree-$n$ coefficients alone. Its Lean scope note \cite{hc} reports the superpolynomial exact bound without this numerical rate. Claude (Anthropic) \cite[Theorem~1.1]{cr:anth} gives $n^{c'(\log_2 n)^{1/3}}$ in every characteristic. Counting inputs and replacing subtraction by multiplication by $-1$ and addition costs $O(s+1)$ after pruning, absorbed by decreasing $c'$. The inequalities below in terms of $L_K$ hold independently of both bounds.
+
+\begin{corollary}\label{cor:tour}
+Suppose a size-$s$ circuit for $g$ agrees with the single-tour test through $n$ edges. Count the $r$ distinct sets of marks only on monomials supported on at most $n$ arcs. Then
+\[
+ L_K(n)\le C'(n+1)^2(s+1)r^{\log_2 6}(1+\log_2 r)^2 .
+\]
+In particular \eqref{eq:HC} forces $r\ge\exp(\Omega((\log n)^2/(\log\log n)^2))$ if $s$ is polynomial in $n$. Some such monomial then repeats $\Omega(\log n/(\log\log n)^2)$ distinct variables.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:repeat} and \eqref{eq:low}. Carrying homogeneous components through degree $n$ costs $O((n+1)^2)$ per gate by convolution. For the final assertion bound the number of sets of size at most $k$ by $(n^2+1)^k$ for $k\ge1$.
+\end{proof}
+
+Both repetition conclusions persist for some allowed-arc graphs of in- and out-degrees at most three, by \cite[Corollary~3.5]{cr:open} and the limit bound. For polynomial-size representatives and any fixed $a\ge3$, either some monomial repeats $\Omega_a((\log n)^2/(\log\log n)^2)$ variables or $a$ distinct sets of marks have identical pairwise intersections. Without such a sunflower the count is at most $B_a^k$ for maximum set size $k$ \cite[Theorem~1.1]{sun15}.
+
+Degree alone is misleading. Over $\F_2$ squaring preserves Boolean values while erasing the odd-degree part. Iterating can erase the entire degree-$n$ part.
+
+\section{Multiplicity two and three}
+
+For a simple graph $H$ on $N$ vertices, test whether the chosen vertices are independent. The negative $2$-CNF has one clause $\neg x_u\vee\neg x_v$ per edge. Its multilinear polynomial is
+\begin{equation}\label{eq:prob}
+ Q_H(X)=\sum_{S\in\ind(H)}\ \prod_{v\in S}X_v\prod_{v\notin S}(1-X_v),
+ \qquad I_H(W)=\sum_{S\in\ind(H)}\prod_{v\in S}W_v .
+\end{equation}
+For independent choices with real probabilities $X_v$, $Q_H$ gives the chance of avoiding all edges. Equal biases $1/2$ recover Proposition~\ref{easycount13}. Hrube\v{s} \cite[Theorem~1]{hrubes14} proved VNP-hardness of multilinearizing monotone $2$-CNFs over any field. 
+
+\begin{theorem}\label{th:three}
+For maximum degree at most two, $Q_H$ has a circuit of size $O(N)$. For each fixed $0<\eta<1$ there is a polynomial-time constructible family of bipartite graphs $H_n$ of maximum degree three, with $N=n^{O_\eta(1)}$ vertices and girth at least $N^{1-\eta}$ for all large $n$, such that
+\[
+             L_K(n)\le N^{O(1)}(\size(Q_{H_n})+1)
+\]
+over every field. Thus under \eqref{eq:HC}, every polynomial-size arithmetic representative of this Boolean test has
+\[
+           \exp\!\left(\Omega_\eta((\log N)^2/(\log\log N)^2)\right)
+\]
+or more distinct repetition sets. A representative of size $O(N)$ always exists.
+\end{theorem}
+
+\begin{proof}
+On a path keep the two weights ending in absence and presence. With next variable $x$ replace $(a,b)$ by $((1-x)(a+b),xa)$, starting at $(1,0)$. On a cycle split on the first vertex and check the closing edge. Multiply the answers of separate components. This gives the multilinear circuit. For any graph the product $\prod_{uv\in E(H)}(1-X_uX_v)$ is a Boolean representative.
+
+Encode the tour test from the start of the chapter as a polynomial-size Boolean circuit. As in Proposition~\ref{easycount13}, form a graph $G$ of local choices. Use a clique per wire with values $0,1$, a clique per gate with one vertex per allowed row, and a singleton forcing output one. Join inconsistent choices on shared wires. Weight input choices of value one by their edge variables, everything else by one. For $h$ cliques and weights $w_v$,
+\[
+                         [t^h] I_G((tw_v)_v)=\HC_n(X),
+\]
+since size $h$ forces one choice per clique and the input determines all gates.
+
+Implement each conflict by the cancellation of Briquel and Koiran \cite[Lemma~2]{bk14}. For $L\ge2$ replace $v$ by a cycle of length $2l_v=2L(\deg v+1)$. Assign its incidences distinct odd positions at least $2L$ steps apart. For each edge add one even vertex adjacent just to the assigned ends.
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\foreach \x in {0,5.8}{
+  \foreach \i in {0,...,11}{
+    \coordinate (p\i) at ({\x+1.37*cos(30*\i)},{1.37*sin(30*\i)});
+  }
+  \draw (p0) \foreach \i in {1,...,11}{--(p\i)} --cycle;
+  \foreach \i in {0,2,4,6,8,10}{\fill (p\i) circle (2.4pt);}
+  \foreach \i in {1,3,5,7,9,11}{\draw[fill=white] (p\i) circle (2.4pt);}
+}
+\draw (1.37,0)--(4.43,0);
+\draw[fill=white] (2.79,-.11) rectangle (3.01,.11);
+\node at (2.9,.10) {};
+\path (2.9,0) node[above=5pt] {$-1$};
+\node at (0,0) {$u$};\node at (5.8,0) {$v$};
+\fill (1,-1.88) circle (2.4pt) node[right=4pt] {odd};
+\draw[fill=white] (3.66,-1.88) circle (2.4pt) node[right=4pt] {even};
+\end{tikzpicture}
+\end{center}
+\noindent
+Give the cycle positions weight $z$, with one even position per cycle carrying an extra factor $tw_v$. At degree $T=\sum_v l_v$ in $z$ each cycle selects one whole alternating class. Call $v$ chosen for the even (open) class. An added vertex of weight $-1$ is forced out unless both ends are chosen, when its two contributions cancel. Thus in every characteristic
+\begin{equation}\label{eq:extract}
+                  [t^h z^T] I_{H_n}(W)=\HC_n(X).
+\end{equation}
+
+Every cycle in $H_n$ either stays in a single old cycle or uses a segment between distinct marked positions. Its length is at least $2L$. Put $B=|V(G)|+2|E(G)|$, so $N=2LB+|E(G)|$. Taking $L=B^a$ for an integer $a>(1-\eta)/\eta$ gives the claimed girth and size.
+
+Finally, compute $I_H$ from a circuit for $Q_H$ before specializing any weight. The identity
+\[
+     I_H(W)=\prod_v(1+W_v)\ Q_H\big((W_v/(1+W_v))_v\big)
+\]
+holds in a rational function field. Replace $W_v$ by $uW_v$ and compute modulo $u^{N+1}$, using the truncated geometric series for each inverse. The result has degree at most $N$ in $u$, so summing its coefficients gives $I_H$ exactly. No division at $W_v=-1$ occurs. Truncated bivariate convolution then extracts \eqref{eq:extract} with polynomial overhead. Apply Theorem~\ref{th:repeat}.
+\end{proof}
+
+\section{Limits of multilinearization}
+
+The Boolean quotient gives only coefficient sums by support. Compare the extractions in \cite[\S2.5]{cr:anth} and the cost of supplying a tensor in \cite[\S1]{cr:open}. To separate $\mathrm P$ and $\mathrm{NP}$ one might try converting an efficient tour-existence algorithm to a small lift with few sets of marks. Correctness through $n$ edges would suffice. Yet on that promise the efficient test already exists and Corollary~\ref{cor:tour} rules out the conversion. Even sparse checks at large girth face this obstruction.
+
+\subsection{Extremal layers of the Boolean cube}
+
+By inclusion--exclusion at $0$ or after substituting $1-X$, agreement through degree $d$ is exactly agreement on the corresponding Hamming ball.
+
+\begin{proposition}\label{prop:ends}
+Fix a positive integer $a$ and put $k=\lfloor a\log_2 n\rfloor$. A polynomial-time test agrees with tour \emph{existence} through degree $n+k$ at the empty graph and degree $nk$ in missing edges at the complete graph, yet disagrees somewhere for every sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+Through $n+k$ edges reject zero out-degree. Otherwise the out-degrees give $\prod_i d_i\le2^{\sum_i(d_i-1)}\le2^k\le n^a$ choices of successors. Test each for a tour.
+
+With at most $nk$ missing edges mark the vertices missing at least $n/8$ incoming or at least $n/8$ outgoing edges. Their number $b$ is at most $16k$. Assume $32k<n/2$ and $n\ge8$, using direct search for smaller cases. Ignore loops. Seek an acyclic selection of arcs incident to the marked set $B$, filling one incoming and one outgoing slot at each marked vertex and at most one of each elsewhere.
+
+A tour supplies such a selection since it has an edge between unmarked vertices. Conversely contract the selected paths, counting unused vertices as paths. The $v\ge n-2b>n/2$ paths have unmarked ends. Allow transitions from last to first along existing arcs. At each path fewer than $n/8$ other paths are missing in either direction. Close a longest simple directed path from its end to the earliest out-neighbour, necessarily on the path. The cycle has length at least $v-n/8-1>n/4$. Insert any outsider since fewer than $n/4$ consecutive pairs fail either required incidence. Repeat and expand.
+
+One can even count these selections in $8^b\operatorname{poly}(n)$ time. Process each direct marked arc as optional. Process each unmarked vertex once, choosing no arc, one incident marked arc, or a pair $i\to v\to j$ with $i,j\in B$, allowing $i=j$. Use only present arcs and unused slots. The direct and paired moves define a partial permutation matrix $P$ on $B$. Weight completed selections by $\det(I-P)$, one on paths and zero in the presence of a cycle.
+
+Indeed expand by principal minors on $C\subseteq B$. For each $C$ forbid singles touching $C$ and moves crossing its boundary. Full slots then give a permutation on $C$. Starting with $(-1)^{|C|}$, multiply by $(-1)$ for each inversion added in its lists of tails and heads, giving precisely the signed minor. Only the two used slot sets are needed, $4^b$ states per $C$, with polynomial bit lengths.
+
+Reject elsewhere. For large $n$ this rejects two complete directed halves together with a tour through all vertices.
+\end{proof}
+
+Deleting the $n-1$ nonloop outgoing edges of one vertex kills all tours, any proper subset leaves one, so their missing-edge coefficient is $-1$. At the sparse end swap the middle vertices in each of $\lfloor k/3\rfloor$ disjoint four-vertex segments of a tour. Three extra edges per segment permit all $2^{\lfloor k/3\rfloor}$ choices. Two tours $A,B$ give the disjunction $X_A+X_B-X_{A\cup B}$. In general the corrections lost in degree $n$ are signed sums over subfamilies with the same union.
+
+\subsection{Degree and running time}
+
+For $N$ vertices call agreement through $N+k$ edges \emph{sparse} and agreement through $Nk$ missing edges \emph{dense}. The two ends measure different input sizes for directed Hamiltonian cycle.
+
+\begin{proposition}\label{clock15}
+Let $f$ be a nondecreasing integer function on positive integers, computable in polynomial time on unary inputs, with $f(m)\ge\log_2 m$ and $f(2m)=O(f(m))$. Put $k=\max(\{0\}\cup\{j:f(j)\le\log_2 N\})$. A polynomial-time test with the indicated agreement exists exactly when directed Hamiltonian cycle has deterministic time $2^{O(f(M))}$, where on $n$ vertices and $m$ arcs
+\[
+             M=n+m\quad\text{for sparse},\qquad M=n\quad\text{for dense}.
+\]
+Thus $f(M)=\lceil M^{1/q}\rceil$ for fixed positive integral $q$, modified on finitely many inputs if necessary, gives $k=\lfloor\log_2 N\rfloor^q$ for large $N$.
+\end{proposition}
+\begin{proof}
+For necessity take a loopless instance, $n\ge2$, and put $N=n+2^{f(2M)}$. Replace one vertex by an ordered block of $N-n+1$ vertices, with entrances only at its first vertex and exits only at its last. Use a forward path inside for sparse agreement or all edges including loops for dense agreement. Tours expand and contract since the block must be traversed in one visit. The excess over $N$ is at most $m$ in the first case and at most $2nN$ edges are missing in the second.
+
+Conversely reject outside the ball. In the sparse case discard loops and reject zero out-degree. An only outgoing arc is forced. Delete other entrances to its head and contract, dropping loops. Every tour expands back since entries use the tail and departures the head. Stop at two vertices for direct inspection. Excess never increases, so if all remaining out-degrees reach two, $2v\le e\le v+k$ leaves at most $k$ vertices and $2k$ arcs.
+
+In the dense case use the marked vertices above, or the original instance if $N\le64k+8$. If $b=0$ accept. Otherwise reduce to at most $3b$ vertices by adapting the undirected matching argument of \cite[Theorem~3.1]{dirac14}. Match the $2b$ directed slots to unmarked vertices by available arcs, using a maximum matching. Keep its matched vertices, adding unmarked vertices to reach at least $b+1$ if necessary.
+
+Indeed follow alternating paths from unmatched slots, going out along unmatched edges and back along matched ones. All neighbours of reached slots are reached and matched, since an augmenting path would improve the matching. From a valid selection retain the direct marked arcs and the unmarked incidences of reached slots. Fill all other vacant slots by their matches, distinct fresh leaves, preserving acyclicity. Thus retained vertices suffice.
+
+Make the retained unmarked vertices a complete digraph. A valid selection extends by linking the last vertex of each oriented path to the first of the next in cyclic order, counting unused vertices as paths. A single spanning path closes between distinct unmarked ends. Conversely a tour uses an unmarked-to-unmarked arc since more than half the vertices are unmarked. Its marked incidences therefore form a valid selection, which extends in the original graph by the earlier argument.
+
+In both cases the remaining size is $O(k+1)$ in the stated measure. For $k\ge1$ the doubling bound makes the assumed time polynomial in $N$, and bounded sizes are immediate.
+\end{proof}
+
+\begin{proposition}
+For any fixed $0<\delta<1$, polynomial-time agreement through $N+\lfloor N^\delta\rfloor$ edges or through $\lfloor N^{1+\delta}\rfloor$ missing edges is each equivalent to $\mathrm P=\mathrm{NP}$.
+\end{proposition}
+\begin{proof}
+Use the same two blocks with $N=n^t$ for integral $t>2/\delta$, so $N^\delta\ge n^2\ge2n$. Apply Karp's theorem \cite{karpmatch}. Conversely use tour existence.
+\end{proof}
+
+Under Tulsyan's hypothesis (HA) \cite[Theorem~1.2]{tulsyan14}, sparse agreement reaches order $\log N\sqrt{\log\log N}$ in excess. After the sparse contractions, replace each vertex by a three-vertex undirected path and link exits to entrances along the arcs. The middle vertices force both path edges, so orienting one path forward forces the same orientation throughout. The cited time up to polynomial factors is $2^{O(e/\sqrt{\log(v+2)})}\le2^{O(k/\sqrt{\log(k+2)})}$ since $e\le\min(v^2,2k)$. This is polynomial at the stated cutoff, obtainable with bit lengths and integer square roots. The hypothesis uses internal network and clique results beyond the counting algorithm for satisfiable assignments.
+
+% affinew23
+\section{Repetitions after arbitrary binary changes of basis}
+\label{af:sec}
+
+Suppose the test itself varies along a subspace. Can we still
+recover one fixed hard test? Its description will include a field
+element $\theta$. If more than half the values of $\theta$ are
+easy, their differences give \emph{every} interpolation weight.
+
+For a polynomial $P$ on $N$ variables and $S\subseteq[N]$ put
+\[
+ r_S(P)=\left|\big\{\{i\in S:\alpha_i\ge2\}:
+                                   [X^\alpha]P\ne0\big\}\right|.
+\]
+Only the final polynomial enters this definition. A representative
+of a Boolean function agrees with it at every Boolean input. Sizes
+refer to division-free arithmetic circuits.
+
+\begin{theorem}\label{af:main}
+There is a predicate $f_N$ on $N$ bits, computable in deterministic
+polynomial time, with the following properties. Work over any fixed
+field of characteristic two. Fix $0<\delta<1$ and put
+$m=\lceil N^\delta\rceil$.
+\begin{enumerate}
+\item Let $P$ of polynomial size represent $f_N\circ\phi$ for any
+invertible binary affine map $\phi$. Every $m$-element set $S$
+satisfies
+\[
+ r_S(P)\ge \exp\left(\Omega_\delta\left(
+                   \frac{(\log N)^2}{(\log\log N)^2}\right)\right).
+\]
+\item Let $P$ of polynomial size represent $f_N$. For any
+independent binary vectors $v_1,\ldots,v_m$ the same bound
+holds for at least a fraction $1/2-o(1)$ of the $b\in\F_2^N$,
+even for the restricted count
+$r_{[m]}(P(b+\sum_i t_i v_i))$. In particular
+\[
+ \dim_{\mathbb F_2}\operatorname{span}
+  \{v\in\mathbb F_2^N:\deg_t P(X+tv)\le1\}\le 2^{O(\sqrt{\log N}\log\log N)},
+\]
+where the degree is formal.
+\end{enumerate}
+\end{theorem}
+
+In fact on the indicated translates even the unique multilinear
+representative requires this size, independently of how one computes
+the original function.
+
+\subsection{Recovering the parameters of a subspace}
+
+Let $q=2^u$ with $N^4\le q<2N^4$. Fix a binary basis of
+$K=\mathbb F_q$ and an element $\gamma$ of multiplicative order
+at least $N$. The field and the element may be found by exhaustive
+search in time polynomial in $N$. The following elementary
+determinant is the folded Wronskian.
+For $d\le n\le N$ use the $d$ by $n$ matrix
+\[
+   H(a,z)_{ji}=(\gamma^j a)^i z^{N-i},
+   \qquad 0\le j<d,\qquad 0\le i<n .
+\]
+
+\begin{lemma}\label{af:fold}
+For every $n$ by $d$ binary matrix $V$ of rank $d$ there are
+$a\in K$ and $R\in K^{d\times d}$ with
+$R H(a,1)V=I_d$.
+\end{lemma}
+\begin{proof}
+View the columns of $V$ as coefficient vectors of polynomials
+of degree less than $n$. By column operations make their leading
+degrees $e_1,\ldots,e_d$ distinct and leading coefficients one.
+In the determinant of the resulting evaluations at
+$a,\gamma a,\ldots,\gamma^{d-1}a$, the coefficient of
+$a^{\sum e_i}$ is the Vandermonde determinant on the distinct
+$\gamma^{e_i}$. Thus $\det H(a,1)V$ is nonzero as a polynomial,
+of degree at most $d(n-1)<q$. Choose an evaluation where it
+is nonzero and take the inverse.
+\end{proof}
+
+\subsection{Encoding the tour test on a prescribed space of directions}
+
+Let $k$ range over powers of two between $2$ and $N^{1/5}$,
+and write $d=k^2$. Fix a polynomial $T_k$ over $\mathbb F_2$
+of degree at most $3k^2$ that tests on the cube whether a
+$k$ by $k$ array $Y$ describes a single directed tour.
+For each row and column multiply in its exactly-one test
+$\sum_i y_i\prod_{j\ne i}(1+y_j)$. Also multiply in
+\[
+         (Y^k)_{11}\prod_{j=1}^{k-1}(1+(Y^j)_{11}).
+\]
+On a permutation this checks first return to vertex one.
+These factors have polynomial-size circuits and give the
+claimed degree bound.
+
+Reserve a separate $K$-valued coordinate $\theta$ for each
+$k$ and each of two choices of order, at a total cost of
+$O((\log N)^2)$ bits. Divide the remaining bits as evenly
+as possible into two blocks. For each order call the blocks
+$A,B$ and put $n=|A|$. Read $A$ as a column of zeros and
+ones in $K^n$. Read a prefix of $B$ as
+$C=(R,a,z,u_0)\in K^{d\times d}\times K^2\times K^d$, using
+$(k^4+k^2+2)u=o(N)$ bits. These prefixes may overlap across
+values of $k$.
+
+Substitute $R H(a,z)A+u_0 z^N$ for the entries of $Y$ in $T_k$.
+The substituted entries are homogeneous of degree $N+1$ in $C$.
+Homogenize the resulting polynomial in $C$ to degree
+$D=3k^2(N+1)$ using $z$, and denote it by $F_k(C,A)$.
+Equivalently homogenize $T_k$ to degree $3k^2$ with the extra
+argument $z^{N+1}$. We have $D<q$ for large $N$ and
+\[
+                 F_k((R,a,1,u_0),A)=T_k(R H(a,1)A+u_0).
+\]
+The predicate is the sum over $k$ and both block orders of
+\[
+                    \operatorname{Tr}_{K/\mathbb F_2}
+                                (\theta F_k(C,A)).
+\]
+All operations, including the trace, take polynomial time in
+$N$. Finitely many small sizes may be assigned the zero test.
+
+\begin{lemma}\label{af:translates}
+Suppose $v_1,\ldots,v_d$ have independent projections onto $A$.
+From any set of more than $(1+D/q)2^{N-1}$ binary shifts one can
+choose a list of at most $2(D+1)$ so that
+\[
+          \sum_{b\ \text{in the list}}
+                  f_N\left(b+\sum_{i=1}^d t_i v_i\right)=T_k(t)
+                       \qquad(t\in\mathbb F_2^d).
+\]
+\end{lemma}
+\begin{proof}
+Fix all shift coordinates outside $C,\theta$ retaining density
+greater than $(1+D/q)/2$. Write $A_0$ for the fixed shift on $A$.
+For the matrix $V$ of projected columns choose $R,a$ by
+Lemma~\ref{af:fold} and put
+$C_*=(R,a,1,-R H(a,1)A_0)$. Partition the $C$-space into lines
+parallel to $C_*$. On some line $C'+\lambda C_*$ the same density
+bound holds after averaging over $\lambda,\theta$. More than $D$
+values of $\lambda$ therefore admit over half the markers $\theta$.
+
+At each $t$ let $C_0$ be $C'$ plus the reading on $\sum_i t_i v_i$.
+By homogeneity the coefficient of $\lambda^D$ in
+\[
+                F_k(C_0+\lambda C_*,A_0+Vt)
+\]
+is $F_k(C_*,A_0+Vt)=T_k(t)$. Interpolate it at any $D+1$ of
+the indicated values with weights $w_\lambda$. Fix $c$ of trace
+one. At each value choose two allowed markers differing by
+$c w_\lambda$, possible since any two subsets of size greater than
+$q/2$ intersect. The pair cancels the other terms of the predicate
+and contributes $\operatorname{Tr}(c w_\lambda F_k(C_0+\lambda C_*,A_0+Vt))$. Summing gives $\operatorname{Tr}(cT_k(t))=T_k(t)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{af:main}]
+One block projects the directions to rank at least
+$(m-O((\log N)^2))/2$. Choose the largest available $k$ with
+$k^2\le m/3$. Retain $d=k^2$ directions with independent
+projections there.
+
+If the multilinear representatives on more than the fraction
+$(1+D/q)/2$ of shifts have size at most $s$, the lemma gives
+the multilinear representative of $T_k$ in size $O(q(s+1))$.
+Take its degree-$k$ part by convolution. By \eqref{eq:low},
+\[
+       L_K(k)\le O((k+1)^2q(s+1)).
+\]
+The same applies to all $m$ parameters by setting unused ones
+to zero. Since $k=N^{\Omega_\delta(1)}$ and $D/q=o(1)$,
+\eqref{eq:HC} gives the size claim on at least $1/2-o(1)$
+of all translates.
+
+For the second assertion apply Theorem~\ref{th:repeat} to each
+substituted circuit. For the first take as directions the columns
+of the linear part of $\phi$ indexed by $S$. Fix the other
+variables to the corresponding entries of $\phi^{-1}(b)$.
+This leaves at most $r_S(P)$ sets of marks. Multilinearize
+\emph{before} translating the remaining variables by their
+entries of $\phi^{-1}(b)$. Translation preserves multilinearity
+but can enlarge a family of marks. This proves both bounds.
+
+Finally, if $m$ independent directions have formal degree at
+most one, every substitution in the second assertion is already
+multilinear, of polynomial size. The same argument works for
+$m\gg(\log N)^2$, forcing
+$(\log k)^2/(\log\log k)^2=O(\log N)$.
+Since $k$ is of order $\min(\sqrt m,N^{1/5})$, this gives the
+stated dimension bound.
+\end{proof}
+
+The freedom to fix some of the variables has a different effect
+on a search problem. In Chapter~\unitref{cutcounts}, prescribing an
+arbitrary subset of the edge bits leaves a system of binary differences.
+Propagate the prescribed differences on a spanning forest. A
+contradictory cycle gives no solutions. Otherwise the vertex bits
+are determined up to one flip per component. Fixing the bit at
+vertex zero leaves $2^{c-1}$ completions for $c$ components,
+sampled uniformly by independent flips.
+The weighted sum of those same solutions still encodes the tour
+polynomial. Thus even counting on every face of the cube can miss
+the obstruction to computing the polynomial.

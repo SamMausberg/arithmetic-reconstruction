@@ -1,0 +1,7 @@
+Grid with shared falls: 3616 feasible out of 4096 exact tables.
+Grid intervals: 46008 feasible out of 46656 specifications.
+Height-three orders: all 64 labelled graphs on four vertices.
+Concentrated deficit on six slots: 2652 choices of missing interior point.
+Near-half recovery: 4340 phase, orientation and bit choices.
+Level masks and positive rank cuts: 8192 choices.
+Margin rounding: 142560 valid integer configurations.

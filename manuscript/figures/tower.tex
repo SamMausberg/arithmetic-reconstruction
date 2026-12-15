@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=3.22cm,y=.84cm]
+\foreach \n/\x/\k in {1/0/{\Q},2/1/{\Q(\alpha^4)},4/2/{\Q(\alpha^2)},8/3/{\Q(\alpha)}}{
+\node (F\n) at (\x,0) {$F_{\n}$};
+\node at (\x,-.65) {$\k$};}
+\draw[->] (F1) -- node[above] {$b_1$} (F2);
+\draw[->] (F2) -- node[above] {$b_2$} (F4);
+\draw[->] (F4) -- node[above] {$b_4$} (F8);
+\foreach \x/\txt in {0/{A and B},1/C,2/D,3/{base field}}{
+\draw[thin] (\x-.36,-1.1)--(\x+.36,-1.1);
+\node at (\x,-1.55){\txt};}
+\end{tikzpicture}

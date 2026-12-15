@@ -1,0 +1,8 @@
+n joint next joint-only next-only
+2 2 2 0 0
+3 4 4 0 0
+4 8 4 6 2
+5 4 4 0 0
+6 8 4 6 2
+7 4 4 0 0
+8 8 4 6 2

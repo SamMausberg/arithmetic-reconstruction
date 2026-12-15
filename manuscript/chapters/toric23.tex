@@ -1,0 +1,511 @@
+\noindent
+On the variety of matrices of rank at most one, a nonzero
+entry determines a convenient choice of coordinates. For instance,
+when $x_{11}\ne0$ the two by two minors give
+\[
+                     x_{ij}=x_{i1}x_{1j}/x_{11}.
+\]
+Substitute these expressions in a circuit polynomial $J$ vanishing
+identically on the parametrization $x_{ij}=u_i v_j$. The result
+is zero. Taking differences through the circuit and clearing
+denominators expresses $x_{11}^a J$ in the minors, even when the
+exponent $a$ is large. Every entry gives such a calculation.
+At the one remaining point, the zero matrix, we have $J(0)=0$.
+
+The question is how to put the calculations together. Expanding
+high powers of sums may be expensive even for two summands.
+We first give a circuit construction for this step. It also
+explains the role of radical proofs in refutations. We then
+carry out the local calculation on each face of a toric
+variety. When there are too many faces, we use linear programs
+in the space of relations among the exponents. On a smooth
+projective chart the relations disappear after we eliminate
+redundant coordinates.
+
+\section{Removing equations from refutations}
+\label{chart:section}
+
+Use the ideal proof system \eqref{rt:ips} over a field $K$
+with the same circuit conventions \cite[Definition~1.8]{rt:gp}.
+Here the desired output is a proof of $H^a$ for \emph{some} $a>0$.
+Thus a short proof of $F^2$ already suffices in the preceding example,
+even when extracting a proof of $F$ would be expensive.
+Write $G=(G_1,\ldots,G_q)$ for the equations, $w_i$ for their
+placeholders, and $H$ for the consequence.
+We count circuits for the equations as part of the input.
+At polynomial cost one may write a derivation as
+$H=\sum_i A_iG_i$ with circuits for the coefficients.
+Switch each placeholder $w_i$ in turn from zero to $G_i$ and
+factor the difference as in Proposition~\ref{rt:eliminate}.
+Conversely the coefficients give
+the proof $\sum_i A_iw_i$. A refutation derives $1$. A radical
+proof derives $H^e$ for some positive integer $e$, recorded in
+binary. For nonconstant $H$ the bit length of $e$ is at most
+linear in the size of a circuit for $H^e$, by the degree bound
+for binary multiplication.
+
+\begin{lemma}\label{chart:sum}
+Given derivations of $T_i^{d_i}$, $1\le i\le h$, one can derive
+a positive power of $\sum_i A_iT_i$ at cost polynomial in
+the total circuit size, $h$ and the bit lengths of the $d_i$.
+\end{lemma}
+\begin{proof}
+Put $a_i=A_iT_i$. At each fork of a balanced binary tree,
+suppose we have powers of $a,b$ with exponents at most $d$.
+Choose an integer $r\ge2$. Split $(a+b)^{2r-1}$ into terms
+divisible by $a^r$ and terms divisible by $b^r$. Iterate on
+these two parts. After $j=\lceil\log_r d\rceil$ steps their sum
+is $(a+b)^{(2r-1)^j}$ and they are divisible by $a^{r^j},b^{r^j}$
+respectively. Their quotients cost $O(jr^2)$ gates by powering
+the previous quotients and using Pascal's recurrence. For $r=2$
+the first split is $a^2(a+3b)+b^2(b+3a)$. The new exponent
+has at most twice the larger bit length plus two. Since the
+height is $\lceil\log_2 h\rceil$, all lengths stay polynomial.
+\end{proof}
+
+\subsection{How high a power must vanish?}
+
+If $a^2=b^2=c^2=0$, the fourth power of their sum vanishes.
+Over a field of characteristic three even its cube vanishes.
+In characteristic two its square does. All three bounds are sharp
+in the corresponding quotient by $(a^2,b^2,c^2)$.
+
+\begin{proposition}\label{tp:digits}
+Put $n_i=d_i-1$. The least positive exponent forced by the
+hypotheses of Lemma~\ref{chart:sum} alone is
+\[
+  E=1+\max\left\{\sum_i u_i : 0\le u_i\le n_i,\quad
+                      \text{the addition has no carries}\right\}.
+\]
+Use base $p$ in characteristic $p>0$ and omit the carry condition
+in characteristic zero. An ideal proof at $E$ costs polynomial
+size in the input and $p$ for positive characteristic, or in the
+input and $\sum_i d_i$ in characteristic zero.
+\end{proposition}
+\begin{proof}
+Work first in $K[x_1,\ldots,x_h]/(x_i^{d_i}:1\le i\le h)$.
+In characteristic zero every multinomial coefficient is nonzero.
+In characteristic $p$, if $k=\sum k_jp^j$, then
+\[
+           (\textstyle\sum x_i)^k
+                =\prod_j(\textstyle\sum x_i^{p^j})^{k_j}.
+\]
+The surviving monomials correspond exactly to the indicated
+carry-free sums of value $k$. Each digit contributes a nonzero
+multinomial coefficient. This proves sharpness.
+
+Here is how to collect the terms in a short proof. To expand
+$(\sum y_i)^D$ up to the ideal $(y_i^{b_i+1})$, adjoin the
+variables successively, keeping all powers through $D$. Use the
+binomial formula at each step, sending terms with new exponent
+above $b_i$ to that generator, and carrying previous coefficients
+along. This computes the remainder and the generator coefficients
+in size polynomial in $D,h$. At $D=1+\sum b_i$ the remainder
+vanishes. This settles characteristic zero with $b_i=n_i$.
+
+In characteristic $p$ write $n_i=a_iq+r_i$, $0\le r_i<q$, for
+the largest power $q$ of $p$ at most $\max n_i$. If all $n_i=0$
+take $E=1$. If $\sum a_i\ge p$, take $E=pq$. Indeed we can
+spend $p-1$ leading units and give all lower digits to one
+index with a spare unit. Frobenius proves the bound directly.
+Otherwise $E=q\sum a_i+E(r)$, since all the leading digits
+can be used and losing one costs at least $q$. Apply the
+preceding calculation with $y_i=x_i^q$, $b_i=a_i$,
+$D=\sum a_i<p$. Its only possible remainder is a scalar times
+$\prod x_i^{qa_i}$. Multiply by $(\sum x_i)^{E(r)}$ and use
+the proof for the remainders $r_i$ on this last product.
+Each recursion drops one digit. Substituting $x_i=A_iT_i$
+and using the supplied proofs finishes the argument.
+\end{proof}
+
+The proof works unchanged if every supplied identity and the
+desired conclusion carry the same factor. For instance, in the
+proof of Theorem~\ref{rt:divide} the factor is $F$ and the
+exponents are $1,2,\ldots,2$. The no-carry rule gives exactly
+$m+1$ in characteristic zero and $\min(m+1,p)$ otherwise.
+
+\begin{proposition}\label{chart:eliminate}
+For any equations $G$ and any polynomial $H$, the following tasks
+reduce to one another with polynomial overhead.
+\begin{enumerate}
+\item Give a radical derivation of $H$ from $G$.
+\item Refute $G,1-zH$ for a fresh variable $z$.
+\item Remove $H$ from a refutation of $G,H,Q$, for arbitrary further
+equations $Q$ in possibly more variables.
+\end{enumerate}
+One may remove any list of equations at once if given their separate
+radical derivations from $G$.
+\end{proposition}
+\begin{proof}
+Write the supplied refutation as $1=U+B$, where $U$ is the part
+using $G,Q$ and $B=\sum_i A_iH_i$ uses the extra equations.
+By Lemma~\ref{chart:sum} we can derive $B^e$ from $G$. Now use
+\[
+                 1=U(1+B+\cdots+B^{e-1})+B^e .
+\]
+The sum takes $O(1+\log e)$ gates by doubling. This proves the
+last assertion and the implication from item~1 to item~3. Apply item~3
+to $Q=(1-zH)$ and the identity $1=(1-zH)+zH$.
+
+Finally substitute $z=1/t$ for a fresh $t$ in the refutation in
+item~2 and clear denominators. Give $z$ denominator exponent
+one and other inputs zero. At sums take the maximum exponent and
+at products add. Compute the numerators with these exponents,
+aligning sums by powers of $t$. The exponents have polynomial
+bit length. The result expresses $t^e$ as a combination of $G$
+and $t-H$ with $e\ge1$. Set $t=H$.
+\end{proof}
+
+% toric-radical23
+\section{One calculation for each face}
+\label{tr:section}
+
+Fix an integer matrix with columns $a_1,\ldots,a_n$. Let $I$ be
+the kernel of the homomorphism
+\[
+  K[x_1,\ldots,x_n]\longrightarrow K[t_1^{\pm1},\ldots,t_p^{\pm1}],
+                  \qquad x_i\longmapsto t^{a_i}.
+\]
+Here $p$ counts the rows of the matrix. Suppose a list $G$ of differences of monomials
+generates $I$. Count $n$ and the binary lengths of the exponents in the
+size of the list. Let $f$ be the number of faces of the cone
+generated by the columns, including the cone itself.
+
+\begin{theorem}\label{tr:all}
+Every circuit polynomial $J$ in $I$ has a radical IPS derivation
+from $G$ of size polynomial in $f$, the circuit size and the
+input length. This holds over every field, with arbitrary degree
+and with extra indeterminates allowed. In particular the size is
+polynomial in the input and circuit sizes for bounded dimension.
+\end{theorem}
+
+The bound concerns proof size. The entries of the parametrizing
+matrix need not be included in the input. The proof uses one
+integer matrix calculation per face, on the exponent differences
+of the given equations.
+
+\begin{proof}
+Work in the system $G,1-yJ$ for a fresh $y$. We will refute it
+and apply Proposition~\ref{chart:eliminate}. For a set of indices
+$S$ write $M_S=\prod_{i\in S}x_i$.
+
+\subsubsection{Closing the support under binomial equations}
+Starting with $S$, whenever one monomial of an equation in $G$
+uses only indices already present, insert the indices of the
+other. Do this in both directions to obtain $\overline S$.
+There is a short derivation from $G$ of an identity
+\begin{equation}\label{tr:closure}
+                      M_S^c=M_{\overline S}R
+\end{equation}
+with $c\ge1$ of polynomial bit length. Here and below
+a derivation of an equality means a derivation of the difference.
+At a step using $x^\alpha=x^\beta$, raise the current product to
+$1+\max_i\alpha_i$, then replace $x^\alpha$ by $x^\beta$.
+This leaves every old factor and supplies all the new ones.
+Use at most $n$ steps, taking differences through the powering
+circuits.
+
+The closed sets are exactly the sets of columns on faces. A
+support cut out by a linear form nonnegative on the columns
+is closed, by applying the form to the two exponents in each
+binomial image. Conversely the indicator vector of a closed
+set $S$ annihilates $G$, hence $I$. If no such form cuts out
+$S$, the convex hull of the outside columns, projected modulo
+the span of the columns in $S$, contains zero. Otherwise strict
+separation gives the form. A rational convex combination suffices
+by linear elimination. Clearing denominators and moving negative
+coefficients to the other side gives a binomial of $I$ with
+exactly one monomial supported on $S$, a contradiction.
+
+Write $d$ for the dimension of the cone modulo its largest
+linear subspace, called its lineality space. Strict inclusion between closed sets increases face
+dimension. Each face is specified by at most $d$ columns spanning
+it modulo lineality, so $f\le\sum_{i=0}^d\binom ni$. We will
+also use $f\ge2^d$. In the pointed quotient choose a facet.
+Each face of the facet is the intersection with that facet of
+a face outside it. Indeed, quotient by the span of the smaller
+face and take an extreme ray outside the projected facet. Its
+inverse image in the cone has the required intersection.
+This doubles the count in each dimension starting at one in
+dimension zero.
+
+\subsubsection{Restricting the equations to one face}
+Fix a closed set $S$ and put all outside variables equal to zero.
+Let $D$ have as columns the exponent differences of the equations
+wholly supported on $S$. They generate the integer lattice of
+relations on $(a_i)_{i\in S}$. To see this, grade monomials by
+their exponents modulo the lattice generated by $D$. Every
+binomial of $I$ supported on $S$ belongs to the restricted
+ideal, which is homogeneous for this grading. If its monomials
+had different grades, each would belong to that ideal, impossible
+at the all-ones point on $S$. Thus the lattice is saturated.
+
+There is an integer matrix $B$ of polynomial bit size with
+$DBD=D$. Here are details avoiding any bounds on the entries of
+the original parametrization. At rank zero take $B=0$. Otherwise
+the maximal nonzero minors of $D$ have greatest common divisor
+one. Indeed the generated lattice reduces injectively modulo
+every prime as a map from the lattice modulo that prime into the
+ambient group modulo the prime, by saturation. It therefore
+retains its rank modulo every prime. For each maximal nonsingular submatrix with
+determinant $\delta$, insert its adjugate in the transposed
+positions of a zero matrix $B_\delta$. Then
+$DB_\delta D=\delta D$ by the rank condition. Starting with
+one nonzero minor, adjoin another whenever it decreases the
+greatest common divisor. Each decrease at least halves it, and
+the minors have polynomial bit length by the determinant bound.
+Successive two-integer B\'ezout identities now give the required
+combination with polynomial bit length.
+
+Put $\pi=I_{|S|}-DB$. In Laurent coordinates on $S$ derive
+\[
+              x_i=x^{\pi e_i}\prod_j (x^{D_j})^{(Be_i)_j}
+                         =x^{\pi e_i}
+\]
+using the relations $x^{D_j}=1$ for columns
+$D_j$ of $D$. For negative powers reverse the corresponding equation, and
+use repeated squaring. Since $\pi D=0$, after this substitution
+every restricted generator vanishes identically. The same holds
+for the restricted $J$. Taking differences through its circuit
+therefore derives $J$ in these Laurent coordinates.
+
+Clear powers of $M_S$ by assigning denominator exponents at
+the gates, taking the maximum at sums and adding at products.
+Replace each inverse variable by the product of the other
+variables divided by $M_S$. All denominator exponents have
+polynomial bit length. Reinstating the outside variables by
+taking differences, we have derived $M_S^bJ$ from $G$ and the
+outside variables for some $b\ge1$. With $1-yJ$ this gives
+\begin{equation}\label{tr:local}
+            M_S^b=\sum_{g\in G\cup\{1-yJ\}} A_g g
+                            +\sum_{j\notin S} C_j x_j .
+\end{equation}
+
+\subsubsection{Deriving a common power by descending through the faces}
+In reverse order of inclusion derive a power of $M_S$ from the
+system alone. At the full set use \eqref{tr:local}. For
+$j\notin S$, the power already derived at
+$\overline{S\cup\{j\}}$, together with \eqref{tr:closure},
+gives a power of $M_S x_j$. Multiply \eqref{tr:local} by $M_S$
+and apply Lemma~\ref{chart:sum} to its right side. This gives
+the required power of $M_S$. In particular
+\eqref{tr:closure} for the empty set now gives $1$.
+Keep every previously derived coefficient circuit available
+for reuse. The new operations only multiply such coefficients
+by further circuits and add them.
+
+For the size bound use $r=\max(2,n)$ in Lemma~\ref{chart:sum}.
+At one fork an incoming maximum exponent $e$ gives a new
+exponent with logarithm at most
+\[
+     (1+1/\log_2 r)\log_2 e+\log_2(2r).
+\]
+Combining the system terms in \eqref{tr:local} leaves at most
+$n+1$ summands. Thus one face increases the maximum bit length
+by at most a constant factor plus a polynomial in the input
+and circuit sizes, including the lengths of $b,c$. Along a chain
+this gives $2^{O(d)}$ times a polynomial, as required since
+$f\ge2^d$.
+\end{proof}
+
+% toric-gale23
+\section{Codimension and smooth charts}
+\label{tg:section}
+
+The number of faces may be large even for a hypersurface.
+There is a complementary bound in terms of codimension.
+Throughout this section the input size $s$ includes $n$, the
+binomial generating list with binary exponents, and a circuit for
+the proposed consequence $J$. Extra indeterminates in $J$ are
+allowed.
+
+\begin{theorem}\label{tg:codim}
+If the toric ideal has codimension $c$, a radical IPS derivation
+of $J$ exists of size $s^{O(1)}(n+1)^{O(c)}$.
+\end{theorem}
+\begin{proof}
+As before we refute the system $G,1-yJ$. The case $c=0$ is
+immediate since then $J=0$. Write the rational space of linear
+relations on the columns $a_i$ as
+\[
+           \big\{(b_i\cdot\lambda)_{i=1}^n:
+                      \lambda\in\mathbb Q^c\big\}.
+\]
+Thus the $b_i$ are the rows of a matrix whose columns are a basis
+of this space. We call $i$ active if $b_i\ne0$. Inactive variables
+are free. Indeed in each binomial the two exponents there are
+equal. Putting inactive variables equal to zero leaves generators
+for the toric ideal on the active coordinates, since every
+relation on these coordinates lies in the original ideal.
+We may treat inactive variables in $J$ as extra indeterminates.
+Write $A$ for the active set.
+
+We shall use the following elementary rule several times. Suppose
+a power of $M_S=\prod_{j\in S}x_j$ has been derived from the current
+system and for each $j\in S$ there is a refutation with the one
+extra equation $x_j=0$. Write these identities as
+$1=U_j+V_jx_j$, with $U_j$ a combination of the current equations.
+Multiplying them and telescoping the differences derives
+$1-M_S\prod_j V_j$. Raise the product to the power already
+available, using a geometric sum, to derive $1$. Given the
+coefficient circuits for the extra refutations, this needs only
+polynomially many new gates in the list length and the bit length
+of the exponent.
+
+The single-face argument of Theorem~\ref{tr:all} on the torus of
+the active coordinates derives a power of $M_A$. It therefore
+suffices to refute the system after adjoining each $x_i=0$,
+$i\in A$. The rest of the proof constructs these refutations
+together.
+
+\subsubsection{A finite collection of linear programs}
+For $B\subseteq A$ consider the constraints
+\[
+                 b_i\cdot\lambda\ge1\qquad (i\in B)
+\]
+in a common box in $\mathbb R^c$. Take a rational box large
+enough to meet each feasible system, and use the same generic
+rational linear objective in every minimization. There are only
+finitely many systems, so the objective may be chosen to
+distinguish their distinct vertices. Each feasible program
+has a unique minimizing point. Its minimum and minimizer are
+unchanged if we keep the box and only a suitable subset of at
+most $c$ of the other constraints. Indeed the objective is in
+the cone of inward normals of the tight inequalities. Separation
+would otherwise give a feasible direction of decrease. At most
+$c$ normals are needed by linear dependence, and uniqueness
+continues to hold by the choice of objective.
+
+For every feasible $B$ with $1\le |B|\le c$ construct a refutation
+with $x_i=0$ for all $i\in B$. Process these sets in decreasing
+order of the minimum. Let $\lambda$ be the minimizer and set
+\[
+                  S=\{j:b_j\cdot\lambda<0\}.
+\]
+Then $\overline S$ contains $B$. To see this, clear the rational
+denominators in $(b_i\cdot\lambda)_i$. The resulting relation
+gives a binomial in the toric ideal with one monomial supported
+on $S$ and the other using every member of $B$. Evaluate on the
+indicator of $\overline S$. Consequently \eqref{tr:closure}
+gives a derivation of a power of $M_S$ with the assumed zero
+equations. If $S$ is empty this gives $1$.
+
+For $j\in S$, adjoin $x_j=0$. If the program for $B\cup\{j\}$
+is feasible, its minimum has strictly increased, since the old
+unique minimizer is excluded. Keep a subset of at most $c$
+constraints with that minimum. If the subset is empty one may
+add back one index. Its refutation is already available and uses
+only assumed zero equations. We handle infeasibility next, then
+apply the elementary rule to $S$. Each singleton in $A$ is
+feasible, so this supplies the required refutations.
+
+\subsubsection{A convex certificate of infeasibility}
+In this case the convex hull of the rows in $B\cup\{j\}$
+contains zero. Otherwise strict separation and rescaling give
+feasibility. Take a minimal subset $C$ whose convex hull
+contains zero. Its rows have rank $|C|-1$, since the dependence
+has strictly positive coefficients and a second independent
+dependence would allow one coefficient to be eliminated.
+Also $|C|\ge2$, since the rows are active.
+
+Putting all coordinates in $C$ equal to zero leaves a toric
+ideal on the other variables. Indeed the positive dependence,
+extended by zeros off $C$, is orthogonal to the relation space.
+Each binomial therefore either loses both monomials or keeps
+both. The surviving generators generate the restricted toric
+ideal by specialization. Its relations correspond to the
+$\lambda$ annihilated by the rows in $C$, so its codimension is
+$c-|C|+1$. Recurse on this ideal and the restricted consequence.
+The resulting refutation lifts using the equations $x_i=0$
+for $i\in C$ by taking differences through the circuits of
+the original equations. No substitution into a previous proof
+is needed. It is enough to multiply its coefficient circuits by
+the coefficients of these differences.
+
+Along any chain of such restrictions, the total number of
+coordinates put equal to zero by this last step is at most
+$2c$, since $|C|\le2(|C|-1)$. Keep one proof for each set of
+removed coordinates. There are $(n+1)^{O(c)}$ such sets,
+and at most $(n+1)^{O(c)}$ linear programs at each. Inactive
+coordinates can always be retained as free variables. All
+powers used by the elementary rule come directly from
+\eqref{tr:closure} or a torus calculation on the original
+generators or their restrictions. Their bit lengths are
+polynomial in $s$. Reuse of the coefficient circuits now gives
+the stated bound.
+\end{proof}
+
+\begin{corollary}\label{tg:local}
+Suppose the toric ideal is homogeneous in the ordinary grading.
+Assume distinct columns and let $e$ be the largest excess of
+Zariski tangent dimension over projective dimension at a
+coordinate vertex of the projective variety. Every circuit
+consequence has a radical derivation of size
+$s^{O(1)}(n+1)^{O(e)}$. In particular this is polynomial for
+smooth projective toric varieties of arbitrary dimension.
+\end{corollary}
+\begin{proof}
+The columns lie on an affine hyperplane of height one. Choose
+a vertex $a_v$ of their convex hull. Putting $x_v=1$ gives the
+semigroup of differences $a_i-a_v$. Indeed every relation in
+these differences lifts by homogenization to a relation in the
+columns. There is a linear form strictly positive on the nonzero
+differences. Call a difference an atom if it cannot be expressed
+as a sum of two nonzero semigroup elements.
+
+In the specialized binomial list each nonatom variable can
+be replaced by a product of strictly lower weight variables.
+Indeed it equals such a product modulo the ideal. The two
+monomials are connected by the given binomial moves, since the
+vector space quotient by the ideal has a basis indexed by
+connected components of the monomial graph. The first nontrivial
+move from the single variable must have one side exactly that
+variable. Positivity excludes a side equal to $1$ and distinctness
+excludes a different variable representing the same difference. Thus these
+replacements take polynomial circuit size by reuse, in increasing
+order of weight. The resulting monomials have polynomial bit
+length exponents, because at each replacement the largest degree
+grows at most by the largest input degree.
+
+After substitution the equations generate the toric ideal on
+the atoms. The number of atoms is the tangent dimension at the
+chart origin. In fact the replacements eliminate every other
+linear coordinate and there are no linear terms in the ideal
+on the atoms. Its codimension is therefore at most $e$.
+Substitute $x_v=\lambda$, $x_i=\lambda t_i$ for $i\ne v$
+in $J$, then replace the $t_i$ by their atom monomials.
+The resulting consequence is covered by Theorem~\ref{tg:codim}
+with $\lambda$ as an extra indeterminate. Taking differences
+through the replacements lifts the proof to the chart. Set
+$\lambda=x_v$, $t_i=x_i/x_v$ and clear denominators as in
+Theorem~\ref{tr:all}. This derives $x_v^a J^b$ for positive
+$a,b$ of polynomial bit length in the proof size, and hence
+$x_v^a$ after adjoining $1-yJ$.
+
+Every nonempty closed support contains a vertex. Thus
+\eqref{tr:closure} for each singleton gives a vanishing power
+of that variable using one vertex power. At the origin $J$
+vanishes identically even with the extra indeterminates left
+free. Taking differences gives a short derivation of $J$ from
+$x_1,\ldots,x_n$, hence a refutation with $1-yJ$. By
+Proposition~\ref{chart:eliminate} we can remove all the equations
+$x_i=0$ and then derive a power of $J$ from $G$.
+\end{proof}
+
+\subsection{Matrices of rank at most one}
+
+For a $p$ by $q$ matrix the columns are $e_i+e'_j$. Its
+two by two minors generate the toric ideal. Indeed two lists
+of pairs with the same image have the same two marginal
+lists up to order. Sort the first indices and permute the
+seconds by transpositions, one minor at a time.
+
+The codimension is $(p-1)(q-1)$. The cone has
+$1+(2^p-1)(2^q-1)$ faces, since the minimizers of $u_i+v_j$
+are precisely the nonempty rectangles. Yet on $x_{11}=1$
+the first row and column are free apart from that entry, and
+$x_{ij}=x_{i1}x_{1j}$. Thus every vertex has $e=0$.
+Corollary~\ref{tg:local} and Proposition~\ref{chart:eliminate}
+let us remove any list of circuit identities of rank-one
+matrices from a refutation with the minors and arbitrary
+further equations at polynomial cost.

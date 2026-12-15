@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=.93cm,inner sep=1.5pt]
+\coordinate (a) at (0,0);\coordinate (b) at (5,0);
+\foreach \y/\i in {1/1,0/2,-1/3}{
+ \coordinate (x\i) at (2.5,\y);
+ \draw (a)--(x\i)--(b);
+ \fill (x\i) circle(1.6pt) node[above=2pt,fill=white] {$u_{\i}$};
+ \node[anchor=west] at (5.9,\y) {$ (e_a-e_{u_\i})+(e_{u_\i}-e_b)$};
+}
+\fill (a) circle(1.9pt) node[left=3pt] {$a$};
+\fill (b) circle(1.9pt) node[right=3pt] {$b$};
+\end{tikzpicture}

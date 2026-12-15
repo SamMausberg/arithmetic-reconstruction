@@ -1,0 +1,3 @@
+a ring isomorphism
+a ring anti-isomorphism
+n ≥ 4, m ≥ 2

@@ -1,0 +1,23 @@
+% A dashed edge is hidden. The three thick edges give the three
+% two-coordinate witnesses for 111.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (-3.35,1.2) {$\begin{array}{@{}ccc@{}}
+ x&y&x+y\\\midrule
+ 0&0&0\\0&1&1\\1&0&1\\1&1&0
+ \end{array}$};
+\begin{scope}[x={(2.05cm,0)},y={(.95cm,.86cm)},z={(0,1.66cm)}]
+ \foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1}
+   \coordinate (v\x\y\z) at (\x,\y,\z);
+ \draw[thin,densely dashed] (v000)--(v010)--(v110) (v010)--(v011);
+ \draw[thin] (v000)--(v100)--(v101)--(v001)--cycle
+              (v001)--(v011) (v100)--(v110);
+ \draw[line width=.95pt] (v011)--(v111)--(v101) (v111)--(v110);
+ \foreach \p/\side in {000/below,110/right,011/above,101/below left}
+   \fill (v\p) circle (2.15pt) node[\side=1.2pt] {$\p$};
+ \foreach \p/\side in {001/left,010/below right,100/below,111/above}
+   \draw[fill=white,line width=.7pt] (v\p) circle (2.15pt) node[\side=1.2pt] {$\p$};
+\end{scope}
+\fill (4.35,1.55) circle (2.15pt) node[right=4pt] {$R$};
+\draw[fill=white,line width=.7pt] (4.35,.87) circle (2.15pt)
+ node[right=4pt] {$R^{(2)}\setminus R$};
+\end{tikzpicture}

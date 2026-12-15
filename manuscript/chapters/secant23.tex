@@ -1,0 +1,1032 @@
+\newcommand{\spn}{\operatorname{sp}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\field}{k}
+
+\noindent
+An $(r+1)$-minor of a matrix of indeterminates has $(r+1)!$
+terms. Draisma, Kahle and Wiersig \cite[Theorem~3.1]{dkw}
+proved that no equation for the matrices of rank at most $r$
+can have fewer terms. Their theorem includes equations of
+arbitrarily high degree. They ask in \cite[Remark~3.4]{dkw}
+whether the bound survives an arbitrary invertible linear change
+of the matrix entries.
+
+We prove the proposed bound in the least possible degree. With
+no restriction on the degree, our lower bound has the same
+leading term in its logarithm. It determines asymptotically
+the least rank at which one can test all polynomials having
+$s$ terms in some unknown affine coordinate system.
+
+\section{Term counts for ordinary and alternating matrices}
+
+Work over an algebraically closed field $k$. An equation over
+any field can be treated by extending scalars. Vanishing means
+a polynomial identity on the parametrized matrices. Over a finite field
+the rational points alone may satisfy further equations. Write $\spn P$
+for the number of terms in a polynomial $P$ in the coordinates
+being used.
+
+Write $Y_r$ for one of the following two varieties in its
+matrix space. The last column records the dimension of the
+space of matrices supported on fixed row and column spaces of
+the indicated rank. Alternating matrices have zero diagonal,
+also in characteristic two.
+\[
+\begin{array}{lll}
+ &Y_r&a_r\\ \midrule
+\Mat_{m,n}&\text{rank at most }r&r^2\\
+\Alt_n&\text{rank at most }2r&\binom{2r}{2}
+\end{array}
+\]
+Assume $Y_r$ is proper and $r\ge1$.
+
+\begin{theorem}\label{AC:main}
+If $P$ is nonzero and vanishes on $Y_r$, then in every affine
+coordinate system
+\begin{equation}\label{pascal-bound}
+         \spn P\ \ge\ \binom{a_q+r-q}{r+1-q}
+                   \qquad (1\le q\le r).
+\end{equation}
+In particular $\log\spn P\ge r\log r-2r\log\log r-O(r)$.
+If $\deg P=r+1$, then
+\begin{equation}\label{least}
+             \spn P\ \ge\ \prod_{i=1}^r\frac{a_{i+1}}{i+1}
+         =\begin{cases}
+             (r+1)!&\text{for ordinary matrices},\\
+             (2r+1)!!&\text{for alternating matrices}.
+            \end{cases}
+\end{equation}
+\end{theorem}
+
+For the asymptotic estimate take $q=\lceil 2r/\log r\rceil$
+for large $r$ and use $\binom{b}{c}\ge(b/c)^c$. The minor and
+the Pfaffian give the respective upper bounds in \eqref{least}.
+Thus in degree $r+1$ the least term counts in arbitrary coordinates
+are $(r+1)!$ and $(2r+1)!!$, respectively. The logarithmic estimate
+leaves the exact minima in unrestricted degree undetermined.
+We can work throughout in linear coordinates. Indeed the
+highest homogeneous part of an equation vanishes on the same
+cone and is unaffected by the translation in a change of
+coordinates.
+
+\begin{corollary}\label{hitting}
+Let $R(s)$ be the least $r$ such that, in every ordinary matrix
+space, each nonzero polynomial with at most $s$ terms in some
+affine coordinate system is nonzero on a matrix of rank at most
+$r$. Then
+\[
+                    R(s)=(1+o(1))\frac{\log s}{\log\log s}.
+\]
+The same holds for alternating matrices when $r$ counts half
+the rank.
+\end{corollary}
+\begin{proof}
+For the upper bound apply \eqref{pascal-bound}. For the lower
+bound use the same minor or Pfaffian, since in both cases the
+logarithm of the number of terms is $r\log r+O(r)$.
+\end{proof}
+
+Here the whole variety of bounded rank is available for the
+test. For the different question of small finite hitting sets
+for sparse polynomials in unknown coordinates see Bhargava and
+Sengupta \cite{fm:bs}. We also use their observation on the first
+nonzero term after translation in \S\ref{AC:small}.
+
+\section{Fixing the row and column spaces}\label{ac:spaces}
+
+Choose any linear coordinates $y_i$ on the matrix space $E$,
+and let $e_i$ be the dual basis of matrices. Fix $1\le q\le r$.
+For ordinary matrices let $U,V$ have $q$ columns and full
+column rank. Choose surjections $\pi,\rho$ with kernels
+$\operatorname{im}U,\operatorname{im}V$, respectively. Put
+\begin{equation}\label{centres}
+             X(B)=UBV^{\mathsf T},\qquad
+             C(Z)=\pi Z\rho^{\mathsf T},\qquad B\in\Mat_{q,q}.
+\end{equation}
+In the alternating case $U$ has $2q$ columns, $V=U$,
+$\rho=\pi$ and $B\in\Alt_{2q}$. In both cases these matrices
+fill a dense subset of $Y_q$ as all the parameters vary, by
+the usual normal forms. In particular $Y_q$ is irreducible.
+For fixed $U,V$ the parameter $B$ has $a_q$ entries free. Denote the target of $C$ by $N$,
+with the same rank convention as on $E$.
+
+For invertible $B$ the kernel of $C$ consists of the first-order
+variations of $X(B)$ obtained by varying $U,V,B$ in
+\eqref{centres}. To see this, take bases starting with the
+columns of $U,V$. The bottom right block must be zero. Varying
+$B$ gives the top left block and moving the column spaces gives
+the other two, subject to alternation in the second case.
+
+The important assertion is that we can still reach the entire
+normal space $N$ using just the coordinates where $X(B)$ is
+nonzero. This holds even when $B$ drops rank.
+
+\begin{lemma}\label{AC:normal}
+For general $U,V$ and every nonzero $B$, the map
+\begin{equation}\label{CB}
+       C_B(z)=\sum_i\ell_i(B)z_i C(e_i),
+       \qquad \ell_i(B)=y_i(X(B)),
+\end{equation}
+is onto $N$.
+\end{lemma}
+\begin{proof}
+Identify linear forms on ordinary matrices with bilinear forms
+on the two factors. In the alternating case identify them with
+alternating bilinear forms by evaluating on $uv^{\mathsf T}-
+vu^{\mathsf T}$. In both cases the forms pulled back through
+$C$ are precisely the $W$ satisfying
+\[
+                       U^{\mathsf T}W=0,\qquad WV=0 .
+\]
+
+Fix a subset $J$ of the labels. Suppose that, for general
+$U,V$, the span of the $y_i$ for $i\in J$ contains a nonzero
+such $W$. We claim that the $\ell_i$, $i\in J$, span the
+whole dual of the parameter space, and in fact that $|J|\ge
+a_{q+1}$.
+
+Choose $W$ rationally in $U,V$ by solving the linear equations
+on an open set of constant rank. In the ordinary case choose
+$u,v$ with $u^{\mathsf T}Wv\ne0$. Replace $U,V$ by
+$U+u b^{\mathsf T}, V+v c^{\mathsf T}$ and let $W'$ be the
+resulting form. Its restriction to the enlarged spaces with
+bases $[U,u]$ and $[V,v]$ is
+\[
+     [U,u]^{\mathsf T} W'[V,v]
+         =(u^{\mathsf T} W'v)\binom{-b}{1}\binom{-c}{1}^{\mathsf T}.
+\]
+The scalar is nonzero for general $b,c$, since it is nonzero
+at $b=c=0$. These restrictions therefore span all bilinear forms
+on the enlarged spaces, of dimension $a_{q+1}$. Restricting
+further to $U,V$ proves the assertion about the $\ell_i$.
+
+For alternating matrices choose two extra columns $L=[u,v]$
+with $u^{\mathsf T}Wv\ne0$. Move $U$ to $U+LB$ with a general
+two-row matrix $B$. Now the restricted forms are
+\[
+        [U,L]^{\mathsf T}W'[U,L]
+         =[-B,I_2]^{\mathsf T}(L^{\mathsf T}W'L)[-B,I_2].
+\]
+Up to nonzero scalars these are general decomposable alternating
+forms on the enlarged space. Indeed a general pair of row
+vectors can be put in the displayed form by row operations.
+Such forms span the whole alternating space, as claimed.
+
+There are only finitely many subsets $J$, so take $U,V$ general
+for all of them at once. If $C_B$ were not onto, a nonzero form
+on $N$ annihilating its image would pull back to a nonzero $W$
+supported on the labels with $\ell_i(B)=0$. Their restrictions
+would span the whole dual, forcing $B=0$.
+\end{proof}
+
+\section{Counting derivatives by the digits of the exponents}\label{ac:count}
+
+In characteristic zero, a form of degree $h$ has a nonzero
+derivative of order $h$. In characteristic $p$ the relevant
+number for a monomial is the sum of the base-$p$ digits of all
+its exponents. For a nonzero polynomial $F$ let $w(F)$ be the
+maximum of these sums among its terms. In characteristic zero
+take $w(F)=\deg F$.
+
+\begin{lemma}\label{pascal}
+Let $B$ vary in an $a$-dimensional parameter space, $a\ge1$,
+and suppose that maps of the form \eqref{CB} are onto for all
+$B\ne0$. Suppose that a space $W$ of forms of degree $h$ in
+$z$ contains, for general $B$, a nonzero form $H_B(C_B(z))$
+with $w(H_B)\ge d$. Then
+\[
+                        \dim W\ge\binom{a+d-1}{d}.
+\]
+\end{lemma}
+\begin{proof}
+First take characteristic zero and prove the result with $d=h$.
+For $B\ne0$ the space of all pullbacks of degree-$h$ forms has
+constant dimension by surjectivity. Thus having a nonzero
+intersection with $W$ is a closed condition there, given by
+minors. It holds for every nonzero $B$.
+
+Induct on $a+h$, the cases $a=1$ and $h=0$ being immediate.
+Some coordinate derivative $\partial_j$ is nonzero on the
+intersection for a dense set of parameters. Its image provides
+a nonzero pullback of degree $h-1$ in $\partial_j W$. On the
+other hand $\ell_j$ is a nonzero linear form. At every nonzero
+$B$ on the hyperplane $\ell_j(B)=0$ the whole intersection
+lies in the kernel of $\partial_j$ on $W$. We may restrict
+\eqref{CB} to any linear subspace of the parameter space.
+Thus the image and the kernel give by induction
+\[
+            \dim W\ge
+            \binom{a+h-2}{h-1}+\binom{a+h-2}{h}
+            =\binom{a+h-1}{h}.
+\]
+
+In positive characteristic, linear substitution cannot increase
+$w$. Indeed, by Frobenius it acts separately on each digit
+until a carry occurs, and a carry decreases the sum of the
+digits. In particular $w$ is preserved by an invertible
+substitution and by pullback along a surjection.
+
+We recall explicitly how to keep the part of a given weight
+when all higher weights are absent. Replace $z_j^{p^e}$ by a
+variable $z_{j,e}$ and write each exponent in base $p$. The
+monomials of weight $b$ become the ordinary degree-$b$
+monomials in
+\[
+                  k[z_{j,e}]/(z_{j,e}^{\,p}).
+\]
+Only finitely many digits are needed for degree $h$. Under a
+linear substitution, the part of weight $b$ transforms in this
+ring by applying the $p^e$th powers of the matrix entries to
+the variables at digit $e$. The truncated powers discard exactly
+the products involving a carry. Pullback by a surjection is
+injective here too, by using a linear right inverse.
+
+For some $b\ge d$ we have pullbacks as in the hypothesis of
+weight exactly $b$ for a dense set of parameters. Take the part
+of weight $b$ of the subspace of $W$ of weight at most $b$.
+The resulting space has dimension at most $\dim W$. Apply the
+preceding induction in the truncated ring, starting at degree
+$b$. Ordinary differentiation in a digit variable is well
+defined since $\partial z_{j,e}^p/\partial z_{j,e}=0$.
+Every nonconstant monomial has some nonzero derivative, and a
+derivative in $z_{j,e}$ kills all pullbacks on the same hyperplane
+$\ell_j(B)=0$. The rank argument and the induction are therefore
+unchanged. This gives $\binom{a+b-1}{b}$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{pascal-bound}]
+Fix general $U,V$. At a general $X=X(B)$ let $h$ be the least
+degree of a nonzero term in the expansion of $P(X+Z)$ in $Z$.
+Write $Q_X(Z)$ for the part of degree $h$. All the lower terms
+vanish identically as $X$ ranges over $Y_q$, since the indicated
+parametrization is dense and the starting choices are general.
+
+We first check that $Q_X$ depends on $Z$ only through $C(Z)$.
+If $T\in\ker C$, take a curve $X(t)=X+tT+O(t^2)$ on $Y_q$
+by varying the matrices in \eqref{centres}. The coefficient of
+$t^h$ in $P(X(t)+tZ)$ can be computed in two ways. Expansion at
+$X$ gives $Q_X(T+Z)$. Expansion at $X(t)$ gives $Q_X(Z)$,
+since all lower terms vanish along the curve. This proves
+$Q_X=H_B\circ C$ for a nonzero form $H_B$ on $N$.
+
+If $Z$ has rank at most $r-q$, using the same convention for
+alternating matrices, then $X+tZ\in Y_r$. Hence $Q_X(Z)=0$.
+Each matrix in $N$ has a lift of the same rank through $C$,
+by linear right inverses in \eqref{centres}. Thus $H_B$ vanishes
+at ranks less than $d=r+1-q$. In the usual entry coordinates
+each term of $H_B$ must involve at least $d$ variables. Indeed
+every matrix supported on fewer entries has rank less than
+$d$. This proves $w(H_B)\ge d$.
+
+Finally write $P=\sum_\alpha c_\alpha y^\alpha$. Multiply the
+$i$th coordinate of $X(B)$ by $1+t z_i$. The coefficient of
+$t^h$ is
+\[
+ H_B(C_B(z))
+       =\sum_\alpha c_\alpha\,\ell(B)^\alpha
+                     [t^h]\prod_i(1+t z_i)^{\alpha_i}.
+\]
+The forms on the right, one for each term of $P$, are fixed as
+$B$ varies, apart from their scalar coefficients. Their span
+has dimension at most $\spn P$. Apply Lemmas~\ref{AC:normal}
+and \ref{pascal} with $a=a_q$.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{The least degree}
+
+The count of coordinate derivatives also works when the degree
+is large but the digit sum is small.
+
+\begin{proposition}\label{AC:weighted}
+Let $P\ne0$ vanish on $Y_r$ and put $D=w(P)$. Then $D\ge r+1$
+and
+\[
+                 \spn P\ \ge\
+                     \prod_{i=0}^{r-1}\frac{a_{r+1-i}}{D-i}.
+\]
+In particular \eqref{least} holds whenever $D=r+1$.
+\end{proposition}
+\begin{proof}
+We have already seen the weight bound. In entry coordinates
+each term must involve at least $r+1$ variables. For the
+induction take $r=0$ as the trivial bound one. Among the
+equations of weight at most $D$ choose one of least support and
+then of least degree. Some first derivative is nonzero, since
+otherwise one could extract a $p$th root in positive
+characteristic. No nonzero derivative can vanish on $Y_r$ by
+the second minimality. Indeed differentiation never increases
+the number of terms, and each surviving monomial has lost
+exactly one unit of weight.
+
+Let $J$ be the labels with nonzero derivative. At a general
+point $X$ of $Y_r$, the differential of the chosen polynomial
+is nonzero and belongs to the span of the $y_j$ for $j\in J$.
+It annihilates all first-order variations of $X$ on $Y_r$,
+hence is pulled back through $C$ in \eqref{centres} with $q=r$.
+The claim in the proof of Lemma~\ref{AC:normal} gives
+$|J|\ge a_{r+1}$.
+
+Each nonzero derivative vanishes on $Y_{r-1}$. Indeed the
+coefficient of $t$ in $P(X+tZ)$ vanishes for $X\in Y_{r-1}$
+and $Z\in Y_1$, and $Y_1$ spans. But a term contributes to
+at most $D$ coordinate derivatives. Thus
+\[
+      D\spn P\ \ge\ \sum_{j\in J}\spn(\partial_jP)
+                 \ \ge\ a_{r+1}
+                    \prod_{i=1}^{r-1}\frac{a_{r+1-i}}{D-i},
+\]
+as required, writing $P$ for the minimizing equation.
+\end{proof}
+
+If $\deg P=r+1$ then $r+1\le w(P)\le\deg P$, so
+Proposition~\ref{AC:weighted} completes the proof of
+Theorem~\ref{AC:main}. One can also stop the induction after
+$b$ steps and apply any unrestricted bound for $Y_{r-b}$ to
+the remaining terms.
+
+\section{Equations for non-rigid matrices}\label{rigid}
+
+Suppose one can first choose a matrix of rank at most $r$,
+then change any $s$ entries. We ask for a nonzero polynomial
+which vanishes on all possible results. More generally fix a
+spanning set $\mathcal D$ of matrices and allow as the changes
+all linear combinations of at most $s$ members of $\mathcal D$.
+The usual problem takes the matrix units \cite{eq:kv}. The choice of
+coordinates in which we count terms is independent of
+$\mathcal D$.
+
+\begin{theorem}\label{errors}
+For ordinary $n$ by $n$ matrices let $1\le r<n$ and $s\ge0$.
+If a nonzero polynomial $P$ vanishes after all the changes just
+described, then for every $1\le q\le r$,
+\begin{equation}\label{witherrors}
+  \spn P\ge\binom{q^2+d_q-1}{d_q},\qquad
+  d_q=s+1+(r-q)\left\lceil\frac{s+1}{n-r}\right\rceil .
+\end{equation}
+If $r/n\to\rho\in(0,1)$, $n=o(s)$ and $s=o(n^2)$, then
+\[
+      \log\spn P\ge
+         \left(\frac1{1-\rho}-o(1)\right)s\log\frac{n^2}{s}.
+\]
+\end{theorem}
+\begin{proof}
+At a general point of $Y_q$ use the same initial form as before.
+Now $H_B$ vanishes at every sum of a matrix of rank at most
+$u=r-q$ and a linear combination of at most $s$ members of
+$C(\mathcal D)$. Indeed lift the first summand without increasing
+its rank and lift each change separately. The projected set
+$C(\mathcal D)$ still spans. We show that $w(H_B)\ge d_q$.
+
+Choose a monomial of maximum weight and let $b_i$ be the
+contribution of row $i$ to this weight. There are $m=n-q$
+rows. For any set $I$ of $u$ rows put variables $X$ on those
+rows and zeros elsewhere. In $H_B(X+Z)$ take the coefficient
+of the chosen monomial restricted to the $X$-rows. This
+coefficient is nonzero, since the complementary monomial
+survives. Its weight as a polynomial in $Z$ is at most
+$\sum_{i\notin I}b_i$. In positive characteristic this uses
+the same digit calculation as before. Each nonzero binomial
+term of $(X_j+Z_j)^a$ splits the digits of $a$ without carries.
+
+Since $X$ has rank at most $u$, the coefficient vanishes on
+every combination of at most $s$ changes. Choose a basis from
+$C(\mathcal D)$. In that basis each term involves at least
+$s+1$ variables. Weight is invariant under the basis change.
+Thus $\sum_{i\notin I}b_i\ge s+1$ for every $I$. The smallest
+$m-u$ row contributions sum to at least $s+1$, so each of the
+remaining $u$ is at least $\lceil(s+1)/(m-u)\rceil$.
+This proves the weight bound. Lemma~\ref{pascal} gives
+\eqref{witherrors}.
+
+Finally choose $q=\lceil n/\log(n^2/s)\rceil$. Then
+$d_q\sim s/(1-\rho)$ and
+$\log(q^2/d_q)\sim\log(n^2/s)$. Apply the binomial estimate
+used after Theorem~\ref{AC:main}.
+\end{proof}
+
+\subsection{Products of equations and decision procedures}\label{AC:products}
+We may choose different coordinates for different equations.
+Let $P_1,\ldots,P_l$ be nonzero polynomials such that every
+matrix under consideration is a zero of at least one $P_i$.
+Write $t_i$ for its number of terms in any affine coordinates,
+chosen separately for each $i$. Under the hypotheses of
+Theorem~\ref{errors} we have
+\begin{equation}\label{heterogeneous}
+                  \prod_i t_i\ge \binom{q^2+d_q-1}{d_q}.
+\end{equation}
+Indeed apply the argument of \S\ref{ac:count} to each factor at the same
+general point of $Y_q$. Take the coordinates of each factor
+linear by first replacing it by its highest homogeneous part.
+Their product is still an equation since the set is a cone.
+The initial forms in the normal space multiply, and the weight
+of a product is at most the sum of the weights. Denoting these
+weights by $b_i$, we have $\sum_i b_i\ge d_q$ by the proof of
+Theorem~\ref{errors}, while Lemma~\ref{pascal} gives
+$t_i\ge\binom{q^2+b_i-1}{b_i}$. This proves
+\eqref{heterogeneous}, since every monomial of degree $\sum_i b_i$
+can be split into factors of degrees $b_i$.
+
+For example, consider a finite decision tree asking whether a
+polynomial is zero. The next polynomial, including its coordinates,
+can depend arbitrarily on the earlier answers. Suppose the tree
+rejects every repairable matrix and accepts a general matrix.
+Delete identically zero questions and follow the path of nonzero
+answers. This path accepts, since a general matrix follows it.
+Its polynomials must therefore cover the repairable matrices by
+their zero sets. Thus \eqref{heterogeneous} applies along this one
+path. Moreover one question must vanish identically on $Y_r$,
+by irreducibility, so that Theorem~\ref{AC:main} applies to that
+question alone.
+
+These are bounds on the number of terms, with each question
+returning a single bit. The input in the acceptance condition
+ranges over a nonempty open set. For a single matrix specified
+in advance, a path may instead depend on exact equalities at
+that matrix.
+
+% linearscalar23
+\section{When a linear observation returns its value}\label{AC:scalar}
+
+The preceding tree asks whether a polynomial vanishes. Suppose
+instead that a question returns the value of a linear form in
+the entries. We still require rejection of every repairable
+matrix and acceptance on a nonempty Zariski open set. We allow
+unrestricted computation on the replies. Fix a finite spanning
+set of possible change directions, and take $0\le s<(n-r)^2$.
+
+\begin{theorem}\label{AC:linear}\label{ac:linear}
+The exact minimum number of linear forms, fixed before the
+answers are known, is
+\[
+                k_0=r^2+r\lceil2\sqrt{s+1}\rceil+s+1 .
+\]
+Equivalently this is the fewest linear forms through which a
+nonzero polynomial equation for all the repairable matrices
+can factor. With adaptive choice of the forms the minimum $k_*$ satisfies
+\[
+  k_*\ge \binom{r+2}{2}+
+        \begin{cases}0&s=0,\\ r+s&s\ge1.\end{cases}
+\]
+For entry changes, or more generally for rank-one change
+directions, we have
+\[
+            k_*\le \binom{r+2}{2}+(r+1)s
+                     \qquad (s<n-r).
+\]
+In particular the adaptive minimum is exact for $s=0,1$.
+\end{theorem}
+\begin{proof}
+Suppose first that the observations are fixed and linearly
+independent. Write $k$ for their number and $W$ for their
+span. At a general rank-$r$ matrix, the dimension missing from
+the image of the differential of the observations on the rank
+variety is
+\[
+                  b=\dim(W\cap (L\otimes M)),
+\]
+where $L,M$ are general codimension-$r$ subspaces of the two
+dual factors. This is the description of the normal space in
+\S\ref{ac:spaces}. If $b\le s$, add $b$ change directions whose observations
+supply the missing dimensions. The resulting parametrization
+has surjective differential and hence its image contains a
+nonempty open set of replies. These replies cannot be separated
+from those of a general input. Thus $b\ge s+1$.
+
+Scale rows and columns by powers of $t$ giving distinct weights
+to all entries. This preserves the general value of $b$ for
+$t\ne0$. In the limit we obtain a space on $k$ individual
+entries. Indeed order the entries by weight, use an echelon
+basis of $W$, and divide each scaled vector by its first power
+of $t$. For this coordinate space the general intersection
+dimension is at least $b$. The condition of dimension at least
+$b$ for each fixed pair $L,M$ is closed and holds before taking
+the limit, since it holds for general $L,M$.
+
+Let the row lengths of the $k$ positions be
+$d_1\ge\cdots\ge d_n$. The first $r$ rows of a matrix in the
+intersection are determined by the others, since its columns
+lie in $L$. Each remaining row lies in $M$ and contributes at
+most $(d_i-r)_+$ dimensions. If $a$ of these rows contribute
+a positive bound then
+\[
+          b\le\sum_{i>r}(d_i-r)_+,\qquad
+          k\ge r(r+\lceil b/a\rceil)+ar+b .
+\]
+The second inequality counts the first $r$ rows and then
+the $a$ rows. This proves $k\ge k_0$.
+
+Conversely choose positive integers $a,c$ differing by at
+most one with $a+c=\lceil2\sqrt{s+1}\rceil$. Then $ac\ge s+1$
+and both are at most $n-r$. Observe any $k_0$ entries of an
+$(r+a)$ by $(r+c)$ rectangle. Its rank-at-most-$r$ matrices
+have dimension $r(r+a+c)$, by the Schur complement on a rank
+chart. Each choice of changes adds at most $s$ dimensions, so
+the observed tuples satisfy a nonzero polynomial equation.
+This proves both assertions about fixed observations.
+
+For an adaptive strategy fix any accepting transcript. Its full
+fibre $A$ is an affine space, since the answers determine all
+the questions on that path. Every member of $A$ must still have
+rank greater than $r$ after any $s$ changes. For $s=0$ the
+codimension bound is the affine lower rank theorem
+\cite[Theorem~1]{pazzis-affine}. We give a common proof. Write $W$
+for the space of linear forms constant on $A$, represented as
+matrices by entrywise pairing, and put
+\[
+          a=\max_u\dim u^{\mathsf T}W,\qquad
+          b=\max_v\dim Wv .
+\]
+Choose an inclusion-minimal set $I$ of rows on which restriction
+is injective on $W$. For each $i\in I$ some $H_i\in W$
+restricts on $I$ to a nonzero matrix supported in row $i$.
+Thus the $H_i v$ are independent for general $v$, giving
+$|I|\le b$. On the restricted space choose a minimal set $J$
+of columns in the same way. Then $|J|\le a$, since a linear
+combination of the retained rows is also a linear combination of
+the original rows.
+
+Every tuple of replies is now attained on a matrix supported
+in $I\times J$, by duality. In particular $A$ contains such a lift $X$, forcing
+$a,b\ge r+1$. If $\max(a,b)=r+1$ the rectangle is a square
+and $X$ is invertible. For each allowed change direction
+take every lift $Y$ of its replies to this square.
+When $s\ge1$, $X+tY$ differs from a member of $A$ by at most
+one change. Thus $\det(X+tY)$ never vanishes and is constant.
+Its derivative at zero kills all these directions, which
+span the square since differences of lifts supply the kernel.
+This contradicts invertibility of $X$. Hence
+$\max(a,b)\ge r+2$ in this case.
+
+Suppose $a\ge b$ and take $u$ attaining $a$. Enlarge $A$ by
+adding all matrices $uy^{\mathsf T}$. The codimension goes
+down by exactly $a$, and the rank requirement still holds with
+$r-1$ in place of $r$, since one rank has been spent. If $b>a$
+use columns instead. At $r=0$ the codimension must be at least
+$s+1$, since otherwise the replies could be supplied by $s$
+change directions alone. Summing proves the adaptive lower bound.
+
+For the upper bound work on the first $r+1$ rows and
+$r+s+1$ columns. Read the first row on a basis, the next on
+a basis of its kernel, and continue on the successive common
+kernels. Reject if a new restriction vanishes. These answers
+determine the row space as the annihilator of the last kernel.
+Accept if it meets trivially the sum of the row spaces of any
+$s$ restricted change directions. Each such sum has dimension
+at most $s$, so a general input passes. No nonzero combination
+of the rows can be cancelled by $s$ changes. The count is
+$(r+s+1)+(r+s)+\cdots+(s+1)$.
+\end{proof}
+
+% adaptive-entry23
+\subsection{Entry changes and the last repair}
+\label{subsec:scalarentries}
+
+The rectangle in the last proof supplies a repair when we
+may change individual entries. At the last possible value
+of $s$ this determines the exact adaptive minimum.
+
+\begin{theorem}\label{thm:scalarentries}
+For the $n$ by $n$ matrix and entry changes, put
+$c=\lceil\sqrt{s+1}\rceil$. Then
+\[
+             k_*\ge s+1+\binom{r+1}{2}+rc.
+\]
+When $s=c^2-1$ and $c\ge2$, the bound increases by $r$.
+If also $n=r+c$, then $k_*=n^2$.
+\end{theorem}
+\begin{proof}
+Use the lift of an accepting fibre $A$ to $I\times J$ from
+Theorem~\ref{AC:linear}, with the same $W,a,b$.
+A matrix in this rectangle with
+rank at least $r$ can be brought to rank $r$ by changing at
+most $(|I|-r)(|J|-r)$ entries. Choose an invertible $r$ by $r$
+pivot and clear its Schur complement. Consequently
+\[
+       (a-r)(b-r)\ge (|J|-r)(|I|-r)\ge s+1.
+\]
+Here each factor is positive, since the lifted matrix in $A$
+has rank greater than $r$. Thus $\max(a,b)\ge r+c$.
+The row or column enlargement from the preceding proof,
+iterated down to the rank-zero bound $s+1$, proves the first
+inequality.
+
+Suppose $s=c^2-1$ with $c\ge2$.
+If $\max(a,b)=r+c$, then $|I|=|J|=r+c$. Consider the affine
+space $B$ of all lifts in this square of the replies on $A$.
+It has codimension $\dim W$. Every $(r+1)$ by $(r+1)$ minor of
+every $X\in B$ is nonzero. Indeed start with a nonzero minor
+of that order and replace one row. The retained $r$ rows admit
+an invertible pivot on some $r$ of the old columns. A vanishing
+new minor would make one entry of the corresponding Schur
+complement zero, permitting a repair with $c^2-1$ changes.
+The same argument replaces any column. Such replacements reach
+all minors of that order.
+
+Each of these minors is therefore constant on $B$, since the
+field is algebraically closed. Put $q=r+1$. A fixed nonzero
+$q$th exterior power determines both row and column spaces.
+Indeed their $q$th exterior powers are the row and column
+spaces of the compound matrix, and a space of dimension at
+least $q$ is recovered by all contractions of its $q$th exterior
+power by $q-1$ linear functionals. If the common rank is
+larger than $q$, there are only finitely many possible $X$.
+On its image and modulo its kernel, two choices differ by
+an automorphism with $q$th exterior power the identity.
+It preserves every $q$-space, hence every line by intersection,
+so is scalar with $q$th power one. Thus $B$ is a point in
+this case.
+
+If the common rank is $q$, restrict to the common row and
+column spaces. We obtain an affine space of invertible $q$ by
+$q$ matrices, of dimension at most $\binom q2$ by the rank
+bound with no changes. In either case
+\[
+             \dim W\ge (r+c)^2-\binom{r+1}{2}
+               \ge c^2+\binom{r+1}{2}+(c+1)r .
+\]
+The last inequality uses $c\ge2$. When
+$\max(a,b)>r+c$, the enlargement costs at least $r+c+1$,
+so induction proves the same final bound starting at $r=0$.
+
+Finally for $n=r+c$ choose the accepting fibre through a general
+full-rank matrix. Here the square must be the whole matrix and
+$B=A$. Since $n>q$, the finite-fibre case applies and $A$ is a
+point. This forces $n^2$ observations, and reading all entries
+suffices.
+\end{proof}
+
+\Needspace{36\baselineskip}
+\section{A complementary bound for small ranks}\label{AC:small}
+
+For completeness we record an estimate which is stronger
+than \eqref{pascal-bound} at small ranks. In the ordinary case
+it follows by combining the translation lemma of Bhargava and
+Sengupta \cite[Lemma~3.2]{fm:bs} with the derivative bound of
+Andrews and Forbes \cite[Theorem~5.4]{af}. We include short
+proofs to treat both cases together.
+
+\begin{proposition}
+With no degree restriction one has
+\[
+           \spn P\ge\binom{2r}{r}
+         \quad\hbox{and}\quad
+           \spn P\ge 2^{2r-1}
+\]
+in the ordinary and alternating cases respectively.
+\end{proposition}
+\begin{proof}
+Choose $X\in Y_1$ with every coordinate nonzero. This is possible
+since $Y_1$ is irreducible and spans. Let $Q$ be the first
+nonzero homogeneous part of $P(X+Z)$ in $Z$. It vanishes on
+$Y_{r-1}$. The dimension of the space of Hasse derivatives of
+$Q$ is the rank of the coefficient matrix of $Q(Z+W)$, with
+rows indexed by monomials in $Z$ and columns by monomials in
+$W$. This rank is at most $\spn P$. Indeed substitute
+\[
+        y_i=X_i(1+tZ_i/X_i)(1+tW_i/X_i)
+\]
+in $P$. Each term is a product of a polynomial in $Z$ and one
+in $W$ over $k(t)$. After dividing out the lowest power of $t$,
+specialization to $t=0$ gives $Q(Z+W)$, and rank cannot increase.
+
+For ordinary matrices let $b$ be the least rank at which $Q$
+is nonzero, so $b\ge r$. Restrict to a $b$ by $b$ matrix space
+containing such a point. The restriction is divisible by the
+determinant since it vanishes on singular matrices. Take a
+nonzero component of extreme row and column multidegree. These
+operations cannot increase the derivative dimension, by linear
+substitution and by scaling rows and columns with powers of one
+parameter. The component is still divisible by the determinant,
+which is multihomogeneous.
+
+For each pair of equally large subsets $I,J$ of the rows and
+columns, some monomial of this component uses every row of $I$
+and every column of $J$ inside the block $I\times J$. Indeed
+the terms of highest degree in that block are obtained by
+multiplying the corresponding top parts of the determinant and
+of its cofactor polynomial. Their product is nonzero and every
+top term of the determinant matches $I$ to $J$. Take the
+Hasse derivative which removes exactly the exponents in this
+block of the selected monomial. It is nonzero, also in positive
+characteristic, and its multidegree drops precisely on $I,J$.
+We obtain $\sum_j\binom bj^2=\binom{2b}{b}$ independent
+derivatives.
+
+For alternating matrices take $2b$ to be the least rank and
+use the Pfaffian of order $2b$. Give the variable for each
+unordered pair degree one at both its ends. For each even subset
+$I$ use the entries internal to $I$. The top terms of the
+Pfaffian pair all of $I$ internally, giving $2^{2b-1}$ distinct
+multidegrees by the same argument. Here we used that the
+singular matrices in either square space form an irreducible
+hypersurface by the rank parametrization, and the determinant or
+Pfaffian cutting it out is reduced by multilinearity.
+\end{proof}
+
+For $r=2$ the ordinary bound already gives $3!=6$ in all
+degrees. For large $r$ the logarithmic loss in \eqref{pascal-bound}
+comes from keeping the row and column spaces fixed. The
+parameter has $q^2$ entries, while the rank left to test in
+the quotient is $r-q$. Taking $q$ small saves rank and loses
+parameters. The exact question of \cite[Remark~3.4]{dkw}
+for unrestricted degree remains open.
+
+% rigidterms23
+\section{Near the last possible change}\label{dense}
+
+Write $D=(n-r)^2-s$. If $D=0$, a Schur complement at any
+nonsingular $r$ by $r$ pivot gives a repair for a general matrix.
+We estimate the number of terms all the way up to $D=1$.
+Moreover we allow a list of equations, each in its own basis.
+We require only that every repairable matrix satisfy at least
+one of the equations.
+
+\begin{theorem}\label{dense-list}
+Fix $\epsilon>0$, assume $\epsilon n\le r\le(1-\epsilon)n$,
+$s\ge\epsilon n^2$ and $D\ge1$, and allow ordinary entry changes.
+For nonzero polynomials $P_1,\ldots,P_l$ whose product vanishes
+on all the repairable matrices, let $t_i$ be the number of
+terms of $P_i$ in any affine coordinates, chosen separately
+for each $i$. Then
+\[
+                       \sum_i \log t_i\gg_\epsilon n^4/D .
+\]
+The order is attained by a single polynomial in the original
+coordinates.
+\end{theorem}
+
+The estimate in entry coordinates is proved in Theorem~\ref{eq:dense}.
+Expanding in one entry is effective there, since we can spend
+one allowed change to isolate every coefficient. An arbitrary
+coordinate may instead move every entry of the matrix. To avoid
+this difficulty we arrange the free entries in pairs. One
+member of a pair multiplies the choices for the other. The
+number of terms will then be visible in a matrix rank.
+
+For a polynomial $F$, let $\delta(F)$ be the rank of the
+coefficient matrix of $F(X+Y)$ with the monomials in $X$ indexing
+rows and those in $Y$ indexing columns. This is the dimension
+of the space of Hasse derivatives of $F$. Equivalently, it is
+the least number of products $g(X)h(Y)$ which sum to $F(X+Y)$.
+It follows that $\delta$ is submultiplicative and cannot
+increase upon affine substitution. It also cannot increase
+upon taking an initial coefficient in a parameter, by dividing
+out the leading power and specializing.
+
+\subsection{A grid on pairs of entries}
+
+\begin{lemma}\label{pair-grid}
+Let $F\ne0$ vanish on the repairable matrices. Under the rank
+bounds of Theorem~\ref{dense-list}, for $1\le D\le c_\epsilon n^2$
+with $c_\epsilon>0$ sufficiently small,
+\[
+                         \log\delta(F)\gg_\epsilon n^4/D.
+\]
+\end{lemma}
+\begin{proof}
+Put $b=n-r$ and $h=\lfloor\min(r,b)/4\rfloor$. We may assume
+$D\le h^2/16$. Write the matrix in blocks
+\[
+                 \begin{pmatrix}P&V\\ U&R\end{pmatrix},
+                 \qquad P\text{ of order }r .
+\]
+For now put $P=I$. We shall choose $h^2$ pairs of entries
+$(z_{ij},\lambda_{ij})$, $1\le i,j\le h$, and common special
+values for all other entries. We work over a Laurent series
+field in $x$.
+
+For every set $S$ of at most $h^2/2$ pairs there will be $D$
+pairs outside $S$ on which we can impose
+\begin{equation}\label{read-pair}
+             z_{ij}=c_{ij}\lambda_{ij},
+\end{equation}
+with $K$ independent choices for each multiplier, of distinct
+orders in $x$, where $\log K\gg h^2/D$. All the $\lambda$'s
+and all the other $z$'s remain free. On each such set of
+equations we can repair the matrix. The repairs will be given
+by nonsingular systems so that these assertions at special
+values can be used for a polynomial in the full set of entries.
+
+The convention for counting changes is the same in both
+constructions. The corrected matrix satisfies $R=UP^{-1}V$.
+For each entry changed in $U,V$ we retain one observation in
+$R$ and solve the resulting square system. Keep also the $D$
+chosen entries $z_{ij}$ of $R$. Set every remaining entry
+of $R$ to the required product. The cost is $b^2-D$.
+
+\subsubsection{Reading answers with a private pivot coordinate}
+Suppose $D\le h/2$. Reserve $h$ rows of $U$ and $h$ columns
+of $V$ for reading the answers $z_{ij}$ at their intersections
+in $R$. Give column $j$ a private coordinate in the pivot
+block. The reserved rows of $U$ are zero except for the
+variables $\lambda_{ij}$ on the private coordinates. We use
+$2h$ other pivot coordinates for measurements.
+
+Choose a reserved row with at least $D$ available positions
+and take $D$ of those columns. Assign one list of
+$t=\lfloor h/D\rfloor$ new rows of $U$ to each chosen column.
+Give each list $t-1$ intermediate columns in $V$ and let its
+last column be the assigned answer column. All lists use the
+same initial column with ones in the private coordinates and
+zeros elsewhere. They also use $2h$ common measurement columns
+of $V$, supported on the measurement coordinates. The number of
+rows outside the pivot is $h+Dt\le2h$ and the number of columns
+is $h+D(t-1)+1+2h\le4h$.
+
+On the measurement coordinates put entries $x^{w_{aj}}$ in
+the common measurement columns, $1\le a,j\le 2h$. In each
+list row the corresponding entries of $R$ are $x^{w_{0j}}$.
+Choose weights by a small rational perturbation of $-aj$
+and subtract a large constant in row zero. Clear denominators.
+Every square minor of this array has a unique term of lowest
+order, pairing the indices in increasing order by strict
+rearrangement.
+
+In row $i$ of each list change the $h$ entries of $U$ at
+\[
+                 \pi_i(v)=t-i+v,\qquad 1\le v\le h .
+\]
+For each $v$ keep the measurement in one of the two columns
+$j_v=2v-1,2v$. All other measurement coordinates of the row
+are zero. The resulting system is invertible. By Cramer's
+rule the last changed coordinate $a_i$ has order
+\begin{equation}\label{cramer}
+      \sum_{v=1}^h\big(w_{\pi_i(v-1),j_v}
+                          -w_{\pi_i(v),j_v}\big),\qquad
+                       \pi_i(0)=0.
+\end{equation}
+Indeed in the numerator row zero replaces the last row and
+moves to the front. These orders are negative by the choice
+of row zero.
+
+In list column $i$ put the unit vector at $\pi_i(h)$ on the
+measurement coordinates. In particular this is the same
+vector $e_h$ for every possible answer column. In the private
+coordinate of the assigned column change one entry $u_i$
+of list row $i$ and one entry $\sigma_i$ of list column $i$.
+All private coordinates here start at zero. Keep the two
+observations in row $i$ at columns $i-1$ and $i$, setting
+both to one. The preceding unit vector lies beyond row $i$'s
+list of measurement coordinates, so the equations are
+\[
+             u_i\sigma_{i-1}=1,\qquad
+             a_i+u_i\sigma_i=1,\qquad \sigma_0=1.
+\]
+They have nonzero successive pivots. Thus the multiplier in
+\eqref{read-pair} is $\sigma_t=\prod_i(1-a_i)$. Its order is
+the sum of \eqref{cramer} over the rows. The $2^{ht}$ choices
+give distinct linear functions of the weights. For a fixed $v$
+the vectors
+\[
+                  e_{\pi_i(v-1)}-e_{\pi_i(v)},\qquad
+                           1\le i\le t ,
+\]
+are independent over $\mathbb Q$, being the edges of a star
+for $v=1$ and consecutive differences on a path otherwise.
+Different $v$ use different column pairs. Choose the small
+perturbation to avoid the finitely many ties. This gives
+$K=2^{ht}$, independently in each list. For data common to all
+choices of $S$ put ones at every possible pair of successive
+observations. Entries not yet specified can be zero.
+Thus the choices of the reading row and the assigned columns
+affect only which observations to keep and which private
+coordinates to change. All lists have the same last measurement
+vector, and the ones in the initial private coordinates work
+for every assignment.
+
+\subsubsection{Grouping columns for larger answer sets}
+Suppose $D>h/2$. Divide the $h$ answer columns into
+$a=\lceil4D/h\rceil$ groups of sizes differing by at most one.
+The $h$ reading rows of $U$ start at zero. Take $z_{ij}$ as
+before, but put the $\lambda_{ij}$ in $h$ further columns
+of $R$, in the same reading rows. Choose one answer column
+per group with the most available positions. Together they
+have at least
+\[
+                    \frac{h^2/2}{\lceil h/a\rceil}
+                       \ \ge\ \frac{ah}4\ \ge\ D
+\]
+available. Take any $D$ such positions.
+
+Give each group $l=\lfloor h/a\rfloor$ private pivot coordinates.
+Use the first and last unit vectors there in all the columns of
+$V$ for its $\lambda$'s and $z$'s respectively. For the same
+group take $2(l-1)$ additional measurement columns with
+entries $x^{w_{vj}}$ on the group and zero elsewhere.
+The total number of columns is at most $4h$. In a chosen
+row and group change the $l$ corresponding entries $u$ of $U$.
+Keep the observation $u_1=\lambda_{ij}$, and for each
+$v=1,\ldots,l-1$ keep a zero observation in one of the two
+measurement columns $j_v=2v-1,2v$. Use weights as before.
+
+The resulting $l-1$ homogeneous equations have a one-dimensional
+kernel whose coordinates are the signed maximal minors. Both
+endpoint coordinates are nonzero, and the order of the ratio
+of the last to the first is
+\[
+                 \sum_{v=1}^{l-1}
+                     (w_{v,j_v}-w_{v+1,j_v}).
+\]
+All $2^{l-1}$ orders are distinct for general perturbations.
+Thus $u_l=c_{ij}\lambda_{ij}$ with $K=2^{l-1}$ choices as
+required. The systems are independent since there is at most
+one selected answer per row and group. Every unmentioned
+entry can again be zero.
+
+\subsubsection{Removing the specialization}
+Add to each nonpaired entry $\tau$ times a separate indeterminate,
+in common for every choice of supports. This includes the
+prescribed measurements, the pivot and the original entries
+at positions we may later change. Keep the paired entries
+free. Substitute in $F$ and take its first nonzero coefficient
+in $\tau$, a polynomial $G(z,\lambda)$. Such a coefficient
+exists by independence of the new indeterminates.
+
+For each repair, keep all the free variables as indeterminates
+and solve the $U,V$ equations over power series in $\tau$.
+The constant Jacobian in the changed entries is nonsingular,
+by the linear systems and the successive nonzero pivots above.
+Each next coefficient is obtained by solving with that same
+Jacobian. The $D$ answers are now power series with constant
+terms \eqref{read-pair}. Substitution in $F$ gives zero, so
+$G$ vanishes under \eqref{read-pair}, with the remaining pairs
+free, for every one of the choices.
+
+Scale both entries of each pair together by a separate power
+of a parameter and take an extreme nonzero component $G_0$,
+homogeneous in each pair. One may use place values larger
+than the degree to distinguish the finitely many multidegrees.
+The identities persist since \eqref{read-pair} is homogeneous
+in each pair. Moreover
+\[
+      \delta(F)\ge\delta(G_0)\ge
+          \rk\big[\, [z^\alpha\lambda^\beta]G_0\,\big]_{\alpha,\beta}
+          =\spn G_0(z,\mathbf1).
+\]
+For the second inequality use the $z$ variables on one side of
+the coefficient matrix and the $\lambda$ variables on the other.
+For the equality, each exponent vector on one side determines
+its complementary vector on the other.
+
+Finally put all the $\lambda$'s equal to one. For any $K$
+distinct powers their evaluations at $K$ multipliers in a
+chosen coordinate are independent, since the determinant has
+a unique term of least order by strict rearrangement. Tensoring
+over the $D$ chosen coordinates gives the same assertion for
+products. At least one of these coordinates must therefore
+have more than $K$ distinct exponents in $G_0(z,\mathbf1)$.
+Expand in that coordinate. Every nonzero coefficient again
+satisfies all the identities obtained with that coordinate
+set aside, since its value was free in them. Repeat with $S$
+the coordinates already set aside on that branch. The terms
+partition at every step. We can take $\lfloor h^2/2\rfloor$
+steps, giving at least $K^{\lfloor h^2/2\rfloor}$ terms.
+This proves the lemma.
+\end{proof}
+
+\subsection{Different coordinates for each equation}
+\begin{proof}[Proof of Theorem~\ref{dense-list}]
+For small $D$ choose a general rank-one matrix $X$. The first
+nonzero homogeneous parts $Q_i(Z)$ of $P_i(X+Z)$ multiply to
+the first nonzero part $Q$ for their product. In the coordinates
+of each $P_i$ the point $X$ has no zero coordinate, since the
+rank-one variety spans and is irreducible. The translation
+argument in \S\ref{AC:small} gives $\delta(Q_i)\le t_i$.
+Thus
+\[
+                         \delta(Q)\le\prod_i t_i.
+\]
+
+By \S\ref{ac:count} with $q=1$, $Q$ factors through the normal projection
+$C$ of \eqref{centres}. On the leading $(n-1)$ by $(n-1)$
+square this projection is an isomorphism for general $X$.
+The restriction of $Q$ to that square is therefore nonzero.
+It vanishes on matrices of rank at most $r-1$ with $s$ entries
+changed. Indeed after extension by zeros such a matrix $Z$
+gives a repairable matrix $X+tZ$ for every $t$. The deficit
+$D$ has not changed on passing to the smaller square.
+Lemma~\ref{pair-grid} proves the lower bound in this case.
+
+For $D$ bounded below by a positive multiple of $n^2$, use
+\eqref{heterogeneous} with $q=r$.
+
+For the upper bound put $N=n^2$. Choose $r$ rows spanning
+the row space and express the others in terms of them. After
+specifying also the positions of the $s$ changes, all entries
+are polynomials of degree at most two in $2nr-r^2+s=N-D$
+parameters. A single nonzero equation of degree at most $b$
+exists as soon as
+\[
+       \binom{N+b}{N}>
+           \binom nr\binom Ns\binom{N-D+2b}{N-D}.
+\]
+Indeed this compares the number of coefficients with the number
+of linear conditions after all substitutions. Take
+$b=\lceil N2^{C N/D}\rceil$ for a sufficiently large absolute
+constant $C$. The logarithms of the two sides differ by
+$D\log(b/N)+O(N)$, with an absolute constant in the error.
+The number of available terms has logarithm $O(N^2/D)$.
+For a sharper degree estimate see \eqref{eq:normalized}.
+\end{proof}

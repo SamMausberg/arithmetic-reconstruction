@@ -1,0 +1,11 @@
+g=2, L=2, within=1, between=-2, variance=8, split square=4, p=4, m=1
+  Gram ranks 2 and 1, coverage [3], lifted dimension a=0.
+g=3, L=3, within=3, between=-2, variance=19, split square=8, p=9, m=3
+  Gram ranks 4 and 3, coverage [5, 3], lifted dimension a=1.
+g=4, L=4, within=5, between=-2, variance=34, split square=12, p=16, m=5
+  Gram ranks 6 and 5, coverage [7, 4, 4], lifted dimension a=2.
+g=5, L=5, within=7, between=-2, variance=53, split square=16, p=25, m=7
+  Gram ranks 8 and 7, coverage [9, 5, 5, 5], lifted dimension a=3.
+g=6, L=6, within=9, between=-2, variance=76, split square=20, p=36, m=9
+  Gram ranks 10 and 9, coverage [11, 6, 6, 6, 6], lifted dimension a=4.
+25 exact instances. Positivity, strict diagonal slack, ranks and equality profiles passed.

@@ -1,0 +1,2 @@
+polynomial nλ(q) of degree λ1 with integer coefficients
+such that the number of G-orbits in M × M is

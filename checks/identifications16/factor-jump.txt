@@ -1,0 +1,6 @@
+g=2, l=2, each deletion rank=1, full ranks below/at/above threshold=[3, 3, 2]
+g=2, l=3, each deletion rank=2, full ranks below/at/above threshold=[5, 5, 3]
+g=2, l=5, each deletion rank=4, full ranks below/at/above threshold=[9, 9, 5]
+g=3, l=3, each deletion rank=3, full ranks below/at/above threshold=[6, 6, 4]
+g=3, l=4, each deletion rank=4, full ranks below/at/above threshold=[8, 8, 5]
+g=4, l=4, each deletion rank=5, full ranks below/at/above threshold=[9, 9, 6]

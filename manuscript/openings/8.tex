@@ -1,0 +1,46 @@
+Take the seven nonzero vectors of $\F_2^3$. For every set $S$ of
+them let $r(S)$ be its rank. Can we find seven events such that
+the probability of simultaneous occurrence on $S$ is $x^{-r(S)}$?
+
+\par\medskip\noindent
+\begin{minipage}{.32\linewidth}
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1.12cm]
+\foreach \p/\a in {a/90,b/210,c/330} \coordinate (\p) at (\a:1.46);
+\coordinate (o) at (0,0);
+\coordinate (ab) at ($(a)!.5!(b)$);
+\coordinate (ac) at ($(a)!.5!(c)$);
+\coordinate (bc) at ($(b)!.5!(c)$);
+\draw[black!75] (a)--(b)--(c)--cycle (a)--(bc) (b)--(ac) (c)--(ab);
+\draw[black,line width=1pt] (o) circle(.73);
+\foreach \p in {a,b,c,o} \fill[black] (\p) circle (2pt);
+\foreach \p in {ab,bc,ac} \fill[black] (\p) circle (2.3pt);
+\node[above] at (a) {$100$};
+\node[below left] at (b) {$010$};
+\node[below right] at (c) {$001$};
+\node[left=2.5pt] at (ab) {$110$};
+\node[right=2.5pt] at (ac) {$101$};
+\node[below=2.5pt] at (bc) {$011$};
+\node[inner sep=0pt] at (.385,0) {\scriptsize $111$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.64\linewidth}
+At $x=2$ choose a uniform linear form and ask where it vanishes.
+At $x=4$ ask the same of two independent forms. Every pair of
+events is independent in either experiment. On a line, including
+the circle in the drawing, two positive answers force the third.
+
+What goes wrong between $2$ and $4$? By inclusion and exclusion
+the probability of no positive answer would be
+\[
+        (1-1/x)(1-2/x)(1-4/x)<0 .
+\]
+See \eqref{avoidall13} for the calculation in every dimension.
+\end{minipage}
+\par\medskip
+The same seven points occur in the completion problem that follows.
+There we prescribe only some incidences and ask for the points and
+lines themselves. Later, a missing diagonal asks for a line in
+each of several coordinate planes. Keeping the vertical lines as
+well gives exactly the closure of the rank condition
+(Lemma~\ref{projective}).

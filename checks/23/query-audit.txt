@@ -1,0 +1,3 @@
+corrected deterministic schedule N≤40 | 235340 budgets | max 21 successes
+singular parameter families | {'averages': 612, 'failed swaps': 63144, 'families': 216, 'nonempty singular residuals': 19102, 'pivots': 34466}
+all bit arrays of order 3 | {'equal norm pairs': 72162, 'identities': 1536, 'sparse terms': 142162}

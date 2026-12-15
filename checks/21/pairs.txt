@@ -1,0 +1,6 @@
+F2^2 identity, all triples modulo permutations: 364, by cost {2: 363, None: 1}
+F2^3 identity, all triples modulo permutations: 50116, by cost {3: 49570, None: 546}
+General maps, 6-, 8-, 10-, 12-cycles: 4120 by rank-one BFS, 24 infeasible, 120 above ordinary rank
+Difference matrices on 3 to 11 blocks, exact cost m (BFS through 6)
+Two-chain comparisons: 150. Constructed and checked 105 simultaneous bases.
+Independent search refutes a common basis for m=3, (a,b)=(2,1),(2,2),(2,3),(3,2).

@@ -1,0 +1,10 @@
+Fourier and nilpotent support, q=2, n=1: 6 lists x 2 matrices.
+Fourier and nilpotent support, q=2, n=2: 21 lists x 16 matrices.
+Fourier and nilpotent support, q=2, n=3: 56 lists x 512 matrices.
+Fourier and nilpotent support, q=4, n=2: 21 lists x 256 matrices.
+Reversing Frobenius over F_8 at d=(1,2) changes 1848 A counts and 84 B counts.
+Fourier and nilpotent support, q=8, n=2: 21 lists x 4096 matrices.
+Opening example: invariant-plane counts 5, 0 and 1 among 35.
+Fourier and nilpotent support, q=2, n=4: 1 lists x 65536 matrices.
+Rectangles on (4, 4): 15 subgroups, 313 accepted lists, 1052 rejected lists.
+Rectangles on (4, 4, 2, 2): 249 subgroups, 814 accepted lists, 902 rejected lists.

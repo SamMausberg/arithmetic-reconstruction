@@ -1,0 +1,12 @@
+Signed check matrices, two bases after deletion over F2,F3,F5 4962
+Product subspaces in blocks F2^2, arity 1 candidates 125
+Product subspaces in blocks F2^2, arity 2 candidates 78125
+Distinguished plane and projective arithmetic over F2,F3,F5,F7 passed
+NAE verifier including non-Boolean wire values over F2,F3,F5,F7 passed
+Two-plane path, public-bit toggles under each deletion over F2,F3,F5,F7 96
+Alignment over F2, dimension 3 or 4, unordered bases and prescribed sets 37296
+Cases with repeated occurrences 746
+Cases where 0 < 2D < ambient dimension 2249
+Compressed block allocations in positive members 3564
+Equal-rank left members, paired intersections and terminal recovery 12528
+Equal-rank right extensions, prices and pair lines over F2,F3,F5,F7 512

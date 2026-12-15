@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1.54cm,y=.86cm]
+\foreach \x/\q in {0/4,3.6/8}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \n in {2,3,4,5}{\node (S\n) at (0,\n-2){$S_{\n}$};}
+ \foreach \n in {2,3,4}{\node (M\n) at (1,\n-2){$M_{\n}$};}
+ \draw (S2)--(S3)--(S4)--(S5) (M2)--(M3)--(M4) (S2)--(M3) (S3)--(M4);
+ \ifnum\q=8 \node (M5) at (1,3){$M_5$}; \draw (S4)--(M5)--(M4);\fi
+ \node at (.5,-.84) {$k=\F_{\q}$};
+ \end{scope}
+}
+\end{tikzpicture}

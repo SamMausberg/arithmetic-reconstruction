@@ -1,0 +1,1566 @@
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\tmr}{\operatorname{tmr}}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\DP}{\mathrm{DP}}
+\definecolor{gapink}{gray}{0}
+\definecolor{gapdark}{gray}{0.30}
+
+\noindent
+A tournament has one directed edge between each pair of distinct
+vertices. An inversion reverses every edge with both ends in a chosen set of vertices. For a tournament $T$ let $\inv(T)$ be the fewest inversions
+giving a linear order in which every edge points forward.
+For a prescribed target this distance is the Boolean dimension of the disagreement graph \cite[Theorem~0.1]{bbool19}. Identify a list of $k$
+inversions with a vector $z_v\in\F_2^k$ at each vertex $v$, giving
+the sets to which $v$ belongs. For a prescribed order $<$ they
+work exactly when
+\begin{equation}\label{O:gram}
+ z_v^\top z_w=\mathbf1_{\{\text{the edge is backward in }<\}}
+                      \qquad(v\ne w).
+\end{equation}
+We use this familiar description throughout. Unless indicated, ranks are binary.
+
+The question is what the freedom to choose the order does to the
+problem. For the algorithm it helps to start with a solution on
+one fewer vertex. For the hardness proof we need to let the order
+vary \emph{without lowering the rank}. A permutation of the vertices
+could reverse every edge of a prescribed matching by one adjacent
+exchange per edge. Interleaving the vertices with new ones prevents
+this saving, even if the new vertices can move as well.
+Section~\ref{sec:prices} uses the same construction to control
+all settings of a family of switches. Its Theorem~\ref{pricecube}
+characterizes the possible inversion numbers as the orientations on a matching vary.
+
+\subsection*{The inversion number and previous results}
+For a simple graph $G$ write $\mr(G)$ for the minimum rank of its
+adjacency matrix with an arbitrary diagonal. Let $c_2(G)$ be the
+least number of complete graphs on subsets of the vertices whose
+edge sets have symmetric difference $E(G)$. This is also called
+the Boolean dimension. The equivalence with a dot product
+representation as in \eqref{O:gram} follows by using one bit per
+subset. We have
+\[
+       \mr(G)\le c_2(G)\le\mr(G)+1,\qquad
+       c_2(G\sqcup K_2)=\mr(G)+1.
+\]
+See Buchanan, Purcell and Rombach
+\cite[Corollary 4.7 and Theorem 4.8]{bpr}. We recall the reason
+for the extra edge in Section~\ref{loc:orders16-22}. Define $\tmr(T)$ by minimizing
+$\mr$ of the graph of backward edges over all linear orders,
+as in Behague, Johnston, Morrison and Ogden
+\cite[\S3, Corollary 3.2]{bjmo}.
+
+\begin{theorem}\label{O:main}
+For an $n$-vertex tournament the following hold.
+\begin{enumerate}
+\item In time $2^{O(k\log(k+2))}n^2$ one can decide $\inv(T)\le k$ and,
+when possible, return the sets and the resulting order. The same
+time bound holds for testing $\tmr(T)\le k$. For search the
+bound improves to $n^2(k+1)^{O(1)}+2^{O(k\log(k+2))}$ in Section~\ref{loc:orders16-25}.
+Counting ordered
+lists of $k$ inversions takes $2^{O(k\log(k+2))}n^{O(1)}$ bit operations.
+\item With $k$ part of the input, deciding $\inv(T)\le k$ is
+$\NP$-complete. Deciding $\inv(T)=k$ is $\DP$-complete.
+Both conclusions also hold for $\tmr(T)$, $\mr(G)$ and $c_2(G)$.
+The threshold hardness holds even for tournaments presented
+as the majority of three orders and for permutation graphs
+presented by two orders.
+\end{enumerate}
+\end{theorem}
+
+Here $\DP$ consists of intersections of a language in $\NP$ and one
+in $\mathrm{coNP}$. We use polynomial many-one reductions.
+The quadratic algorithm for fixed $k$ is due to Alon, Powierski,
+Savery, Scott and Wilmer \cite[Theorem 6]{alon}. They describe the
+dependence on $k$ as doubly exponential. We use their insertion
+strategy. Their Lemma~10 keeps track of triples. We store
+a span of vectors and record the exceptions on a diagonal.
+The threshold result and the dependence on $k$ in
+Theorem~\ref{O:main} give affirmative answers to their
+Conjectures 2 and 3 \cite[\S8.2]{alon}, in the numbering of
+arXiv version 3. The bound requested in Conjecture 3 is
+$O(2^{k^{c_1}}n^{c_2})$. Whether one can use $2^{O(k)}n^{O(1)}$
+is left open. Conjecture 2 is credited there to Bang-Jensen,
+da Silva and Havet. The latter authors print an equality in
+\cite[Conjecture 1.15]{bang}. Taken literally, NP-completeness
+of that problem would imply $\NP=\mathrm{coNP}$.
+
+\section{Insertion into a fixed order}\label{loc:orders16-2}
+
+\subsection{How insertion gaps affect the rank}
+
+Each order on $n$ symbols has $n+1$ gaps, counting the two outside
+gaps. The prefix of a gap is the binary incidence vector of the
+symbols to its left. Given a second order, match left and right
+sides of each symbol in the first order to its left and right sides
+in the second, crossing them if a prescribed diagonal bit is one.
+Match the two outside boundaries to their respective counterparts.
+Each gap of the first order now links two gaps of the second
+order, one for each of its two ends. The result on the second
+gaps is a graph of degree two, allowing loops and parallel edges.
+
+\begin{lemma}\label{break}
+Let $P$ be the disagreement matrix of the orders with the
+prescribed diagonal. If the graph on gaps has $c$ cycles, then
+\[
+                          \rk P=n+1-c.
+\]
+If $\rk P\le s$, the second order is a permutation of at most
+$2s+1$ consecutive intervals of the first, each possibly reversed.
+\end{lemma}
+\begin{proof}
+Send the unit vector of each second gap to its prefix.
+On even-sum vectors this is an isomorphism onto $\F_2^n$,
+since sums of consecutive unit vectors map to the unit vectors
+of the symbols.
+
+Number the symbols in first order, and write $p_i$ for column
+$i$ of $P$, with $p_0=p_{n+1}=0$. At either side of $i$ the
+prefix of the matched gap differs from the original prefix by
+$p_i$. A symbol other than $i$ contributes if it changed sides,
+and $i$ itself contributes if the match crosses.
+Thus the incidence vector of the edge for the gap after $i$
+maps to $p_i+p_{i+1}$, including the outside gaps.
+These vectors span the columns by telescoping. Binary incidence
+has rank the number of vertices minus the number of components,
+since row dependencies are constant on components. This proves
+the identity.
+
+A break, meaning that two consecutive symbols cease to be
+adjacent, requires a nonloop edge. A cycle of length $j\ge2$
+contributes $j-1\ge j/2$ to the rank. Thus at most $2s$ breaks
+are possible. Between breaks the positions change in steps of
+one with constant sign.
+\end{proof}
+
+The factor two is sharp. In an order of length $3s+1$, swap
+$3i-1$ with $3i$ for $1\le i\le s$. Each swap creates two
+breaks and the disagreement graph is a matching of size $s$
+with isolates. It has minimum rank $s$.
+
+\subsection{Prior hardness results for diagonal completion}
+The identity is a circuit-nullity formula. Compare Traldi's
+extension of the Cohn--Lempel equality \cite{traldi}.
+It gives a direct translation of Caprara's alternating cycle
+problem \cite{cap}. Join each pair of consecutive symbols in each
+order, using a different colour for each order and common
+sentinels at the ends. Circuits are closed trails, which may
+repeat vertices. An alternating circuit decomposition
+pairs the two incident edges of the first colour at each symbol
+with the two of the second colour. These are exactly the
+diagonal choices above. At the sentinels the choices are forced.
+Split each symbol according to the pairing and contract each
+edge of the second colour. This gives the graph on gaps. Thus the number of circuits is $c$.
+
+The usual breakpoint graph omits common edges of the paths in
+both colours \cite[p.~227]{cln}. They can all be split
+off as two-edge circuits at an optimum. Indeed if the two copies
+lie on distinct circuits, removing them leaves two paths with
+opposite terminal colours at each end. Join those paths. If the
+copies lie on one circuit, removing them leaves a balanced
+two-coloured graph, which decomposes by local pairing. In either
+case reinstating the two-edge circuit loses nothing.
+Consequently for the disagreement graph of two orders,
+\[
+              \mr(G)=b-C ,
+\]
+where $b$ is the number of edges of one colour after omissions
+and $C$ is the maximum alternating cycle count there.
+Caprara's hardness of MAX-ACD thus gives threshold hardness
+for $\mr$ already on permutation graphs with their two orders
+supplied. The next section will transfer it to tournaments.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=.68cm,y=.62cm]
+\foreach \i/\lab in {1/a,2/b,3/c,4/d,5/e,6/f,7/g,8/h,9/i}{
+\node at (\i,1.6) {$\lab$};}
+\foreach \i/\lab in {1/i,2/h,3/d,4/e,5/f,6/g,7/c,8/b,9/a}{
+\node at (\i,0) {$\lab$};}
+\foreach \lo/\hi/\n/\m in {.58/3.42/6.58/9.42,3.58/7.42/2.58/6.42,7.58/9.42/.58/2.42}{
+\draw[gapink,line width=1pt] (\lo,1.12)--(\hi,1.12);
+\draw[gapink,line width=1pt] (\n,.5)--(\m,.5);}
+\node[anchor=east] at (.04,1.6) {First order};
+\node[anchor=east] at (.04,0) {Second order};
+\node[anchor=east] at (.04,-1.1) {Rows $c+d$};
+\foreach \i/\lab in {1/0,2/0,3/{*},4/1,5/1,6/1,7/{*},8/0,9/0}{
+\node at (\i,-1.1) {$\lab$};}
+\draw[gapdark,thick] (3,-.62)--(3,-.46)--(7,-.46)--(7,-.62);
+\end{tikzpicture}
+\caption{A break between $c$ and $d$. Only the two endpoint bits
+depend on the diagonal. The three intervals can be guessed before
+their lengths are known.}\label{drawing}
+\end{figure}
+
+\subsection{Inserting a vertex in an inversion order}
+Suppose we already have an order and vectors for a solution on
+$m-1$ vertices. Append vertex $v$ to that order. The disagreements
+of the tournament with this reference order have a representation
+\[
+              u_i^\top B u_j,\qquad
+ B=I_k\oplus\begin{pmatrix}0&1\\1&0\end{pmatrix}\quad(i\ne j).
+\]
+For each old vertex take its former label followed by the bit
+recording a backward edge to $v$, then a zero. Give $v$ only a
+one in the last position.
+
+In any solution on $m$ vertices the difference of the two order
+matrices off the diagonal is therefore a sum of forms of ranks
+at most $k+2$ and $k$. By Lemma~\ref{break}, guess a number
+$l\le4k+5$ of blocks, a permutation of them and a reversal bit for
+each. Leave their lengths unspecified. Let $\Delta$ be the
+symmetric $l$ by $l$ disagreement matrix of the block permutation,
+with the reversal bits on the diagonal. Two distinct vertices
+in reference blocks $a,b$ see a change of order precisely when
+$\Delta_{ab}=1$, including the case $a=b$.
+
+Write $F=B\oplus\Delta$. For a vertex $i$ in block $a$, set
+$x_i=(u_i,e_a)$. The new backward bits are $x_i^\top F x_j$
+for $i\ne j$. A completion $H$ differs from this Gram matrix
+only on the diagonal. If $\rk H\le k$ it differs in at most
+$k+\dim F$ places by the rank inequality. Mark those places
+in reference order. Give a vertex the tag $t_i=(e_a,0)$ if
+unmarked and $t_i=(e_a,e_j)$ if it receives the $j$th mark.
+Then with columns $y_i=(u_i,t_i)$ in $Y$ and $h$ marks,
+\begin{equation}\label{tag}
+                     H=Y^\top(F\oplus I_h)Y .
+\end{equation}
+The rank and the property of being alternating depend only on
+the restriction of the displayed form to the column span of
+$Y$. Indeed $Y$ maps onto this span.
+
+Scan vertices in reference order, staying in the current block
+or advancing by one and choosing whether to mark each vertex.
+Begin in block one and end in block $l$, with no empty blocks.
+Record the current block, mark count and span, padding the
+mark coordinates with zeros to a fixed length $k+\dim F$. Equal states
+can be combined. We use the following bound on the number of
+spans. Counting arbitrary subspaces would cost $2^{O(k^2)}$.
+
+\begin{lemma}\label{runs}
+Fix a sequence of vectors $u_i$ and a list of $q$ tags in a
+space such that the pairs $(u_i,t)$ have ambient dimension $D$.
+Use the tags in this order in successive nonempty runs.
+As the run lengths vary, at most $2^{O(D+q)}$ spans of the
+tagged vectors occur.
+\end{lemma}
+\begin{proof}
+Call the final span $V$. Guess at each boundary of consecutive
+tags $t,t'$ whether $(0,t+t')$ belongs to $V$.
+Initialize a space $W$ with the differences guessed present.
+Collapse runs joined by such boundaries, using their first tag.
+Together with the initial $W$ these altered vectors still span
+$V$. At each remaining boundary the two new tags have difference
+outside $V$, since the change in that difference belongs to $W$.
+
+Now read the vectors in order with the current tag $t$.
+If $(u_i,t)\in W$, the next run cannot start at $i$. Its vector
+$(u_i,t')$ would put the excluded difference in $V$. Read this
+letter for free. Otherwise branch between reading the letter
+and adjoining its vector to $W$, or advancing a run without
+reading. There are at most $D$ dimension increases and $q-1$
+advances. One can allow superfluous branches, including empty
+runs, since this only bounds the number of possible outputs.
+Every actual choice of lengths has a path ending at its span.
+\end{proof}
+
+For a fixed prefix the sequence of tags with repetitions within
+runs suppressed has $O(k+1)$ entries. There are $2^{O(k+1)}$
+such lists. At each run start record whether a new block begins
+and whether the letter is marked. These bits determine the tag
+since marks are numbered successively. By Lemma~\ref{runs} the
+scan therefore has $2^{O(k+1)}$ states per step. Use reduced row
+bases and a dictionary on their bits. Store a predecessor to
+recover a successful path.
+
+For $\tmr$ accept if the restricted rank is at most $k$. For
+$\inv$ require also that an alternating restriction of positive
+rank have rank strictly less than $k$, by the Gram calculation
+in Section~\ref{loc:orders16-22}. Work in a basis of the span, of dimension $O(k+1)$.
+Factoring the restriction and applying the resulting map to
+each $y_i$ recovers labels in linear time in $m$ times a polynomial
+in $k+1$. For $\tmr$ carry a symmetric form of size $k$ on the old
+labels in place of $I_k$ in $B$. This is obtained by quotienting
+by the radical and padding with zeros.
+
+There are $2^{O(k\log(k+2))}$ guesses of blocks, signs and
+permutation. The time bound follows by summing the linear scans
+over $m$ in the random access model with a tournament matrix.
+Any previous solution suffices. Rejection on a prefix precludes
+a solution because solutions restrict.
+
+\subsection{Counting ordered inversion lists}
+
+Count ordered lists of $k$ subsets, allowing empty subsets.
+Only the last insertion needs counts. Use the maximal intervals
+of Lemma~\ref{break}. Guess which blocks have length one and
+check these guesses with one bit per state. Use a positive sign
+on singletons. Reject if two successive reference blocks would
+have their touching endpoints adjacent in the final order.
+This is determined by the permutation, signs and singleton flags.
+A successful list now gives just one path, since the final order,
+its maximal intervals and the diagonal of its Gram matrix are
+unique. Add counts at merged states. Partial counts within a guess
+have at most $2n+1$ bits, by the four choices at each step.
+
+Weight each final path by the number of representations of
+$H$ from \eqref{tag} as $Z^\top Z$ with $k$ rows. Here are
+details to account for singular forms. Write $r=\rk H$. The
+kernel of $Z$ lies in the radical of $H$. For codimension $s$
+of this kernel in the radical there are
+$\prod_{i=0}^{s-1}(2^{n-r}-2^i)/(2^s-2^i)$ choices, by counting
+bases in the dual. We need only $0\le s\le\min(n-r,k-r)$.
+The induced map embeds the quotient isometrically in $\F_2^k$.
+Its source consists of the nonsingular part of $H$ and $s$
+radical vectors.
+
+Count these embeddings by taking off one unit vector or one
+hyperbolic plane at a time in a fixed standard basis of the
+nonsingular part. Enumerate its possible images and continue in
+the orthogonal complement. With only $s>0$ radical vectors left,
+choose a nonzero isotropic image $v$ of the first, continue in
+$v^\perp/\langle v\rangle$ with $s-1$ vectors, and multiply
+by $2^{s-1}$ for the lifts. Injectivity is equivalent to
+independence in this quotient after the first choice.
+The empty embedding counts once. Memoization by the dimensions
+and alternating types suffices, since nonsingular symmetric
+binary forms are classified by these data. The enumeration
+cost per entry is $2^{O(k)}$ times a polynomial in $k+1$.
+The answer has at most $kn+1$ bits. Thus counting takes
+$2^{O(k\log(k+2))}n^{O(1)}$ bit operations.
+
+\section{Rank preservation under changes of order}\label{loc:orders16-9}
+
+Order the vertices of a graph $G$ as $x_1,\ldots,x_n$ with $n\ge1$.
+Form a tournament $T(G)$ with the reference order
+\[
+                  x_1,s_1,x_2,s_2,\ldots,s_{n-1},x_n .
+\]
+Point every edge forward except for the pairs $x_i,x_j$ adjacent
+in $G$. Call the $s_i$ spacers.
+
+\begin{theorem}\label{spacers}
+For every ordering of $G$,
+\[
+            \tmr(T(G))=\mr(G),\qquad
+            \mr(G)\le\inv(T(G))\le c_2(G).
+\]
+In particular $\inv(T(G\sqcup K_2))=\mr(G)+1$.
+\end{theorem}
+
+The reference order gives the upper bounds. The main point is
+that a better order would give a better diagonal on $G$ itself.
+
+\begin{lemma}\label{overlap}
+Let $S,T$ be linear maps with the same source and target. If their
+restrictions to a subspace coincide with rank $d$, and their
+composites with a fixed quotient of the target coincide with rank
+$e$, then
+\[
+             \rk(S-T)\le\rk S+\rk T-d-e .
+\]
+\end{lemma}
+\begin{proof}
+The pairs $(Sx,Tx)$ belong to the subspace of
+$\operatorname{im}S\oplus\operatorname{im}T$ where the two images
+in the quotient agree. This costs $e$ dimensions. Subtraction kills
+the diagonal copy of the common $d$-dimensional image.
+\end{proof}
+
+Fix a second order and let $P$ record its disagreements with the
+reference order, with any diagonal. Fix the diagonal at the spacers.
+Write $d$ for the rank of the spacer columns.
+
+\begin{lemma}\label{gaplemma}
+One can set the remaining diagonal entries of $P$ so that
+$\rk P\le2d$.
+\end{lemma}
+\begin{proof}
+Use the prefix isomorphism of Lemma~\ref{break} for the
+$2n$ gaps of the second order. Match the two sides of each spacer
+using its diagonal bit and the outside boundaries as before.
+This assigns a second gap to every reference gap, since exactly
+one end of each reference gap is a spacer or an outside boundary.
+These assignments need not be distinct. As before, the change of
+prefix at a spacer $s$ is $p_s$, its column of $P$, and at an
+outside boundary it is zero.
+
+\subsection{The graph of two orders}
+At vertex $x_i$ put four ends, each marked with a gap of the second
+order. The two ends of type $A$ carry the gaps assigned to the
+reference gaps just before and after $x_i$. The two of type $B$
+carry the actual gaps on its two sides in the second order.
+
+Each second gap occurs exactly twice. An adjacent $x$ gives a
+$B$ end, an adjacent spacer gives an $A$ end, and an outside
+boundary gives an $A$ end. Thus each gap joins two ends, making
+a four-regular multigraph on the $n$ vertices, with loops allowed.
+Write $c$ for its number of connected components.
+
+In the binary incidence matrix, the row at $x_i$ is the sum of
+the four unit vectors of these gaps, with repetitions cancelling.
+Under the prefix isomorphism it becomes
+\[
+                        p_{s_{i-1}}+p_{s_i},
+                  \qquad p_{s_0}=p_{s_n}=0 .
+\]
+Indeed the two prefixes on either side of $x_i$ differ by its unit
+vector in both orders, and those contributions cancel.
+The row images span exactly the spacer columns by telescoping.
+The dependencies of incidence rows are the functions constant
+on each component. Thus
+\begin{equation}\label{rankspace}
+                            d=n-c.
+\end{equation}
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=1.14cm,y=1cm]
+\foreach \i/\lab in {0/{x_1},1/{s_1},2/{x_2},3/{s_2},4/{x_3}}{
+\node at (\i+.5,1.95) {$\lab$};}
+\foreach \i/\lab in {0/{s_2},1/{x_2},2/{s_1},3/{x_1},4/{x_3}}{
+\node at (\i+.5,0) {$\lab$};}
+\foreach \i/\j in {0/.02,1/2,2/3,3/1,4/.09,5/5}{
+\draw[gapink,->,preaction={draw=white,line width=1.8pt}] (\i,1.62)--(\j,.33);}
+\foreach \i in {0,...,5}{
+\fill[gapink] (\i,1.71) circle (1.4pt);
+\fill[gapink] (\i,.24) circle (1.4pt);
+\node[below,text=gapdark] at (\i,-.16) {\footnotesize$\i$};}
+\begin{scope}[shift={(6,.18)}]
+\node[anchor=west] at (0,.8) {$\begin{array}{c|cc}
+ & A & B\\ \hline
+ x_1 &0,2&3,4\\
+ x_2 &3,1&1,2\\
+ x_3 &0,5&4,5
+ \end{array}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The first spacer is straight, the second crossed. The
+second gap numbered zero gets two ends of type $A$. Gap four
+gets two of type $B$. Each number occurs twice in the table.}
+\label{fig:gaps}
+\end{figure}
+
+\subsection{Choosing the diagonal by pairing edge ends}
+Pair the two $A$ ends at each vertex with the two $B$ ends.
+The two choices give the two diagonal bits at $x_i$.
+The resulting pairs join gaps just as in Lemma~\ref{break}.
+The circuits of this pairing on the four-regular graph are the
+cycles of the graph on gaps. Thus $\rk P$ is $2n$ minus their
+number. By \eqref{rankspace} it suffices to get two circuits
+in each component.
+
+In a component on $t$ vertices start temporarily with the forbidden
+pairing $AA,BB$ everywhere. There are at most $t$ circuits.
+Each uses at least one $AA$ transition, since the $BB$ transitions
+alone join successive gaps along the second order and contain
+no cycle. Whenever two circuits meet, change the pairing there
+to merge them. This is possible until one circuit remains, by
+connectedness. Each vertex so used stays on a single circuit
+throughout the merging. Hence all these changes use distinct
+vertices and leave allowed pairings.
+
+At least one vertex remains unchanged. On one circuit, of the two
+alternative reconnections at an unchanged vertex, one keeps a
+single circuit and one splits it. This follows by cutting the two
+transitions there into four ends. Keep a single circuit until the
+last unchanged vertex, and split there. All pairings are now
+allowed, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spacers}]
+Let $S$ be any completion of the backward graph of $T(G)$ in
+the second order. On the spacer columns and rows it agrees with
+$P$ once we use its spacer diagonal. Choose the other entries of
+the diagonal of $P$ by Lemma~\ref{gaplemma}.
+Apply Lemma~\ref{overlap} using the spacer columns for the subspace
+and projection onto spacer rows for the quotient. By symmetry
+both ranks are $d$. Thus $\rk(S-P)\le\rk S$. The only nonzero
+block left in $S-P$ is on the $x_i$ and it completes $G$.
+This proves the lower bound for every second order. The rest
+follows from \eqref{O:gram} and the formula for adding $K_2$.
+\end{proof}
+
+\begin{corollary}\label{majority}
+The threshold problems in Theorem~\ref{O:main} are NP-hard
+under the stated restrictions.
+\end{corollary}
+\begin{proof}
+Use $G$ from the alternating circuit problem of Section~\ref{loc:orders16-2}.
+The disjoint union with $K_2$ is still a permutation graph,
+by concatenating orders. This gives the assertion for $c_2$.
+Apply Theorem~\ref{spacers} to this enlarged graph, taking
+the first of its two orders as the order of the original vertices.
+The originals now induce the second order, the spacers induce
+their reference order, and the edges between the two parts
+follow the interleaving. Take the majority of the interleaving
+and the two concatenations of the induced orders, in opposite
+orders of the parts. This gives precisely the tournament required,
+for both parameters.
+\end{proof}
+
+\section{Diagonal completion}\label{loc:orders16-16}
+
+For a square binary matrix $A$ put
+\[
+               \delta(A)=\min_{D\ {\rm diagonal}}\rk(A+D).
+\]
+Kogan \cite[Theorems 1 and 2, Remarks 3 and 4]{kogan} gives a polynomial
+algorithm for each fixed bound and a factor-two approximation.
+We now give an independent hardness proof. Unlike the
+argument via alternating circuits, it keeps track of every
+minimizing diagonal in the yes case.
+
+\begin{theorem}\label{O:diagonal}
+Given a circuit $C(b,h)$ with gates AND and NOT, one can produce
+square binary matrices $A_b$ of order linear in the number of wires
+and a known budget $B$ such that
+\[
+ \delta(A_b)=B+\mathbf1_{\{\text{no accepting }h\}},\qquad
+ \#\{D:\rk(A_b+D)\le B\}=\#\{h:C(b,h)=1\}.
+\]
+There is also a symmetric version, with its own $B$, in which the
+excess is twice this indicator. Both constructions have the
+following properties.
+\begin{enumerate}
+\item The correspondence is computable in polynomial time in
+both directions. Distinct budget diagonals differ in at least
+three places.
+\item Each public bit adds $u_i v_i^\top$ to a fixed matrix, or
+$u_i v_i^\top+v_i u_i^\top$ in the symmetric version.
+All $u_i,v_i$ have nonempty, mutually disjoint supports.
+Every column of $A_b$ has an off-diagonal one.
+\end{enumerate}
+Here and below the circuit size counts its inputs and gate outputs.
+\end{theorem}
+
+\subsection{Completing a rectangular matrix with independent holes}
+Number the wires, including public and private inputs. Use one
+coordinate $X_i$ and one $Y_i$ per wire, two coordinates $s,v$,
+one $t$, and one $t_i$ per public wire. Write $d$ for their total
+number. Begin with the partial matrix
+\[
+       M=\begin{pmatrix}I_d&L\\ R&0\end{pmatrix}.
+\]
+$R$ has two rows. Give its columns the following values, with
+$x_i,y_i$ free separately.
+\[
+\begin{array}{c|cccccc}
+       &X_i&Y_i&s&v&t&t_i\\ \hline
+ R_1   &x_i&0&0&1&1&1\\
+ R_2   &1&y_i&1&1&0&0
+\end{array}
+\]
+Use the coordinate names also for unit columns. The columns of
+$L$ are as follows. Each $u_i$ or $z$ in this table is a fresh
+scalar hole, unrelated to the vectors in the theorem.
+\[
+\begin{array}{ll}
+\toprule
+ \text{Condition}&\text{Column}\\ \midrule
+ \text{agreement on wire }i & X_i+Y_i+s+u_i v\\
+ \text{public value on wire }i & X_i+s+b_i t_i\\
+ x_h=x_i x_j & zX_i+X_h+Y_j+s\\
+ x_h=1+x_i & X_i+X_h+t\\
+ x_o=1\ \text{at the output}& X_o+v\\ \bottomrule
+\end{array}
+\]
+The rank is $d+\rk(RL)$. On the first type of column, vanishing
+requires $x_i=y_i=u_i$. On an AND column the second row requires
+$z=y_j$ and the first then gives the gate equation. The other
+columns give precisely the indicated conditions. Hence rank $d$
+completions correspond bijectively to accepting witnesses.
+If none exists, evaluate the circuit on any private input.
+Only the last column of $RL$ is nonzero, giving rank $d+1$.
+Any two distinct rank $d$ completions differ in at least two
+rows, two columns and three holes, by the three occurrences of
+a changed input bit.
+
+\subsection{Simulation by free diagonal entries}
+For any affine family of rectangular matrices
+$K(x)=K_0+\sum_{j=1}^a x_j r_j c_j^\top$ put $U=(r_j)_j$, $V=(c_j)_j$,
+$X=\diag(x)$ and form
+\begin{equation}\label{schur}
+  N(x)=
+  \begin{pmatrix}
+   X&I&0\\ I&0&V^\top\\ 0&U&K_0
+  \end{pmatrix},
+ \qquad
+  \rk N(x)=2a+\rk K(x).
+\end{equation}
+The upper left two by two block has inverse
+$\left(\begin{smallmatrix}0&I\\I&X\end{smallmatrix}\right)$.
+Schur complementation proves the equality. Related devices for
+real positive semidefinite completion, including the use of
+triples, appear in Tun\c{c}el, Vavasis and Xu
+\cite[pp.~4--5]{tvx}.
+
+Keep the first $a$ rows and columns once. Call the others ordinary.
+Make three layers of ordinary rows and three layers of ordinary
+columns. Each layer includes every ordinary index on its side,
+repeating indices if necessary so all six layers have the same
+size, the larger of the two ordinary counts.
+Copy all entries at the indicated indices. Pair up rows and
+columns within each layer and free the resulting diagonal.
+For a symmetric $K_0$ with $U=V$ take the identical indexing
+on both sides. The output is symmetric in this case.
+
+For each fixed $x$, the least rank is still $\rk N(x)$ and there
+is a unique way to attain it. Indeed taking rows in one layer and
+columns in another, together with the first $a$ indices on both
+sides, retains the entire $N(x)$. The copied matrix attains
+this bound. For any free ordinary diagonal entry take such a
+submatrix using the other two layers. The row and column of the
+entry against this submatrix are already fixed. Adjoining them
+without increasing rank uniquely determines the corner, by an
+invertible minor of full rank. This argument also covers rank
+zero. Thus precisely the copied entries are forced.
+
+Apply \eqref{schur} to $M$ with one unit outer product per hole.
+Use zero for the free positions of $X$ when forming $A_b$, retaining
+the copied ordinary diagonal. Adding a diagonal now gives exactly
+the stated nonsymmetric calculation, with $B=2a+d$.
+A public bit changes one entry of $L$, hence after copying changes
+one rectangle. In making equally large layers, if additional
+copies are needed choose an ordinary index outside the public
+positions, for instance from the second block of \eqref{schur}.
+The public rows and columns have pairwise distinct indices
+on their respective sides. To make their paired index sets
+disjoint choose the pairing accordingly, increasing the layer
+size to the sum of the two ordinary counts if needed. The matrix
+order remains linear. Each original column either meets the identity,
+has a fixed one, or carries a hole. Thus each column of the new
+matrix has an off-diagonal one. For the ordinary columns this
+also follows by taking the row from a different layer.
+
+\subsection{Making the completion problem symmetric}
+Start again from $M$. Take three copies of every row index on
+the left and of every column index on the right. In a symmetric
+matrix $H$ on these vertices, set all within-side off-diagonal
+entries to zero. Leave every diagonal free. Between the two
+sides copy $M$, allowing the nine positions over each hole to
+be filled independently, with the transpose determined.
+
+If the least completion rank of $M$ is $r$, that of $H$ is $2r$.
+Choose one copy per row and per column for a forward rectangle
+and different copies for a reverse rectangle. The combined
+submatrix, after a column permutation, has these two rectangles
+as diagonal blocks and zeros elsewhere. The bound follows,
+and repeating a minimizing completion with zero diagonal attains it.
+
+When $r=d$, in any optimum every choice of representatives gives
+a rank $d$ completion of $M$. Changing a single representative
+changes at most one row or one column. It cannot change the
+completion, by the separation proved above. Thus all choices
+give the same completion. Every diagonal entry is forced to zero
+by the other two copies, using the full-rank corner argument.
+
+Finally $H$ has a symmetric representation of the form
+\eqref{schur}. For a free edge $ij$ use the outer square of
+$e_i+e_j$, and for every vertex use the outer square of $e_i$.
+The edge values determine the former coefficients and the
+diagonal then determines the latter. The public bits change
+disjoint pairs of transposed rectangles, as required. Copying
+in \eqref{schur} preserves disjointness of their supports.
+The vertex terms ensure that all ordinary columns meet a one.
+The result has $B=2a+2d$ with $a$ the new number of coefficients.
+Distinct accepting witnesses change at least nine edge
+coefficients. This proves Theorem~\ref{O:diagonal}.
+
+\subsection{Other fields and the cost of the rank bound}
+Theorem~\ref{O:diagonal} holds over every field, keeping the inputs
+Boolean. Retain $R$. Use the following columns in the order of
+the five rows of the table.
+\[
+ \begin{gathered}
+ X_i+Y_i-s-u_i v,\qquad X_i-s-b_i t_i,\qquad
+ zX_i-X_h-Y_j+s,\\
+ X_i+X_h-2s-t,\qquad X_o-v .
+ \end{gathered}
+\]
+For each private input add $zX_i-X_i-Y_i+s$ with a fresh
+hole at $X_i$ of value $z-1$. The second equation forces
+$z=y_i$ and the first now gives $x_i^2=x_i$. Thus the inputs
+are Boolean and the circuit equations determine every other
+hole. The lower right block of the inverse used in
+\eqref{schur} is now $-X$, so the residual is still
+$K_0+UXV^\top$. The copy arguments use only rank. In the
+symmetric construction the coefficient of $e_i e_i^\top$ is
+the required diagonal entry minus the sum of its incident
+edge coefficients. A sign on a public change can be absorbed
+in one of its two vectors.
+
+Over each fixed finite field, sparse $3$-SAT on $N$ variables
+therefore reduces to the symmetric diagonal rank test with
+$n,k=O(N)$. For unrestricted $3$-CNF, sparsification
+\cite[Corollary~1, p.~523]{ipz16} gives, for any fixed
+$\varepsilon>0$, at most $2^{\varepsilon N}$ instances
+with $n,k=O_\varepsilon(N)$, in time
+$2^{\varepsilon N}N^{O(1)}$ after removing duplicates.
+These size estimates transfer algorithms to satisfiability.
+They give no exponential lower bound. In particular see
+\cite[Theorem~1]{cr:ethc} for a subexponential algorithm for
+$3$-SAT itself.
+
+\section{Deciding an inversion budget and computing the exact value}\label{loc:orders16-22}
+
+For completeness, a binary symmetric form of rank $r$ with
+some nonzero diagonal is a Gram matrix in $r$ dimensions.
+Pass to the nonsingular quotient and split off a vector of
+square one. A remaining alternating nonsingular part splits
+into hyperbolic planes. A unit vector $e$ with one such plane
+on $a,b$ can be replaced by the orthonormal triple
+$e+a,e+b,e+a+b$. This proves the assertion by induction.
+A positive-rank alternating form cannot be represented in
+$r$ dimensions, since the representing map would be onto.
+Adjoining an orthogonal unit and restricting shows that
+$r+1$ dimensions suffice.
+Appending $K_2$ increases minimum rank by one, by block
+additivity. The edge block has rank one with both diagonal
+entries one. This proves the formula for $c_2(G\sqcup K_2)$
+and also the upper bound for $c_2(G)$ by restriction.
+
+Take the off-diagonal graph of the symmetric matrix of
+Theorem~\ref{O:diagonal}. Its minimum rank is $B$ or $B+2$,
+according as the given circuit is satisfiable or not.
+There need be no public bits. Adding a separate edge makes
+$c_2$ equal to this number plus one. By Theorem~\ref{spacers}
+the resulting tournament has both parameters equal to that
+same number plus one. This proves threshold hardness.
+Membership in $\NP$ follows from the indicated matrices, orders
+or lists of subsets, whose lengths can be bounded by a polynomial.
+
+For equality take two copies of the graph for a circuit $F$ and
+one for a circuit $G$, in disjoint union. The minimum rank is
+\[
+        2B_F+B_G+4\mathbf1_{\{F\ \text{unsatisfiable}\}}
+                     +2\mathbf1_{\{G\ \text{unsatisfiable}\}}.
+\]
+An excess of two tests precisely satisfiability of $F$ and
+unsatisfiability of $G$. This is $\DP$-hard by applying circuit
+encodings to the two defining verifiers. As before an added
+edge transfers the exact value, shifted by one, to the other
+problems. Equality is in $\DP$ by testing the threshold and the
+failure of the preceding threshold. This proves Theorem~\ref{O:main}.
+
+The order of each graph and tournament above is linear in
+the circuit size. Thus sparse $3$-SAT also reduces with
+$n,k=O(N)$ to the threshold tests for $c_2$, tournament
+minimum rank and inversion number.
+
+For an example with a specified value, take the
+path on $m$ vertices in path order. Its adjacency matrix with
+any diagonal has an invertible minor in the first $m-1$ rows
+and last $m-1$ columns, by triangularity. The $m-1$ edges give
+a cover. Thus the tournament on $2m-1$ vertices obtained in
+Section~\ref{loc:orders16-9} has inversion number exactly $m-1$.
+
+\subsection{Counting at the threshold}\label{rigidorders}
+
+In the symmetric construction we can count witnesses even after
+allowing all possible final orders. The following sufficient
+condition explains why.
+
+\begin{proposition}\label{uniqueorder}
+Suppose the minimum diagonals for $G$ have pairwise Hamming
+distance at least three. Suppose also that the image of every
+minimum completion of $G$ has no nonzero vector of weight one
+or two. Then the reference order is the unique order attaining
+$\tmr(T(G))$. Its optimal matrices are precisely the minimum
+completions of $G$ extended by zero on the spacers.
+\end{proposition}
+\begin{proof}
+Use the notation of the proof of Theorem~\ref{spacers}, taking
+$S$ optimal. Choose the pairings giving exactly two circuits in
+each component, so $\rk P=2d$. For any new pairings with at least
+as many circuits, $S-P$ still gives a minimum completion of $G$.
+Indeed a rank below $2d$ for $P$ would contradict
+Lemma~\ref{overlap} and optimality. A change at just one or two
+vertices must therefore reduce the circuit count, by separation
+of the minimum diagonals.
+
+In each component, changing a single pairing must merge the two
+circuits. Hence both visit every vertex once. Orient each circuit.
+The other allowed pairing at a vertex joins the circuits either
+by matching each arrival with a departure, or by matching the
+two arrivals and the two departures. Two vertices of the same
+type would allow a change at both preserving two circuits. To
+see this, reverse one circuit if necessary so both changes match
+arrivals with departures. The changes just exchange the sections
+between the two vertices. Consequently a component has at most
+two vertices.
+
+In a two-vertex component the circuits are both of length two.
+All four edges are parallel. At the two vertices the four gap
+labels have the same pairing, since each circuit returns along
+the same two gaps. If the two sets of $B$ labels were disjoint,
+the partitions into types would agree up to exchange, so the
+other pairing would also be common to both vertices. This would
+allow another forbidden change at two vertices.
+
+Thus the two $B$ pairs are $\alpha,\beta$ and $\beta,\gamma$,
+three consecutive gaps in the second order. The only allowed
+common pairing pairs $\alpha$ with $\gamma$. Under the prefix
+isomorphism their sum becomes the vector of weight two on
+the two original vertices. It belongs to $\operatorname{im}P$
+and vanishes at the spacers. But for the projection $\pi$ onto
+the spacer rows we have
+\[
+ \operatorname{im}(S-P)=
+       (\operatorname{im}S+\operatorname{im}P)\cap\ker\pi .
+\]
+Indeed the left side is contained in the right and has dimension
+$\rk S$. The two images intersect in dimension at least $d$
+and project to a common image of dimension $d$, so the right
+side has dimension at most $\rk S+2d-d-d$. This contradicts the
+image hypothesis. All components are singletons, hence $d=0$
+and $P=0$, proving both assertions.
+\end{proof}
+
+Apply this to the graph of the symmetric output of
+Theorem~\ref{O:diagonal} when the budget $B$ is attained.
+In a minimum completion, ordinary coordinates of every image
+vector repeat three times. A vector of weight at most two must
+therefore be supported on the first $a$ coefficients, say with
+values $h$. In \eqref{schur} this says
+\[
+              N(x)(p,q,r)^\top=(h,0,0)^\top ,
+\]
+where inputs on repeated coordinates are summed. Thus $p=U^\top r$,
+$q=h+Xp$ and $Uh=(K_0+UXU^\top)r=Hr$.
+Each column of $U$ uses at most one coordinate on each side,
+while $Hr$ is constant on each triple on either side.
+Hence $Uh=0$, forcing $h=0$ because the columns of $U$ are
+nonzero and distinct. The separation hypothesis is already
+part of Theorem~\ref{O:diagonal}.
+
+The output wire has $x_o=1$, so the corresponding edge
+coefficients give a nonzero diagonal. Every budget matrix thus
+has a Gram representation in $B$ dimensions. There is one pair
+of an order and a qualifying diagonal per accepting witness,
+and none in the negative case by Theorem~\ref{spacers}. This is a
+parsimonious reduction to counting those pairs. Counting ordered
+lists of $B$ inversions instead gives
+\[
+                 |O_B(\F_2)|\cdot\#\{h:C(b,h)=1\}.
+\]
+Indeed a rank $B$ Gram representation in $B$ dimensions is
+surjective as a map on coefficient vectors. Its kernel is the
+kernel of the form, so two such representations differ by a
+unique isometry of the target. This factor is computable in
+polynomial time. Starting at dimension $j=B$ and descending
+to $j=2$, there are $2^{j-1}$ choices of a unit vector, except
+that for odd $j$ one must exclude the all-ones vector whose
+nonzero complement is alternating. All remaining complements
+are standard by the classification above. Dimension one or
+zero contributes a factor of one.
+
+\section{Bounding the number of vertices in a minimal obstruction}\label{loc:orders16-25}
+
+A tournament is $k$-inversion-critical if its inversion number is
+$k$ and every vertex deletion lowers it. Alon and coauthors
+\cite[Question 4]{alon} ask for the maximum order $m_k$.
+An unrefereed report \cite[The statement]{critical} gives a
+doubly exponential upper bound using an automaton.
+
+\begin{theorem}\label{crit}
+For $k\ge1$,
+\[
+                     m_k\le 4k-1+\lfloor(2k-3)^2/8\rfloor.
+\]
+The same bound holds with $\tmr$ in place of $\inv$.
+For either parameter, every minimal obstruction to a budget of
+$k-1$ has at most $4k+1+\lfloor(2k-3)^2/8\rfloor$ vertices.
+\end{theorem}
+
+The exact maximum for $k\ge3$ is not determined here. The key point is
+that a solution which works on deleting one vertex must make
+a distinction between that vertex and each neighbour in a fixed
+reference order. Few distinctions can survive a change of order
+of small rank.
+
+\subsection{Repetitions in an inversion word}
+In a reference order suppose the backward bits are
+$w_i^\top B w_j$, with the $w_i$ in $\F_2^d$.
+A second order with labels $z_i$ and form $C$ gives a completed
+disagreement matrix
+\[
+             P=X^\top (B\oplus C)X,\qquad
+             X_i=(w_i,z_i).
+\]
+Here $X_i$ denotes column $i$. Let $R$ be the radical of the
+form on the span of these columns and $A$ its projection onto
+the first $d$ coordinates. The rule
+\begin{equation}\label{O:proj}
+                  p_i\longmapsto w_i+A
+\end{equation}
+is linear on the column space of $P$. Indeed a relation among
+the $p_i$ gives a linear combination of the $X_i$ in $R$.
+
+Replace any letter $w_j$ by an arbitrary string of letters in
+$w_j+A$. This still gives a solution in the second form.
+For each replacement add a suitable element of $R$ to $X_j$.
+All pairings are unchanged, including the square. Place the string
+in position $j$ of the second order, forward or reversed according
+as $P_{jj}=0$ or $1$. This proves the assertion, also for
+simultaneous replacements, repetitions and empty strings.
+
+\begin{proof}[Proof of Theorem~\ref{crit}]
+Choose a reference order and a completion of rank $d\le k$,
+with labels spanning $\F_2^d$ and $B$ nonsingular. For the last
+assertion $d\le k+1$ suffices and is available by solving after
+a deletion and adjoining the omitted vertex as in Section~\ref{loc:orders16-2}.
+Factoring out a radical gives the stated spanning condition.
+
+For each vertex $i$, solve after deleting $i$, using at most
+$k-1$ coordinates with a nonsingular form $C$. For inversions
+use the ordinary dot product, and for rank use a nonsingular
+quotient. Form $P,R,A$ on the remaining vertices as above.
+Write $A_i=A$, $a_i=\dim A_i$ and $s_i=\rk P$.
+Since a subspace of rank $s_i$ and radical dimension $\dim R$
+has dimension $s_i+\dim R$ and its perpendicular contains $R$,
+\begin{equation}\label{rankcost}
+                     s_i\le d+k-1-2a_i .
+\end{equation}
+
+Put $w_0=w_{n+1}=0$. Count all $n+1$ differences
+$w_j+w_{j+1}$, including the two outside gaps. Say $i$
+\emph{covers} a difference if it lies outside $A_i$.
+It covers both incident differences. Otherwise we could restore
+the vertex by repeating its neighbour. At an outside gap take
+the corresponding vector of $R$ and insert the vertex at the
+same end of the second order, since all disagreements are zero. Any other difference covered by $i$
+comes from a nonloop gap in the shortened order, by \eqref{O:proj}
+and the proof of Lemma~\ref{break}. More precisely, for any $h$
+such differences the corresponding $p_j+p_{j+1}$ span dimension
+at least $h/2$. Indeed the selected nonloop edges alone form a
+graph of maximum degree two, and each path or cycle contributes
+at least half its number of edges to the incidence rank.
+
+Start with $a_i=a$ minimal, covering at most $2s_i+2$
+differences. Let $U$ be the intersection of the spaces $A_i$
+used so far. While any difference is uncovered, choose one next
+to a covered difference and delete their common vertex $i$.
+There is just one new incident difference. The drop
+$t=\dim U-\dim(U\cap A_i)$ is positive.
+
+Let $V$ be the span of the surviving labels. In \eqref{O:proj}
+the image is $V/A_i$. The newly covered nonincident differences
+map into $((U\cap V)+A_i)/A_i$, of codimension $d-a_i-t$
+in this image. Indeed $U+V$ contains the missing label by the
+new incident difference, so $U+V=\F_2^d$. Thus the corresponding
+column differences span dimension at most
+\[
+               s_i-(d-a_i-t)\le k-1-a_i+t.
+\]
+For $a<k$, including the incident one gives at most
+$2(k-1-a_i+t)+1\le(2(k-a)+1)t$ new differences.
+If $a=k$, every $s_i$ vanishes, so only the incident one counts.
+The dimension drops sum to at most $a$, so
+\[
+ n+1\le 2(d+k-1-2a)+2+(2(k-a)+1)a
+       =2d+2k+a(2k-3-2a).
+\]
+Complete the square and use $d\le k$ or $d\le k+1$.
+\end{proof}
+
+To see what the choice of neighbouring gaps saves, count only
+the $n-1$ internal gaps and, after the same first deletion, choose
+either endpoint of any uncovered gap. There can now be two new
+incident gaps. The surviving labels span at least $d-1$ dimensions,
+so the image in \eqref{O:proj} has dimension at least $d-1-a_i$.
+The new nonincident differences map into a space of dimension
+at most $t$. Their columns therefore span at most
+$s_i-(d-1-a_i)+t\le k-a_i+t$ dimensions. The number of new gaps
+is at most $2(k-a_i+t)+2\le(2(k-a)+4)t$. This simpler count gives
+\[
+ n-1\le 2(d+k-1-2a)+2+(2(k-a)+4)a=2d+2k+2a(k-a).
+\]
+It suffices for $m_k\le4k+1+\lfloor k^2/2\rfloor$.
+The outside gaps and the adjacent choice improve the linear term
+in Theorem~\ref{crit}.
+
+\subsection{An insertion problem on quadratically many vertices}
+
+Suppose a reference order with labels of dimension $d$ is
+given, and the target budget is $k$. For either parameter there
+is an equivalent induced instance on at most
+\[
+                         1+d(2d+2k+1)
+\]
+vertices. Every solution of the smaller instance lifts.
+
+Put $l=2d+2k+1$. Keep the first letter. Scan successive
+differences $w_i+w_{i+1}$ with $l$ initially empty lists.
+Append the difference to the first list whose span does not
+contain it, keeping its right endpoint $i+1$. If no such list
+exists discard it. Each list is independent, giving the bound.
+
+Take a solution on the kept letters, with projection $A$ as in
+\eqref{O:proj}. If any discarded difference lies outside $A$, take
+the first. Each list already contains a difference outside $A$.
+These give $l$ distinct changes modulo $A$ between successive
+kept letters, since earlier discarded differences lie in $A$.
+But each such change gives a nonloop gap, and there are at most
+$2\rk P\le 2(d+k)$ of them. Thus all discarded differences lie
+in $A$. Restore the omitted letters by repeating each retained
+letter up to the next one. The choices of radical vectors needed
+for the prescribed first coordinates are found by linear equations.
+
+For insertion take $d=k+2$ as in Section~\ref{loc:orders16-2}. Construct the small
+instance from the labels, solve it by Section~\ref{loc:orders16-2} and lift.
+The scan and lifting cost $n(k+1)^{O(1)}$ per insertion. For
+lifting, compute the radical using just a basis of the column
+span. Summing the costs and using $2ab\le a^2+b^2$ on the term
+linear in $n$ gives total search time
+\[
+                     n^2(k+1)^{O(1)}+2^{O(k\log(k+2))}.
+\]
+This reduction uses the supplied representation of the old
+tournament. It does not give a polynomial-time reduction of an
+arbitrary input to that size. Nor does it preserve counts.
+
+\section{Which inversion numbers can arc reversals realize?}\label{sec:prices}
+
+A single arc reversal changes the inversion number by at most one.
+Here is a converse, including its computational qualification.
+Take integer functions $f_n$ on $n$ bits with values between zero
+and a given polynomial bound. A construction is uniform if it runs
+in polynomial time on $1^n$, before the bits are given.
+
+\begin{theorem}\label{pricecube}
+The following are equivalent.
+\begin{enumerate}
+\item Each $f_n$ is $1$-Lipschitz for Hamming distance, and
+$\{(z,t): f_{|z|}(z)\le t\}$ belongs to $\NP$.
+\item Uniformly construct a tournament, $n$ vertex-disjoint arcs
+and an integer $B_n$ so that reversing just the indicated arcs
+for the ones of $z$ gives a tournament $T_z$ with
+\[
+             \inv(T_z)=\tmr(T_z)=B_n+f_n(z).
+\]
+\end{enumerate}
+Either numerical equality alone suffices in the second condition.
+\end{theorem}
+
+For necessity, append the inversion of one pair, or change the
+completed matrix by the outer square of its incidence vector.
+Use the threshold certificates of Theorem~\ref{O:main}.
+For sufficiency we first realize the distance to an arbitrary
+nonempty set given by a verifier. Finding a nearest satisfying
+assignment is the problem studied, for specified constraint
+languages, by Behrisch, Hermann, Mengel and Salzer \cite{bhms}.
+Here we must realize all the distances at once. The construction
+also lets us prescribe initial moves of a shortest solution.
+
+\subsection{Distance formula for switches and free entries}
+
+Let $C$ be a circuit on $m\ge1$ inputs accepting a nonempty set $S\subseteq\F_2^m$,
+and let $E,F$ be disjoint subsets of $[m]$. The other input bits
+can serve as private certificates. Write $h_E$ for restriction,
+$d_H$ for Hamming distance and $|J\setminus h|$ for the number
+of zeros of $h$ in $J$.
+
+\begin{theorem}\label{priceformula}
+In polynomial time construct a tournament, a number $B$, one
+arc per $i\in E$ and one three-vertex set per $i\in F$, all
+vertex-disjoint. For $z\in\F_2^E$ and $J\subseteq F$, reverse
+the arcs selected by $z$ and invert the sets indexed by $J$.
+The result satisfies
+\begin{equation}\label{priceidentity}
+ \inv(T_{z,J})=\tmr(T_{z,J})
+ = B-|J|+\min_{h\in S}\bigl(d_H(z,h_E)+|J\setminus h|\bigr).
+\end{equation}
+A minimizing input gives an optimal list of inversions, and
+every optimal list gives a minimizing input, in polynomial time.
+\end{theorem}
+
+\begin{proof}
+First add two auxiliary inputs $k_i,t_i$ per $i\in F$, and
+require in the circuit that
+\[
+                     t_i=1+k_i+h_i\quad\text{in }\F_2.
+\]
+Write $\widehat m$ for the enlarged input count, $w=(h,k,t)$
+for an accepting word and $E'$ for $E$ together with all
+$t_i$ positions. The target $z'$ on $E'$ extends $z$ by zeros.
+Write $\ell$ for the minimum in \eqref{priceidentity}. Then
+\[
+   d_H(z',w_{E'})+\sum_{i\in J} k_i\ \ge\ \ell,
+\]
+with the sum taken in the integers. Indeed $t_i+k_i\ge 1-h_i$.
+For every minimizing $h$ equality holds by setting $k_i=0$ on
+$J$ and $k_i=1+h_i$ elsewhere. This is the unique equality
+choice over $h$ with $k_i=0$ on $J$.
+
+\smallskip
+\noindent\emph{Finding an accepting copy.}
+Use $\widehat m+1$ independent copies of the private rectangular
+construction of Section~\ref{loc:orders16-16} for the augmented circuit. Write the
+enlarged array as
+$M=\left(\begin{smallmatrix} I_d&L\\R&0\end{smallmatrix}\right)$.
+The old coordinates, lower rows and right columns are local to
+each copy. Add pivot coordinates $W_{cj},Z_{cj}$ for each copy
+$c$ and input $j$, and one shared pivot coordinate $P_j$ per
+input. Entries not specified are zero.
+
+Put a one at $W_{cj}$ in copy $c$'s second old lower row.
+Adjoin a row $r_{cj}$ to $R$, a local column $L_{cj}$ and a
+shared column $D_j$ to $L$ as follows. All $a_{cj},q_{cj},b_j$
+are separate holes. Coordinate names denote unit vectors.
+\[
+\begin{aligned}
+ r_{cj}^{\top}&=W_{cj}+a_{cj}Z_{cj}+P_j,&
+ L_{cj}&=q_{cj}W_{cj}+Y_{cj}+Z_{cj},\\
+ D_j&=\sum_c Z_{cj}+b_jP_j.&&
+\end{aligned}
+\]
+The local columns of $RL$ form disjoint blocks. A zero block
+gives an accepting word $w$ with $q_{cj}=w_j$ by the second
+old row and $a_{cj}=q_{cj}$ by $r_{cj}$. On the shared columns
+the new rows of that copy read $\diag(w+b)$.
+
+Write $p_i=P_{k_i}$ for the shared pivot of input $k_i$.
+For a completion define
+\[
+     \rho(M)=\rk\begin{pmatrix}RL\\ (p_i^\top L)_{i\in J}\end{pmatrix}.
+\]
+The extra row for $i$ has just the entry $b_{k_i}$ in
+column $D_{k_i}$. If $\rho(M)\le\widehat m$, some local block
+vanishes. Its discrepancy rows together with the extra rows
+show that
+\[
+   \rho(M)\ge d_H(z',w_{E'})+\sum_{i\in J}k_i\ge\ell
+          \qquad\text{when } b_{E'}=z'.
+\]
+Indeed if $k_i=1$, either $k_i+b_{k_i}$ or $b_{k_i}$ is one.
+The indicated coordinates are all distinct.
+
+\smallskip
+\noindent\emph{Making a triple a move.}
+For $s_c$ the old coordinate $s$ of copy $c$, put
+\[
+ g_i=p_i+\sum_c(W_{c,k_i}+s_c),\qquad
+ D=\sum_{i\in F}g_i g_i^\top,\qquad
+ C_J=\sum_{i\in J}p_i p_i^\top.
+\]
+The crucial identities are $Rg_i=0$ for \emph{every} filling
+and $g_i^\top p_j=\mathbf1_{\{i=j\}}$. In the first, the
+$W$ terms cancel the shared pivot on all new rows and the
+$s$ terms cancel the $W$ terms on the old rows.
+
+Triple both sides of $M$ to form the symmetric array $H$ of
+Section~\ref{loc:orders16-16}, allowing nine independent entries over each hole.
+At each $(P_j,D_j)$ for $j\in E'$ prescribe the entry using
+both first copies to be $z'_j$. Within the left side prescribe
+the repeated matrix $D$ on the pivots, extended by zeros,
+and within the right side do the same with $C_J$. All
+diagonals remain free. The change from $J=\varnothing$ is
+precisely inversion of the three right copies of $p_i$ for
+each $i\in J$.
+
+Use first copies for a forward rectangle $M_1$ and second
+copies for a reverse rectangle $M_2^\top$. The combined
+submatrix avoids free diagonals and has the form
+\[
+ \begin{pmatrix}
+ I&L_1&D&0\\
+ R_1&0&0&0\\
+ C_J&0&I&R_2^\top\\
+ 0&0&L_2^\top&0
+ \end{pmatrix}.
+\]
+Its rank is exactly
+\begin{equation}\label{tworectangles}
+                 2d-|J|+\rho(M_1)+\rho(M_2).
+\end{equation}
+Indeed eliminating the first identity leaves
+\[
+ \begin{pmatrix}
+ R_1L_1&0&0\\
+ C_JL_1&A&R_2^\top\\
+ 0&L_2^\top&0
+ \end{pmatrix},
+ \qquad A=I+C_JD=I+\sum_{i\in J}p_i g_i^\top.
+\]
+The map $A$ is projection along the span of the selected $p_i$
+onto the common kernel of their $g_i^\top$. Thus $C_JL_1$
+takes values in its kernel and $R_2^\top$ in its image.
+Eliminate the identity on the image, paying $d-|J|$.
+The remaining middle rows, obtained by applying $g_i^\top$,
+give $p_i^\top L_1$. The remaining middle columns, indexed
+by $p_i$, give $L_2^\top p_i$. The bottom right block becomes
+$L_2^\top R_2^\top$. This proves \eqref{tworectangles}.
+
+The first rectangle therefore gives a lower bound
+$2d-|J|+\ell$. Conversely choose the augmented word above
+for a minimizing $h$. Repeat its accepting completion in all
+copies with $b=w$. Before imposing the distinguished entries,
+the repeated matrix has rank $2d-|J|$ by \eqref{tworectangles},
+since $RL=0$ and the selected $k_i$ vanish. For each of the
+$\ell$ disagreements at a distinguished edge $uv$ add
+$(e_u+e_v)(e_u+e_v)^\top$. This changes only that edge and
+two free diagonal entries at cost at most one.
+
+\smallskip
+\noindent\emph{Passing to the tournament.}
+For every free cross edge $uv$ take a column $e_u+e_v$ of $U$,
+numbering the columns $1,\ldots,a$. Use \eqref{schur} with
+$V=U$, the free edges zero in $K_0$ and its diagonal unrestricted.
+Triplicate only the middle indices of $N$, copying rows and
+columns. Use the off-diagonal entries as the graph $G$ in $T(G)$.
+The switches in $E$ and the triples in $F$ are vertex-disjoint
+in the last block. Selecting different middle copies for rows
+and columns while retaining both other blocks avoids all free
+middle diagonals. Conversely the smaller array lifts by
+repetition at unchanged rank. Schur elimination costs $2a$
+and leaves exactly $H$, since its diagonal is free.
+
+Thus $B=2a+2d$ works by Theorem~\ref{spacers}. The old output
+hole $x_o=1$ supplies an untouched nonzero first-block diagonal.
+The Gram construction in Section~\ref{loc:orders16-22} gives an optimal list.
+Conversely from any optimal list obtain its order and Gram
+matrix. Apply the constructive pairings of
+Lemma~\ref{gaplemma} and subtract the resulting $P$ as in
+Theorem~\ref{spacers}. The resulting graph completion has
+minimum rank. Eliminate the pivots and take the two rectangles.
+Every lower bound is tight, so $\rho(M_1)=\ell\le\widehat m$
+and a zero local block gives a minimizing $h$. All operations
+take polynomial time.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{pricecube}]
+Let $K$ bound the values of $f_n$. Use a circuit accepting $y$,
+a unary word $1^t0^{K-t}$ and a certificate for $f_n(y)\le t$.
+Such circuits are uniform by unrolling the polynomial-time
+verifier. Allow an unused private bit if necessary.
+Select the $y$ and unary positions as $E$, and use
+$F=\varnothing$. Leave all unary switches at zero.
+The excess at $z$ is
+\[
+           \min_y\bigl(d_H(z,y)+f_n(y)\bigr)=f_n(z).
+\]
+This is the elementary Lipschitz envelope
+\cite{geolip}. Every term is at least $f_n(z)$ and $y=z$
+attains it. The shift and tournament size are polynomially
+bounded.
+\end{proof}
+
+The same proof realizes every nonnegative polynomially bounded
+integer table with $\NP$ sublevel tests that is $1$-Lipschitz
+in $z$ and changes by zero or $-1$ on adjoining one element to $J$.
+Accept $(y,K)$ with a unary price at least $f(y,K)+|K|$ and
+a verifying certificate for that upper bound. Measure the unary
+bits against zero. By \eqref{priceidentity} the excess over $B$
+is
+\[
+ \min_{y,K}\{d_H(z,y)+f(y,K)+|K\setminus J|\}=f(z,J).
+\]
+For the lower bound remove $K\setminus J$ then add $J\setminus K$.
+Equality comes from $(y,K)=(z,J)$.
+
+\subsection{Multiplicity of optimal inversions}
+
+In the reference order of the original vertices, put the two
+endpoints $x_i,y_i$ of every distinguished entry consecutively.
+Thus in the tournament they occur as $x_i,s_i',y_i$ with one
+spacer between them. This choice costs nothing in the construction.
+
+\begin{corollary}\label{allprices}\label{pricecount}
+Let $\ell$ be the minimum in \eqref{priceidentity}, $r=B-|J|+\ell$
+and $a_*$ the number of minimizing inputs. In the reference order
+there is one minimum diagonal per minimizing input. Over all
+orders there are $3^\ell a_*$ optimal pairs of order and diagonal
+and
+\[
+                 3^\ell a_*\, |O_r(\F_2)|
+\]
+shortest ordered lists. The optimal order is unique exactly when
+$\ell=0$.
+\end{corollary}
+\begin{proof}
+Call the indices in $E'$ prescribed. In a minimum $H$ take any
+forward representatives using the prescribed first copies,
+and disjoint reverse representatives. By \eqref{tworectangles}
+we have $\rho(M_1)=\ell$ and $\rho(M_2)=0$. In particular
+every reverse choice avoiding prescribed first copies gives
+a repeated accepting word with the selected $k_i$ zero.
+All such choices read the same word $w$. Each is disjoint
+from some allowed forward choice. Changing one representative
+changes only one row or column. Distinct accepting words
+differ on at least two old rows and two old columns by
+Section~\ref{loc:orders16-16}.
+
+The old private wire representatives in any forward choice can
+also be used in a reverse choice. Thus its zero local block
+reads $w$, so $h$ is minimizing and $w$ is the unique extension
+specified at the start of the proof. Its $\ell$ discrepancy
+rows are independent on shared columns. Any nonzero local
+block would add another independent row, as would any discrepancy
+outside the prescribed positions. Therefore every local block
+vanishes and $b=w$ outside $E'$.
+
+Together the two choices determine every cross entry except
+possibly the nine positions over each prescribed hole.
+Every diagonal outside the corresponding triples is forced
+by the corner argument of Section~\ref{loc:orders16-16}, using the other two
+copies there and comparing with the exhibited solution.
+
+Write $H_h$ for the repeated accepting completion including
+$D$ and $C_J$, before adding the disagreement squares. The
+difference $H-H_h$ is a direct sum of blocks on the six
+coordinates of each prescribed hole. The image of $H_h$ meets
+the subspace on these coordinates only in zero. Indeed before
+repetition its left and right projections have the forms $(u,Ru)$
+and $(v,L^\top v)$, since $RL=0$, $RD=0$ and $C_J L=0$.
+The former supported only on the $P_j$ vanishes by the rows
+$r_{cj}$, and the latter supported only on the $D_j$ vanishes
+by the pivot coordinates. Thus the ranks of $H_h$
+and $H-H_h$ add, by symmetry. Each disagreement requires
+at least rank one, so its block has rank one and the other
+blocks vanish. The only such rank-one block is the indicated
+edge square, since its within-side off-diagonal entries vanish.
+
+In the lifted matrix the edge coefficients and the last
+diagonal are determined by $H$.
+Middle diagonals are forced by the other two copies.
+This proves the reference-order assertion. Distinct minimum
+diagonals differ at least nine times by the old wire holes.
+
+For a reference-order optimum $Q$ on the graph, its only
+nonzero image vectors of weight at most two are
+$w_i=e_{x_i}+e_{y_i}$ at disagreements. Indeed such a
+vector has zero middle part by triplication. For first and
+last parts $p,q$, the block equations give
+\[
+             q+Up\in\operatorname{im} H
+         =\operatorname{im} H_h+\langle w_i:i\text{ a disagreement}\rangle .
+\]
+Each side of
+$q+Up$ has weight at most two. The repeated part on the right
+must therefore be supported on prescribed triples, hence is
+zero. If $p$ has weight one, adding a unit to one edge
+gives odd weight, and the edge alone cannot be a disagreement
+edge. If $p$ has weight two, two distinct edges sharing a
+vertex leave two vertices on the same side. Disjoint edges
+would have to cross between two distinct prescribed pairs,
+where entries are fixed zero. This leaves only $p=0$, as claimed.
+Conversely each $w_i$ belongs to the image since its square
+is a rank-one summand with additive rank.
+
+Now apply the proof of Proposition~\ref{uniqueorder} to any
+optimum in a second order. With $Q$ obtained by subtracting
+the resulting $P$, separation forces every component to be
+a singleton or a pair. Each pair gives a weight-two vector
+in the image of $Q$ on its two vertices. Thus each pair is a
+disagreement, consecutive among the original vertices.
+
+Cut the reference order into blocks, each containing one such
+component and any internal spacer. In a singleton, the two $A$
+gaps equal the two $B$ gaps as a set. Thus the vertex connects
+the same two neighbouring spacer ends or outside boundaries.
+For a pair write the block $x,s,y$, with external ends $L,R$.
+The two $B$ pairs overlap in one gap, so $x,y$ are adjacent in
+the second order. The two $A$ pairs also share one gap, on
+neither $B$ pair. It joins one of $L,s_{\rm left}$ to one of
+$s_{\rm right},R$, naming spacer sides in the reference order
+before matching. It cannot join the two sides of $s$. Joining
+$L$ to $R$ would close a cycle on $x,y,s$ in a linear order.
+Thus it joins $L$ to $s_{\rm right}$ or $s_{\rm left}$ to $R$.
+Each remaining $A$ end abuts the other vertex, since all four
+gap edges of the component join distinct vertices.
+Consequently each block still connects $L$ to $R$. Tracing
+from the first outside boundary preserves block order, with
+the two possibilities $s,y,x$ and $y,x,s$ for a paired block.
+This also fixes all spacer bits, crossing precisely the
+internal spacers of pairs. The two-circuit pairing is unique
+on each component, so $P$ is determined.
+
+Conversely each such change replaces $w_iw_i^\top$ in the
+exhibited lift by the square of the pair $x,s$ or $s,y$,
+respectively, extending to the spacers by zeros first.
+The off-diagonal entries give exactly the new backward edges.
+Rank is still at most $r$, hence exactly $r$, and the output
+unit remains. Subtracting $P$ recovers the original diagonal.
+Thus each disagreement gives three independent choices and
+all resulting matrices admit an ordinary Gram representation.
+The orthogonal-group count of Section~\ref{loc:orders16-22} proves the formula.
+\end{proof}
+
+\subsection{Optimization with a supplied shortest list}
+Take $E=\varnothing$ and abbreviate $T_{z,J}$ to $T_J$.
+A given ordering of $J$ starts a shortest
+list for $T_\varnothing$ exactly when some accepting input
+is one throughout $J$. In that case the remainder is any
+shortest list for $T_J$, where $\ell=0$. Apply Corollary~\ref{allprices} to the suffix.
+Hence the count is
+\[
+ |O_{B-|J|}(\F_2)|\cdot
+                 |\{h\in S:h_i=1\text{ for all }i\in J\}|.
+\]
+
+More generally take any nonempty family $\Delta$ of subsets of
+$F$ closed under inclusion. Use a circuit accepting the words
+of $\Delta$, allowing additional private certificates. Then
+\begin{equation}\label{prefixrank}
+ \inv(T_J)=B-r_\Delta(J),\qquad
+ r_\Delta(J)=\max\{|A|:A\subseteq J,\ A\in\Delta\}.
+\end{equation}
+Indeed $\min_{h\in S}|J\setminus h|=|J|-r_\Delta(J)$.
+The feasible prefixes of designated inversions are exactly
+the faces of $\Delta$, in every order. The starting tournament
+has a unique optimal order. One may supply a shortest list
+by admitting a fixed certificate for the empty face.
+Conversely these prefixes always form a family closed under
+inclusion, since inversions commute. With the optimum supplied,
+completion is an $\NP$ test. Thus even these restrictions
+give exactly all such families in $\NP$, for uniform constructions.
+
+Here are three consequences for polynomial-time search. Each
+hardness assertion is by reduction from circuit satisfiability.
+Whenever the optimum is promised, the positive answer has a
+certificate of that length. We do not need to recognize the promise.
+
+\begin{enumerate}
+\item Accept mode zero with just a dummy input, and mode one
+with a satisfying assignment. Put only the mode in $E$.
+For $T_0$ the dummy input supplies a shortest list of length
+$B$. Prepend the switched arc to get an explicit list of length
+$B+1$ for $T_1$. Saving that one move is possible exactly in
+the satisfiable case. \emph{Every} shorter list recovers a
+satisfying assignment.
+\item Instead use the two modes $10,01$ in $E$, the former
+for the dummy. At $00$ an optimal list of length $B+1$ is
+known. Reversing the second arc takes the price to $B$ or
+$B+2$ according as the circuit is satisfiable or unsatisfiable.
+Thus even the sign of one change can be hard.
+\item Take $t\ge1$ selector bits as $F$ and $E=\varnothing$.
+Accept any selector word with exactly one zero with the dummy
+input, and the all-ones word with a satisfying assignment.
+Supply $t$ optimal lists of length $B$, the $i$th starting with every
+designated move except $i$, by the constructive proof above.
+Commutativity supplies optimal continuations for every proper
+subset in any order. Testing the last extension still decides
+satisfiability. For $t=1$ this asks about one three-vertex move,
+even given an optimum and the unique final order.
+\end{enumerate}
+
+The last uniqueness clause could not hold with a single arc
+as an allowed first move. If that arc has endpoints $a<b$ in
+the resulting order, it cannot be consecutive there, by
+minimality. Replace its inversion by inversion of $a$ together
+with the open interval $(a,b)$. The interval now appears in
+reverse order followed by $b,a$, giving a different final order.
+
+\subsection{Rank-one moves with prescribed diagonal entries}\label{twosteps}
+
+Fix a symmetric binary matrix $Q$. A move adds $uu^\top$,
+$u\ne0$. Write $D(Q)$ for the distance to zero. Section~\ref{loc:orders16-22} gives
+$D(Q)=\rk Q$ with one added exactly when $Q$ is nonzero
+alternating. See also Orel and Vi\v{s}nji\'c \cite[Introduction]{orel}
+for this standard distance and the distinction when intermediate
+matrices must be invertible. A proposed prefix $u_1,\ldots,u_t$
+can now be tested by elimination alone. It works just when
+\[
+             D\Bigl(Q+\sum_i u_i u_i^\top\Bigr)=D(Q)-t .
+\]
+In the positive case the factorization in Section~\ref{loc:orders16-22} supplies
+a shortest continuation. One can also run this observation
+in reverse.
+
+\begin{proposition}\label{O:recover}
+Knowing which lists of lengths one and two start a shortest
+path determines $Q$. Length one alone need not suffice.
+For $Q$ of order $n\ge2$ and known rank $r\ge1$, the optimal
+worst-case number of such binary queries at success probability
+$2/3$ on each input is $\Theta(r2^{n-r}+r^2)$. Two rounds
+suffice, with polynomial work per query.
+\end{proposition}
+\begin{proof}
+Put $W=\operatorname{im}Q$, $r=\dim W$ and equip $W$ with
+the nonsingular form $\beta(Qx,Qy)=x^\top Qy$. Its recovery
+determines $Q$, since $\beta(Qx,w)=x^\top w$. All first moves
+lie in $W$. Indeed adding $uu^\top$ outside $W$ raises the
+rank by one, as can be seen in a basis extending a basis of
+$W$ by $u$ under congruence. Write $A$ for the set of first
+moves.
+
+For nonzero alternating $Q$, all nonzero vectors of $W$ are in
+$A$. In fact a rank-one change inside $W$ preserves rank and
+leaves a nonalternating matrix. On $W$ its inverse form becomes
+\[
+           \beta'(x,y)=\beta(x,y)+\beta(x,u)\beta(u,y),
+\]
+by multiplication. Its characteristic vector, defined by
+$\beta'(c,v)=\beta'(v,v)$, is $u$. Thus a second move $v$ works
+exactly when $\beta(u,v)=1$, by the unit-vector rule below.
+
+For nonalternating $Q$, shortest lists are precisely orthonormal
+bases of $(W,\beta)$, by the rank factorization. Hence $A$ consists
+of the vectors of square one except that a vector leaving a
+nonzero alternating complement is excluded. Such an exclusion
+occurs just for the characteristic vector $c$ when $r$ is odd
+and $r>1$. Indeed $c$ is the sum of any orthonormal basis, and
+the complement is alternating just when the removed span
+contains $c$. It follows also that two members of $A$ can
+start together just when they are orthogonal, with one exception.
+For even $r\ge4$ the pair $u,v=u+c$ is excluded.
+
+In either case $A$ spans $W$. This gives $r$ and, for $r\ge2$,
+the size $2^r-1$ distinguishes the alternating case. The cases
+$r=0,1$ are immediate. In the nonalternating case we have read
+off $\beta$ on a spanning set except for the possible missing
+partner $u+c$. For even $r\ge4$, all unit vectors orthogonal to
+$u$ form an affine space of dimension $r-2$, so their sum is
+zero. Summing the reported partners recovers the omitted one.
+Finally, every nonsingular alternating matrix of order four
+has the same first moves, although there are several such
+matrices.
+
+\smallskip
+\noindent\emph{Two rounds.} Sample $Cr2^{n-r}$ independent uniform vectors in $\F_2^n$ for a
+large constant $C$. Query each nonzero sample as a first move. Outside each hyperplane of $W$
+there are at least $2^{r-3}$ first moves, by the description of
+$A$ above. A union bound over fewer than $2^r$ hyperplanes gives
+a basis of first moves with the required probability.
+
+If $r\ge2$, the sum of two distinct basis members is a first
+move exactly in the alternating case. Ask this and all ordered
+basis pairs in round two. They give $\beta$ except for the
+missing partner in even nonalternating rank $r\ge4$.
+For every even $r\ge4$, before receiving the type answer,
+ask also for each basis pair $u,v$
+the second-move questions starting with $u$ and ending anywhere
+in $v+L$, where $L$ is spanned by the sums of the first basis
+vector with the next three. In the nonalternating case every point in this
+affine three-space has square one. The replies agree with the
+affine function $1+\beta(u,\cdot)$ except possibly at $u+c$.
+Distinct affine functions differ at four or more points, so one
+error is correctable.
+
+For a lower bound, varying a symmetric block $A$ of order
+$\lfloor r/2\rfloor$ in
+$\left(\begin{smallmatrix} A&I\\I&0\end{smallmatrix}\right)$,
+padding by a unit if $r$ is odd and then by zeros, gives the
+$r^2$ bound by counting transcripts for $r\ge2$.
+For $k=n-r>0$, take $W$ to be the graph of an arbitrary
+$k$ by $r$ binary matrix $X$, with ordinary dot product in
+the source coordinates. These data define distinct $Q$ by
+$Q=\binom{I}{X}(I\ X^\top)$. Two membership tests for $W$
+simulate a query, since the form in those coordinates is known.
+For a deterministic procedure making $p$ membership tests,
+record just the positions of the first linearly independent
+positive answers, at most $r$ positions. A test in their running
+span is positive, and outside it only recorded positions are
+positive. Thus there are at most $\sum_{j=0}^r\binom pj$
+transcripts. Fixing the coins for average success on uniform
+$X$ requires at least $2^{kr}(2/3)$ transcripts. Hence $p\ge r$
+and $(ep/r)^r\ge 2^{kr}(2/3)$, as required.
+\end{proof}
+
+Recovering the endpoint and testing inclusion of lists give
+different answers. Put $M=I_r\oplus 0_2$ and
+$N=I_r\oplus\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+In paths from zero, every proper shortest prefix for $M$ also
+starts a shortest path to $N$. The residual ordinary complement
+has positive dimension, so adjoining the alternating plane still
+gives a nonalternating form. Yet no shortest path to $N$ passes
+through $M$, since $D(M)+D(N-M)=r+3>r+2=D(N)$ for $r\ge1$.

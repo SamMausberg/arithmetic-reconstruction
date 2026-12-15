@@ -1,0 +1,12 @@
+Z/2: orbits before and after erasing the test: 0 2
+Z/3: orbits before and after erasing the test: 0 3
+Z/4: orbits before and after erasing the test: 0 4
+Z/5: orbits before and after erasing the test: 1 5
+Z/6: orbits before and after erasing the test: 0 6
+Z/7: orbits before and after erasing the test: 0 7
+Z/8: orbits before and after erasing the test: 0 8
+Z/9: orbits before and after erasing the test: 0 9
+Z/10: orbits before and after erasing the test: 0 10
+Z/12: orbits before and after erasing the test: 0 12
+Triangular tests: 20514
+Paired construction order, inverse pairs checked: 35 132

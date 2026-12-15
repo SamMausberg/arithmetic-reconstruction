@@ -1,0 +1,7 @@
+Two weights, pairs of matrices: 2457
+Threshold lists: 137 assignments: 11496
+Fourier entries compared with product valuations: 201092
+Four-variable ideal, prime 2 depths 9
+Four-variable ideal, prime 3 depths 12
+Four-variable ideal, prime 5 depths 18
+First composite weight, sharp endpoints and intermediate cases: 3261

@@ -1,0 +1,269 @@
+\newcommand{\MC}{\operatorname{MC}}
+
+\noindent
+A relation among vectors can certify that a proposed representation
+fails. We consider two ways in which the choice of relation matters.
+For subspaces we can lift the relations on any one set of labels.
+The difficulty is to make the lifts agree on overlaps. For circuits
+we can separate an output from any one space of intermediate signals
+by a single parity. We ask how many parities suffice when the list
+must be fixed before the circuit is given.
+
+\section{From graph colouring to a common basis}
+Take $L_i\subseteq U_i\subseteq V$ with $N=\dim V$. By
+\eqref{CF:blocks}, $c=N$ asks for a common basis and $c<\infty$
+asks only that the allowed rank-one maps span the identity.
+For the first task we must choose a basis $\mathcal B$ of $V$ so
+that $L_i\subseteq\langle\mathcal B\cap U_i\rangle$ for every $i$.
+
+For $X=L,U$, use $X_T=\bigcap_{t\in T}X_t$, $X_\varnothing=V$. The separate tests in \cite[pp.~2--3]{note} are the maps induced by inclusion on
+\[
+ D_{i,T,J}(X)=
+ \frac{X_i\cap X_T\cap\sum_{j\in J}(X_j\cap X_T)}
+ {\sum_{j\in J}(X_i\cap X_j\cap X_T)}
+ \qquad (i\notin T\cup J,\ T\cap J=\varnothing).
+\]
+They vanish whenever $c$ is finite, since they factor through the corresponding quotients of a coordinate family.
+
+Use the augmented intersection complex of \S\ref{cf:higher}
+on the spaces $X_{T\cup\{j\}}$ inside $X_T$. Theorem~\ref{liftrelations}
+asks for compatible liftings, a stronger condition than vanishing
+of the induced maps in homology.
+
+\begin{theorem}\label{np}
+Over any fixed finite field both $c=N$ and $c<\infty$ are NP-complete decision problems for explicit subspaces. A reduction from three-colourability produces lines and hyperplanes, allowing repetitions, with the following properties.
+\begin{enumerate}
+\item Every separate test is zero. All induced maps on positive homology of intersection complexes also vanish, including after restriction inside any intersection.
+\item A three-colourable graph gives $c=N$. Any basis witnessing this yields a colouring in polynomial time.
+\item A graph requiring at least four colours gives $c=\infty$ and a rank-one map of trace one separating the identity from every allowed term.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Membership follows from Gaussian elimination. A shortest finite sum has linearly independent terms, so at most $N^2$ suffice. We reduce from three-colourability \cite[Theorem 2.1]{garey1976}.
+
+Use $q=4$ colours, or $q=5$ in characteristic two. Adjoin
+$q-3$ mutually adjacent vertices joined to all old vertices.
+On the enlarged graph with $v$ vertices work over the given
+field $k$. Let $D$ consist of arrays $x=(x_0,(x_{ia}))$ with
+\[
+ \sum_{a=1}^q x_{ia}=x_0\qquad(1\le i\le v).
+\]
+Its dimension is $d=1+(q-1)v$. On products $x\otimes y$ impose
+\begin{equation}\label{BC:products}
+ x_{ia}y_{ib}=0\quad(a\ne b),\qquad
+ x_{ia}y_{ja}=0\quad(ij\text{ an edge, both orders}).
+\end{equation}
+If $x_0y_0\ne0$ normalize both to one. At each vertex the two
+nonempty supports must be the same singleton, giving a proper
+colouring.
+
+We need a tensor $M\in D\otimes D$ known before any colouring.
+Set $M_{00}=1$, take the rest of row and column zero equal to
+$1/q$ and put $M_{ii}=I/q$ on diagonal blocks. For each ordered
+pair of distinct vertices take $M_{ij}=P/q$ for the cyclic shift
+$P$ by one colour. The block sums give the required marginals
+and all forbidden entries are zero.
+
+Given a colouring, average its indicator tensor square over the
+$q$ cyclic shifts. It agrees with $M$ except on off-diagonal
+blocks, where the differences have zero row and column sums.
+Off the edges these are sums of products
+$(e_a-e_b)\otimes(e_c-e_d)$ by elimination. On an edge the
+diagonal is also zero and we can insist on $\{a,b\}\cap\{c,d\}=\varnothing$.
+Indeed view the entries as a circulation on the bipartite graph
+of allowed positions. Fundamental cycles of a spanning tree
+span by eliminating nontree entries. Split cycles at chords.
+A chordless cycle has length four or six, since each row forbids
+just one column. In a hexagon the three rows and three columns
+use the same colours. A fourth row joins all three columns, so
+the hexagon is a sum of three rectangles. Each rectangle gives
+exactly a product of the required form. Extended by zero these
+products satisfy \eqref{BC:products}.
+
+Thus $M$ is a sum of allowed products exactly on colourable
+graphs. At most $d^2$ products suffice by taking a basis of
+their span. Over $\F_5$ one can keep the original graph and
+$q=3$ by averaging over all six permutations. On edges take
+$(\mathbf1\mathbf1^\top-I)/6$, on nonedges
+$\mathbf1\mathbf1^\top/9$. Then no edge needs correction.
+
+To pass from this tensor to an interval, take $V=D^*\oplus D\oplus k^{d^2}$ with $N=2d+d^2$. Regard $M$ as a map $D^*\to D$ and put
+\[
+ j(u)=(u,0,0),\qquad \pi(u,z,w)=Mu+z .
+\]
+Thus $\pi j=M$. Let $\delta_{ia}\in D^*$ evaluate coordinate $ia$. For each forbidden product $x_{ia}y_{jb}$ use
+\[
+ L=k j(\delta_{ia}),\qquad U=\ker(\delta_{jb}\pi).
+\]
+That entry of $M$ is zero, so $L\subseteq U$. Each allowed term $b a$ for the interval compresses to $(aj)\otimes(\pi b)$ satisfying \eqref{BC:products}. Any decomposition of the identity therefore gives a colouring by inspecting its $00$ entry.
+
+Conversely, write $M=QP$ through $k^{d^2}$ using an allowed decomposition, padding by zero terms. The change of coordinates and its inverse are
+\[
+ (u,z,w)\longmapsto (u,z-Qw,Pu+w),\qquad
+ (r,s,t)\longmapsto (r,s+Qt-Mr,t-Pr).
+\]
+The image of $j(u)$ in these coordinates is $(u,0,Pu)$, and $\pi$ applied to the inverse gives $s+Qt$. Thus the first $d$ coordinates have zero compressed decoding vector and the next $d$ have zero compressed encoding form. The remaining coordinates give exactly the allowed terms of $QP$. This proves $c=N$.
+
+If the graph has no three-colouring, the map $j(\delta_0)(\delta_0\pi)$ has trace $M_{00}=1$. Its trace pairing with $b a$ equals $(aj)_0(\pi b)_0=0$ for every allowed term.
+
+Finally, when $T\ne\varnothing$ the lower spaces restricted to $L_T$ are coordinate, since $\dim L_T\le1$. When $T=\varnothing$ the target quotient vanishes. Any three distinct forms $\delta_{ia}$ are independent on $D$. A relation must have equal coefficients on all colours at each vertex, with the coefficients of the vertex sums adding to zero. A nonzero one needs at least six entries. Surjectivity of $\pi$ preserves independence. Thus two distinct other hyperplanes cut distinct hyperplanes on $U_i$ and these span $U_i$. With only one distinct other hyperplane, or with $U_i$ repeated in the sum, the identity is immediate.
+
+For homology, a nonempty $T$ makes the source coordinate, so its positive homology vanishes. For $T=\varnothing$ the source above degree one splits by distinct lower lines, each with its simplex of repetitions. Hence higher homology is zero there. In degree one the target has only pairwise relations up to sums. Indeed, eliminate one component of a relation using its intersections with the others by the identity just proved, and continue by induction.
+\end{proof}
+
+Consequently every subfamily in this reduction admits a linear lifting of all its relations, and deciding whether the liftings can agree is NP-complete. For a supplied rank-one map of trace one, deciding that it annihilates every allowed term under the trace pairing is coNP-complete. One term witnesses failure, and the displayed separator works precisely on graphs requiring at least four colours. Polynomial-size certificates of this separating property verifiable in polynomial time would imply $\mathrm{NP}=\mathrm{coNP}$.
+
+\section{The dimension of a Boolean computation}\label{boolean}
+Consider a function on $X=\F_2^n$. Its truth table is a vector in $\F_2^X$. For a set $F$ of outputs write $\MC(F)$ for the fewest AND gates in a circuit over XOR, binary AND and the constant one. We allow arbitrary reuse. This is ordinary multiplicative complexity for one output \cite[\S2.1]{boyar2016} or several \cite[\S1]{vector}. Put $A=\langle 1,x_1,\ldots,x_n\rangle$.
+
+A subspace $W\supseteq A$ is obtainable by such a computation exactly when
+\begin{equation}\label{growth}
+ \text{for every } A\subseteq U\subsetneq W
+ \text{ there exist } u,v\in U \text{ with }uv\in W\setminus U .
+\end{equation}
+Multiplication is pointwise. Indeed, take the first gate leaving $U$ in a computation whose signals span $W$. In the reverse direction start with $U=A$ and apply \eqref{growth} until the span is $W$. Hence
+\begin{equation}\label{intrinsic}
+ \MC(F)=\min_{W\supseteq A+ \langle F\rangle,\ \eqref{growth}}
+              \big(\dim W-\dim A\big).
+\end{equation}
+All XOR combinations are available inside the current space. Each new dimension in a shortest construction is the value of one AND gate. Condition \eqref{growth} removes the ordering and the choice of gates from the definition. It retains the multiplication law on the observations.
+
+This identity applies to general circuits. A circuit with $s$ binary Boolean gates converts with at most $s$ AND gates, by the multilinear formula for a function of two bits. Conversely $k$ AND gates for one output give a circuit of size $O((k+1)(n+k))$ by forming each required linear combination anew. For one output, or polynomially many outputs, polynomial dimension in \eqref{intrinsic} characterizes polynomial-size Boolean circuits. For polynomial time one needs uniform constructions. A polynomial-time procedure producing the successive coefficient lists and the output coefficients suffices. Conversely an ordinary polynomial-time computation gives these lists by unrolling its time steps, using a polynomial array of tape cells with a constant-size local transition circuit at each cell and step.
+
+\subsection{One AND gate on a partial truth table}
+Restrict to the samples $0,e_i,e_i+e_j$ for the edges $ij$ of a graph, including all the singletons. Prescribe zero at the origin and the singletons, and one on the edges. Deciding if the prescription is achievable with at most one AND gate is NP-complete.
+
+Indeed such a table has the form $h+\ell m$ for affine functions $h,\ell,m$. The sum of its values around the square $0,e_i,e_j,e_i+e_j$ is
+\[
+ \ell_i m_j+\ell_j m_i ,
+\]
+where $\ell_i,m_i$ are linear coefficients. This must be one, so the pairs $(\ell_i,m_i)$ at adjacent vertices are distinct nonzero vectors in $\F_2^2$. They give three colours, with isolated vertices arbitrary. Conversely any such colouring gives the coefficients. Choose $h$ to correct the values at zero and the singletons. This proves the assertion by the same graph reduction. For a full truth table of length $N=2^n$, enumeration of the $8N^3$ affine triples gives a polynomial-time test.
+
+\section{Linear tests for computations with bounded multiplicative complexity}
+For $\lambda\in\F_2^X$ let $\lambda(g)=\sum_x\lambda_x g(x)$. A linear test rules out a candidate space $W$ for an output $f$ if $\lambda(W)=0$ and $\lambda(f)=1$. Such a test always exists when $f\notin W$. The choice of the test may depend on every intermediate gate.
+
+For an integer $k\ge0$, let $T_k(f)$ be the least size of a list of tests such that every space obtainable with at most $k$ AND gates is ruled out by a member of the list. Put $T_k(f)=\infty$ if no list works. By linear separation, $T_k(f)$ is finite exactly when $\MC(f)>k$.
+
+\begin{theorem}\label{lists}
+For $n\ge2$ and $0\le k<\MC(f)$,
+\[
+ \frac{(8/5)^{k-n+2}}{2(1-2^{1-n})}
+ \ \le\ T_k(f)\ \le\
+ \left\lceil 2^k\big(1+2k(n+k+1)\ln2\big)\right\rceil .
+\]
+In particular $T_k(f)=2^{\Theta(k)}$ whenever $(1+\epsilon)n\le k<\MC(f)$ for fixed $\epsilon>0$.
+\end{theorem}
+
+\begin{proof}
+Start with $W=A$. At each step choose $u,v$ independently and uniformly in the current $W$ and adjoin $uv$ to the span. A dependent product is allowed and uses up a step. Fix a nonzero test $\lambda$ annihilating $A$. Let $d$ be the least positive number of factors from $W$ in a product detected by $\lambda$. Initially $d\le n$, since the squarefree monomials span the truth tables. This number never increases. Once $d=1$ the test cannot rule out the resulting space.
+
+For $d\ge2$ the $d$-linear form
+\[
+ (w_1,\ldots,w_d)\longmapsto \lambda(w_1\cdots w_d)
+\]
+is nonzero and alternating. Repeated factors can be removed since $w^2=w$. A nonzero alternating $d$-form has radical of codimension at least $d$, since a tuple with nonzero evaluation stays independent modulo the radical. Thus contraction by $u$ gives a nonzero form with probability at least $1-2^{-d}$. Conditional on this event, contraction by $v$ succeeds with probability at least $1-2^{1-d}$. When both succeed, the new factor $uv$ shortens a detected product. The conditional probability of decreasing $d$ is therefore at least
+$p_d=(1-2^{-d})(1-2^{1-d})$.
+
+The slowest step is the last, where $p_2=3/8$. To account for the earlier steps put
+\[
+ \Phi(d)=2(1-2^{1-d})(8/5)^{d-2}.
+\]
+This increases from $\Phi(1)=0$ and $\Phi(2)=1$. At $d\ge2$, with $x=2^{-d}$, the expected ratio of the new value to the old is at most
+\[
+ 1-p_d+p_d\frac{\Phi(d-1)}{\Phi(d)}
+   =\frac58-\frac{x(1-4x)}8\le\frac58 .
+\]
+After $k$ steps the probability that the test still annihilates the span is at most $\Phi(n)(5/8)^k$. A union bound gives the lower bound on list size.
+
+For the upper bound choose a uniform test with $\lambda(A)=0$ and $\lambda(f)=1$. For a fixed candidate $W$, $f\notin W$ and the chance that $\lambda(W)=0$ is $2^{-\dim(W/A)}\ge 2^{-k}$. There are at most $2^{2k(n+k+1)}$ candidate spaces by writing down the two coefficient lists at each step and padding shorter computations. Independent tests and the union bound give the stated size.
+\end{proof}
+
+\subsection{Choosing gates against a prescribed list of tests}\label{bool:prescribe}
+For any $M\ge1$ nonzero tests, the same argument gives a space obtained with at most
+\[
+ n-1+\left\lceil\log_{8/5}(2M)\right\rceil
+\]
+AND gates on which none vanishes identically. Indeed the expected sum of the potentials is less than one. This holds for all nonzero tests with descriptions of at most $b$ bits under any fixed decoding rule, with $O(n+b)$ gates. Different signals may detect different tests.
+
+Given the tests as explicit truth tables, one can choose the gates deterministically in time polynomial in $M$ and $2^n$. Compute the spans $W^j$ of products of $j$ members of $W$ by repeated multiplication of bases, with $W^0=\langle1\rangle$. This determines each $d$. Give each surviving test weight $\Phi(d)-\Phi(d-1)$. First choose $u$ to achieve at least the average guaranteed progress by conditional expectations. For each test the bad $u$ form the subspace given by $\lambda(uW^{d-1})=0$. Count its intersection with each prefix of a coefficient vector by elimination, weighting successful first contractions by $1-2^{1-d}$. Fix the bits one at a time without lowering the conditional average. With $u$ fixed, repeat for $v$ using $\lambda(uvW^{d-2})=0$ and the original weights on successful first contractions. This guarantees the same contraction of the sum of potentials. The running time is measured in the explicit table length.
+
+The third small-bias construction of Alon, Goldreich, H\aa stad and Peralta \cite{alon1992} pairs successive field powers with a binary vector. For a list of $M$ nonzero tests, index the inputs by $j=0,\ldots,2^n-1$ and choose $\alpha\in\F_{2^r}$ with $2^r>M2^n$. One can avoid all roots of the $M$ nonzero polynomials $\sum_j\lambda_j z^j$. Then the $r$ coordinate bits of $\alpha^j$ defeat the entire list. Computing this vector by conditional multiplication by each fixed $\alpha^{2^i}$ takes at most $nr$ AND gates, since multiplication by a fixed element is linear. The random products above reduce this bound to $O(n+\log M)$.
+
+\subsection{The probability that two tests survive a step}
+The probability $5/8$ above is sharp for one test. For instance the parity on a two-dimensional affine plane survives a step with that probability whenever the signals restrict to the affine functions on the plane. Such tests are few. To control the others we first examine two tests at once.
+
+\begin{lemma}\label{BC:pair}
+For two independent linear tests the probability that both annihilate the span after $j$ random products is at most
+\[
+ 16^{3(n-2)}(7/16)^j .
+\]
+\end{lemma}
+\begin{proof}
+While both survive, let $d_1,d_2,d_3$ denote the least detected product lengths for the two tests and their sum. Give the pair weight $16^{\sum_i(d_i-2)}$, and weight zero after either test fails. If any $d_i\ge3$, the weight drops by a factor of at least $16$ with probability at least $p_3=21/32$. The expected ratio is at most $11/32+21/(32\cdot16)<7/16$.
+
+Otherwise all three forms $B_\lambda(u,v)=\lambda(uv)$ on the current space are nonzero alternating forms. For each,
+\[
+ \mathbb E_{u,v}(-1)^{B_\lambda(u,v)}=2^{-\rk B_\lambda}\le1/4,
+\]
+by averaging first over $v$. Expanding the two indicators of a zero value gives joint survival probability at most $(1+3/4)/4=7/16$. This proves the bound by iteration.
+\end{proof}
+
+\begin{theorem}\label{near}
+For $n\ge2$ and $0\le k<\MC(f)$,
+\[
+ 2^{k-16n}\le T_k(f)\le
+ \left\lceil 2^k\big(1+2k(n+k+1)\ln 2\big)\right\rceil .
+\]
+Thus $\log_2 T_k(f)=k+O(n)$, uniformly in the output.
+\end{theorem}
+
+\begin{proof}
+Only the lower bound for $k\ge16n$ remains. Computing all squarefree monomials uses fewer than $2^n$ products. Hence $k<2^n$ and $n\ge7$. Put $r=\lfloor\log_2(k/n)\rfloor$.
+
+First count tests supported in an affine subspace of dimension less than $r$. Specifying $r$ points and a subset of their affine span suffices. There are at most $2^{nr+2^{r-1}}\le2^{k/3}$ choices, since $\log_2(x)/x\le1/4$ for $x\ge16$ and $2^{r-1}\le k/14$. By the one-test estimate the probability that any nonzero test of this kind survives $k$ steps is at most
+\[
+ 2^{k/3}\,2(5/8)^{k-n+2}<1/2.
+\]
+
+Now fix a test $\lambda$ whose support has affine dimension at least $r$. Choose $r$ affine functions independent together with $1$ on this support. Write $s_j$ for its survival probability through step $j$. When it survives and $\rk B_\lambda\ge r$, its conditional probability of surviving another step is at most $\rho=(1+2^{-r})/2$.
+
+If $\rk B_\lambda<r$, some nonzero combination $z$ of the chosen functions lies in the radical of $B_\lambda$. Then $g\mapsto\lambda(zg)$ also annihilates the current span. This test and $\lambda$ are independent because $z$ is nonconstant on the support. All $2^r-1$ possibilities were fixed before the computation. By Lemma~\ref{BC:pair},
+\[
+ s_{j+1}\le \rho s_j+2^r16^{3(n-2)}(7/16)^j.
+\]
+Since $\rho-7/16\ge1/16$, summation gives
+\[
+ s_k\le \rho^k(1+16\cdot2^r16^{3(n-2)})
+ \le 2^{-k}e^{2n}2^{13n-19}\le 2^{-k+16n-19}.
+\]
+Here $k2^{-r}<2n$ and $r\le n$. A list of at most $2^{k-16n}$ tests therefore misses some computation, even after we include all the tests of small affine support. This proves the theorem.
+\end{proof}
+
+In particular, if a computation may send a message to a referee who must name a separating test from the message alone, the optimal worst-case length for fixed-length messages is $\lceil\log_2 T_k(f)\rceil$ bits. A message names a list entry. Conversely the possible replies to all messages constitute a list. Neither party is subject to a time bound.
+
+Even if an algorithm selects its test after inspecting the entire computation, its range must therefore contain at least $2^{k-16n}$ tests. Under any fixed binary description language some reply needs at least $k-16n$ bits, since fewer than $2^b$ strings have length less than $b$. This statement concerns the replies. It gives no lower bound on the description length of the algorithm.
+
+\Needspace{24\baselineskip}
+\subsection{Choosing gates by conditional probabilities}
+The proof also applies without a prescribed output. For any $M\ge1$ nonzero tests, at most $\lceil\log_2 M\rceil+16n$ AND gates suffice to produce signals on which none of the tests vanishes identically. If this bound reaches $2^n$, use all the monomials. Otherwise apply the preceding probability estimates directly.
+
+One can also construct these signals deterministically in time polynomial in $M$ and $2^n$. Discard repeated tests and let $k$ be the stated budget. For a test with large affine support, give it weight
+\[
+ P_\lambda=I_\lambda+16\sum_{z\ne0}\Psi(\lambda,\lambda_z),
+ \qquad \lambda_z(g)=\lambda(zg),
+\]
+where $I$ is the survival indicator, $\Psi$ the weight of Lemma~\ref{BC:pair}, and $z$ runs over the nonzero combinations chosen in Theorem~\ref{near}. The radical argument gives $\mathbb E I'_\lambda\le\rho I_\lambda+\sum_z\Psi(\lambda,\lambda_z)$. Hence $\mathbb E P'_\lambda\le\rho P_\lambda$. After $j$ steps use weights $\rho^{k-j}P_\lambda$ for these tests and $(5/8)^{k-j}\Phi(d)$ for the others. Their initial sum is less than one by the same estimates.
+
+Choose $u,v$ bit by bit as in \S\ref{bool:prescribe}. For a pair having a length at least three, use the upper bound given by a successful double contraction on that one test, counting a factor $1/16$ on success. For pairs with all lengths two, and for single survival indicators, use the exact conditional probabilities. With $v$ uniform the sign averages count the fractions of $u$ in the appropriate radicals, also after fixing a prefix. With $u$ fixed they require only linear equations on $v$. These conditional bounds never need to increase. The final sum is therefore less than one. All weights have polynomial bit length and each test has fewer than $2^n$ partners.
+
+\Needspace{18\baselineskip}
+\subsection{When an additive error linear in the input length is necessary}
+The additive error of order $n$ is sometimes necessary. For $2\le d\le n$ select $t$ distinct squarefree monomials of degree at least $d$. Take all $2^t-1$ nonzero combinations of the linear functionals extracting their coefficients in the unique multilinear expansion. Detecting all of them requires at least $t+d-2$ AND gates. Indeed the projection of the space of signals onto the selected coefficients must have rank $t$. After $j$ gates a product of $a$ signals has degree at most $a+j$. To see this, expand in the newest gate and use idempotence. Each term contains that gate at most once and becomes a product of at most $a+1$ earlier signals. Induction proves the bound. Thus the first $d-2$ gates have zero projection. Taking $d=\lceil n/2\rceil$ for $n\ge4$ permits $t$ up to $2^{n-1}$.
+
+A superpolynomial lower bound in \eqref{intrinsic} for an NP-complete
+language would rule out polynomial-size circuits and hence polynomial
+time. Theorem~\ref{near} assumes a lower bound on multiplicative complexity
+and estimates the number of tests needed to witness it. A short procedure
+might still select a different test for each computation. Whether an NP
+language has superpolynomial multiplicative complexity remains open.

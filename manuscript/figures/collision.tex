@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.94cm,y=.75cm]
+\foreach \x/\tag in {0/{generic fibre},6.4/{special fibre}}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \j in {0,1,2}{
+\node[below] at (1.65*\j,-.34){$\j$};
+\draw[thin,densely dotted] (1.65*\j,-.3)--(1.65*\j,2.4);
+\node[markpoint] at (1.65*\j,0){};
+\ifdim\x pt=0pt
+\draw (1.65*\j,\j) circle (3.7pt);
+\else
+\draw (1.65*\j,0) circle (3.7pt);
+\fi}
+\node[anchor=east] at (-.25,0) {$1$};
+\node at (1.65,2.95){\tag};
+\end{scope}}
+\node[anchor=east] at (-.25,1){$\zeta_3$};
+\node[anchor=east] at (-.25,2){$\zeta_3^2$};
+\draw[->] (4.05,1.24)--node[above]{$\bmod\ \pi$}(5.62,1.24);
+\node[markpoint] at (2,-1.61){};
+\node[right] at (2.16,-1.61){$j\mapsto 1$};
+\draw (6,-1.61) circle (3.7pt);
+\node[right] at (6.16,-1.61){$j\mapsto\zeta_3^j$};
+\end{tikzpicture}

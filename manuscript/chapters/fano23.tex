@@ -1,0 +1,165 @@
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\opt}{\operatorname{opt}}
+
+\noindent
+When adding several integers, one can recover the second bit of
+their sum from the second bits of the summands and a single carry.
+The carry is the parity of the number of pairs of odd summands.
+Suppose each observer knows precisely the bits needed to compute
+this carry. How much can the observers save by allowing the message
+they all receive to be nonlinear?
+
+Let $\mathcal A$ have entries $0,1,*$. Write $S_i$ for the set of
+columns with a star in row $i$, and $\mr(\mathcal A)$ for the least
+binary rank of a completion. Fix one completion $A$. Observer $i$
+wants $(Ax)_i$ and knows $x|_{S_i}$, where $x\in\F_2^N$.
+The choice of completion makes no difference, since the observer
+can correct any change on $S_i$.
+
+A linear message of length $\mr(\mathcal A)$ suffices. Send the
+values of a basis of the rows of a minimum rank completion.
+Conversely, suppose the message is $Ux$. The $i$th row of $A$
+annihilates the common kernel of $U$ and the coordinates in $S_i$,
+since the observer cannot distinguish a vector in this kernel from
+zero. Changing this row on $S_i$ therefore puts it in the row space
+of $U$. This proves optimality even for arbitrary decoders.
+
+\begin{theorem}
+For each $d\ge1$ there is a partial binary matrix
+$\mathcal A_d$ of order $N=7^d$, with $4^d$ stars in each row, such that
+\[
+ \frac{(d+6-6\cdot 2^{-d})3^d}{12}\le\mr(\mathcal A_d)\le d3^{d-1} .
+\]
+A message of $2\cdot3^d$ bits suffices if its coordinates may be
+quadratic polynomials over $\F_2$.
+\end{theorem}
+
+Write $\opt(\mathcal A)$ for the largest number of simultaneous
+solutions to $(Ax)_i=f_i(x|_{S_i})$ as the functions $f_i$ vary.
+Fixing a most frequent message and using the resulting decoders gives
+\[
+ \opt(\mathcal A_d)\ge 2^{N-2\cdot3^d}
+ \ge 2^{N-24\mr(\mathcal A_d)/(d+6-6\cdot2^{-d})}.
+\]
+Thus no positive constant in place of the coefficient of $\mr$ can give a universal
+upper bound of this form, as proposed in \cite[Conjecture~2]{fa:js}.
+A separation for unrestricted messages is already implicit in
+the index codes of Lubetzky and Stav \cite{fa:ls}. There the observers
+ask for single bits. Here both the encoding and the local corrections
+have degree at most two. The locations of the stars matter.
+The theorem gives no rank bound if one may move the stars to other
+positions in each row.
+
+\section{Reading the carry from the odd entries}
+Index the rows and columns of $L$ by the seven nonzero binary
+triples, and put $L_{uv}=\sum_{a=1}^3u_av_a$ over the integers.
+Let $B,Q$ be its low and second bits, respectively. Over $\F_2$,
+\[
+ B_{uv}=\sum_a u_av_a,\qquad
+ Q_{uv}=\sum_{a<b}u_au_bv_av_b .
+\]
+Let $M=L^{\otimes d}$.
+Its low bit is $B^{\otimes d}$ and its second bit is
+\[
+ A=\sum_{i=1}^d B^{\otimes(i-1)}\otimes Q\otimes B^{\otimes(d-i)}.
+\]
+Indeed, expand the product of the entries $B+2Q$ modulo four.
+All terms using $2Q$ twice disappear. Already $B,Q$ each have
+rank at most three, so this completion costs at most $d3^d$.
+We can save a factor of three by using the blanks.
+Replace $A$ by stars wherever $M$ is odd to obtain $\mathcal A_d$.
+Each row of $B$ has four ones.
+
+On every even entry of $L$, $Q_{uv}=q_u q_v$ where $q_u$ indicates
+weight at least two. Indeed two such supports must meet, and an
+even nonempty intersection has size two. Replacing $Q$ by $qq^t$
+in the display changes only starred entries. Since $\rk B=3$,
+this gives the upper bound.
+
+Write $L=VV^t$, with rows of $V$ the seven triples. Send
+$(V^t)^{\otimes d}x$ modulo four, using two bits per coordinate.
+These bits have degree at most two by the carry rule.
+Each observer can now compute $(Mx)_i$ modulo four. Its second bit is
+\[
+ (Ax)_i+\sum_{\substack{j<k\\ j,k\in S_i}}x_jx_k.
+\]
+The sum on the right is known to the observer.
+
+\section{A matrix vanishing on the stars}
+Write $\odot$ for entrywise multiplication. We need two rank-two
+matrices $R,T$ agreeing on the ones of $B$. Put
+$P=B\odot R=B\odot T$, $D=Q\odot(R-T)$.
+Use an independent parameter $t_i$ in each tensor factor, marking
+the corresponding matrices by subscripts. For every completion $C$,
+\[
+ C\odot\left(\bigotimes_i R_i-\bigotimes_i T_i\right)=
+ \sum_i P_1\otimes\cdots\otimes P_{i-1}\otimes D_i
+                      \otimes P_{i+1}\otimes\cdots\otimes P_d .
+\]
+Indeed the multiplier vanishes on the stars, so we can substitute
+$A$ for $C$. The left side has rank at most $2^{d+1}\rk C$ by
+expansion into rank-one terms.
+
+Work over $\F_4=\F_2[\alpha]$, $\beta=\alpha^2=\alpha+1$, adjoining
+the $t_i$ as indeterminates. Put $H=[\mathbf1\ V]$ and
+\[
+ \Pi(t)=
+ \begin{pmatrix}
+ 1&\alpha&0&\beta\\
+ \beta&0&1&0\\
+ 0&1&1&\alpha\\
+ \alpha&0&\beta&0
+ \end{pmatrix}
+ +t\begin{pmatrix}\alpha\\0\\1\\0\end{pmatrix}
+   \begin{pmatrix}\alpha&0&\beta&1\end{pmatrix},
+ \quad R=H\Pi H^t,\quad T=H(I-\Pi)H^t .
+\]
+Directly $\Pi(0)$ is a rank-two projection. The added column
+belongs to its image and the added row kills that image, so
+$\Pi(t)$ projects onto the same plane. Now $R-T=\mathbf1\mathbf1^t+B$.
+Each row and column of $P$ sums to zero since its entries are
+quadratic functions on three bits vanishing at zero.
+
+Order the triples by $u_1+2u_2+4u_3$. Write $S$ for the leading
+six-square block of $P$ and $U=\langle e_1,e_2,e_4\rangle$.
+Only two evaluations are needed. Direct multiplication gives
+\[
+ \det S(0)=\det S(1)=1,\qquad
+ S(0)_{U,U}=0,\qquad S(1)_{U,U}\text{ invertible}.
+\]
+Here subscripts denote the three indicated rows and columns.
+Replace the last row and column by the respective sums.
+This sends $P$ to $S\oplus0$ and $D$ to $J\oplus1$, where
+$J=\diag(0,0,1,0,1,1)$. Indeed $D$ indicates intersections of
+size two, and only its last row and column have odd weight.
+Multiplying the first six rows by $S^{-1}$ gives the pair
+$I_6\oplus0$, $E\oplus1$ with $E=S^{-1}J$.
+
+Words with exactly one seventh symbol now give $d$ identity blocks
+of size $6^{d-1}$. Words with more give zero. This alone proves
+$\rk C\ge d6^{d-1}/2^{d+1}=d3^d/12$, even with every $t_i=0$.
+In fact this shorter argument needs only a rank-two projection
+with $S$ invertible. For instance, one may also take
+\[
+ \Pi=\begin{pmatrix}
+ 0&\beta&1&\alpha\\
+ 0&1&\alpha&\beta\\
+ \beta&\alpha&\alpha&1\\
+ \alpha&1&1&\beta
+ \end{pmatrix}.
+\]
+Direct multiplication gives $\Pi^2=\Pi$, $\rk\Pi=2$ and $\det S=1$.
+
+Return to $\Pi(t)$. The independent parameters let us count the remaining words. On words with none
+the matrix is the sum of the $E_i$ acting in separate factors.
+Each $E$ kills $U$. Its induced map on the quotient is zero at $t=0$
+and invertible at $t=1$, since $S(0)U=\operatorname{im}J$ and
+$S(1)U\cap\operatorname{im}J=0$.
+
+In bases starting with $U$ this sum is block triangular. On a
+diagonal block with at least one quotient factor set one such
+$t_i=1$ and all others zero. Only that invertible map remains.
+Thus every such block is invertible over the rational function field,
+while $U^{\otimes d}$ lies in the kernel. The full rank on the right
+is $d6^{d-1}+6^d-3^d$. Divide by $2^{d+1}$.
+\hfill$\square$

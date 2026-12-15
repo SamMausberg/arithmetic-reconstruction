@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=.85cm,
+   arr/.style={->,shorten >=1pt},fact/.style={inner sep=2pt},
+   andpoint/.style={circle,fill=black,inner sep=1.25pt}]
+   \node[fact] (t) at (1.65,.8) {$t$};
+   \node[fact] (e) at (0,.8) {$\varnothing$};
+   \node[fact] (z) at (1.65,-.85) {$z$};
+   \node[fact] (u) at (5,.8) {$u$};
+   \node[fact] (v) at (5,-.85) {$v$};
+   \node[andpoint] (j) at (3.65,-.85) {};
+   \draw[arr] (e)--node[above]{$1$}(t);
+   \draw[arr] (t)--node[above,pos=.54]{$1$}(u);
+   \draw (t)-- (j) (z)--(j);
+   \draw[arr] (j)--node[below]{$1$}(v);
+   \draw[arr,preaction={draw=white,line width=2.9pt,-}] (z)--node[above,pos=.16]{$1$}(u);
+   \begin{scope}[shift={(7.5,0)}]
+   \node[fact] (e2) at (0,.8) {$\varnothing$};
+   \node[fact] (z2) at (0,-.85) {$z$};
+   \node[fact] (u2) at (3.4,.8) {$u$};
+   \node[fact] (v2) at (3.4,-.85) {$v$};
+   \draw[arr] (e2)--node[above]{$2$}(u2);
+   \draw[arr] (z2)--node[above,pos=.47]{$1$}(u2);
+   \draw[arr] (z2)--node[below]{$2$}(v2);
+   \end{scope}
+\end{tikzpicture}

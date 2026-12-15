@@ -1,0 +1,7 @@
+F2^2 x F2^2, m=3: 15625 labelled pairs in 318 orbits passed
+F2^2 x F2^2, m=4: 390625 labelled pairs in 1559 orbits passed
+F2^3, unit context, m=4: 65536 lists in 3876 multiset cases passed
+F2^3 x F2^3, m=4: 400 seeded tests passed
+F2^3 x F2^3, m=5: 40 seeded tests passed
+Mixed factors: 320 seeded libraries passed, 51 with a failing word
+Integer reduction: 79238 exact determinant and all target multiplicity checks passed

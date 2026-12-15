@@ -1,0 +1,1 @@
+This problem with $k=3$ is coNP-hard (and therefore coNP-complete).

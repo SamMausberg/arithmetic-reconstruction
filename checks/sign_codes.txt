@@ -1,0 +1,4 @@
+n = 1 codes 1 subcodes counted with their parent 2
+n = 3 codes 3 subcodes counted with their parent 23
+n = 5 codes 3 subcodes counted with their parent 443
+n = 7 codes 7 subcodes counted with their parent 32205

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,-.92)--(0,0)--(10.2,0)--(10.2,-.92) (3.4,-.92)--(3.4,0) (6.8,-.92)--(6.8,0);
+\foreach \x/\lab in {0/A,3.4/A_1,6.8/A_2,10.2/B}{
+\node[markpoint,label=above:$\lab$] at (\x,0){};
+\node[markpoint,label=below:$\overline{\lab}$] at (\x,-.92){};
+}
+\foreach \x/\i in {1.7/1,5.1/2,8.5/3}{
+\node[draw,fill=white,inner sep=0pt,minimum size=4.4pt] at (\x,0){};
+\node[above] at (\x,.05){$(1-c_{\i})/2$};
+}
+\end{tikzpicture}

@@ -1,0 +1,4 @@
+order 3, disjoint pivots with budgets checked: 832
+order 4, disjoint pivots with budgets checked: 2288
+3-bit models: 165 nonempty families, 65538 Sidon images, maximum size 4
+graph of products with 20 edges: 16 points form a Sidon set

@@ -1,0 +1,4 @@
+C2^3 cuts 2048 streams with targets 163840 pass ends 139808
+C4 x C2 cuts 320 streams with targets 8192 pass ends 9360
+nonempty equicardinal families through five elements: 497 matroid, 1731 obstructed
+two-day trajectories on three elements: 247350 deficit, 13716 least-loaded

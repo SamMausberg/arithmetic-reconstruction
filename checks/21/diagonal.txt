@@ -1,0 +1,7 @@
+HL vanishes on 235 valid assignments over seven residue rings.
+Detected all 1175 individual changes.
+Before splitting, kernel checked at all 2739 coordinates for each binary witness.
+Maximum degree: 5
+Binary graph order, edges, budget: 377277 801492 179198
+Direct binary ranks on four witnesses and four one-error lifts: 179198 179200
+All witness diagonals distinguished.

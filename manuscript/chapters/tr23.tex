@@ -1,0 +1,661 @@
+\newcommand{\trank}{\operatorname{trk}}
+\newcommand{\breg}{\overline R}
+\newcommand{\Pred}{\mathcal P}
+
+\noindent
+To prove that a determinant is nonzero it suffices to find a single
+term of strictly least valuation. What if this fails for every large
+minor? Take a square array $W$ of order $n$ with entries zero and one.
+At a prime $p$ these entries could specify which entries of an integer
+matrix are units and which are divisible by $p$ exactly once. The
+following holds even if we choose the prime, all the units, and
+the changes to the matrix after seeing the array.
+
+For a real matrix $W$, the weight of a permutation in a square
+submatrix is the sum of the entries it chooses. Write $\trank W$
+for the largest order of a square having a unique least-weight
+permutation. A \emph{lift} is a matrix $X$ over a field with a
+real-valued nonarchimedean valuation $v$, with $v(X_{ij})=W_{ij}$.
+A unique minimum in a determinant cannot cancel. Thus
+$\rk X\ge\trank W$. Over the field of generalized series with
+coefficients in a given field and real exponents, the minimum rank
+of a lift is the Kapranov rank over that field
+\cite[Corollary~3.4]{develin-santos-sturmfels}.
+
+\begin{theorem}
+Let the entries of $W$ be independent fair bits. With probability
+tending to one,
+\[
+ \trank W\le 2\lceil3\log_2 n\rceil,\qquad
+ R_X(\lfloor n/32\rfloor)>n^2/128
+              \quad\text{for every lift }X .
+\]
+Here $R_X(r)$ is the least number of entries one must change to
+leave rank at most $r$. Changes may be taken over any extension.
+\end{theorem}
+
+The second assertion alone has failure probability
+$2^{-\Omega(n^2)}$. It even holds for border rigidity. Write
+$\breg_X(r)$ for the least $s$ such that $X$ lies in the Zariski
+closure, over the algebraic closure, of the sums of a matrix of rank
+at most $r$ and a matrix with at most $s$ nonzero entries.
+
+Shitov \cite[Theorem~3]{shitov} obtained tropical rank
+$O(\alpha^{-2}\sqrt n\log n)$ and Kapranov rank at least
+$(1-\alpha)n$ over all ground fields, for $0<\alpha<1/10$.
+We shall replace $\sqrt n\log n$ by $\log n$. For fixed
+$\alpha$ the weights may be bounded integers and we can still allow
+a positive fraction of the entries of every lift to be changed.
+
+There are two reasons for the gap. A few equal weights suffice to
+spoil uniqueness in all large determinants at once. On the other
+hand, if one lift of small rank exists, all of its entries must satisfy
+the same polynomial relations. We first count the equalities needed
+to destroy uniqueness. We then use the polynomial relations without
+specifying any leading coefficients of the lift.
+
+\section{How many equalities do the ties cost?}
+
+For $2\le d\le n$ put $q=n-d+1$. Write
+\[
+ \Pred_d=\{W\in\mathbb R^{n\times n}:\trank W<d\},\qquad
+ c_d=n^2-\dim\Pred_d .
+\]
+Every square of order $d$ must have a tie for the minimum. This
+suffices, since a unique optimum stays unique on restriction to
+any subset of its pairs. Specifying the minimizing permutations
+in every such square divides $\Pred_d$ into finitely many relatively
+open polyhedral cones. Its dimension is the largest of their
+dimensions. This is the tropical determinantal prevariety. Zwick
+\cite[Theorem~4]{tr:z} characterized when its dimension equals
+that of the tropical determinantal variety by the tropical basis
+property of the minors.
+
+Let $e_d(W)$ be the minimum number of entries one must change to
+put $W$ in $\Pred_d$. In this question it is the numbers $W_{ij}$
+themselves that are changed.
+
+\begin{theorem}\label{tr:dim}
+Put
+\[
+          T=\min\left\{n^2,\frac{n^2}{d}\log\frac n{d-1}\right\}.
+\]
+With absolute implied constants,
+\[
+                T\ll c_d\le\max_W e_d(W)\ll T.
+\]
+For the last bound one set of positions works for all $W$. On
+those positions we need only put a common minimum. The explicit
+matrix $W_{ij}=ij$ requires $\gg T$ changes.
+Moreover
+\[
+            c_d\ge 2q-1,\qquad
+            c_d=2q-1\quad\Longleftrightarrow\quad n\ge4q-2 .
+\]
+In the equality case the spans of the largest cones are exactly
+the spaces given by $2q-1$ vertex-disjoint simple cycles in the
+row--column graph, one alternating sum zero on each cycle.
+\end{theorem}
+
+\subsection*{An alternating cycle}
+
+Call a set $G$ of positions a cover at order $k$ if it meets every
+square of order $k$, with arbitrary row and column sets. Suppose the
+positions in $G$ have a common weight no larger than any other
+weight. Then
+\begin{equation}\label{tr:switch}
+                      \trank W<2k .
+\end{equation}
+Indeed, take an optimal permutation $\pi$ in a square of order
+$2k$. On its rows draw the arc $i\to j$, for $i\ne j$, when
+$(i,\pi(j))\in G$. A directed cycle lets us switch the choices on
+that cycle at no increase in weight. In the absence of a cycle we
+could put the rows in topological order. The last $k$ rows and
+the columns paired with the first $k$ would then give a square
+missed by $G$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=.39]
+\begin{scope}
+\draw[black!35,thin,step=1] (0,0) grid (6,6);
+\foreach \i in {0,...,5} \fill (\i+.5,5.5-\i) circle (.105);
+\foreach \x/\y in {0/2,2/4,4/0}{
+\draw[thick] (\y+.5,5.5-\x) circle (.235);
+\draw[->,thin] (\x+.5,5.5-\x) -- (\y+.5,5.5-\x);
+}
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\fill[black!13] (0,0) rectangle (3,3);
+\draw[black!35,thin,step=1] (0,0) grid (6,6);
+\foreach \i in {0,...,5} \fill (\i+.5,5.5-\i) circle (.105);
+\foreach \x/\y in {0/2,0/5,1/3,2/4,3/5,4/5}
+ \draw[thick] (\y+.5,5.5-\x) circle (.235);
+\draw (0,0) rectangle (3,3);
+\end{scope}
+\end{tikzpicture}
+\caption{Put the chosen permutation on the diagonal. Circles mark
+positions of $G$. On the left three rows can change partners.
+On the right an acyclic ordering leaves the shaded square empty.}
+\end{figure}
+
+Write $\tau_k$ for the least size of a cover at order $k$.
+Sampling $m$ independent positions misses a given square with
+probability at most $\exp(-mk^2/n^2)$. There are
+$\binom nk^2\le(\mathrm e n/k)^{2k}$ squares. Thus
+\[
+         \tau_k\le\min\left\{n^2,
+               \left\lceil\frac{3n^2}{k}\log\frac{\mathrm e n}{k}
+                                              \right\rceil\right\}.
+\]
+For $d\le3n/4+1/2$ take $k=\lfloor d/2\rfloor$ in
+\eqref{tr:switch}. This gives $O(T)$ changes.
+
+Now take any $2q-1$ vertex-disjoint cycles. Put weights near
+a large negative constant on their edges, subject only to equality
+of the two alternating sums on each cycle. Elsewhere use weights
+near zero. Every square of order $d$ leaves at least one cycle
+intact. An optimum first maximizes the number of cycle edges.
+It therefore uses a perfect matching on every intact cycle, since
+any matching extends to a permutation in the square. Either half
+of such a cycle costs the same. This gives a relatively open set
+in codimension $2q-1$. When $n\ge4q-2$ use four-cycles. These are simply $2q-1$
+disjoint two by two squares, with no shared row or column.
+Deleting $q-1$ rows and $q-1$ columns damages at most $2q-2$ of them.
+Putting a common sufficiently negative value on their edges works
+for arbitrary outside weights at a cost of $4(2q-1)=O(T)$.
+
+\subsection*{A lower bound on the number of changes from codimension}
+
+A set of $h$ changes can move a cone through at most $h$ further
+dimensions. Taking the finite union over supports and cones gives
+$c_d\le\max_W e_d(W)$. For the matrix $ij$ every square has a
+unique minimum by strict rearrangement, so we need at least
+$\tau_d$ changes.
+
+On a largest cone take the equations equating each two minimizing
+permutation sums in each square of order $d$. Write $V$ for a
+matrix whose rows form a basis of these equations. The other
+conditions on the cone are strict inequalities, so $V$ has rank
+$c_d$. Any basis of the columns of $V$ meets every square of
+order $d$. Indeed a missed square would give a nonzero row
+combination vanishing on the basis. We have proved $c_d\ge\tau_d$.
+
+Now $\tau_d\ge 2q-1$. Any $2q-2$ positions can be removed by
+deleting $q-1$ rows and $q-1$ columns. This proves $\tau_d\gg T$
+for $d\ge n/2$. For $d\le n/2$ take a cover of size $m$, assuming
+$m<n^2/8$ since otherwise there is nothing to prove. If the
+column sizes are $m_j$, select $d$ rows uniformly. The expected
+number of columns missing them is
+\[
+       \sum_j\frac{\binom{n-m_j}d}{\binom nd}
+          \ge n\frac{\binom{n-\lceil m/n\rceil}d}{\binom nd}
+          \ge n\exp(-8dm/n^2).
+\]
+The first bound follows by discrete convexity. For the second use
+$m\ge n$, so $\lceil m/n\rceil\le2m/n$, and apply
+$1-x\ge\exp(-2x)$ for $0\le x\le1/2$ to the $d$ factors.
+At most $d-1$ columns can be missed. This proves the asserted order.
+
+Suppose finally that $c_d=2q-1$. Every column basis must consist
+of positions in distinct rows and distinct columns. Otherwise
+deleting one line removes two positions and the remaining line
+budget suffices for the rest. (For $q=1$ the assertion is immediate.)
+Consequently two nonzero columns of $V$ indexed by positions on a
+common line are proportional, since an independent pair extends to
+a basis. Regard the positions indexing nonzero columns as edges
+between rows and columns. Within each connected component all
+columns of $V$ are proportional. Each tie splits into
+disjoint alternating cycles. Switching any one of them preserves
+optimality, since none can improve the assignment and the total
+change is zero. Thus each individual cycle equation belongs to
+the row space of $V$. It uses its entire component by proportionality.
+Every component occurs, so each is a single cycle and their
+number is exactly $2q-1$. Each uses at least two rows.
+This proves the classification and $n\ge4q-2$.\hfill$\square$
+
+\subsection*{When decreases of the weights are bounded}
+
+The common minimum in the construction is important. Suppose a
+change may increase a weight but may decrease it by at most $b\ge0$.
+For $C>db$ put
+\[
+                       W_{ij}=C(i-j)^2 .
+\]
+Then the least number of changes giving tropical rank less than
+$d$ is exactly $q^2$. For every lift the ordinary cost of reaching
+rank less than $d$, under the same restriction on the valuations
+of the replacement entries, is also $q^2$.
+
+Indeed, with fewer changes some diagonal has $d$ untouched positions,
+since $\sum_l(l-d+1)_+=q^2$ with one term per diagonal of length
+$l$. On rows $i_1,\dots,i_d$ and columns $i_1+c,\dots,i_d+c$
+of these positions the excess weight of a permutation $\pi$ over
+the diagonal, before the changes, is
+\[
+                     C\sum_a(i_a-i_{\pi(a)})^2 .
+\]
+Unless $\pi$ is the identity this exceeds the total possible
+decrease $db$. This proves both lower bounds.
+
+For a lift, use the first $d-1$ rows and columns as pivot and
+make the Schur complement zero. Each replacement has strictly
+higher valuation than the original entry. In the bordering
+determinant strict rearrangement makes the diagonal term the unique
+term of least valuation,
+and the sum of all terms omitting the corner has strictly higher
+valuation. Divide the latter sum, up to sign, by the pivot
+determinant. This gives the replacement, possibly zero.
+
+For an upper bound with finite weights put
+\[
+      W'_{ij}=\min_{1\le k<d}\{a_{ik}+a_{jk}\},
+      \qquad
+      a_{ik}=\begin{cases}C(i-k)^2&i\ge k,\\
+                           3Cn^2&i<k.\end{cases}
+\]
+For $k\le\min(i,j)$ the excess over $W_{ij}$ is
+$2C(i-k)(j-k)$. Thus only the last $q$ rows against the last
+$q$ columns change, and the weights there increase. In any
+minimum assignment on $d$ pairs, two pairs use the same $k$.
+Interchanging their columns costs no more. This proves the
+tropical upper bound.
+
+\section{A lower bound for every lift}\label{tr:lifts}
+
+Put $m=n^2$. Suppose all but $g$ weights are linearly independent
+over $\mathbb Q$. For generalized series lifts, Shitov's observation
+\cite[Lemma~16]{shitov} is that the corresponding entries are
+algebraically independent over the coefficient field. Indeed distinct
+monomials have distinct valuations. Each change can lose at most one
+of these entries. Thus for every such lift
+\begin{equation}\label{tr:profile}
+                   \breg_X(r)\ge(n-r)^2-g
+                   \qquad (0\le r<n).
+\end{equation}
+To include the closure, observe that the matrices of rank at most $r$
+are covered by finitely many polynomial images in
+$L=2nr-r^2$ parameters. In the product $UV$ take $r$ specified rows
+of $U$ to form the identity, choosing the corresponding rows
+of the matrix to span its row space and taking them as $V$. If more than $L$ independent entries are
+outside the support of the changes, their projections satisfy a
+nonzero polynomial relation on each image. The product of these
+relations still vanishes on the closure.
+
+For example, choose a cover $G$ at order $k$, put zero there, and
+put positive independent weights elsewhere. Then $g=|G|$ suffices
+in \eqref{tr:profile}, while $\trank W<2k$. Choosing
+$k=O(\alpha^{-2}\log n)$ sufficiently large to have
+$g<\alpha^2 n^2$ gives Kapranov rank greater than $(1-\alpha)n$.
+The matching argument acts on the original square. It dispenses
+with the repeated rows in \cite[Definition~15 and Lemma~17]{shitov}.
+
+\subsection*{Replacing generic valuations by integer weights}
+
+One can dispense with independent real numbers as well. Here is
+a deterministic substitution. Its distinction between the size of
+a valuation and the size of a lift will matter below.
+
+\begin{proposition}\label{tr:powers}
+For any $g$ designated positions there are positive integer weights
+on the other positions, computable with polynomially many bit
+operations in $n$, for which \eqref{tr:profile} holds whenever the
+valuation is trivial on the prime field. For arbitrary valued fields
+the same conclusion holds with $g+1$ replacing $g$. The designated
+weights may be chosen freely.
+\end{proposition}
+
+\begin{proof}
+Put $D=(m+1)2^{m+1}$, $H=\binom{2D+m}{m}$ and take an integer
+$h\ge H(\log_2 H+D\log_2 n)$ with polynomial bit length, for
+example $h=H(H+Dn)$. Use distinct successive powers, starting at
+one, of $B=2Dh+2$ as the weights.
+
+In a fixed chart above, any $L+1$ coordinates satisfy a primitive
+integral equation of degree at most $D$ with coefficients of absolute
+value at most $2^h$. Indeed
+\[
+     \binom{D+L+1}{L+1}>\binom{2D+L}{L},
+\]
+since $\binom{2D+L}{L}/\binom{D+L}{L}\le2^L$. After substitution
+the monomials on the left have at most $H$ coefficients, each of
+absolute value at most $n^D$. A dependence given by maximal minors
+has coefficients bounded by $H!n^{DH}$. Divide by their common
+divisor. The equation is an identity over the integers, so it
+specializes in every characteristic.
+
+Suppose $X$ lies in the closure for a chart and a support $S$.
+This choice can be made because the unions are finite. Any $L+1$
+undesignated positions outside $S$ must satisfy the equation just
+obtained. Distinct monomials there have distinct weights by base
+$B$ expansion. A valuation trivial on the prime field therefore
+makes the identity impossible, since at least one coefficient
+survives.
+
+In the remaining case the field has characteristic zero and its
+residue field has characteristic $p>0$. Write $u=v(p)>0$. If at
+least $L+2$ positions remain, take any $L+1$ of them. A tie between
+terms of least valuation gives
+\[
+           \langle e,W\rangle=a u,\qquad
+           0<\|e\|_\infty\le D,\qquad 0<|a|\le h ,
+\]
+where $e$ is the difference of two exponent vectors and $a$ the
+difference of the two $p$-adic orders of the coefficients, with
+the appropriate sign. Omit a position used by $e$ and repeat on
+$L+1$ remaining positions, obtaining $e',a'$. Then $a'e-ae'$ is
+nonzero and has entries of absolute value less than $B$, but its
+scalar product with $W$ is zero. Reducing successively modulo $B$
+rules this out. Hence at most $L+1$ positions remain, giving the
+claimed bound.
+\end{proof}
+
+\begin{corollary}\label{tr:explicit}
+There are integer arrays of order $n$ constructible in time
+polynomial in $n$, of tropical rank at most
+$2^{(\log\log n)^{O(1)}}$, for which every lift satisfies
+\[
+               \breg_X(r)\ge(n-r)^2-o(n^2)
+                  \qquad(0\le r<n)
+\]
+simultaneously over all valued fields.
+\end{corollary}
+
+\begin{proof}
+It remains to construct a cover of size $o(n^2)$ at the stated
+order. Put $b=\lceil\log_2 n\rceil$ and label the rows and columns
+by distinct $b$-bit strings on each side. Use the two-source
+extractor of Li and Zhong \cite[Definition~1.3 and Theorem~1.1]{tr:lz}.
+We use only its marginal distribution. For some fixed $C$ and
+$k=\lceil(\log_2 b)^C\rceil$, on independent uniform choices from
+any two sets of at least $2^k$ strings the output has $\Omega(k)$
+bits and differs from uniform by at most $b^{-\Omega(1)}$ in total
+variation. The function is computable in time polynomial in $b$.
+
+Take for $G$ the positions for which the first
+$\lfloor\sqrt{\log_2 b}\rfloor$ output bits are zero. On each such
+rectangle the density is $2^{-\lfloor\sqrt{\log_2 b}\rfloor}$
+up to $b^{-\Omega(1)}$, so is positive for large $n$. Applying
+the same estimate to the whole square gives $|G|=o(n^2)$.
+Put zero on $G$ and use Proposition~\ref{tr:powers} elsewhere.
+Now apply \eqref{tr:switch}.
+\end{proof}
+
+The integers in Proposition~\ref{tr:powers} have polynomial bit
+length as \emph{weights}. For a lift $X_{ij}=2^{W_{ij}}$ the number
+of bits in even one ordinary integer entry can be exponential in
+$n$. This does not supply a polynomial-bit construction for
+Valiant's problem.
+
+\section{Small weights in every characteristic}
+
+To get small weights we count the arrays admitting a cheap lift.
+For one field we could try to exhibit a nonsingular evaluation
+matrix, with one row for each such array. Here the rows may live
+in different fields and the lifts may have entries of negative
+valuation. We keep only the integral relations between the columns.
+
+\begin{lemma}\label{tr:lattice}
+Let an integer matrix have rank $a$ over $\mathbb Q$, and let
+$\Delta$ be a nonzero minor of order $a$. Call a column $i$
+selected if, for some prime $p$ or for $p=0$, every integral
+relation between the columns has its $i$th coefficient in $p\Z$.
+Different columns may use different $p$. There are at most
+$a+\log_2|\Delta|$ selected columns.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda$ be the lattice generated by all the columns, and
+$\Lambda_0$ the one generated by the columns of the minor.
+Projection onto the rows of the minor is injective on $\Lambda$
+and shows that $[\Lambda:\Lambda_0]$ divides $|\Delta|$.
+A selected column outside this basis cannot use $p=0$.
+Assign it one possible prime. If $l$ columns are assigned $p$,
+their coefficients modulo $p$ in any presentation of an element
+of $\Lambda$ define a surjection
+$\Lambda/\Lambda_0\to\F_p^l$. Thus $p^l$ divides the index.
+Multiply over the primes.
+\end{proof}
+
+For an array $b$ of $m$ nonnegative integers put
+$|b|=\sum b_{ij}$ and $\|b\|^2=\sum b_{ij}^2$. Call $b$ bad
+if some matrix $X$ of valuations $-b$ has $\breg_X(r)\le s$
+over some valued field. The minus sign makes the selecting
+monomial a minimum.
+
+\begin{lemma}\label{tr:grid}
+Put $u=n-r$, $L=m-u^2$, $0\le s<u^2$. For each $D\ge0$ the
+number of bad arrays with $|b|\le D$ is at most
+\begin{equation}\label{tr:count}
+  (n+D)^{O(1)}
+    \binom m{u^2}\binom ms\binom{D+L+s}{L+s}.
+\end{equation}
+The exponent in the polynomial factor is absolute.
+\end{lemma}
+
+\begin{proof}
+Separate the arrays into at most $D^2+1$ classes of equal
+$\|b\|^2$. In one class take one column for each monomial $X^b$.
+The point of this choice is that at valuations $-b$ we have
+\begin{equation}\label{tr:sep}
+     v(X^{b'})-v(X^b)=\|b-b'\|^2/2>0
+                  \qquad (b'\ne b)
+\end{equation}
+within the class.
+
+Substitute $X=A+E$, where $A$ has rank at most $r$ and $E$ has
+at most $s$ nonzero entries. Expand formally, discarding monomials
+using more than $s$ different entries of $E$. Whenever the support
+in $A$ contains $r+1$ positions strictly increasing in both
+indices, use the corresponding minor to replace the product on
+these positions by the signed sum of the other terms. This works
+integrally because the diagonal product has coefficient one. Give
+$A_{ij}$ weight $ij$. Strict rearrangement decreases weight at
+each replacement, and no replacement increases degree.
+
+The support left in $A$ has size at most $L$. Indeed on a
+diagonal of length $l$ at most $r$ positions remain. Summing the
+number omitted gives at least
+$\sum_{l\text{ on diagonals}}(l-r)_+=u^2$.
+Enlarge the two supports to sizes $L$ and $s$. The number of
+possible monomials left is at most the three binomial factors of
+\eqref{tr:count}. Use them as the rows of an integer matrix,
+recording the reduced coefficients in each column. Fix any order
+for the reductions. The coefficients have polynomial bit length
+in $n+D$. There are at most $2^D$ terms initially, and at most
+$n^2D$ successive replacements, each making at most $n!$ terms
+from one term.
+
+An integral relation between columns is a polynomial identity on
+the stated sums $A+E$, hence on their closure. If $b$ is bad,
+evaluate this identity at a witnessing $X$ and divide by $X^b$.
+All the other terms vanish in the residue field by
+\eqref{tr:sep}, since integers have nonnegative valuation. Thus
+the coefficient of column $b$ is zero in that field.
+Lemma~\ref{tr:lattice} applies with its residue characteristic.
+The determinant expansion bounds $\log_2|\Delta|$ by the number
+of rows times a polynomial in $n+D$. Summing over the classes
+gives \eqref{tr:count}.
+\end{proof}
+
+\subsection*{Proof of the opening theorem}
+
+For a bit array $W$ use $b=1-W$ entrywise. Passing between
+valuations $W$ and $-b$ only requires a common scaling of the
+matrix by a scalar of valuation $-1$. If necessary, extend the
+field by an indeterminate of valuation one, taking on a polynomial
+the minimum of the valuations of its terms. This is multiplicative
+by considering the first terms attaining the minima. Extending the
+field and scaling preserve membership in the closure.
+
+Take $D=m$, $r=\lfloor n/32\rfloor$, $s=\lfloor m/128\rfloor$.
+Here $L\le m/16$ and $L+s\le m/14$. The three binomial factors
+in \eqref{tr:count} have product at most
+\[
+   (16\mathrm e)^{m/16}(128\mathrm e)^{m/128}
+                            (28\mathrm e)^{m/14}<2^{0.9m}.
+\]
+Thus the second assertion fails with probability
+$2^{-\Omega(m)}$. For the first, set $k=\lceil3\log_2 n\rceil$.
+The probability that the zero entries miss a square of order $k$
+is at most $n^{2k}2^{-k^2}=o(1)$. Apply \eqref{tr:switch}.
+\hfill$\square$
+
+\subsection*{Bounded valuations forcing nearly full rank}
+
+\begin{theorem}\label{tr:bounded}
+Fix $0<\eta\le1/2$ and take $\sqrt n\le u\le n$.
+There are arrays of nonnegative integers bounded by
+$(2n/u)^{O(1/\eta)}$ such that
+\[
+ \trank W=O\left(\frac{n^2}{\eta u^2}\log n\right),\qquad
+ \breg_X(n-v)>(1-3\eta/2)v^2\quad(u\le v\le n)
+\]
+for every lift $X$. Independent entries with one common law
+succeed with probability tending to one uniformly in $u$.
+\end{theorem}
+
+\begin{proof}
+Put $B=(4\mathrm e m/u^2)^{3/\eta}$ and $z=1-1/B$.
+Choose the $b_{ij}$ independently with $\Pr(b_{ij}\ge j')=z^{j'}$
+for nonnegative integers $j'$. Fix $v$, put $a=v^2$, $L=m-a$
+and $s=\lfloor(1-\eta)a\rfloor$. The geometric law sums the
+last factor in \eqref{tr:count} exactly. Each array of sum $D$
+has probability $(1-z)^m z^D$. Thus the probability of a bad
+array at rank $n-v$ is at most
+\begin{align*}
+ &\binom ma\binom ms (1-z)^m
+       \sum_{D\ge0}(n+D)^{O(1)}
+       \binom{D+L+s}{L+s}z^D \\
+ &\qquad\le n^{O_\eta(1)}(\mathrm e m/a)^{2a} B^{1-\eta a}
+           \le \exp(-\Omega(a)).
+\end{align*}
+Indeed the sum without the polynomial factor is
+$(1-z)^{-L-s-1}$, and each application of $z\,d/dz$ costs at
+most a polynomial in $m,B$. Use $(\mathrm e m/s)^s\le
+(\mathrm e m/a)^a$ and $a\ge n$. Sum over $v$.
+
+Take $K$ least with $z^K\le\eta u^2/(8m)$ and set
+$W_{ij}=K-\min(b_{ij},K)$. Then
+\[
+ \eta u^2/(16m)\le z^K\le \eta u^2/(8m),\qquad
+ K\le1+B\log(8m/(\eta u^2)).
+\]
+With probability tending to one at most $\eta u^2/2$ positions
+are clipped, by the binomial tail bound. Scale any lift to subtract
+$K$ from the valuations. Restore the clipped positions to
+valuations $-b_{ij}$, extending the field if necessary.
+Translating a rank-plus-sparse closure by a fixed sparse matrix
+increases its budget by at most the support size. Thus a cost at
+most $(1-3\eta/2)v^2$ would make $b$ bad at rank $n-v$.
+
+Finally $\Pr(W_{ij}=0)=z^K$. A square of order $k$ without a zero
+occurs with probability at most $n^{2k}\exp(-\eta u^2 k^2/(16m))$.
+Take $k=\lceil64m\log n/(\eta u^2)\rceil$ in \eqref{tr:switch},
+using the trivial bound $n$ if $2k>n$.
+\end{proof}
+
+Take $\eta=1/2$ and $u=\lceil n/\log n\rceil$. The weights are
+polylogarithmic, the tropical rank is $O(\log^3 n)$, and the
+Kapranov rank is greater than $n-u$ in every characteristic.
+For fixed $0<\alpha<1$ take $u=\lfloor\alpha n\rfloor$.
+The alphabet is then fixed and the rank left after
+$\lfloor u^2/4\rfloor$ arbitrary changes is greater than
+$(1-\alpha)n$.
+
+\section{Using several primes}
+
+Suppose we try to certify the rigidity of a rational matrix by
+looking for a unique least term after a change, allowing both the
+minor and the prime to depend on the change. At any fixed positive
+rank fraction one rational perturbation of linear support defeats
+all these tests. Zeros are allowed. We set $v_p(0)=+\infty$, and
+require a minimum to be finite and unique to count as nonsingular.
+
+\begin{proposition}\label{tr:primes}
+Let $A$ be a rational matrix of order $n$ and $2\le d\le n$.
+One can change $O(T)$ entries to make the array of valuations at
+every prime have tropical rank less than $d$, with $T$ as in
+Theorem~\ref{tr:dim}. At any finite list of primes specified
+beforehand one may require in addition that, in each minor of order
+at least $d$, the finite terms of minimum valuation cancel in pairs with
+opposite signs. In fact, for any $H>0$ one may require the same
+for all finite terms within $H$ of the minimum, pairing terms of
+equal valuation. For these additional requirements allow
+$O_\rho(T)$ changes
+when $d\ge\rho n$ for fixed $\rho>0$.
+\end{proposition}
+
+\begin{proof}
+We shall designate a set $G$ of positions, and replace their
+entries by the same rational number $1/D$. Choose $D$ divisible
+to sufficiently high powers by all primes in the given list and
+all primes dividing numerators or denominators of nonzero entries.
+Give $D$ no other prime factors.
+At each of these primes every finite permutation within $H$ of
+the minimum must maximize the number of designated positions
+among finite permutations. Indeed among the finitely many pairs
+of products, the one with more designated factors has lower
+valuation by more than $H$ once the exponent is sufficiently large. At all other primes every finite term has valuation
+zero. There we may choose a minimizing permutation with this same
+maximality property.
+
+First let $q=n-d+1\ge n/8$. Take for $G$ a cover at order
+$\lfloor d/2\rfloor$ as in Theorem~\ref{tr:dim}. This costs
+$O(T)$ and \eqref{tr:switch} applies to every finite minimum.
+For the additional requirement take a cover at order
+$k=\lfloor d/5\rfloor$, assuming $d\ge5$, and partition the
+rows into groups of size at most $\lceil6/\rho\rceil$, filling
+each group before starting the next. Give every row in a group the
+union of its designated positions. This costs $O_\rho(T)$.
+A finite permutation maximizing the number of designated positions
+uses fewer than $2k$ undesignated positions. Otherwise applying
+the cycle argument to those pairs would increase the designated
+count. More than $d/2$ positions of the permutation are therefore
+designated, and there are at most $d/2$ groups for large $n$.
+For the bounded remaining orders we can replace the entire matrix
+by ones.
+
+Now let $q<n/8$. The possibility of infinite valuations needs some
+care. A matching on the designated positions need not extend to
+a finite permutation. If the original array has no finite matching
+of size $d$ there is nothing to prove. Otherwise permute the rows
+and columns to put such a matching on the diagonal, and fill any
+remaining zero diagonal positions by ones at cost at most $q-1$.
+
+Take $8q$ indices $U$. Inside $U\times U$ designate a cover at
+order $q$ and the diagonal of this square. Pair the rows in $U$
+and give both members of each pair the union of their designated
+positions. This costs $O(q)$ in all. We claim that any finite
+permutation maximizing the designated count on a square of order
+at least $d$ uses more than $4q$ designated positions.
+
+View the chosen pairs as arrows from row labels to column labels
+on the same set of $n$ indices. From each available row in $U$
+follow the arrows until the first return to $U$ or until there is
+no next arrow. There are at least $8q-(q-1)$ starts and at most
+$q-1$ paths fail to return, since each such path ends at a missing
+row. The returning paths have distinct endpoints and disjoint
+interiors outside $U$, by injectivity.
+
+Every returning path is either a single designated arrow or uses
+no designated arrow. If at least $2q$ paths are of the latter
+kind, pair their starts with their ends. By the cycle argument
+of \eqref{tr:switch} some of these paths can be replaced by
+single designated arrows after permuting their ends. Put each
+interior index of a replaced path on its own diagonal, which was
+made finite. This gives a finite permutation using more designated
+positions. Hence at least $8q-2(q-1)-(2q-1)>4q$ arrows are
+designated, proving the claim.
+
+In either construction with grouped rows, two rows of the same
+group use designated entries. Choose the first such pair in a fixed
+order and interchange their assigned columns. The same rows still
+use designated entries, so this is an involution. It pairs equal
+products with opposite signs, as required.
+\end{proof}
+
+The qualification about finitely many primes is essential for
+cancellation. For any nonzero rational determinant, all its nonzero
+terms and their sum are units at all but finitely many primes.
+The test with leading coefficients will then detect it.

@@ -1,0 +1,1136 @@
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bb}{\mathbb}
+\newcommand{\E}{\bb E}
+\newcommand{\csize}{\operatorname{size}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\noindent
+A formula for the parity of $n$ bits needs at least $n^2$ input
+occurrences. A circuit can keep a running parity and read each bit
+just once. What must one remember to save the other readings?
+
+Count a reading each time an input supplies an argument to a gate
+or serves directly as the output.
+A value computed once may supply many later arguments. Record it
+once if it supplies two or more, and include the output in the record
+$T$. Omit unused gates. Inputs are independent fair bits and logarithms
+have base two. The entropy $H(T)$ counts equal or dependent bits
+jointly. It concerns the values used during the computation, even
+when they are never all present in memory at the same time.
+
+\begin{theorem}
+With binary AND and OR and unary NOT, every circuit for parity satisfies
+\[
+                H(T)\ge\sum_{i=1}^n\frac1{r_i}\ge n^2/L ,
+\]
+where $r_i$ counts readings of bit $i$ and $L=\sum_i r_i$. If $n=bt$ with $b$ a power of two, one can have $L=nb$ and $H(T)=t$.
+\end{theorem}
+
+Indeed the parity of two bits has a formula reading each bit twice.
+Splitting into halves therefore gives a formula with $b^2$ readings
+on each of $t$ disjoint blocks. Combine their answers by any parity
+circuit using each answer twice or more when $t>1$. For a singleton
+block use a gate copying its input, say AND with one. The block
+answers are independent fair bits and determine every later value.
+The first inequality stays sharp for unequal blocks. A block of
+size $b$ reads each of its bits $b$ times, contributing one on
+either side. In the second inequality Cauchy--Schwarz gives equality
+precisely when all $r_i$ are equal. Thus unequal power-of-two block
+sizes separate the two equality questions.
+
+This example depends on the basis. Allow XOR and a single formula
+reads each bit once. Our second example allows all Boolean gates with
+at most two arguments. Fix a positive integer $d$ and
+write $q=2^h$. Take a table $X:\F_q^d\to\F_q$,
+written in $m=hq^d$ bits using a fixed binary basis.
+Interpolate it by the polynomial
+of individual degrees below $q$ and homogenize to degree $d(q-1)$.
+Call the result $P_X$. The remaining inputs specify $u$ and $v$
+over an extension field $K$ of $\F_q$, with $d+1$ coordinates for
+$u$ and one for $v$. Return the bit
+\begin{equation}\label{ru:trace}
+                      f(X,u,v)=\Tr_{K/\F_2}(vP_X(u)).
+\end{equation}
+
+\begin{theorem}
+There is a polynomial-time choice of field and bases, with
+$\Theta(m)$ input bits in all, for which \eqref{ru:trace} has
+circuits of size $m^{1+o(1)}$. For every circuit and every record
+of probability $p>0$,
+\[
+                     L\big(\log(1/p)+\log m\big)\gg_d m^2 .
+\]
+In particular a circuit of size $m^{1+o(1)}$ must have at least
+$2^{m^{1-o(1)}}$ different records. A formula needs
+$\Omega_d(m^2/\log m)$ readings.
+\end{theorem}
+
+Average the bound for a record over all records. The average of
+$\log(1/p)$ is $H(T)$, so $L(H(T)+\log m)\gg_d m^2$.
+The pointwise statement also excludes a single very likely record.
+
+Here $X$ varies. Now fix the table and allow a circuit to be designed
+for it. We shall group the other bits into blocks of various sizes,
+down to $8(d+2)h$ bits. Give the circuit its choice of one block
+and of all values outside it. How many bits of $X$ must we change
+before $s$ gates can predict the answer on this block with advantage
+$1/(2q)$ over guessing, allowing it to choose the sign of the prediction?
+
+For a random $X$ the answer is
+$ m/2-\Theta_d(\sqrt{ms\log s})$ simultaneously from $s=h^4$
+to $s=c_d m/\log m$. The order of the saving from half the
+table is sharp even for the worst $X$. We prove this in
+Section~\ref{ru:changes}. The cost of constructing one table in
+advance is the subject of Section~\ref{ru:choice}.
+
+\section{Unfolding a circuit into successive formula queries}
+
+Cut a circuit just after each gate whose result is reused. In order
+from the inputs to the output, the pieces are formulas. Once the
+answers already obtained are supplied as constants, each piece asks
+one question about the original bits. Each reading belongs to one
+piece. The same description works if we keep only some of the cuts
+and expand uncut computations into trees, charging all the readings
+after expansion.
+
+Allow the choice of formula itself to depend on the replies. A finite
+binary tree asks a formula at each internal node, follows the edge
+labelled by its value and returns the label of the leaf reached.
+Write $T$ for the path and $L(T)$ for the sum of the readings along
+it. Constants cost nothing. A circuit gives the same list of cut
+gates in the same order on every path, and we may keep its full
+cost $L$ even when a constant would simplify a piece.
+
+Two observations will be useful. First, for a fixed path $z$, its
+indicator is a formula of cost at most $L(z)$. Require the specified
+answer, using a complement if necessary, at each of its questions
+and take the conjunction. Second, any two inputs with different
+outputs first disagree on the answer to a single question. We use
+the second observation for parity and the first for \eqref{ru:trace}.
+
+\subsection{The sharp entropy bound for parity}
+
+For a node $a$ let $p_a$ be the probability of reaching it, and
+$p_{a0},p_{a1}$ the probabilities of reaching its children.
+Discard nodes of zero probability. Write $h$ for binary entropy.
+By the chain rule,
+\begin{equation}\label{ru:entropy}
+      \sum_{a\text{ internal}}\frac{4p_{a0}p_{a1}}{p_a}
+      \le \sum_{a\text{ internal}} p_a h(p_{a0}/p_a)=H(T).
+\end{equation}
+Indeed $4q(1-q)\le h(q)$.
+Writing $x=1-2q$, the power series of $1-h((1-x)/2)$ has
+nonnegative coefficients on $x^2,x^4,\ldots$ summing to one at $x=1$.
+
+On any subset of the cube take a real symmetric matrix $D$
+indexed by inputs, zero on pairs with the same answer. Write
+$D_i$ for $D$ with entries set to zero where the inputs agree
+at $i$. Use operator norms. Allow several output bits.
+
+\begin{proposition}\label{ru:signed}
+Let $z$ be any real unit vector. Give input $x$ probability
+$z_x^2$. In a tree of AND, OR and NOT formulas let $r_i$ be
+the expected number of readings of bit $i$. Then
+\[
+ (z^\top Dz)^2\le\left(\sum_i r_i\|D_i\|^2\right)
+      \sum_{a\text{ internal}}\frac{4p_{a0}p_{a1}}{p_a}.
+\]
+In particular $\|D\|^2\le H(T)\sum_i r_i\|D_i\|^2$ under
+the law given by a corresponding eigenvector.
+\end{proposition}
+\begin{proof}
+Split the sum by the first discrepancy. At node $a$ let $A,B$
+be the inputs going to its children. As in Khrapchenko's argument
+\cite[\S1]{ru:lee} and the signed adversary bound \cite[\S4]{ru:hls},
+partition $A\times B$ into rectangles by descending the formula.
+At AND split the side with value zero by the first child giving
+zero. At OR split the side giving one. Negation reverses the roles.
+
+At a reading of $i$ all pairs in the rectangle $U\times V$
+differ at $i$. Its contribution in one direction has magnitude
+at most $\|D_i\|\,\|z_U\|\,\|z_V\|$. The products
+$\|z_U\|^2\|z_V\|^2$ sum to $p_{a0}p_{a1}$.
+Write $l_a=\sum\|D_i\|^2$ over readings at $a$.
+Counting both directions and applying Cauchy--Schwarz twice gives
+\[
+ |z^\top Dz|\le\sum_a 2\sqrt{l_a p_{a0}p_{a1}}\le
+ \Big(\sum_a p_a l_a\Big)^{1/2}
+ \Big(\sum_a 4p_{a0}p_{a1}/p_a\Big)^{1/2}.
+\]
+Use \eqref{ru:entropy} for the last assertion.
+\end{proof}
+
+\begin{theorem}\label{ru:parity}
+For parity on fair bits,
+\[
+ \frac{n^2}{\E L(T)}\le\sum_i\frac1{r_i}
+           \le\sum_{a\text{ internal}}\frac{4p_{a0}p_{a1}}{p_a}.
+\]
+For any output, if a fraction $u_i$ of edges in direction $i$
+change it, the second bound holds with $\sum_{i:u_i>0}u_i^2/r_i$
+on the left.
+\end{theorem}
+\begin{proof}
+Take $z$ constant. Give each changing edge in direction $i$
+weight $u_i/r_i$ and all other pairs weight zero. Each nonempty
+$D_i$ is a weighted matching of norm $u_i/r_i$, so
+$z^\top Dz=\sum_i r_i\|D_i\|^2$. Apply Proposition~\ref{ru:signed}.
+For parity every $u_i=1$, and the first inequality is Cauchy--Schwarz.
+\end{proof}
+
+For parity the excess $\E L(T)\,H(T)-n^2$ pays for both
+unequal readings and biased splits. It is at least
+\[
+ \sum_{i<j}\frac{(r_i-r_j)^2}{r_i r_j}
+ +\E L(T)\sum_a p_a\bigl(h(q_a)-4q_a(1-q_a)\bigr),
+       \qquad q_a=p_{a0}/p_a.
+\]
+
+\begin{corollary}\label{ru:equal}
+Suppose equality holds in $\E L(T)\,H(T)\ge n^2$ for parity.
+Delete questions with a predetermined answer. All remaining paths
+have the same length $t$, each question has cost $b^2$ and
+$n=tb$ with $b$ a power of two.
+\end{corollary}
+
+\begin{proof}
+Equality in \eqref{ru:entropy} forces every remaining split to be
+balanced. Use unit weights on all cube edges in Proposition~\ref{ru:signed}. Equality in Cauchy--Schwarz
+makes every cost the same, say $b^2$. In the rectangle argument at any split with
+$|A|=|B|=M$, each of the $b^2$ rectangles has equal sides $M/b$ and
+the edges in it form a perfect matching. For each row the rectangles
+containing it cover $M$ columns, so exactly $b$ edges at that input
+are charged to this split. In particular $b$ is an integer dividing
+$M$, a power of two. At each input all $n$ incident edges are
+charged along its path.
+\end{proof}
+
+For comparison, Lee \cite[Theorem~1]{ru:lee} gives the exact
+formula size $2^j(2^j+3r)$ for $n=2^j+r$ with $0\le r<2^j$.
+The equality statement above concerns the product of the two
+costs when several questions are allowed.
+
+\section{Choosing bases for polynomial evaluation}
+
+We now allow an arbitrary Boolean function of two bits at each
+gate. Cavalar and Lu \cite[Theorem~12 and \S4]{ru:cl} obtain
+correlation $2^{-\Omega(k)}$ at general formula size $n^2/O(k)$,
+with the function chosen for the parameter $k$. We use their idea
+of restricting a formula to few coordinates and testing its agreement
+with a codeword. Our function and the bases specifying its inputs
+are chosen once. We can vary $k$ after the formula is given.
+We shall also keep track of the exceptional tables $X$.
+
+Write $q=2^h$, $D=d(q-1)$, and take $h$ sufficiently large for
+the fixed $d$. The homogeneous polynomial in \eqref{ru:trace} is
+\[
+ P_X(Z,W)=\sum_{y\in\F_q^d}X(y)
+           \prod_{i=1}^d\big(W^{q-1}+(Z_i-y_iW)^{q-1}\big).
+\]
+Indeed $P_X(y,1)=X(y)$. Choose $M$ as large as possible of the form
+$8h\cdot 2^j$, $j\ge0$, with $(d+2)M\le m/4$. Put
+\[
+         K=\F_{2^M},\qquad K_k=\F_{2^k},
+             \qquad k=8h,16h,32h,\ldots,M .
+\]
+Each coordinate of $u,v$ has $M$ bits. At scale $k$, divide the
+bits of each coordinate into successive groups of $k$. A block
+uses the same group in all $d+2$ coordinates. Thus even at the
+smallest scale a block has $8(d+2)h$ bits.
+
+\begin{lemma}\label{ru:basis}
+One can choose the binary bases in polynomial time so that on
+each block, fixing all the other bits of $u,v$ gives
+\begin{equation}\label{ru:pinned}
+          u=u_0+a s,\qquad v=v_0+b t,
+       \qquad s\in K_k^{d+1},\quad t\in K_k,
+       \qquad \Tr_{K/K_k}(ba^D)\ne0 .
+\end{equation}
+The parametrization in the free bits is affine and bijective onto
+these translates. The multipliers $a,b$ depend only on the block.
+\end{lemma}
+\begin{proof}
+Use one basis for all coordinates of $u$ and another for $v$.
+At $k=M$ use $a=b=1$. To split a block put $E=K_k$,
+$F=K_{k/2}$ and $c=\Tr_{K/E}(ba^D)$. Choose any basis
+$\lambda_1,\lambda_2$ of $E$ over $F$. We wish to use
+$a\lambda_i,b\mu_i$ on the two children. By transitivity the new
+traces are
+\[
+                   \Tr_{E/F}(c\lambda_i^D\mu_i).
+\]
+For each $i$ this forbids one line of values of $\mu_i$ over $F$,
+by nondegeneracy of the trace pairing. Choose $\mu_1$ outside its
+forbidden line, then $\mu_2$ outside its own forbidden line and
+$F\mu_1$. Three distinct directions suffice. At the smallest blocks
+complete each basis with an ordinary binary basis of $K_{8h}$.
+
+One can find an irreducible polynomial of degree $h$ over $\F_2$
+even by trial division in time polynomial in $q$. Build the tower
+by adjoining at each step a root of $Z^2+Z+c'$ for $c'$ of absolute
+trace one. Some basis element has this trace. The polynomial is
+irreducible since $z^2+z$ has trace zero.
+\end{proof}
+
+There is a reason for homogenizing before taking a trace. If $X$
+and $Y$ differ, the polynomial in $s$ obtained by applying
+$\Tr_{K/K_k}$ to the coefficients of
+$b(P_X-P_Y)(u_0+as)$ has highest homogeneous part
+\begin{equation}\label{ru:top}
+               \Tr_{K/K_k}(ba^D)(P_X-P_Y)(s).
+\end{equation}
+Whatever the translation $u_0$, this is nonzero. In particular
+the restriction remembers which table was used.
+
+\Needspace{8\baselineskip}
+\subsection{Circuit size for evaluating the table}
+
+\begin{lemma}\label{ru:upper}
+The function \eqref{ru:trace} with these bases belongs to
+$\mathrm P$ and has Boolean circuits of size $m^{1+o(1)}$.
+\end{lemma}
+\begin{proof}
+The construction and direct evaluation suffice for polynomial
+time. For the size bound, work in polynomial bases over $\F_q$
+with defining polynomials and embeddings fixed in advance.
+We use Kedlaya and Umans \cite[Theorem~7.1 and Corollary~7.2]{ru:ku}
+for modular composition in small characteristic. For a fixed number
+$r$ of variables, individual degrees below $e$ and modulus of degree
+$N$, their algebraic bound costs
+$(e^r+N)^{1+o(1)}$ field operations in our applications. More precisely,
+one may take any fixed exponent $1+\epsilon$ for sufficiently large
+parameters. For the interpolation points required in their theorem
+one may extend the coefficient field to have more than $Ne^\epsilon$
+elements, as in their corollary. All coefficient fields used this way
+have $O_d(\log m)$ bits per element, so each operation has Boolean
+cost polynomial in $\log m$.
+
+Here are the steps in the evaluation.
+\begin{enumerate}
+\item Interpolate the table one coordinate at a time. A pass consists
+of $q^{d-1}$ interpolations of degree less than $q$. For one of these,
+form the sum of the data at $y$ times $\prod_{z\ne y}(Z-z)$
+over $y\in\F_q$. Each product takes value one at $y$ since
+$(Z^q-Z)'=1$. A balanced tree computes products on the two halves
+and multiplies each partial sum by the opposite product before
+adding. Polynomial multiplication of length $r$ costs $r^{1+o(1)}$
+field operations here. For instance, split into $j$ parts and
+interpolate at $2j-1$ points. The exponent $\log_j(2j-1)$ approaches
+one as the fixed $j$ increases. Reduction modulo a fixed polynomial
+has the same bound by multiplying by the truncated reciprocal of
+the reversed modulus to get the reversed quotient.
+\item Convert a child field element to the parent basis by evaluating
+its polynomial at the fixed image of the child generator. This is
+univariate modular composition. Multiply by the fixed basis
+coefficients and add to join the children. At each scale the sum of
+the degrees is $O_d(m)$, and there are $O(\log m)$ scales. The
+smallest fields and any bounded degrees can also be handled directly.
+\item For $u=(Z,W)$ with $W\ne0$, evaluate the interpolated polynomial
+at $Z/W$ by modular composition in $d$ variables with $e=q$ and
+$N=M/h$. Multiply by $W^D$. Inversion in $K$ has the same exponent.
+Indeed $x\mapsto x^{q^i}$ is a modular composition with a fixed
+polynomial, and
+$x^{q^{i+j}-1}=(x^{q^i-1})^{q^j}x^{q^j-1}$ allows binary powering
+in the index. Use $x^{q^N-2}=(x^{q^{N-1}-1})^q x^{q-2}$.
+At $W=0$ use $(\sum_y X(y))\prod_i Z_i^{q-1}$ directly.
+Finally multiply by $v$ and apply the fixed linear functional giving
+the trace.
+\end{enumerate}
+These costs give $m^{1+o(1)}$ binary gates.
+\end{proof}
+
+\section{Correlation retained by a single block}
+
+For signs on a block put $\langle g,h'\rangle=\E gh'$ with the
+uniform distribution on its free bits. We also use this inner
+product when one vector is a zero-one indicator. The correlation
+of two Boolean functions means the absolute value of the inner
+product of their signs.
+
+\begin{lemma}\label{ru:exceptions}
+At a fixed block let $\mathcal G$ be any family of at most
+$2^{m/4+2}$ vectors of norm at most one, chosen before $X$.
+Apart from a proportion at most $2^{-m/3}$ of the tables $X$,
+\[
+          \left|\E_{\rm block}\, g\,(-1)^{f(X,u,v)}\right|
+                         \le 2^{-k/4}
+\]
+for every $g\in\mathcal G$ and every fixing of the other bits of
+$u,v$.
+\end{lemma}
+\begin{proof}
+Different tables may use different outside settings. On the same
+free bits $s,t$, compare $X$ with translations $u_0,v_0$ and $Y$
+with translations $u_1,v_1$ in \eqref{ru:pinned}. Averaging the product
+of the signs over $t$ gives zero unless
+\[
+   \Tr_{K/K_k}\big(b(P_X(u_0+as)-P_Y(u_1+as))\big)=0 .
+\]
+The two translations disappear from the leading part, which is
+still \eqref{ru:top}. Thus the inner product of the signs for
+different tables has magnitude at most $D2^{-k}$, by the polynomial
+root bound. In particular one need not count the outside settings.
+
+More generally, for a fixed $g$ of norm at most one, let
+$\eta>0$ with $D2^{-k}\le\eta^2/2$. Suppose that $r$ different
+tables each have a setting on which the absolute inner product
+with $g$ is at least $\eta$. Choose one sign vector for each table
+and negate it if necessary to make the inner product positive.
+By applying Cauchy--Schwarz to their sum,
+\begin{equation}\label{ru:list}
+              r^2\eta^2\le r+r(r-1)\eta^2/2,
+                   \qquad r\le 2\eta^{-2}.
+\end{equation}
+Take $\eta=2^{-k/4}$, which works since $k\ge8h$ and
+$D\le q^2$ for large $h$. The proportion of exceptional tables
+is at most $2^{-m}2^{m/4+2}2^{1+k/2}\le 2^{-m/3}$.
+\end{proof}
+
+A formula reading the chosen block $l$ times gives at most $2^{4l+1}$
+functions on the block when all other bits, constants and gate tables
+vary. Here the tree and the names and positions of the $l$ readings
+are fixed. Indeed, for $l>0$ prune to those leaves and suppress unary
+paths. There are $l-1$ binary branch points. Incorporate the unary
+functions into their truth tables, allowing also a unary function at
+the root. For $l=0$ there are only the two constants. This is the usual
+restriction count in Ne\v ciporuk's method.
+
+\begin{corollary}\label{ru:all}
+Fix a circuit computing \eqref{ru:trace}, and cut after the gates
+whose outputs are used at least twice. For all but a proportion
+$2^{-m/4}$ of the tables $X$ the following assertions hold
+simultaneously at every scale. Choose any block read at most $m/16$
+times and fix arbitrarily the other bits of $u,v$. On the remaining
+$(d+2)k$ random bits no record has probability greater than $2^{-k/4}$.
+\end{corollary}
+\begin{proof}
+The formula for a specified record is a conjunction, one test per cut
+and one for the output. Its shape is fixed as the record varies.
+Only constants and complements change. Its readings of each block
+are the same as in the original circuit. Thus we may include all its
+restrictions in Lemma~\ref{ru:exceptions}. Use the lemma for the
+fewer than $2M$ blocks at all scales. On the event of a given record
+the sign of $f$ is prescribed, so the absolute inner product with its
+indicator is the probability of that record.
+\end{proof}
+
+For example, after fixing the other bits one may ask $j$ further
+yes-or-no questions, choosing each from previous replies. Even
+with $X$ given, the chance of recovering the record from the answers
+is at most $2^{j-k/4}$, since there are at most $2^j$ possible guesses.
+This bounds average success over the free bits. A particular rare
+reply may determine everything.
+
+\section{A lower bound for a fixed record of answers}
+
+\begin{theorem}\label{ru:price}
+For an adaptive tree of formulas over arbitrary binary gates
+computing \eqref{ru:trace}, every path $z$ of probability $p>0$
+satisfies
+\[
+                   L(z)\big(\log(1/p)+\log m\big)\gg_d m^2 .
+\]
+Consequently
+\[
+                   \E L(T)\big(H(T)+\log m\big)\gg_d m^2.
+\]
+\end{theorem}
+\begin{proof}
+Write $l=L(z)$ and use the indicator formula for this path.
+For any available $k$ with $lk/M\le m/16$, some block has at most
+$m/16$ readings. Apply Lemma~\ref{ru:exceptions} to the restrictions
+of the indicator and average over $X$ and all the other bits. Then
+\begin{equation}\label{ru:atom}
+                           p\le 2^{-k/4}+2^{-m/3}.
+\end{equation}
+If $l\le m/16$ we can take $k=M$. But at most $l$ distinct bits
+suffice to force this path from any input on it, so $p\ge 2^{-l}$.
+Thus both $l$ and $\log(1/p)$ are $\gg M$ in this case.
+
+If $m/16<l\le mM/(256h)$ take the largest available $k$
+at most $mM/(16l)$. Then $k\ge mM/(32l)$ and
+$\log(1/p)\gg k$. For larger $l$ the term $\log m$ suffices.
+Since $M\gg_d m$, this proves the first assertion. Average its
+square root and apply Cauchy--Schwarz for the second.
+\end{proof}
+
+Using a sign in place of the indicator gives the promised uniform
+estimate. Every formula of positive cost $l\le mM/(256h)$ has
+correlation with $f$ at most
+\[
+                        2^{-\Omega_d(\min(m,m^2/l))}.
+\]
+A fixed path need not lead to an exact answer for this estimate
+to be useful. In any adaptive tree guessing $f$, put $b_z$ equal to
+$|\E[(-1)^f\mid T=z]|$. The proof gives \eqref{ru:atom} with
+$p b_z$ on the left, at every scale with $L(z)k/M\le m/16$.
+
+These estimates do not force large circuits. The circuit of
+Lemma~\ref{ru:upper} attains the lower bound on the product up to
+$m^{o(1)}$, since $H(T)\le m+(d+2)M$. A short circuit can afford
+to reuse nearly as much information as the entire input contains.
+
+\section{Changing the entries of the evaluation table}\label{ru:changes}
+
+Choose a block in \eqref{ru:pinned} and fix every bit of $u,v$
+outside it. All the remaining bits are uniform. Let $R_S(X)$ be
+the smallest number of \emph{bit} changes to $X$ giving a table $Y$
+for which some such choice admits a circuit with at most $S$ gates
+and correlation at least $1/q$ with $f(Y,u,v)$ on the block.
+The choice of block, the fixing and the circuit may all depend
+on the two tables. Gates have at most two inputs and may compute
+any Boolean function.
+
+We allow one further choice for free. Before giving the bits
+of $(s,t)$ in \eqref{ru:pinned} to the circuit one may make any
+invertible affine change of the $d+2$ coordinates over $K_k$.
+Use fixed binary bases to present these coordinates.
+
+\begin{theorem}\label{ru:radius}
+There are positive constants $c,C,\alpha$ depending at most on $d$
+such that for
+\begin{equation}\label{ru:range}
+                     h^4\le S\le \alpha m/\log m
+\end{equation}
+every table satisfies
+\[
+                  R_S(X)\le m/2-c\sqrt{m S\log S}.
+\]
+For a uniform random table, with probability tending to one,
+\[
+                  R_S(X)\ge m/2-C\sqrt{m S\log S}
+\]
+simultaneously throughout \eqref{ru:range}. This lower bound even
+holds with the smaller correlation threshold $2^{-k/4}$ at scale $k$.
+The first bound uses
+just one smallest block, with all outside bits zero, and computes
+the answer exactly there.
+\end{theorem}
+
+For ordinary approximation of a truth table by circuits the
+corresponding estimate is due to Andreev, Clementi and Rolim
+\cite{ru:acr}, see also Trevisan \cite{ru:trev}. Here the circuit
+is tested on an evaluation of the interpolating polynomial over
+a larger field. A small circuit for an approximating table would
+in general tell us little about this evaluation. We shall choose
+the approximation so as to keep the evaluation inexpensive.
+
+\subsection{Counting tables over all blocks and changes of basis}
+
+Fix a block, a change of coordinates and a circuit. By
+\eqref{ru:list} at most $2^{1+k/2}$ tables $Y$ can give correlation
+$2^{-k/4}$ or greater, even if each uses its own outside setting.
+The inner products are at most
+$D2^{-k}\le 2^{-3k/4}$.
+
+We can discard all scales
+\begin{equation}\label{ru:big}
+                       k>4S+4h
+\end{equation}
+except for the zero table. Indeed, the circuit reads at most
+$2S+1$ distinct transformed bits. For fixed $s$ these are affine
+functions of $t$. Write their linear parts as
+$t\mapsto\Tr_{K_k/\F_2}(\beta t)$ and let $V$ be the binary span of
+the coefficients $\beta$. Averaging the product of the two signs
+over $t$ gives zero unless
+\[
+              \Tr_{K/K_k}\big(bP_Y(u_0+as)\big)\in V.
+\]
+For nonzero $Y$ this polynomial in $s$ has degree $D>0$. Each
+specified value occurs with probability at most $D2^{-k}$.
+The correlation is thus at most $2^{2S+1}D2^{-k}<2^{-k/4}$
+under \eqref{ru:big}.
+
+On the remaining scales we have $k=O(S)$. Naming a block costs
+$O(\log m)$ bits, the affine change costs $O_d(k)$ bits, and
+the circuit costs $O_d(S\log S)$ bits by listing gates and
+their arguments. Since $h=O(S)$, altogether at most
+$2^{O_d(S\log S)}$ tables $Y$ work. The same count applies with threshold
+$2^{-k/4}/2$, increasing the right hand side of \eqref{ru:big}
+by four.
+
+For each fixed $Y$ the probability that a uniform $X$ differs in
+at most $m/2-a$ bits is at most $\exp(-2a^2/m)$. Taking
+$a=C\sqrt{mS\log S}$, summing over these $Y$ and then over
+$S$ proves the lower bound for large enough $C$. Decrease
+$\alpha$ so this bound is positive throughout the range.
+
+\subsection{Evaluating a rectangular array of coefficients}
+
+Put $B=K_{8h}$. We need to allow an arbitrary rectangular array
+of coefficients. The following estimate saves a logarithmic factor
+over performing the field additions one at a time.
+
+\begin{lemma}\label{ru:eval}
+Let $A$ be a fixed polynomial over $B$ of individual degrees
+less than $2^{r_i}$ in $d$ variables. Put $N=2^{\sum r_i}\ge2$.
+For $r_i\le h$, its evaluation on $B^d$ uses
+\[
+                O\!\left(\frac{hN}{\log N}+ h^2\sqrt N+d h^3\right)
+\]
+binary gates, with an absolute constant.
+\end{lemma}
+\begin{proof}
+Split the bits of the exponents into two nearly equal groups.
+By repeated squaring and forming subset products, compute the two
+lists of monomials $(x_i),(y_j)$ belonging to these groups. Each
+list has length at most $2\sqrt N$. This takes
+$O(d h^3+h^2\sqrt N)$ gates with ordinary field operations.
+We must compute $\sum_{ij}a_{ij}x_i y_j$.
+
+Multiplication in an extension of $\F_2$ of degree $8h$ has
+bilinear rank $O(h)$ \cite[Theorem~1.3]{ru:bprs}. Write
+\[
+         ab=\sum_{\nu=1}^{O(h)}c_\nu\lambda_\nu(a)\mu_\nu(b)
+\]
+with $c_\nu\in B$ and binary linear forms
+$\lambda_\nu,\mu_\nu$. For each $\nu$ multiply the fixed binary
+matrix $(\lambda_\nu(a_{ij}))$ by the bit vector
+$(\mu_\nu(y_j))_j$. This takes $O(N/\log N)$ gates by the usual
+grouping argument. Split the columns into groups of
+$\max(1,\lfloor(\log N)/4\rfloor)$ and compute all subset sums
+in each group. Each row now uses one sum per group.
+
+Forming the input forms and assembling the outputs
+$\sum_j a_{ij}y_j$ from these binary products takes
+$O(h^2\sqrt N)$ gates. The final scalar product with the $x_i$
+costs as much again.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{ru:radius}]
+Take $N$ the largest power of two at most
+$\lambda S\log S/h$ with $\lambda>0$ a small constant.
+We can write $N=\prod_i2^{r_i}$ with $0\le r_i\le h$ and
+some $r_i<h$, since $N<q^d$. For each $i$ take a binary subspace
+$U_i$ of $\F_q$ of dimension $h-r_i$ and put
+\[
+                     L_i(Z)=\prod_{u\in U_i}(Z-u).
+\]
+This polynomial is additive. Indeed, on enlarging a subspace by
+one direction $a$ the polynomial $L$ changes to
+$L(Z)^2-L(a)L(Z)$, starting at $Z$. Thus $L_i$ has
+$2^{r_i}$ values on $\F_q$, each equally often. Write
+$L(y)=(L_i(y_i))_{i=1}^d$.
+
+Choose $J$ uniformly from the polynomials over $\F_q$ of total
+degree at most three. Its values at any four distinct addresses
+are independent and uniform. To interpolate at one address while
+vanishing at the other three, multiply three affine forms, one
+separating the chosen address from each of the others.
+Thus any four distinct bits in the table of $X+J$ are independent
+and fair, including bits of the same field element.
+
+Divide the $m$ positions according to $L(y)$ and their bit position
+in the field element. There are $Nh$ equal groups. In each group
+of size $b'=m/(Nh)$ let $Z$ be the sum of the corresponding signs.
+Then
+\[
+          \E Z^2=b',\qquad \E Z^4\le3(b')^2,\qquad
+          \E|Z|\ge(\E Z^2)^{3/2}/(\E Z^4)^{1/2}\ge\sqrt{b'/3}.
+\]
+For some $J$ the sum of these absolute values is at least
+$\sqrt{mNh/3}$. Take the majority bit of $X+J$ in each group.
+At each value of $L$ these $h$ bits form a field element.
+Interpolate this smaller table on the product of the images of the
+$L_i$, obtaining $A$ of individual degrees below $2^{r_i}$.
+The table
+\[
+                            Y(y)=J(y)+A(L(y))
+\]
+therefore differs from $X$ in at most
+$m/2-\tfrac12\sqrt{mNh/3}$ bits.
+
+This formula already gives the required polynomial at $W=1$.
+Its degree in variable $i$ is at most
+$\max(3,(2^{r_i}-1)2^{h-r_i})<q$. Its total degree is below $D$,
+since some $r_i<h$. Thus at $W=0$ the homogenization vanishes.
+On the smallest block with the other bits zero, the answer is
+\[
+          \Tr_{B/\F_2}\big(\Tr_{K/B}(ba^D)\,t P_Y(s)\big).
+\]
+All computations now take place in $B$. For the last coordinate
+$W$ of $s$ nonzero, divide by it, evaluate $J$ and $A\circ L$,
+and restore the factor $W^D$. The additive polynomials use only
+powers of two as exponents. Apart from evaluating $A$, everything
+costs $O_d(h^3)$ gates using ordinary powering and field operations.
+
+Since $S\ge h^4$, we have $\log N\gg\log S$ and
+$h^2\sqrt N=o(S)$ uniformly. Lemma~\ref{ru:eval} fits the
+whole computation in $S$ gates for $\lambda$ sufficiently small.
+As $Nh\gg S\log S$, the claimed saving follows.
+\end{proof}
+
+\subsection{The information left after the changes}
+
+\begin{corollary}\label{ru:robust}
+With probability tending to one over $X$, simultaneously for all
+$S$ in \eqref{ru:range} and all $Y$ within
+$m/2-C\sqrt{mS\log S}$ changes, the following holds.
+For any adaptive tree computing $f(Y,u,v)$ from $u,v$, every
+path $z$ of probability $p>0$ satisfies
+\[
+                 L(z)\big(\log(1/p)+\log m\big)\gg_d m S .
+\]
+Here $C$ may be increased by an absolute factor.
+\end{corollary}
+\begin{proof}
+Fix a path and a block in which the path reads at most $S$ bits,
+counting repetitions. After any fixing outside the block, its
+indicator has a formula with at most $S$ gates. Indeed suppress
+unary paths and absorb complements into the binary gates.
+The absolute inner product of this indicator with the correct
+sign is its probability on the block. Writing the indicator as half
+the sum of two signs, one constant, bounds this probability by
+$2^{-k/4}$ by the stronger assertion of Theorem~\ref{ru:radius}.
+Average over the other bits. The argument of Theorem~\ref{ru:price}
+now applies with $L(z)k/M\le S$ in place of $L(z)k/M\le m/16$.
+\end{proof}
+
+For example, take $S=\lfloor m/(\log m)^2\rfloor$. One can change
+$m/2-O_d(m/\sqrt{\log m})$ bits and still every circuit of size
+$m^{1+o(1)}$ computing the evaluation of the altered table has
+\[
+                       \max_z\Pr(T=z)\le 2^{-m^{1-o(1)}} .
+\]
+Such circuits always exist by hardwiring $Y$ in Lemma~\ref{ru:upper}.
+
+\section{Constructing the table uniformly}\label{ru:choice}
+
+There remains a uniformity question. Can we write down a good table
+quickly? Even a weaker bound leads to a familiar hypothesis.
+Write $\mathrm E=\bigcup_{a>0}\mathrm{DTIME}(2^{an})$.
+We use the almost-everywhere form of the exponential hardness
+hypothesis of Impagliazzo and Wigderson \cite{ru:iw}.
+
+\begin{theorem}\label{ru:equiv}
+The following are equivalent.
+\begin{enumerate}
+\item There are a language in $\mathrm E$ and $\delta>0$ such that
+on every sufficiently large input length $n$ its circuit size is
+at least $2^{\delta n}$.
+\item For some fixed $d$, on input $1^m$, $m=hq^d$, $q=2^h$, one
+can write $X$ in time polynomial in $m$ with $R_q(X)>0$ for
+all sufficiently large $h$.
+\item For some fixed $d$ one can make the same construction so that
+even after changing up to $m/2-m/q$ bits of $X$ no block with any
+outside setting has correlation at least $1/q$ with a circuit using
+at most $q$ AND gates and arbitrary XOR gates and constants.
+\end{enumerate}
+\end{theorem}
+
+The last condition allows all binary affine observations for free.
+It bounds multiplicative complexity. It implies the second condition
+since one AND and affine operations realize any two-bit gate.
+In turn the second implies the first. Take a smallest block and
+set all remaining coordinates to zero. Its input length is $8(d+2)h$.
+Writing $X$ and evaluating \eqref{ru:trace} take time $2^{O_d(h)}$,
+and the exact circuit size exceeds $2^h$. At length $n$ take
+$h=\lfloor n/(8(d+2))\rfloor$ and ignore the extra bits.
+Restriction preserves the lower bound.
+
+For the other direction we use the polynomial encoding and local
+list decoding of Sudan, Trevisan and Vadhan \cite[\S5]{ru:stv}.
+Here the free bits can specify just a translate of a subfield in
+each coordinate. The outside bits may change every lower coefficient
+of the encoding. Homogeneity in \eqref{ru:top} lets us read the
+requested entry from the leading coefficient alone. We give the
+details to keep the size of the reconstruction independent of
+the possibly much larger ambient field.
+
+\subsection{Recovering one table entry}
+
+\begin{lemma}\label{ru:decode}
+For an absolute constant $A$ and $q$ sufficiently large for $d$,
+if a circuit of multiplicative complexity at most $q$ has correlation at least $1/q$
+on one block with any specified outside values, then the table
+$y\mapsto X(y)$ on $dh$ bits has a circuit of size at most $q^A$.
+\end{lemma}
+\begin{proof}
+Write $B=K_{8h}\subseteq K_k$, $Q=|B|=q^8$ and
+$\tr=\Tr_{B/\F_2}$. Choose $\theta\in K_k$ so that
+\[
+                     \Tr_{K/B}(b\theta a^D)=1.
+\]
+This is possible by \eqref{ru:pinned}, transitivity and the
+nondegenerate trace pairing over $B$. Complement the approximating
+circuit if needed so that its sign $g$ has positive inner product
+with the desired sign.
+
+Given $y\in\F_q^d$ we wish to read $X(y)$. Choose $r\in K_k^{d+1}$
+and $w\in K_k$ independently and uniformly. Test the circuit on all
+$Q^2$ inputs obtained from \eqref{ru:pinned} by putting
+\begin{equation}\label{ru:line}
+              s=r+z(y,1),\qquad t=w+\theta\psi,
+                   \qquad z,\psi\in B.
+\end{equation}
+For each fixed $z,\psi$ this is a uniform input on the block.
+The correct signs on this array are
+\[
+             (-1)^{e(z)+\tr(\psi R(z))},\qquad
+ R(z)=\Tr_{K/B}\big(b\theta P_X(u_0+a(r+z(y,1)))\big).
+\]
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \begin{scope}[shift={(1.7,0)}]
+  \foreach \k in {-.55,.45} {
+    \draw[black!55] (-1.2,{-1.2*\k})--(1.55,{1.55*\k});
+  }
+  \draw (-1.2,-.12)--(1.55,.155);
+  \draw[->] (.2,.02)--(1.1,.11);
+  \node[markpoint,label=below:{$r$}] at (0,0) {};
+  \node[anchor=west] at (1.55,.155) {$(y,1)$};
+  \node[anchor=north] at (.2,-.95) {fixed $r$, varying $y$};
+ \end{scope}
+ \begin{scope}[shift={(7.6,0)}]
+  \draw[black!55] (-.48,0)--(4.55,0);
+  \foreach \x in {0,.32,.64,.96,1.28,1.6,1.92,2.24,2.56,2.88,3.2,3.52,3.84,4.16}
+   \fill[black!45] (\x,0) circle[radius=1pt];
+  \foreach \x/\u/\v in {.32/0/\alpha,1.92/\alpha/0,3.52/\beta/{\alpha+\beta}} {
+   \node[markpoint] at (\x,0) {};
+   \node at (\x,.38) {$\u$};
+   \node at (\x,-.39) {$\v$};
+  }
+  \node[anchor=east] at (-.57,.38) {$z$};
+  \node[anchor=east] at (-.57,-.39) {$z+\alpha$};
+  \draw[->] (.32,.62) to[bend left=20] (1.92,.62);
+  \node[anchor=north] at (1.92,-.95) {fixed coset, varying $r$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The same $r$ serves every request on the left. On the
+right, replace it by $r+\alpha(y,1)$ in one fixed coset.
+The same points now have the lower labels. The column at which we
+check the list moves from label $0$ to the old label $\alpha$.}
+\label{fig:ru:anchor}
+\end{figure}
+The bit $e(z)$ need not be known. Taking traces of the coefficients
+makes $R$ a polynomial over $B$ of degree at most $D$, with
+\begin{equation}\label{ru:leading}
+           [z^D]R=P_X(y,1)=X(y),\qquad
+           R(0)=\Tr_{K/B}\big(b\theta P_X(u_0+ar)\big).
+\end{equation}
+In particular $R(0)$ does not depend on $y$.
+
+\smallskip
+\noindent\emph{Making the list.}
+For each $z$, list the $\beta\in B$ for which
+\[
+       \left|\E_\psi\,g(z,\psi)(-1)^{\tr(\psi\beta)}\right|
+                              \ge 1/(4q),
+\]
+where $g(z,\psi)$ abbreviates the circuit sign on \eqref{ru:line}.
+Orthogonality bounds the list by $16q^2$. The expected inner
+product of the two sign arrays is at least $1/q$. Hence with
+probability at least $1/(2q)$ the inner product is at least
+$1/(2q)$. In that case $R(z)$ belongs to the list at $Q/(4q)$
+or more values of $z$.
+
+Find \emph{all} polynomials of degree at most $D$ meeting this last
+condition. There are at most $256q^3$ of them, and the search costs
+$q^{O(1)}$ operations. Indeed interpolate a nonzero polynomial
+$H(Z,Y)$ vanishing at all listed pairs with
+\[
+                   \deg_Z H<Q/(8q),\qquad \deg_Y H\le256q^3 .
+\]
+There are more free coefficients than the $16q^2Q$ possible
+conditions. For a candidate $S$, the polynomial $H(Z,S(Z))$
+has degree less than $Q/(4q)$ since $D\le q^2$ and $q$ is large.
+It must vanish identically. Thus $Y-S(Z)$ divides $H$.
+
+For completeness, the root search of Roth and Ruckenstein
+\cite{ru:rr} works here as follows. Remove the largest common power
+of $Z$, try all roots $c$ of the resulting $H(0,Y)$ and continue
+with $H(Z,c+ZY)$ on that branch. This reads the coefficients of
+$S$ in increasing order. A root of multiplicity $j$ contributes at
+most degree $j$ to the next polynomial at $Z=0$, after removing
+common powers. Indeed the term $Z^jY^j$ has nonzero coefficient,
+and every higher power of $Y$ carries a higher power of $Z$.
+So the total number of branches at each depth is at most the
+original $Y$-degree. After $D+1$ steps check the candidates against
+the lists.
+
+\smallskip
+\noindent\emph{Choosing the right polynomial.}
+Supply the one value $R(0)$ from \eqref{ru:leading} as advice for
+the chosen $r$. Keep a candidate only if its value there agrees.
+If just one survives, report its coefficient of degree $D$.
+Otherwise give no answer.
+
+Fix $y,w$ and the coset $r+B(y,1)$, leaving $r$ uniform in it
+(Figure~\ref{fig:ru:anchor}).
+The array of circuit replies now changes only by a translation in
+$z$. The entire list of qualifying polynomials translates with it,
+as does the true polynomial. Thus the check compares the same
+polynomials at a uniform point of $B$. The probability that any
+incorrect candidate agrees there is at most
+\[
+                         256 q^3 D/Q=o(1/q).
+\]
+This remains true even if the correct polynomial is missing from
+the list. Consequently the correct entry is reported with probability
+at least $1/(2q)-o(1/q)$ and a wrong entry with probability $o(1/q)$.
+
+Repeat $O(q^2\log m)$ times independently and take a majority of
+the answers, ignoring abstentions. The bounded independent scores
+$+1,0,-1$ for correct, absent and wrong answers have mean
+$\gg1/q$. The exponential bound for their sum makes the error
+less than $1/m$ at each $y$. One choice of the trials works for
+all $q^d$ entries.
+
+Finally hardwire this choice. The large field operations in
+\eqref{ru:line} do not have to be carried out by the circuit.
+The free bits in \eqref{ru:line} are affine in the $dh$ bits
+of $y$. In any circuit with $q$ AND gates each argument of each AND,
+and the final answer, is affine in the inputs and earlier products.
+After substitution one therefore needs only $2q+1$ affine forms
+in at most $dh+q$ bits. Their coefficients are fixed. The remaining computations use only the field
+$B$ and tables of size polynomial in $q$. Since $d\le q$ and
+$D\le q^2$ for all sufficiently large $q$, the exponent in the
+circuit bound is absolute.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{ru:equiv}]
+First construct the table without allowing changes. Take
+$d_0>A/\delta$ and use the language in the first assertion at length
+$d_0 h$. At each address put its answer in one bit of the field
+element and use zero for the others. Computing the table takes time
+polynomial in its length. By Lemma~\ref{ru:decode}, even one failure
+of the correlation bound would give a circuit of size
+$q^A<2^{\delta d_0 h}$ for the original language.
+
+Now take a fixed integer $a>A$. Use this first construction with
+$ah$ in place of $h$ and keep one smallest block, setting all outside
+bits to zero. The resulting Boolean function on $dh$ bits, where
+$d=8(d_0+2)a$, has correlation less than $q^{-a}$ with every
+circuit of size at most $q^a$.
+
+Use this function as the data for a second construction at
+$q=2^h$. Repeat its bit in all $h$ positions of each field element.
+The whole table is still computable in time polynomial in $m$.
+If a table $Y$ within $m/2-m/q$ changes failed the last assertion,
+Lemma~\ref{ru:decode} would give a circuit of size at most $q^A$
+computing $Y$. At some fixed bit position this agrees with the data
+on a fraction at least $1/2+1/q$ of addresses. Its correlation
+is at least $2/q>q^{-a}$, a contradiction.
+\end{proof}
+
+\subsection{What would follow from \texorpdfstring{$\mathrm P=\mathrm{NP}$}{P = NP}?}
+
+For exponential hardness of $\mathrm E$ alone one can use the
+usual counting argument. A truth table of length $2^n$ can avoid
+all circuits of size $2^n/(100n)$. Whether some such table extends
+a prescribed prefix asks for a table and then tests every small
+circuit, in the polynomial hierarchy in $2^n$. Under
+$\mathrm P=\mathrm{NP}$ one can therefore construct the table in
+time $2^{O(n)}$.
+
+\begin{proposition}\label{ru:pn}
+If $\mathrm P=\mathrm{NP}$, then for every fixed $d$ one can
+construct in time polynomial in $m$ a single table $X$ satisfying
+the lower bound for $R_S(X)$ in Theorem~\ref{ru:radius} and the
+conclusion of Corollary~\ref{ru:robust} throughout \eqref{ru:range}.
+The implied constants may change.
+\end{proposition}
+\begin{proof}
+Use the two decoders below, in Theorem~\ref{ru:avoidthm} and
+the paragraph on rare monochromatic events. The first covers
+violations of the radius bound at correlation $1/q$. The second
+covers all the path indicators needed in Corollary~\ref{ru:robust}.
+Under $\mathrm P=\mathrm{NP}$ both run in polynomial time.
+Increase the constant in the radius so that each description,
+including a bit naming the decoder, has length at most $m-1$.
+Then some table has no description. Finding it requires only
+testing whether a prefix extends to a table missed by every
+description. This test is in the polynomial hierarchy, so the
+same assumption gives a polynomial-time construction.
+\end{proof}
+
+\begin{proof}[An alternative proof by sampling and isolation]
+We can test a proposed table without decoding. Quantify over
+$S$, nearby $Y$, the block, outside bits, affine change and circuit,
+as in the definition of $R_S$. All descriptions have polynomial
+length in $m$. Round logarithms in the budgets up, changing the
+constants if necessary.
+
+First sample $m^4$ block inputs independently. Accept when the
+absolute mean of the sign products is below $3/(4q)$. For absolute
+correlation at most $1/(2q)$ or at least $1/q$, the error is
+$2^{-\Omega(m^2)}$, since $q\le m$. If the test uses $r$ random
+bits, ask whether $r+1$ translates of its accepting set cover
+$\F_2^r$ \cite{ru:laut}. At acceptance probability at least $3/4$,
+random translates miss at most $2^r4^{-r-1}$ points in expectation.
+Below $1/(r+1)$ a cover is impossible.
+
+Next put $\ell=(d+2)k$. Whenever the correct bit is constant
+on a circuit's accepting set, require $\ell+1$ binary linear maps
+to $\ell-k/4+1$ bits, each accepted input being alone in its fibre
+among accepted inputs for at least one map. At density at most
+$2^{-k/4}$ a random map fails to isolate a given input with
+probability at most $1/2$. Independent choices work by a union
+bound. Conversely, counting images bounds the density by
+$2(\ell+1)2^{-k/4}\le 2^{-k/8}$ for large $h$. This suffices in
+the proof of Corollary~\ref{ru:robust}.
+
+The stronger random bound in Theorem~\ref{ru:radius} passes both
+tests, since $k\ge8h$. Both use a fixed number of quantifier
+alternations, even after asking for a passing table with a given
+prefix. Under $\mathrm P=\mathrm{NP}$ we may therefore choose
+the bits successively in polynomial time.
+\end{proof}
+
+In particular, proving that the choice in Theorem~\ref{ru:equiv}
+is impossible would separate $\mathrm P$ and $\mathrm{NP}$.
+The converse direction calls for care. The construction is already
+a consequence of exponential circuit hardness in $\mathrm E$.
+The unrestricted lower bound of Theorem~\ref{ru:price} supplies
+no such hardness, since a short circuit can afford an extensive
+record of reused values.
+
+% avoidru23
+\subsection{One short description for a whole table}
+\label{ru:avoidsec}
+
+For range avoidance one is given a circuit from $n-1$ to $n$ bits
+and seeks a missing string. The following construction uses a
+single call to this problem \cite{ru:korten}. It concerns the original correlation
+threshold in Section~\ref{ru:changes}.
+
+\begin{theorem}\label{ru:avoidthm}
+For fixed $d$, given $1^m$ with $m=hq^d$ as above, one can construct in polynomial time a
+circuit from $m-1$ bits to $m$ bits such that each missing string $X$
+satisfies the lower bound in Theorem~\ref{ru:radius} at correlation $1/q$ for every $S$
+in \eqref{ru:range}, with suitable constants. In the same construction
+one can also require
+\[
+ \operatorname{dist}(X,Y)>m/2-C_d\sqrt m\,S
+\]
+whenever a block of the table $Y$ admits correlation at least $1/q$
+with at most $S$ AND gates and arbitrary XOR gates and constants,
+for $h\le S\le c_d\sqrt m$. In this second assertion all binary
+affine changes are allowed.
+\end{theorem}
+
+\begin{proof}
+We show how to describe any table $Y$ having the given correlation
+using $O_d(S\log S)$ bits in the first case and $O_d(S^2)$ in the
+second. The description has a deterministic decoder running in
+time polynomial in $m$. There is no outside setting in the
+description.
+
+Use $B=K_{8h}$, $Q=q^8$, and the multiplier $\theta$ of
+Lemma~\ref{ru:decode}. Complement the predictor if necessary.
+Partition the block into translates
+\[
+                 s=s_0+v,\qquad t=t_0+\theta\psi,
+             \qquad (v,\psi)\in B^{d+1}\times B.
+\]
+On one translate the inner product of signs remains at least $1/q$.
+For the first bound, \eqref{ru:big} allows us to take $k=O(S)$
+unless $Y$ is zero. Record the block, the change of coordinates,
+the predictor and $s_0,t_0,\theta$. These cost
+$O_d(S\log S)$ bits. For the second bound simply record the
+predictor restricted to this translate. Its AND arguments and
+output are $2S+1$ affine forms in $8(d+2)h$ bits and previous
+products. This costs $O_d(S^2)$, whatever the scale.
+
+We have reduced the problem to a predictor $g(v,\psi)$ on
+$B^{d+1}\times B$. The correct signs there are
+\[
+                     (-1)^{e(v)+\tr(\psi R(v))}.
+\]
+Here $e$ is unknown and $R$ has total degree at most $D$ over $B$
+with homogeneous part of degree $D$ equal to $P_Y$. The latter
+assertion follows by taking the coefficient traces as in
+\eqref{ru:leading}. We need only $P_Y$.
+
+Choose a uniform anchor $r\in B^{d+1}$. Give $r$ and $R(r)$ as
+additional advice, using $O_d(h)$ bits. For every nonzero direction
+$u\in B^{d+1}$ run the line procedure of Lemma~\ref{ru:decode}
+on the array $g(r+zu,\psi)$ with $z,\psi\in B$ and this anchor
+value. Report the leading coefficient or an erasure. This is the
+same list computation as before. Averaging over $r$ gives the
+original inner product for each fixed direction, and translating
+$r$ along the line gives the same bound for incorrect answers.
+Thus the probability of a correct $P_Y(u)$ is at least
+$1/(2q)-O(q^{-3})$ and the probability of a wrong answer is
+$O(q^{-3})$. For $u=0$ report zero.
+
+Some one anchor gives correct answers on at least $1/(3q)$ of all
+directions and errors on at most $1/(100q)$. Indeed by Markov's
+inequality the probability of violating the error bound is
+$O(q^{-2})$. Removing those anchors decreases the average correct
+fraction by at most this amount.
+
+Fix such an anchor. For any $y\in\F_q^d$ put $u_0=(y,1)$.
+Read the direction answers at the points
+\[
+                     u_0+az+bz^2,\qquad z\in B^* ,
+\]
+where $a,b\in B^{d+1}$ are uniform and independent. At any two
+different nonzero $z$ the points are uniform and independent, by
+the two by two determinant. Score a correct answer as $1$, an
+erasure as $0$ and a wrong answer as $-1$. The sum has expectation
+at least $(Q-1)/(4q)$ and variance at most $Q$. With probability
+$1-o(1)$ the sum exceeds $2D$.
+
+On every such curve recover the polynomial of degree at most $2D$
+by unique decoding after dropping erasures. Explicitly, for $n'>2D$
+answers $v_z$ set $e'=\lfloor(n'-2D-1)/2\rfloor$ and solve
+\[
+             A(z)=B'(z)v_z,\qquad
+             \deg A\le 2D+e',\qquad \deg B'\le e'
+\]
+for a nonzero pair. The error locator times the desired polynomial,
+and the locator itself, give a solution. For any solution $A$ minus
+$B'$ times the desired polynomial vanishes at more points than its
+degree. Thus division recovers the polynomial. Ignore failed decodings.
+Enumerate all $a,b$ and take the majority value at zero. This gives
+$P_Y(y,1)=Y(y)$. All field sizes and loop lengths are polynomial
+in $m$ for fixed $d$. Every invocation uses the same advice.
+
+Finally describe a nearby $X$ by the description of $Y$ and the
+index of the set of changes in the appropriate Hamming ball.
+The ball of radius $m/2-u$ has at most $2^{m}\exp(-2u^2/m)$
+elements. With the stated radii this saves more bits than the
+description costs for $C_d$ sufficiently large, including tags
+and lengths. Round the saving down to an integer, and if necessary
+reduce the upper constants on $S$. Binomial coefficients count
+completions of prefixes and hence give polynomial-time decoding.
+Pad descriptions to $m-1$ bits and return zero on malformed inputs.
+Unroll the decoder to obtain the claimed circuit.
+\end{proof}
+
+\paragraph{Rare monochromatic events.}
+A related decoder for Corollary~\ref{ru:robust} can use an
+$\mathrm{NP}$ oracle. Suppose that a circuit $C$ with $S$ gates
+accepts a fraction $\rho>2^{-k/4}$ of a block and the correct
+bit has one fixed value on this event. The argument of
+\eqref{ru:big} applies to the indicator itself and gives $k=O(S)$
+for a nonzero table. Record the block, change of coordinates,
+$C$ and this fixed value.
+
+Over $K_k$ introduce polynomials $R,U$ of degree at most $D$.
+Constrain the homogeneous part of $R$ of degree $D$ to equal
+$\Tr_{K/K_k}(ba^D)P_Y$, and on every accepted input require
+\[
+                  \Tr_{K_k/\F_2}(tR(s)+U(s))
+\]
+to have the given value. These are linear equations in the
+binary coefficients and the unknown table. They include the
+true solution by taking coefficient traces. There are polynomially
+many unknowns for fixed $d$. To generate a spanning set of the
+augmented equation rows, ask successively for an accepted input
+whose row is outside the current span. Each request uses an
+$\mathrm{NP}$ test and prefix search.
+
+The projection of the solution space onto the table coordinates
+has at most $2/\rho$ points. Indeed choose one solution for each
+table. The corresponding signs have pairwise inner products of
+magnitude at most $D2^{-k}$ by their distinct top parts. Each
+has absolute inner product $\sqrt\rho$ with the event indicator
+divided by $\sqrt\rho$. Apply \eqref{ru:list}. Thus $k/4+1$ bits
+suffice to specify the desired point in an affine basis obtained
+by elimination. The same Hamming ball encoding covers every
+violation of the path argument. This last decoder is in
+$\mathrm{FP}^{\mathrm{NP}}$. Under $\mathrm P=\mathrm{NP}$
+it too becomes an ordinary polynomial-time decoder.

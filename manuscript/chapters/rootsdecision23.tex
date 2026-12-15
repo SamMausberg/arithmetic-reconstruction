@@ -1,0 +1,249 @@
+\newcommand{\HC}{\mathrm{HC}}
+
+\noindent
+Suppose the answers to a question are the roots of a polynomial
+in one variable. Recognizing a proposed answer might be easier
+than adding up all the answers. We exhibit a case where one can
+read a proposed answer a bit at a time, whereas the sum gives
+the Hamiltonian cycle polynomial.
+
+Write $m=n^2$ with $n\ge2$. Index the variables $X_e$ by
+the arcs of a complete directed graph on $n$ vertices, including
+loops. For $\eta\in\{0,1\}^m$ put
+\[
+        P_\eta(X)=[\eta\text{ is one Hamiltonian cycle}]
+                         \prod_{e\in\eta}X_e .
+\]
+Their sum is $\HC_n(X)$. The reduction from the tour polynomial to a defining equation
+is unconditional. With the lower bounds of
+\cite[Theorem~1.1]{cr:open} or \cite[Theorem~1.1]{cr:anth}
+they give superpolynomial circuit lower bounds. We use those
+results as external inputs. We count binary additions,
+subtractions and multiplications with field constants allowed.
+
+\section{Testing rational roots of an irreducible polynomial}
+
+\begin{theorem}\label{rd:main}
+There is an explicit family $F_n$ of absolutely irreducible
+polynomials over $\mathbb Q$, monic of degree $2^{n^2}$ in
+one variable $z$, with the following properties.
+\begin{enumerate}
+\item On rational inputs, deciding $F_n=0$ and counting the
+multiplicity of the proposed root $z$ take deterministic time
+polynomial in the input length.
+\item If a single polynomial $G$ has the same zero set over
+$\mathbb C$ as $F_n$, then
+\[
+                   \operatorname{size}(\HC_n)
+                       \le O(\operatorname{size}(G)+1)
+\]
+over $\mathbb C$. No degree bound on $G$ is needed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use a new variable $s_i$ for each arc and take both choices
+of sign in
+\[
+   \sigma_i^2=1+s_i^2,\qquad a_i=(1+\sigma_i)/2.
+\]
+At $s=0$ these choices recover the bits $\eta_i$. We need
+one circuit $P(X,a)$ extending $P_\eta(X)$ with controlled
+growth away from the bits.
+
+For each row $v$ of $a$ include a factor
+$\sum_j v_j\prod_{k\ne j}(1-v_k)$, and do the same for each
+column. On bits their product tests for a permutation. Multiply
+by
+\[
+        \prod_{k=1}^{n-1}\big(1-(a^k)_{11}\big)
+                    \prod_e(1-a_e+a_e X_e),
+\]
+where $a^k$ is a matrix power. The first product excludes
+a return to vertex one before step $n$. This defines $P$.
+
+For real inputs set
+\[
+    R=\prod_i(2+s_i^2+X_i^2),\qquad A=(2nR)^{8m}.
+\]
+Then $|P(X,a)|\le A$ on every branch. Indeed $|a_i|$,
+$|1-a_i|$ and $|X_i|$ are at most $R$. Each row or column
+factor costs at most $nR^n$, each return factor at most
+$2(nR)^k$, and each arc factor at most $2R^2$.
+
+Put
+\[
+  w_i=4^{i-1}\prod_{j<i}(1+s_j^2),\qquad
+  C_\sigma=4A\sum_i w_i\sigma_i+P(X,a),\qquad
+  F_n=\prod_\sigma(z-tC_\sigma).
+\]
+The product runs over all sign choices. It is a polynomial
+over $\mathbb Q$ since its expansion is invariant under each
+sign change.
+
+For $t\ne0$ a proposed root must give $z/t=C_\sigma$.
+The absolute values $w_i|\sigma_i|$ increase by a factor at
+least four. Thus all preceding terms of the sum have total
+absolute value at most a third of the current term. The error
+$P/(4A)$ has absolute value at most $1/4$. The sign of
+$z/t$ therefore gives the last sign. Subtract its contribution
+and continue in decreasing order. This proves that the
+$2^m$ answers are distinct on every real input.
+
+Over $\mathbb C(s,X,t)$ the square classes of the $1+s_i^2$
+are independent, by taking orders at $s_i=\sqrt{-1}$. The
+extension obtained by adjoining their square roots thus has
+all independent sign changes. They act transitively on the
+distinct roots. This proves irreducibility over the function
+field, and monicity proves absolute irreducibility of $F_n$.
+
+There are plenty of rational zeros. In fact they are Zariski
+dense, by taking $\sigma_i=(v_i+v_i^{-1})/2$ and
+$s_i=(v_i-v_i^{-1})/2$ with rational $v_i\ne0$ and then
+forming $z$ by the displayed formula. This parametrization
+covers the hypersurface over the algebraic closure.
+
+On rational inputs no arithmetic with arbitrary sums of square
+roots is necessary. If one $1+s_i^2$ is not a rational square,
+the splitting field over $\mathbb Q$ admits an automorphism
+changing at least one sign. No branch value can be rational
+by distinctness. Otherwise take the rational square roots,
+read the signs as above and check the answer. Integer square
+root tests and all subsequent rational arithmetic take polynomial
+time. For the bit bound, a common input denominator of polynomial
+bit length suffices for the factors, and its polynomial powers
+suffice for the products and matrix powers. The size bounds
+above give polynomial bit lengths for the numerators as well.
+Each root is simple. At $t=0$ the only root is zero with
+multiplicity $2^m$.
+
+Finally $G=cF_n^h$ for $h\ge1$ and $c\ne0$ by the
+Nullstellensatz and unique factorization. At $z=1,s=0$ the
+sign sums cancel. By \eqref{cr:pair}, $[t]G=-ch\,\HC_n(X)$
+at constant cost per gate. Over $\mathbb C$ we may divide by
+$-ch$.
+\end{proof}
+
+The test uses the bit representation of rational numbers.
+In particular it tests for a rational square. It does not
+give a small circuit of field operations testing equality
+over the algebraic closure.
+
+\section{Ordered fields and complex inputs}
+Over any ordered field a simpler example uses the binary index
+$j_\eta$ of $\eta$ in $[0,2^m)$. Put
+\[
+        A=\prod_e(1+X_e^2),\qquad
+        C_\eta=4j_\eta A+P_\eta ,\qquad
+        F=\prod_\eta(z-tC_\eta).
+\]
+Since $|P_\eta|\le A$, the intervals of radius $A$ around
+$4j_\eta A$ are disjoint. For $t\ne0$ binary search finds
+the only possible index for $z/t$. Check it directly. Here
+$-[t]F|_{z=1}$ is $\HC_n(X)$ plus $4A\sum_{j=0}^{2^m-1}j$.
+
+Complex inputs can be accommodated by changing the circuit.
+More generally take pairs of elements of any ordered field,
+with $i^2=-1$. Put $d=m+1$, $B=2^m$, and
+\[
+ R(Y)=Y+\sum_{j=1}^m X_j^nY^{j+1},\qquad
+ C_\eta=K R(j_\eta)+P_\eta,
+ \qquad K>2(d+1)(B+1)^d ,
+\]
+where $j_\eta$ is the binary index. Take $K$ to be a power
+of two of polynomial bit length. Again $-[t]F|_{z=1}$
+determines $\mathrm{HC}_n$ after subtracting an easy term.
+The sums of powers of the indices up to degree $d$ can be
+formed by doubling the range and expanding the upper half
+by the binomial theorem. The answers are distinct at $X=0$,
+so the product is squarefree.
+
+Let $M$ be the largest absolute real or imaginary part among
+$1,X_1^n,\ldots,X_m^n$. Then $|P_\eta|\le2M$, since every
+nonzero product uses $n$ factors and its modulus is bounded by
+the $n$th power of the largest modulus. For $t\ne0$ take the
+real or imaginary part $q(Y)$ of $KR(Y)-z/t$ having a
+nonconstant coefficient of absolute value $KM$. Any possible
+index satisfies $|q(j)|\le2M$. There are at most $d$ such
+integers. Otherwise interpolation at $d+1$ of them would
+bound every coefficient by $2M(d+1)(B+1)^d$. The denominators
+in the Lagrange formula are nonzero integers and the numerators
+are products of $d$ factors with coefficient sum in absolute
+value at most $B+1$ each.
+
+One can find these integers using polynomially many ordered
+field operations. Starting at the last constant forward
+difference, find the sign intervals of each preceding difference
+on its integer range. On each sign interval of its successor
+it is monotone, so binary searches locate the boundaries.
+Merge adjacent intervals of like sign at each step. A
+polynomial of degree $l$ has at most $2l+1$ sign intervals
+on consecutive integers, by passage to a real closure.
+Apply the last searches to the bounds $-2M,2M$, and check
+the resulting indices directly. Over rational pairs all
+intermediate bit lengths are polynomial, since the degrees,
+the bit lengths of the indices and the number of successive
+differences are polynomial. This algorithm uses the order
+on the coordinates. It is not a decision tree using only
+field operations and tests of equality.
+
+\section{One circuit on many finite extensions}
+
+Over $\F_2$, take any polynomially bounded positive integer
+$L$ and use additional variables $b,Y_1,\ldots,Y_m$. Put
+\[
+ a_L(b)=b\prod_{d=1}^L (1-b^{2^d-1}),\qquad
+ C_\eta=\sum_i\eta_iY_i+a_L(b)P_\eta(X).
+\]
+The first expression costs $O(L)$ operations by the recurrence
+$u_1=b$, $u_{d+1}=bu_d^2$ for its powers. Its linear
+coefficient is one. Hence
+\[
+                   [bt]F\big|_{z=1}=\mathrm{HC}_n(X).
+\]
+Yet on every extension of degree at most $L$, all values
+of $F$ are given by a single circuit of size $O(m^2)$.
+Indeed $a_L$ vanishes there. Starting with $H_0(Z)=Z$, form
+\[
+ H_{i+1}(Z)=H_i(Z)^2+H_i(tY_{i+1})H_i(Z).
+\]
+Inductively $H_i$ is additive and is the product over the
+first $i$ bits. Carry its $i+1$ coefficients on the powers
+$Z^{2^j}$, so each step costs $O(i+1)$. Then $H_m(z)$ gives
+the required values. A proposed root and its multiplicity
+can also be checked by binary linear algebra. When $t\ne0$
+the root condition is membership of $z/t$ in the binary
+span of the $Y_i$, and each root has multiplicity
+$2^{m-\dim_{\F_2}\langle Y_i\rangle}$. For degree at least
+$m$ the $Y_i$ can be independent.
+
+This last phenomenon has a precise limit. A single arithmetic
+circuit giving the values of a polynomial on all finite
+extensions represents it identically, by Zariski density.
+
+\section{Realizing the equations by matrix completion}
+
+The products above are affine restrictions of reduced rank-three
+completion equations. Only the four products in \eqref{cr:cycle}
+change. For the sign choices in Theorem~\ref{rd:main}, the data
+vary together but each blank remains a separate variable.
+For choice $i$ keep the two off-diagonal products equal to one
+and prescribe the block
+\[
+             \begin{pmatrix}1+s_i/2&1\\1&1-s_i/2\end{pmatrix}.
+\]
+Equation~\eqref{cr:quad} becomes $u^2-(1+s_i)u+s_i/2=0$, so
+$\sigma_i=2u-1-s_i$ satisfies $\sigma_i^2=1+s_i^2$ as required.
+In the other examples use all four products one, giving a bit
+in any characteristic. Evaluate the displayed circuit $C$
+and set the extra distinguishing coefficients to zero.
+The norm calculation in \S\ref{cr:finite} counts multiplicities, even at
+a double root. Its leading coefficient is a nonzero constant.
+The pattern has $(N-3)^2-1$ blanks at padded order $N$.
+
+These families show why a circuit lower bound for the
+equation, even an irreducible equation, does not by itself
+rule out an efficient decision procedure on rational inputs.
+They concern particular restrictions. The different
+restriction encoding satisfiability in Corollary~\ref{cr:sat} retains
+its NP-completeness.

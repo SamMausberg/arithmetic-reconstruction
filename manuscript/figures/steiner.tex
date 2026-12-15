@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1.14cm,y=.86cm]
+\foreach \a in {0,1,2}{\foreach \b in {0,1,2}{\node[markpoint] at (\a,\b) {};}}
+\draw[thick] (-.25,0)--(2.25,0);
+\draw[dashed] (0,-.25)--(0,2.3);
+\node[below left] at (0,0) {$x$};
+\node[below] at (1,0) {$y$};
+\node[below] at (2,0) {$x*y$};
+\node[left] at (0,1) {$z$};
+\node[left] at (0,2) {$x*z$};
+\draw[->] (2.58,1) -- (4.52,1) node[midway,above] {adjoin $e$}
+ node[midway,below] {to $\{x,y,x*y\}$};
+\draw (5.05,.09)--(7.45,.09)--(7.45,1.91)--(5.05,1.91)--cycle;
+\foreach \a/\b/\c in {5.05/.09/e,7.45/.09/x,5.05/1.91/y,7.45/1.91/{x*y}}{\node[markpoint] at (\a,\b){};}
+\node[below] at (5.05,.09) {$e$}; \node[below] at (7.45,.09) {$x$};
+\node[above] at (5.05,1.91) {$y$}; \node[above] at (7.45,1.91) {$x*y$};
+\node at (6.25,1) {$\F_2^2$};
+\end{tikzpicture}

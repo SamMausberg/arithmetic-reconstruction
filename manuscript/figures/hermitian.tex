@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\r/\n/\d in {0/0/1/81648,4/1/280/36,8.8/2/112/1}{
+  \node at (\x,1.12){$\dim W=\r$};
+  \node[markpoint] (w\r) at (\x,0){};
+  \node at (\x,-.6){$\n$ \ifnum\n=1 point\else points\fi};
+  \node at (\x,-1.15){length $\d$};}
+\draw[->,shorten <=1pt,shorten >=1pt] (w0)--node[above]{$280$ lines}(w1);
+\draw[->,shorten <=1pt,shorten >=1pt] (w1)--node[above]{$4$ planes per line}(w2);
+\draw[->] (8.67,-.18)--node[below]{$10$ lines per plane}(4.13,-.18);
+\end{tikzpicture}

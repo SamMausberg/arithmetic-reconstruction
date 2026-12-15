@@ -1,0 +1,5 @@
+Determinants: s*(4*s**2 + 3*s*v + v**2) and q*(15*q**2 + 13*q*z + 12*z**2)/9
+P leading minors: [16, 239, 224]
+Q leading minors: [8, 24, 19]
+16Q-P leading minors: [112, 3695, 35232]
+All real identities hold. K = 16 and delta = 1/16 suffice.

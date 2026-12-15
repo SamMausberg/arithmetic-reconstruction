@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four subspaces and a hidden polynomial</title>
+<style>
+:root{--ink:#2d2d2d;--accent:#484848;--secondary:#5f5f5f;--line:#d7d7d7;--paper:#fcfcfc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1030px;margin:0 auto;padding:30px 26px 48px}
+h1,h2,.math,.opt,output{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.025em;line-height:1.07;margin:24px 0 14px}
+h2{font-size:25px;margin:0 0 8px;line-height:1.2}p{margin:8px 0 12px}
+.kicker,small{font:650 12px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+header{border-bottom:2px solid var(--accent);display:flex;justify-content:space-between;padding-bottom:10px}
+.intro{max-width:810px;font:20px/1.45 Georgia,serif}
+#bar,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:11px}
+#bar{margin:23px 0 15px}button,select{font:600 14px/1.4 system-ui,sans-serif;border:1px solid #b1b1b1;color:var(--ink);background:white;border-radius:5px;padding:9px 13px;cursor:pointer}
+button:hover,select:hover,.opt:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,.opt:has(:focus-visible){outline:3px solid #9c9c9c}
+button:disabled{opacity:.48;cursor:default}#ask{color:white;background:var(--accent);border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;background:#eeeeee;padding:16px 19px;border-top:1px solid #d4d4d4}
+output{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin:28px 0 24px}
+aside{border-left:1px solid var(--line);padding-left:28px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0}
+.opt{background:white;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:18px;padding:9px;display:flex;align-items:center;gap:9px}
+.opt:has(:checked){border-color:var(--accent);background:#efefef}.out{text-decoration:line-through;color:#757575;background:none;border-color:transparent}.hit{font-weight:bold;border-color:var(--secondary);color:var(--secondary)}
+input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+#cost,.note{font-size:14px;color:#5a5a5a}
+#status{font-family:Georgia,serif;font-size:19px;border-left:3px solid var(--secondary);padding-left:13px;margin:18px 0}
+#history{list-style:none;padding:0;margin:0 0 18px;max-height:280px;overflow:auto}
+#history li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+#history li:first-child{font-weight:650}
+details{border-top:1px solid var(--line);margin-top:19px;padding:15px 0}
+summary{font:22px Georgia,serif;cursor:pointer}details p{max-width:820px}
+#matrix{display:flex;justify-content:center;margin:18px auto;gap:6px;width:fit-content}
+#matrix table{border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:2px}
+#matrix td{width:27px;height:25px;text-align:center;font:17px Georgia,serif;color:#848484}
+#matrix .one{color:var(--ink);font-weight:bold;background:#ececec}
+#matrix td:last-child{background:#eaeaea;color:var(--secondary)}
+.math{font-size:1.11em}footer{font:italic 15px Georgia,serif;margin-top:12px;color:#5c5c5c}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border:0;padding:0}.stats{gap:9px;padding:12px 10px}main{padding:20px 16px}.opt{font-size:16px}.kicker,small{font-size:10px}}
+@media(max-width:520px){.options{grid-template-columns:1fr}.intro{font-size:18px}output{font-size:25px}}
+</style></head>
+<body><main>
+<header><span class="kicker">Arithmetic reconstruction</span><span class="kicker">Chapter 6 · Theorem 1.3</span></header>
+<h1>Four subspaces and a hidden polynomial</h1>
+<p class="intro">The first two spaces are the axes. The third is the diagonal. The fourth is the graph of an operator. Its characteristic polynomial is hidden. How many ranks will tell you which one it is?</p>
+<div id="bar"><label for="degree">Degree over <span class="math">𝔽₂</span></label>
+<select id="degree"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select>
+<button id="new">New polynomial</button><button id="show">Reveal the matrix</button></div>
+<div class="stats"><div><small>Candidates left</small><output id="left"></output></div>
+<div><small>Cost so far</small><output id="paid"></output></div>
+<div><small>Best worst case</small><output id="worst"></output></div></div>
+<div class="layout">
+<section><h2>Choose a test</h2>
+<p>Select one or more irreducibles. A batch is a direct sum of tests. A drop in rank means the answer is among those selected.</p>
+<div id="options" class="options"></div>
+<div class="actions"><button id="ask">Measure rank</button><button id="next">Test the first</button><span id="cost"></span></div>
+<p class="note" id="explain"></p></section>
+<aside><h2>What did the rank reveal?</h2>
+<div id="status" role="status"></div><ol id="history"></ol>
+<div id="uncover" hidden><h2>The same object, displayed</h2><div id="matrix"></div><p id="key"></p></div>
+</aside></div>
+<details open><summary>Why the lower bound holds for every rank test</summary>
+<p>Write <span class="math">α</span> for a root of the hidden polynomial. The four spaces are lines over the extension field, viewed as binary spaces. After tensoring with any four test spaces, the joint dimension is the extension-field rank times the degree. Only columns from the fourth test space contain <span class="math">α</span>, and they are linear in it.</p>
+<p>Replace the unknown root by an indeterminate. A nonzero minor of generic rank has degree at most the dimension of that fourth test space. Every exceptional polynomial must divide this minor. An experiment of cost <span class="math">b</span> can therefore rule out at most <span class="math">⌊b/n⌋</span> candidates on its generic branch. An adversary can follow that branch until a single candidate remains. The cost of ruling out all but one is <span class="math">n(h − 1)</span> for <span class="math">h</span> candidates. Single-candidate tests attain the bound.</p>
+</details>
+<details><summary>What is actually calculated?</summary>
+<p>The experiment samples one irreducible uniformly at the start of each round. For a candidate with companion matrix <span class="math">T</span>, the four test spaces are the diagonal, the graph of the transpose of <span class="math">T</span>, and the two axes, in that order. They represent the quotient-dual test in the proof. The program forms the tensor columns of the four labelled products and performs binary elimination. It adds the ranks for a batch.</p>
+<p>All four product spaces are pairwise disjoint. The shortfall from their sum of dimensions also gives the optimal storage excess per copy with minimum-length reads. The interface offers the tests needed for the upper bound. The minor argument applies to arbitrary rank tests, including tests chosen after earlier answers. The bound does not apply once the matrix is available.</p>
+<button id="verify">Check all 1,354 ranks</button>
+<p id="result" role="status" class="note"></p>
+</details>
+<footer>All computation stays on this page. Open the file locally with a modern browser.</footer>
+</main>
+<script>
+'use strict';
+function remainder(x,p){let h=Math.clz32(p);while(x && Math.clz32(x)<=h)x^=p<<(h-Math.clz32(x));return x}
+function irreds(n){
+ const ans=[];
+ for(let g=1<<n;g<(2<<n);g++){
+   let good=true;
+   for(let f=2;f<(2<<(n>>1));f++)if(!remainder(g,f)){good=false;break}
+   if(good)ans.push(g)
+ }
+ return ans
+}
+function poly(f){let terms=[];for(let i=8;i>=0;i--)if(f>>i&1)terms.push(i===0?'1':i===1?'t':'t'+'⁰¹²³⁴⁵⁶⁷⁸'[i]);return terms.join(' + ')}
+function data(n,g,dual){
+ const e=Array.from({length:n},(_,i)=>1<<i);
+ const m=e.map(x=>remainder(x<<1,g)), diag=e.map(x=>x|(x<<n)), y=e.map(x=>x<<n);
+ if(!dual)return [e,y,diag,e.map((x,i)=>x|(m[i]<<n))];
+ const tr=e.map((x,i)=>m.reduce((s,c,j)=>s|(((c>>i)&1)<<j),0));
+ return [diag,e.map((x,i)=>x|(tr[i]<<n)),e,y];
+}
+function rank(n,g,f){
+ const A=data(n,g,false), B=data(n,f,true), d=[];
+ let r=0;
+ for(let i=0;i<4;i++) for(const x of A[i])for(const y of B[i]){
+   let c=0n;
+   for(let j=0;j<2*n;j++)if(x>>j&1)c|=BigInt(y)<<BigInt(2*n*j);
+   while(c){const j=c.toString(2).length-1;if(!d[j]){d[j]=c;r++;break}c^=d[j]}
+ }
+ return r
+}
+// End of arithmetic.
+const el=id=>document.getElementById(id);
+let n,all,remain,secret,paid,visible;
+function start(){
+ n=Number(el('degree').value);all=irreds(n);remain=all.slice();
+ secret=all[Math.floor(Math.random()*all.length)];paid=0;visible=false;
+ el('history').replaceChildren();el('uncover').hidden=true;el('show').disabled=false;
+ el('status').textContent='The polynomial is fixed for this round. A single test has full rank '+4*n*n+' unless it finds the answer.';
+ el('explain').textContent='One test costs '+n+', the dimension of its fourth space. A batch of k costs '+n+'k. All costs count dimensions, not running time.';
+ draw()
+}
+function chosen(){return Array.from(document.querySelectorAll('.opt input:checked'),x=>Number(x.value))}
+function cost(){let k=chosen().length;el('ask').disabled=k===0;el('cost').textContent=k?'Next charge '+n*k:''}
+function draw(){
+ el('paid').textContent=paid;el('left').textContent=remain.length;el('worst').textContent=n*(all.length-1);
+ el('options').replaceChildren();
+ for(const f of all){
+   const a=document.createElement('label'),c=document.createElement('input');
+   a.className='opt'+(!remain.includes(f)?' out':remain.length===1?' hit':'');
+   c.type='checkbox';c.value=f;c.disabled=!remain.includes(f)||remain.length===1||visible;
+   c.addEventListener('change',cost);a.append(c,document.createTextNode(poly(f)));el('options').append(a)
+ }
+ el('next').disabled=remain.length===1||visible;cost()
+}
+function ask(set){
+ if(!set.length||visible||remain.length===1)return;
+ const r=set.reduce((s,f)=>s+rank(n,secret,f),0), max=4*n*n*set.length, hit=r<max;
+ paid+=set.length*n;remain=remain.filter(f=>set.includes(f)===hit);
+ const li=document.createElement('li');
+ li.textContent='Rank '+r+' of '+max+' · cost '+n*set.length+' · '+set.map(poly).join(', ');
+ el('history').prepend(li);
+ el('status').textContent=remain.length===1?'Identified by rank. The answer is '+poly(remain[0])+'.':hit?'Rank dropped by '+(max-r)+'. Keep the selected candidates.':'Full rank. Eliminate the selected candidates.';
+ draw()
+}
+function reveal(){
+ visible=true;el('show').disabled=true;el('uncover').hidden=false;
+ const table=document.createElement('table');table.setAttribute('aria-label','Companion matrix of the hidden polynomial');
+ for(let i=0;i<n;i++){
+  const row=table.insertRow();
+  for(let j=0;j<n;j++){let t=row.insertCell(),x=(remainder(2<<j,secret)>>i)&1;t.textContent=x;t.className=x?'one':''}
+ }
+ el('matrix').replaceChildren(table);
+ el('key').textContent='The last column gives the coefficients from the constant term upward in the power basis. Add the leading term to get '+poly(secret)+'.';
+ if(remain.length>1)el('status').textContent='The rank tests left '+remain.length+' candidates. Displaying the operator ends the round.';
+ draw()
+}
+el('verify').onclick=()=>{
+ const H=[0,0,1,2,3,6,9,18,30];let count=0;
+ for(let m=3;m<=8;m++){
+    const F=irreds(m);
+    if(F.length!==H[m]){el('result').textContent='Unexpected candidate count.';return}
+    for(const g of F)for(const f of F){
+     if(rank(m,g,f)!==4*m*m-(f===g?m:0)){el('result').textContent='Rank mismatch in degree '+m+'.';return}
+     count++
+    }
+ }
+ el('result').textContent=count.toLocaleString('en-US')+' ordered pairs checked. Each correct guess lowers rank by the degree. All other tests have full rank.';
+};
+el('degree').onchange=el('new').onclick=start;
+el('show').onclick=reveal;el('ask').onclick=()=>ask(chosen());el('next').onclick=()=>ask(remain.slice(0,1));start();
+</script></body></html>

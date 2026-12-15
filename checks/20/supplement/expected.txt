@@ -1,0 +1,10 @@
+108 induced maps vanish.
+First member size 3 has 10 failed identities.
+First member size 9 has 12 failed identities.
+No admissible rank-one map.
+Second example, one copy over F_3: 12 different admissible rank-one maps, minimum length 4
+F_2: induced map zero, minimum defect 1 among all eight choices. Failed equality has 8 versus 4 elements.
+F_3: induced map zero, minimum defect 1 among all eight choices. Failed equality has 27 versus 9 elements.
+F_5: induced map zero, minimum defect 1 among all eight choices. Failed equality has 125 versus 25 elements.
+Pencil: determinant -(t-1)^2 over Z; rank 5 at t=1 over every field.
+F_11: all subsets of the six directions checked up to first solution. Distinct weights give cost 5, signed weights give cost 4.

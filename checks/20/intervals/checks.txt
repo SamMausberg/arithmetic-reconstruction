@@ -1,0 +1,10 @@
+Five-dimensional counterexample, all eight intermediate defects over F2: {1: 2, 2: 6}
+All six integral twists have determinant -(t-1)^2.
+All unit enlargements over Z/4, defect length counts: {2: 256, 1: 256}
+F2^3 triples up to permutation: {'finite': 49570, 'pencil': 7962, 'infinite': 546}
+F2^3 distinct allowed sets at four labels: 5777 {'infinite': 2304, 3: 3333, 4: 140}
+F2^3 closed under all additional labels: 6351 {'infinite': 2850, 3: 3361, 4: 140}
+Six edge tensors have rank 5 over F2,F3,F5,F7,F11. Interpolation spans over F101, n=2,...,8: [2, 5, 10, 17, 26, 37, 50]
+Labeled graphs on 1 to 5 vertices, colourable or not: {True: 1032, False: 67}
+All 9 colour-pair averages and nonedge corrections checked over F5.
+Progress probability at least p_d for all 240 surviving (span,test) pairs on three bits.

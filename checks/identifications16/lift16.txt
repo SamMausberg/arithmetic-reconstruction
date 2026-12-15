@@ -1,0 +1,5 @@
+Erasure: 81 dependent words, 1024 product outcomes, 27 thresholds and 1350 low coefficient identities.
+Alignment: checked all 16 breakpoints of the convex comparison.
+Colours: 64 conditional identities, 2197 coloured outcomes and 132 simultaneous lower-tail comparisons.
+Flags: all prescribed patterns through orders one to five pass.
+Impossible outputs: both large-alphabet counting estimates pass for 13 sizes.

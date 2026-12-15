@@ -1,0 +1,854 @@
+\noindent
+Change one entry of an invertible matrix $M$ of order three.
+Some two-rowed minor is still nonzero, but which one?
+Over a field of characteristic two we can name a single linear
+combination before the change is made. Apply to the new matrix
+$Y$ the function
+\[
+              Y\longmapsto [z^2]\det(I+zM^{-1}Y).
+\]
+It is a sum of two-rowed minors with coefficients depending on $M$.
+For $Y=M+E$, $\rk E\le 1$, the determinant is
+\[
+              (1+z)^3+z(1+z)^2\operatorname{tr}(M^{-1}E).
+\]
+The coefficient in question is $3+2\operatorname{tr}(M^{-1}E)=1$
+in characteristic two. In characteristic zero
+no such combination exists, even for one entry change.
+
+Let $M$ be of order $N$ over a field $K$. Put $d=r+1$, $0\le r<N$.
+We seek a list of linear combinations of minors of order $d$,
+at least one of which is nonzero at $M+E$ whenever $E$ has at most
+$s$ nonzero entries. We say the list \emph{certifies} $M$ for $s$
+changes. The choice of the successful member may depend on $E$.
+By $R_M(r)$ we mean the least number of entries one must change
+to obtain rank at most $r$. Thus some list works precisely for
+$s<R_M(r)$.
+
+For comparison, Theorem~\ref{ml:fixed} gives the exact cost
+$s+1$ for a list fixed in advance on a dense open set, over an
+algebraically closed field, when $s<(N-r)^2$. What if we choose
+the coefficients after seeing $M$, but before seeing $E$?
+
+\begin{theorem}\label{ct:one}
+A single combination, chosen after seeing $M$, certifies $M$ for
+$s$ changes if and only if
+\begin{equation}\label{ct:threshold}
+                  \rk M\ge d+s,\qquad s<\pi_K(d),
+\end{equation}
+where $\pi_K(d)=p^{v_p(d)}$ in characteristic $p>0$ and
+$\pi_K(d)=1$ in characteristic zero. The answer is the same whether
+the changes are made over $K$ or over its algebraic closure.
+\end{theorem}
+
+In fact the test will withstand every change of rank at most $s$.
+We give the proof together with the solution of a related question
+on degree. We then determine which observations on sparse changes
+can be prescribed. This will allow us to construct pairs of tests.
+
+\section{The least degree of a single equation}
+
+Write $D_r$ for the matrices of rank at most $r$, and $S_s$ for
+the matrices with at most $s$ nonzero entries. Allow first an
+arbitrary polynomial $F(Y)$ vanishing on $D_r$. Ask that it have
+no zero on $M+S_s$, both requirements taken over the algebraic
+closure. Such a polynomial exists whenever the two sets are
+disjoint, by the Nullstellensatz. It must be constant on each
+coordinate space through $M$ in the second set, since a nonconstant
+polynomial there has a zero. Normalize the common value to one.
+The resulting conditions are linear in the coefficients, so that
+one can take these in $K$ without increasing the degree.
+
+\begin{theorem}\label{ct:degree}
+If $\rk M\ge d+s$, the least degree of such a polynomial is
+\begin{equation}\label{ct:degreevalue}
+         d+\max\left\{j: 0\le j\le s,\quad
+                           \binom{d+j-1}{j}\ne0\ \text{in }K\right\}.
+\end{equation}
+It can be attained by a sum of minors with coefficients in $K$.
+\end{theorem}
+
+\begin{proof}
+Restrict to the line $Y=zM$. No monomial of $F$ can use fewer
+than $d$ entries, by restriction to coordinate spaces of dimension
+$r$. Similarly every monomial of $F(M+X)-1$ uses at least $s+1$
+entries. Thus $F(zM)=z^d B(z)$ with
+\[
+       B(z)\equiv z^{-d}\equiv
+           \sum_{j=0}^s\binom{d+j-1}j(1-z)^j\pmod{(1-z)^{s+1}}.
+\]
+This proves the lower bound.
+
+By fixed invertible row and column operations move $M$ to
+$I_h\oplus0$, $h=\rk M$. Denote by $A$ the leading square of
+order $d+s$ of the transformed $Y$, and by $e_j(A)$ the sum of
+its principal minors of order $j$. Take
+\begin{align}
+ F(Y)&=(-1)^{d-1}[z^{d-1}]
+                   \frac{1-\det(I-(1+z)A)}{1+z}\notag\\
+     &=\sum_{j=d}^{d+s}(-1)^{j-d}\binom{j-1}{d-1} e_j(A).
+                                                    \label{ct:upper}
+\end{align}
+It has the required degree and vanishes on $D_r$. When
+$Y=M+E$ with $\rk E\le s$ we have $A=I+W$ with $\rk W\le s$.
+In $\det(-zI-(1+z)W)$ at least $d$ columns must contribute a
+factor $z$. The first line of \eqref{ct:upper} therefore gives
+one. Cauchy--Binet gives the assertion about minors.
+\end{proof}
+
+\begin{proof}[Proof of the opening theorem]
+A combination of minors is affine in each entry separately.
+Even over a finite field such a polynomial with no zero on a
+coordinate space must be constant there. Otherwise specialize all
+but one variable to zeros and ones so that its linear coefficient
+is nonzero, and solve in that variable.
+
+Normalize the value to one. The term of degree $i$ in $F(M+X)$
+is a combination of minors of order $i$ of $X$. Through degree
+$s$ all the nonconstant terms vanish by the preceding observation.
+All higher terms vanish for $\rk X\le s$. Thus $M$ must be at rank
+distance greater than $s$ from $D_r$, giving $\rk M\ge d+s$.
+On the line $Y=zM$ we must have $z^d\equiv1\bmod (1-z)^{s+1}$.
+The order at one of $z^d-1$ is exactly $\pi_K(d)$. Conversely
+under these conditions $z^{-d}$ has constant remainder one in the
+preceding proof, so only the term of order $d$ occurs in
+\eqref{ct:upper}.
+\end{proof}
+
+% minorjet23
+\section{What is seen after a few changes?}\label{ct:jets}
+
+Write $V_{d,s}(M)$ for the observations of combinations of minors
+of order $d$ on $M+X$ with at most $s$ changed entries. They are
+precisely the first terms $J_0,\ldots,J_s$ of
+$F(M+X)=\sum_i J_i(X)$. Indeed $J_i$ is a combination of minors
+of order $i$. Each monomial uses $i$ distinct entries, so differences
+on zeros and ones recover its coefficient. The same data describe
+all changes of rank at most $s$.
+
+Translation along $M$ and homogeneity give
+\begin{equation}\label{ct:translate}
+       J_j(X+zM)=\sum_{i=0}^j \binom{d-i}{j-i}z^{j-i}J_i(X).
+\end{equation}
+In particular $J_1(M)=dJ_0$. How much do two orders have in common
+when this identity distinguishes them?
+
+We shall need an integral basis for functions on sets of a given
+size. Later we will use it for interpolation on the Boolean cube.
+
+\begin{lemma}[Bier \cite{ct:bier}]\label{ct:bierbasis}
+Call $A=\{i_1<\cdots<i_j\}$ standard if $i_u\ge 2u$ for every $u$.
+On the $b$-sets of $[m]$ the functions
+$x_A(D)={\bf1}_{A\subseteq D}$ for standard $A$ of size at most
+$\min(b,m-b)$ form an integral basis.
+\end{lemma}
+\begin{proof}
+The assertion is clear for $b=0$. For $0<b\le m/2$ split according
+to the last bit. The monomials omitting it give a basis on the zero
+part by induction, since at $2b=m$ every standard set of size $b$
+contains $m$. Those using it vanish there and give a basis on the
+other part. For $b>m/2$ complement all variables. This is a
+triangular change with diagonal $\pm1$ since subsets of standard
+sets are standard.
+\end{proof}
+
+\begin{theorem}\label{ct:lift}
+Suppose $s\le d\le h-s$, where $h=\rk M$. Combinations $J_i$ of
+minors of orders $0\le i\le s$ occur together exactly when
+\eqref{ct:translate} holds through $j=s$ as a polynomial identity.
+\end{theorem}
+
+\begin{proof}
+Put $M=I_h\oplus0$ by row and column operations. By Cauchy--Binet
+these preserve spaces of minors. We need no invariance of sparsity.
+
+From the row and column sets of a minor remove the common labels
+in $[h]$, leaving $R,C$ of equal size $l$. Put the removed labels
+last on both sides, in increasing order. Expansion at $M$ now
+deletes any subset of these labels with positive sign. Fix $R,C$,
+$l\le s$, and number the available labels from $1$ to
+$m=h-|[h]\cap(R\cup C)|$. Write $k=d-l$, $a=s-l$. We must fit
+the prescribed coefficients on $(R,A),(C,A)$ by weights on $k$-sets,
+\begin{equation}\label{ct:weights}
+                     c_A=\sum_{B\supseteq A}w_B\qquad(|A|\le a).
+\end{equation}
+In this block \eqref{ct:translate} reads
+\begin{equation}\label{ct:sum}
+    \sum_{\substack{D\supseteq A\\|D|=b}} c_D
+             =\binom{k-|A|}{b-|A|}c_A\qquad(|A|\le b\le a).
+\end{equation}
+
+Regard the $w_B$ as the coefficients of a linear functional on
+the $k$-layer. Its value on $x_A$ should be $c_A$.
+The basis of Lemma~\ref{ct:bierbasis} works over every field.
+Here $a\le k$ since $s\le d$, and
+$m\ge h-2l\ge (d-l)+(s-l)=k+a$. Hence we may prescribe $c_A$ freely
+for standard $A$ through size $a$, by extending these values to
+a functional on the $k$-layer basis. On each layer $b\le a$,
+\eqref{ct:sum} gives every basis pairing of the proposed array.
+The fitted array has those same pairings by double counting.
+\end{proof}
+
+\begin{corollary}\label{ct:period}
+Take any nonempty set $D$ of orders in $[s,h-s]$. Let $L$ be
+the least order at $z=0$ of $(1+z)^d-(1+z)^e$ for $d,e\in D$,
+taking $L=\infty$ for a singleton. For any $d\in D$,
+\[
+ \bigcap_{e\in D}V_{e,s}(M)
+ =\{J\in V_{d,s}(M): J_i=0\text{ for }i\le s-L\},
+ \qquad
+ \dim\bigcap_{e\in D}V_{e,s}(M)=\binom Ns^2-\binom N{s-L}^2 ,
+\]
+where a negative lower index gives zero. In characteristic zero
+distinct orders share just the translation-invariant terms of degree $s$.
+In characteristic $p$ the spaces coincide precisely when the
+orders are congruent modulo the least power of $p$ exceeding $s$.
+\end{corollary}
+
+\begin{proof}
+Compare the coefficient of $z^{j-i}$ in \eqref{ct:translate}.
+Multiplication by $(1+z)^{-i}$ preserves the first difference.
+Thus $J_i$ may survive exactly when $s-i<L$. For $d>e$ the
+first difference has degree one in characteristic zero and
+$p^{v_p(d-e)}$ otherwise. For the dimension use the next count
+and subtract the dimension after truncation at $s-L$.
+\end{proof}
+
+\begin{corollary}\label{ct:dim}
+For $s\le d\le h-s$ we have $\dim V_{d,s}(M)=\binom Ns^2$.
+For invertible $M$ and unrestricted $s\ge0$, the answer is
+$\binom Nt^2$ with $t=\min(s,d,N-d)$.
+\end{corollary}
+\begin{proof}
+In each block the free standard coordinates through size $a$
+number $\binom ma$, by the basis at weight $a$. This counts
+ways of restoring common labels to obtain two $s$-sets.
+For invertible $M$, $m=N-2l$. Only $l\le t$ can contribute,
+and the same count stops at $t-l=\min(s-l,k,m-k)$,
+where either we are done or the full layer basis is exhausted.
+\end{proof}
+
+The proof also tells us when a \emph{mixture} of orders in $D$
+can certify a matrix. One combination suffices if and only if
+\[
+           1\in\operatorname{span}_K\{(1+z)^d:d\in D\}
+                  \quad\text{in } K[z]/(z^{s+1}).
+\]
+Necessity follows on $X=zM$ after recovering the terms.
+For sufficiency put the coefficients of a representation of one
+on the empty standard set in the principal block, separately for
+each order. Set every other free coordinate to zero. By
+\eqref{ct:sum} the sum has the required constant and every
+positive layer pairs to zero against its whole basis.
+In characteristic zero exactly $s+1$ distinct positive orders
+are needed, by Vandermonde interpolation at zero in the basis
+$\binom{x}{i}$. For example orders $2,4$ suffice for one change
+when $h\ge5$, although neither works alone.
+The rank hypothesis matters. At $M=I_2$ in characteristic two,
+$(1+z)^2\equiv1\pmod{z^2}$ but a single diagonal change
+alters the determinant.
+
+At arbitrary rank take $s\le d$. If $k>m$ require all $c_A=0$.
+Otherwise keep \eqref{ct:sum} through $b=\min(a,m)$ and require
+\begin{equation}\label{ct:complement}
+           \sum_{D\subseteq A}(-1)^{|D|}c_D=0
+               \qquad(m-k<|A|\le a).
+\end{equation}
+This sums the weights on $k$-sets disjoint from $A$. Conversely
+fit through size $\min(a,m-k)$ as above. The display determines
+the rest successively over the same field.
+
+Finally, keeping just $J_i$ at $I_N$, $i\le\min(d,N-d)$,
+gives an integral diagonal form with entries
+\[
+      \binom{d-j}{i-j}\quad\text{repeated}\quad
+        \binom Nj^2-\binom N{j-1}^2\quad\text{times},
+                  \qquad 0\le j\le i .
+\]
+Indeed the transpose takes $x_A$ on layer $i-l$ to
+$\binom{d-j}{i-j}x_A$ on layer $d-l$, $j=l+|A|$
+(Wilson's diagonal form \cite{ct:wilson}). Subtract successive
+counts in Corollary~\ref{ct:dim}. Individual layers can lose
+rank modulo $p$ even when the full sequence cannot.
+
+% minorpair23
+\section{Certifying two changes with two tests}\label{ct:twotests}
+
+Even in characteristic zero two equations can cost three changes
+to satisfy. The point is already visible in
+\[
+                     1+y-xy=0,\qquad x+y-xy=0.
+\]
+Subtracting forces $x=1$, when the second left hand side is one.
+The difficulty is to arrange such an inconsistency on \emph{every}
+pair of positions using combinations of minors of the same order.
+
+\begin{theorem}\label{ct:two}
+Let $d\ge2$ be nonzero in the field.
+Any two combinations of minors of order $d$ can be made zero
+simultaneously by at most three entry changes, over the original
+field. Over an infinite field a general matrix of order
+$N\ge d+2$ admits two such combinations which cannot be
+made zero by two changes, even over an extension.
+\end{theorem}
+
+\begin{proof}
+Write $f$ for the vector of the two values at $M$ and $v_i$ for
+its derivative in position $i$. Since $df=\sum_i M_i v_i$, one
+change suffices if the $v_i$ span at most a line. If two independent
+$v_i,v_j$ occur in a row or a column we need at most two changes,
+as the minors are affine in each row and each column separately.
+
+Otherwise choose independent $v_i,v_j$ at opposite corners of a
+rectangle. The other two corners $k,l$ have $v_k=v_l=0$, since each
+must be dependent on both $v_i$ and $v_j$. On changing $i,j$ by
+$x,y$ the vector becomes
+\[
+                       f+xv_i+yv_j+xyw.
+\]
+If $w=0$ we are done. If $w\ne0$, at least one of $v_i,v_j$, say
+$v_i$, is independent of $w$. Change $i,k,l$ by $x,1,z$.
+The vector is now $f+xv_i-zw$, by the opposite signs of the two
+diagonals of a minor. This gives the upper bound.
+
+For sharpness we prescribe the terms through degree two at $M$,
+using only entries of its leading square of order four.
+We may assume all minors of $M$ are nonzero. Write these terms as
+\[
+    F(M+X)=1+L_F(X)+H_F(X)+\cdots,\qquad
+    G(M+X)=  L_G(X)+H_G(X)+\cdots.
+\]
+Call the three positions $C=\{(1,1),(1,2)\}$ and $b=(2,3)$ active.
+Choose nonzero $g_i$ on these positions with
+\[
+               \sum_{i\in C} M_i g_i=-d,\qquad M_b g_b=d .
+\]
+Take $L_G=\sum_{i\in C} g_iX_i+g_b X_b$ and $L_F=g_bX_b$.
+For a quadratic form $H$ let $D_M H$ be the coefficient of $z$
+in $H(X+zM)$. By Theorem~\ref{ct:lift} it remains to choose
+combinations of two-rowed minors satisfying
+\begin{equation}\label{ct:polar}
+ \begin{split}
+    D_M H_F&=(d-1)L_F,\qquad H_F(M)=\binom d2,\\
+    D_M H_G&=(d-1)L_G,\qquad H_G(M)=0 .
+ \end{split}
+\end{equation}
+We retain the value equations also in characteristic two.
+
+For opposite corners $i,j$ of a rectangle put
+$[i,j]=X_iX_j-X_kX_l$ where $k,l$ are the other corners.
+We use two elementary interpolation facts. On an invertible square
+of order three the pairs $(H(M),D_M H)$ obtained from combinations
+of two-rowed minors are exactly
+\[
+                       (e,L)\quad\text{with } L(M)=2e .
+\]
+Indeed reduce the square to the identity. Off-diagonal coefficients
+of $L$ are obtained separately from the nonprincipal minors.
+For the principal minor omitting $i$ take coefficient $e-L_{ii}$,
+where $L_{ii}$ denotes the coefficient at $(i,i)$. Their sum is $e$
+and the diagonal coefficients are correct.
+
+On three rows and four columns the same assertion holds, even if
+one specified rectangle is forbidden. For each of its two columns
+take a square on that column and the two others outside the rectangle.
+On the first square fit the linear coefficients of the first column
+with value zero, compensating at one position common to both squares
+to make $L(M)=0$. The residual pair is fitted on the second square.
+
+Start $H_G$ with
+\[
+                         -\sum_{i\in C}g_i g_b [i,b].
+\]
+Correct the coefficients of $D_MH_G$ in row one in pairs, on columns
+$1,3$ and $2,4$. On each column pair take the minors with rows
+$1,3$ and $1,4$. Their coefficient vectors on the two positions
+are independent since the corresponding minor of $M$ on rows $3,4$
+is nonzero. Finish \eqref{ct:polar} for $G$ on the lower three
+rows by the interpolation just proved. The residual pair is
+compatible since every quadratic form gives $L(M)=2e$.
+
+We may require $H_G$ to have nonzero coefficient on every rectangle
+of the square with four inactive corners. Indeed any such rectangle
+involving row one uses columns $3,4$. Its coefficient can be chosen
+freely before doing the corrections. For a rectangle in the lower
+three rows we can also choose its coefficient first and solve the
+remaining problem without using it. The zero coefficients thus
+exclude only finitely many proper affine subspaces of the solution
+space. We can avoid them all over an infinite field.
+
+For $H_F$ copy the terms of $H_G$ on rectangles containing $b$.
+This includes the two initial terms and gives the correct
+coefficient at $b$ in $D_MH_F$. Correct its coefficients on $C$
+using the two minors on columns $1,2$ with rows $1,3$ and $1,4$,
+reserved for this purpose and absent from $H_G$. All remaining
+corrections use wholly inactive rectangles. Fit the two positions
+in row one on columns $3,4$ with the same two row pairs. Then
+fit the two remaining positions in column three, on rows $3,4$,
+using these rows with column pairs $1,3$ and $2,3$. The residual
+pair is supported on the square of rows $2,3,4$ and columns $1,2,4$,
+where the first interpolation fact applies.
+
+On changing $i\in C$ and $b$ we obtain exactly the inconsistent
+system above with $x=g_iX_i$ and $y=g_bX_b$. On $C$ alone the
+first value stays one. For one active and one inactive position,
+either the quadratic term of $G$ vanishes, in which case $G=0$
+forces the active change to be zero, or the quadratic terms obey
+the same ratio as the linear ones, leaving $F$ or $F-G$ equal to
+one. Finally a pair of inactive positions with a nonzero quadratic
+coefficient in $F$ has a nonzero one in $G$ too. This holds on
+the other diagonals of the rectangles used at active positions as
+well. Hence two changes never suffice.
+\end{proof}
+
+The construction on disjoint squares repeats. On a general matrix
+of order $N$ with $b=\lfloor N/(d+2)\rfloor$ we may use
+$b^2$ disjoint squares, giving $2b^2$ tests which need precisely
+$3b^2$ changes. Any smaller number of the squares may be used as
+well.
+
+\subsection*{Two tests in characteristic dividing the minor order}
+
+When $d=0$ in the field and $N\ge d+2$, two tests still suffice
+on a general matrix over an infinite field. Keep the same values
+$1,0$ at $M$, now taking both linear terms zero. On a leading square
+of order four we need
+\[
+        H_F(M)=\binom d2,\qquad H_G(M)=0,\qquad
+                 D_MH_F=D_MH_G=0 .
+\]
+The first pair is compatible since $2\binom d2=0$. We may give
+$H_G$ a nonzero coefficient on every rectangle. Indeed to assign
+one specified coefficient first, fit the residual pair of its
+negated minor on three rows containing the rectangle, avoiding the
+rectangle by the second interpolation fact. Again avoid finitely
+many proper subspaces and use Theorem~\ref{ct:lift}. On two
+positions, either both quadratic terms vanish or $G=0$ forces
+their product of changes to be zero.
+
+% cofactor23
+\section{Cofactors}\label{ct:boundary}
+
+At order $N-1$ the preceding construction has no room to spare.
+Here we can determine the answer for every budget. Throughout this
+section the field is algebraically closed.
+
+\begin{theorem}\label{ct:cofactors}
+On a general matrix $M$ of order $N\ge3$, the least number of
+linear combinations of cofactors certifying against $s$ changes
+is $s+1$ for $0\le s\le3$, even if their coefficients may depend
+on $M$, with one exception. For $s=1$ in characteristic dividing
+$N-1$, a single test suffices. Four changes suffice to make all the cofactors zero.
+\end{theorem}
+
+Choose two rows and two columns, leaving the complementary square
+fixed. On the four chosen entries pass to the Schur complement
+$S$ of that square. This subtracts a constant matrix. Write
+\[
+ S_0=\begin{pmatrix} a&b\\ c&d\end{pmatrix},\qquad
+ R_0=S_0^{-\top}=\frac1\delta\begin{pmatrix} d&-c\\-b&a\end{pmatrix},
+       \qquad \delta=ad-bc
+\]
+for its initial value and inverse transpose. Thus $R_0$ is the
+corresponding rectangle of $R=M^{-\top}$. We may suppose all
+minors of $R$ are nonzero. In particular $S_0$ has no zero entry.
+Putting $S=0$ kills all cofactors.
+
+On this rectangle any vector of cofactor tests has the form
+\begin{equation}\label{ct:schur}
+                 H(S)=B(S)+w\det S
+\end{equation}
+with $B$ linear. Indeed its constant term is zero, and the two
+opposite products have opposite coefficients. Write $f$ for the
+initial vector and $v_{ij}$ for its derivative in position $(i,j)$,
+using local indices within the rectangle. Then
+\begin{equation}\label{ct:cofacpolar}
+        \delta w=a v_{11}+b v_{12}+c v_{21}+d v_{22}-f.
+\end{equation}
+Call a position active if its derivative is nonzero.
+
+\subsection*{Dependencies between two cofactor tests}
+
+Suppose two equations survive all pairs of changes, so $f\ne0$.
+Each active derivative is independent of $f$. In a row or column
+any two active derivatives are proportional, since we can change
+the two entries linearly. Form the graph on active positions by
+joining those in a row or a column.
+
+No two opposite corners can lie in the same component. Otherwise
+call them $11,22$. All active derivatives in the rectangle are
+on one line. By \eqref{ct:cofacpolar}, in
+\[
+                 f+u v_{11}+v v_{22}+uv w
+\]
+we cancel the component along $f$ by setting $uv=\delta$.
+Substitution of $v=\delta/u$ leaves a quadratic in $u$ with
+nonzero leading and constant coefficients. It has a nonzero root.
+
+Consequently every component lies in one row or one column. Suppose
+$11,12$ are active. On any other row both $21,22$ must be inactive.
+We must have $a v_{11}+b v_{12}=0$. Indeed otherwise setting
+$uv=\delta$ in the preceding display leaves a linear equation with
+a nonzero solution. In terms of $R$ this says
+\[
+                      R_{22}v_{11}=R_{21}v_{12}.
+\]
+Taking two different other rows contradicts a nonzero two-rowed
+minor of $R$. The column argument is identical. Hence the active
+positions lie in different rows and columns. Given any active
+position we can find an inactive opposite corner, since $N\ge3$.
+With the other two corners inactive as well the same linear equation
+again has a nonzero solution. If no position is active, taking
+$uv=\delta$ already suffices.
+
+\subsection*{Three equations on four entries}
+
+Suppose now three equations survive all triples of changes. On
+every rectangle we then have
+\begin{equation}\label{ct:avoid}
+               H(S)=0\quad\Longrightarrow\quad
+                   S_{ij}\ne (S_0)_{ij}\quad\text{at all four positions}.
+\end{equation}
+We extract the restrictions this puts on the derivatives.
+
+If $\ker B$ contains a matrix of rank one, scale it to agree with
+$S_0$ in one entry, contradicting \eqref{ct:avoid}. Any linear
+space of matrices of order two and dimension at least two contains
+a nonzero singular matrix, by restricting the determinant to a
+projective line. Thus $B$ is onto and $\ker B$ is spanned by an
+invertible $T$. The invertible solutions are
+\[
+          S=\frac{A(t)}{\det A(t)},\qquad A(t)=V+tT,\qquad B(V)=-w,
+\]
+since $S\mapsto S/\det S$ is an involution in order two.
+
+The quadratic $\det A(t)$ cannot have a double root. If an entry
+of $A$ is nonzero there, equating that entry to the corresponding
+entry of $S_0$ times $\det A(t)$ gives a quadratic with a root
+elsewhere. If $A$ vanishes there, all nonzero multiples of $T$
+occur as solutions. Both contradict \eqref{ct:avoid}.
+
+Put the two roots at zero and one by changing the parameter. With
+$U,V$ now denoting the two endpoint matrices we get
+\[
+ A(t)=(1-t)U+tV,\qquad \det A(t)=\gamma t(1-t),\qquad
+ S=\frac{U}{\gamma t}+\frac{V}{\gamma(1-t)}.
+\]
+Both $U,V$ have rank one. If an entry occurs in both supports,
+the quadratic for matching it has a root away from zero and one.
+Thus the supports are disjoint. On each occupied position its
+nonzero entry must be $\gamma$ times the entry of $S_0$, since
+otherwise we can match there as well. A position may be unoccupied.
+
+The support of a rank-one matrix is a rectangle. Disjointness
+therefore separates $U,V$ by rows or by columns. Consider separation
+by rows. Let $P,Q$ be the two rows of $S_0$ with the unoccupied
+entries set to zero, each regarded as a matrix with the other row
+zero. Thus $U=\gamma P$, $V=\gamma Q$, and
+\begin{equation}\label{ct:split}
+ B(P)=B(Q)=-w\det(P+Q),\qquad
+          \det(P+Q)=1/\gamma .
+\end{equation}
+Here $w\ne0$ since otherwise $U,V\in\ker B$. Modulo the line of
+$w$, the kernel of $B$ is precisely the span of $P,Q$.
+
+If both positions in a row are occupied, both derivatives there
+are nonzero by this kernel description. If just one is occupied,
+the derivative at that position is zero and the other is nonzero.
+Indeed the opposite corner must be occupied, so
+\eqref{ct:split} gives cancellation at the single occupied position.
+In particular no two zero derivatives are in one row or column,
+also when the separation is by columns.
+
+If all four derivatives are nonzero, all four positions are occupied.
+For separation by rows \eqref{ct:split} gives
+\begin{equation}\label{ct:tworows}
+       a v_{11}+b v_{12}=c v_{21}+d v_{22}=0 .
+\end{equation}
+For separation by columns use the transpose.
+
+We shall also need the case $v_{11}=0$ with the other three
+derivatives nonzero. Put
+\[
+             R_0=\begin{pmatrix}x&y\\z&u\end{pmatrix},
+                     \qquad \lambda=yz/(xu).
+\]
+Then $f,v_{12},v_{21}$ are independent and, modulo the line of $f$,
+\begin{equation}\label{ct:onemissing}
+       x v_{22}\equiv
+            y v_{21}+\lambda z v_{12}
+                \quad\text{or}\quad
+            \lambda y v_{21}+z v_{12}.
+\end{equation}
+In particular no two of the three nonzero derivatives are
+proportional. To check this for row separation use $P=aE_{11}$
+and $Q=cE_{21}+dE_{22}$. Then $v_{12},v_{21}$ are independent
+modulo the line of $w$, and \eqref{ct:split} gives
+\[
+             f=bv_{12}-adw,\qquad c v_{21}+d v_{22}=-bcw.
+\]
+Eliminating $w$ proves the first formula. Transposition gives the
+other.
+
+\subsection*{Putting the rectangles together}
+
+Return to the indices of the full matrix. If all derivatives are
+nonzero, fix two columns. For a given first row, at most one other
+row can give separation by rows, by \eqref{ct:tworows} and the
+nonzero two-rowed minors of $R$. The possible row pairs are
+disjoint. Counting the two kinds of separation gives at most
+\[
+              2\binom N2\lfloor N/2\rfloor<\binom N2^2
+\]
+rectangles, a contradiction.
+
+If $v_{11}=0$, every rectangle with four active positions using
+row one must separate by rows. Indeed in each of its two columns
+the derivatives are nonproportional by \eqref{ct:onemissing}
+applied with column one. With only one zero derivative, take
+columns two and three and two choices of the other row to contradict
+\eqref{ct:tworows}. With zeros at $11$ and $22$, take any active
+$ij$ with $i,j>2$. The rectangle on rows $1,i$ and columns $2,j$
+has four active positions. It must separate by rows on account of
+$11$, and by columns on account of $22$. This is impossible.
+
+It remains only that $N=3$ and the zero derivatives occupy the
+diagonal. For each ordered pair $i\ne j$, use
+\eqref{ct:onemissing} on rows $k,i$ and columns $k,j$, where $k$
+is the remaining index. For any of the $2^6$ choices we obtain
+six linear equations on the six derivatives modulo the line of $f$.
+Their coefficient matrix is generically invertible in every
+characteristic. Indeed specialize $R$ to have diagonal one and
+off-diagonal entries $t$ with $t$ an indeterminate. In each
+equation $x=1$, $y=z=u=t$ and $\lambda=t$. The coefficient matrix
+is the identity modulo $t$. The six derivatives must therefore
+vanish modulo $f$, contrary to their independence in
+\eqref{ct:onemissing}.
+
+This proves the lower bounds for two and three equations. The assertion for one
+change follows from the opening theorem. For the upper bounds use the fixed lists of $s+1$
+linear combinations on a general matrix.
+
+% binary3
+\section{Three by three in characteristic two}\label{ct:binary3}
+
+A binary matrix can need more tests when the field is extended,
+even if we may choose the coefficients afresh over the larger field.
+For instance put
+\[
+       P=\begin{pmatrix}0&1&1\\1&1&0\\1&0&0\end{pmatrix},
+       \qquad
+       Q=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.
+\]
+Both need three changes to bring their rank down to one over
+any field of characteristic two. On $P$ two cofactor combinations
+can certify this over every finite field of characteristic two.
+Over the algebraic closure one needs three.
+
+\begin{theorem}\label{ct:binary}
+Let $M$ be a binary square of order three. Choose coefficients
+after seeing $M$, and take both the coefficients and the changes
+in a field $K$ of characteristic two. Write $R=R_M(1)$.
+For $s<R$ the least number of cofactor combinations is as follows,
+up to row and column permutations and transposition.
+\[
+\begin{array}{ccl}
+s & M & \text{least number}\\ \midrule
+0 & \text{any} & 1\\
+1 & \rk M=3 & 1\\
+1 & \rk M=2 & 2\\
+2 & P & 2\text{ if }K\text{ has a quadratic field extension, else }3\\
+2 & Q & 3
+\end{array}
+\]
+There are no further cases.
+\end{theorem}
+
+\begin{proof}
+Write $C_{ij}$ for the cofactor at $ij$. For a rank-one
+approximation, replacing each nonzero entry by one preserves its
+rank and loses no agreements. Thus $R$ is independent of $K$.
+Here is the small enumeration used below. For each nonzero row
+$u$ among the seven binary choices, add over the three rows of $M$
+the distances to the nearer of $0,u$, then take the minimum over
+$u$. For the $512$ matrices, the counts at $R=0,1,2,3$ are
+$50,198,222,42$. Up to the stated symmetries only $P,Q$ give
+$R=3$. The rank-two cases with $R\ge2$ are listed below, with
+two tests for one change. Rows are written consecutively.
+\[
+\begin{array}{ccc}
+101,110,000 & C_{31}&C_{32}+C_{33}\\
+011,100,100 & C_{22}&C_{23}+C_{32}\\
+111,100,100 & C_{22}&C_{33}\\
+111,011,100 & C_{12}&C_{13}+C_{32}\\
+011,101,110 & C_{11}&C_{12}+C_{13}
+\end{array}
+\]
+One checks these by adding each of the nine matrix units. A pair
+of affine functions over $\F_2$ with no common zero there has
+none in $K$. A single test on a rank-two matrix cannot work.
+Indeed it would have to have zero derivative, which after reducing
+$M$ to $\diag(1,1,0)$ forces its value to be zero. At rank three
+$\sum M_{ij}C_{ij}$ has value one and zero derivative.
+
+A single test always fails on two changes. If its derivative
+vanishes, use two opposite positions contributing to any nonzero
+cofactor coefficient and choose the product of the changes to cancel
+the initial value. Three tests working over every extension are
+\[
+ \begin{array}{cccc}
+ P&C_{13}&C_{21}+C_{22}+C_{31}&C_{33}\\
+ Q&C_{11}&C_{12}+C_{21}&C_{13}+C_{22}+C_{31}.
+ \end{array}
+\]
+Here is a check. On two positions with changes $x,y$ replace
+$xy$ by an independent unknown $z$. Of the $36$ pairs, the three
+linear equations have a solution for $P$ only on $(21,32)$, and
+for $Q$ only on $(13,32)$ and $(23,31)$. The respective unique
+solutions $(x,y,z)$ are $(1,0,1),(0,1,1),(1,0,1)$.
+
+On $P$ put $F=\sum P_{ij} C_{ij}$. Its value after the change
+$X$ is $1+F(X)$. Hence a zero needs two opposite changes $x,y$
+with $xy=1$ in a rectangle whose omitted position is a one of $P$.
+If $u^2+u+t$ has no root in $K$, take
+\[
+                    G=C_{13}+(1+t)C_{23}+tC_{33}.
+\]
+Its initial value is zero and each row of its derivative is
+$(t,1,0)$. A joint zero must omit position $13$, since otherwise
+only one changed column contributes to $G$. Writing $x$ for the
+change in column one gives $tx+y+xy=0$, impossible with $u=tx$.
+If $t$ is a nonsquare, take instead
+\[
+     G=t C_{23}+C_{32}+(1+t)C_{33},\qquad
+     G'(P)=\begin{pmatrix}1+t&1&1\\t&0&0\\t&0&0\end{pmatrix}.
+\]
+Again $G(P)=0$. Among the possible pairs from $F$, exactly one
+derivative of $G$ is nonzero except on $(13,31)$, where we need
+$x+ty=0$. This would give $x^2=t$. These are the two forms of
+irreducible quadratics in characteristic two after scaling.
+Over a finite field some $t$ lies outside the image of $u^2+u$,
+as $0$ and $1$ have the same image.
+
+\emph{Why two tests fail on $Q$.}
+Suppose two tests work. Normalize their initial values to $(1,0)$
+and denote their derivative matrices by $A,B$. In a single
+position $B_{ij}=0$ forces $A_{ij}=0$. Among active positions
+($B_{ij}\ne0$) the slopes $A_{ij}/B_{ij}$ agree along each row
+and column, since otherwise two linear changes would suffice.
+Put $D=\left(\begin{smallmatrix}1&0&1\\0&1&1\end{smallmatrix}\right)$.
+Differentiating each of the nine cofactors at $Q$ gives
+\[
+        D A D^\top=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+                  \qquad D B D^\top=0 .
+\]
+Hence $B_{ij}=b_i+c_j$. If the bipartite graph of active positions
+is connected after isolated vertices are dropped, $A$ is a multiple
+of $B$, which is impossible. Otherwise take edges $ij,kl$ in
+different components. Then $b_i=c_l\ne b_k=c_j$. No third value
+can occur among the $b$'s or $c$'s, as it would connect these
+edges. Thus $A$ is constant on each of two opposite rectangles
+and zero elsewhere. Writing $x,y$ for the row and column indicators
+of the first value gives
+$A=a x(\mathbf1-y)^\top+a'(\mathbf1-x)y^\top$.
+Since $D\mathbf1=0$, this gives $\rk(D A D^\top)\le1$.
+
+\emph{Why two tests fail on $P$ when every quadratic splits.}
+Write $f$ for the vector of the two initial values, and $v_{ij}$
+for the two derivatives at $ij$. A nonzero derivative is independent
+of $f$, and active positions sharing a line have proportional
+derivatives. For two opposite positions write the new values as
+\[
+                      f+xv+yv'+xyw .
+\]
+Here $w$ consists of the two coefficients of the cofactor at the
+omitted position. The following rules are necessary.
+\begin{itemize}
+\item If both derivatives vanish, $w$ cannot be a nonzero multiple
+of $f$. If just $v$ is nonzero, $w$ lies on the line of $v$ or of
+$f$, by solving linearly for $x,xy$.
+\item If $v,v'$ are nonzero and proportional, $w$ lies on their
+line. Otherwise projecting along that line fixes $xy\ne0$ and
+substitution gives a quadratic with nonzero leading and constant
+terms.
+\item If $v,v'$ are independent, use coordinates
+$f=(1,1)$, $v=(a,0)$, $v'=(0,b)$. Then $w=(ab,0)$ or $(0,ab)$.
+Indeed $z=xy$ must have no solution of
+$abz=(1+w_1z)(1+w_2z)$, so the equation must be constant.
+\end{itemize}
+
+We use two identities for a test with coefficient matrix $H$,
+value $h$ and derivative matrix $V$. Differentiating
+$\det(Y)\operatorname{tr}(Y^{-1}H)$ at $Y=P$ gives
+\begin{equation}\label{ct:binid}
+                  H=hP+PV^\top P,\qquad
+                  \sum P_{ij} V_{ij}=0 ,
+\end{equation}
+the latter also following by homogeneity. These identities hold
+after permuting columns as well.
+
+If all active derivatives are on one line, normalize $f=(1,0)$
+and the derivatives to $(0,B_{ij})$. The first coefficient matrix
+is $P$. Permute columns to put ones on the diagonal. In the
+rectangle complementary to any entry equal to one in $P$, the first coordinate
+of $w$ is one. By the rules either all positions there are
+inactive or exactly two on the same line are active. In the
+first case the second coordinate of $w$ must be nonzero.
+
+The three principal rectangles now show that either all positions
+are inactive, impossible by \eqref{ct:binid}, or just one diagonal
+position $ii$ is active. In the latter case there is just one
+active position from each pair $ij,ji$ for $j\ne i$, and no
+others. If all three lie on a line, the second coefficient at
+$ii$ is zero by \eqref{ct:binid}, although the complementary
+rectangle is entirely inactive. Otherwise the positions have
+the form $ii,ij,ki$. Neither $ij$ nor $ki$ can be a one of $P$,
+since each of their complementary rectangles has just one active
+position. This contradicts the last identity of \eqref{ct:binid}.
+
+For two derivative lines take $f=(1,1)$ and the coordinate axes
+as these lines. The derivative matrices $A,B$ have disjoint sets
+of rows and of columns. If each has at least two nonzero entries,
+one occupies two positions in a row and the other two in a column.
+By \eqref{ct:binid} the entries of $P$ on each such pair agree.
+Checking the possible intersection of the row and the column leaves
+only $12,13$ against $21,31$ in the original indexing. Both cofactor
+coefficients at $33$ then vanish, impossible for the pair $12,21$.
+
+We may therefore take $A$ supported at $ij$ alone, of value
+$a\ne0$. Then $P_{ij}=0$. On the complementary square $T$ of
+$P$, for opposite corners $kl,uv$, the two cofactor coefficients
+at $kl$ are
+\[
+          P_{kl}+aP_{kj}P_{il},\qquad P_{kl}+(\det T)B_{uv}.
+\]
+The second formula follows from \eqref{ct:binid} using
+$\sum P_{ij} B_{ij}=0$. If $B_{uv}=0$, applying the rules on
+both diagonals of the rectangle complementary to $kl$ forces
+the second coefficient to vanish. Thus $P_{kl}=1$ forces
+$B_{uv}\ne0$. Up to transposition three cases remain.
+\begin{itemize}
+\item At $ij=11$ we have $B_{33}\ne0$ and $B_{22}=0$.
+The coefficient vector at $12$ is $(1,1+B_{23})$. The pair
+$21,33$ forces it to equal $f$, so $B_{23}=0$. But the pair
+$23,31$ is now wholly inactive.
+\item At $ij=23$ we have $B_{12}=B_{31}\ne0$. The vector at
+$31$ is $(1,1+B_{12})$. The pair $23,12$ forces
+$B_{12}=a=1$. Then the vector at $12$ is zero, impossible for
+$23,31$.
+\item At $ij=33$ we have $B_{12},B_{21}\ne0$. The vector
+at $21$ is $(1,1+B_{12})$, forcing $B_{12}=1$. Now the vector
+at $13$ is $(1,0)$, impossible for $21,32$.
+\end{itemize}
+
+Finally three distinct lines force a permutation of active
+positions. Its intersection with the ones of $P$ has size zero
+or three by \eqref{ct:binid}. Put the active positions on the
+diagonal. In the latter case $P$ becomes upper unitriangular by
+reversing the columns. The vector at $ii$ is $f+v_{ii}$,
+and the three derivatives sum to zero. Changes of one in the
+other two diagonal entries give a joint zero. In the former
+case interchanging columns two and three puts the active positions
+on the diagonal. The vector at $11$ is $v_{22}+v_{33}$,
+impossible for the pair $22,33$.
+\end{proof}

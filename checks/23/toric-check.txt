@@ -1,0 +1,21 @@
+m=3 degree=2 variables=853 monomials=364,231 fibres=14,142 maximum graph size=base
+m=3 degree=3 variables=853 monomials=103,805,835 fibres=85,196 maximum graph size=804
+m=3 unique visible fibre, marker products (zero, nonzero)=(7, 8), all 10 degree-m marker monomials and transfer recurrences passed.
+m=4 unique visible fibre, marker products (zero, nonzero)=(13, 14), all 35 degree-m marker monomials and transfer recurrences passed.
+m=5 unique visible fibre, marker products (zero, nonzero)=(19, 20), all 126 degree-m marker monomials and transfer recurrences passed.
+m=6 unique visible fibre, marker products (zero, nonzero)=(19, 20), all 462 degree-m marker monomials and transfer recurrences passed.
+m=7 unique visible fibre, marker products (zero, nonzero)=(19, 20), all 1,716 degree-m marker monomials and transfer recurrences passed.
+m=8 unique visible fibre, marker products (zero, nonzero)=(19, 20), all 6,435 degree-m marker monomials and transfer recurrences passed.
+16 binary truth tables with fan-out, all local assignments tested over integers.
+m=3 all 9 rooted walks checked, 2 squarefree terms equal directed cycles with multiplicity one.
+m=3 all 994 state-bearing tagged triples admit the two-state transfer.
+m=4 all 64 rooted walks checked, 6 squarefree terms equal directed cycles with multiplicity one.
+m=4 all 2,322 state-bearing tagged triples admit the two-state transfer.
+m=5 all 625 rooted walks checked, 24 squarefree terms equal directed cycles with multiplicity one.
+m=5 all 4,656 state-bearing tagged triples admit the two-state transfer.
+m=6 all 7,776 rooted walks checked, 120 squarefree terms equal directed cycles with multiplicity one.
+m=6 all 8,404 state-bearing tagged triples admit the two-state transfer.
+m=7 all 117,649 rooted walks checked, 720 squarefree terms equal directed cycles with multiplicity one.
+m=7 all 14,043 state-bearing tagged triples admit the two-state transfer.
+m=8 all 2,097,152 rooted walks checked, 5,040 squarefree terms equal directed cycles with multiplicity one.
+m=8 all 22,119 state-bearing tagged triples admit the two-state transfer.

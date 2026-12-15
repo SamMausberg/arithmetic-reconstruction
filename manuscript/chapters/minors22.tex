@@ -1,0 +1,1042 @@
+\newcommand{\miss}{\operatorname{codim}}
+\newcommand{\tot}{\operatorname{trdeg}}
+
+\noindent
+Take a square matrix of order $2n$. The main diagonal meets every minor of order $n+1$. Thus by changing $2n$ entries we can touch all these minors. Can we make them all zero? For a general matrix we need $n^2$ changes. If we test only a few minors, how much of this cost can we force?
+
+A list $\mathcal L$ of minors of order $d=r+1$ \emph{certifies} a matrix $M$ at budget $s$ if
+\[
+         \text{for every $E$ supported on at most $s$ positions,
+                      some $D\in\mathcal L$ has $D(M+E)\ne0$.}
+\]
+The position of this last minor may depend on the changes. Its value too may have changed. We allow changes over the algebraic closure. Call a matrix general if it is taken outside a proper algebraic subset, specified by the argument. Write $L_M$ for the shortest length, with value infinity if no list works.
+
+\begin{theorem}
+Let $0\le r<N$, $q=N-r$, $1\le s<q^2$ and $u=\lfloor s/N\rfloor$. For a general matrix of order $N$,
+\begin{equation}\label{ml:main}
+     \log L_M=\Theta\left(\log(s+1)+
+                   \log\frac{\binom Nu}{\binom{q-1}u}\right).
+\end{equation}
+The constants are absolute. The lower bound holds for every matrix, even if changes must be made in the original field. A single list for the upper bound works for a general matrix in every characteristic. For a general matrix $L_M=s+1$ if $s\le N$. If $2d\le N$, one has $L_M=s+1$ precisely when $(s+1)d\le N^2$.
+\end{theorem}
+
+At a fixed rank fraction strictly between zero and one this gives
+\[
+          c(s+1)\exp(cs/N)\le L_M\le C(s+1)\exp(Cs/N).
+\]
+The upper bound here is constructive. In particular at half rank and the fixed-power budget $s=\lfloor N^{1+\delta}\rfloor$, $0<\delta<1$, in Valiant's Problem~4 \cite{val} the least list length for a general matrix is
+$\exp(\Theta(N^\delta))$. Every polynomial-length list can therefore
+be defeated on every matrix. This restriction concerns testing specified minors of the changed matrix. It says nothing about algorithms which can choose subsequent tests according to earlier answers, or about an equation in the entries of the original matrix. For the distinction from finding a wholly untouched minor see \cite[\S1.5]{ml:bk}.
+
+\section{Killing a prescribed list}\label{ml:kill}
+
+Assign each minor to the last of its rows and process the rows in order. At row $i$ the $a_i$ minors assigned there are homogeneous linear forms in this row. Make them zero by changing at most $a_i$ entries. Indeed take pivot columns of the coefficient matrix of the forms. Their span contains the current vector of values. Later changes do not affect the minors already made zero. Thus $l$ minors can always be killed by $l$ changes, even for a list of different orders.
+
+Now set any $t$ rows to zero at cost $Nt\le s$. The minors avoiding those rows must number at least $s-Nt+1$, since they can be killed without touching the cleared rows. Average over the choices of rows. Each minor of order $d$ survives this selection with probability $\binom{q-1}t/\binom Nt$. Thus
+\begin{equation}\label{ml:lower}
+             L_M\ge(s-Nt+1)\frac{\binom Nt}{\binom{q-1}t},
+                      \qquad 0\le t\le u.
+\end{equation}
+Here $u<q$. Taking $t=0,u$ proves the lower bound in \eqref{ml:main}. In particular $L_M=s+1$ implies $(s+1)d\le N^2$. This is immediate when $s<N$, and otherwise follows by taking $t=1$. At proportional rank take $t=\lfloor s/(2N)\rfloor$ for the stronger form with the factor $s+1$.
+
+\section{The dimension required of a list}\label{ml:dimension}
+
+Over an algebraically closed field let $Z$ be the common zero set
+of the listed minors. By Lemma~\ref{gap:coordinatecost} the cost of killing
+them at a general matrix is $\miss Z$. Thus the list certifies it
+precisely when $\miss Z>s$. Since there are only finitely many
+lists without repetitions, one dense open set works for them all.
+
+We shall often test codimension in the following way. Work over the algebraic closure of the prime field and allow further extensions for the points. Call the number of entries of an array minus their transcendence degree its \emph{deficit}. For a patterned array count only the indicated free positions. It suffices that no matrix of deficit at most $s$ lie in $Z$, by taking a generic point of a largest component.
+
+We use also the following elementary observation. Take homogeneous polynomials with squarefree leading monomials. If at least $a$ variables are needed to meet all these monomials, the common zero set has codimension at least $a$. In a quotient by their ideal, monomials divisible by any of these leading monomials can be reduced to smaller ones of the same degree. For squarefree leading monomials, every remaining monomial in $v$ variables uses at most $v-a$ variables. Thus in degrees at most $l$ the dimension is $O((l+1)^{v-a})$. On a component of dimension $b$ the monomials on $b$ algebraically independent coordinates already give dimension $\binom{l+b}b$. Hence $b\le v-a$.
+
+\subsection*{Disjoint leading monomials on long diagonals}
+
+Order variables by rows, then by columns, taking earlier variables first in lexicographic order. The leading monomial of a minor is its diagonal product. The $2q-1$ diagonals of length at least $d$ therefore give $2q-1$ minors with disjoint leading monomials by taking any $d$ positions on each. Thus $s+1$ suffice for $s\le2q-2$.
+
+For the constructive bound allow many minors per diagonal. For a diagonal of length $l\ge d$ put
+\[
+              a=l-d+1,\qquad t=1+\left\lfloor sa/q^2\right\rfloor .
+\]
+The $a$ sum to $q^2$, so the $t$ sum to more than $s$, and $t\le a$. We need a list of $d$-subsets on this diagonal that cannot all be met in fewer than $t$ positions. If $t=1$ use one subset. Otherwise divide the diagonal into consecutive blocks of length $\lfloor(a-1)/(t-1)\rfloor$, with the last possibly shorter. For each choice of $t-1$ blocks, take the first $d$ positions outside the chosen blocks. This is possible since at most $a-1$ positions were excluded. Any $t-1$ positions lie in some such union of blocks.
+
+The number of blocks is at most $1+4Ns/q^2$, since the block length is at least $(a-1)/(2(t-1))$. Using all the diagonals now gives
+\begin{equation}\label{ml:det}
+                    L_M\le (2q-1)2^{1+4Ns/q^2}
+\end{equation}
+for a general matrix. Together with the exact small case this proves the constructive assertion at proportional ranks. The disjoint positions argument applies to the \emph{leading monomials}. We have made no assumption that the changed entries avoid any actual minor.
+
+\subsection*{Packing the leading terms}
+
+For $2d\le N$ we attain the necessary condition $(s+1)d\le N^2$. We give $\lfloor N^2/d\rfloor$ minors with pairwise disjoint leading terms for a single order. Index rows and columns from $0$ to $N-1$ modulo $N$. Give entry $(i,j)$ weight $((i+j)\bmod N)^2$ using the least nonnegative residue. Use greatest total weight first, breaking ties by a fixed lexicographic order.
+
+Divide $N^2$ places into successive lists of length $d$, keeping a possible short list at the end. Number the places $t$ from zero, and put $a(t)=t\bmod d$. Assign a row $i(t)$ to each place. In the first $2N$ lists use each starting row twice and advance by one row at each step within a list. In the remaining $N(N-2d)$ places cycle through all rows in order, continuing across list boundaries. Each row occurs $N$ times and contains at least two ends of full lists.
+
+Within each row sort the places by $(a(t),t)$ in increasing lexicographic order, and let $z(t)$ be the position starting from zero. Place $t$ in column $z(t)-i(t)$ modulo $N$. This fills each cell once. Whenever $t,t+1$ lie in the same list,
+\[
+                              z(t+1)\ge z(t)+2 .
+\]
+Indeed every place $v$ following $t+1$ in its row has $a(v)>0$. Thus $v-1$ lies in the row of $t$ and follows $t$ there, by subtracting one in both ordering pairs. This injection misses all ends of full lists, of which at least two follow $t$.
+
+For a full list starting in row $i_0$ write $z_a$ for its successive positions in the row orderings. Its rows and columns have representatives $i_0+a$ and $-i_0+z_a-a$. Both sequences increase strictly and have span less than $N$. Each cross sum $a+z_b-b$ is between $z_0$ and $z_{d-1}$ and needs no reduction modulo $N$. The pairing $a=b$ therefore uniquely maximizes the sum of the squared cross sums, by strict rearrangement. The cells of the list give the leading monomial of the corresponding minor, as required.
+
+\section{Complementary minors}
+
+For large $r$ use the missing rows and columns instead. Put $k=q-1=N-d$. A matrix $A$ of deficit at most $s$ has rank $N-f$ with $f^2\le s$ and thus $f\le k$. Indeed on a rank chart a pivot and the bordering rectangles determine every other entry.
+
+Adjoin $f$ new rows and columns to $A$, with all $2Nf+f^2$ new entries algebraically independent over its entries. The enlarged matrix is invertible, since we can pair the left and right kernels with the new columns and rows. Write its inverse as
+\begin{equation}\label{ml:border}
+                         \begin{pmatrix}P&X\\ Y&0\end{pmatrix}.
+\end{equation}
+The zero block follows by cofactors since any bordering by $f-1$ rows and columns leaves the matrix singular. Both $X$ and $Y^\top$ have $f$ independent columns. Inversion preserves the generated field, so the deficit in $P,X,Y$ together is at most $s-f^2$. The argument includes $f=0$.
+
+By the complementary minor identity a minor of order $d$ in $A$ is nonzero precisely when the following determinant is nonzero, where $I,J$ are the omitted columns and rows respectively:
+\begin{equation}\label{ml:mirror}
+                      \det\begin{pmatrix}P_{I,J}&X_I\\ Y_J&0\end{pmatrix},
+                         \qquad |I|=|J|=k.
+\end{equation}
+Here $Y_J$ retains columns. The identity follows by permuting the chosen minor to the leading square and using its Schur complement, then clearing denominators to give the identity also for singular leading squares.
+
+\subsection*{Two intervals moving in opposite directions}
+
+It remains to treat $s\le N$ when $2d>N$. Use the same modular indexing as above. Take the omitted columns and rows respectively to be
+\[
+               I_l=l+[0,k),\qquad J_l=e-l+[0,k),
+             \qquad 0\le l<N,\quad e=0,1 .
+\]
+Take the first $s+1$ pairs, using $e=0$ before $e=1$.
+
+When $f=0$ give $P$ the weights in the preceding section. For local indices $0\le b,c<k$ the weights are $(e+b+c)^2$ since $2k-1<N$. By strict rearrangement the leading term pairs $b=c$ throughout. These terms are disjoint. From an entry of the term the sum of its indices modulo $N$ gives $e+2b$, recovering first $e$, then $b$ and then $l$.
+
+For $f>0$ use only the first layer $e=0$. Give $P$ the indicated weights and $X,Y$ weight zero. Break ties in total weight by lexicographic order, first in $X$ then in $Y^\top$, by rows and within each row by columns.
+
+Every term uses $k-f$ entries of $P$. Since the weights increase strictly in each local index, the greatest weight uses the last $k-f$ positions of both intervals in $P$, paired in order. This leaves the first $f$ positions for $X$ and $Y$. Discard the pairs where either of these two initial intervals of length $f$ wraps around zero. At most $2(f-1)$ pairs are lost. For each remaining pair the lexicographic choice matches the first $f$ positions in their ordinary increasing order with the $f$ columns of $X$ and of $Y^\top$ respectively. The leading terms are again disjoint. For $P$ this follows from the sum of indices as before. In $X$ and $Y^\top$ the index paired with each fixed column takes distinct values modulo $N$ as $l$ varies.
+
+For example, take $N=8$, $k=3$, $l=7$, $f=1$. In the cyclic order the rows of $P$ are $7,0,1$ and the columns $1,2,3$. Here are the entries and their weights. Boxes mark the four factors chosen in the determinant.
+\[
+ \begin{pmatrix}
+ P_{71}&P_{72}&P_{73}&\boxed{X_7}\\
+ P_{01}&\boxed{P_{02}}&P_{03}&X_0\\
+ P_{11}&P_{12}&\boxed{P_{13}}&X_1\\
+ \boxed{Y_1}&Y_2&Y_3&0
+ \end{pmatrix}
+ \qquad
+ \begin{pmatrix}
+ 0&1&4&0\\ 1&4&9&0\\ 4&9&16&0\\ 0&0&0&-
+ \end{pmatrix}.
+\]
+The row interval crosses zero, but the single row used in $X$ does not. This is why the length used in counting the discarded pairs is $f$.
+
+The number retained is at least
+\[
+                    \min(N,s+1)-2(f-1)>s-f^2 .
+\]
+Thus vanishing would require greater deficit in $P,X,Y$ than is available. This proves the small-budget assertion.
+
+\section{The fraction of nonzero minors}
+
+It remains to consider $s>N$, so $N=O(s+1)$. Write
+\[
+                  B=\log\frac{\binom Nu}{\binom{k}u}
+                   =\log\frac{\binom Nd}{\binom{N-u}d}.
+\]
+Use natural logarithms. We show that every matrix $A$ of deficit at most $s$ has a proportion at least $\exp(-C(1+B))$ of its $d$-minors nonzero.
+
+\subsection*{Extending one minor}
+
+In an array of order $n$ and deficit at most $s$, the Schur complement of any nonsingular square of order $i$ has at most $s$ zeroes. In fact the pivot, the two bordering rectangles and the Schur complement together still have deficit at most $s$. Each nonzero entry gives a nonsingular extension of order $i+1$. Starting with the empty minor, choose rows and columns successively without replacement, independently of each other. Thus a uniform minor of order $a$ is nonzero with probability at least
+\begin{equation}\label{ml:prod}
+                    \prod_{j=n-a+1}^n(1-s/j^2)
+                        \qquad (s<(n-a+1)^2).
+\end{equation}
+
+First let $q\ge N/2$. Use \eqref{ml:prod} with $n=N,a=d$. If $s\le q^2/2$ the loss in the logarithm is at most $2ds/q^2=O(1+B)$ since $B\ge d\log(N/(N-u))\ge du/N$. Otherwise put $D=q^2-s$. The loss is at most
+\[
+            \min\left\{d\log(q^2/D),\
+                     2\log q+\log\binom Nq\right\}.
+\]
+For the second bound use $1-s/q^2\ge1/q^2$ and $1-s/j^2\ge(j-q)/j$ at $j>q$. Here $d\log(\mathrm e N/d)\ge\log N$ by monotonicity on $[1,N]$. Also $\binom Nq=\binom N{d-1}$. Since
+\[
+ N-u\le 2d+D/N,\qquad s>N^2/8 ,
+\]
+we have $\min(N/d,q^2/D)\le3N/(N-u)$, and $\log(N/(N-u))$ is bounded below by a positive constant for large $N$. Thus the loss is $O(B)$, as desired.
+
+\subsection*{Choosing a basis in an almost independent array}
+
+Now $q<N/2$. Applying \eqref{ml:prod} directly can lose too much. We use \eqref{ml:mirror}. First choose $k$ rows of $X$ and independently $k$ columns of $Y$. We describe the row choice. Put
+\[
+                         h=\min(f,\lfloor4s/N\rfloor).
+\]
+Expose the first $f-h$ rows in a uniform random ordering, requiring each to be independent of its predecessors. After $i$ successes let $b_i$ count the unselected rows in their span. Along every such path
+\[
+                b_i(f-i)\le s,\qquad \sum_{i=0}^{f-h-1} b_i\le s .
+\]
+For the second bound complete the chosen basis in any way. Over the entries of the basis, a row first in the span at step $i$ takes at most $i$ parameters and costs at least $f-i$ in deficit. It contributes to at most $f-i$ counts. This also proves the first bound.
+
+For $i<f-h$ we have $b_i\le N/4$ and $N-i>N/2$. Thus every path has product of success probabilities
+\[
+              \prod_{i<f-h}(1-b_i/(N-i))\ge\exp(-4s/N).
+\]
+To pass from paths to the event, draw each next row uniformly among the successful choices. Under this law the expectation of the displayed product is the required probability.
+
+Prescribe any $h$ further rows completing the basis and require the remaining $k-f+h$ random positions to contain them. This has probability
+\[
+                        \frac{\binom{k-f+h}h}{\binom{N-f+h}h}.
+\]
+For $f\le k/2$ its logarithmic loss is $O(h\log(N/q))$. For $f>k/2$ we have $s\ge f^2\ge q^2/4$. The loss is at most $h\log(\mathrm e N/h)$, interpreted as zero for $h=0$. Since $h\le4s/N<N$, by monotonicity this is $O((s/N)\log(N/q))$ as well. Repeat for $Y^\top$.
+
+Conditional on these successes and the selected bases, the remaining $k-f$ positions on each side are uniform among the $N-f$ unused indices. The bordered square of order $2f$ on the two bases is invertible. After eliminating it the remaining square of order $N-f$ has deficit at most $s$, since replacing this square by its Schur complement preserves the total field. Formula \eqref{ml:prod} now starts at $N-k+1>N/2$. If $s\le N^2/8$ its logarithmic loss is $O(s/N)$. Otherwise the bound by the reciprocal of a binomial coefficient times $(N-k+1)^{-2}$ as above gives loss $O(N)=O(s/N)$, with an empty product counting as one.
+
+In all, the loss is $O((s/N)\log(N/q))$. Since $s>N$, use $B\ge u\log(N/q)$ and $u\ge s/(2N)$ to finish the estimate.
+
+\section{One list in all characteristics}
+
+The pattern of nonzero minors of $A$ is determined by the column matroid of $[I_N\ A]$. Indeed a minor is completed to a maximal minor using the identity columns on the complementary rows. By Nelson's bound \cite[Theorem~1.1]{ml:nelson}, over all fields together there are at most $\exp(O(N^3))$ such patterns. For completeness, here is the counting argument with the constants suppressed.
+
+For each realized pattern of nonzero $d$-minors take the product of the indicated formal determinants over the integers. If there are $l$ patterns, their $2^l$ subset sums are distinct polynomials. Otherwise cancel common summands and choose a pattern of minimum cardinality among those left. At a matrix realizing it only its own product survives, a contradiction in the field of that matrix. With $m=\binom Nd^2\le4^N$ tests, the degree of a product is at most $dm$ and its coefficient absolute sum at most $(d!)^m$. Thus
+\[
+                 2^l\le\bigl(1+2l(d!)^m\bigr)^{(1+dm)^{N^2}}.
+\]
+Taking logarithms and using $l\le2^m$ on the right gives $l\le\exp(O(N^3))$.
+
+Write $p$ for the lower bound on the nonzero fraction just proved. Sample $\lceil C N^3/p\rceil$ independent uniform minors. The probability of missing any given pattern with at least fraction $p$ nonzero is at most $\exp(-CN^3)$. The union bound gives a single list for all of them. Its logarithmic length is $O(\log(s+1)+B)$, proving \eqref{ml:main}.
+
+The list works on a dense open set of matrices in each characteristic. Neither sampling minors nor writing them down by the diagonal construction supplies a deterministic polynomial-time choice of a matrix in that open set.
+
+% sums23
+\section{A fixed family of sums of minors}\label{ml:fixedsums}
+
+How expensive is a linear combination of minors? At half rank and
+$s=\lfloor N^{1+\delta}\rfloor$, $0<\delta<1$, a list of $s+1$
+combinations certifying even one matrix must use
+$\exp(\Omega(N^\delta))$ different minors in at least one combination.
+Otherwise their union contradicts \eqref{ml:lower}. Yet we can evaluate
+all $s+1$ combinations by a circuit of polynomial size. The coefficients
+can be fixed before we are given the matrix or even the characteristic.
+
+\begin{theorem}\label{ml:fixed}
+There are $q^2$ sums of distinct minors of order $d$, with coefficients
+one, such that for a general matrix the least number of entries one
+must change to kill any prescribed $t$ of the sums is exactly $t$.
+The same sums work in every characteristic and have division-free
+arithmetic circuits of size polynomial in $N$ over $\Z$.
+More generally, fix any nonempty constructible set $B$ of
+possible vectors of $q^2$ answers. The least cost to put the
+answer vector of a general matrix in $B$ is exactly
+$\operatorname{codim} B$. Thus one can prescribe any $t$
+independent linear readings at cost $t$. For tests fixed in
+advance, $s+1$ is the least number of linear combinations
+certifying a general matrix at budget $s<q^2$.
+\end{theorem}
+
+\begin{proof}
+Index the diagonals by column minus row. For a diagonal $h$ of length
+$l\ge d$ retain its rows and columns to obtain a square $A_h$ of order
+$l$. Write $B_j$ for the leading square of order $j$ in $A_h$. Take
+\[
+ F_{h,j}=[z^d]\big(\det(I+zB_j)-\det(I+zB_{j-1})\big),
+                 \qquad d\le j\le l .
+\]
+This adds the principal minors of order $d$ in $B_j$ using index $j$.
+There are $l-d+1$ sums on this diagonal, hence $q^2$ in all.
+
+Here is a useful way of testing their codimension. Work over an
+algebraically closed field. On each diagonal of length $l\ge d$ put
+the values of an arbitrary polynomial of degree at most $l-d$ at $l$
+distinct points, independently from diagonal to diagonal. Put zeros
+on all shorter diagonals. This is the diagonal construction of
+Cubitt, Montanaro and Winter \cite[Proposition~10]{ml:cmw}, using
+polynomial evaluation in place of total nonsingularity. The resulting
+linear space $W$ has dimension $q^2$.
+
+For $0\ne A\in W$ let $h$ be the least index of a nonzero diagonal.
+Then $A_h$ is upper triangular and its diagonal contains at least $d$
+nonzero entries. Stop at the $d$th of them, say at $j$. Exactly one
+summand in $F_{h,j}$ is nonzero. This explains the use of successive
+squares. Adding all the principal minors at once could give cancellation.
+
+Write $F$ for the vector of sums and choose a complement $U$ of
+$W$. For \emph{every} $u\in U$ and answer vector $b$, the system
+\[
+                        F(u+w)=b,\qquad w\in W
+\]
+has a nonempty finite solution set. Indeed its $q^2$ homogenized
+equations in $\mathbb P^{q^2}$ have a common point by dimension,
+and none at infinity since $F(w)=0$ on $W$ only at zero. A
+positive-dimensional projective component would meet infinity.
+In fact each answer occurs exactly $d^{q^2}$ times, counting
+multiplicity, by projective B\'ezout.
+
+Hence $F^{-1}(B)\to U\times B$, $u+w\mapsto(u,F(u+w))$,
+is onto with finite fibres. Its source has codimension exactly
+$\operatorname{codim} B$. Apply Lemma~\ref{gap:coordinatecost}. In particular any chosen $t$ sums can be
+killed at cost $t$. Conversely the common zero set of any $t$
+fixed linear combinations of minors contains zero and has
+codimension at most $t$ by the height theorem.
+
+To evaluate the sums successively, write
+$B_j=\left(\begin{smallmatrix}B&v\\u^\top&a\end{smallmatrix}\right)$
+with $B=B_{j-1}$. Modulo $z^{d+1}$ the next determinant is
+\[
+ \det(I+zB)\left(1+za-z^2 u^\top
+                      \sum_{i=0}^{d}(-zB)^i v\right).
+\]
+This is the Schur complement identity in truncated power series.
+Successive matrix-vector multiplications and polynomial products
+take polynomially many additions, subtractions and multiplications.
+\end{proof}
+
+\subsection*{Choosing the matrix in a smaller space}
+
+One can also use the construction in the other direction. Fix any
+$m$-dimensional linear subspace $U$ of $W$ and any $s<m$. A general
+member of $U$ is certified at budget $s$ by the full family above.
+In fact, for a fixed set $S$ of $s$ positions, the exceptional
+members lie in a closed subset of dimension at most $s$. To see this
+consider the cone
+\[
+       \{(A,E)\in U\times K^S : F_{h,j}(A+E)=0\text{ for all }h,j\}
+\]
+over the algebraically closed field $K$, extending $E$ by zero.
+Setting the $s$ entries of $E$ equal to zero leaves only the origin.
+Thus the cone has dimension at most $s$, as does the closure of its
+projection. Now take the finite union over $S$.
+
+There is no corresponding assertion for every nonzero member. On a
+single diagonal a polynomial with $l-d$ prescribed roots gives a
+matrix of rank $d$ with exactly $d$ nonzero entries. One change
+suffices. Nor can one ignore a change outside the first nonzero
+diagonal. For $d=2$ consider
+\[
+        \begin{pmatrix}a&1&0\\0&b&1\\0&0&0\end{pmatrix}
+              \qquad(a,b,0\text{ distinct}).
+\]
+This matrix belongs to $W$ with evaluation points $a,b,0$ on the
+main diagonal. Changing entry $(2,1)$ to $ab$ kills both tests on
+that diagonal, although the diagonal itself is unaltered. The test
+on the next diagonal still has value one.
+
+% adaptive23
+\section{Choosing the next minor}\label{ml:adaptive}
+
+The changed matrix $A=M+E$ is now fixed and hidden. We know $M$
+and the budget $s$. At each step we specify a square of order
+between $1$ and $d$ and receive its determinant. We must obtain a
+nonzero answer at order $d$. Count all queries, including the last,
+and write $D_M$ for the least worst-case count of a deterministic
+strategy. The upper bounds use only the distinction between zero and
+nonzero. For the lower bounds we allow the full scalar as answer.
+
+If only order $d$ is allowed, the cost is exactly $L_M$. Follow the
+branch on which every answer is zero. The list along this branch
+must certify $M$ and, conversely, one can simply ask a certifying
+list in order. The advantage of adaptation comes from asking smaller
+questions first.
+
+\begin{theorem}\label{ml:adap}
+For $0\le s<q^2$,
+\[
+ s+c\left(1+\frac{ds}{N^2}\right)\le D_M
+       \le s+C\left(1+\frac{ds}{q^2}\right)
+\]
+with absolute $c,C>0$. The lower bound holds for every $M$ over
+every field, with changes in that field. The upper bound holds for
+a general matrix in each characteristic, with changes over the
+algebraic closure. In particular, at any fixed rank fraction strictly
+between zero and one,
+\[
+                        D_M=s+\Theta(1+s/N)
+\]
+for a general matrix. Moreover $D_M=s+1$ if and only if $L_M=s+1$,
+for every $M$.
+\end{theorem}
+
+\begin{proof}
+First, $s$ queries can all be answered zero, by the row elimination
+in \S\ref{ml:kill} applied to that branch. Consider a strategy with $s+1$ queries.
+If it asks a smaller minor on the all-zero branch, stop at the first
+one and set aside its rows. Answer this query and every later query
+confined to those rows by the actual determinant in $M$. Answer
+everything else zero. All the demanded zeros can be obtained by at
+most $s$ changes, processing the rows set aside first and leaving
+them untouched. Indeed each demanded zero uses at least one other
+row. Thus no successful strategy of this length asks a smaller
+question on that branch. This proves the equivalence.
+
+\emph{Finding a larger pivot.}
+Suppose we have a nonsingular pivot of order $i$, initially zero.
+Keep the $n=N-i$ unused columns and a supply of unused rows. Take
+$k=\min(K,d-i)$ of these rows for a block size $K$ to be fixed
+below. In order, try to extend the pivot by these $k$ rows and
+each of the $n-k+1$ consecutive intervals of $k$ unused columns.
+Stop at the first success and enlarge the pivot. If all fail,
+discard these $k$ rows, keeping the columns.
+
+Each negative answer costs one unit of deficit. To see this, fix
+the branch and pass to the current Schur complement. The failed
+tests say that the indicated minors of the chosen $k$ rows vanish.
+Their diagonal products are disjoint, since in each row the
+column advances by one at each step. Thus $b$ failures in this
+block cost at least $b$ by \S\ref{ml:dimension}. If we discard the rows the
+remaining array is untouched. On a success, retain the $k$ rows,
+and the entries of the $k$ pivot columns outside them, as parameters.
+Replacing the remaining rectangle by its new Schur complement is an
+invertible rational change of variables on this chart. Thus all
+$b$ conditions just counted are on parameters disjoint from the
+new array. The deficits add.
+
+Consequently a branch with $s+1$ failures has dimension at most
+$N^2-s-1$. Each has a constructible domain, and there are finitely
+many branches. Adding any $s$ changes to these domains still misses
+a general matrix. Thus no such branch can occur.
+
+Each discarded block has incurred at least $n-k+1\ge q$ failures.
+If $s<q$ take $K=d$. Otherwise put
+\[
+ K=\min\left(d,\left\lfloor\frac{q-1}{\lfloor s/q\rfloor}
+                                      \right\rfloor\right).
+\]
+This is positive and we discard at most
+$K\lfloor s/q\rfloor\le q-1=N-d$ rows. We never run out of
+rows. The number of successes is $\lceil d/K\rceil$, giving the
+claimed upper bound.
+
+\emph{Forcing small steps.}
+For $s>0$ put $k=\lceil 8N^2/s\rceil$ and $H=\lfloor r/(k-1)\rfloor$.
+We shall defeat $Q=s+H$ queries. We may suppose $H>0$ and the
+strategy asks all $Q$ questions, padding it if necessary.
+
+Some rows have been fixed and will never be changed again. These
+consist of a set $P$ and a set of rows cleared to zero. Other rows
+are free. Keep the list of zero answers still to be realized, each
+using some free row. A query meeting a cleared row gets zero and
+needs no further attention.
+
+Until $H$ small steps have been taken, proceed as follows for the
+other queries.
+\begin{itemize}
+\item If fewer than $k$ free rows occur, put all of them into
+$P$. Realize every pending zero now confined to $P$, changing
+only the newly admitted rows. Each such minor contains a new row,
+so row elimination costs at most one change per minor in total.
+Remove these demands. Answer the current query at its actual
+value. This is a small step, even if no rows were added.
+\item Otherwise answer zero and add the demand to the list.
+Whenever a free row lies in at least $2N$ pending demands, clear
+it at cost at most $N$ and remove all those demands.
+\end{itemize}
+On reaching $H$ small steps, fix $P$ permanently. Answer subsequent
+queries confined to $P$ at their actual values and all others zero.
+At the end, realize all remaining demands by row elimination outside
+the fixed rows.
+
+We always have $|P|\le H(k-1)\le r$, so no answer of order $d$
+was nonzero. If there were $H$ small steps, the cost was at most
+$Q-H=s$ since small steps introduced no demands. Otherwise the
+clearings cost at most $Q/2$. For every demand never removed by
+a clearing, mark its incidences with the free rows it used when
+asked. Each such incidence persists until its row enters $P$ or
+the end is reached. Each row thus has at most $2N$ marks and each
+of these demands contributed at least $k$ marks. There are at most
+$2N^2/k\le s/4$ of them. This gives total cost at most $s$ since
+$H\le s/2$. The final matrix realizes all answers, including every
+scalar returned on a small step.
+
+Thus $D_M\ge s+H+1$. Together with $D_M\ge s+1$ this proves
+the stated lower bound.
+\end{proof}
+
+% randomized23
+\section{Private randomness after the changes}\label{ml:coins}
+
+Keep the same questions, and require the same witness, a nonzero
+answer at order $d$. This time the changes must be fixed before
+the coins are tossed. Write $T_M$ for the smallest number of
+questions giving success probability at least $2/3$ on \emph{each}
+allowed matrix. We count even the questions on an unsuccessful run.
+
+\begin{theorem}\label{ml:random-adaptive}
+Put $h=q^2-s$, where $0\le s<q^2$. For $q\ge\rho N$,
+$0<\rho<1$ fixed, and a general matrix,
+\[
+             T_M=\Theta_\rho\left(
+                  1+\frac{ds}{h+dN}+\frac{N^2}{hd^2}\right).
+\]
+At any fixed rank fraction strictly between zero and one the answer
+is $\Theta(1+s/N)$. If we allow only questions of order $d$,
+the answer at such a rank rises to $\exp(\Theta(1+s/N))$
+up to constant factors.
+\end{theorem}
+
+At the last budget $s=q^2-1$, two different searches can be forced.
+We may have to find $d$ live rows among barely twice that number,
+at cost of order $N$. Or a matrix of rank $r$ may have been left
+with a single extra entry, costing order $(N/d)^2$ to find.
+We shall see why these two examples suffice.
+
+\subsection*{Three lower bounds for randomized searches}
+
+First clear $u=\lfloor s/N\rfloor$ uniformly chosen rows. Any
+given question has only two possible answers, zero and its old
+value, and one of order $d$ has probability at most $\exp(-B)$
+of success, with $B$ as above. Fix the coins. A tree of depth
+$l$ has fewer than $2^l$ internal nodes. The probability of
+success is at most $2^l\exp(-B)$ by summing over the questions
+labelling the nodes. Averaging over the coins gives
+$T_M\gg1+B$. If all questions have order $d$ we need sum only
+along the zero branch, giving $\gg\exp(B)$. For $s>N$ the matching upper
+bound $\exp(O(1+B))$ in this last model follows by independent
+uniform sampling from the density estimate above. For $s\le N$
+and $q\ge\rho N$ uniform sampling takes $O_\rho(1)$ questions
+by \eqref{ml:prod}, treating bounded orders separately.
+
+Put $t=N-u$. If $t\le N/4$, expose the status of each new row
+of a question, stopping as soon as a cleared row is found. This
+suffices even to return the full scalar. Until we find $d$ live
+rows or ask $N/4$ questions, we have exposed at most $d+N/4\le N/2$
+rows, since $t\ge d$. A new exposure is therefore live with
+conditional probability at most $2t/N\le1/2$. The expected number
+of live rows found per question is at most $4t/N$ by a geometric
+sum. We need $d$ for success, whence $T_M\gg dN/t$. Since
+$t\le 2d+h/N$, this gives the middle term. When $t>N/4$ we
+already have it from $B\ge du/N$ and $t\le 2d+h/N$.
+
+Finally, take any invertible square of order $r$ in $M$, using the
+empty square if $r=0$. If no such square exists there is nothing
+to prove. Complete its rows and columns to a matrix of rank $r$.
+Restore $h$ uniformly chosen positions of the remaining $q$ by $q$
+square to their old values. The cost is at most $q^2-h$. On the
+branch answering as for the completion, each question meets a
+restored position with probability at most $hd^2/q^2$. Success
+requires such a meeting. This proves the last lower bound since
+$q\ge\rho N$. All three bounds hold for every $M$ over every field.
+
+\subsection*{A sparse last square}
+
+For the upper bound we use only zero and nonzero answers. It
+suffices to treat matrices $A$ of deficit at most $s$. Indeed
+the set realizing any particular pattern of answers to all
+possible questions is constructible. If it has dimension at
+least $N^2-s$, a generic point of a largest piece has deficit
+at most $s$. The other patterns cannot occur after $s$ changes
+to a general matrix, by the dimension argument of \S\ref{ml:dimension}.
+
+We need an observation about a pivot of order $r$ with very few
+possible extensions. Although this pivot is a poor place to finish
+the search, its existence makes a direct guess quite good.
+
+\begin{lemma}\label{ml:sparse-end}
+Suppose the deficit of $A$ is at most $s<q^2$.
+Suppose $d\ge2$ and some nonsingular square of order $r$ in $A$
+has Schur complement with $a\le q/256$ nonzero entries. A uniformly
+chosen square of order $d$ in $A$ is nonsingular with probability
+\[
+                         \gg \min\{a(d/N)^2,d/N\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Extend the Schur complement by zeroes to an array $S$ of order $N$.
+Write $A=XY+S$ with $X$ of size $N$ by $r$ and $Y$ of size $r$ by $N$.
+Over the entries of $S$ the pair $X,Y$ can be taken to have deficit
+at most $a$. Indeed after row permutations write
+$A-S=\binom{I_r}{U}V$ using the pivot. Insert a generic change
+of basis $G$ and its inverse between the factors. The resulting
+pair and $S$ recover $A$ and the $r^2$ independent entries of $G$,
+while $A$ has transcendence degree at least $2Nr-r^2+h$.
+In particular $a\ge h$.
+
+Call rows and columns meeting the support of $S$ marked. Fix a
+nonzero $S_{uv}$. Choose independent uniform $d$-sets $I,J$,
+conditional on $u\in I$, $v\in J$. We claim that
+$A_{I,J}$ is nonsingular with probability bounded below absolutely.
+Write $I_0,J_0$ for the marked parts of sizes $m,l$.
+With probability at least $1-8a/N$ we have
+$m-1,l-1\le d/4$, by expectation.
+
+We recall a consequence of the basis count above. In an $H$ by $k$
+array of deficit at most $a<H-k+1$, a uniform set of $k$ rows
+forms a basis with probability at least $1-a/(H-k+1)$. Indeed
+rank loss costs at least $H-k+1$, and along every successful path
+the sum of the counts $b_i$ is at most $a$. Use
+$\prod_i(1-b_i/(H-i))\ge1-a/(H-k+1)$. This applies also after
+fixing other coordinates and projecting each row by a surjective
+linear map over the field of the fixed coordinates. Complete
+the map to a change of coordinates and discard the unused ones.
+
+Expose the marked parts first. Except with probability $O(a/N)$
+the rows $x_i$ of $X$ for $i\in I_0\setminus\{u\}$ are independent
+modulo $x_u$, and likewise the columns $y_j$ of $Y$ for
+$j\in J_0\setminus\{v\}$ modulo $y_v$. Here the error bound is
+unconditional on $m,l$. For detail, scan the $d-1$ choices after
+$u$ in random order, stopping at the first dependence or when
+$\lfloor d/4\rfloor$ further marked rows have been found. At a
+step with $b$ further marked rows already chosen, at most
+$a/(r-b-1)$ other rows lie in their span with $x_u$. Each such
+row costs at least $r-b-1$ parameters. When there is a step
+to check, $d\ge4$ and $r-b-1\ge d/2$. Since $d\le N$ the
+denominator for the next draw can be small. For $d>N/2$ there
+are no bad rows at all, and otherwise the union bound costs
+at most $4a/N$ per side.
+
+Fix marked parts satisfying these conditions. In the augmented
+array $[X\ S_{*,v}]$ the $m$ marked rows are independent, since
+$S_{uv}\ne0$. Modulo their span the map $x\mapsto(x,0)$ is onto.
+Thus the uniform $d-m$ unmarked rows $U=I\setminus I_0$ complete
+a basis with probability at least $1-a/(q-a)$, since
+$N-a-(d-m)+1\ge q-a>a$.
+
+Likewise on these unmarked rows the product $X_U Y_{*,J_0}$ has
+the same rank as $Y_{*,J_0}$ except with probability at most
+$a/(q-a)$. Indeed project by independent columns of $Y_{*,J_0}$
+and use the first as many rows of a random ordering of $U$,
+which has size $d-m\ge l$. Hence the marked columns of $A_{I,*}$
+are independent. If $y_v=0$, use $S_{uv}\ne0$ for the last column.
+Their span together with the columns of $X_I$ fills the whole
+$d$-space by the augmented basis assertion. Thus modulo the
+marked columns the map $y\mapsto X_Iy$ is onto. A last application
+of the basis count to the unmarked columns completes the proof
+of the claim, with total failure probability at most
+$16a/N+3a/(q-a)$.
+
+Remove the conditioning and let $Z$ count nonzero entries of $S$
+in the random square. If $F$ denotes nonsingularity, the claim
+gives $\mathbb E[Z{\bf1}_F]\gg\mathbb E Z=a(d/N)^2$. Given the
+inclusion of one position, each other has probability at most $d/N$
+of inclusion. Thus $\mathbb E Z^2\le(1+ad/N)\mathbb E Z$. Apply
+Cauchy--Schwarz.
+\end{proof}
+
+\subsection*{Walking from one pivot to the next}
+
+For $d=1$ uniform entry guesses suffice, since at least $h$
+entries are nonzero. For $s\le q^2/2$ extend the current
+nonsingular square in steps of
+\[
+             K=\min\{d,\lfloor q^2/(2s)\rfloor\}
+\]
+rows and columns, taking $K=d$ if $s=0$, and shortening the
+last step. Each independent uniform attempt succeeds with
+probability at least $1-Ks/q^2\ge1/2$ by \eqref{ml:prod}
+on the current Schur complement. The mean cost is
+$O(1+ds/q^2)$.
+
+Suppose now $s>q^2/2$. At a pivot of order $i$ write $n=N-i$
+and $a_i$ for the number of nonzero entries in its Schur
+complement. Try uniform one-row, one-column extensions until
+a success, then go on to the next pivot. At this step the
+mean cost given the current pivot is $n^2/a_i$. We have
+$a_i\ge n^2-s\ge h$. Thus if $h\ge dN$ the total mean cost
+is at most $dN^2/h$, as required.
+
+It remains to treat $h<dN$, where we can afford $O_\rho(N)$
+questions in addition to the last term in the theorem. First
+try $C(N+N^2/(hd^2))$ independent uniform squares of order $d$.
+If the hypothesis of Lemma~\ref{ml:sparse-end} holds this
+suffices, with failure probability at most $1/3$. Otherwise
+every last pivot has $a_r>q/256$. We show that the walk now
+takes $O_\rho(N)$ questions in expectation. In either walk
+a fixed cap of three times the mean bound suffices by Markov's
+inequality.
+
+At a successful step record the number $Z_i$ of zeroes in the
+row and column removed from the Schur complement. As before,
+the removed entries together with the new Schur complement are
+rational coordinates. Hence
+\[
+                    a_i\ge n^2-s+\sum_{b<i} Z_b .
+\]
+A step is expensive if $a_i<n^2/4$. Conditional on the past,
+the pivot entry is uniform among the $a_i$ nonzeroes. At an
+expensive step we claim
+\[
+                  \Pr\{Z_i\ge n/4\mid\text{past}\}\ge1/4 .
+\]
+Indeed, write $b_{uv}$ for the indicator of a nonzero and
+$R_u,C_v$ for the row and column sums. Summing the squares of
+$b_{uv}-R_u/n-C_v/n+a_i/n^2$ gives
+\[
+             \sum_u R_u^2+\sum_v C_v^2\le na_i+a_i^2/n.
+\]
+Thus the conditional mean of $Z_i$ is at least
+$n-a_i/n\ge3n/4$, and $Z_i\le2n$.
+
+Suppose a path contains $m$ expensive steps. Among the first
+$j$ of these let $g_j$ count those with $Z_i\ge n/4$.
+At the $j$-th expensive step, $n-q\ge m-j$. Since $q\ge\rho N$
+and $a_r>q/256$, the displayed bound on $a_i$ gives
+\[
+                  \frac{n^2}{a_i}
+                   \ll_\rho \frac{N}{1+m-j+g_{j-1}} .
+\]
+The sum of the fractions on the right is $O(N)$ in expectation.
+Indeed the expected number of prefixes with $g_b<b/8$ is
+absolutely bounded. Continue with certain successes after the
+expensive steps run out. At each step the chance of success is
+at least $1/4$, so
+$\mathbb E[2^{-g_b}]\le(7/8)^b$, giving a summable bound.
+Each exceptional prefix contributes at most $N$. For all other
+prefixes the denominator is at least $m/8$. The ordinary steps
+cost at most four in conditional mean. Summing conditional means
+proves the assertion and Theorem~\ref{ml:random-adaptive}.
+
+% pivot23
+\section{What remains after a random pivot}\label{ml:block}
+
+Near full rank almost every row has to be used. We must pass from
+a square of order $N$ to one of order $q$ while losing very few
+questions. The estimate that makes this possible concerns the
+matrix left over on making a random pivot.
+
+For a matrix $B$ of order $n$ and rank $m=n-f$, put
+\[
+         \delta(B)=n^2-f^2-\tot B.
+\]
+The term $f^2$ subtracts the loss already forced by the rank.
+On taking a nonsingular pivot, both the order and the rank drop by
+its size, so $f$ is unchanged.
+
+\begin{theorem}\label{ml:pivot}
+Choose uniformly among the nonsingular squares of order $b$ in
+$B$, where $1\le b\le m$. Write $C$ for the Schur complement.
+Then
+\[
+             \mathbb E\left[\frac{\delta(C)}{n-b+f}\right]
+                    \le \frac{\delta(B)}{n+f},
+\]
+with a zero numerator and denominator on the left interpreted as
+zero.
+\end{theorem}
+
+For invertible $B$, $C^{-1}$ is a restriction of $B^{-1}$.
+A random restriction loses some of the algebraic relations among
+the entries. There is a difficulty. We have sampled only the
+restrictions whose determinants are nonzero. We count the
+exchanges this condition forbids and show that they too cost
+algebraic relations.
+
+\begin{proof}
+Write $B=UHV^\top$, with $U,V$ of size $n$ by $m$ and
+$U_I=V_J=I_m$ on fixed row sets $I,J$. Put $K=H^{-1}$.
+The row and column spaces determine $U,V$, respectively in
+reverse order. Split
+\[
+                  \delta(B)=D_0+D_1
+\]
+into the deficit of the $2mf$ free entries of $U,V$ and that of
+the $m^2$ entries of $K$ over $U,V$. Write $L_0,L_1$ for the
+decreases of the two deficits in passing to $C$. All these numbers
+are independent of the normalizing sets, since a change of basis
+is rational in both directions.
+
+\subsection*{Which pivot rows and columns can be exchanged?}
+
+Write $R,S$ for the rows and columns of the pivot $P=B_{R,S}$.
+For $i\notin R$, let $F_i$ count the rows of $R$ that cannot be
+replaced by $i$ while retaining nonsingularity. These are exactly
+the zeroes in row $i$ of $B_{R^c,S}P^{-1}$. Define $G_j$ for
+columns in the same way, using $P^{-1}B_{R,S^c}$. Set these counts
+equal to zero on selected indices. Since the two arrays, $P$
+and $C$ are rational coordinates for $B$,
+\begin{equation}\label{ml:swap-cost}
+          \sum_i F_i+\sum_j G_j\le L_0+L_1.
+\end{equation}
+Write $\lambda=b/n$. Counting successful exchanges into row $i$
+from pivots missing $i$ gives
+\[
+           b\Pr(i\notin R)-\mathbb E F_i
+                    \le(n-b)\Pr(i\in R).
+\]
+Indeed each exchange can be reversed. Consequently
+\begin{equation}\label{ml:swap-law}
+              \Pr(i\in R)\ge\lambda-\mathbb E F_i/n.
+\end{equation}
+This holds also with $R$ replaced on both sides of the count by
+any larger set of indices $R^+$ determined by $R$, if we count
+$F_i$ only for $i\notin R^+$. All these counts can be made with
+$S$ fixed, and similarly for columns.
+
+\subsection*{Annihilators of the two projected spaces}
+
+Their annihilators are given by the rows of two $f$ by $n$
+matrices, normalized on $I^c,J^c$. Their free entries are those
+of $U,V$ off the identity blocks, up to signs and transposition.
+For $C$ one simply deletes columns $R,S$ respectively from these
+annihilator matrices. Indeed the new column space is obtained
+from vectors in the old column space vanishing on $R$ by dropping
+those coordinates. The restricted annihilators still have rank $f$
+since $U_R$ has rank $b$, and likewise on the other side.
+
+Multiply each annihilator matrix on the left by a fresh generic
+invertible matrix. The entries now have joint deficit $D_0$.
+After restriction their deficit is at least the new space
+deficit, since one can recover the two spaces and normalization
+costs at most $2f^2$ parameters. Choose a transcendence basis
+from the entries before restriction, and mark the $D_0$ remaining
+entries. Every marked entry deleted contributes at least one to
+$L_0$, as the unmarked entries retained are still independent.
+Each column has at most $f$ marks. Summing \eqref{ml:swap-law}
+and using \eqref{ml:swap-cost} gives
+\begin{equation}\label{ml:drop-zero}
+             \mathbb E L_0\ge \lambda D_0
+                         -(f/n)\mathbb E(L_0+L_1).
+\end{equation}
+
+\subsection*{The invertible middle factor}
+
+Use $I,J$ also as the index sets of the $m$ coordinates of
+$U,V$. Echelon reduction of $U_R,V_S$ from left to right selects
+pivot sets $A\subset I$, $D\subset J$, each of size $b$. The
+set $A$ contains $I\cap R$, since the corresponding rows are
+unit vectors. Similarly $D$ contains $J\cap S$. Let $W,Z$ be
+the bases of $\ker U_R,\ker V_S$ in columns obtained by assigning
+unit vectors to the free coordinates. In applying the enlarged
+sets above we use $R^+=R\cup A$ and $S^+=S\cup D$. On $I$ and $J$,
+respectively, these are just $A$ and $D$. Thus
+\[
+                 C=(UW)_{R^c}(Z^\top K W)^{-1}(VZ)_{S^c}^{\top}.
+\]
+To see this, change the bases in the two $m$-spaces so that
+$U_R,V_S$ become $[I_b\ 0]$, using $W,Z$ as the last columns
+of the changes of basis. The assertion is then complementary
+inversion in the middle factor. The outer factors are already
+normalized on $I\setminus A,J\setminus D$.
+
+Scan $K$ in lexicographic order over $U,V$, marking each entry
+algebraic over its predecessors. This gives $D_1$ marks. Each
+entry of $Z^\top K W$ on the free indices is the old entry plus
+a combination of earlier entries. Hence the unmarked ones remain
+independent over $U,V$, and therefore over the two new spaces.
+It follows that $L_1$ is at least the number of marks whose row
+belongs to $D$ or whose column belongs to $A$.
+
+We also have
+\begin{equation}\label{ml:swap-middle}
+         \sum_{i\in I\setminus A} F_i+
+              \sum_{j\in J\setminus D}G_j\le L_1 .
+\end{equation}
+Indeed the submatrix on rows $R\cup(I\setminus A)$ and columns
+$S\cup(J\setminus D)$ gives all $m^2$ middle coordinates over
+$U,V$, by invertible changes of basis. Replace them by the
+pivot, the two arrays of exchange coefficients on these free
+indices, and the Schur complement on the remaining indices.
+The last square is the new middle factor. Its deficit over
+$U,V$ is at least its deficit over the new spaces. Every zero
+in the two exchange arrays costs a further parameter.
+
+For one mark $(j,i)$ apply \eqref{ml:swap-law} first to
+$i\in A$, then to $j\in D$ with the rows fixed and $i\notin A$.
+We get
+\[
+ \Pr(i\in A\text{ or }j\in D)
+ \ge 2\lambda-\lambda^2
+    -\frac{1-\lambda}{n}\mathbb E[F_i{\bf1}_{i\notin A}]
+    -\frac1n\mathbb E[G_j{\bf1}_{i\notin A,\,j\notin D}].
+\]
+In summing the first error each $i$ occurs at most $n$ times.
+In the second each $j$ occurs at most $m-b\le n-b$ times.
+Thus \eqref{ml:swap-middle} gives
+\[
+         \mathbb E L_1\ge(2\lambda-\lambda^2)D_1
+                         -(1-\lambda)\mathbb E L_1,
+          \qquad \mathbb E L_1\ge\lambda D_1 .
+\]
+Together with \eqref{ml:drop-zero} this says that the mean loss
+is at least $b\delta(B)/(n+f)$, as claimed.
+\end{proof}
+
+% highrank23
+\section{The search near full rank}\label{ml:fullrank}
+
+Write $T_M^{(0)}$ for the same randomized cost when we are told
+only whether the answer is zero. As before, a question of order
+$d$ must actually receive a nonzero answer.
+
+\begin{theorem}\label{ml:near}
+Suppose $q<N/2$. Put
+\[
+     J=\begin{cases}
+       \displaystyle\log\frac{\binom Nu}{\binom{q-1}u}, &s\ge N,\\[4pt]
+       \displaystyle\max\left(0,\log\frac{N}{q(N-s+1)}\right),&s<N .
+     \end{cases}
+\]
+For a general matrix $T_M^{(0)}=\Theta(1+J)$, with absolute
+constants. The same holds for $T_M$ when $s\ge N$.
+With only questions of order $d$, the logarithm of one plus
+the cost is $\Theta(1+J)$ in both models. For $s<N$ the cost
+in this last assertion is $\Theta(\exp J)$.
+\end{theorem}
+
+For $s<N$ one needs to look at nearly cleared rows in a different
+basis. Put $v=N-s+1$. Any $v$ rows can be made dependent in $s$
+changes. Find a nontrivial relation on $v-1$ columns and enforce
+it on the others, with at most one change per column. The case
+$s=0$ needs only the trivial lower bound of one question.
+For uniformly chosen rows a fixed question of order $d$ can
+succeed only if it omits one of them, with probability at most
+$(q-1)v/N$. Counting nodes as before proves the lower bound for
+zero or nonzero answers, and counting the zero branch suffices
+when only order $d$ is allowed. For $s\ge N$ use the earlier
+row-clearing argument.
+
+\subsection*{An exceptional hyperplane}
+
+We give the density estimate at $s\le N$, where the estimate for
+$s>N$ did not apply. Suppose $q<N/16$ and $A$ has deficit at
+most $s\le N$. A uniform square of order $d$ is nonsingular with
+probability
+\begin{equation}\label{ml:boundary-density}
+                      \gg\min\{1,q(N-s+1)/N\}.
+\end{equation}
+Here and below it suffices to take $N$ sufficiently large.
+
+Use the complementary array \eqref{ml:border}. When $f=0$ apply
+\eqref{ml:prod} to $P$ with $k=q-1$ steps, which costs only a
+constant factor. Otherwise first consider the $N$ rows of $X$.
+The same argument will apply to $Y^\top$. Of these two arrays
+at most one has a hyperplane containing more than $3N/4$ rows.
+Moreover there is at most one such hyperplane in it. Indeed each
+hyperplane containing $a$ rows costs at least $a-(f-1)$ parameters,
+even allowing its equation to vary. Two distinct hyperplanes cost
+the sum, as their equations are independent on the rows in both.
+The total deficit available is at most $s-f^2\le N$.
+
+A uniform set of $f$ rows is a basis with probability bounded
+below absolutely if there is no such hyperplane. To see this use
+the earlier basis count for the first $f-1$ choices. Along every
+successful path $b_i\le N/2$ for $i<f-1$ and $\sum b_i\le N$,
+so the product of their success probabilities is bounded below.
+For the final row the probability is at least $1/4$.
+
+If there is an exceptional hyperplane, let $w$ be the number
+of rows outside it. We have
+\[
+                      w\ge N-s+f^2-f+1\ge N-s+1 .
+\]
+A uniform $f$-set is now a basis with probability
+$\gg\min(1,fw/N)$. Use the same law of sampling the first $f-1$
+rows uniformly among successful choices. Until we leave the
+hyperplane, every outside row is available, so the conditional
+probability of leaving is at least $w/N$. Once we have left,
+the last step succeeds with probability at least $1/4$, since
+the span of the first $f-1$ rows is a different hyperplane.
+Otherwise the final step succeeds with probability at least $w/N$.
+The product bound on the first $f-1$ choices gives the assertion
+also under ordinary uniform sampling.
+
+Having found the two bases in the first $f$ positions of the
+omitted sets, fill the remaining $k-f$ positions uniformly.
+As before, \eqref{ml:prod} costs only a constant factor. If
+there is no exceptional hyperplane, or $fw\ge N$, this proves
+\eqref{ml:boundary-density}. Otherwise let $Z$ count the outside
+rows among all $k$ omitted on the exceptional side. For fixed
+omitted sets, the probability that their first $f$ positions
+contain an outside row is at most $fZ/k$. Writing $F$ for
+nonsingularity, the preceding lower bound therefore implies
+\[
+                  \mathbb E[Z{\bf1}_F]\gg kw/N=\mathbb E Z.
+\]
+Since $\mathbb E Z^2\le\mathbb E Z+(\mathbb E Z)^2$ by sampling
+without replacement, Cauchy--Schwarz proves the assertion.
+
+\subsection*{Choosing the size of the pivot}
+
+Let $t=\max(1,s/N)$. We first treat $q<N/2^{14}$. For $s\ge N$
+start at the empty pivot. For $s<N$ begin instead by asking
+uniform questions leaving
+\[
+            n_0=\max\left(q-1,
+             \min\left(\lfloor N/32\rfloor,
+                       \left\lceil\frac{N}{N-s+1}\right\rceil\right)
+                       \right)
+\]
+rows and columns unused. By \eqref{ml:boundary-density} a constant
+number of attempts gives a success with probability at least
+$11/12$. If $n_0=q-1$ this finishes the search.
+
+Here is the rule for continuing from $n\ge q$ unused rows and
+columns. At each step try independent uniform extensions of size
+\[
+                 b=\min\{n-q+1,\lfloor n/(2^{12}t)\rfloor\}
+\]
+until successful. The rule is used only when the floor is
+positive. For $s\ge N$ this follows from $t<q^2/N<q/2^{14}$.
+For $s<N$, $q$ could be smaller than $2^{12}$. In that case
+we use $b=1$ whenever the floor vanishes.
+
+Write $f=N-\operatorname{rank}A$. For the moment suppose we
+always continue until a pivot is found. Among successful
+extensions the choice is uniform, so Theorem~\ref{ml:pivot}
+applies, including to the initial pivot at $s<N$. Along the
+walk, except with probability at most $1/12$, the current
+Schur complement $B$ of order $n$ always satisfies
+\begin{equation}\label{ml:walk}
+         \delta(B)\le 12(n+f)(s-f^2)/(N+f).
+\end{equation}
+Indeed stop at the first violation. Successive conditional
+expectations show that the mean of $\delta(B)/(n+f)$ there
+or at the end is at most its initial value.
+
+To estimate the cost of a trial, an array of order $n$, rank
+$m=n-f>0$ and relative deficit $\delta$ has at most
+$4n\delta/m$ zeroes. Factor it into arrays of sizes $n$ by $m$
+and $m$ by $n$ with joint deficit $\delta$, inserting a generic
+change of basis as in Lemma~\ref{ml:sparse-end}. For row $i$
+let $a_i$ be the rank of the columns of the second factor indexed
+by the $z_i$ zeroes of this row. Then
+\[
+          \sum_i a_i\le\delta,\qquad
+          (m-a_i)(z_i-a_i)\le\delta .
+\]
+The first inequality counts linear conditions on the first
+factor over the second. The second is the usual rank bound
+on the corresponding columns. According as $a_i\ge m/2$ or
+not, $z_i\le2na_i/m$ or $z_i\le a_i+2\delta/m$. Sum over $i$.
+
+On \eqref{ml:walk}, expose a trial one pair of rows and columns
+at a time. At every intermediate success the relative deficit
+can only decrease, by the Schur coordinates. At order $n'$
+still to be exposed from, $n'\ge q$ and $n'\ge n/2$. Since
+\[
+               \frac{s-f^2}{n'-f}\le \frac{2s}{n'}
+                 \qquad (s<(n')^2),
+\]
+the chance of a zero at this step is at most
+$768s/(Nn)$. Thus each trial succeeds with probability at least
+$1/2$ if the floor in the rule was positive.
+If it vanished, $b=1$ and the same conclusion follows from
+$s/(Nn)<q/N$.
+
+From order $n_0$ (or $N$ when $s\ge N$) the number of steps
+is $O(1+t\log(n_0/q))$ if $n_0\ge q$. Indeed each nonfinal
+step removes at least $n/(2^{13}t)$ indices. This is $O(1+J)$,
+using $u\ge s/(2N)$ for $s\ge N$. Up to the first violation of
+\eqref{ml:walk} the expected number of trials is at most twice
+this step bound. A fixed cap of twelve times the mean bound gives
+an additional failure probability at most $1/12$. This argument
+uses the stopping rule only for the estimate. The algorithm
+does not need to recognize a violation.
+
+For $N/2^{14}\le q<N/2$, Theorem~\ref{ml:random-adaptive}
+already gives the adaptive upper bound. For questions only of
+order $d$, apply \eqref{ml:boundary-density} when $q<N/16$
+and $s\le N$, and the earlier density estimate when $s>N$.
+For $q\ge N/16$ and $s\le N$ use \eqref{ml:prod}, which costs
+only a constant factor for sufficiently large $N$. Bounded
+orders can always be covered by asking every minor. This
+proves Theorem~\ref{ml:near}.
+
+\section*{When are the coefficients chosen?}
+
+Over an algebraically closed field one can compress any fixed list
+certifying a general matrix to $s+1$ linear combinations. At each
+step avoid vanishing identically on each surviving component of
+codimension at most $s$. Each component forbids a proper linear
+subspace of coefficients by \S\ref{ml:dimension}. Their finite union cannot exhaust
+the choices. All such components drop in dimension at each step.
+
+Now reverse the order of the two choices. Give us $M$ first
+and ask for a combination with no zero on its allowed changes.
+The threshold in \eqref{ct:threshold} depends even on the
+characteristic.

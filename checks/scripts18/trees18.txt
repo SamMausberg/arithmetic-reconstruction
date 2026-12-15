@@ -1,0 +1,2 @@
+2 variables {'formulas': 255, 'satisfiable': 94, 'static': 4080, 'finite': 4080}
+3 variables {'formulas': 128, 'satisfiable': 27, 'static': 8192, 'finite': 8192}

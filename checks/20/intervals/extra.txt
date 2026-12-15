@@ -1,0 +1,6 @@
+117 truncations of Jordan examples of orders 1 to 13 over F2 checked.
+F3 squared interval: 9 basis vectors, 4 per squared plane, 3 for the variable space.
+F3, rank median over all 81 shifts of size two: 8
+F7, rank median over all 2401 shifts of size two: 10
+F11, rank median over all 14641 shifts of size two: 10
+F5 path lift: verified inverse matrices of order 99 and 4158 term-label conditions. Extracted a colouring.

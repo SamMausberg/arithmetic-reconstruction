@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1.25cm,y=.62cm,
+  chain step/.style={->,shorten <=2.6pt,shorten >=2.7pt},
+  main chain/.style={chain step,line width=.72pt},
+  other step/.style={chain step,densely dashed,line width=.5pt}]
+\foreach \dx/\j in {0/0,4/1}{
+  \begin{scope}[shift={(\dx,0)}]
+    \foreach \i/\lab in {0/{e_3},1/{e_2},2/{e_1}}{
+      \node[above] at (\i,.07) {$\lab$};}
+    \foreach \r/\lab in {0/{1},1/{\epsilon},2/{\epsilon^2}}{
+      \node[left] at (-.23,-\r) {$\lab$};
+      \foreach \x in {0,1,2} \node[markpoint] at (\x,-\r) {};
+      \ifnum\numexpr\r*\j\relax>0
+        \draw[other step] (0,-\r)--(1,-\r);
+      \else
+        \draw[main chain] (0,-\r)--(1,-\r);
+      \fi
+      \draw[main chain] (1,-\r)--(2,-\r);
+    }
+    \foreach \r in {0,1}{\draw[main chain] (2,-\r)--(\j,{-\r-1});}
+    \ifnum\j=0 \node[below] at (1,-2.13) {$Te_1=\epsilon e_3$};
+    \else      \node[below] at (1,-2.13) {$Te_1=\epsilon e_2$};\fi
+  \end{scope}}
+\end{tikzpicture}

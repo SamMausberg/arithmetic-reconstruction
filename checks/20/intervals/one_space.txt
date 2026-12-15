@@ -1,0 +1,3 @@
+F2^3 all minimum length splits verified, 16 subgroups, 66 intervals, 50116 triples, optimal defect distribution {0: 49570, 1: 546}
+Z/4 x Z/2 all minimum length splits verified, 8 subgroups, 26 intervals, 3276 triples, optimal defect distribution {0: 3266, 1: 10}
+(Z/4)^2 all minimum length splits verified, 15 subgroups, 69 intervals, 57155 triples, optimal defect distribution {0: 56838, 1: 309, 2: 8}

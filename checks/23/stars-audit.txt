@@ -1,0 +1,6 @@
+codimension/margin checks 65792 (q,t) pairs and cut checks to q=10000
+primal finite-field ranks on 168144 labelled graph/dimension pairs, 6 exact rational probabilities
+q=2 control, 2-star vs matching, local basis in both, stress ranks 1 and 2
+sample 16 vertices 360 order/dimension pairs 344 local certificates 290 global certificates 54 local but k<q at test point
+sample 32 vertices 390 order/dimension pairs 386 local certificates 376 global certificates 10 local but k<q at test point
+sample 48 vertices 240 order/dimension pairs 239 local certificates 237 global certificates 2 local but k<q at test point

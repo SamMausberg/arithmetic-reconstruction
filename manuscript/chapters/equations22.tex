@@ -1,0 +1,611 @@
+\noindent
+Leave one entry of a matrix blank. Suppose we can change some prescribed entries elsewhere in the matrix to obtain rank at most $r$. How many different answers can there be for the blank? Even if the other entries are independent indeterminates and the answer set is finite, its size can be exponential in the number of entries.
+
+Write $R_M(r)$ for the least number of entry changes needed to reduce the rank of $M$ to at most $r$. Put $q=n-r$. A Schur complement at a pivot of order $r$ shows that $q^2$ changes always suffice. Write
+\[
+ e(n,r,s)=\min\{\deg P:0\ne P\in F[x_{ij}:1\le i,j\le n],\quad
+                         P(M)=0\text{ if }R_M(r)\le s\}.
+\]
+We ask for one equation. Its zero set may contain many other matrices. Throughout $F$ is infinite. We can pass to its algebraic closure without changing the answer. Indeed substitute $M=UV+E$ with inner dimension $r$ and the entries of $E$ on a prescribed set indeterminate. Vanishing on $F$-points is a polynomial identity. At a given degree the identities for all the sets form a linear system over $F$, whose rank is unchanged by field extension.
+
+\begin{theorem}
+Fix $0<\epsilon\le 1/2$, let $\epsilon n\le r\le(1-\epsilon)n$, and put $s=q^2-D$, $1\le D\le q^2$. Then
+\begin{equation}\label{eq:order}
+                    \log_2 e(n,r,s)=\Theta_\epsilon(\log n+n^2/D).
+\end{equation}
+More precisely, for some $c>0$ depending only on $\epsilon$ and $1\le D\le cn^2$,
+\begin{equation}\label{eq:normalized}
+              cn^2 2^{c n^2/D}\le e(n,r,s)\le
+                     \left\lceil n^2 2^{3n^2/D}\right\rceil .
+\end{equation}
+The upper bound holds throughout the range. If $e_{\rm ind}$ denotes the least possible maximum of the individual degrees, then $\log_2(1+e_{\rm ind})=\Theta_\epsilon(n^2/D)$. At $D=1$ there is a fixed support of size $s$ and a position outside it such that every nonzero equation for this support has degree at least $2^{c n^2}$ in that position for large $n$.
+\end{theorem}
+
+Kumar, Lokam, Patankar and Sarma \cite[\S\S3 and 6]{eq:klps} used elimination for a fixed support to construct matrices of maximum rigidity. They asked how much one could gain by using the determinantal form of the equations. Gesmundo, Hauenstein, Ikenmeyer and Landsberg \cite[Conjecture~1.6.3]{eq:ghil} asked for polynomial degree on each irreducible component at $r=\alpha n$, $s=n^{1+\delta}$, with $0<\alpha,\delta<1$. Kumar and Volk \cite[Theorem~1]{eq:kv} obtained a single equation of degree at most $n^3$ for the whole union at $r=\alpha n$, $s=\alpha n^2$, $0<\alpha<1/25$. In the rank range of \eqref{eq:order} the exact criterion for
+polynomial degree is $D=\Omega(n^2/\log n)$. In particular
+$s=n^{1+\delta}$ satisfies it for every fixed $0<\delta<1$. The theorem does not give a small circuit for the equation or a polynomial-time way of finding a matrix on which it is nonzero.
+
+\section{One equation for all supports}\label{re:all}
+
+Call a set of positions a chain if both the row numbers and the column numbers increase strictly. A subset of the square containing no chain of length $r+1$ has size at most $n^2-q^2$. Indeed each diagonal $i-j=u$ contains at most $r$ positions of the subset, so the number omitted is at least $\sum_{u}(q-|u|)_+=q^2$.
+
+Fix a set of $s$ positions for an additive change $E$. Give $x_{ij}$ weight $ij$ and each indeterminate of $E$ weight zero. On matrices with $\rk(x+E)\le r$ a product of the $x_{ij}$ on a chain of length $r+1$ is a sum with signs of terms of strictly smaller weight. Expand the minor on the chain rows and columns. Its diagonal product in the original variables is the unique term of highest weight by the rearrangement inequality. Repeated replacement terminates, preserving total degree.
+
+Put $l=\lceil n^2 2^{3n^2/D}\rceil$. Reduce each monomial of degree at most $l$ separately for each support, using a fixed choice whenever there are several chains. Each monomial in a reduced output uses a subset of at most $n^2-q^2$ of the original variables and at most $s$ new ones. Stack all the resulting linear maps. The number of rows is at most
+\[
+             4^{n^2}\binom{l+n^2-D}{n^2-D}<\binom{l+n^2}{n^2},
+\]
+where the factor allows both the support and the subset of original variables. Indeed the quotient of the two binomial coefficients, larger over smaller, is at least $(l/n^2)^D$. A nonzero element of the kernel gives the desired equation.
+
+Conversely $e(n,r,s)\ge r+s+1$. Every matrix supported on at most $r+s$ entries can be repaired by erasing at most $s$ entries. Restriction to each such coordinate space rules out every monomial of degree at most $r+s$. One also has $e>sn/q$, since retaining the $r$ busiest rows of any support of size at most $sn/q$ leaves at most $s$ positions to erase. The first bound suffices for \eqref{eq:order} when $D$ is at least a fixed positive fraction of $n^2$.
+
+\section{Independent choices of missing entries}
+
+Work now over an algebraically closed field. A statement about generic data will be proved over an extension field by assigning algebraically independent values to the data. All polynomial identities from the original field hold over this extension.
+
+\begin{lemma}\label{eq:many}
+Let $m,L$ be positive integers, $d=3mL$, $3d\le r$, $2d+m\le q$ and $1\le b\le\lceil m^2/2\rceil$. There are a set of $q^2-b$ allowed changes and $b$ further positions $z_1,\ldots,z_b$ with the following property. With all other original entries independent indeterminates, one can find $K^b$ choices of $z$ permitting rank $r$ with the leading square of order $r$ invertible, where $K=2^{\lceil L^2/2\rceil}$. The evaluation matrix on these choices of the monomials of individual degrees less than $K$ is nonsingular.
+
+More generally, for $0\le a<b$, no nonzero polynomial in $z$ of total degree less than $(a+1)K$ vanishes on the union of the coordinate $a$-planes through the choices. The coefficients may belong to the extension field.
+\end{lemma}
+
+Here and below the union uses every choice of $a$ free coordinates. For $b=1$ the lemma produces $K$ distinct answers to the question at the start of the chapter.
+
+\begin{proof}
+We describe the entries kept in a Schur complement, then solve the resulting equations. In the corrected matrix write
+\[
+                 \begin{pmatrix}P&V\\ U&R\end{pmatrix},
+            \qquad P\text{ of order }r,\qquad R=UP^{-1}V.
+\]
+We begin at special values of the data. On the first $3d$ coordinates put
+\[
+ P=\begin{pmatrix}I&X&0\\0&I&Y\\0&0&I\end{pmatrix},
+ \qquad
+ P^{-1}=\begin{pmatrix}I&-X&XY\\0&I&-Y\\0&0&I\end{pmatrix}.
+\]
+Extend by an identity on the remaining coordinates, with zeros in the corresponding columns of $U$ and rows of $V$.
+
+\subsection*{Measurements on a directed tripartite graph}
+Use a directed graph with three classes of vertices, arrows going cyclically from the first class to the second, the second to the third and the third to the first. Write $E$ for its arrows. Allow changes in $X$ and $Y$ on $E$, with the other entries initially zero. Take the first $2d$ rows of $U$ and columns of $V$ on the displayed coordinates to be
+\[
+               \begin{pmatrix}I&0&0\\I&I&0\end{pmatrix},
+              \qquad
+               \begin{pmatrix}0&0\\0&I\\I&I\end{pmatrix}.
+\]
+The first two diagonal blocks of $UP^{-1}V$ are $XY$ and $I-X-Y+XY$. No two-step path has the same endpoints as an arrow. Thus keeping the entries on the reversed arrows in the first block and on the arrows in the second prescribes
+\begin{equation}\label{eq:measure}
+        (XY)_{vu}=\sum_{w}X_{vw}Y_{wu},\qquad
+            -X_{uv}-Y_{uv}\qquad ((u,v)\in E).
+\end{equation}
+We shall keep also the $b$ entries $z$ in a separate square of order $m$ in $R$. Allow all remaining entries of $R$ to change. With the $2|E|$ changes inside $P$ this costs exactly $q^2-b$.
+
+\subsection*{Choosing the arrows of the tripartite graph}
+For a positive integer $h$, label the vertices in each of three sets by $0,\ldots,h-1$. For each triple $i,j,k$ in the respective sets with $i-2j+k=0$, include the three arrows of its directed triangle. There are $\lceil h^2/2\rceil$ such triangles, by counting pairs $i,k$ of the same parity. Each included arrow belongs to exactly one of these triangles, since two indices determine the third. There may be other triangles in the graph.
+
+Give the three kinds of arrows weights
+\[
+             i^2-4ij+2j^2,\qquad 2j^2-4jk+k^2,\qquad 2ki .
+\]
+Their sum around any directed triangle is $(i-2j+k)^2$. Thus the triangles we used to make the graph can be recognized by the vanishing of this sum.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85,font=\small]
+\foreach \x/\y/\t in {0/0/i,3.6/0/j,1.8/2.1/k}{
+ \draw (\x,\y) circle (.39);
+ \node at (\x,\y) {$\t$};}
+\draw[->] (.39,0)--(3.21,0);
+\draw[->] (3.34,.31)--(2.06,1.79);
+\draw[->] (1.54,1.79)--(.26,.31);
+\node at (1.8,-.43) {$i-2j+k=0$};
+\draw[->,thin] (4.28,1.04)--(5.6,1.04);
+\begin{scope}[xshift=6.5cm]
+\foreach \a/\b/\c in {0/0/0,2/1/0,0/1/2,2/2/2,1/1/1}{
+  \draw[black!55,thin] (0,\a*.38)--(4,\b*.38)--(1.1+.9*\c,2.64)--cycle;}
+\foreach \i in {0,1,2}{
+  \fill (0,.38*\i) circle (2pt);\fill (4,.38*\i) circle (2pt);\fill (1.1+.9*\i,2.64) circle (2pt);}
+\draw[line width=1pt] (0,.76)--(4,.38)--(1.1,2.64)--cycle;
+\foreach \i in {0,1,2}{
+ \node[left=1.5pt,inner sep=.6pt] at (0,.38*\i) {$\i$};
+ \node[right=1.5pt,inner sep=.6pt] at (4,.38*\i) {$\i$};
+ \node[above=1.7pt,inner sep=.6pt] at (1.1+.9*\i,2.64) {$\i$};}
+\node at (2,-.43) {$2-2\cdot1+0=0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Each chosen triangle on the first set of labels carries a separate copy of the construction on the second labels. For three labels there are five chosen triangles. One is drawn in black.}
+\end{figure}
+
+\subsection*{Two successive specializations}
+Label each vertex in a class by a pair in $\{0,\ldots,m-1\}\times\{0,\ldots,L-1\}$. Include an arrow if both its projections are arrows in the graphs just constructed, for $h=m,L$ respectively. Let $w_e,v_e$ be the weights of its two projections. Take two indeterminates $t,u$ and put
+\[
+           c_e=t^{w_e}u^{v_e},\qquad X_e=c_e x_e,\quad Y_e=c_e y_e.
+\]
+Choose $\alpha\ne0$ with $\alpha^6\ne1$ and put $\sigma=\alpha+\alpha^{-1}$. Prescribe the entries in \eqref{eq:measure} to be $c_e^{-1}$ and $-\sigma c_e$. The equations become
+\begin{equation}\label{eq:local}
+             \sum_{e,f,g\text{ cyclic}}c_ec_fc_g x_f y_g=1,
+                          \qquad x_e+y_e=\sigma
+\end{equation}
+for each fixed arrow $e$. The sum goes over directed triangles beginning with $e$. Although an individual weight may be negative, the equations are polynomial in $t,u$.
+
+Set $t=u=0$. Each arrow now sees just one triangle. On each of these disjoint sets of three arrows take all $x$ equal to $\alpha$ and all $y$ equal to $\alpha^{-1}$, or interchange them. Each solution is simple. In the linearization $dy_e=-dx_e$ and $dx_g=(y_g/x_f)dx_f$. Going around the triangle gives a multiplier $\alpha^{\pm6}\ne1$, so every differential vanishes.
+
+Keep $t=0$ and lift the solutions first in $u$. At this stage only the triangles chosen on the first labels interact with the second labels. In fact the equations separate into one system for each chosen first triangle, with no shared unknowns. In each system the $K$ choices have distinct matrices $X$ on the first-to-second arrows of that triangle, after removing the factor $t^{w_e}$. Indeed each chosen second triangle has a different first-to-second arrow, and its two choices have different constant terms in $x_e$. Multiplication by $u^{v_e}$ is invertible over the Laurent series field.
+
+All lifts used here are formal. For a square polynomial system at a solution with invertible Jacobian in the unknowns, solve for each successive homogeneous part by that same invertible linear system, the lower parts having been determined already. This gives power series solutions and the Jacobian determinant remains a unit. The argument applies to one or several parameters in any characteristic.
+
+\subsection*{Reading one entry per triangle}
+Choose $b$ different first-to-second arrows $(i,j)$ in the graph on the first labels. In the reserved rows of $U$ use $(a_i^\top,0,0)$, with $a_i$ supported on the $L$ vertices of the first class with first label $i$. In the reserved columns of $V$ use $(0,b_j^\top,0)^\top$ with the corresponding support in the second class. Set unused entries initially to zero. The answers in the reserved positions are
+\[
+                           z_{ij}=-a_i^\top X b_j .
+\]
+At $t=0$ read this formula after dividing by $t^{w_{ij}}$, where $w_{ij}$ is the weight on the first labels. Choose the vectors so that the $K$ values at each chosen position are distinct. This avoids finitely many proper bilinear zero sets, even with the same vector used at several positions. Keep one choice on each unused first triangle. The rescaled answers form a full product of $b$ sets of size $K$.
+
+For such a product the first assertion follows by interpolation. For the second take a monomial of largest total degree in a proposed nonzero polynomial of degree less than $(a+1)K$. At most $a$ exponents reach $K$. Free $a$ coordinates including these. In each remaining variable divide by the monic polynomial with the $K$ prescribed roots, keeping the remainder. The selected monomial survives since each reduction strictly lowers total degree. But the remainder vanishes on the product for all values of the free variables and hence is zero, a contradiction.
+
+\subsection*{Returning to independent entries}
+Lift the solutions of \eqref{eq:local} in $t$ over the Laurent series field in $u$. Both interpolation assertions persist. For the first take the determinant of the evaluation matrix. For the second map a polynomial of the indicated degree to the lists of coefficients obtained on all the indicated planes, indexed by the point and the set of free coordinates. This linear map has a nonzero full column minor at $t=0$. All matrix entries are polynomials in the rescaled answers, so the minor remains nonzero. Removing the coordinate rescalings preserves both assertions.
+
+The pivot is invertible and the Jacobian of the retained $2|E|$ equations in the $2|E|$ corrected pivot entries is invertible. Indeed all rescalings are now by nonzero scalars. Perturb every prescribed entry other than $z$ by its own new indeterminate, including the special zeros and ones. Solve again by formal lifting, clearing powers of the invertible pivot determinant if needed. The same nonzero minors persist, and the entries at positions allowed to change can have arbitrary independent original values. This proves the lemma.
+\end{proof}
+
+\section{The degree forced by the missing entries}\label{re:degree}
+
+For $D$ at most a sufficiently small constant times $n^2$ take
+\[
+     b=2D,\qquad m=\lceil2\sqrt D\rceil,\qquad
+               L=\left\lfloor\frac{\min(r,q)}{9m}\right\rfloor .
+\]
+Then $L\gg_\epsilon n/\sqrt D$ and all the size conditions in Lemma~\ref{eq:many} hold. Use $q^2-2D$ changes for the construction. We still have $D$ changes available. Thus all coordinate $D$-planes through the answers consist of repairable matrices, since one may restore those $D$ positions first.
+
+A nonzero polynomial in all the entries remains a nonzero polynomial in $z$ after the other entries are set to independent indeterminates. Hence its degree must be at least
+\[
+                 (D+1)2^{\lceil L^2/2\rceil}
+                       \ge c n^2 2^{c n^2/D}
+\]
+if it vanishes on every repairable matrix. The last inequality follows by decreasing $c$, since $2^{c' x}/x$ dominates $2^{c'x/2}$ as $x=n^2/D$ tends to infinity. Together with \S\ref{re:all} this proves the two estimates. For the assertion about a single support take $b=m=1$ and $L=\lfloor\min(r,q)/9\rfloor$. Interpolation in the remaining entry gives the claimed individual degree.
+
+\subsection*{A coordinate projection of the rank variety}
+
+The construction at $b=1$ has a finite set of answers over the generic point of the other entries. Indeed the equation from \S\ref{re:all} at $D=1$ is nonzero over this point and vanishes on every answer. The lower bound counts distinct answers even in positive characteristic.
+
+Forget the $q^2-1$ positions of the support and also the one remaining blank. Projection from the variety of matrices of rank at most $r$ to these $n^2-q^2$ observed coordinates is dominant, by the independence of the prescribed data. The dimensions agree, by the Schur complement formula on each rank chart, so the projection is generically finite. Its geometric generic fibre has at least $2^{\Omega_\epsilon(n^2)}$ points distinguished by one entry. In particular, the lower bound concerns distinct solutions and counts no multiplicities.
+
+% allranks
+\section{The degree at arbitrary ranks}\label{eq:allranks}
+
+The answer changes when one of $r,n-r$ is small. In this section we
+use the freedom to choose different supports for different answers.
+This gives a shorter argument for the logarithmic estimate in
+\eqref{eq:order}. The lower bound in one entry for a single support
+in the opening theorem requires the earlier argument.
+
+\begin{theorem}\label{eq:arbitrary}
+Let $1\le r<n$, $q=n-r$, $0\le s<q^2$ and $D=q^2-s$. Put
+\[
+       h=\min(r,q),\quad H=\max(r,q),\qquad
+       T=qh\log_2(2H/h).
+\]
+Over every infinite field, with absolute implied constants,
+\[
+        \log_2 e(n,r,s)=
+        \Theta\bigl(\log_2(r+s+1)+T/D\bigr).
+\]
+If $r+s<n$ then $e(n,r,s)=r+s+1$.
+\end{theorem}
+
+\begin{proof}
+Use binary logarithms. At rank zero the answer is $s+1$ by taking the product of any $s+1$ different entries and restricting to coordinate spaces for the lower bound. For positive rank we already have $e(n,r,s)\ge r+s+1$.
+If $r+s<n$, any minor of order $r+s+1$ gives equality by rank
+subadditivity. Here $D\ge q^2-q+1\ge q^2/2$, so
+$T/D\le 2(h/q)\log(2H/h)=O(\log(r+s+1))$. Indeed for $r\le q$
+the right side of the inequality is bounded by an absolute constant,
+and for $r>q$ it is at most $2\log(2r)$. We can henceforth assume
+$r+s\ge n$.
+
+\subsection*{Counting supports for the upper bound}
+
+In the argument of \S\ref{re:all}, enlarge the set of original variables used by
+each reduced monomial to a set of exactly $n^2-q^2$ variables. The
+factor $4^{n^2}$ in the row count can therefore be replaced by
+\[
+       A=\binom{n^2}{q^2}\binom{n^2}{s}
+             \le\binom{n^2}{q^2}^2\binom{q^2}{D}.
+\]
+Indeed every $s$-set lies in some $q^2$-set. With
+$j=\min(q^2,n^2-q^2)$ we have $qh\le j\le3qh$ and
+$n^2/j\le4(H/h)^2$. It follows that
+\[
+       \log A\le6qh\log(4\mathrm e(H/h)^2)+2D\log n
+                         \le24T+2D\log n.
+\]
+Taking $l=\lceil2n^4 2^{24T/D}\rceil$ gives $(l/n^2)^D>A$.
+The same kernel argument proves the desired upper bound.
+
+\subsection*{Reading the answers}
+
+For the lower bound it remains to consider $1\le D\le qh/1024$,
+since otherwise $T/D\le1024\log(2n)$. As before write
+\[
+        M=\begin{pmatrix}P&V\\ U&R\end{pmatrix},
+             \qquad P\text{ of order }r .
+\]
+We leave $P$ unchanged. Choose $D$ fixed positions $z$ of $R$ whose
+values we wish to read. Every change in $U$ or $V$ will be paid for
+by keeping one further position of $R$, where we impose the equation
+$R=UP^{-1}V$. Change the remaining positions of $R$ to agree with this
+product. The number of allowed changes is then exactly $q^2-D$.
+
+We seek $K$ choices in each of the $D$ positions with
+$\log K\gg T/D$. A product of such sets gives the lower bound
+$e(n,r,s)\ge K$ by interpolation. It suffices to have this product
+at special data if the equations determining the changes are
+nonsingular. Indeed perturb all original entries other than $z$ by
+independent indeterminates, the same perturbations for every choice
+of support. Lift each solution by the formal argument of
+Lemma~\ref{eq:many}, ignoring the original values at positions
+allowed to change. The determinant of evaluation on the monomials
+of individual degrees less than $K$ stays nonzero. The other original
+entries are now algebraically independent, so a nonzero polynomial
+of degree less than $K$ could not vanish on all the answers.
+
+\subsection*{One row and a set of columns}
+
+Suppose first $r\ge2$. Start with $P=I$. On $p$ coordinates of a
+row of $U$ write the vector of entries as $u^\top$. Use $m$ columns
+of $V$ supported on these coordinates, with vectors $v_j$ there.
+Take the $v_j$ and the original entries of $U$ and of $R$ at these
+measurements algebraically independent over the base field. We have
+two ways to get many possible values of $u$, each using $l$ changes
+and $l$ observations $u^\top v_j$, for $1\le l\le\min(p,m)$.
+
+If $r\le q$, change the first $l$ coordinates of $u$ and choose
+any $l$ of the $m$ observations to keep. This gives $\binom ml$
+distinct values of $u$. Each linear system is nonsingular, and a
+value determined without one of the independent observations cannot
+satisfy that observation. If $r>q$, keep the first $l$ observations
+and choose any $l$ coordinates of $u$ to change. This gives $\binom pl$
+distinct values. Indeed a changed coordinate is determined without
+its original value, which remains independent. These systems too
+are nonsingular.
+
+\subsection*{Several answers in the same row}
+
+Suppose $D>q/8$. Put
+\[
+    a=\lceil2D/q\rceil,\quad p=\lfloor r/a\rfloor,\quad
+    m=\lfloor q/(2a)\rfloor,\quad l=\lfloor h/(8a)\rfloor .
+\]
+Then $a\le10D/q\le10h/1024$. Split $ap$ coordinates into $a$
+disjoint groups of size $p$. Give each group $m$ columns for the
+preceding construction and one further column supported on that
+group to read a general linear form of $u$. There is room since
+$a(m+1)\le q$. Choose $D$ distinct pairs of a row and a group,
+possible since $qa\ge D$. Use the construction for each pair and
+let its further entry of $R$ be one of the $z$.
+
+At these special data the systems are independent since the groups
+are disjoint. A single general linear form per group separates the
+finitely many distinct vectors in each row. Thus we obtain a full
+product of sets of size $K=\binom{J}{l}$ with $J=m$ if $r\le q$,
+$J=p$ otherwise. Since $J\ge H/(3a)$ and $l\ge h/(16a)$,
+\[
+            \log K\ge l\log(J/l)\ge
+                 \frac{h}{16a}\log(2H/h)\gg T/D .
+\]
+The equations are nonsingular, so the perturbation argument applies.
+
+\subsection*{Several rows contributing to one answer}
+
+Continue with $r\ge2$. Now let $D\le q/8$, put $t=\lfloor q/(4D)\rfloor$, and take $D$
+disjoint lists of $t$ rows of $U$. In each row use the first
+$p=r-1$ coordinates for the one-row construction with
+$m=\lfloor q/2\rfloor$ common columns and $l=\max(1,\lfloor h/8\rfloor)$.
+The last coordinate of these columns is zero. The number $J_0$ of
+possible vectors per row satisfies
+\[
+                  \log J_0\gg h\log(2H/h).
+\]
+Indeed for $h\ge8$ the binomial coefficient has upper index at
+least $H/3$ and $h/16\le l\le h/8$. For $2\le h<8$ we have
+$l=1$ and the same estimate follows from the upper index alone.
+
+Give each list $t$ further columns of $V$ and use one common initial
+column $(0,\ldots,0,1)^\top$. Use one additional row
+$(0,\ldots,0,1)$ of $U$ to read the answer for each list in its last
+column. This fits since $m+Dt+1\le q$ and $Dt+1\le q$.
+Within a list write row $i$ as $(u_i^\top,w_i)$ and column $i$ as
+$(b_i^\top,\sigma_i)^\top$, with $b_0=0$ and $\sigma_0=1$.
+Choose the $b_i$ for $i\ge1$ independently of all earlier data as
+new indeterminates. For each $i$ change $w_i,\sigma_i$ and prescribe
+the two observed entries in row $i$, columns $i-1,i$, to be one.
+Thus
+\[
+        w_i=\frac{1-u_i^\top b_{i-1}}{\sigma_{i-1}},
+         \qquad
+        \sigma_i=\sigma_{i-1}
+                   \frac{1-u_i^\top b_i}{1-u_i^\top b_{i-1}} .
+\]
+These equations are solved successively with nonzero pivots. The
+answer $\sigma_t$ distinguishes every sequence of vectors in this
+list. Indeed, as a rational function in the $b_i$, its specialization
+at $b_1=\cdots=b_{t-1}=0$ gives $1-u_t^\top b_t$, determining $u_t$.
+Divide out the last factor and repeat. We have a product of $D$ sets
+of size $K=J_0^t$. Since $t\ge q/(8D)$ we have $\log K\gg T/D$,
+and again the perturbation argument applies.
+
+\subsection*{Paths for rank one}
+
+For the components and their cycle equations when $r=D=1$ see \cite[Theorem~3.2.5 and Remark~3.2.6]{eq:ghil}. For $r=1$ we have $D\le q/1024$. Use the same $t$ and the same
+arrangement of lists of columns, with one common initial column and
+one common row to read the $D$ answers. Work directly with independent
+original entries other than $z$. For each successive column $i$ of a
+list choose any row $a_i$ other than the reading row that has not yet
+been used in any list. Change $U_{a_i}$ and $V_i$ to keep the two
+entries of $R$ in that row in columns $i-1,i$. Since $P$ is scalar,
+the solution satisfies
+\[
+               U_{a_i}=\frac{P R_{a_i,i-1}}{V_{i-1}},\qquad
+               V_i=V_{i-1}\frac{R_{a_i,i}}{R_{a_i,i-1}} .
+\]
+The answer in the reading row is a fixed nonzero multiple of $V_t$.
+Different ordered choices of rows in this list give distinct Laurent
+monomials in the observed entries, since no row repeats and the
+numerator in each column records the chosen row.
+
+For each fixed choice on preceding lists there are at least
+$K=\lfloor q/2\rfloor^t$ possible next answers, since $Dt\le q/4$.
+Interpolation still applies. A polynomial of individual degrees
+less than $K$ vanishing on all the answers has, for each prefix of
+length $D-1$, at least $K$ roots in its last variable. Its coefficients
+therefore vanish on every such prefix. Iterating gives zero. Here too
+$\log K\gg T/D$, completing the proof.
+\end{proof}
+
+\section{Individual degrees and algebraic entries}
+
+We return to $\epsilon n\le r\le(1-\epsilon)n$. For the lower bound on $e_{\rm ind}$ take $b=D$ in Lemma~\ref{eq:many}, with $m,L$ as in \S\ref{re:degree}. The $K^D$ evaluations alone rule out every nonzero equation of individual degrees less than $K$. This conclusion already holds for the fixed set of $s$ changes. For $D$ larger than a small fixed fraction of $n^2$, use $e_{\rm ind}\ge1$.
+
+For the upper bound write $v=n^2$, $Q=2^{\lceil6v/D\rceil}$ and repeat \S\ref{re:all} on the $Q^v$ monomials of individual degrees less than $Q$. The reduced outputs have total degrees at most $vQ$. Writing $w=v-D$, the number of rows is at most
+\[
+        4^v \binom{vQ+w}{w}
+             \le (8\mathrm e)^v Q^{v-D}<Q^v.
+\]
+Here $(\mathrm e v/w)^w\le \mathrm e^v$. This proves the assertion on individual degrees.
+
+Over $\mathbb Q$ choose a rational equation as above. Fill the square with the positive $Q$th roots of $v$ distinct odd primes, one prime per position. The resulting matrix has $R_M(r)>s$ even for complex changes. Indeed the monomials just used are linearly independent at this tuple over $\mathbb Q$. Adjoin the roots successively. Each extension so far is unramified at the next prime since the polynomial discriminants involve only two and the previous primes. The next polynomial is Eisenstein at a prime over the new prime, giving relative degree $Q$. Thus the monomials form a basis by the tower law. The equation is an identity under every allowed parametrization $UV+E$, so its nonvanishing excludes the changes over $\mathbb C$.
+
+This argument gives individual degree bounded independently of $n$ for $D$ a fixed fraction of $n^2$, and polynomial in $n$ for $D\gg n^2/\log n$. The joint degree is $Q^{n^2}$. The lower bound on equation degree gives no corresponding necessity for the degree of an entry of a rigid matrix.
+
+% individual22
+\subsection*{Individual degrees away from the middle ranks}
+
+Retain $h,H,T$ from Theorem~\ref{eq:arbitrary} and put $v=n^2$.
+Over every infinite field we have
+\begin{equation}\label{eq:ind-arbitrary}
+   \log_2(1+e_{\rm ind})=
+     \Theta\left(1+\frac{T}{D}+\log_2\frac{v}{v-s}\right)
+      \quad\text{if }r\le q\text{ or }D\le qh/1024 .
+\end{equation}
+The upper bound holds for all $1\le r<n$. For $r>q$ the
+same two-sided estimate holds whenever $s\ge\epsilon q^2$
+and $s\ge q$, with constants depending on $\epsilon>0$.
+More precisely, for every $r>q$ and $q\le s<q^2$,
+\begin{equation}\label{eq:tuple}
+        \log_2(1+e_{\rm ind})\gg
+            1+\frac{s}{D}\log_2(2r/q).
+\end{equation}
+For $s<q$ a minor of order $r+s+1$ gives $e_{\rm ind}=1$.
+
+For the lower bound, the interpolation argument of
+Theorem~\ref{eq:arbitrary} excludes every polynomial of individual
+degrees less than $K$ when $D\le qh/1024$. Also
+$e_{\rm ind}\ge\lfloor v/(v-s)\rfloor$ for every $r\ge1$.
+Indeed on a grid of this alphabet size at least $v-s$ entries
+have the same value, so one may repair to a constant matrix.
+Interpolation gives the assertion. If $r\le q$ and $x=D/(qh)>1/1024$,
+then $v-s=2qr+r^2+D\le(3+x)qh$, and hence
+\[
+      T/D=x^{-1}\log_2(2q/r)
+           \le x^{-1}\left(\log_2\frac{v}{v-s}+\log_2(6+2x)\right).
+\]
+
+\subsection*{Choosing several answers with one change}
+
+For \eqref{eq:tuple} we need only treat $D>q^2/1024$, since
+$h=q$ and the smaller deficits were treated above. Put
+$t=\lfloor s/q\rfloor$. In \S\ref{eq:allranks} take $P=I$ and
+keep $t$ measurements in each row of $R$, using its other
+$q-t$ columns for the answers. Split the $r$ coordinates into
+$t$ groups of size at least $p=\lfloor r/t\rfloor$. Allocate
+one measurement and at most $b=\lceil(q-t)/t\rceil$ answers
+to each group. Each column of $V$ uses only its group's coordinates.
+
+For the measurement take all ones on the group. Prescribe a
+value one greater than the original sum in each row. Thus we can
+add one to \emph{any} coordinate in that group of the row of $U$.
+The change in the answer tuple is exactly the corresponding row
+of the answer columns of $V$. Choose these rows to include a full
+grid of side $K=\lfloor p^{1/b}\rfloor$, possible since
+$K^b\le p$. All choices are independent across groups and rows.
+The cost is $qt\le s$. The scalar solves have pivot one,
+so interpolation survives perturbation as in Lemma~\ref{eq:many}.
+Thus $e_{\rm ind}\ge K$. Since $b\le q/t$, $t\ge s/(2q)$,
+and $1+p>r/q$, this gives
+$\log_2(1+e_{\rm ind})\gg 1+(s/q^2)\log_2(2r/q)$, as needed.
+When $q\le s=o(q^2)$ the lower and upper estimates can still differ.
+
+\subsection*{Bounding the dimension of restricted monomials}
+
+\begin{lemma}\label{eq:box}
+Let $0\le d\le v$ and $Q\ge1$ be integers.
+On an irreducible complex affine variety in $v$ coordinates, of
+dimension at most $d$ and degree $\Delta$, the restrictions of
+monomials of individual degrees less than $Q$ span a space of
+dimension at most $\Delta\binom vd Q^d$.
+\end{lemma}
+
+\begin{proof}
+Take the closure $X$ in $(\mathbb P^1)^v$. Work over an algebraically
+closed extension containing $v$ algebraically independent elements
+$c_i$ over $\mathbb C$. For each subset of indices slice $X$ by setting
+those coordinates equal to their $c_i$. Each such slice is empty or
+reduced. Indeed it is a geometric generic fibre of a coordinate
+projection. For a dominant projection the generic fibre is integral
+by localization, and remains reduced after extension of the ground
+field in characteristic zero.
+
+If the subset has size $j$, a nonempty slice has pure dimension
+$\dim X-j$, by the fibre dimension theorem and the height theorem.
+The boundary of the affine part has smaller dimension and its
+generic slice thus contains no component. Consequently there are
+at most $\Delta$ components, by intersecting the affine variety
+with the same $j$ linear equations.
+
+On any such slice $Y$, including $X$, write $h_Y(a)$ for the dimension
+of global sections of $\mathcal O(a_1,\ldots,a_v)$ restricted to $Y$.
+If coordinate $i$ has not yet been used and $a_i>0$, the divisor
+sequence gives
+\[
+        h_Y(a)\le h_Y(a-e_i)+h_{Y\cap\{x_i=c_i\}}(a).
+\]
+Indeed the linear form cutting this fibre vanishes on no component
+of $Y$, so multiplication by it is injective. On the fibre the
+$i$th line bundle is trivial, so the last term is independent of
+$a_i$. Finally $h_Y(0)\le\Delta$ since a regular function on a
+reduced projective variety is constant on each irreducible component.
+
+Homogenize in each coordinate separately to degree $Q-1$. Iterating
+the inequality one coordinate at a time bounds the dimension by
+\[
+       h_X(Q-1,\ldots,Q-1)
+          \le \Delta\sum_{j=0}^d\binom vj(Q-1)^j
+          \le \Delta\binom vd Q^d .
+\]
+The last sum counts words with at most $d$ nonzero letters, which
+one can cover by choosing $d$ positions and filling them arbitrarily.
+\end{proof}
+
+We need a degree estimate for the variety of matrices of rank at
+most $r$. Its degree $\Delta$ satisfies $\log_2\Delta=O(T)$.
+Here is an elementary argument over $\mathbb C$. A general affine
+space of dimension $q^2$ meets this variety in $\Delta$ distinct
+points, all with invertible leading square of order $r$, by generic
+linear section in characteristic zero. Write $M(y)$ for the affine
+parametrization of this space. The equations
+\[
+                        M(y)\binom{Z}{I_q}=0
+\]
+have exactly one solution in $Z$ of size $r$ by $q$ over each point
+and no other solutions. There are $nq$ equations, linear or affine
+in each of the two sets of variables of sizes $q^2,rq$ separately.
+Translate the larger set, of size $qH$, so its coordinates are
+nonzero on all solutions. Substitute $t$th powers for these variables,
+where $t=\lceil H/h\rceil$. Each solution now gives $t^{qH}$ distinct
+solutions and the equations have degree at most $t+1$. Thus by
+B\'ezout
+\[
+        \Delta\le (t+1)^{qh}(1+1/t)^{qH}
+                  \le (\mathrm e(t+1))^{qh},
+\]
+as required.
+
+For a fixed support the closure of the repairable matrices is
+irreducible of dimension at most $v-D$ and degree at most $\Delta$.
+Indeed it is the closure of the linear image of the rank variety
+times the error space. Taking a product with affine space preserves
+degree, and linear projection cannot increase it, by lifting general
+linear sections of the image and cutting the fibres to points.
+By Lemma~\ref{eq:box} the $Q^v$ monomials are therefore dependent
+on the union as soon as
+\[
+                   Q^D>\Delta\binom vs\binom vD .
+\]
+The dependence may be chosen over $\mathbb Q$ since substitution of
+$UV+E$ for each support gives a linear system over $\mathbb Z$.
+Clear denominators and divide out the common factor of the coefficients.
+This primitive integral equation remains nonzero in every characteristic
+and every substituted identity remains valid.
+
+If $D\le qh$ then $\log_2\binom vD=O(T)$, using
+$\binom vD\le(\mathrm e v/(qh))^{qh}$, and the same follows for
+$\binom vs\le\binom v{q^2}\binom vD$ by the earlier estimate.
+If $D>qh$ then $r<q$ and $D\le v-s\le4D$. The two binomial
+coefficients now have logarithms $O(D\log_2(\mathrm e v/(v-s)))$.
+Taking the least admissible $Q$ gives the asserted upper bound.
+
+\subsection*{Geometric equations and equations on finite fields}
+
+Over a field of size $p^a$ there are two interpretations. For geometric equations, requiring vanishing after passage to the algebraic closure, all the preceding degree estimates apply by linear algebra. For equations required to vanish only on matrices admitting repairs over the field itself, the least total degree is exactly
+\[
+                \min\{p^a,e_{\rm geom}(n,r,s)\},
+\]
+where $e_{\rm geom}$ is the geometric minimum in this characteristic. The polynomial $x_{11}^{p^a}-x_{11}$ gives one bound. Conversely, a polynomial of total degree less than $p^a$ becomes a polynomial of individual degrees less than $p^a$ after substituting $UV+E$. If it vanishes on the finite grid of all parameter choices it vanishes identically, by successive univariate interpolation.
+
+% terms22
+\section{The number of terms}\label{eq:terms}
+
+Return to an infinite field. Write $T(n,r,s)$ for the least number of monomials with nonzero coefficients in an equation as in the definition of $e(n,r,s)$. For $1\le r<n$ and $0\le s<q^2$ one has
+\begin{equation}\label{eq:count}
+                        T(n,r,s)\ge 2^s(r+1)! .
+\end{equation}
+Indeed the case $s=0$ is a theorem of Draisma, Kahle and Wiersig \cite[Theorem~3.1]{dkw}. Expand an equation in one entry. Each nonzero coefficient is an equation for $s-1$ changes, since one may vary this entry freely at the cost of one more change. There is an entry with at least two exponents, as a monomial does not vanish on the all-ones matrix. This proves \eqref{eq:count} by induction.
+
+For an equation of degree $d$ a second lower bound on its number of terms is
+\[
+                       (r+1)!\prod_{j=0}^{s-1}\frac{(r+1)^2+s-j}{d-j}.
+\]
+Indeed even for $s=0$ an equation must involve at least $(r+1)^2$ entries. Any smaller set of positions, as a bipartite graph on the rows and columns, has a vertex of degree at most $r$ in every nonempty subgraph. Assign independent generic vectors of length $r$ to all vertices. Their dot products on the edges are algebraically independent. To see this remove a vertex of degree at most $r$ and induct. Its neighbours have independent vectors, so the incident dot products are independent indeterminates over the field of the remaining vectors. These edge values occur in a matrix of rank at most $r$, proving the claim. For general $s$ every term uses more than $s$ variables by \S\ref{re:all}. Expanding in $s$ used variables leaves nonzero coefficients subject to the bound for $s=0$, so the original equation used at least $(r+1)^2+s$ variables. Thus some used variable occurs to a positive power in at most a fraction $d/((r+1)^2+s)$ of the terms. Take one nonzero coefficient of a positive power and iterate, decreasing the degree by at least one each time. In particular for $r$ of order $n$, $s=\lfloor n^{1+\gamma}\rfloor$ with fixed $0<\gamma<1$, an equation of degree $O(s)$ would need $2^{\Omega(s\log n)}$ terms.
+
+\begin{theorem}\label{eq:dense}
+Over every infinite field, for $\epsilon n\le r\le(1-\epsilon)n$ and $s=q^2-D\ge\epsilon n^2$ with $D\ge1$,
+\[
+                       \log_2 T(n,r,s)=\Theta_\epsilon(n^4/D).
+\]
+\end{theorem}
+\begin{proof}
+The upper bound follows by counting all monomials of degree at most the upper bound in \eqref{eq:normalized}. By \eqref{eq:count} it suffices to prove the lower bound when $D$ is at most a sufficiently small constant times $n^2$.
+
+We need interpolation at arbitrary distinct exponents, including in positive characteristic. Use the construction of \S\ref{eq:allranks} with the following change. Instead of separating answers by a general linear form we separate their orders in a Laurent series field. If $K$ nonzero answers have distinct orders, evaluation at these answers of any $K$ distinct nonnegative powers is nonsingular. The determinant has a unique term of least order by strict rearrangement. As before, this applies to products of sets of answers and persists after the independent perturbation of the other data.
+
+Put $h=\lfloor\min(r,q)/4\rfloor$. Reserve the last $h$ rows and columns of $R$ for the answers. Let $S$ be any set of at most $h^2/2$ positions in this square. We will obtain $D$ positions outside $S$ for the answers, each with $K$ choices where $\log K\gg_\epsilon n^2/D$. Every support used will contain $S$.
+
+\subsection*{The order of a coordinate}
+Start with $P=I$. In a row of $U$ change $l$ coordinates at indices
+$\pi(1)<\cdots<\pi(l)$, initially setting the others to zero, apart from a coordinate reserved for passing from one row to the next. In $V$ set up $2l$ columns of measurements, zero on that reserved coordinate. Use values $z^{W_{ij}}$ in these columns and prescribe $z^{W_{0j}}$ as the corresponding entries of $R$, with $z$ now a Laurent series parameter. Choose integer weights by taking small rational perturbations of $-ij$, subtracting a large common constant from row zero, and clearing denominators. Every square minor of this array has the product in increasing order as its unique term of least order, by strict rearrangement. Only finitely many strict inequalities have to be preserved.
+
+For each $1\le v\le l$ choose $j_v=2v-1$ or $2v$. Keep just these $l$ measurements. Cramer's rule gives the order of the last changed coordinate as
+\begin{equation}\label{eq:valuation}
+               \sum_{v=1}^l(W_{\pi(v-1),j_v}-W_{\pi(v),j_v}),
+                         \qquad \pi(0)=0.
+\end{equation}
+Indeed, in the numerator index zero replaces the last index and moves to the front. The order is negative by the subtraction in row zero. For a fixed list of coordinates the $2^l$ choices give distinct linear forms in the weights. We can therefore take the orders distinct by avoiding finitely many hyperplanes when perturbing the weights.
+
+\subsection*{Many rows for one answer}
+First suppose $D\le h/2$. Choose one row in the reserved square with at least $h/2$ positions outside $S$, and take the $D$ answers there. Use $D$ lists, each of $t=\lfloor h/D\rfloor$ rows outside the square, and $l=h$. In row $i$ of each list take
+\[
+                       \pi_i(0)=0,\qquad \pi_i(v)=t-i+v\quad (1\le v\le l).
+\]
+Use the same measurement columns throughout. The remaining coordinate for the recurrence in \S\ref{eq:allranks} is the last coordinate of the row, beyond the listed coordinates. In the notation there take $b_i$ to be the unit vector at $\pi_i(l)$, with $b_0=0$. The preceding vector $b_{i-1}$ is zero or supported just beyond the current list of indices. Thus the answer is
+\[
+                      \sigma_t=\prod_{i=1}^t(1-u_i^\top b_i).
+\]
+Here the final column of each list is its chosen answer column. The initial and intermediate columns can all lie outside the square since $2h+1+D(t-1)\le q-h$. The reading row is the last unit vector. The observed entries for the recurrence are all outside the square.
+
+The order of the product is the sum of \eqref{eq:valuation} over its rows. For a fixed $v$ the vectors
+\[
+                e_{\pi_i(v-1)}-e_{\pi_i(v)}\qquad(1\le i\le t)
+\]
+are independent over $\mathbb Q$. For $v=1$ they are the edges of a star, and otherwise the successive differences on a path. Different $v$ use different pairs of measurement columns. Consequently all $2^{lt}$ sums are distinct linear forms. Choose the perturbations to separate them. This gives $K=2^{lt}$, with the required estimate.
+
+\subsection*{Many answers in one row}
+For $D>h/2$ choose $a=\lceil 2D/h\rceil$ columns of the reserved square containing at least $D$ positions outside $S$, possible by averaging. Use any $D$ of these positions. Give each column its own group of $l=\lfloor h/a\rfloor$ coordinates and $2l$ measurement columns outside the square, supported on its group. This fits since $D$ is sufficiently small compared with $n^2$. Use the unit vector on the last coordinate of the group in the answer column. In each row and group with a chosen answer use \eqref{eq:valuation} directly, with no recurrence. This gives $K=2^l$, again with the required estimate.
+
+In both cases we keep one measurement per changed entry outside $R$, in addition to the $D$ answers. Thus the supports have size $q^2-D$ and contain $S$. The special systems use only nonsingular linear solves and the recurrence with nonzero pivots. Perturbing all other original data in common for all supports preserves the nonsingularity of the evaluation matrices for any prescribed lists of $K$ powers.
+
+\subsection*{Extracting coefficients}
+Suppose a nonzero equation for $s-|S|$ changes is independent of the variables in $S$. It vanishes on every matrix repairable on any support just constructed, since we can first correct the entries of $S$ without affecting the equation. After assigning independent indeterminates to all entries except the answers, the polynomial stays nonzero. The interpolation just proved forces more than $K$ exponents in some answer coordinate. Expand in that coordinate and adjoin its position to $S$. Each nonzero coefficient again has the required vanishing and independence for the enlarged set.
+
+Starting with $S$ empty, perform $\lfloor h^2/2\rfloor$ such expansions, choosing the coordinate separately on each branch. The terms partition at every expansion. Hence there are at least $K^{\lfloor h^2/2\rfloor}$ terms, proving the theorem.
+\end{proof}
+
+By following a highest power at each step we also find a single monomial in which $\gg_\epsilon n^2$ different entries each have exponent at least $2^{\Omega_\epsilon(n^2/D)}$ for $D$ sufficiently small compared with $n^2$.

@@ -1,0 +1,525 @@
+\begingroup
+\newcommand{\WW}{\mathcal W}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Span}{\operatorname{span}}
+
+\section{Integral Heisenberg systems}\label{app12}
+\subsection{Reduction of a Heisenberg system}\label{p12-sec1}
+The Heisenberg representation on functions on $\F_3^2$ has forty systems of lines. In the usual coordinates their tensors reduce to six projective points modulo $\zeta_3-1$. A different lattice separates all forty. We compare the two reductions
+explicitly in \S\ref{p11-planecase}. On $\F_3^3$ there are $1120$ systems. We construct a single lattice that separates them in every dimension.
+
+The construction preserves more than distinctness. Suppose two systems admit exactly three linearly independent operators diagonal in both. A fourth common operator cannot appear after reduction. From the intersections of the reduced operator algebras we will recover the isotropic subspaces, their incidence and the polarity of the ambient projective space.
+
+Let $B=\F_p^d$, with $d\ge1$, and let $B^*$ denote the linear dual. On functions on $B$ put
+\[
+ (U_a f)(x)=f(x-a),\qquad (M_\lambda f)(x)=\zeta^{\lambda(x)}f(x),
+ \qquad W_{(a,\lambda)}=M_\lambda U_a .
+\]
+Here $\zeta$ is a primitive $p$th root of unity. The commutator of $W_v,W_w$ is the scalar $\zeta^{\langle v,w\rangle}$, where
+\[
+ \WW=B\oplus B^*,\qquad
+ \langle(a,\lambda),(b,\mu)\rangle=\lambda(b)-\mu(a).
+\]
+A subspace is isotropic if this form vanishes on it. A Lagrangian is an isotropic subspace of dimension $d$.
+
+For each Lagrangian $L$, simultaneous eigenlines of the operators $W_v$ for $v\in L$ give a system $S_L$. In unit coordinates along these lines take the trilinear operation
+\[
+                     T_L(x,y,\bar z)_j=x_j y_j\bar z_j.
+\]
+The bar denotes the conjugate vector space, so the third slot varies independently. Changing the unit representatives leaves the operation unchanged. It is defined first in the complex representation. The formulas in \S\ref{p12-fourier} realize it over the stated local field.
+
+Write $K=\mathbb Q_p(\zeta)$ for odd $p$ and $K=\mathbb Q_2(i)$ for $p=2$. Let $R$ denote its ring of integers, $\pi$ a uniformizer and $k=\F_p$ its residue field. On $K$ conjugation inverts the chosen roots of unity. Given a lattice $\Lambda\subset K^B$ and any subspace $J\le\WW$, put
+\[
+ \DD_J=\End_R(\Lambda)\cap\Span_K\{W_v:v\in J\},\qquad
+ D_J=\DD_J\bmod\pi\ \subseteq\End_k(\Lambda/\pi\Lambda).
+\]
+The intersection is saturated. Indeed if $\pi a$ lies in the indicated $K$-space then $a$ does too. Consequently reduction embeds $\DD_J/\pi\DD_J$ in the endomorphism space.
+
+\begin{theorem}\label{p12-1}\label{p12-main}
+There is one lattice $\Lambda$, stable under the Heisenberg group and conjugation, with the following properties.
+\begin{enumerate}
+\item Every $T_L$ maps $\Lambda\times\Lambda\times\bar\Lambda$ to $\Lambda$ and has nonzero reduction $t_L$.
+\item The contractions $x\mapsto t_L(x,y,\bar z)$ span $D_L$.
+\item For every nonempty family of isotropic subspaces $J_a$ one has
+\[
+          \bigcap_a D_{J_a}=D_{\cap_a J_a},\qquad
+          \dim_k D_J=p^{\dim_{\F_p}J}.
+\]
+\end{enumerate}
+In particular a single lattice separates all the projective tensors in every dimension.
+\end{theorem}
+
+The characteristic-zero parametrization by Lagrangians is classical \cite[Theorem 2.4]{13-pv}. The same bases occur as stabilizer bases in quantum information \cite{12-gross}. Our choice of lattice is the span of scaled stabilizer vectors. Such lattices have been studied in connection with the Clifford group and Barnes--Wall lattices \cite{12-ks}. The assertion here concerns the intersections of the reduced operator algebras. Faithfulness of the group action alone would give no such dimension formula.
+
+\subsection{A lattice spanned by quadratic phases}\label{p12-sec2}\label{p12-fourier}
+Let $\gamma=\sum_{x\in\F_p}\zeta^{x^2}$ if $p$ is odd and $\gamma=1+i$ at $2$. In both cases $\gamma\bar\gamma=p$ and $\bar\gamma/\gamma$ is a unit. For odd $p$ the first identity follows by summing $\zeta^{(x-y)(x+y)}$ in the two independent variables $x-y,x+y$. The second follows since conjugation preserves the valuation.
+
+For an affine subspace $A$ of $B$ let $\phi$ be a quadratic phase on $A$. For odd $p$ this means $\zeta^{q(x)}$ for a polynomial of degree at most two. For $p=2$ in affine coordinates on $A$ use
+\[
+                   i^{c+\sum a_j x_j+2\sum_{j<l}b_{jl}x_jx_l}
+\]
+with exponents modulo four and binary coordinates lifted to $0,1$. This class is closed under affine substitution. Indeed a sum of bits modulo two lifts modulo four to their integer sum minus twice the sum of their pairwise products, and a term multiplied by two needs only its value modulo two.
+
+Define
+\begin{equation}\label{p12-order}
+                \Lambda=\sum_{A,\phi} R\,\gamma^{\codim A}1_A\phi
+                         \ \subseteq R^B .
+\end{equation}
+The sum runs over nonempty affine subspaces. It contains the constant function $w=1$ and $\gamma^d$ times every point indicator. It is a lattice and $w$ is primitive since all coordinates of $\Lambda$ are integral.
+
+\begin{lemma}\label{p12-2}\label{p12-ring}
+The lattice $\Lambda$ is a unital algebra under pointwise multiplication. It is preserved by conjugation, affine coordinate changes, quadratic phases on $B$ and Fourier transformation in any one coordinate, normalized by $\gamma^{-1}$.
+\end{lemma}
+\begin{proof}
+There is one monomial calculation for both characteristics. At odd $p$ take $\pi=\zeta-1$, $\rho^2=\pi$, $R'=R[\rho]$. At two take $\rho=1+i$ and $R'=R$. Write $x_j$ for the Teichm\"uller coordinates, $z_j=\rho x_j$ and
+\[
+            \Lambda'=R'[z_1,\ldots,z_d].
+\]
+We claim that $\Lambda=\Lambda'\cap K^B$. Indeed $z^a$ for $0\le a_i<p$ are a basis by interpolation and $z_j^p=\rho^{p-1}z_j$. At odd $p$ intersection with $K^B$ keeps the even monomials and replaces the odd ones by $\rho z^a$.
+
+Affine substitutions preserve $\Lambda'$ by Lemma~\ref{cyclic} and translations by sections. At two use $x+y-2xy$ for bit addition. The kernel $\zeta^{xy}$ is integral in the scaled variables by the same lemma, or by $1-2xy$ at two. This gives all quadratic phases by multiplication and diagonal substitution, using also $i^x=1+(i-1)x$ at two. The scaled hyperplane indicator $\gamma(1-x_j^{p-1})$ belongs to $\Lambda'$ since $\gamma/\rho^{p-1}$ is a unit. Products and affine changes give every generator of \eqref{p12-order}.
+
+Conversely $\Lambda$ is a ring by subadditivity of codimension under nonempty intersection. At two it contains each $z_j$ by the point indicator in that coordinate. At odd $p$ it contains $\pi u$ for $u=x_j,x_jx_l$ including $j=l$, since Lemma~\ref{cyclic} gives
+\[
+      (p-1)^{-1}\sum_{a\in\F_p^\times}[a]^{-1}\zeta^{a(u\bmod\pi)}
+                    =c_1u,\qquad v_\pi(c_1)=1.
+\]
+These elements generate the indicated intersection. This proves the claim.
+
+Fourier transformation preserves $\Lambda'$ since its kernel before normalization is integral and $\gamma^{-1}\sum_y$ takes integral values on $(\rho y)^j$ for $0\le j<p$. The only nonzero sums after normalization are $p/\gamma$ and $(p-1)\rho^{p-1}/\gamma$. Its square is a unit times reflection, so it preserves $\Lambda$ in both directions. Conjugation preserves the defining generators.
+\end{proof}
+
+\subsection{Putting two systems in coordinates}\label{p12-sec3}
+Write $L_0=0\oplus B^*$. The operators $W_v$ form a basis of $\End_K(K^B)$. For a fixed translation the characters are independent on its matrix diagonal, and different translations use disjoint diagonals. This proves the asserted dimension of $D_J$ by saturation.
+
+The same basis explains the classification. Conjugation has distinct weight spaces $KW_v$ by the perfect pairing. A stable diagonal algebra is spanned by some of them. Multiplication, commutativity and dimension make the indices a subgroup, isotropic and maximal respectively. Conversely a Lagrangian gives $p^d$ independent commuting unitary operators in the complex model, hence a full diagonal algebra. Irreducibility gives transitivity on its lines.
+
+\begin{lemma}\label{p12-3}\label{p12-normal}
+The changes of coordinates in Lemma~\ref{p12-ring} that are linear operators on functions carry any ordered pair of Lagrangians to
+\[
+                    L_0,\qquad M=P\oplus P^\circ
+\]
+for some $P\le B$, where $P^\circ$ is the annihilator in $B^*$. They transport the associated tensors and the orders $\DD_J$.
+\end{lemma}
+\begin{proof}
+For any Lagrangian $M$ let $P$ be its projection to $B$. Then $M\cap L_0=P^\circ$ by isotropy and dimension. Modulo $P^\circ$, its second coordinate gives a symmetric bilinear form on $P$. Extend this form to $B$ using a complement. Conjugation by a quadratic phase effects the shear
+$(a,\lambda)\mapsto(a,\lambda+b(a,-))$ up to scalar factors on $W_v$. For odd $p$ take the phase of $b(x,x)/2$. At $2$ take diagonal coefficients $b_{jj}$ and cross coefficients $2b_{jl}$ in the displayed binary formula. The quotient of the phases at $x$ and $x-a$ verifies the assertion. Thus we can remove the form while fixing $L_0$.
+
+After a linear change, partial Fourier transforms interchange the translation and multiplier directions of $P$ up to signs. This carries a chosen first Lagrangian to $L_0$. Now apply the shear just described to the second one. All these changes are unitary in the complex realization, are defined over the cyclotomic field and preserve $\Lambda$ locally. The transported trilinear map uses the conjugate change in its last input. No square root of $p$ needs to be adjoined.
+\end{proof}
+
+\subsection{The intersection calculation}\label{p12-sec4}
+In coordinate lines $T_{L_0}(x,y,\bar z)=xy\bar z$ pointwise. Lemma~\ref{p12-ring} gives integrality, and evaluation on $(w,w,\bar w)$ gives $w$. The contractions are exactly the multiplication operators by elements of $\Lambda$, since we may set $\bar z=\bar w$. A diagonal multiplier preserving $\Lambda$ has its multiplying function in $\Lambda$ by evaluation at $w$. It follows that
+\[
+                  D_{L_0}\longrightarrow\Lambda/\pi\Lambda,
+                  \qquad a\longmapsto a[w]
+\]
+is an isomorphism of vector spaces. This proves the first two parts of Theorem~\ref{p12-main} by transport.
+
+\illustration{evaluation}{Evaluation at the constant function. The lower arrow is injective by saturation. The right arrow is an isomorphism, so the dimension at the lower left bounds the dimension at the upper left.}
+
+Consider the second Lagrangian $M=P\oplus P^\circ$. Every element of $\DD_M$ commutes with $U_a$ for $a\in P$. Its value on $w$ lies in
+\[
+           \Lambda_P=\Lambda\cap\{f\in K^B:f(x+a)=f(x)\quad(a\in P)\}.
+\]
+This is a saturated submodule of rank $|B/P|$. Here we take fixed vectors before reduction, since the fixed space can grow on the special fibre. By the injectivity of evaluation on $D_{L_0}$ we obtain
+\[
+  \dim_k(D_{L_0}\cap D_M)\le |B/P|=p^{\dim P^\circ}=\dim_k D_{L_0\cap M}.
+\]
+The reverse inclusion is automatic. Lemma~\ref{p12-normal} proves the result for any two Lagrangians.
+
+To extend the result take isotropic $I,J$ and put $C=I\cap J$. In $C^\perp/C$ they are disjoint. Enlarge $J/C$ while keeping it disjoint from $I/C$. In notation suppressing the quotient, the forbidden vectors in $J^\perp/J$ are the image of $I\cap J^\perp$. That image is isotropic, hence proper until $J$ is maximal. Repeat with $I$. Lifting the resulting Lagrangians gives $L\cap M=C$, so
+\[
+                D_C\subseteq D_I\cap D_J\subseteq D_L\cap D_M=D_C.
+\]
+Iteration proves the theorem.\hfill$\square$
+
+Each reduced algebra $D_L$ is its own centralizer. For $L_0$ this is the regular representation of a commutative ring, since any commuting map is multiplication by its value at $[w]$. Transport proves the assertion for $L$. Thus the common operators of two systems are precisely the centralizer of the algebra they generate. For odd $p$ and complementary $L,M$, this centralizer consists of scalars although the generated algebra is proper. Theorem~\ref{p20-parabolic} computes the latter. The distinction from Proposition~\ref{Mb:product} comes from the choice of lattice.
+
+\subsection{One hyperplane for each system}\label{p12-sec5}
+The intersection theorem remembers how the systems meet. To tell the systems apart we can discard almost all of each tensor. Put $E=\Lambda/\pi\Lambda$ and form
+\[
+     H_L=\{x\in E:\ y\mapsto t_L(x,y,u)
+                \text{ is singular for every }u\in\bar E\}.
+\]
+This definition is unchanged if we rescale $t_L$.
+
+\begin{proposition}\label{p12-4}
+Each $H_L$ is a hyperplane and $H_L\ne H_M$ whenever $L\ne M$.
+\end{proposition}
+\begin{proof}
+In the coordinate algebra evaluation at any one point gives the same map $E\to k$, since each generator of \eqref{p12-order} is constant modulo $\pi$. Its kernel is nilpotent by $\gamma^d R^B\subseteq\Lambda$, so it consists precisely of the nonunits. This is $H_{L_0}$ by taking $u=\bar w$.
+
+For a distinct pair use Lemma~\ref{p12-normal}. Fourier transformation in the $r>0$ directions of $P$ takes $M$ to $L_0$ and $w$ to $(p/\gamma)^r$ times an indicator. Thus $[w]$ belongs to $H_M$ and lies outside $H_{L_0}$.
+\end{proof}
+
+\Needspace{5\baselineskip}\subsection{Reconstruction from invariant tensors}\label{p12-sec6}
+\begin{corollary}\label{p12-5}
+Starting with just the projective reduced tensors in their common vector space, take the spans of the contractions and close the resulting family under nonempty intersections. Ordered by inclusion this is the poset of all totally isotropic subspaces of $\WW$. Its rank function is $D\mapsto\log_p\dim_k D$.
+\end{corollary}
+\begin{proof}
+Every isotropic $J$ occurs by the quotient construction above. By the theorem, $D_I\subseteq D_J$ forces $\dim(I\cap J)=\dim I$, hence $I\subseteq J$. The converse follows from the construction.
+\end{proof}
+
+In fact we recover the full projective space with its polarity. The elements covering the scalar algebra represent all lines, since the form is alternating. Two lines are perpendicular precisely when they have a common upper bound in the recovered order. For any set $S$ of lines form the set $S^\perp$ of lines perpendicular to every member. Nondegeneracy gives
+\[
+                 S^{\perp\perp}=\{\ell:\ell\subseteq\operatorname{span}S\}.
+\]
+The closed sets are therefore the points of all projective subspaces, including those on which the form is nonzero.
+
+In particular the contraction spaces for two systems meet only in the scalars exactly when their Lagrangians are complementary. The number of systems is $\prod_{j=1}^d(p^j+1)$. Indeed counting a Lagrangian with a marked nonzero vector gives the recursion
+$N_d(p^d-1)=(p^{2d}-1)N_{d-1}$ by passage to a symplectic quotient. The standard lattice leaves only one reduction per subspace $P\le B$ at odd $p$ (\S\ref{p11-examples}). For $p=3$ and $d=3$ these counts are $1120$ and $1+13+13+1=28$.
+
+The coefficient ring at $2$ matters. The three systems on a two-dimensional representation require two lattices over $\mathbb Q_2$ in the rational convention of \S\ref{p11-minimum}. The element $1+i$ in \eqref{p12-order} is available over $\mathbb Q_2(i)$.
+
+Here each tensor comes from characteristic zero. Section~\ref{app13} starts with a group scheme and solves the tensor equations on the given fibre.
+
+\needspace{8\baselineskip}\subsubsection{Checking the 1,120 systems in dimension three}
+For $p=d=3$ the script \texttt{checks/12/incidence.py} uses the basis
+$\pi^{\lceil|a|/2\rceil}x^a$, $0\le a_i\le2$, on the grid $\{0,1,-1\}^3$ with $\pi=\zeta-1$. Exact interpolation verifies stability under translations, linear transvections, the generating phases and partial Fourier transforms. These operations applied to $1$ produce every generator in \eqref{p12-order} up to a unit, by first creating a coordinate subspace and then changing coordinates. Conversely the orbit of $1$ spans the basis lattice modulo $\pi$, proving equality by Nakayama's lemma.
+
+The hyperplane test above is the vanishing of the constant coefficient in this basis. Transporting it gives $1120$ distinct projective functionals. Solving $XC=CY$ for coordinate multipliers $X,Y$ and each change of basis $C$ gives the following independent count.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Dimension of $D_{L_0}\cap D_L$ & 1 & 3 & 9 & 27\\
+Number of systems & 729 & 351 & 39 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+These checks concern one example. The proof of Theorem~\ref{p12-main} is independent of them.
+\needspace{7\baselineskip}\small
+\par\endgroup
+
+\begingroup
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\kk}{\kappa}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\cent}{\operatorname{Cent}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cok}{\operatorname{coker}}
+
+\section{Products and a change of lattice}\label{app20}
+\subsection{Intersections, products and generated algebras}\label{p20-sec1}
+In the lattice of Section~\ref{app12}, reduce the translation and multiplication algebras on functions on $\F_3$. Their intersection has dimension one, their product span has dimension six, and together they generate an algebra of dimension seven. After a quadratic extension and a change of lattice these dimensions become $1,9,9$. We first show that two specified pairs suffice to force the latter model among paired finite flat groups. We then compute the elementary divisors of multiplication on the original lattice for every pair of systems.
+
+\subsection{Preserving all transverse pairs}\label{p20-sec2}\label{p20-balanced}
+Now let $R$ be a complete discrete valuation ring of mixed characteristic $(0,p)$ with $p$ odd, containing a primitive $p$th root $\zeta$. Write $\varpi$ for a uniformizer and $h=v(\zeta-1)$, with $v(\varpi)=1$. Thus $v(p)=(p-1)h$. Mark the generic fibre of a finite flat group by the symplectic space
+\[
+     W=\F_p^d\oplus(\F_p^d)^*,\qquad d\ge1,
+\]
+with pairing expressed using $\zeta$. Require a perfect alternating pairing over $R$ extending this one. All subspaces below are given their flat closures. 
+
+Identify the first summand with $k=\F_{p^d}$ and the second with $k$ by the trace pairing. Write $X,Y$ for the two axes and $D_a$ for the graph of multiplication by $a\in k$. These graphs are Lagrangian since multiplication is self-adjoint for the trace. Choose $a\ne0,1$ with $\F_p(a)=k$.
+
+\begin{theorem}\label{p19-9}\label{p20-rigid}
+For a marked model the following conditions are equivalent.
+\begin{enumerate}
+\item The pairs $(X,Y)$ and $(D_1,D_a)$ remain complementary on the special fibre.
+\item Every complementary pair of Lagrangians remains complementary there.
+\item The integer $h$ is even and the model is the product of $2d$ copies of $C_{h/2}$ of Lemma~\ref{cyclic}, with its marked pairing.
+\end{enumerate}
+Thus when $h$ is even the model exists and is unique. The reductions of the closures of $L+M$ and $L\cap M$ then equal the sum and intersection of the reductions for any two subspaces $L,M$. No single prescribed complementary pair suffices.
+\end{theorem}
+
+\begin{proof}
+In the product in (3) every $\F_p$-matrix acts integrally. The pairing is perfect by Lemma~\ref{cyclic}. Choose a basis adapted to two subspaces to compute their intersection and sum as coordinate subgroups. This proves (3) implies (2), and (2) implies (1).
+
+Suppose (1) holds. Each pair splits the model as an integral product. Indeed addition is an isomorphism on the special fibre by complementarity, hence over $R$ by Nakayama's lemma. We use the same letters for the flat closures. In the splitting $X\times Y$ the projection onto $D_1$ along $D_a$ has generic formula
+\[
+       (x,y)\longmapsto(u,u),\qquad
+       u=cx+by,\qquad c=\frac{a}{a-1},\quad b=\frac{1}{1-a}.
+\]
+Thus $c$ acts on $X$ and $b$ on $Y$. These endomorphisms are automorphisms since their generic powers include the identity and the source is flat. Composing the two off-diagonal entries with these inverses identifies $X$ and $Y$ by the identity on labels. Moreover $\F_p(c)=k$, so all scalars act on $X$. The alternating pairing induces a perfect self-pairing on $X$, generically $e(x,y)=\zeta^{\operatorname{Tr}_{k/\F_p}(xy)}$ up to inversion. Indeed the two axes are isotropic and the full pairing is perfect.
+
+We show that this determines the coordinate order. Make a finite unramified extension containing the $(p^d-1)$st roots of unity. Split off the constants by evaluation at zero. On the augmentation ideal the scalar group $k^\times$ acts generically by its regular representation. Its order is a unit, so character projection gives an integral direct sum of rank-one lattices. Write their generators as $u_\chi f_\chi$, where $f_\chi$ is the multiplicative character $\chi$ extended by zero at the origin, including for the trivial character.
+
+As a function in the two variables, $e$ has an expansion
+\[
+                  e=1+\sum_\chi c_\chi f_\chi\otimes f_\chi .
+\]
+Indeed $e-1$ vanishes on the axes and $e(tx,y)=e(x,ty)$. Perfection means that contraction of this tensor identifies the linear dual of the order with the order itself. In the chosen bases its matrix is diagonal, so $c_\chi/u_\chi^2$ is a unit for every $\chi$. Thus the generic pairing determines each lattice separately.
+
+Now adjoin a square root of $\varpi$. Over this extension the valuation of $\zeta-1$ is $2h$, and the model in (3) exists there. Its first axis has the same scalar action and perfect self-pairing, hence the same coordinate order by the preceding argument. The closure of any fixed $\F_p$-line on that axis is therefore $C_h$ over the extension. Flat closure commutes with this base change since the quotient on functions stays torsion free. Before the quadratic extension the line had some exponent $t$ by Lemma~\ref{cyclic}, so $2t=h$. In particular $h$ is even. The model in (3) now exists over $R$, and equality of the marked orders descends by faithful flatness.
+
+Finally any one prescribed pair can be taken as the axes of $C_0^d\times C_h^d$ in dual bases. The axes remain complementary, but their exponents differ. This model fails (3).
+\end{proof}
+
+In the model of Theorem~\ref{p20-rigid}(3) all products of subgroup algebras are saturated by Proposition~\ref{Mb:product}, since addition onto a sum is a split surjection. There is a theta representation on functions on the first factor, by translations and multiplication by the characters from its dual. The standard central extension uses their evaluation pairing as cocycle.
+
+There is a restriction on the geometric interpretation. The factor $C_t$ for $t=h/2$ has special fibre $\alpha_p$ since $0<t<h$ and the nonlinear terms in its addition vanish after scaling. Thus the special fibre of the model is $\alpha_p^{2d}$. It cannot be the $p$-torsion of an abelian scheme of dimension $d$. Its tangent space has dimension $2d$, whereas the differential of multiplication by $p$ on the special abelian variety has kernel of dimension $d$. In particular allowing arbitrarily large ramification does not remove this obstruction for abelian schemes.
+
+\subsection{Multiplication on the invariant lattice}\label{p20-sec3}\label{p20-odd}
+Return to $R=\Z_p[\zeta]$, $\pi=\zeta-1$. Put $R'=R[\rho]$ with $\rho^2=\pi$ and let $\sigma$ negate $\rho$. Write $x_i$ for the Teichm\"uller coordinate functions on $\F_p^d$. Theorem~\ref{p20-rigid} gives the order
+\[
+            \Lambda'=R'[\rho x_1,\ldots,\rho x_d].
+\]
+Write $\Lambda$ for the lattice of Section~\ref{app12}, spanned by the scaled affine quadratic phases. Let $\D_L$ be the intersection of $\End_R(\Lambda)$ with the generic operator span of a Lagrangian $L$ and $D_L$ its reduction. Set $n=p^d$, $e=(n+1)/2$ and $o=(n-1)/2$.
+
+\begin{theorem}\label{p19-11}\label{p20-parabolic}
+One has
+\[
+       \Lambda=(\Lambda')^\sigma
+            =\bigoplus_{0\le a_i<p} R\pi^{\lceil |a|/2\rceil}x^a .
+\]
+For any Lagrangians $L,M$ put $m=p^{d-\dim(L\cap M)}$, $e_m=(m+1)/2$ and $o_m=(m-1)/2$. Multiplication $\mu:\D_L\otimes_R\D_M\to\End_R(\Lambda)$ has Smith polynomial
+\[
+               P_\mu(T)=nm-mo_m+mo_mT .
+\]
+The three dimensions are
+\[
+ \dim(D_L\cap D_M)=n/m,\quad
+ \dim D_LD_M=nm-mo_m,\quad
+ \dim\langle D_L,D_M\rangle=nm-e_mo_m .
+\]
+More generally for \emph{any} nonempty family of Lagrangians the generated algebra depends only on their intersection $C$. The same dimension formula $nm-e_mo_m$ holds with $m=p^{d-\dim C}$. For $C=0$ the generated algebra consists of all operators preserving a fixed $o$-dimensional subspace independent of the family. Each $D_L$ is local with socle dimension $d+1$, excluding a realization as a Lagrangian algebra for a nondegenerate theta group as in Section~\ref{app13}. On $\Lambda'$ the complementary products span the full endomorphism algebra.
+\end{theorem}
+
+\begin{theorem}\label{alliso15}
+Use $\D_U,D_U$ for arbitrary subspaces as in Section~\ref{app12}. Let $U,V$ be any two isotropic subspaces, $C=U\cap V$, $J=U+V$ and $2r$ the rank of the alternating form on $J$. Put
+\[
+    b=\frac{(|U/C|-1)(|V/C|-1)}{4},\qquad
+    a=\begin{cases}(p^{2r}-1)/4& J^\perp\subseteq J,\\0&\text{otherwise}.\end{cases}
+\]
+Then multiplication on $\D_U\otimes\D_V$ has Smith polynomial
+\[
+                      |J|+(a+b)(T-1).
+\]
+If $r>0$ the reduced algebras generate an algebra of dimension $|J|-a$. If $r=0$ they commute so the product itself is the generated algebra.
+\end{theorem}
+
+\begin{proof}[Proof of both theorems]
+Lemma~\ref{p12-ring} gives the fixed lattice formula. The transformations in Lemma~\ref{p12-normal} realize every symplectic change of variables and preserve both lattices. Indeed they act transitively on Lagrangians, and the stabilizer of the multipliers consists of linear changes followed by symmetric shears, by the pairing.
+
+\emph{The two reductions.}
+On reducing $\Lambda'$ modulo $\rho$ we obtain
+\[
+       T=\F_p[z_1,\ldots,z_d]/(z_1^p,\ldots,z_d^p)=T_+\oplus T_-,
+\]
+split by even and odd total degree, of dimensions $e$ and $o$. For the invariant lattice use the even basis vectors and $\rho$ times the odd ones. Its reduction as a ring is $T_+\oplus T_-$ with the same mixed and even products and with $T_-^2=0$. Indeed odd times odd acquires a factor $\pi$. This also follows directly from $x_i^p=x_i$. The positive degree ideal is nilpotent. Its annihilator consists of the top monomial and the $d$ monomials one degree below it. For an even monomial below the top, multiply by a variable with unused exponent. For an odd monomial with at least two unused powers, multiply by a quadratic monomial. Distinct surviving monomials stay distinct under each fixed multiplier. This proves the socle assertion for pointwise multiplication.
+
+Transport proves this for every Lagrangian. A Lagrangian algebra of Section~\ref{app13} is Frobenius and has one-dimensional socle when local, excluding such a realization even after extending the residue field.
+
+\emph{Products in the two lattices.}
+For $J\le W$ let $N'_J$ be the saturated operator space on $\Lambda'$ with generic basis $W_v$ for $v\in J$, and $P_J=(N'_J)^\sigma$. These are algebras. For isotropic $U$, $P_U=\D_U$. Extend $U$ to a Lagrangian, where this holds by transport from multipliers and evaluation at $1$, then intersect both orders with the generic span of $U$.
+
+For $v=(a,\lambda)$ use the operator
+\[
+        A_v=(W_v-W_{-v})/(2\rho),\qquad
+        A_v\bmod\rho=\lambda(z)-\partial_a .
+\]
+Indeed translation by $a$ takes $z$ to $z-\rho a$ modulo $\rho^2$, by the scaled addition formula of Lemma~\ref{cyclic}. For character multiplication the linear coefficient there satisfies $c_1/\rho^2\equiv1\bmod\rho$ and higher terms cost at least $\rho^2$.
+
+For any ordered basis of $J$ the corresponding monomials in the $A_v$, with exponents below $p$, form a basis of $N'_J$. To see this extend to a basis of $W$. On $T$ the monomials $z^i\partial^j$ are independent by testing on $z^j$ in increasing degree, since $j!$ is a unit. Hence filtering $\End(T)$ by total degree gives the truncated polynomial ring on $2d$ letters as associated graded, since commutators are scalars. Linear substitution preserves the ideal of $p$th powers. This proves independence for the new basis and hence the assertion by reduction and rank. Each $A_v$ is negated by $\sigma$ and by reflection in $z$. Thus a basis of $P_J$ consists of the even monomials and $\rho$ times the odd ones.
+
+\emph{The index of the product.}
+Put $I=\D_U\D_V$, $P=P_J$. Split off $r$ dual pairs from $U,V$. Their remaining directions together span the radical of $J$, so we may take these as multiplier axes by completing a symplectic basis. Write the ordered monomials as $Z^iX^jY^k$, with $Z$ common to both orders and $X,Y$ the respective remaining letters. On the common axes use $z_l$ in place of $A_v$, which has the same reduction and parities.
+
+Splitting $Z^i$ between the factors gives each fixed basis vector in $I$ except when $i=0$ and $|j|,|k|$ are both odd. Indeed one common variable suffices to adjust the parities. In the exceptional case each side costs $\rho$, and higher powers of common variables cannot help since $z_l^p=\rho^{p-1}z_l$. The odd count among digit vectors in $s$ variables is $(p^s-1)/2$ by alternating summation. Thus
+\[
+          \operatorname{length}_R(P/I)=b,\qquad
+          P\cap\rho M'\subseteq I,\quad M'=\End_{R'}(\Lambda').
+\]
+For the saturation $S$ of $I$ in $\End_R(\Lambda)$, the inclusions $\rho\Lambda'\subseteq R'\Lambda\subseteq\Lambda'$ give $S\subseteq\rho^{-1}M'$. Thus $\pi S\subseteq P\cap\rho M'\subseteq I$ by saturation of $N'_J$. Every nonzero Smith entry has valuation at most one.
+
+\emph{The generated algebra.}
+Suppose $r>0$. Modulo $P\cap\rho M'$ write $x,y$ for the reduced linear operators from $U,V$. When $[x,y]=c\ne0$, the commutator is scalar and
+\[
+                       [x^2,y^2]=4cxy-2c^2 .
+\]
+Thus the generated order supplies every mixed quadratic. Indeed for each $y$ pairing nontrivially with $U$ the admissible $x$ span $U$, and these $y$ span $V$. Placing the quadratic between even powers supplies all missing monomials, proving generation of $P$.
+
+Now take a family of Lagrangians with sum $J$. Choose an ordered basis of $J$ from its members. Two distinct members necessarily pair nontrivially. The generated order contains every $A_vA_w$ by the pair result and every $\rho A_v$ by a single member. Grouping consecutive letters two at a time therefore gives the whole fixed basis of $P_J$. Conversely each member lies in $P_J$.
+
+\emph{Reduction on $\Lambda$.}
+For general $J$ take coordinates consisting of the radical as multiplier axes, $r$ paired directions and the unused variables. In reduction on $T$, $N'_J$ gives multiplication on the radical variables tensored with all endomorphisms in the paired directions, acting trivially on the unused variables. In particular the full space gives every matrix on $\Lambda'$.
+
+Passing to the fixed lattice scales the odd basis vectors by $\rho$. By reflection parity the even operators retain both diagonal blocks, and the odd ones multiplied by $\rho$ retain just the block $T_+\to T_-$. Thus the only loss is the space of odd operators killing $T_+$. One unused variable makes this loss zero, since multiplying an odd input in the active variables by that variable gives an even test.
+
+Otherwise $J^\perp\subseteq J$. Write the operator as $\sum_i z^i\otimes F_i$ in the radical variables. Testing on $1$ times even inputs forces all $F_i$ to kill even vectors. Testing on each radical variable times odd inputs forces them to kill odd vectors too, except at the top radical monomial. Indeed surviving monomials stay distinct. The top monomial has even degree and kills every positive radical degree. Thus exactly the arbitrary maps from odd to even in the paired variables remain, of dimension $(p^r-1)(p^r+1)/4$. This includes a zero radical, with top monomial $1$.
+
+The image of $P$ has dimension $|J|-a$. Since $\pi S\subseteq I$, passing to $I$ loses a further $b$ dimensions, proving the Smith formula. For Lagrangians $J=C^\perp$, $p^r=m$, $|J|=nm$, $a=e_mo_m$ and $b=o_m^2$ for a pair. Their intersection dimension follows from Theorem~\ref{p12-main}. When $C=0$ the image preserves $T_-$ and has the dimension of its full stabilizer. Intrinsically $T_-$ is the kernel of $\Lambda/\pi\Lambda\to\Lambda'/\rho\Lambda'$.
+\end{proof}
+
+The difference between the dimensions of the generated algebra and the product span is $o_m^2$. This one integer recovers $m$, hence the common dimension and every elementary divisor. In particular the product span is an algebra exactly when $L=M$. Proposition~\ref{Mb:product} makes the product span an algebra for every pair in a theta representation.
+
+The two ranks alone already rule out a group interpretation for distinct $L,M$. In that case
+\[
+      1<\frac{P_\mu(1)}{P_\mu(0)}
+         =\frac{n}{n-o_m}<2,
+\]
+since $0<o_m<n/2$. By Theorem~\ref{weights} no homomorphism of finite flat groups over a discrete valuation ring of positive residue characteristic has these two ranks on functions.
+
+The inclusion $\Lambda\otimes_R R'\subset\Lambda'$ has quotient $\F_p^o$. Extending scalars on the left leaves the original special algebra in place. To obtain the full matrix algebra for a complementary pair one must also change the lattice.
+
+At $p=3$ the calculation in \texttt{checks/19/all\_pairs.py} works directly with Fourier matrices modulo $\pi^2$ in dimensions one through three. For example, if $d=3$ and $\dim(L\cap M)=1$, the product span has dimension $207$ and the generated algebra has dimension $223$. There are $36$ entries of valuation one.
+
+\subsubsection{Residue characteristic two}
+Here $\Lambda'=\Lambda$ by Lemma~\ref{p12-ring}. For \emph{arbitrary}
+subspaces $U,V$ one has
+\[
+ \D_U\D_V=\D_{U+V},\qquad D_U\cap D_V=D_{U\cap V}.
+\]
+Indeed take $\rho=1+i$ and $A_v=(W_v-1)/\rho$. The reduction
+is again $\lambda(z)-\partial_a$, since a bit flip takes $z_j$ to
+$\rho-z_j$ and multiplication by its sign is $1-2z_j/\rho$.
+The ordered monomial argument works unchanged. A basis adapted to
+both subspaces, with the common part first and the remaining letters
+of $U$ before those of $V$, gives both identities. Thus here every
+nonzero Smith entry of multiplication is a unit.
+
+% paired
+\subsection{Multiplicity at a fixed intersection}
+The ambiguity in Proposition~\ref{fourweights} can grow exponentially in the number of weights. The ramification needed for this growth is linear.
+
+\begin{corollary}\label{pairedloss}
+For each prime $p$ and each $k\ge1$ there is a finite flat symplectic group of order $p^{8k}$ over a mixed-characteristic discrete valuation ring, killed by $p$, with $2^k$ generically complementary Lagrangian pairs having the same first member, embedded intersection, ranks and index, and pairwise distinct Smith polynomials. The restricted pairings also have identical sequences of orders of the centres on both sides of Theorem~\ref{blowupranks}. All the Lagrangians are isomorphic and have the same special fibre. The construction has $v(p)=O_p(k)$. Conversely write $H=\lfloor v(p)/(p-1)\rfloor$.
+Every such example has a common second weight $d_2$ and requires
+\[
+      2^k\le\binom{H-d_2+4k-3}{4k-3},\qquad
+      H>d_2+\gamma k,
+\]
+where $(4+\gamma)\log(4+\gamma)-4\log4-\gamma\log\gamma=\log2$
+and $0.164<\gamma<0.165$.
+\end{corollary}
+\begin{proof}
+Use $k$ factors as in Proposition~\ref{fourweights}. In factor $i$, replace $\pi$ in $D,P$ by $\pi^i$, keeping the same primitive root of unity in all factors. The cost of each basis change is at most $iS$, so we may take $h=2kS+1$ throughout. Put
+\[
+           c_i=h-(2p+2)i,\qquad d_i=h-(p+3)i,\qquad e_i=h-4i.
+\]
+The choice in factor $i$ gives either $(c_i,c_i,d_i,d_i)$ or $(c_i,c_i,c_i,e_i)$. Take products of the first Lagrangians and independently of the chosen graphs. Products preserve the intersections, and tensoring pullbacks multiplies the polynomials. The smallest weight is $c_k$, which occurs twice or three times according to the last choice. Remove that list and repeat. Theorem~\ref{weights} thus distinguishes all $2^k$ choices. Their weight sums agree.
+
+On either side of the pairing the kernel is the same intersection. Thus \eqref{layeridentity} gives equality of the orders at every step, independently of the choices.
+
+Conversely the lists contain $4k$ positive weights by generic
+complementarity and coincidence on reduction. The intersection
+determines the first two by Corollary~\ref{lagrangebound}, and
+the index determines the sum. We need record only the $4k-3$
+middle entries from the third through the penultimate. These form
+a multiset in $[d_2,H]$ by Theorem~\ref{fixedcap}. This proves
+the binomial bound. Put $m=H-d_2>0$, $x=m/k$. The binomial theorem
+at $t=x/4$ gives
+\[
+   2^k\le\binom{4k+m}{m}<(1+t)^{4k+m}t^{-m}.
+\]
+Take logarithms and use strict increase of the displayed function
+of $\gamma$.
+
+The coarser bound on the sum needs only character orthogonality.
+The pairing matrix $M$ of the restricted map of
+Corollary~\ref{lagrangebound} satisfies $UMV^t=W$ for the two
+integral evaluation matrices after splitting, with $W$ a character
+table of order $n=p^{4k}$. Thus $nM^{-1}=V^t(nW^{-1})U$ is integral,
+giving $(p-1)\sum d_i\le4k\,v(p)$.
+This already gives a linear bound without knowing the first two
+weights. Put $s=\sum d_i$. The lists are distinct partitions of
+$s$. For $t>0$ their number is at most
+$e^{ts}\prod_{j\ge1}(1-e^{-tj})^{-1}\le e^{ts+2/t}$,
+since the logarithm of the product is
+$\sum_{m\ge1}1/(m(e^{tm}-1))\le t^{-1}\sum_{m\ge1}m^{-2}$.
+Taking $t=\sqrt{2/s}$ gives $k\log 2\le2\sqrt{2s}$ and hence
+$v(p)\ge(p-1)(\log 2)^2 k/32$.
+\end{proof}
+
+In the theta representation on functions on the product of the first members, the common spaces modulo $\pi^j$ and their transition maps agree for all these pairs. Indeed, as in \eqref{meet}, they are the duals of restrictions to the same closed intersection. The ordered products distinguish the pairs by Proposition~\ref{Mb:product}.
+
+\subsubsection{A calculation in equal characteristic}
+The difference between coincident and distinct special fibres can also be seen in a single family over $R=\F_p[[\pi]]$. Let $A=\alpha_{p^2}$ have coordinate $t$ and put $X=A\times A^D$. Use $u,w$ dual to $t,t^p$. The coordinate algebra of $A^D$ is $R[u,w]/(u^p,w^p)$ and the evaluation pairing is
+\[
+            E(tu) E(t^p w),\qquad E(z)=\sum_{i=0}^{p-1}z^i/i!.
+\]
+Indeed $u^i w^j$ is $i!j!$ times the functional dual to $t^{i+pj}$ for $0\le i,j<p$, by expanding the additive coproduct. In particular $u$ is primitive.
+
+Choose $0\le d<a$, put $c=2a-d$ and suppose $c<pa$. For $\lambda=0,\pi^c$ use maps $X\to X^D$ given on the coordinates of $A^D\times A$ by
+\[
+           U=\pi^a u,\quad W=\pi^{pa}w+\lambda t^p,\quad
+           T=\pi^d u+\pi^a t.
+\]
+They correspond to symmetric pairings. The two off-diagonal maps are multiplication of the additive coordinate by $\pi^a$ and its dual. The diagonal pairings are $E(\pi^d u u')$ and $E(\lambda t^p(t')^p)$, with primes denoting the second input. Both are multiplicative in each argument since the other factor has $p$th power zero.
+
+In the target use the four functions $T,U-\pi^{a-d}T,T^p,W$ with digits below $p$. Their monomials give a basis by reduction. Pullback of the second is $-\pi^c t$. For $\lambda=0$ the other three pullbacks have respective orders $d,pa,pa$. For $\lambda=\pi^c$ replace $T^p$ by $T^p-\pi^{pa-c}W$, whose pullback is $-\pi^{2pa-c}w$. After division by the indicated powers the reductions are $u,-t,t^p,w$ up to signs and permutation. Their digit monomials give a basis. Thus the two lists, retaining a possible zero, are
+\[
+              (d,c,pa,pa),\qquad (d,c,c,2pa-c).
+\]
+Both kernel ideals are $(\pi^d u+\pi^a t,\pi^c t,\pi^{pa}w)$. Taking the graphs as before gives the same embedded intersection and equal indices. For $a=1,d=0$ this gives three positive weights at every odd prime. For $a=2,d=1$ it gives four positive weights and coincident special fibres at every prime.
+
+% erasures
+\subsection{Recovering a function from incomplete values}
+Keep $R=\Z_p[\zeta]$, $\pi=\zeta-1$ and $B=\F_p^d$ with $p$ odd. In $L_0=R^B$ let $\mathcal F$ be the span over $R$ of the characters $x\mapsto\zeta^{a\cdot x}$. Lemma~\ref{cyclic}, applied in each variable, gives
+\[
+      \mathcal F=\bigoplus_{0\le a_i<p}R\pi^{|a|}x^a,\qquad
+      \Lambda=\sum_{j\ge0}\pi^j(\pi^{-2j}\mathcal F\cap L_0).
+\]
+Indeed for a monomial of degree $m$ the least exponent on the right is
+$\min_{j\ge0}(j+\max(m-2j,0))=\lceil m/2\rceil$, as in Theorem~\ref{p20-parabolic}. Thus the character lattice and the ambient lattice determine $\Lambda$ without a choice of quadratic phases.
+
+More generally write $M=d(p-1)$, and let $w$ be a nondecreasing function on $\{0,\ldots,M\}$ with nonnegative integer values and $w(0)=0$. Set
+\[
+         A=\bigoplus_{0\le a_i<p}R\pi^{w(|a|)}x^a\subset L_0,\qquad
+         u_j=\max\{m:w(m)\le j\}.
+\]
+The space $V_j$ of Proposition~\ref{coordinatecount} is the Reed--Muller code $\operatorname{RM}_p(u_j,d)$ of evaluations of polynomials of degree at most $u_j$. The two lattices above give degrees $\min(j,M)$ and $\min(2j,M)$. For $d=2$ the lattice in Theorem~\ref{p11-plane} is the inverse image under reduction of $V_{(p-3)/2}(\mathcal F)$, so it has weights zero through that degree and one thereafter.
+
+Suppose we seek the image of a function in $C_s=(A+\pi^s L_0)/\pi^s L_0$ from its values to varying precisions $q_x\in\{0,\ldots,s\}$. The ambiguity for any consistent observations is a coset of
+\[
+       K(q)=\{f\in C_s:f(x)\equiv0\bmod\pi^{q_x}\text{ for all }x\}.
+\]
+Theorem~\ref{erasureequivalence} computes the answer for any prescribed placement from the lengths for ordinary erasures. Theorem~\ref{optimalprecision} gives a placement with the least ambiguity. Here one simply orders the grid by increasing sum of the digits and assigns the highest precisions first. Indeed the polynomials
+\[
+         \prod_{j=1}^d\prod_{b=0}^{a_j-1}(x_j-[b]),\qquad |a|\le u,
+\]
+evaluate triangularly with unit diagonal on the grid points of digit sum at most $u$. Ties in this order may be broken arbitrarily. To find a placement leaving the \emph{most} ambiguity we use a different order.
+
+\begin{theorem}\label{mixedprecision}
+Order the $p^d$ points lexicographically using $0,\ldots,p-1$ in each coordinate. Write $\alpha(i)$ for point $i$, starting at zero, and $w_i=w(M-|\alpha(i)|)$. If $q_0^*\le\cdots\le q_{p^d-1}^*$ is the sorted list of precisions, then for every $1\le r\le s$ the number of cyclic summands of $K(q)$ of length at least $r$ is at most
+\[
+                   \#\{i:\max(q_i^*,w_i)\le s-r\}.
+\]
+The placement $q_{\alpha(i)}=q_i^*$ attains all bounds simultaneously. In that case
+\[
+             K(q)\simeq\bigoplus_{i=0}^{p^d-1}R/(\pi^{(s-\max(q_i^*,w_i))_+}),
+                 \qquad a_+=\max(a,0).
+\]
+\end{theorem}
+\begin{proof}
+Apply the upper bound of Theorem~\ref{optimalprecision} at $j=s-r$. We need only bound the dimension of a subcode of $V_{s-r}$ supported on the $t$ points where $q_x\le s-r$.
+
+By the generalized Hamming weights of Heijnen and Pellikaan \cite[Thm.~5.10]{hp}, the largest dimension of a subcode of $\operatorname{RM}_p(u,d)$ supported on $t$ points is
+\[
+               \#\{0\le i<t:M-|\alpha(i)|\le u\}.
+\]
+Indeed their $k$th weight is one plus the index of the $k$th digit vector satisfying this inequality. Taking $u=u_{s-r}$ gives the bound.
+
+For the sorted placement use
+\[
+               g_i(x)=\prod_{j=1}^d\prod_{b=\alpha(i)_j+1}^{p-1}(x_j-[b]).
+\]
+The support lies among the first $i+1$ points, and the value at $\alpha(i)$ is a unit. Thus the $g_i$ give a triangular basis of $L_0$. Their degrees are $M-|\alpha(i)|$, so $\pi^{\max(q_i^*,w_i)}g_i$ belongs to $A$ and satisfies every observation. In $C_s$ these vectors give independent cyclic summands of the asserted lengths. The upper bounds imply equality of lengths of their direct sum and $K(q)$, proving the formula.
+\end{proof}
+
+For ordinary erasures the $q_x$ are zero on the erased set and $s$ elsewhere. At $r=1$ this is the usual socle calculation for generalized weights over a finite chain ring \cite[Thm.~3.4]{hs}, \cite[Prop.~3.10]{grcode}. Conversely, with $s=1$ and a single jump of $w$ from zero to one, the theorem gives the field result. At higher precision the formula also counts the possible completions. Their maximum is $p$ raised to the sum of the displayed lengths.
+
+\begin{corollary}\label{phaseerasures}
+For $\Lambda$ set $u=\min(2s-2,M)$. If $u<M$, write $u=a(p-1)+b$ with $0\le b<p-1$. The least number of erased values that can prevent recovery modulo $\pi^s$ is
+\[
+                         (p-b)p^{d-a-1}.
+\]
+The failing sets of this cardinality are exactly the unions of $p-b$ parallel affine subspaces of codimension $a+1$ in an affine subspace of codimension $a$. For $u=M$ a single erasure suffices.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{coordinatecount}, failure means that the erased set supports a nonzero word of $\operatorname{RM}_p(u,d)$. Apply the minimum weight theorem and its support classification \cite[Thm.~1]{leducq}. At degree $M$ all functions occur.
+\end{proof}
+
+For example, on the plane over $\F_3$ at precision two, six suitably chosen values suffice. Any two erasures are harmless, but erasing a line leaves three possible completions. At precision three all nine values are necessary.
+
+\par\endgroup

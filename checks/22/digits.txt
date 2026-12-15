@@ -1,0 +1,4 @@
+Signed carry expansions 33327
+Walsh lift, row and column balance, signed division passed
+Two-level sums and one-hot decodings 131088
+Exchanges of coefficients and errors 23320

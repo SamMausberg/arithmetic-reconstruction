@@ -1,0 +1,4 @@
+Verified 32,384 scaled LU coordinates over 8 prime fields.
+Verified 65,536 tiles. Chain counts [1, 1007, 23824, 36608, 4096], E[4^(-X)] = 9319/262144.
+Verified 6,627 arrows in 36 two-level graphs.
+Verified 84 triangle Jacobians over F_8 (12), F_9 (12), F_5 (4), F_11 (16), F_13 (12), F_17 (28).

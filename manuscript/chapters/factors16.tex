@@ -1,0 +1,2663 @@
+\definecolor{teal}{gray}{0}
+\definecolor{rust}{gray}{0.30}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cutoff}{\left\lfloor\frac{(m+3)^2}{4}\right\rfloor}
+
+\noindent
+Divide nine variables into three groups of three. Give each
+variable variance $19$. Give two different variables covariance
+$3$ in the same group and $-2$ in different groups.
+Every eight of these variables admit a model with three common
+factors and independent noise. All nine together need four factors.
+
+\begin{figure}[htb]\centering
+\begin{tikzpicture}[x=.565cm,y=.48cm]
+\foreach \i in {0,3,6}{
+\fill[teal!12] (\i,-\i) rectangle ++(3,-3);}
+\foreach \i in {0,...,8}{
+\foreach \j in {0,...,8}{
+\pgfmathtruncatemacro{\same}{int(\i/3)==int(\j/3)}
+\ifnum\i=\j
+\node[text=teal] at (\i+.5,-\j-.5) {\bfseries 19};
+\else
+\ifnum\same=1
+\node at (\i+.5,-\j-.5) {$3$};
+\else
+\node[text=rust] at (\i+.5,-\j-.5) {$-2$};
+\fi\fi}}
+\foreach \i in {3,6}{
+\draw[gray!60] (\i,0)--(\i,-9) (0,-\i)--(9,-\i);}
+\draw[teal,thick] (0,0) rectangle (9,-9);
+\begin{scope}[shift={(15.35,-4.6)},x=.48cm]
+\draw[gray!40] (-3.4,0)--(4.3,0) (0,-3.6)--(0,3.6);
+\coordinate (O) at (0,0);
+\coordinate (A) at (1,2.2361);
+\coordinate (B) at (1,-2.2361);
+\coordinate (C) at (-4,0);
+\draw[teal,very thick,->] (O)--(A);
+\draw[teal,very thick,->] (O)--(B);
+\draw[rust,very thick,->] (O)--(C);
+\node[above,teal] at (A) {$u_1$};
+\node[below,teal] at (B) {$u_2$};
+\node[above,rust] at (-4.72,.28) {$u_3$};
+\node[anchor=west] at (1.55,1.35) {$\|u_1\|^2=\|u_2\|^2=3$};
+\node[anchor=west] at (1.55,-1.3) {$\|u_3\|^2=8$};
+\draw[thick,rust,dashed] (C)--++(-.84,-1.65) (C)--++(.84,1.65);
+\fill[rust] (-4.84,-1.65) circle (2.1pt);
+\fill[rust] (-3.16,1.65) circle (2.1pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Delete one member of the third group. Take three
+copies each of $u_1,u_2$, whose inner product is $-2$.
+Put $u_3=-2(u_1+u_2)$. The remaining two vectors are
+$u_3\pm\sqrt5\,e$ with $e$ a unit normal to the plane.
+The dashed direction is shown in projection.}\label{fig:nine}
+\end{figure}
+
+For a real symmetric $p$ by $p$ matrix $\Sigma$, write
+\[
+ \Sigma\in\cF_{p,m}
+ \quad\Longleftrightarrow\quad
+ \Sigma=\Delta+\Gamma\Gamma^\top,\qquad
+ \Delta\text{ diagonal and positive definite},\quad
+ \Gamma\in\RR^{p\times m}.
+\]
+The rows of $\Gamma$ have prescribed pairwise inner products
+$\sigma_{ij}$ for $i\ne j$. Their squared lengths must be strictly
+less than the respective $\sigma_{ii}$.
+
+\begin{theorem}\label{N:main}
+Let $m\ge0$ and $N=\cutoff$. For $p\ge N$ a positive definite
+$\Sigma$ belongs to $\cF_{p,m}$ if and only if every principal
+submatrix of order $N$ belongs to $\cF_{N,m}$. No smaller
+integer has this property.
+\end{theorem}
+
+Drton and Xiao \cite[Theorem 1 and \S4]{dx} proved this for
+$m\le2$ and suggested $2(m+1)$ in general. Draisma
+\cite[Theorem 1.2]{draisma} proved finiteness for the Zariski
+closure. The distinction matters even for the matrix in
+Figure~\ref{fig:nine}. At $m=3$ the proposed test checks eight
+variables. It suffices for the polynomial identities, whereas
+strictly positive noise requires the ninth variable as well.
+Every largest minimal failure for $m\ge3$ satisfies every
+polynomial identity of the $m$-factor model. We prove the bound by selecting
+a principal submatrix and, independently, by comparing two
+deletions in \S\ref{N:second}. It is the equality cases that
+distinguish this bound from the one for polynomial identities
+in \S\ref{n:identities}.
+
+\section{A minimal obstruction for three factors}\label{n:obstruction}
+
+Take $g,l\ge2$. Divide $gl$ variables into $g$ groups of size
+$l$. Put $b=2g-3$ and $c=2g-1$. Use the covariance matrix
+\[
+      \sigma_{ij}=
+      \begin{cases}
+      b+lc+1 & i=j,\\
+      b & i\ne j\text{ in the same group},\\
+      -2 & \text{in different groups}.
+      \end{cases}
+\]
+We prove that the full matrix needs $g+l-2$ factors, and that
+every deletion can be represented with $g+l-3$.
+
+\subsection{A representation after any deletion}
+Let the last group have size $h$, where $h=l$ or $l-1$.
+Give every member of each earlier group $i$ the same vector $u_i$.
+Use $g-1$ dimensions and the Gram matrix
+$cI-2J$, where $J$ is all ones. This matrix has eigenvalue
+one on the all-ones vector and $c$ on its perpendicular.
+Put $u_g=-2\sum_{i<g}u_i$. Then
+\[
+       u_i^\top u_g=-2\quad(i<g),\qquad
+       \|u_g\|^2=4(g-1)=b+c .
+\]
+In $h-1$ new dimensions take $h$ vectors with Gram matrix
+$c(hI-J)$ and add one to $u_g$ for each member of the last
+group. This makes all inner products within that group equal
+to $b$ off the diagonal. Squared lengths in the group are
+$b+hc$, strictly below the given variance. This also proves
+positive definiteness of the full covariance matrix.
+
+\subsection{A lower bound in every representation}
+Some group has \emph{all} its squared lengths greater than $b$.
+Otherwise take one representative $v_i$ of squared length at
+most $b$ from each group. Then
+\[
+                   \Big\|\sum_i v_i\Big\|^2
+                   \le gb-2g(g-1)=-g .
+\]
+Take the $l$ vectors of such a group and one representative
+from each of $g-2$ other groups. They are independent.
+Indeed, pair any relation with a vector from the one group
+left out. The sum of the coefficients must be zero.
+Now pair with each chosen representative $x$ from the $g-2$
+groups. Its coefficient times $\|x\|^2+2$ is zero, so all
+these coefficients vanish. Pairing with any of the remaining
+vectors $y$ gives its coefficient times $\|y\|^2-b$, again
+forcing zero. This proves the lower bound.
+
+Choose $g+l=m+3$ with $g,l$ as equal as possible. This gives
+$gl=\cutoff$ for $m\ge1$. For $m=0$ take any positive definite
+two by two matrix with nonzero covariance. This proves necessity
+in Theorem~\ref{N:main}.
+
+For $m\ge3$ we can take $g\le m$. If we ignore positivity, the
+off-diagonal entries have a completion of rank $g$. Repeat
+the rows and columns of the $g$ by $g$ matrix $cI-2J$ according
+to the groups. Its last eigenvalue is $-1$. Over $\mathbb C$
+it is a Gram matrix for the symmetric bilinear dot product.
+Any polynomial identity of the real factor model is identically
+zero after substitution of the parameters, since the real parameter
+domain contains an open set. It thus holds at this complex
+representation as well. In contrast the dimension lower bound
+above still holds with nonnegative noise or with no upper bound
+at all on the squared lengths.
+
+\section{Selection of a principal submatrix}\label{diagselect}
+
+Let $F$ be any field. Fix a nonempty family of spaces with
+symmetric bilinear forms of dimensions at most $m$. On a finite
+index set prescribe pairings $\sigma_{ij}=\sigma_{ji}\in F$
+for $i\ne j$ and a set $S_i\subseteq F$ for each diagonal entry.
+A realization consists of vectors in one of the spaces giving
+all prescribed pairings and having squares in $S_i$.
+When restricting to a subset keep the family and the remaining
+conditions fixed.
+
+\begin{theorem}\label{diagkernel}
+For these data one can select a single
+principal restriction of order at most $\cutoff$ such that
+every realization of the restriction extends to a realization
+on all indices, with the same form and the same vectors on
+the selected indices. Selection uses polynomially many field
+operations, equality tests and membership tests in the $S_i$.
+\end{theorem}
+
+\begin{proof}
+Let $n$ be the number of indices. If $n\le m$, keep them all. Otherwise write $H$ for the array of prescribed entries, with its diagonal
+still unspecified. Starting with empty disjoint index sets $I,J$,
+grow a nonsingular submatrix $B=H[I,J]$ by adding a new row
+and a distinct new column outside $I\cup J$ as long as possible.
+If its order reaches $m+1$, return $I\cup J$. No realization
+is possible there and $2m+2\le\cutoff$.
+
+Otherwise let $h=|I|=|J|$ at termination and put
+$K=[n]\setminus(I\cup J)$. Define
+\[
+              Q=H[K,J]B^{-1}H[I,K].
+\]
+Use $Q=0$ for $h=0$. Every off-diagonal entry on $K$ agrees
+with $Q$, since a disagreement would enlarge the nonsingular
+minor by one row and column. Thus $Q$ is symmetric.
+For $h=m$ the pivot determines the squares as in the
+disjoint-minor test of Drton and Xiao \cite[Lemma 1]{dx}.
+Here we allow $h<m$.
+
+Call an index $i\in K$ forced if $Q_{ii}\notin S_i$.
+In every completion, the submatrix with rows $I\cup K$
+and columns $J\cup K$ has rank
+\begin{equation}\label{disjointminor}
+              h+\#\{i\in K:H_{ii}\ne Q_{ii}\}
+\end{equation}
+by the diagonal Schur complement. This identity remains true
+with any subset of $K$ in place of $K$.
+If there are more than $m-h$ forced indices, return $I\cup J$
+and any $m-h+1$ of them, again an impossible restriction on at
+most $2m+2$ indices.
+
+Keep $I\cup J$ and all $b\le m-h$ forced indices.
+If $h=0$, all omitted vectors can be taken zero.
+For $h>0$, attach to each $i\in K$ the pair of rows
+\[
+            (x_i,y_i)=\bigl(H[i,J],H[I,i]^\top\bigr).
+\]
+These pairs span dimension at most $h$. Indeed $Q_{ij}=x_i B^{-1} y_j^\top$,
+so symmetry of $Q$ makes their span isotropic for the
+nonsingular alternating form
+\[
+ ((x,y),(x',y'))\longmapsto xB^{-1}y'^\top-x'B^{-1}y^\top .
+\]
+
+From the unforced pairs take a basis, remove its indices and
+repeat on the remainder for $m-h-b+1$ rounds in all. Keep all selected
+indices. Their total, including the earlier choices, is at most
+\[
+             2h+b+h(m-h-b+1)
+                \le h(m+3-h)\le\cutoff .
+\]
+In any realization on the retained indices, at most $m-h-b$
+unforced squares differ from $Q_{ii}$ by \eqref{disjointminor}.
+Hence one of the disjoint bases agrees everywhere.
+
+Every omitted pair is spanned by that basis. Use the same
+coefficients on its realizing vectors to restore each omitted
+index. Pairings with $I\cup J$ are correct by the two coordinates
+of the pair. Pairings with all retained indices in $K$ and
+among restored vectors are correct by bilinearity of the
+formula for $Q$, since the entire rows of the agreeing basis
+in the retained part of $K$ equal those of $Q$. In particular
+the restored squares are $Q_{ii}\in S_i$.
+\end{proof}
+
+For rational data and intervals with rational endpoints, selection
+takes polynomial bit time. The entries of $Q$ are ratios of
+minors and the basis computations use only the original data.
+The usual determinant bound for rational elimination applies.
+The remaining feasibility question can still require calculation
+over the reals.
+
+Take $F=\RR$, the single space $\RR^m$ with its Euclidean
+inner product, and $S_i=(-\infty,\sigma_{ii})$.
+Theorem~\ref{diagkernel} proves the other half of Theorem~\ref{N:main}.
+The proof placed no topological conditions on the $S_i$. It
+applies unchanged to prescribed intervals for the noise variances
+and to zero noise allowed at specified indices.
+
+\subsection{An algorithm for rational covariance matrices}
+Tun\c{c}el, Vavasis and Xu \cite[\S2]{tvx} give polynomial-time
+algorithms at fixed rank for related positive semidefinite
+decomposition problems. The exponent in their running time on
+p.~12 depends on the rank. Selecting one small restriction first
+allows the following bound.
+
+\begin{corollary}\label{realalgorithm}
+For rational off-diagonal entries and individual rational intervals
+for the diagonal, the existence of a real positive semidefinite
+completion of rank at most $m$ can be decided in
+$2^{O(m\log(m+2))}L^{O(1)}$ bit operations, where $L$ is the input
+bit length. Endpoints may be included or excluded, and intervals
+may be unbounded.
+\end{corollary}
+\begin{proof}
+On the selected restriction of size $O((m+1)^2)$ guess a principal
+pivot of order $d\le m$. For rank zero test the zero matrix directly.
+A positive semidefinite matrix of rank $d>0$ has a positive definite
+principal submatrix $P$ of order $d$, by taking a basis of the
+Gram vectors. Only the $d$ diagonal entries of $P$ are unknown.
+Impose positivity of the leading principal minors of $P$, together
+with its diagonal restrictions. With $Z$ the known rectangle
+of pairings with the pivot, the remaining block must be
+\[
+                       ZP^{-1}Z^\top .
+\]
+Conversely this suffices by the Schur complement. Check all its
+prescribed entries and diagonal intervals after clearing the
+positive determinant. The number of polynomials is $O((m+1)^4)$,
+their degrees are at most $m+1$, and after clearing rational
+denominators the coefficients have polynomial bit length by
+determinant expansion. One can use that expansion directly.
+
+For $s$ polynomials of degrees at most $D$ in $d$ variables with
+integer coefficients of bit length $b$, the one-block real
+feasibility bound is $(2+sD)^{O(d)}b^{O(1)}$
+\cite[Theorem 2.18]{basu}. There are only
+$2^{O(m\log(m+2))}$ guesses. This proves the claim.
+\end{proof}
+
+\section{Equality forces repeated groups}\label{sec:groups}
+
+A minimal failure is an unrealizable instance that becomes
+realizable on every single deletion. Among these failures,
+attaining the bound of Theorem~\ref{diagkernel} forces the groups
+of \S\ref{n:obstruction}. We may rescale an index $i$ by any
+$t_i\ne0$, multiplying $\sigma_{ij}$ by $t_it_j$ and $S_i$
+by $t_i^2$. Such changes preserve realizability on every subset.
+
+\begin{theorem}\label{eqtypes}
+In the setting of Theorem~\ref{diagkernel}, suppose $m\ge3$.
+Every minimal failure of order $\cutoff$ has the following form
+after rescaling. There are $g$ groups of size $l$, with
+$g+l=m+3$ and $|g-l|\le1$, and a nonsingular symmetric matrix
+$A$ of order $g$. The pairing between distinct indices in groups
+$\alpha,\beta$ is $A_{\alpha\beta}$, even for $\alpha=\beta$.
+Each index in group $\alpha$ allows square $A_{\alpha\alpha}$.
+
+For such data minimal failure is equivalent to both of the
+following conditions.
+\begin{enumerate}
+\item The full Gram matrix $A$, including its diagonal, cannot
+be realized in any allowed space.
+\item After each single deletion in group $\alpha$, one can realize
+the remaining $l-1$ members of that group together with one vector
+per other group. These other vectors must have Gram matrix
+$A_{-\alpha}$, obtained by deleting $\alpha$ from $A$.
+All pairings between groups and all conditions on the remaining
+$l-1$ members are retained.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use the sets $I,J,K$ and pivot $B$ of Theorem~\ref{diagkernel}.
+Every selection must keep all indices by minimality. As
+$2m+2<\cutoff$, the size estimate forces
+\[
+ h=g\ge3,\qquad b=0,\qquad r=m-g+1,\qquad
+ |K|=gr,\qquad g(r+2)=\cutoff .
+\]
+Indeed $h(m+3-h)$ must attain its integer maximum and any
+forced index would lower the bound by $h-1$. Set $l=r+2$.
+The pairs $(x_i,y_i)$ span dimension at most $g$.
+
+Delete $i\in K$ and take a realization. Call the surviving
+indices in $K$ whose squares equal $Q_{jj}$ the agreeing set.
+Their pairs cannot span $(x_i,y_i)$, or we could restore $i$
+by the same linear combination as in Theorem~\ref{diagkernel}.
+Choose a linear functional on the span of the pairs killing
+the agreeing set and nonzero on the deleted pair. Its support
+on $K$ has size at most $r$ by \eqref{disjointminor}.
+
+Do this for each deletion in $K$ and select a basis of these
+functionals. Its supports cover all $gr$ indices. Since there
+are at most $g$ supports of size at most $r$, there must be
+$g$ disjoint supports of size $r$. The functionals therefore
+give coordinates in which the pairs lie on $g$ independent
+directions, each repeated $r$ times. Call the resulting parts
+classes. For a deletion in any class the chosen functional
+is nonzero on that entire class. Thus the $r-1$ surviving
+classmates are precisely the indices in $K$ with changed squares.
+
+Rescale within each class to obtain a single pair $(x_\alpha,y_\alpha)$
+per class. Put
+\[
+ \lambda_\alpha=x_\alpha B^{-1},\qquad
+ \mu_\alpha=B^{-1}y_\alpha^\top,\qquad
+ A_{\alpha\beta}=x_\alpha B^{-1}y_\beta^\top .
+\]
+Fix a deletion in class $\beta$ and call the surviving
+classmates $D$. By \eqref{disjointminor} the lists $I\cup D$
+and $J\cup D$ pair by a nonsingular matrix of order
+$g+r-1=m$. Both lists are bases and the form is nonsingular.
+Every vector in a class $\alpha\ne\beta$ is the combination
+of $I$ with coefficients $\lambda_\alpha$. Indeed its pairings
+with $J$ are $x_\alpha$, and with each member of $D$ the
+combination gives $\lambda_\alpha y_\beta^\top=A_{\alpha\beta}$.
+Likewise it is the combination of $J$ with coefficients
+$\mu_\alpha$. For the Gram matrix $M$ on $I$ this gives
+\begin{equation}\label{eq:private}
+                       M\lambda_\alpha^\top=y_\alpha^\top .
+\end{equation}
+
+Each $\lambda_\alpha$ needs a nonzero coordinate used by no
+other $\lambda$. Otherwise delete a member of $\alpha$.
+Each diagonal of $M$ needed in \eqref{eq:private} is fixed
+by that same equation for another class $\beta$ using the
+coordinate. Its value agrees with that in a realization
+deleting a member of a third class, where both equations hold.
+All off-diagonals are fixed, so \eqref{eq:private} still holds
+for $\alpha$. Restore the deleted member by the combination
+$\lambda_\alpha$. Its pairings with $I$ follow from that
+equation, those with $J$ from the definition of $\lambda_\alpha$,
+and those with $K$ from the formula for $A$. Its square is
+$A_{\alpha\alpha}=Q_{ii}$, which is allowed. This is impossible.
+
+There are $g$ classes and $g$ coordinates, so each
+$\lambda_\alpha$ uses just its private coordinate. The same
+argument applies to $\mu_\alpha$ on interchanging $I,J$.
+Rescale each matched index of $I$ or $J$ by its coefficient.
+In a realization deleting a member of any other class in $K$,
+both matched vectors now equal the vector of their class.
+A deletion outside either of two given classes shows that all
+prescribed pairings and allowed squares have the asserted form.
+The matrix $A$ is nonsingular since $A_{\alpha\beta}
+=\lambda_\alpha B\mu_\beta$.
+
+For the converse tests, a realization of $A$ can be repeated.
+In the other direction, choose two disjoint lists with one
+index per group in each, so the pivot is $A$. At most
+$m-g=l-3$ other squares can differ from their corresponding
+diagonals of $A$, by \eqref{disjointminor}. Thus a realization
+would contain a copy of $A$, since $l-2$ indices per group
+are outside the pivot. Even after one deletion we can choose
+these two lists, and every unaffected group still has an
+agreeing member outside them. Retain one such member per
+unaffected group. Conversely those members can be repeated.
+This proves both tests.
+\end{proof}
+
+The same count gives stability before equality. Suppose a
+minimal failure has $n=\cutoff-\epsilon>2m+2$ indices.
+Use the original pivot size $h$ and number $b$ of forced indices,
+and put $r=m-h-b+1$. For each unforced deletion in $K$ the
+separating functional above still exists on the unforced pairs
+and has support at most $r$ there. A basis of $p\le h$ such
+functionals covers the $n-2h-b$ pairs. Hence
+\[
+ \epsilon=\left(\cutoff-h(m+3-h)\right)
+             +(h-1)b+(h-p)r+\big(pr-(n-2h-b)\big)
+\]
+is a sum of nonnegative integers. Under the map given by the
+$p$ functionals, all but at most $\epsilon$ unforced pairs map
+to coordinate lines, since each additional nonzero entry costs
+a place in the cover. If $\epsilon<r$, the term $(h-p)r$
+forces $p=h$. The functionals then span the dual of the space
+of unforced pairs. Thus in this range the pairs themselves,
+with at most $\epsilon$ exceptions, lie on $h$ independent lines.
+Each line contains between $r-\epsilon$ and $r$ of the pairs.
+Indeed the other $h-1$ functionals together cover at most
+$(h-1)r$ pairs.
+
+\subsection{Real matrices attaining equality}
+
+For the real factor model write $s_{\alpha j}$ for the
+variance of member $j$ of group $\alpha$, after rescaling,
+minus $A_{\alpha\alpha}$. The following conditions complete
+the description, with no feasibility tests left.
+
+\begin{corollary}\label{realtypes}
+For the grouped data of Theorem~\ref{eqtypes} equality as a
+minimal failure of the real model holds exactly when
+\[
+ \det A<0,\qquad A_{-\alpha}\text{ is positive definite for every }\alpha,
+ \qquad s_{\alpha j}>0
+\]
+and, for every group $\alpha$ and member $t$,
+\begin{equation}\label{eq:margins}
+ \gamma_\alpha\sum_{j\ne t}\frac{1}{s_{\alpha j}}<1,
+ \qquad
+ \gamma_\alpha=A_{\alpha,-\alpha} A_{-\alpha}^{-1}
+                   A_{-\alpha,\alpha}-A_{\alpha\alpha}.
+\end{equation}
+These conditions already imply positive definiteness of the
+full covariance matrix.
+\end{corollary}
+\begin{proof}
+In the second test, the representatives of the unaffected
+groups are independent. A relation would vanish on pairing
+both with them and with any surviving member of $\alpha$,
+contradicting nonsingularity of $A$. Thus $A_{-\alpha}$
+is positive definite. Since $g\le m$, failure of the first
+Gram realization is now equivalent to $\det A<0$.
+In particular $\gamma_\alpha>0$ by the Schur complement.
+
+Project the $l-1$ remaining vectors of group $\alpha$ onto
+the span of the representatives. All have the same projection,
+of squared length $A_{\alpha\alpha}+\gamma_\alpha$.
+Their residuals must fit in $m-g+1=l-2$ dimensions with Gram
+matrix
+\[
+              \operatorname{diag}(d_j)-\gamma_\alpha J,
+              \qquad j\ne t,
+\]
+where $J$ is all ones and $d_j$ is the original squared
+length minus $A_{\alpha\alpha}$. Necessarily
+$0<d_j<s_{\alpha j}$. Scaling by $d_j^{-1/2}$ shows that
+positive semidefiniteness and rank at most $l-2$ are together
+equivalent to $\gamma_\alpha\sum_{j\ne t}1/d_j=1$.
+This is possible exactly under \eqref{eq:margins}. Multiply
+each $s_{\alpha j}$ by the left side to obtain $d_j$.
+
+Finally put $q_\alpha=\sum_j1/s_{\alpha j}$. Summing
+\eqref{eq:margins} over $t$ gives
+$1/q_\alpha>(l-1)\gamma_\alpha/l>\gamma_\alpha/g$.
+Each $A+\gamma_\alpha e_\alpha e_\alpha^\top$ is positive
+semidefinite by the Schur complement. Averaging shows that
+$A+\operatorname{diag}(1/q_\alpha)$ is positive definite.
+In the full quadratic form let $z_\alpha$ be the sum of the
+coordinates $x_{\alpha j}$ in group $\alpha$. The form is
+$z^\top A z+\sum_{\alpha,j}s_{\alpha j}x_{\alpha j}^2$.
+Cauchy--Schwarz bounds the second term below by
+$\sum_\alpha z_\alpha^2/q_\alpha$, and it is strictly positive
+for nonzero $x$ if $z=0$.
+\end{proof}
+
+\subsection{Realizations after a deletion}
+The groups can be found from the off-diagonal entries.
+Two indices are in the same group exactly when their rows
+are proportional after discarding the two corresponding columns.
+Indeed at least one member of every group remains, and distinct
+rows of $A$ are independent. Pick one representative per group.
+Divide each other row and column by the ratio of its row to the
+representative on the remaining positions. This recovers the
+description up to one scaling per group. Thus the extremal
+failures with rational entries can be recognized in polynomial
+bit time using Corollary~\ref{realtypes}.
+
+\begin{corollary}\label{simplex}
+In the real equality case, after deleting member $t$ of group
+$\alpha$, the realizations in $\RR^m$ up to orthogonal changes of
+basis are parametrized by the open simplex
+\[
+                 \sum_{j\ne t}p_j=1,\qquad
+                 p_j>\gamma_\alpha/s_{\alpha j}.
+\]
+Every realization spans $\RR^m$.
+\end{corollary}
+\begin{proof}
+Choose the two lists for the pivot $A$ at the end of the proof
+of Theorem~\ref{eqtypes}. Choose one agreeing member in each
+unaffected group. Pairings with these representatives already
+force every member remaining in group $\alpha$ to have squared
+length at least $A_{\alpha\alpha}+\gamma_\alpha$ by projection.
+Thus all $l-3$ members of that group outside the pivot have
+changed squares. This exhausts the allowance in \eqref{disjointminor}.
+Any given member of any other group can be left outside such a
+pivot. It follows that each unaffected group consists of copies
+of one vector, since equal squared lengths and matching inner
+products force equality. The residual calculation now gives
+$p_j=\gamma_\alpha/d_j$ and rank $(g-1)+(l-2)=m$.
+The parameters determine the full Gram matrix and conversely.
+Equal Gram matrices give an isometry of the spans.
+\end{proof}
+
+Every extremal failure for $m\ge3$ satisfies all polynomial
+identities of the model. Indeed its off-diagonal entries have
+a symmetric completion of rank $g\le m$ by repeating $A$, and
+the complexification argument of \S\ref{n:obstruction} applies.
+
+\subsection{Factor rank of the full matrix}
+
+At equality the number can jump by several factors upon restoring
+a single variable. In fact there are just two possibilities.
+
+\begin{proposition}\label{jump}
+For the matrices of Corollary~\ref{realtypes} the least number of
+factors is
+\[
+ \begin{cases}
+   m+1 & \text{if $\gamma_\alpha q_\alpha<1$ for some group $\alpha$,}\\
+   m+l & \text{otherwise,}
+ \end{cases}
+ \qquad q_\alpha=\sum_{j=1}^{l}1/s_{\alpha j}.
+\]
+Here the sum includes \emph{every} member of the group.
+\end{proposition}
+\begin{proof}
+Put $\delta_\alpha=1/q_\alpha$. In any realization let
+$D_\alpha$ be the span of the differences within group $\alpha$.
+Each $D_\alpha$ is perpendicular to every vector outside that group,
+so these spaces are mutually perpendicular. Project off their sum.
+The common images of the groups have Gram matrix
+$A+\operatorname{diag}(e_\alpha)$ for some real $e_\alpha$.
+
+If $e_\alpha>0$, the removed parts in group $\alpha$ have Gram
+matrix $\operatorname{diag}(d_j)-e_\alpha J$ with
+$0<d_j<s_{\alpha j}$. Positivity gives
+$e_\alpha\sum_j 1/d_j\le1$, so $e_\alpha<\delta_\alpha$,
+and the rank is at least $l-1$. If $e_\alpha<0$ then
+$\dim D_\alpha\ge1$, since identical vectors would have
+square $A_{\alpha\alpha}$. Setting all negative $e_\alpha$
+to zero gives a positive semidefinite matrix of rank at least
+$g-1$ by its principal minors. Each unit of possible rank
+gain here is paid for by one of the latter difference spaces.
+Consequently the original dimension is at least
+\[
+                   g-1+(l-1)|T|,\qquad T=\{\alpha:e_\alpha>0\}.
+\]
+The set $T$ is nonempty since $A$ is indefinite. A single positive
+correction must be at least $\gamma_\alpha$, by the Schur complement.
+
+Conversely take $T$ to be a singleton if $\delta_\alpha>\gamma_\alpha$
+there, and take any two groups if no such singleton exists.
+Adding $\delta_\alpha$ on the chosen diagonal positions makes $A$
+positive definite. For two positions this follows by averaging
+the two semidefinite corrections $\gamma_\alpha$, since
+$\delta_\alpha>\gamma_\alpha/2$ and a vector vanishing on the two
+positions already has positive square unless zero.
+Multiply the chosen corrections by a common $\theta\in(0,1)$
+until the first positive semidefinite matrix is reached starting
+from $A$. Its rank is $g-1$ by the proper principal minors.
+Use it for the common images, adding to each chosen group in its
+own $l-1$ dimensions vectors with Gram matrix
+\[
+         \theta\bigl(\operatorname{diag}(s_{\alpha j})-\delta_\alpha J\bigr).
+\]
+This matrix is positive semidefinite of rank $l-1$ by the
+definition of $\delta_\alpha$. All squares meet the strict
+bounds. This attains the lower estimate.
+\end{proof}
+
+For $A=cI-2J$ of \S\ref{n:obstruction}, $\gamma_\alpha=c$.
+Equal margins $lc+1$ give the first case and $(l-1/2)c$
+the second. The argument for the second case works even with
+$g=2$ and $l=m+1$ for $m\ge1$, without requiring balanced group sizes.
+Here every deletion fits in $m$ factors by \S\ref{n:obstruction}, whereas
+the full matrix needs $2m+1$ factors. Indeed
+$\delta_\alpha=(1-1/(2l))c>c/2$, so the construction above
+applies and also proves positive definiteness.
+
+\section{The sharp size for polynomial identities}\label{n:identities}
+\label{section:closure}
+
+Over $\mathbb C$ let $I_{p,m}$ be the ideal of polynomial identities
+of the real model $\cF_{p,m}$. Equivalently these are the relations
+on the off-diagonal coordinates of a symmetric matrix of rank
+at most $m$, with the diagonal coordinates of the covariance
+matrix free. Indeed one may complexify the parameters by the
+open-set argument of \S\ref{n:obstruction}, and every complex symmetric matrix
+of rank at most $m$ is $\Gamma\Gamma^\top$ with $m$ columns.
+For $S\subseteq[p]$, let $I_{S,m}$ use the variables indexed by
+$S$, extending the ideal to the larger ring.
+
+\begin{theorem}\label{radical}
+For $p\ge 2m+2$,
+\[
+             I_{p,m}=\sqrt{\ \sum_{|S|=2m+2} I_{S,m}\ } .
+\]
+The size $2m+2$ is best possible.
+\end{theorem}
+
+Drton, Sturmfels and Sullivant \cite[Question 29 and Proposition 30]{drton-sturmfels-sullivant}
+suggest this size for the set-theoretic problem and prove a
+real statement when no minor of order $m$ vanishes.
+Draisma's finiteness theorem \cite[Theorem 1.2]{draisma}
+supplies a size depending only on $m$. Theorem~\ref{radical}
+identifies the least one. We do not remove the radical.
+Here is the reason that the two bounds differ. At a finite
+diagonal one must sometimes compare two different Gram spaces.
+After taking the closure a missing variable can instead cost one
+unit of rank. This turns the comparison into a question about
+subspaces of a single space.
+
+\subsection{Limits with divergent diagonal entries}\label{n:limits}
+Let $H$ be a square array of size $n$ over a field $F$, with
+diagonal set to zero. We do not need symmetry. Write $r(H)$
+for the least rank after adding any diagonal and put
+\[
+               \bar r(H)=\min_{T\subseteq[n]}
+               \bigl(|T|+r(H[T^c,T^c])\bigr).
+\]
+The second quantity allows us to forget an index for one unit
+of rank.
+
+For a vector $x$ write $f_i(x)=(x_i,(Hx)_i)$.
+Choose one line through zero in $F^2$ at each index.
+The largest dimension of a subspace $K\subseteq F^n$ satisfying
+\begin{equation}\label{lines}
+                    f_i(K)\subseteq\ell_i\qquad(1\le i\le n)
+\end{equation}
+for some such choices is $n-\bar r(H)$. Indeed, a finite line
+of slope $-D_i$ imposes the $i$th equation of $(H+D)x=0$.
+A vertical line imposes $x_i=0$ and removes the $i$th equation.
+Thus $T$ is exactly the set of vertical choices.
+
+\begin{lemma}\label{projective}
+Over an algebraically closed field, the Zariski closure of
+$r(H)\le m$ is $\bar r(H)\le m$, in the space of off-diagonal
+arrays or in its symmetric subspace.
+\end{lemma}
+\begin{proof}
+The latter condition is closed. Write the line equations
+homogeneously in their coefficients. Vanishing of all minors
+of size $m+1$ of the resulting linear system is closed in
+the product with $(\mathbb P^1)^n$. Projection is closed since
+the parameter space is projective.
+
+Conversely choose $T$ as in the minimum, and order it first.
+Let $G$ be a completion on the other indices of rank
+at most $m-|T|$. Put $A=t^{-1}I+H[T,T]$ and use the two
+off-diagonal rectangles $B,C$ of $H$. The matrices
+\[
+                 \begin{pmatrix}
+                   A&B\\ C&G+CA^{-1}B
+                 \end{pmatrix}
+\]
+have rank at most $m$ wherever defined with $A$ invertible,
+by the Schur complement. Their off-diagonal coordinates extend
+regularly to $t=0$, giving $H$ there since $A^{-1}$ vanishes
+at zero. Symmetry is preserved when imposed.
+\end{proof}
+
+\subsection{Adding one subspace to a family}
+The following dimension argument is the one behind Hajnal's
+inequality for cliques \cite[\S2, (2)]{hajnal}. What
+matters here is that one may change the line choices.
+
+\begin{lemma}\label{switchsum}
+Let $U,I$ be the sum and intersection of a nonempty list of
+subspaces and adjoin a subspace $K$. The change in $\dim U+\dim I$
+is
+\[
+                        \dim K-\dim\bigl(I+(K\cap U)\bigr).
+\]
+If each member of the enlarged list satisfies \eqref{lines},
+possibly with different choices, so does $I+(K\cap U)$.
+\end{lemma}
+\begin{proof}
+The identity is the dimension formula, using $I\subseteq U$.
+At each position where the earlier lines agree take that line,
+since it contains the image of $U$. Else the image of $I$ is
+zero, so use the line chosen by $K$.
+\end{proof}
+
+This also holds for lists of maximum common isotropic subspaces
+of arbitrary alternating forms, with no line description. Indeed
+$I$ is perpendicular to $U$ for every form. Thus $I+(K\cap U)$
+is isotropic, and $\dim U+\dim I$ cannot decrease when adjoining
+another maximum space. In particular in dimension $n$, any family
+of maximum spaces of dimension $M$ intersects in dimension at
+least $2M-n$. For \eqref{lines} use the alternating forms
+$(x,y)\mapsto\det(f_i(x),f_i(y))$.
+
+\begin{theorem}\label{rankfinite}
+For either $r(H)\le m$ or $\bar r(H)\le m$ a minimal failure
+under principal restriction has at most $2m+2$ indices.
+For $r$ one may further prescribe an arbitrary nonempty set
+of allowed diagonal entries at each index. Both bounds are
+sharp over every field.
+\end{theorem}
+
+\begin{proof}
+For $\bar r$, a minimal failure on $n$ indices has $\bar r=m+1$,
+since we can pay for one deletion. For each $i$, lift a solution
+on its deletion by imposing $x_i=0$. This gives a space of
+maximum dimension $M=n-m-1$ in \eqref{lines}, using the vertical
+line at $i$. These spaces intersect in zero. The preceding lemma
+gives $2M\le n$.
+
+For finite diagonals write $d$ for the minimum rank and
+$M=n-d$. We have $m+1\le d\le m+2$, by bordering a completion
+after a deletion. Start with the kernel of an optimal completion.
+Whenever the current intersection $I$ is nonzero, choose an
+index $i$ on which a vector of $I$ is nonzero. Adjoin the kernel
+after deleting $i$, extended by $x_i=0$, of dimension at least
+$n-1-m$. Its only vertical line is at $i$. At that index all
+earlier lines agree and are finite, so the lemma uses a permitted
+finite line there. Everywhere else its rule also uses a permitted
+finite line. Thus $\dim U+\dim I$ increases by at least
+$d-m-1$. The intersection strictly decreases, so we finish with
+$I=0$.
+
+If $d=m+1$ this gives $2M\le n$ as before.
+If $d=m+2$ and $M>0$, we can ensure two increases.
+Choose a deletion $i$ first, border its optimal completion to
+obtain the starting matrix and adjoin the extended kernel of
+this same deletion. This matrix is optimal by the bound on
+bordering. The extended kernel has dimension $M+1$. Imposing the
+missing row equation leaves at least $M$ dimensions inside
+the starting kernel, hence that entire kernel. The first
+addition preserves $I$ and increases $\dim U$ by one.
+Now perform the preceding procedure, obtaining at least one
+further increase. Thus $2M+2\le n$. If $M=0$ the bound is immediate.
+
+For sharpness take the off-diagonal entries of Drton and Xiao's
+matrix \cite[Example~1]{dx}, given by $m+1$ disjoint edges with
+both entries one.
+The rectangle between the two sides is an identity. Every paid
+index can destroy at most one of its diagonal ones, and every
+single deletion leaves a finite completion of rank $m$.
+\end{proof}
+
+Lemma~\ref{projective} and Theorem~\ref{rankfinite} give
+Theorem~\ref{radical} by the Nullstellensatz. For example,
+with three factors the polynomial identities can be tested
+on subsets of eight observed variables. Membership in the real
+model requires nine.
+
+% factor-equations20
+\subsection{An exterior rank test}\label{sec:equations}
+
+Suppose we know the off-diagonal entries of a Gram matrix and want
+to test all polynomial identities of the model. For at most four
+factors we can do this by row reduction. The unknown in the linear
+system is the exterior product of a basis of a putative kernel.
+Ordinarily one would also have to impose the Pl\"ucker relations
+to ensure that such a product was obtained. Here a nonzero solution
+guarantees the existence of a decomposable one.
+
+In \S\S\ref{sec:equations}--\ref{sec:chart}, $H$ is symmetric with
+diagonal set to zero over an algebraically closed field $k$. Let $\mathcal V_{n,m}$
+denote the closure of the off-diagonal arrays of $LL^\top$ with
+$L\in k^{n\times m}$. By Lemma~\ref{projective},
+$H\in\mathcal V_{n,m}$ if and only if $\bar r(H)\le m$.
+To justify the use of Gram matrices also in characteristic two,
+write every symmetric matrix of rank at most $m$ as $LCL^\top$
+with $C$ symmetric, by choosing a basis of its column space and
+padding. On the dense open set of $C$ with all leading principal
+minors nonzero, symmetric elimination and square roots of the
+pivots give $C=BB^\top$. Thus both parametrizations have the
+same closure.
+
+On $V=k^n$ let $x_i$ be the coordinate forms and $h_i$ the rows
+of $H$. Set
+\[
+ f_i=(x_i,h_i),\qquad \omega_i=x_i\wedge h_i,\qquad
+ \mathcal C_{H,r}\colon\bigwedge^r V\longrightarrow
+  \bigoplus_{i=1}^n\bigwedge^{r-2}V,\qquad
+ w\longmapsto(\iota_{\omega_i}w)_i .
+\]
+We take the target to be zero for $r<2$. Symmetry gives
+$\sum_i\omega_i=0$. A subspace $K$ satisfies \eqref{lines}
+for some choice of lines precisely when each $\omega_i$ vanishes
+on $K\times K$. We call such a space isotropic.
+
+\begin{theorem}\label{exterior}
+For $1\le m\le\min(n,4)$,
+\[
+ H\in\mathcal V_{n,m}
+ \quad\Longleftrightarrow\quad
+ \ker\mathcal C_{H,n-m}\ne0 .
+\]
+In alternating coordinates the test uses a matrix of linear forms
+with $(m+1)\binom n{m+2}$ rows and $\binom nm$ columns.
+\end{theorem}
+
+Indeed the nontrivial equations, indexed by $|S|=n-m-2$, $i\notin S$, are
+\[
+                 \sum_{j\notin S\cup\{i\}}H_{ij}w_{ijS}=0.
+\]
+Their sum over $i$ is zero for each $S$. Omit one such row.
+At $(n,m)=(8,4)$ the resulting matrix has size $140$ by $70$.
+Its maximal minors give one set of equations for this variety.
+Smaller degrees suffice at the two largest possible sizes of
+a minimal failure.
+
+\subsubsection{Two determinations of a diagonal entry}
+On $2m+1$ indices single out $i$ and split the others into
+$R,C$ of size $m$ each. Define
+\[
+ a_R t+b_R=
+ \det\begin{pmatrix}t&H[i,C]\\ H[R,i]&H[R,C]\end{pmatrix}.
+\]
+For another split $R',C'$ of the same indices with the same $i$,
+the \emph{linear eliminant} $a_Rb_{R'}-a_{R'}b_R$ compares two
+equations for the missing entry. It allows a projective solution
+even when a slope is zero. For $m=3$ these are the septads of
+Drton, Sturmfels and Sullivant \cite[Corollary~10 and the discussion
+after Conjecture~14]{drton-sturmfels-sullivant}. Let $\mathcal E_{n,m}$ be the ideal of
+these eliminants and $\mathcal D_{n,m}$ that of the disjoint
+minors of order $m+1$. Both vanish on the parametrization.
+
+\begin{theorem}\label{largesttwo}
+Let $m\ge1$. A minimal failure of membership in $\mathcal V_{n,m}$
+on $2m+2$ indices has a nonzero disjoint minor of order $m+1$.
+On $2m+1$ indices it has a nonzero linear eliminant.
+In particular, writing $I_{n,m}=I(\mathcal V_{n,m})$, we have
+\[
+ I_{n,m}=\sqrt{\mathcal D_{n,m}+\mathcal E_{n,m}
+                         +\sum_{|S|\le 2m}I_{S,m}}.
+\]
+For three factors the sum over $S$ is zero. For four factors it
+suffices to use the $70$-rowed minors of the above matrix on
+each set of eight indices in place of the sum.
+\end{theorem}
+
+Over $\mathbb C$ this gives
+$I_{n,3}=\sqrt{\mathcal D_{n,3}+\mathcal E_{n,3}}$,
+as conjectured in \cite[Conjecture~28]{drton-sturmfels-sullivant}. The calculation
+reported in \cite[Example~18]{drton-sturmfels-sullivant} at eight indices, together
+with Theorem~\ref{radical}, also leads to this conclusion. We give
+a proof independent of that calculation, adapting the argument of
+\cite{factorNote} to arbitrary characteristic. These are equalities
+up to radical. The additional requirement of positivity in the real
+model is substantial. The nine-variable array of Figure~\ref{fig:nine}
+passes every polynomial test at $m=3$. Repeating each row and column
+of $5I_3-2\mathbf1\mathbf1^\top$ three times gives a completion of rank
+three, with a negative eigenvalue.
+
+\subsection{The two largest minimal failures}\label{sec:two}
+We prove the assertions of both theorems at these sizes together.
+In a minimal failure, the proof of Theorem~\ref{rankfinite} gives
+maximum isotropic dimension $d=n-m-1$ and zero intersection of the
+maximum spaces. For $X\subseteq V$ put $N(X)=\sum_i\omega_i(X,-)$.
+Proposition~\ref{common} below, whose proof uses only subspace
+dimensions, gives
+\begin{equation}\label{expansion}
+                     \dim N(X)\ge\dim X
+                    \qquad (X\subseteq V).
+\end{equation}
+Indeed the smallest maximizer of $\dim X-\dim N(X)$ lies in
+the intersection and is therefore zero.
+
+Here is the rank identity behind the remaining argument. On an
+isotropic space each form has rank at most one as a map to $V^*$,
+so the first equality is the rank formula for spaces spanned by
+rank-one matrices. See Lov\'asz \cite[\S3, Theorem~1*]{lovasz20}
+for the square case over the reals and \cite[\S1.1]{wong20} for
+the attribution. Here one can pad the domain with zero columns.
+We include a proof because the coefficients of a kernel vector
+will also give the equations on an odd number of indices.
+
+\begin{lemma}\label{N:varying}
+Put $\partial(X)=\dim X-\dim N(X)$, and let
+$\omega(z)=\sum_i z_i\omega_i$ with independent indeterminates.
+For every isotropic $W$,
+\[
+ \dim_{k(z)}\ker\bigl(\omega(z)\colon W_{k(z)}\to V^*_{k(z)}\bigr)
+       =\max_{X\subseteq W}\partial(X).
+\]
+The joint coefficient span of a polynomial basis of this kernel
+over $k(z)$ is the smallest maximizer in $W$. For a maximum
+isotropic $W$ it is the smallest unrestricted maximizer $D$. When the unrestricted maximum is zero no nonzero polynomial vector
+in the radical has isotropic coefficient span, and some $\dim W$
+pairs $(x_i,h_i)$ are jointly independent.
+\end{lemma}
+\begin{proof}
+The left side is at least $\partial(X)$ for every $X\subseteq W$,
+since $\omega(z)$ takes $X$ into the scalar extension of $N(X)$.
+Clear denominators in a basis of the kernel and take $X$ to be
+the span of all its coefficients. For every basis vector $v(z)$,
+\[
+         \omega_i(v(z),-)=-\omega(z)(\partial_i v(z),-).
+\]
+Each $\omega_i(X,-)$ has dimension at most one, since $f_i(W)$
+does. If it is a line, some left side is nonzero and hence spans
+the extended line. The derivatives belong to $X_{k(z)}$.
+Thus $\omega(z)$ maps $X_{k(z)}$ onto $N(X)_{k(z)}$ and has the
+entire kernel there. This proves the equality. For any other
+maximizer $Y\subseteq W$ the kernel on $Y_{k(z)}$ has at least
+this dimension. Hence all the polynomial basis vectors lie in
+$Y_{k(z)}$, so $X\subseteq Y$. Proposition~\ref{common} places
+$D$ in every maximum isotropic $W$, proving the assertion there.
+
+When the maximum is zero the identity gives injectivity on
+every fixed isotropic space, including any putative isotropic
+coefficient span. Fix a maximum space $K$ of dimension $d$.
+Write the summands of $\omega(z)$ on $K$ as $z_i a_i\otimes b_i$ with
+$a_i\in K^*$ and $b_i\in K^\circ$. By Cauchy--Binet a
+nonzero minor of order $d$ selects $d$ independent $a_i$
+and $d$ independent $b_i$ at the same indices.
+In each selected plane $\langle x_i,h_i\rangle$ the restriction
+to $K$ has image $ka_i$ and kernel $kb_i$. Independence first
+on $K$ and then in $K^\circ$ proves the claim.
+\end{proof}
+
+In particular the vectors in the generic radical whose coefficients
+span an isotropic space form a \emph{linear subspace}. More precisely,
+writing $\mathcal R=\ker\omega(z)$, this space is
+$\mathcal R\cap D_{k(z)}$ and has dimension $\partial(D)$. For a
+rational vector take coefficients after clearing denominators, or
+equivalently use the least ground-field subspace containing the
+vector after extension. Indeed if $X$ is the smallest maximizer
+in an isotropic $W$, supermodularity gives
+$\partial(X\cap D)\ge\partial(X)+\partial(D)-\partial(X+D)
+\ge\partial(X)$. Thus $X\subseteq D$. Apply Lemma~\ref{N:varying}
+first on $W$ and then on the isotropic space $D$.
+
+Return to a minimal failure. For $n=2m+2$ the $d=m+1$ pairs form a basis of $V^*$.
+Expanding along their coordinate rows gives a nonzero
+complementary minor. In the dual basis a tensor in the common
+kernel of the contractions uses at most one vector of each
+pair in each monomial. There are no such monomials of degree
+$m+2$.
+
+Now let $n=2m+1$. For $|R|=m$ define
+\[
+ \Omega=x_1\wedge\cdots\wedge x_n,\qquad
+ \iota_{v_R}\Omega=\omega_R=\bigwedge_{j\in R}\omega_j,\qquad
+ v(z)=\sum_{|R|=m}\Bigl(\prod_{j\in R}z_j\Bigr)v_R .
+\]
+Lemma~\ref{N:varying} gives $v(z)\ne0$. For every $u\in V$,
+\[
+ (\iota_u\omega(z))\wedge\iota_{v(z)}\Omega
+   =\sum_{|T|=m+1}\Bigl(\prod_{j\in T}z_j\Bigr)\iota_u\omega_T=0 .
+\]
+Repeated indices vanish by decomposability, and the other terms
+are the product rule for contraction. The last equality is by
+degree. Thus $\omega(z)(u,v(z))=0$. By Lemma~\ref{N:varying}
+the $v_R$ cannot span an isotropic space.
+
+For $i\in R$ we have $f_i(v_R)=0$. For $i\notin R$, expansion
+along the coordinate rows of $R$ gives
+\[
+ (t x_i+h_i)(v_R)\Omega=(t x_i+h_i)\wedge\omega_R
+                             =\pm(a_R t+b_R)\Omega .
+\]
+The same sign applies to both coefficients. If all eliminants
+vanished then for each $i$ the vectors $f_i(v_R)$ would span
+at most a line. This proves the odd assertion on eliminants.
+
+Suppose instead that $0\ne w\in\ker\mathcal C_{H,m+1}$.
+Then $v_R\wedge w=0$ for every $R$. Indeed when $v_R\ne0$,
+complete the $m$ independent pairs to a basis of $V^*$. Every
+surviving monomial must use the last dual vector, a multiple of
+$v_R$. But the space $\{u:u\wedge w=0\}$ is isotropic.
+For independent $u,v$ in it write $w=u\wedge v\wedge q$ with
+$q$ supported in a complement. The component of
+$\iota_{\omega_i}w$ in that complement is $\pm\omega_i(u,v)q$.
+This forces $\omega_i(u,v)=0$, again a contradiction.
+
+\subsubsection{When the factor model fills the ambient space}
+The variety fills the ambient space for $(n,m)=(3,1),(4,2),(6,3)$
+and $(7,4)$, hence also for fewer indices. Put $s=n-m$ and take
+an $n$ by $s$ matrix $Z$ with rows the coordinate vectors and
+all their pairwise sums, repeating a row as needed. Choose $L$
+with columns a basis of $\ker Z^\top$. At $(L,I_m)$ the differential
+of $(L,C)\mapsto LCL^\top$ has image all symmetric $B$ with
+$Z^\top BZ=0$. In coordinates taking $L$ to the first $m$ unit
+columns, variation of $C$ gives the entire upper symmetric block
+and variation of $L$ supplies the cross block. Every prescribed
+off-diagonal array has a diagonal correction satisfying this
+condition, since the outer products of the rows of $Z$ span all
+symmetric $s$ by $s$ matrices. Surjectivity of the off-diagonal
+differential implies density in any characteristic. The lowest
+nonzero homogeneous term of a relation translated to the image
+point would remain nonzero on substitution of that differential.
+
+For $m=4$, eight is the first size with genuine equations.
+The symmetric rank-four locus has dimension $10+16=26$ by
+Schur complementation on a nonsingular principal block, whereas
+the off-diagonal array has dimension $28$. Every failure here
+is minimal. We next show that a complementary minor of order four
+must be nonzero at such a failure.
+
+\subsection{Four independent pairs on eight indices}
+
+\begin{lemma}\label{fullcut}
+If $n=8$ and \eqref{expansion} holds, some four pairs $(x_i,h_i)$
+are jointly independent.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Apply the linear matroid parity theorem in the
+form of Geelen and Iwata \cite[Theorem~4.4]{gi}. There is a subspace
+$Z\subseteq V^*$ of dimension $z$ and a partition of the pairs
+into blocks whose spans modulo $Z$ have dimensions $d_j$ satisfying
+\[
+                    z+\sum_j\lfloor d_j/2\rfloor\le3 .
+\]
+Indeed in their decomposition $A=A_1+A_2$ of the matrix of paired
+columns take $Z=\im A_1$. The block ranks modulo $Z$ are at most
+the corresponding block ranks of $A_2$.
+
+Restrict to $U=Z^\circ$. Discard pairs whose area forms vanish
+on $U$ and drop empty blocks. With $B_j\subseteq U^*$ the span
+of the remaining covectors in block $j$, the new $d_j=\dim B_j$
+are at least two and still satisfy the inequality. Put
+$D=\dim\sum B_j$, $Y=(\sum B_j)^\circ\subseteq U$.
+Then $N(Y)\subseteq Z$. Write $q_j=\lfloor d_j/2\rfloor$. Since $d_j\ge2$,
+we have $d_j\le3q_j$. With $e=\sum d_j-D$, \eqref{expansion}
+gives
+\[
+         8-2z+e\le D+e=\sum d_j\le3\sum q_j\le9-3z .
+\]
+Thus $e+z\le1$.
+
+Each $B_j$ meets the sum of the other blocks in dimension at most
+$e\le1$. Its area forms sum to zero on $U$. Indeed their sum lies
+in both exterior squares, since all forms sum to zero. The
+intersection of two exterior squares is the exterior square of
+the intersection, by a basis adapted to both spaces.
+If $a_j$ pairs remain in the block, its map $U\to(k^2)^{a_j}$
+therefore has isotropic image for the sum of the standard area
+forms. Hence $d_j\le a_j$. The discarded coordinate forms must
+span $Y^*$ on restriction. Thus
+\[
+             D+e=\sum d_j\le\sum a_j\le8-\dim Y=D+z .
+\]
+Hence $e=0$ and $\dim Y=z$. Indeed for $z=0$ we have $D=8$,
+and for $z=1$ the bounds force $D=6$. Some block has $d_j=a_j=3$.
+Otherwise every block satisfies $3d_j\le5q_j+a_j$, since
+$2d_j\le5q_j$ for $d_j\ne3$ and $a_j\ge4$ for $d_j=3$.
+Summing would give $2D\le15-4z$, contradicting $D\ge8-2z$.
+
+In $U/Y=\bigoplus B_j^*$ consider that three-dimensional summand.
+Its three forms sum to zero, so at most two linear conditions are
+imposed on its exterior square. Every nonzero bivector there is
+decomposable. We obtain an isotropic plane $P$. Its inverse image
+$X$ in $U$, with all other summands zero, has dimension $2+z$.
+But $N(X)$ restricted to $U$ is supported on the selected summand
+and annihilates $P$. Thus $\dim N(X)\le1+z$, a contradiction.
+\end{proof}
+
+The analogue for five pairs on ten indices is false, even at a
+minimal failure. Take two disjoint five-cycles with unit edge
+weights. Every complementary minor of order five vanishes, since
+neither odd component can be split equally. The minimum $\bar r$
+is additive on blocks. Each cycle costs at least three by the path
+argument at the end of \S\ref{sat}, and at most three by density
+on six indices. A deletion leaves a four-vertex path in one block.
+Its cost is at most two by paying for an interior vertex, leaving
+one edge and an isolated vertex. Thus the failure at $m=5$ is
+minimal. This example concerns the cut lemma alone.
+
+\subsection{A decomposable solution on a nonsingular cut}\label{sec:chart}
+
+\begin{lemma}\label{chart}
+Let $n=2m$ and $\det H[R,R^c]\ne0$ for some $|R|=m$.
+If $\ker\mathcal C_{H,m}\ne0$, it contains a nonzero
+decomposable tensor.
+\end{lemma}
+
+This is a system of bilinear constraints on two-dimensional vector
+spaces. Over $\mathbb C$, a theorem on quantum $2$-SAT gives a
+solution which is a product of single factors and disjoint pairs
+\cite[Theorem~2]{chen20}. The issue here is whether a pair can
+require a tensor of rank two. Symmetry of the array rules this out.
+We give the full argument over $k$.
+
+\begin{proof}
+The maps $f_a$, $a\in R$, identify $V$ with $\bigoplus_{a\in R}V_a$,
+where $V_a=k^2$. The contractions at these indices allow at most
+one vector per summand in each exterior monomial. A solution
+therefore lies in $\bigotimes_{a\in R}V_a$ under the ordered
+exterior product. For $j\notin R$ put $M_{ja}=f_j|_{V_a}$.
+The remaining equations say that the tensor contracts to zero
+against each of the bilinear forms
+\[
+             q^j_{ab}(u,v)=\det(M_{ja}u,M_{jb}v),\qquad a\ne b .
+\]
+Indeed the terms omitting different pairs of summands have
+different exterior multidegrees.
+
+The support on a set of factors is the space of all slices obtained
+by applying linear functionals on the complementary tensor product.
+Choose a nonzero solution $T$ with as many one-dimensional single
+supports as possible. Such factors split off and will be called
+fixed. All other factors are free. We claim that any two free
+factors $a,b$ have joint support of dimension at least three.
+
+\subsubsection{Two-dimensional supports and the determinant quadric}
+A projective line of two by two matrices meets the determinant
+quadric in two points or a double point, or lies in it. The last
+case would fix a factor, since two independent pure tensors with
+pure sum share a factor. In the first case choose bases so that,
+writing adjacent vectors for their tensor product,
+\[
+                 T=e_0e_0\otimes P+e_1e_1\otimes Q .
+\]
+Both pairs of vectors at the two points are independent by freeness.
+Replace $T$ by $e_0e_0\otimes P$. For a double point take the pure
+matrix to $e_0e_0$. A tangent direction has zero bottom right entry
+and both off-diagonal entries nonzero. After rescaling we have
+\[
+         T=e_0e_0\otimes P+(e_0e_1+e_1e_0)\otimes Q .
+\]
+Here replace $T$ by $e_0e_0\otimes Q$. In both cases every new
+pair support is contained in the old one. For a pair meeting
+$\{a,b\}$ once, slice at the other factor by $e_0^*$ in the first
+case and $e_1^*$ in the second. For a disjoint pair the residual
+tensor is already a slice. This gives a solution with two more
+fixed factors.
+
+\subsubsection{A one-dimensional support}
+Here $T=E\otimes P$ with $E$ of matrix rank two. If $S_c$ is the
+single support at any other factor $c$, the supports at $a,c$
+and $b,c$ are $V_a\otimes S_c$ and $V_b\otimes S_c$.
+Whenever some $M_{jc}S_c$ contains a nonzero vector, both
+$M_{ja}V_a$ and $M_{jb}V_b$ must lie on its line. Thus $q^j_{ab}=0$
+at every such output $j$.
+
+Choose a line in each $S_c$ for $c\ne a,b$. Their direct sum is
+isotropic for the sum of the input area forms. The combined output
+map $(f_j)_{j\notin R}$ is invertible, since the opposite minor is
+the transpose of the given one. As $\sum_i\omega_i=0$, the image of
+the chosen sum is isotropic for the sum of the output area forms.
+It has dimension $m-2$, so at least $m-2$ output summands must
+occur. At most two forms $q^j_{ab}$ remain. Their common kernel in
+$V_a\otimes V_b$ has dimension at least two and hence contains a
+nonzero pure tensor, by the determinant quadric over $k$. Replacing
+$E$ by this tensor preserves the cross constraints and fixes both
+factors. This proves the claim.
+
+\subsubsection{Propagating lines between free factors}
+For distinct free factors let $\mathcal P_{ba}$ consist of the maps
+$A\colon V_a\to V_b$ for which $\det(Au,v)$ annihilates the support
+at $a,b$. This space has dimension at most one by the claim.
+Reversing the two factors replaces a map by its adjugate. For
+distinct $a,b,c$, composition gives
+$\mathcal P_{cb}\mathcal P_{ba}\subseteq\mathcal P_{ca}$. Indeed
+\[
+ \det(BAu,w)v=\det(Bv,w)Au+\det(Au,v)\operatorname{adj}(B)w .
+\]
+Apply this identity on the three factors of $T$. Both terms on
+the right vanish and the left records the entire contraction at
+$a,c$.
+
+For each nonzero space take a generating arrow and its adjugate
+in reverse. Every simple closed walk has scalar product matrix.
+Compose all but the last arrow and use one-dimensionality and the
+adjugate identity. Splitting at repeated vertices gives the same
+conclusion for every closed walk. Start with any line $ku$ at a
+vertex and propagate it along every walk with nonzero image, as in
+the transfer method of \cite{debg}. The line at each reached vertex
+is unique. For two walks $P,Q$ to it,
+\[
+             \det(Pu,Qu)=\det(u,\operatorname{adj}(P)Qu)=0 ,
+\]
+since $\operatorname{adj}(P)Q$ is a closed walk. Arrows to unreached
+vertices kill the chosen lines, so the reverse constraints hold for
+any subsequent choice. Repeat on the unreached vertices.
+
+Each $q^j_{ab}$ on free factors has the form $\det(Au,v)$ for
+some $A\in\mathcal P_{ba}$. Constraints involving fixed factors
+hold automatically with their original lines, since the corresponding
+pair supports are products of the single supports. Taking a vector
+on each chosen line gives the required nonzero pure solution.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorems~\ref{exterior} and~\ref{largesttwo}]
+The exterior product of a basis of an isotropic $r$-space is in
+the kernel. Conversely, for a decomposable nonzero vector in the
+kernel the plane is isotropic, by expanding each contraction in
+the basis of that plane. Thus Lemmas~\ref{fullcut} and~\ref{chart}
+settle the remaining eight-index case.
+
+The existence of a nonzero kernel vector descends under deletion
+at fixed $m$. For $r=n-m>0$ contract by $x_i$ on deleting $i$.
+If this gives zero, the vector already lies in
+$\bigwedge^r\ker x_i$, so contract by another coordinate giving
+a nonzero result. Contractions by two-forms commute with this
+operation and restrict to the forms of the deletion. Consequently
+a counterexample would give a minimal failure with a nonzero
+kernel vector. By Theorem~\ref{rankfinite} and the density argument,
+all possible sizes for $m\le4$ have been excluded. For arbitrary
+$m$, the two largest sizes were settled in \S\ref{sec:two}.
+Restriction to a smallest failing set and the Nullstellensatz now
+give the ideal formula.
+\end{proof}
+
+% descent20
+\subsection{The field of a completion}\label{sec:descent}
+
+The entries of the exterior matrix lie in the field of the observations.
+The plane obtained from its kernel need not be defined over that field.
+Write $\bar r_k$ for the minimum in \S\ref{n:limits} with all choices made over $k$.
+
+\begin{theorem}\label{descent}
+Let $H$ be symmetric of order $n$ over a field $k$, and write
+$\delta=\max_X(\dim X-\dim N(X))$. Suppose $\bar r_{\bar k}(H)\le m$.
+If $m\le4$ or $\delta=n-2m$, then $\bar r_E(H)\le m$ over an
+extension of degree at most
+\[
+                           2^{\lfloor m/3\rfloor}.
+\]
+When $\delta=n-2m$ there is a list of at most $\lfloor m/3\rfloor$
+irreducible quadratics over $k$ such that an extension works if
+and only if each polynomial has a root there. The degree bound
+is sharp over $\mathbb Q$ for every $m$.
+\end{theorem}
+
+Thus for up to four factors a linear rank test over $k$ decides
+whether the prescribed lines exist over some extension of degree
+at most two. We shall see that every quadratic field extension
+can be required. The equality $\delta=n-2m$ says that the dimension
+bound from an isotropic $(n-m)$-space is tight. It holds in
+particular if $n=2m$ and a complementary minor of order $m$ is
+nonzero, since the selected area forms then sum to a nondegenerate
+form. In the equality case one can read the subspace $D$ of
+Lemma~\ref{N:varying} directly from the \emph{full} generic radical.
+Indeed on an isotropic $(n-m)$-space over $\bar k$ the generic
+rank is at least $n-m-\delta=m$ by the lemma and the invariance
+proved below. In the symplectic quotient this forces rank at
+least $2m$ on the ambient space. The radical therefore has
+dimension at most $\delta$, so it equals the linear subspace just
+identified after Lemma~\ref{N:varying}. Its coefficient span is $D$.
+
+\begin{proof}
+We prove the upper bound and the assertion about quadratics.
+Sharpness follows from Proposition~\ref{wheelcriterion} below.
+Induct on $n$. The cases $m=0$ and $m\ge n$ are immediate.
+If $n<2m$ then $\delta\ge0$ forces $m\le4$. Put $r=n-m$ and retain any $2r$ indices.
+Here $r\le3$, so by the density calculation of \S\ref{sec:two} the
+restricted array has $\bar r_{\bar k}\le r$. Apply induction and
+pay for the other $n-2r$ indices. We can now suppose $n\ge2m$.
+
+\subsubsection{Removing a common subspace}
+Put $\partial(X)=\dim X-\dim N(X)$ as in
+Lemma~\ref{N:varying}. Its maximum is unchanged by field
+extension. It suffices to check
+finite extensions. Indeed the condition $\dim X=u$,
+$\dim N(X)\le v$ is given in a Grassmann chart by minors over $k$.
+If solvable anywhere, it has a point over $\bar k$ by the
+Nullstellensatz, defined over a finite extension of some degree $b$.
+On restricting scalars, filter the
+resulting $b$ copies of $V$ and $V^*$ by the first $j$ slots in
+the same field basis. If $X_j$ and $Y_j$ are the graded pieces
+of $X$ and $N(X)$, then $N(X_j)\subseteq Y_j$ since each form acts
+slot by slot. Thus
+\[
+              b\,\partial(X)\le\sum_{j=1}^b\partial(X_j).
+\]
+The reverse inequality for the maxima follows by extending scalars.
+
+Suppose the maximum is positive. Take the smallest maximizer $D$
+over $k$, put $a=\dim D$, $b=\dim N(D)$ and $D^*=N(D)^\circ$.
+Then $D\subseteq D^*$. Over $\bar k$ there is a maximum isotropic
+space containing $D$ and contained in $D^*$. Indeed for any
+maximum space $K$ the proof of Proposition~\ref{common} shows that
+$D+(K\cap D^*)$ is isotropic of dimension at least that of $K$,
+since $\partial(D)\ge\partial(D\cap K)$.
+
+The image $F(V)$ of $F=(f_i)_i$ is Lagrangian in the sum of the
+$n$ standard symplectic planes, by symmetry and dimension. Put
+$J=\{i:f_i(D)\ne0\}$ and let $W$ be the direct sum of these
+image lines, supported on $J$. Then
+\[
+             F(V)\cap W=F(D),\qquad |J|=a+b .
+\]
+For the first equality, the preimage of $W$ contains $D$ and
+has the same $N$, since each projection has the same image.
+Use maximality of $\partial(D)$. For the second, the pairing of
+$W$ with $F(V)$ has kernel $F(D)$ on the left by the Lagrangian
+property and $F(D^*)$ on the right by definition. Its rank is $b$.
+
+Projection of $F(D^*)$ onto the untouched planes now identifies
+$D^*/D$ with a Lagrangian subspace of their sum. The kernel of
+the projection is $F(D)$, and the discarded forms vanish on $D^*$.
+Such a Lagrangian can again be written as the graph of a symmetric
+matrix, by changes of symplectic coordinates in the separate planes.
+To see this, choose the first coordinate in one plane nonzero on the
+projection, and nonzero on any line of the Lagrangian supported there.
+The projection cannot vanish by dimension. The kernel of this
+coordinate projects injectively onto a Lagrangian in the remaining
+planes. Induct to choose independent first coordinates, then complete
+each to a symplectic pair. Isotropy makes the graph symmetric, and
+a shear removes the diagonal.
+
+The smaller instance has size $n'=n-a-b$ and requires dimension
+at least $n-m-a$, hence has bound $m'=m-b\ge0$. This reduction
+preserves solvability over every extension, by the
+same replacement of $K$ in one direction and inverse image in
+$D^*$ in the other. For $D\subseteq X\subseteq D^*$, the image
+$N(X)$ annihilates $D$ and contains $N(D)$. Restriction to
+$D^*/D$ maps it onto the new image of $X/D$ with kernel $N(D)$.
+Thus the new deficiency of $X/D$ is $\partial(X)-\partial(D)$.
+Its maximum is zero. If $\delta=n-2m$, we have $n'=2m'$.
+We may apply induction in either case.
+
+\subsubsection{When the maximum deficiency is zero}
+An isotropic $(n-m)$-space over $\bar k$ has deficiency at least
+$n-2m$. We must have $n=2m$. By Lemma~\ref{N:varying}
+over $\bar k$, the existence of this isotropic $m$-space gives
+$m$ independent pairs. The corresponding complementary minor
+is already nonzero over $k$.
+
+\subsubsection{The field on a nonsingular cut}
+Now allow any $m$ and assume $n=2m$ with such a minor.
+Use the input and output planes of Lemma~\ref{chart}. A solution
+amounts to choosing one line at each of the $m$ inputs and $m$
+outputs so that $M_{ja}$ sends the line at $a$ into the line at $j$.
+Indeed an isotropic $m$-space must be the direct sum of its input
+lines. Adjoin reverse arrows given by adjugates. These impose the
+same conditions by the determinant identity. A solution exists
+over $\bar k$, so the products of closed walks at each vertex
+have a common invariant line there.
+
+Call a vertex exceptional if those products have no common invariant
+line over $k$. Some product is then nonscalar. It has irreducible
+quadratic characteristic polynomial, since otherwise all its
+eigenlines would be defined over $k$. The product is invertible.
+Consequently its walk uses only invertible edges and must contain
+a cycle, since backtracking gives scalar products. The connected
+component of invertible edges containing this vertex therefore
+uses at least two inputs and two outputs. Every line in this
+component in any solution over $\bar k$ is nonrational, by transport.
+
+Fix one such component, with input set $I$ and output set $O$.
+At an outside output $j$, each map $M_{ja}$ for $a\in I$ is
+singular. A nonzero one cannot kill a nonrational line. Its entire
+image therefore lies on the chosen line at $j$. Thus on
+$\bigoplus_{a\in I}V_a$ all the area forms from outside outputs
+vanish identically. The forms from $O$ sum to the negative of
+the input form, which is nondegenerate. This gives an injection
+into the output planes of $O$, so $|I|\le|O|$.
+
+In fact $|O|\ge3$. Otherwise $|I|=|O|=2$. For the two inputs
+$a,b$ the two forms $q^j_{ab}$ with $j\in O$ sum to zero, as
+the outside forms vanish. After choosing any rational line at
+$a$, there is only one linear equation on the line at $b$.
+This gives compatible rational lines within the component.
+Every walk returning to the exceptional vertex through a singular
+arrow has product zero, since a rank-one map over $k$ cannot
+preserve a nonrational line. All other loops stay inside the
+component. The rational choice would therefore be invariant
+under every loop, a contradiction.
+
+There are at most $\lfloor m/3\rfloor$ components containing
+exceptional vertices. In each take the characteristic polynomial
+of one nonscalar loop at one such vertex. A solution over any
+extension requires a root of each selected quadratic. Conversely,
+over a field containing these roots the chosen vertex in each
+component has a common invariant line. Indeed both eigenlines
+of the selected product are defined there in the separable case,
+and the unique eigenline is defined there in the inseparable case.
+One of these lines works over $\bar k$.
+For a general extension compare inside an algebraic closure of it.
+Invertible paths transport this property to the entire
+component, by conjugating closed walks using the reverse path.
+
+We now have a common invariant line for the loops at every vertex.
+Starting at any vertex, propagate its line along all walks with
+nonzero image. The determinant argument of Lemma~\ref{chart}
+gives compatible lines at all reached vertices. On the remaining
+graph each vertex still has a line invariant under all its loops.
+Repeat. Adjoining one root per component gives the degree bound.
+\end{proof}
+
+The list on a nonsingular cut may be found by linear algebra
+and quadratic tests. For each starting vertex, retain at each
+endpoint a basis of products of walks. Start with the identity,
+extending a walk by one edge whenever its product increases an
+endpoint span. There are at most $8m$ basis elements in total
+for that start, so this procedure terminates. At the starting
+vertex check the eigenlines of one nonscalar basis element
+against the remaining basis elements. If all elements are scalar,
+every line works. In particular the degree bound needs no search
+over families of planes.
+
+\subsubsection{Prescribing the quadratic}
+Bekker and ten Berge \cite{bekker20} study the second solution for
+six variables and three factors. Here we prescribe the field of
+the solutions by varying two entries of a fixed array.
+
+\begin{proposition}\label{wheelcriterion}
+Let $f(t)=t^2+pt+q$ over $k$, where $f(0)f(-1)\ne0$.
+On a five-cycle with a central vertex, give each spoke weight
+one and the rim edges $i,i+1$ weights $1/\delta_i$ in cyclic order,
+where
+\[
+                 (\delta_0,\ldots,\delta_4)=(1,1,-q,p-1-q,1).
+\]
+Set all other off-diagonal entries to zero. Over every extension
+$E/k$, rank-three diagonal completions are in bijection with the
+roots of $f$ in $E$. The value of $\bar r_E$ is three if a root
+exists and four otherwise.
+\end{proposition}
+\input{figures/wheel20}
+\begin{proof}
+An induced path on $s$ vertices forces rank at least $s-1$
+by the triangular minor using the first $s-1$ rows and last
+$s-1$ columns in path order. After paying for $j=1,2,3$ vertices
+there remains an induced path on $5-j$ vertices. For $j=2$
+with the hub retained, take two nonadjacent rim vertices and
+the hub. The other cases follow around the rim or from a
+remaining edge. Thus no nonempty payment gives cost three.
+Paying for the hub and two nonadjacent rim vertices leaves one
+edge and an isolated vertex, giving cost at most four.
+
+A completed rim $R$ has rank at least three. At rank three its
+kernel has dimension two and consecutive entries determine every
+kernel vector by the row recurrence. Choose a basis whose rows
+at $0,1$ are $v_0=(1,0)$ and $v_1=(0,1)$. The row equation at
+$i$ gives
+\[
+ \delta_{i-1}^{-1}\det(v_{i-1},v_i)
+         =\delta_i^{-1}\det(v_i,v_{i+1})=1 ,
+\]
+where the common value follows from the first edge. Conversely
+these equalities give a unique diagonal on the rim, since
+$\delta_{i-1}^{-1}v_{i-1}+\delta_i^{-1}v_{i+1}$ is a multiple
+of $v_i\ne0$. The hub can be adjoined at rank three precisely
+when $\mathbf1$ is in the image of $R$, that is,
+$\sum_i v_i=0$. For $Rx=\mathbf1$ its diagonal is then uniquely
+$\mathbf1^\top x$.
+
+The first and last edge conditions and the sum give
+$v_2=(-1,t)$, $v_3=(u,-t)$ and $v_4=(-u,-1)$.
+Subtracting the next two determinants gives
+$p-1=\delta_3-\delta_2=-u-t$. The remaining equation is
+$-q=\delta_2=t(1-u)=t(t+p)$. These steps reverse, giving
+exactly the rows of Figure~\ref{fig:wheel}.
+\end{proof}
+
+\subsubsection{Attaining the degree bound in every rank}
+For unit weights the polynomial is $t^2+t-1$. Over $\mathbb F_2$
+the minimum drops from four to three over $\mathbb F_4$.
+Adjoining a disjoint edge proves sharpness of Theorem~\ref{descent}
+also for four factors. In general write $m=3s+r$, $0\le r<3$.
+Over $\mathbb Q$ take a direct sum of $s$ weighted wheels with
+polynomials $t^2-\ell_i$ for distinct primes $\ell_i$, and $r$
+single edges. Each wheel has complementary minor $1$ on rows
+$(\mathrm{hub},0,2)$ and columns $(1,3,4)$, so the direct sum
+has a nonsingular cut. Additivity of $\bar r$ forces a root in
+every wheel to reach $m$. The square classes
+are independent by the prime valuations, so the least degree is
+$2^s$. Indeed in a tower of quadratic extensions a ground-field
+element which becomes a square at the last step is either a square
+at the preceding step or the last radicand times such a square,
+by expanding $(a+b\sqrt{\ell_s})^2$.
+
+\subsection{Localization of the disjoint minor ideal}
+\label{sat}
+
+Here is a version without a radical at the cost of localization.
+It uses only minors with disjoint row and column sets. We work in
+the polynomial ring on the entries of a symmetric array $H$
+off the diagonal, over $\mathbb C$. Covariance diagonals can be
+adjoined as free variables. Let $\mathcal D_{p,m}$ be the ideal of all
+disjoint minors of order $m+1$.
+
+Fix disjoint lists $I,J$ of $m$ indices and two more indices
+$s,t$, distinct and outside those lists. Put $B=H[I,J]$. Take
+the product $P$ of $\det B$ and the $2m$ determinants obtained
+from $B$ by replacing one row index by $s$ or one column index
+by $t$.
+
+\begin{proposition}\label{loc}
+For $m\ge1$ and $p\ge 2m+2$,
+\[
+                     I_{p,m}=\mathcal D_{p,m}:P^\infty .
+\]
+After localization at $P$ the rank-$m$ completion is unique.
+On a possibly smaller open set, still specified using only
+$I,J,s,t$, a specified list of $\binom{p-m}{2}-m$ disjoint minors
+generates the localized ideal. This is the codimension.
+\end{proposition}
+\begin{proof}
+Work modulo the minors with $P$ inverted, so the argument must
+work over a ring. On $K=[p]\setminus(I\cup J)$ use
+\[
+ x_i=H[i,J],\qquad y_i=H[I,i],\qquad
+ \lambda_i=x_iB^{-1},\qquad \mu_i=B^{-1}y_i .
+\]
+Here $y_i$ and $\mu_i$ are \emph{columns}. All entries of
+$\lambda_s$ and $\mu_t$ are units. Bordering $B$ gives
+$H_{ij}=\lambda_i y_j$ for distinct $i,j\in K$.
+
+Complete the symmetric block $A$ on $I$ by requiring
+$A\lambda_s^\top=y_s$. This uniquely determines its diagonal.
+In fact
+\begin{equation}\label{ac}
+        A\lambda_i^\top=y_i,\qquad C\mu_i=x_i^\top
+                         \quad(i\in K),
+\end{equation}
+where the symmetric block $C$ on $J$ is completed using $t$.
+For the first assertion fix $a\in I$. Use the pivot on
+$I-a+s,J$, bordering by row $i\ne s$ of $K$ and column $a$.
+The column of its pairings with $a$ is exactly the one obtained
+from $A[:,a]$ by replacing entry $a$ by
+$\lambda_s A[:,a]$. The pivot undergoes the same row operation,
+so the border equation is $(y_i)_a=\lambda_i A[:,a]$.
+Transposition gives the other assertion.
+
+Finally take $a\in I,b\in J$. Replace row $a$ by $s$ and column
+$b$ by $t$ in the pivot. It is $M B N$, where $M$ replaces
+the indicated identity row by $\lambda_s$ and $N$ the indicated
+identity column by $\mu_t$. This uses the border equation for
+$s,t$. Border by row $b$ and column $a$. By \eqref{ac} the
+two borders are $C[b,:]N$ and $M A[:,a]$. Hence
+\[
+                  B^\top=C B^{-1}A .
+\]
+In particular $A$ is invertible. All entries are now the inner
+products for form $A$ of the columns of
+$[\,I_m\ \ A^{-1}B\ \ (\lambda_i^\top)_{i\in K}\,]$.
+This includes the forced squares on $K$.
+
+Every identity in $I_{p,m}$ vanishes on this matrix over the
+localized ring. Indeed its substitution on the general matrix
+$Z^\top A Z$ is a polynomial identity in $Z$ and symmetric $A$
+over $\mathbb C$, hence valid over every commutative
+$\mathbb C$-algebra. Conversely the minors vanish on the model.
+Its ideal is prime by parametrization and $P$ is nonzero there.
+Take two copies of the standard basis for $I,J$ and use the
+all-ones vector twice for $s,t$. This proves the saturation.
+On this open set $A,B$ and all $\lambda_i$ are free parameters
+subject only to open conditions, with the rational inverse just
+given. Counting them gives the stated codimension.
+
+\smallskip\noindent
+\emph{Choosing just that many minors.}
+Write $k=|K|$. Keep one border per unordered pair in $K$,
+using row $s$ for the pair $s,t$. Keep the $m(k-1)$ borders
+proving the first half of \eqref{ac}. Define $C$ using $t$
+only. Invert $\det A$ as well. The last group of border
+equations is
+\[
+        (E B^{-1} A)_{ba}=0,\qquad E=C-B^\top A^{-1}B .
+\]
+To obtain these equations we needed only $C\mu_t=x_t^\top$.
+Also $E\mu_t=0$ by $A\lambda_t^\top=y_t$. Thus the symmetric
+matrix $E$ is determined by its leading $(m-1)$-square block,
+using the last entry of $\mu_t$, which is a unit.
+Keep just the equations $1\le b\le a\le m-1$ in the two list
+orderings. Their coefficient matrix on this symmetric block
+is invertible at the standard-basis example, where it reads
+off its upper triangle. Invert its determinant too, clearing
+denominators in the localization. These extra open conditions
+involve only the specified $2m+2$ indices. Now $E=0$ and the
+same conclusion follows. The number retained is
+$\binom{k}{2}+m(k-1)+\binom m2=\binom{p-m}{2}-m$.
+\end{proof}
+
+The smaller list can require a smaller open set. For $m=2,p=6$
+start with $A=I_2$, with $B$ having rows $(1,0),(1,1)$, and take
+$\lambda_s=(1,1)$, $\mu_t=(1,-1)^\top$ in the displayed
+parametrization. Increase every entry of $C=B^\top B$ by one.
+The product $P$ remains nonzero and $C\mu_t$ is unchanged.
+Now $EB^{-1}A$ has both rows $(0,1)$. The sole retained equation
+in the last group holds, but an omitted border is nonzero.
+
+Even for the full list the localization matters. For example a five-variable array
+outside the two-factor closure, padded with zero rows and
+columns, annihilates every disjoint three by three minor.
+One can take the five-cycle with edge weights one and all other
+entries zero. Every symmetric completion of this cycle has
+nullity at most two by the second-order recurrence around it.
+Paying for one index leaves a four-vertex path of minimum rank
+at least three, and paying for two still leaves an edge.
+Thus $\bar r>2$ by the same recurrence. Theorem~\ref{radical}
+uses all the local ideals, including relations beyond the
+disjoint minors.
+
+\section{Selecting coordinates for rank tests}\label{sec:rankselect}
+
+\subsection{Intersection of maximum subspaces}
+There is a constructive version for general alternating forms.
+For a list $\mathcal A$ of such forms on $V$, let $\mathcal A X$
+denote the sum of the images of $X$ in $V^*$ under their linear
+maps, and write $X^*=(\mathcal A X)^\circ$ for the common
+perpendicular. We use the setting of Bei, Chen, Guan, Qiao
+and Sun \cite[Definition 1]{bei}.
+
+\begin{proposition}\label{common}
+Let $D$ be the smallest subspace maximizing
+$\partial(X)=\dim X-\dim\mathcal A X$.
+Every maximum common isotropic space $K$ satisfies
+$D\subseteq K\subseteq D^*$. The maximum spaces correspond
+by quotient to the maximum spaces of the induced forms on
+$D^*/D$. If $K$ has codimension $b$, this quotient has
+dimension at most $2b$.
+\end{proposition}
+\begin{proof}
+The maximizers are closed under sums and intersections by
+supermodularity. Since $X\subseteq X^{**}$ and
+$\partial(X)=\dim X+\dim X^*-\dim V$, the perpendicular of
+any maximizer is a maximizer. Hence $D\subseteq D^*$.
+
+Put $J=D\cap K$. Restricting $\mathcal A D$ to $K$ kills
+$\mathcal A J$. Thus
+\[
+ \dim K-\dim(K\cap D^*)\le\dim\mathcal A D-\dim\mathcal A J.
+\]
+The isotropic space $D+(K\cap D^*)$ has dimension at least
+$\dim K+\partial(D)-\partial(J)$. Maximal dimension forces
+$J$ to be a maximizer, so $J=D$. The quotient assertion
+follows since $D$ pairs to zero there. Finally
+$\partial(D)\ge\partial(K)\ge\dim V-2b$, giving
+$\dim(D^*/D)\le\dim V-\partial(D)\le2b$.
+\end{proof}
+
+The largest maximizer is obtained by the sums and intersections
+in Theorem~\ref{king}. Its perpendicular is the smallest,
+as can be seen directly. If $L$ is largest, $D^*\subseteq L$ and
+$D\subseteq L^*$. Conversely $D^{**}=D$ follows by comparing
+$\partial(D)$ and $\partial(D^*)$, so $L^*\subseteq D$.
+This computes $D$ in polynomially many subspace operations.
+The reduction concerns unrestricted common isotropy. Excluding
+vertical lines imposes an additional condition.
+
+\subsection{Optimal selection of indices}\label{sharpselect}
+
+The bound $2m+2$ of Theorem~\ref{rankfinite} is constructive.
+The following procedure selects a single equivalent principal
+restriction in polynomially many field operations and tests of
+whether a slope is allowed. A solution on the smaller instance
+can be converted into one on the original. For empty allowed sets return the corresponding singleton
+immediately. The lifting operation may change diagonal choices.
+
+Use $V=F^n$ and the alternating forms
+$\det(f_j(x),f_j(y))$ from \eqref{lines}. The same proof covers any nonempty list of permitted lines
+at each position, so vertical choices can be allowed at some
+positions and excluded at others.
+Recall $X^*$ and $\partial(X)$ from Proposition~\ref{common}.
+We will use the following observation repeatedly. Suppose $L$
+fits allowed lines, some $x\in L$ has $x_i\ne0$, and
+\begin{equation}\label{strictgain}
+              \partial(Y)<\partial(L)\qquad(Y\subsetneq L).
+\end{equation}
+For a solution on deleting $i$, extend its kernel by zero at
+$i$, obtaining $K$. Then
+\[
+                    L+(K\cap L^*)
+\]
+fits allowed lines. Where $f_j(L)\ne0$ use its line, since
+$K\cap L^*$ projects to that line. Else use the line chosen
+for $K$. At $i$ the former rule applies. As in the proof of
+Proposition~\ref{common}, the dimension is at least
+$\dim K+\partial(L)-\partial(K\cap L)>\dim K$.
+This restores the index without increasing the rank budget.
+
+While $n>2m+2$, find the smallest maximizer $D$ of $\partial$.
+It is common isotropic by Proposition~\ref{common}. Inside $D$
+impose $f_j=0$ wherever $f_j(D)$ is a forbidden line, obtaining
+$D'$. Take $L$ to be the smallest maximizer of $\partial$ among
+subspaces of $D'$, still using the original target $V^*$.
+Both optimizations use Theorem~\ref{king}. Indeed for source
+$V$ or $D'$ and target $V^*$ give the two vertices weights
+$n,-(n+1)$. Maximizing forces the target subspace to be the
+sum of the images and optimizes $(n+1)\partial(X)-\dim X$.
+This selects the smallest maximizer by supermodularity.
+
+If $L\ne0$, delete any $i$ as in \eqref{strictgain}.
+If $L=0$, take $i$ with $x_i\ne0$ for some $x\in D$, or any $i$ if $D=0$.
+We claim that even the deletion has no solution.
+Otherwise its extended kernel $K$ has dimension at least
+$n-1-m$, so $\partial(K)\ge n-2m-2>0$. The intersection
+$D\cap K$ lies in $D'$. At each forbidden line the two choices
+disagree, including at $i$ if necessary, since $f_i(D)$
+cannot be vertical there. By supermodularity,
+\[
+ \partial(D\cap K)\ge
+ \partial(K)+\partial(D)-\partial(D+K)\ge\partial(K)>0,
+\]
+contradicting the choice of $L=0$. Thus in either case removing
+$i$ preserves the answer.
+
+\subsection{Simultaneous preservation of the optimizers}
+
+One can strengthen the selection by fixing some slopes.
+Whenever $L\ne0$, every maximum-dimensional feasible space
+$P$ contains $L$. Indeed $L+(P\cap L^*)$ is feasible, and
+would be larger if $P$ failed to contain $L$.
+Thus at every index $j$ with $f_j(L)\ne0$ we may require
+the single line $f_j(L)$ without losing any optimum.
+Make these requirements before deleting $i$.
+
+Now optimum line choices correspond bijectively.
+For a choice on the deletion, the restoration just proved keeps
+all its lines and adds the forced line at $i$. Restriction in
+the other direction cannot increase rank, so the two minima
+agree and the operations are inverse on optimal choices.
+There is a bijection on maximum feasible spaces as well.
+If $K$ is the extended kernel of an optimum on the deletion
+and $P$ is the restored kernel, then
+\[
+              K=P\cap\{x_i=0\},\qquad P=K+L .
+\]
+Indeed the intersection lies in $K$ and has its dimension,
+since $P$ contains $L$ and $x_i$ is nonzero there. Every
+maximum feasible space is a kernel for some line choice.
+These bijections therefore do not require the lines realizing
+a given space to be unique.
+
+Iterating at threshold $m$ gives either a certificate that
+the optimum exceeds $m$ or an instance on at most $2m+2$
+indices preserving both sets of optima. In the case $L=0$
+the proof of infeasibility permits immediate rejection.
+For the second rank test, in which vertical lines are allowed,
+the iteration may leave a mixture of free and fixed lines.
+The argument above works for arbitrary nonempty lists of lines
+at each position.
+
+\section{Forbidden induced subgraphs}
+
+For a simple graph $G$ write $H$ for its adjacency matrix and
+$d$ for the least binary rank of $H+D$, with $D$ diagonal.
+Ding and Kotlov \cite[Theorems 3.1 and 3.2]{ding-kotlov} give exponential
+bounds on the order of minimal obstructions to bounded rank
+over finite fields. Theorem~\ref{rankfinite} gives the sharp
+$2m+2$ for $d\le m$ over $\F_2$. Over larger fields prescribing
+the zero pattern alone would allow the edge values to vary.
+
+Write $c_2(G)$ for the least number of cliques with symmetric
+difference $E(G)$. One coordinate per clique identifies this
+with the least dimension of a binary dot product representation
+of the off-diagonal entries. We use the Gram criterion
+\cite[Corollary 4.7 and Theorem 4.8]{bpr}. We have
+$d\le c_2(G)\le d+1$, with strict inequality on the left
+precisely when $d>0$ and $H$ is the unique minimum completion.
+
+Buchanan, Purcell and Rombach proved finiteness for $c_2\le m$
+and proposed the bound $2m+2$
+\cite[Theorem 5.3 and Conjecture 5.4]{bpr}.
+An earlier counterexample \cite{wheel} uses $t$ disjoint
+copies of the five-vertex wheel for $m=2t$, $t\ge3$.
+Using $K_{3,3}$ in place of the wheel gives the sharp lower bound. This
+component already appears in \cite[Example 4.1 and Theorem 5.5]{bpr}.
+
+\begin{theorem}\label{cliquesize}
+The largest order of a minimal forbidden induced subgraph for
+$c_2(G)\le m$ is
+\[
+ \begin{cases}
+  2m+2 & m=0\text{ or }m\text{ odd},\\
+  3m & m\ge2\text{ even}.
+ \end{cases}
+\]
+For even $m\ge4$ equality holds exactly for graphs obtained from
+an $m$-vertex graph with nonsingular binary adjacency matrix
+by replacing each vertex by three independent vertices and
+each edge by all nine edges between the corresponding triples.
+\end{theorem}
+
+\begin{proof}
+The $m+1$ disjoint edges attain $2m+2$.
+Take a minimal obstruction on $n$ vertices. If $d>m$,
+Theorem~\ref{rankfinite} applies. Otherwise $d=m>0$ and $H$
+is the unique minimum completion. In particular $m$ is even,
+since $H$ is alternating.
+
+Put $B=\ker H$ and $M=n-m$. The image $B^\perp$ contains no
+unit vector, since toggling that diagonal entry would not raise
+the rank. Nor can $Hx=e_i+e_j$. Indeed $x_i=x_j$ by alternation.
+By adding a kernel vector we can make both coordinates one.
+Toggling both diagonal entries now kills $x$ as well as the
+codimension-one subspace of $B$ vanishing there, again without
+raising rank. Thus $B$ projects onto each pair of coordinates.
+
+Use Lemma~\ref{switchsum}, starting with $U=I=B$.
+While $I\ne0$ choose $i$ with nonzero coordinate on $I$.
+On deleting $i$ take a Gram completion in $m$ dimensions and
+let $K$ be its kernel extended by zero at $i$. Then
+$\dim K\ge M-1$. Since $I+(K\cap U)$ fits finite lines,
+its dimension is at most $M$. Thus $\dim U+\dim I$
+drops by at most one upon adjoining $K$, and $\dim I$
+strictly drops.
+
+At a loss of one we must have
+\[
+              \dim K=M-1,\qquad I+(K\cap U)=B
+\]
+by uniqueness. If $U$ did not grow, we would have
+$K=B\cap\{x_i=0\}$. The chosen completion on deletion has
+rank $m$, so its Gram labels span and some diagonal entry
+$j$ is one. Every $x\in K$ would then satisfy $x_j=0$,
+contradicting surjectivity of $B$ on $i,j$.
+Thus every loss costs at least one dimension of growth of $U$.
+There are at most $m$ losses, whence $2M-m\le n$, or $n\le3m$.
+
+More generally put $\epsilon=3m-n$ in this case. There are
+at least $2M-n=m-\epsilon$ losses, and $U$ gains at most
+$m$ dimensions. Thus at least $m-2\epsilon$ losses have
+growth exactly one. At each such step let $S$ consist of $i$
+and the nonzero diagonal positions
+of the chosen completion. Then
+\[
+ K\cap U=K\cap B=\{x\in B:x|_S=0\},\qquad
+ \dim(K\cap B)=M-2.
+\]
+Thus $B$ projects to dimension two on $S$. Its coordinate
+functionals there are nonzero and pairwise distinct, so
+$|S|\le3$. For $x\in K\setminus B$, the nonzero vector $Hx$
+is supported on $S$. Hence $S$ is a triple and its indicator
+belongs to the image of $H$. These triples are disjoint.
+Indeed $I$ vanishes on previous triples and $I+(K\cap B)=B$
+precludes their meeting $S$. Project onto the span of their
+indicators by any projection $P$. Then $PHP^\top$ is the
+adjacency matrix of a graph on triples with the remaining
+vertices isolated, and
+\[
+ \rk(H-PHP^\top)\le2\rk((I_n-P)H)\le4\epsilon .
+\]
+Indeed insert $PH$ between the two matrices. At equality
+$n=3m$ there are $m$ triples and their quotient matrix is
+nonsingular by rank.
+
+Conversely take such a graph for even $m\ge2$. Its adjacency
+matrix has rank $m$ and its image is spanned by the triple
+indicators. A diagonal change on $s>0$ coordinates has image
+meeting this space in dimension $b\le s/3$.
+The new rank is at least $m+s-2b>m$. Indeed the joint map to
+the two images has rank $m+s-b$ by symmetry, and addition loses
+at most $b$ dimensions. Thus $H$ is the unique optimum.
+After a vertex deletion the rank remains $m$ and the image
+contains the indicator of the shortened triple. The two-entry
+toggle above gives a nonalternating completion of rank at most
+$m$, hence a representation in $m$ dimensions. This proves
+minimality. A matching on $m$ vertices gives the example of
+$m/2$ copies of $K_{3,3}$.
+\end{proof}
+
+\subsection{Selecting an obstruction for the clique problem}
+
+The sharp bound in Theorem~\ref{cliquesize} also permits
+polynomial-time selection of a single equivalent restriction.
+When the current order exceeds the bound, we again remove one
+vertex. If $m=0$ keep an edge if one exists. If $m$ is odd
+or $\rk H\ne m$, take the deletion given by the finite-rank
+procedure. Indeed a rank at most $m$ on the full graph implies
+$c_2\le m$ in these cases, by the Gram criterion.
+
+It remains to consider $\rk H=m$ even and $n>3m$.
+Let $r(T)$ denote the rank of the columns of $H$ indexed by $T$.
+Take an inclusion-minimal maximizer $T$ of $|T|-3r(T)$.
+The maximum is positive by taking all vertices.
+To compute $T$, use one source line per column mapping to that
+column in a common target. Give the sources weight $n$ and
+the target weight $-3(n+1)$ in Theorem~\ref{king}.
+For every proper subset $R$ of $T$ we have
+\[
+                  |T\setminus R|>3(r(T)-r(R)).
+\]
+
+Delete any $i\in T$. Suppose the deletion has a Gram
+representation in $m$ dimensions. If its rank is $m$, choose
+a position $j$ with square one, which exists because the labels
+span. Put $S=T\setminus\{j\}$ in this case and $S=T$ otherwise.
+For every $R\subsetneq S$,
+\[
+                  |S\setminus R|>2(r(S)-r(R)).
+\]
+Indeed losing one position preserves this inequality when the
+rank difference is positive, and the other case is immediate.
+
+Take $L=\ker H\cap\F_2^S$, using vectors supported on $S$.
+It has full support $S$, since removing one column of $S$
+does not lower its rank. For $Y\subseteq L$ with support $R$,
+the alternating forms give $\dim\mathcal A Y=r(R)$.
+In fact for $x\in Y$ the $j$th functional is
+$y\mapsto x_j(Hy)_j$. Thus
+\[
+         \partial(Y)=\dim Y-r(R)\le |R|-2r(R).
+\]
+For $L$ there is equality with $R=S$, so the strict inequality
+\eqref{strictgain} holds for every proper subspace.
+The restoration argument now returns a finite completion of
+rank at most the rank on deletion. In the case of rank $m$
+it preserves the chosen slope at $j$ since $f_j(L)=0$.
+The Gram criterion therefore gives $c_2\le m$ in all cases.
+
+Thus enumeration on the restricted graph costs at most
+$2^{\max(2m+2,3m)}n^{O(1)}$. For a faster decision algorithm,
+test rank at most $m-1$ if $m>0$, then rank at most $m$ with
+one diagonal fixed at one, trying all positions. For $m=0$ test
+for an edge. Section~\ref{sec:rankselect} gives
+$2^{2m+2}n^{O(1)}$ time by the same enumeration.
+
+\section{Counting all choices up to a rank bound}\label{rankcounts}
+
+Over a finite field write $q$ for its order. At position $j$
+let $c_j$ lines be allowed in \eqref{lines}, with $c_j\ge1$.
+A choice of one line per position gives a linear system.
+We distinguish its rank from the codimension of a subspace
+satisfying it, which may be larger.
+
+\begin{theorem}
+In $q^{O(m+1)}n^{O(1)}$ time one can count, for every $t\le m$,
+the line choices of rank $t$ and the distinct subspaces of
+codimension $t$ satisfying some allowed choice.
+\end{theorem}
+
+\begin{proof}
+We may suppose $m\le n$. First find a reference system
+of rank $d\le3m$ or certify that all counts vanish.
+The reference need not respect the allowed lines.
+Use the same disjoint minor construction as for symmetric
+forms, without symmetry. An order $m+1$ minor certifies
+failure, since each vertical line costs one rank and removes
+at most one row or column of the minor. At termination with
+a minor of order $h\le m$, use all predicted diagonal values
+outside its row and column sets and arbitrary values on them.
+The rectangle in the Schur complement argument has rank $h$.
+Restoring the $h$ remaining rows and $h$ remaining columns
+gives a reference matrix $P$ of rank $d\le3m$.
+
+A changed line replaces its reference row either by that row
+plus a nonzero multiple of the corresponding unit row, or
+by the unit row itself. Thus each system has matrix $RP+D$
+with $R,D$ diagonal and $D$ supported exactly on the changes.
+A system of rank at most $m$ changes at most $m+d$ positions.
+
+Scan the indices in order. Keep the reference rows and columns
+of the positions explicitly chosen unchanged so far.
+Whenever the next row or column is outside its respective
+span, branch on all allowed lines. An unchanged choice
+increases the sum of the two span dimensions.
+Abandon a branch after more than $m+d$ explicit changes.
+There are at most $2d$ increases, so the number of paths
+is $q^{O(m+1)}$.
+
+Skip an index if its reference row and column are both
+dependent on the recorded ones. At a leaf of the scan,
+remove all skipped indices from the system and compute the
+remaining rank $r$. Each skipped change adds exactly one to
+$r$. Indeed subtracting combinations of the recorded rows
+reduces the skipped rows to zero or a multiple of their own
+unit row, with vertical choices already in that form.
+Subtracting combinations of the recorded columns then clears
+the skipped columns off the diagonal. Those relations still
+hold in every other row, since changes there affect only
+its own diagonal or replace it by a unit row.
+
+Let $e_j$ be one if the reference line is allowed at $j$
+and zero otherwise. Thus the leaf contributes
+\[
+ z^r\prod_{j\text{ skipped}}\bigl(e_j+(c_j-e_j)z\bigr)
+\]
+to the rank polynomial. Truncate after degree $m$.
+
+To count subspaces once each, add at position $j$ a further
+option of weight $1-c_j$ imposing both equations $f_j=0$.
+Ordinary options have weight one.
+For a fixed subspace, the total weight of compatible options
+at this position is one if its image lies in an allowed line
+and zero otherwise. In particular the zero image contributes
+$c_j+(1-c_j)=1$.
+
+The same scan gives the weighted rank polynomial. Treat a double
+equation as changed, since it contains the unit equation and
+hence the bound on the number of changes still holds. At
+a skipped index it adds exactly one rank, its reference row
+being redundant. Thus replace $c_j$ by $1$ in the product
+and multiply each leaf by the weights of its explicit choices.
+If $a_r$ is the resulting coefficient at $r$, the desired
+subspace count at codimension $t$ is
+\[
+                    \sum_{r=0}^t a_r\genfrac{[}{]}{0pt}{}{n-r}{t-r}_{\!q} ,
+\]
+since the Gaussian binomial counts such subspaces inside a
+kernel of dimension $n-r$. All integers used have bit length
+polynomial in $n$ and $\log q$.
+\end{proof}
+
+For a binary graph, take both finite lines at every index.
+To count diagonal completions admitting Gram labels of dimension
+$m$, sum the counts through rank $m$ and subtract one if the
+unchanged adjacency matrix has rank exactly $m>0$.
+It is the only possible alternating exception.
+
+\paragraph{A sparse example for both rank tests.}
+Even a strictly lower triangular zero-one matrix $A$ with
+$A^3=0$ and at most three ones per row can encode vertex cover.
+For a graph $G=(V,E)$ use coordinates $a_v$ for vertices and
+$p_e,q_e$ for edges, in that order. Orient each edge $e=uv$
+arbitrarily. In unit row notation the only nonzero rows are
+\[
+                A_{p_e}=a_v,\qquad
+                A_{q_e}=P_e:=p_e+a_u+a_v.
+\]
+Over every field the ordinary and projective diagonal minima
+are both $|E|+\tau(G)$, where $\tau$ is minimum vertex cover size.
+
+Indeed row $q_e$ can always be set to $P_e$ without increasing
+rank. Any other choice uses the private coordinate $q_e$,
+absent from all other rows. The $P_e$ are independent. Modulo
+their span the row at $p_e$ becomes either
+$(1-d)a_v-da_u$ for some $d$, or $-a_u-a_v$ for a paid omission.
+Each is a nonzero vector supported on the endpoints. A set
+of pivot columns for these vectors must meet every edge.
+Conversely set the vertex rows to zero and use $d=0$ or $1$
+to select a signed endpoint in a minimum cover.
+
+Hence for either test over any fixed finite field we have
+a linear-size transfer from sparse satisfiability.
+
+For completeness, sparse $3$-SAT reduces to vertex cover with
+linearly many vertices and edges. Give each variable a pair
+of adjacent truth values and each clause a clique of its
+literal occurrences. Join each occurrence to the truth value
+that falsifies it. An independent set taking one from every
+pair and clique exists exactly for satisfiable formulas. Take
+complements. Sparsification \cite[Corollary~1, p.~523]{ipz16}
+extends the transfer to general formulas at arbitrarily small
+positive exponential cost. This is a reduction only. The algorithm claimed in
+\cite[Theorem~1]{cr:ethc} would rule out an exponential lower
+bound for this source problem.
+
+\paragraph{When the field is part of the input.}
+With explicitly listed allowed sets and field tables, the
+diagonal rank test with parameter $m$ is equivalent, under
+parameterized reductions, to finding a clique of prescribed
+size. The hard direction uses only symmetric arrays with
+zero-one off-diagonal entries. It preserves the number of
+solutions exactly. We use the constraint problem studied in
+\cite[Theorem~1.4]{kmp16}, allowing also lower degrees.
+
+Take binary constraints on the $k$ edges of a simple bipartite
+graph of maximum degree three without isolated vertices over an alphabet of size $d\ge2$. Encode letters
+as $h=\lceil\log_2 d\rceil$ bits. Use the two disjoint halves
+of a binary basis of $\F_q$, $q=2^{2h}$, to encode the letters
+on the left and right respectively. Each vertex $v$ has a
+variable $x_v$ allowed the codes for its side. Give each edge
+$e=uv$ a variable $z_e$ allowed the sums of the codes of its
+permitted pairs. Each sum determines its pair. We need exactly
+\[
+                        x_u+x_v+z_e=0\qquad(e=uv).
+\]
+
+In coordinates indexed by $0$ and the edges, form a matrix
+$U$ with the following columns, each carrying one variable.
+\[
+  \varepsilon_0+\sum_{e\ni v} \varepsilon_e\quad(x_v),\qquad
+  \varepsilon_0+\varepsilon_e\quad(z_e),\qquad
+  \varepsilon_e+\varepsilon_{e'}\quad(\text{free, for incident pairs }e,e').
+\]
+Write $a$ for the number of columns and $X$ for the diagonal
+of their variables. Give
+\[
+              \begin{pmatrix}
+                  X&I&0\\ I&0&U^\top\\ 0&U&Y
+              \end{pmatrix}
+\]
+the indicated diagonal sets, fixing the middle diagonal at
+zero and leaving $Y$ arbitrary diagonal. The rank is at most
+$m=2a$ exactly when $Y+UXU^\top=0$. The row at $0$ off its
+diagonal gives the required equations. Every other potentially
+nonzero off-diagonal pair has its own unrestricted variable
+and $Y$ clears the diagonal. This proves equivalence. We have
+$n,m=\Theta(k)$ and $q<4d^2$. Even construction of a field
+table by trial division of binary polynomials takes polynomial
+time in $d$. Each labelling determines exactly one completion,
+since the equations successively fix the edge variables, the
+incident-pair variables and $Y$.
+
+For an $r$-clique on $d$ vertices, $r\ge2$, choose its vertices in
+increasing order, requiring adjacency and strict increase for
+each pair of positions. Split each position into $r-1$ copies,
+one per constraint, joined in a path by equality constraints.
+Subdivide each edge once, requiring its new variable to equal
+the first endpoint and imposing the old constraint against the
+second. This gives the required bipartite graph with $k=O(r^2)$
+and one labelling per clique. In particular any time bound
+$f(m)q^{g(m)}n^{O(1)}$ transfers to
+$f'(r)d^{O(1+\max_{m\le Cr^2}g(m))}$ for an absolute $C$.
+
+Conversely apply \S\ref{sharpselect} to get at most $2m+2$
+indices. Ask for the resulting matrix as a product with inner
+dimension $m$. Express its entries by scalar multiplications
+and partial sums, using one variable per intermediate value
+and imposing the listed diagonal conditions. There are
+$O((m+1)^3)$ constraints of arity at most three. Make a part
+for each constraint, with one vertex per satisfying local
+assignment. Join vertices of different parts when they agree
+on every shared variable. A clique meeting every part solves
+the system. The same construction works with paid omissions,
+using one variable per row to choose its line and binary
+constraints to specify each entry of that row. This direction
+preserves existence only, since a matrix can factor in many ways.
+
+\section{A second proof by comparing two deletions}\label{N:second}
+
+Here is an independent way to obtain the bound in
+Theorem~\ref{N:main}. It applies to the full setting of
+Theorem~\ref{diagkernel}. It counts all indices without finding a
+pivot.
+
+\begin{theorem}\label{field}
+If the data have no realization, some restriction to at most
+$\cutoff$ indices has no realization.
+\end{theorem}
+
+\begin{proof}
+Take a minimal failure on $n$ indices. We may suppose $n\ge2$.
+Distinguish an index $0$. Realize the others by $u_j$ in a
+space $V$ with form $B$. We may take the $u_j$ to span $V$
+and $B$ nonsingular. Indeed project the vectors onto a complement
+of the radical in their span, which preserves all pairings.
+Any extension there gives one in the original space.
+
+Attach to each $u_j$ the one missing number $c_j=\sigma_{j0}$,
+writing $w_j=(u_j,c_j)\in V\oplus F$. We will cover all $n-1$
+indices by comparing the chosen realization with those omitting
+other indices.
+
+\subsection{The subspace on which two realizations agree}
+Fix $i\ne0$. Take a realization $z_j$ for $j\ne i$, including
+$z_0$, in a space $Z$ with nonsingular form $C$, by the same
+projection. On $V\oplus Z$ use the form $B\oplus(-C)$.
+The vectors
+\[
+                         (u_j,z_j),\qquad j\ne0,i,
+\]
+are pairwise orthogonal. Write $R$ for the radical of their
+span, of dimension $r$. It is spanned by those pairs whose two
+squares agree. All other pairs are independent modulo $R$,
+as is seen by pairing a relation with each one in turn.
+
+Map $R$ into $V\oplus F$ by
+\[
+            (x,y)\longmapsto (x,C(y,z_0)).
+\]
+Call the image $A_i$ and put $a_i=\dim A_i\le r$.
+Say that $i$ covers $j\ne0$ if $w_j\notin A_i$.
+In particular $i$ covers itself. Otherwise $(u_i,y)\in R$
+for some $y$ with $C(y,z_0)=c_i$. This $y$ would restore the
+missing index to the second realization, with square $B(u_i,u_i)$.
+
+Every other covered index gives a pair independent modulo $R$
+as above. Their span together with $R$ lies in $R^\perp$.
+Since the ambient form is nonsingular, at most $2m-2r$ such
+indices are possible. Thus $i$ covers at most
+\begin{equation}\label{N:first}
+                         2m-2a_i+1
+\end{equation}
+indices in total.
+
+\subsection{A constraint on the newly covered indices}
+Keep the intersection $U$ of the spaces $A_j$ already used.
+Take a still uncovered $i$, so $w_i\in U$, and put
+\[
+            t=\dim U-\dim(U\cap A_i)\ge1,\qquad L=U+A_i.
+\]
+Let $J$ be the newly covered indices other than $i$.
+We claim
+\begin{equation}\label{saving}
+                         |J|\le m-a_i+t-1 .
+\end{equation}
+
+In $L\oplus Z$ consider the vectors
+\[
+          (x,C(y,z_0),y)\quad ((x,y)\in R),
+             \qquad (u_j,c_j,z_j)\quad(j\in J).
+\]
+They span dimension $r+|J|$, by forgetting the middle coordinate.
+They satisfy the following $r+1$ equations on $(u,c,z)$,
+where the first line runs over a basis of $R$.
+\[
+ \begin{aligned}
+          B(x,u)-C(y,z)&=0 && ((x,y)\in R),\\
+                C(z_0,z)-c&=0 .
+ \end{aligned}
+\]
+To prove independence on this smaller space, argue by contradiction.
+Suppose the first equation for $(x,y)\in R$ plus $\lambda$
+times the last vanishes identically. Varying $z$ gives
+$y=\lambda z_0$. Evaluation at $(w_i,0)$ gives
+$B(x,u_i)=\lambda c_i$. If $\lambda=0$, then $B(x,u_j)=0$
+also for every $j\ne0,i$ by orthogonality. Hence $x=0$
+since the old vectors span $V$.
+
+If $\lambda\ne0$, use $x/\lambda$ to restore index $0$ in
+the \emph{first} realization. The pairing with $u_i$ is correct
+by the evaluation just made, and all others by orthogonality.
+Its square is $C(z_0,z_0)$ since $(x,\lambda z_0)\in R$.
+This contradicts failure. It is here that the last equation
+saves a dimension.
+
+Now $\dim L=a_i+t$, so
+\[
+             r+|J|\le a_i+t+m-r-1.
+\]
+Since $r\ge a_i$, this gives \eqref{saving}.
+
+\subsection{Counting the indices}
+Begin with $i$ minimizing $a_i$, say $a_i=a$. After this
+first choice the intersection has dimension $a$.
+Each later choice drops it by $t\ge1$ and covers at most
+$1+|J|\le m-a+t\le(m-a+1)t$ new indices.
+The drops sum to at most $a$. Including index $0$ and using
+\eqref{N:first},
+\[
+           n\le 1+(2m-2a+1)+a(m-a+1)
+              =(a+2)(m-a+1)\le \cutoff .
+\]
+\end{proof}
+
+\section{Extension by one variable}\label{sec:putback}
+
+A minimal failure can involve quadratically many variables.
+ The two groups
+at the end of \S\ref{sec:groups} give the worst possible answer.
+
+\begin{theorem}\label{putback}
+Let $\Sigma$ be real positive definite of order $n\ge2$.
+If every single deletion admits $m\ge0$ factors with strictly
+positive noise, then $\Sigma$ admits $2m+1$ factors with strictly
+positive noise. The bound is sharp for every $m$, and equality
+in the minimum number of factors requires $n=2m+2$.
+Given rational $\Sigma$ and rational noise diagonals witnessing
+the hypotheses, one can find such a rational noise diagonal
+in polynomial bit time.
+\end{theorem}
+
+\begin{proof}
+For $m\ge1$ the last example of \S\ref{sec:groups} proves sharpness.
+For $m=0$ use two variables with nonzero covariance.
+Subtracting the smallest eigenvalue times the identity gives
+the upper bound $n-1$. Put $r=m+1$. It remains to show that
+$n>2r$ gives the stronger bound $2m$.
+
+\subsection{Inverse covariances}
+
+Put $Q=\Sigma^{-1}$. For positive diagonal $D$, the matrices
+$\Sigma-D$ and $D^{-1}-Q$ have equal rank by the inverse
+difference identity, and either is positive semidefinite exactly
+when the other is, by order reversal. Thus we need a positive
+semidefinite completion of the off-diagonal entries of $-Q$.
+Its sum with $Q$ will automatically be positive diagonal.
+This is the dual Frisch problem \cite[\S4.2, Lemma~8]{frisch}.
+
+For each deletion $i$, take the reciprocals of its noise variances
+and insert a zero at $i$ to obtain $y^i$. Then
+\[
+       A_i=\diag(y^i)-Q
+       \quad\text{has rank at most }r
+       \quad\text{and exactly one negative eigenvalue}.
+\]
+Indeed its pivot at $i$ is $-Q_{ii}$. The Schur complement is
+$\diag(y^i_{-i})-(\Sigma_{-i,-i})^{-1}$, the positive semidefinite
+matrix from the deletion.
+
+Say that a proper subset $B$ works for a symmetric matrix $T$
+with the prescribed off-diagonal entries if
+\[
+       T[B,B]\text{ is positive semidefinite},\qquad
+       \rk T[B,B]=\rk T[:,B]=h .
+\]
+We can then complete the off-diagonal entries in
+$h+|B^c|-1$ dimensions. Use a nonsingular principal minor
+on $h$ indices of $B$ to project all vectors onto the span of
+the Gram vectors on $B$. Indeed the Schur complement has
+zero columns on the rest of $B$ by the rank equality.
+Complete its remaining off-diagonal entries on $B^c$ in
+$|B^c|-1$ dimensions by shifting the diagonal as before.
+
+\subsection{Common comparison columns}
+
+For two symmetric matrices differing only on the diagonal, let
+$s$ be the number of differences and $a$ the rank of the common
+columns. The sum of the ranks is at least $s+2a$.
+Indeed the column spaces intersect in dimension at least $a$.
+Their sum contains the $s$ coordinate vectors at the differences,
+and its projection on the remaining coordinates has dimension $a$
+by symmetry.
+
+For $T=\diag(y)-Q$ and $B\subseteq[n]$ put
+\[
+             d_T(B)=|B|-2\rk T[:,B].
+\]
+Start with the common columns of any two distinct deletion
+matrices $A_i,A_j$. On this set $C$ take $y$ to have their
+common positive values. By the rank inequality just proved,
+$d_T(C)\ge n-2r>0$. Improve the choice by either of two moves.
+\begin{enumerate}
+\item Replace $C$ by a proper subset $L$ if $d_T(L)\ge d_T(C)$.
+\item For any $i\in C$ extend to all indices, using $y^i$
+outside $C$, if this gives $d_T([n])>d_T(C)$.
+\end{enumerate}
+All retained values are positive. Each move increases
+$(d_T(C),-|C|)$ lexicographically, so at most $O(n^2)$ moves
+are possible. When neither applies put $d=d_T(C)$,
+$k=\rk T[:,C]$ and $t=n-|C|$. Values of $y$ outside $C$
+remain free.
+
+For $i\in C$ put $C_i=\{l\in C:y_l=y^i_l\}$.
+In particular $i\notin C_i$. We claim
+\begin{equation}\label{eq:putbackhalf}
+           d_T(C_i)\ge\frac{d+n-2r}{2}>\frac d2 .
+\end{equation}
+For this comparison extend $T$ on $U=C^c$ with the values $y^i_l$.
+Its rank $k'$ satisfies $k'\ge k+t/2$ since the second move is unavailable.
+The rank of its common columns with $A_i$ on $C_i\cup U$ is
+at least $\rk T[:,C_i]+k'-k$ by submodularity of column rank.
+
+Applying the rank inequality to $T,A_i$ gives
+\[
+    |C|-|C_i|+2\rk T[:,C_i]\le r+2k-k'
+                                 \le r+k-t/2 .
+\]
+This proves \eqref{eq:putbackhalf}.
+
+For distinct $i,j\in C$ put $B=C_i\cap C_j$. By supermodularity
+and the choice of $C$,
+\begin{equation}\label{eq:putbackintersection}
+        d_T(B)\ge d_T(C_i)+d_T(C_j)-d_T(C_i\cup C_j)
+                     \ge n-2r .
+\end{equation}
+If such a $B$ works with $h=\rk T[:,B]\ge1$, then the
+completion rule gives
+\[
+         h+n-|B|-1=n-d_T(B)-h-1\le 2r-2=2m .
+\]
+If $h=0$, then $B$ is nonempty by \eqref{eq:putbackintersection},
+so $T$ has a zero column. That variable is independent of
+the others since $Q$, hence $\Sigma$, splits off a singleton.
+Extend its deletion by a zero loading, using at most $m$ factors.
+
+\subsection{Balancing the column weights}
+
+For $B\subseteq C$ write $p_B(l)$ for entry $l$ on the diagonal
+of the Euclidean orthogonal projection onto the row space of
+\[
+       T[:,B]\diag\bigl(\sqrt{c_l/y_l}:l\in B\bigr),
+       \qquad 0<c_l\le1 .
+\]
+These numbers sum to $\rk T[:,B]$. They can only increase
+on restricting $B$ while retaining $l$. Indeed $p_B(l)$ is
+the maximum of $x_l^2/\|x\|^2$ over nonzero vectors in that
+row space, with value zero for the zero space.
+
+We can choose the $c_l$ so that
+\begin{equation}\label{eq:putbackcap}
+         p_C(l)\le1/2,\qquad c_l<1\ \Longrightarrow\ p_C(l)=1/2 .
+\end{equation}
+Apply Theorem~\ref{cap} with $q=2$ to the columns
+of $T[:,C]\diag(y_l^{-1/2})$. Its sole hypothesis holds
+precisely because no proper subset can replace $C$ in the
+first move. Equivalently deleting any one index leaves two
+disjoint bases. This is also the rigidity criterion for a batch
+of tests in \S\ref{test}.
+
+Give $l$ weight $w_l=1-2p_C(l)$. These weights are nonnegative
+and sum to $d$. Draw an arrow from $i$ to $j$ if
+$j\in C_i$ and $p_{C_i}(j)<1/2$. The total weight reached
+from $i$ is at least
+\[
+        \sum_{j\in C_i}(1-2p_{C_i}(j))=d_T(C_i)>d/2 .
+\]
+Here we used monotonicity of the projection entries and dropped
+nonpositive terms. Thus some pair has arrows in both directions.
+Otherwise multiplying by $w_i$ and summing gives a total at most
+$\sum_{i<j}w_iw_j\le d^2/2$ instead of strictly more.
+
+\subsection{Two representations on intersecting column sets}
+
+Take such a pair $i,j$ and put $B=C_i\cap C_j$. We show
+that $B$ works. By \eqref{eq:putbackcap} and monotonicity
+$c_i=c_j=1$. We claim that there are coefficient vectors
+$\alpha,\beta$ supported on $C_j,C_i$ respectively with
+\begin{equation}\label{eq:putbackshort}
+   T\alpha=Te_i,\qquad \sum_{l\in C_j}y_l\alpha_l^2<y_i/2,
+   \qquad T\beta=Te_j,\qquad \sum_{l\in C_i}y_l\beta_l^2<y_j/2 .
+\end{equation}
+Indeed let $q$ be the projection of the coordinate vector $e_i$
+onto the scaled row space for $C_j$. Then $e_i-q$ lies in
+the kernel of the scaled matrix. Taking
+$\alpha_l=\sqrt{y_i c_l/y_l}\,q_l$ on $C_j$ gives the first
+identity and a cost at most $y_i\|q\|^2=y_i p_{C_j}(i)<y_i/2$.
+Interchange $i,j$ for $\beta$.
+
+If $B$ fails to work, take $a$ supported on $B$ with
+$a^\top T a\le0$ and $Ta\ne0$. Such a vector exists either
+from a negative square or from the rank difference.
+Zero the coordinates on $B$ in both $\alpha,\beta$, obtaining
+$\alpha',\beta'$ with disjoint supports. Choose $b,c$ not both
+zero so that $x=b\alpha'+c\beta'$ satisfies $a^\top Tx=0$.
+By \eqref{eq:putbackshort} and positivity of $Q$,
+\[
+                  x^\top Tx < (b^2y_i+c^2y_j)/2 .
+\]
+For the reverse bound put $z=x+b(e_i-\alpha)$. We have
+$Tz=Tx$, and $z$ is supported on $C_i\cup\{i\}$ with $z_i=b$.
+Since $A_i a=Ta\ne0$, $a^\top A_i a\le0$ and $a^\top A_i z=0$,
+we have $z^\top A_i z\ge0$. Indeed modulo the radical of a form
+with just one negative direction the perpendicular of a nonzero
+vector of nonpositive square is positive semidefinite. Therefore
+\[
+             x^\top Tx=z^\top Tz=z^\top A_i z+b^2y_i\ge b^2 y_i .
+\]
+Likewise $x^\top Tx\ge c^2y_j$, a contradiction.
+
+\subsection{Computing the noise diagonal}
+
+The first move is available exactly when for some $l\in C$ the
+set $H=C\setminus\{l\}$ fails to contain two disjoint bases
+of size $k$, by the union formula \cite[Theorem~4]{union}.
+The matroid intersection algorithm \cite[Theorem~4]{inter17}
+finds both the optimum and a minimizing set. Explicitly, on
+two copies of $H$ intersect the direct sum of the two column
+matroids with the partition matroid allowing one copy per
+index. In a minimizing set in the intersection formula take
+$L$ to be the indices with both copies present. The partition
+rank of its complement is $|H\setminus L|$ and the direct sum
+rank is at least $2\rk T[:,L]$. This extracts a set for the
+first move whenever the optimum is below $2k$. The second move
+uses just rank tests.
+
+The weights serve only to prove existence. Test all pairs in
+the final $C$ until $B=C_i\cap C_j$ works. To complete the
+residual on $B^c$, make all but the last row and column a
+positive definite block by strict diagonal dominance with
+positive diagonal. Set the last diagonal to give zero Schur
+complement. This works also for the initial bound $n-1$ by
+completing $-Q$ off its diagonal. All rank and independence
+tests use columns from the original rational data and $Q$.
+The construction has polynomial bit cost by determinant bounds.
+Taking reciprocals of the resulting positive diagonal returns
+the required noise variances. In the independent-variable case
+use its variance together with the supplied deletion witness.
+\end{proof}
+
+\subsection{How the rank test changes with matrix size}
+
+The same proof gives more when there are many variables.
+Put
+\[
+   H=\max\{0,\lfloor(m-1)/2\rfloor\},\qquad
+   N_s=(s+2)(m+1-s)\quad(0\le s\le H).
+\]
+These orders increase strictly from $N_0=2m+2$ to
+$N_H=\cutoff$. Indeed $N_s-N_{s-1}=m-2s$ for $1\le s\le H$.
+
+\begin{corollary}\label{putbackorders}
+Under the hypotheses of Theorem~\ref{putback} the minimum
+number of factors is at most
+\[
+ \begin{cases}
+ n-1 & 2\le n\le N_0,\\
+ 2m+1-s & N_{s-1}<n\le N_s,\quad 1\le s\le H,\\
+ m & n>N_H.
+ \end{cases}
+\]
+The bound is attained for every $n\le N_0$, at each $N_s$,
+and for every $n>N_H$. The polynomial bit bound for finding
+a noise diagonal still holds.
+\end{corollary}
+
+\begin{proof}
+Suppose $n>2r$ and keep the notation of the proof of
+Theorem~\ref{putback}. If for some $l\in C$ the column
+$Te_l$ is spanned by the columns on $C_l$, take
+$u=e_l-\eta$ with $\eta$ supported on $C_l$ and $Tu=0$.
+Then $A_lu=-y_l e_l$ and $u^\top A_lu=-y_l<0$.
+In the basis consisting of $u$ and all $e_j$ with $j\ne l$,
+the form $A_l$ splits off this negative line. Thus
+$A_l+y_l e_l e_l^\top$ is positive semidefinite of rank at
+most $r-1=m$, as required.
+
+Otherwise every $Te_l$ lies outside the span on $C_l$.
+Write $a=n-2r$ and $b=(d-a)/2=r-k-t/2\ge0$.
+For any nonempty $Y\subseteq C$ choose $l\in Y$ and replace
+$Y$ by $Y\cap C_l$. Its column rank drops by at least one.
+By supermodularity, the first move being unavailable, and
+\eqref{eq:putbackhalf}, we have
+\[
+  d_T(Y\cap C_l)\ge d_T(Y)+d_T(C_l)-d\ge d_T(Y)-b .
+\]
+Iterating to the empty set proves $d_T(Y)\le b\rk T[:,Y]$.
+
+Take the pair with arrows in both directions, and put
+$B=C_i\cap C_j$, $h=\rk T[:,B]$. The two columns $Te_i,Te_j$
+are independent modulo the span on $B$. Indeed $C_i$ contains
+$B\cup\{j\}$ but does not span $Te_i$, and likewise for $C_j$.
+Thus $k\ge h+2$. By \eqref{eq:putbackintersection},
+\[
+       0<a\le d_T(B)\le hb\le h(r-k)\le h(m-1-h).
+\]
+Consequently $n\le(h+2)(m+1-h)$ and completion on $B$
+uses at most $2m+1-h$ factors. Replacing $h$ in these bounds
+by $\min\{h,m-1-h\}$ preserves the order bound and can only
+weaken the factor bound. The resulting index lies between
+$1$ and $H$, proving the claims, including the case $n>N_H$.
+For rational data test the spans first. In the remaining case
+test all pairs for a set $B$ that works and meets the stated
+factor bound.
+
+To see sharpness at $N_s\ge4$ take $g=s+2$ groups of size
+$l=m+1-s$. More generally, for $4\le n\le N_0$ take two
+groups as equal in size as possible. Write $l_\alpha\ge2$
+for their sizes in either construction. Use the matrix
+$A=cI-2J$ with $c=2g-1$ as in \S\ref{n:obstruction}, with margins
+$(l_\alpha-1/2)c$ in group $\alpha$. The covariance is positive
+definite. Indeed the least eigenvalue of $A$ is $-1$, and
+Cauchy--Schwarz bounds the square of each group sum by
+$l_\alpha$ times the sum of squares in the group, less than the
+corresponding margin times that sum whenever it is nonzero.
+After a deletion in group $\alpha$, \S\ref{n:obstruction} uses
+$g+l_\alpha-3\le m$ factors and respects these strict margins.
+
+For clarity, the lower bound in Proposition~\ref{jump} works
+with these sizes. In its notation every positive correction
+$e_\alpha$ is less than $(l_\alpha-1/2)c/l_\alpha<c$
+and costs at least $l_\alpha-1$ dimensions in $D_\alpha$.
+At least two corrections must be positive since a single one
+would have to reach $\gamma_\alpha=c$ even with all negative
+corrections set to zero. The common images and the difference
+spaces of negatively corrected groups together cost at least
+$g-1$ dimensions, as in that proof. Thus the required dimension
+is at least $g-1+2(l-1)=2m+1-s$ at $N_s$ with $l\ge2$,
+and at least $1+(l_1-1)+(l_2-1)=n-1$ in the two-group case.
+For $n=2,3$ take $4I-J$. Every positive semidefinite completion
+of the off-diagonal entries is a positive diagonal minus $J$,
+of rank at least $n-1$, and the deletions need only $n-2$
+factors. Finally, for $n>N_H$ take $m$ independent pairs with
+unit covariance and variances two, and all remaining variables
+independent of variance one. The pairs require exactly $m$
+factors by their nonsingular cross minor.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Orders just below a breakpoint}
+
+\begin{proposition}\label{putbacknear}
+Suppose $1\le s\le H$ and $N_{s-1}<n<N_s$.
+If $N_s-n<s$, then $2m-s$ factors suffice under the hypotheses
+of Theorem~\ref{putback}, with the same polynomial bit bound.
+For $n=N_s-1$ in this range the bound is attained.
+\end{proposition}
+\begin{proof}
+Write $\delta=N_s-n$ and use the notation of
+Corollary~\ref{putbackorders}. Suppose the direct span test fails.
+We may enlarge each $C_i$ to include all columns of $C$ in its
+span. Indeed, if $l\in C\setminus C_i$ and $Te_l=T\eta$ with
+$\eta$ supported on $C_i$, then $l\ne i$ and
+\[
+    A_i(e_l-\eta)=(y_l^i-y_l)e_l .
+\]
+In the basis replacing $e_l$ by $e_l-\eta$ this splits off
+a nonzero diagonal entry. It must be positive since the remaining
+block has a negative entry at $i$. Changing $y_l^i$ to $y_l$
+removes that positive line, preserving the rank bound and the
+one negative eigenvalue. This increases $d_T(C_i)$ and keeps
+\eqref{eq:putbackhalf} valid. The arrow argument and the proof
+that a pair with arrows in both directions gives a set that
+works therefore apply to these enlarged sets as well.
+
+Suppose no such pair gives the claimed bound by completion.
+For each such pair $i,j$, we must have
+$h=s$ and $d_T(B)=a$, since $h\ge s$ and $d_T(B)\ge a$.
+Thus both inequalities in \eqref{eq:putbackintersection} are
+equalities. In particular
+\[
+ d_T(C_i)=d_T(C_j)=d-b,\qquad C_i\cup C_j=C,
+\]
+where the union uses the strict inequality for proper subsets of $C$.
+It follows that $b$ is integral and $t$ is even. Since $a\le sb$,
+\[
+ \delta=s(m-1-s)-a\ge s(k-s-2+t/2).
+\]
+As $k\ge s+2$ and $\delta<s$, we get $k=s+2$ and $t=0$.
+
+Put $L=m+1-s=b+2$, so $n=kL-\delta$. We have $2\delta<L$
+because $\delta<s$ and $\delta<N_s-N_{s-1}=m-2s$.
+For every $l\in C$ the span on $C_l$ is a hyperplane in the
+column space. It excludes $Te_l$, and its rank is at least $k-1$
+since
+\[
+  b\rk T[:,C_l]\ge d_T(C_l)\ge d-b=(k-1)b-\delta>(k-2)b.
+\]
+For each $l$ choose a functional with this hyperplane as its
+kernel. Its support on the columns is contained in
+$S_l=C\setminus C_l$, which has size at most $b+2=L$.
+A basis of the chosen functionals covers all columns since each
+functional is nonzero on its own column. Thus the basis has
+$k$ members, since $n>(k-1)L$.
+
+In these coordinates at least $n-(k-1)L=L-\delta>L/2$ columns
+lie on each coordinate axis, by omitting the corresponding
+functional. Consequently every chosen functional uses only one
+coordinate, since two axes would give support larger than $L$.
+Each axis class $P$ has at least three columns since
+$L-\delta> s+1$. Choose $l\in P$ with $p_P(l)<1/2$.
+By the enlargement, $S_l$ consists of all columns having
+nonzero coordinate on this axis. In particular $C_l$ contains
+every other axis class. The representatives of any two axes
+therefore have arrows in both directions by monotonicity.
+The equality $d_T(C_l)=d-b$ forces each of their supports
+$S_l$ to have size $L$, and the union equality forces these
+supports to be disjoint. This would give $n\ge kL$, a contradiction. The enlargement and the ensuing
+pair tests still take polynomial bit time.
+
+For $n=N_s-1$ shorten one group by one in the sharp example
+of Corollary~\ref{putbackorders}, adjusting its margin as there.
+The two smallest groups now have sizes $L-1,L$. The same lower
+bound gives $s+1+(L-2)+(L-1)=2m-s$.
+\end{proof}
+
+\Needspace{43\baselineskip}

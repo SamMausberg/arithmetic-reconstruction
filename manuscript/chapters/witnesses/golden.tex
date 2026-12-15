@@ -1,0 +1,222 @@
+\section{One missing vector}\label{fw:sec:golden}
+
+Suppose $T$ preserves a decomposition $X\oplus Y$ and gives
+isomorphisms of $k[T]$-modules
+\[
+       T(X\oplus Y)\simeq X,\qquad TX\simeq Y.
+\]
+Then the dimensions of $T^jX$ and $T^jY$ satisfy the Fibonacci
+recurrence, read backwards. In finite dimension this forces
+$X=Y=0$. If the first image is allowed to miss one vector,
+there are examples of arbitrarily large dimension. We shall
+measure the proportion of $X$ even when all these relations
+hold only approximately.
+
+Let $\phi=(1+\sqrt5)/2$ and $q=1/\phi$. Use ten $N\times N$
+matrices $E,T,U,V,J,K,A,B,C,D$ and put $F=I-E$. The intended
+projection onto $X$ is $E$. We express the two isomorphisms by
+\begin{equation}\label{fw:eq:fib}
+ \begin{array}{rcl@{\qquad\qquad}rcl}
+ E^2&=&E & TE&=&ET\\
+ EU&=&U & FV&=&V\\
+ UJ&=&E & VK&=&F\\
+ U&=&AT & V&=&CTE\\
+ BU&=&T & DV&=&TE\\
+ TU&=&UT & TV&=&VT .
+ \end{array}
+\end{equation}
+
+Let $d_0,d_1$ be the ranks of the two errors in the first row,
+in that order. Let $a$ be the sum of the eight error ranks in
+the next four rows, and $b$ the sum for the last row. Thus
+$\delta=d_0+d_1+a+b$ is the total error.
+
+\begin{theorem}\label{fw:thm:fib}
+For arbitrary substitutions over any field,
+\begin{equation}\label{fw:eq:gold}
+        |\rk E-qN|\le d_0+4d_1+2a+3b\le4\delta.
+\end{equation}
+There are substitutions in growing dimensions with $\delta=1$,
+all ten variables partial permutation matrices and $E$ a
+coordinate projection.
+\end{theorem}
+
+\begin{proof}
+For $j\ge0$ put $t_j=\rk T^j$ and
+\[
+ x_j=\rk(T^jE),\quad y_j=\rk(T^jF),\quad
+ \lambda_j=x_j+y_j-\rk T^j .
+\]
+The images of $T^jE$ and $T^jF$ span $\im T^j$, so $\lambda_j$
+is the dimension of their intersection. We claim that
+\begin{equation}\label{fw:eq:lambda}
+                   0\le\lambda_j\le d_0+j d_1 .
+\end{equation}
+Indeed, write $P=T^j$. If $z=PEu=PFv$, put $w=Eu-Fv$.
+Then $Pw=0$ and
+\[
+           z=(PE-EP)w+P(E-E^2)(u+v).
+\]
+The commutator of $E$ with $T^j$ has rank at most $j d_1$ by
+telescoping. This proves the claim.
+
+Write $a=u_0+v_0$ and $b=u_1+v_1$, separating the left and
+right columns of \eqref{fw:eq:fib}. Compare the ranks along
+each of the following rows.
+\[
+ \begin{array}{ccccc}
+ T^jE& T^jU& UT^j& T^{j+1}&\\
+ T^jF& T^jV& VT^j& TET^j& T^{j+1}E
+ \end{array}
+\]
+For instance, $EU=U$ and $UJ=E$ up to their errors give the two
+inequalities comparing the first two ranks in the first row. Similarly
+$U=AT$ and $BU=T$ compare the next pair after right multiplication
+by $T^j$. Each commutator with $T^j$ costs at most $j$ times the
+one-step rank. Thus
+\[
+ |x_j-\rk T^{j+1}|\le u_0+ju_1,\qquad
+ |y_j-x_{j+1}|\le v_0+j(v_1+d_1).
+\]
+
+In the absence of errors we have $x_j=x_{j+1}+y_{j+1}$ and
+$y_j=x_{j+1}$. To eliminate the expanding direction, put
+$z_j=x_j-qt_j$. Since $q^2+q=1$,
+\[
+ z_j+qz_{j+1}
+   = q^2(x_j-t_{j+1})-q(y_j-x_{j+1})+q\lambda_j.
+\]
+Multiply by $(-q)^j$ and sum. The left side telescopes to $z_0$,
+as $|z_j|\le N$. The first two terms on the right contribute
+in absolute value at most
+\[
+ q\sum_{j\ge0}q^j\bigl(a+j(b+d_1)\bigr)
+             =\phi a+\phi^2(b+d_1).
+\]
+It pays to keep the sign of $\lambda_j$. Its contribution is
+the difference of two nonnegative sums. By \eqref{fw:eq:lambda}
+the even and odd sums are bounded, respectively, by
+\[
+         d_0+2q d_1,\qquad q d_0+(1+q^2)d_1.
+\]
+For example $q\sum_{i\ge0}2i q^{2i}=2q$, since $1-q^2=q$.
+Their difference has absolute value at most
+$d_0+(1+q^2)d_1$. Now $\phi^2+1+q^2=4$, which proves
+\eqref{fw:eq:gold}. We have made no assumption on the spectrum
+of $T$.
+
+For the examples we take $(T|_X,T|_Y)$ nilpotent.
+Use Fibonacci numbers $f_0=0,f_1=1,f_{i+2}=f_{i+1}+f_i$. Fix $k\ge1$.
+On $X\oplus Y$ take $E$ to be projection onto $X$. Take $T$ nilpotent
+on the two summands, with counts of chains of length at least
+$j+1$ given respectively by
+\begin{equation}\label{fw:eq:counts}
+ a_j=f_{k-j+1},\qquad b_j=f_{k-j}\qquad (0\le j\le k)
+\end{equation}
+and zero thereafter. The counts are nonincreasing. Take $a_j-a_{j+1}$
+chains of length $j+1$ on $X$ and similarly on $Y$. The dimensions
+are $f_{k+3}-1$ and $f_{k+2}-1$, so $N=f_{k+4}-2$.
+
+\illustration{chain-embedding}{The case $k=4$. Each row is one
+chain. The map $T$ moves a vector one place to the left and
+kills the first vector. The embedding $i$ misses the hollow
+point of the longest chain in $X$.}
+The chain counts on $T(X\oplus Y)$ are $a_{j+1}+b_{j+1}$, equal
+to $a_j$ except for the missing $a_k=1$. Hence there is an intertwining
+embedding $i:T(X\oplus Y)\to X$ of codimension one. Match equal-length
+chains and put the one shortened chain of length $k$ into the
+bottom $k$ positions of a chain of length $k+1$. On $TX$ the counts
+are $a_{j+1}=b_j$, giving an intertwining isomorphism $h:TX\to Y$.
+
+Take $U=iT$ and $V=hTE$, viewing outputs in the full space. Extend
+$i,h$ and their partial inverses by zero on coordinate complements
+to get $A,C$ and $B,D$. Use coordinate right inverses $J,K$ of
+$U,V$ on their images, extended by zero. All equations are exact
+except $UJ=E$, which misses one coordinate. Thus $\delta=1$.
+\end{proof}
+
+\subsection{An irrational minimum after normalization}
+
+Take a diagonal polynomial matrix with first entry $E$.
+Include the twelve differences in \eqref{fw:eq:fib} with
+multiplicities given by \eqref{fw:eq:gold}. Its order is
+\[
+                      1+1+4+8\cdot2+2\cdot3=28 .
+\]
+Every substitution has rank at least $qN$. In the examples only
+$UJ=E$ fails, with weight two. Hence they give
+ranks at most $qN+4$ at arbitrarily large sizes. Thus its
+fractional minimum rank is $q$ over every field, and is never
+attained. Theorem~\ref{fw:thm:trans} gives a graph with fractional
+Haemers bound $b+q$ for an integer $b$. It also gives a partial
+matrix and a system of line--hyperplane pairs with limits of
+the same form. In particular the rationality question of
+Grossmann and Woerdeman \cite[\S5.2(4)]{GW} has a negative
+answer.
+
+\subsection{An explicit integer part}
+
+We give the constants for the construction with one observable
+in \S\ref{fw:subsec:charge}. For every integer $K\ge10^{11}$
+it gives a finite graph with
+\[
+                  \hf(G;k)=12K+\sqrt5-1 .
+\]
+The size of this graph makes a description by equations more
+convenient than a list of edges.
+
+Use $E+F=1$, $W=TE=ET$, $V=CW$ and $DV=W$. Use a common output
+letter for each remaining equality of products. All other equations
+in \eqref{fw:eq:fib} are binary gates. For permutations of three
+slots use at most three adjacent swaps and the reversed word on
+the right in a conjugation. Evaluate products by binary multiplications,
+comparing the two final words directly, with one named inverse
+if needed.
+
+Let $d$ be the excess of a private fit. By
+Lemma~\ref{fw:lem:approx}, a product test costs at most
+$1702d\le\mu=2000d$ in rank. Normalize $1_{01},1_{12}$ and
+choose the $01$ copies of the letters. The $02,12$ copies
+differ from these by at most $\mu,2\mu$, respectively.
+Thus a normalized group multiplication costs at most $r=4\mu$.
+The square relation for a swap bounds its error by $r$ after
+the change of basis. An ordered placement costs at most $12r$
+from six multiplications and six replacements of swaps.
+The longest relation \eqref{fw:eq:stein} uses five placements and
+at most four further multiplications or comparisons. The
+exchange and the word $M(E)$ use fewer. We may therefore
+charge each relation $\epsilon=10^6d\ge64r$.
+
+For the next estimates use $\epsilon$ as the unit of rank error.
+The four relations \eqref{fw:eq:commute} each cost one. The two
+diagonal comparisons give $|a_x-a_x^2|\le2$ and $|d_1-d_xd_1|\le1$
+in those units. The onto rows give $|a_x-I|\le3$, $|d_1-I|\le2$,
+$|d_x-I|\le3$. The $13$ and $31$ comparisons then cost at most
+$4$ and $7$, and either addition costs at most $7$. Replacing
+the inverse in the exchange by identity minus its off-diagonal
+part costs at most $8$, since the square of that part has rank
+at most $2$ and the two diagonal errors cost $6$. Replacing the
+two outer diagonals costs $12$. With the exchange and mixed product
+this gives $|I-b_1^2-c_1^2|\le22$, whence $|I-b_1+c_1|\le33$.
+
+We can correct $b_1$ to $p$ at cost $4$, so $|q+c_1|\le37$. The
+two unit laws yield $|b_x-pb_xp|\le16$ and $|c_x-qc_xq|\le88$.
+A restored ring gate thus costs at most $(7+3\cdot16)+(7+3\cdot88)=326$.
+Restoring $F=I-E$ and all common outputs gives total error in
+\eqref{fw:eq:fib} at most $20\cdot326\epsilon$. The readout differs
+in rank from $2N/\phi$ by at most
+\[
+ (1+12+2\cdot104+8\cdot20\cdot326)\epsilon\le 53000\epsilon .
+\]
+For the last test in Lemma~\ref{fw:lem:objective}, setting
+$Z_0=0$ leaves two components of ranks at most $567d$ and the
+spare component. Thus
+\[
+ \dim\ker Z_0\le(2\cdot567+1)d,\qquad
+ |(M-I)Z_0|\le3\cdot567d+\mu .
+\]
+The sum is at most $5000d$. Together the bounds give
+$C\le10^{11}$ in \eqref{fw:eq:objective} with $2qN$ in place of
+$2m_N$. For the upper bound only $UJ=E$ fails, by rank one,
+and the word $M(E)$ is evaluated exactly. Apply the last
+paragraph of \S\ref{fw:subsec:charge}.

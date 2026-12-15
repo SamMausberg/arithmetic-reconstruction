@@ -1,0 +1,3 @@
+Diagonal triples through length five: 6651
+Triples compared with the two Weyl families in lengths two and three: 1814
+Horn inequality fails in decreasing order at I=(2,), J=(2,), K=(3,): 3 > 2

@@ -1,0 +1,698 @@
+\newcommand{\VP}{\mathsf{VP}}
+\newcommand{\VNP}{\mathsf{VNP}}
+\newcommand{\VPP}{\mathsf{V}\Pi\mathsf{P}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\mathsf v}
+\newcommand{\NP}{\mathsf{NP}}
+
+\noindent
+Fix some entries of a matrix and ask for a completion of rank two.
+Which values can occur in one further position? Suppose they are $a_1,\ldots,a_d$.
+If we knew the equation in that position, we could ask more
+than whether a given answer occurs. For instance,
+\[
+          [t]\prod_{j=1}^d(1-ta_j)=-\sum_{j=1}^d a_j.
+\]
+The list here counts repetitions. Indeed the same root can record
+several completions. We will arrange that the answers are the values of an
+arithmetic circuit as its last $m$ inputs run through the Boolean
+cube. If two assignments give the same answer $c$, give bit $j$ a
+price $g_j$. The two roots then move in different directions.
+Keeping those directions lets us read the assignments themselves,
+even in characteristic two.
+
+\section{The equation of the completion hypersurface}
+
+A pattern specifies which entries are given. Call the other
+entries blanks. The closure of the projection of the matrices
+of rank at most $r$ onto the specified entries is irreducible,
+by the parametrization as a product of two matrices. We take
+Zariski closure over an algebraic closure of the ground field
+$k$. If the image is dense in a hypersurface, write $Q$ for
+its irreducible equation, determined up to a nonzero scalar.
+It can be taken over $k$, since vanishing on the parametrization
+is a system of linear conditions over $k$ on the coefficients.
+All statements about equations refer to polynomial identities,
+including over finite fields.
+
+\begin{theorem}\label{cr:norm}
+Let $C(X,\eta)$ be a division-free arithmetic circuit over $k$,
+with $\eta=(\eta_1,\ldots,\eta_m)$. There are patterns for
+$r=2$ and $r=3$, of order linear in the circuit size including
+its inputs, with $(n-r)^2-1$ blanks. They have the following
+properties.
+\begin{enumerate}
+\item The projection has a hypersurface as its closure. There
+is one specified entry $z$ such that the other specified
+entries are algebraically independent on the rank variety.
+The degree of $Q$ in $z$ is $2^m$.
+\item Put $B=C(X,\eta)+\sum_{j=1}^m g_j\eta_j$, with $g_j$
+new indeterminates. There is an affine substitution of the data
+other than $z$, in the variables $X,g$ and a new scalar $t$, such that
+\begin{equation}\label{cr:main}
+      Q=D(X,g)\prod_{\eta\in\bits^m}\big(z-t B(X,g,\eta)\big),
+      \qquad D(0,0)\ne0 .
+\end{equation}
+For rank three $D$ is a constant. For rank two the substitution
+may use a quadratic extension if $k$ is finite.
+\end{enumerate}
+\end{theorem}
+
+The number of specified entries is $2nr-r^2+1$, one greater
+than the dimension of the rank variety. We do not require
+that every specified entry occur in $Q$. An entry used to
+distinguish the answers is the coefficient $g_j$ of a bit.
+The following observation explains why it pays to keep them.
+
+\begin{proposition}\label{cr:list}
+At any fixed $X$ with $D(X,0)\ne0$, a circuit for the specialized
+equation in $z,g$ at $t=1$ suffices to list all
+$\eta$ with $C(X,\eta)=c$. The number of field operations and
+zero tests is polynomial in the circuit size, $m$ and the number
+of answers. There is no degree restriction on the circuit.
+\end{proposition}
+\begin{proof}
+Let $A$ be the answer set and $a=|A|$. Put $z=c+uZ$, $g=uG$.
+By \eqref{cr:main} the first nonzero term is
+\[
+       u^a\,D(X,0)\prod_{\eta\notin A}(c-C(X,\eta))
+                       \prod_{\eta\in A}(Z-G\cdot\eta).
+\]
+Its linear factors record precisely the answers. We need no
+factorization algorithm. First find $a$ by setting $Z=1,G=0$
+and doubling the truncation order in $u$ until a coefficient
+survives. For a proposed prefix $b_1,\ldots,b_j$ set
+\[
+   G=(x,x^2,\ldots,x^j,0,\ldots,0),\qquad
+   Z=v+\sum_{i=1}^j b_i x^i.
+\]
+In the coefficient of $u^a$ the order in $v$ counts the answers
+with this prefix, since $x$ is an indeterminate. Extend only
+nonempty prefixes, testing both next bits. At most $1+2ma$
+prefixes are tested. Truncating after degrees $a,ma,a$ in
+$u,x,v$ respectively therefore suffices, in every characteristic.
+\end{proof}
+
+Setting $g=0$ loses the directions but preserves the multiplicities.
+In particular, if $C$ evaluates a Boolean predicate by field operations,
+the order at $z=1$ counts its accepting inputs, even when their number
+is a multiple of the characteristic. Here we take $t=1$ and require
+$D(X,0)\ne0$ as before.
+
+\begin{corollary}\label{cr:vp}
+There is a polynomial-time constructible sequence of rank-two
+patterns such that, over any field, polynomial-size arithmetic
+circuits for their reduced equations $Q$, even without a degree
+restriction, imply $\VP=\VNP$ over that field.
+\end{corollary}
+
+Under the separation over every field stated in
+\cite{cr:open,cr:anth}, this excludes polynomial-size circuits
+for the equations over every field. The reduction itself uses
+only a first coefficient and division by a unit.
+
+\begin{corollary}\label{cr:sat}
+There are polynomial-time constructible patterns of rank two
+for which deciding membership in the projected closure is
+NP-complete on a specified family of inputs. The patterns
+depend only on input length. The data may be taken in any
+fixed finite field, or in $\mathbb Q$. Over fields with more
+than two elements the same inputs give the same decision for
+ordinary completion and the multiplicity in $z$ of the tested
+root is the number of satisfying assignments. For rank three
+both conclusions hold also over $\F_2$.
+\end{corollary}
+
+Shitov \cite[Theorem~7]{cr:shitov} reduces polynomial systems
+to ordinary rank-three completion over commutative rings.
+We give the rank-two result over fields in \S\ref{cr:ordinary}.
+Bl\"aser, Ikenmeyer, Jindal and Lysikov \cite{cr:bijl} prove
+hardness results for generalized completion and its border
+version, allowing affine-linear dependencies among entries.
+Here every blank is a separate variable. The passage to the
+closure and to its reduced equation will both use the same
+finite calculation.
+
+\section{Extending the pivot by one row or column}\label{cr:build}
+
+Prescribe an identity pivot of order $r$. In the display
+\[
+           \begin{pmatrix}P&V\\U&R\end{pmatrix}
+               \qquad (P=I_r)
+\]
+rank $r$ is equivalent to $R=UV$. We describe the rows of $U$
+and the columns of $V$. An instruction to take a scalar product
+equal to $c$ means to prescribe the entry $c$ at the corresponding
+position of $R$. All unused positions of $R$ are blank. Every
+new row or column has its own blanks. Apart from the initial
+choices below, we give as many scalar products with earlier
+columns or rows as the number of new blanks, solving a
+nonsingular linear system for them. All other entries in that
+row or column are specified. Thus the whole construction can
+be perturbed one row or column at a time.
+
+\subsection{A cycle with exactly two completions}
+Here is the smallest part of the construction. With the pivot
+at the top left, use four blanks $x,y,u,v$. We write columns
+as tuples in the text.
+\begin{equation}\label{cr:cycle}
+\left(\begin{array}{cc|cc}
+1&0&u&1\\
+0&1&1&v\\ \hline
+x&1&1&1\\
+1&y&1&1
+\end{array}\right)
+\qquad\longrightarrow\qquad
+              xu=yv=0,\qquad x+v=y+u=1 .
+\end{equation}
+At rank three append zeros to the rows and columns outside
+the pivot. The equations give $u(1-u)=0$, and $u$ determines everything
+else. We take $u=\eta_j$ in each of $m$ disjoint copies.
+
+In fact replace the diagonal products by $1+a,1+b$. Then
+$xu=a$, $(1-x)(1-u)=b$, and hence
+\begin{equation}\label{cr:quad}
+       x=1+a-b-u,\qquad u^2-(1+a-b)u+a=0 .
+\end{equation}
+This gives \emph{every} monic quadratic, including a double root.
+
+\subsection{Arithmetic gates at rank two}\label{cr:two}
+
+Store a scalar $a$ as a column $\sig(a)=(a,1)$. The chosen
+bits are already in this form. Input variables and constants
+are specified in such columns. We give the details of two
+operations, since only zero and one are needed as prescribed
+products.
+
+Given $\sig(a)$ with $a\ne0$, append the following rows and
+columns. The second line specifies the product with the
+preceding vector, starting at $\sig(a)$.
+\[
+\begin{array}{c|cccc}
+     & (1,l) & (1,p)&(q,1)& W=(w,0)\\
+   \text{product}&0&0&0&1\\ \midrule
+   \text{answer}&l=-a&p=1/a&q=-1/a&w=-a
+\end{array}
+\]
+Here and below the vectors alternate between rows and columns.
+With another input $\sig(b)$, solve for a fresh row $L=(u,v)$
+by prescribing
+\[
+           L W=1,\qquad L\sig(b)=0.
+\]
+Thus $u=-1/a$, $v=b/a$. There are two ways to finish.
+\begin{itemize}
+\item Take $L\sig(c)=1$. This gives $c=b-a$.
+\item If $b\ne0$, append a column $(0,p')$, a row $(1,q')$
+and a column $\sig(c)$ with successive products $1,1,0$.
+They give $p'=a/b$, $q'=b/a$, $c=-b/a$.
+\end{itemize}
+Every division here requires a nonzero pivot. Conversely these
+same products force each required pivot to be nonzero in any
+solution. In particular the second operation cannot be used
+with $b=0$.
+
+We can now add a nonzero scalar $a$ to an arbitrary $b$ by
+subtracting $-a=0-a$. For nonzero $a,b$, applying negative
+division first to obtain $-1/a$ and then to obtain
+$-b/(-1/a)$ gives $ab$. For arbitrary $x,y$ choose $c,d$ so
+that $c,x+c,d,y+d$ are nonzero. Compute
+\begin{equation}\label{cr:shift}
+\begin{split}
+        x+y&=\big((x+c)+y\big)-c,\\
+        xy&=(x+c)(y+d)-(x+c)d-c(y+d)+cd .
+\end{split}
+\end{equation}
+Each term of the second line is nonzero and can be added to,
+or subtracted from, the partial sum. No condition is imposed
+on that sum.
+
+For \eqref{cr:main} we need the linear systems nonsingular at
+$X=g=0$ on all $2^m$ branches. In an infinite field there
+are just finitely many forbidden shifts for each gate. Over
+a finite field take the shifts outside $k$ in a quadratic
+extension. The inputs to the original gates at the origin
+belong to $k$. This choice works simultaneously for all bits.
+Subtraction gates can also be written with addition and the
+constant $-1$.
+
+\subsection{Arithmetic gates at rank three}
+
+Here $\sig(a)=(a,0,-1)$. To convert the column $(u,1,0)$ of
+\eqref{cr:cycle} append
+\[
+          (1,w,0),\quad (p,1,-1),\quad (1,0,q),
+          \quad \sig(a)
+\]
+with successive products zero. This gives $w=-u$ and $p=q=a=u$.
+
+For the first operand of a gate convert $\sig(a)$ to
+$A=(a,-1,0)$ via the chain
+\[
+          (1,0,w),\quad (p,-1,-1),\quad (1,q,0),
+              \quad (a',-1,0),
+\]
+again with products zero. Indeed $w=p=q=a'=a$. For the
+second operand, $\sig(b)$ gives $(0,b,-1)$ through the row
+$(1,1,w)$, or $(b,1,-1)$ through $(1,0,w)$, by two zero
+products in each case. Call the resulting column $B'$.
+The new row $(1,l,p)$ and output column $\sig(c)$ are determined by
+\[
+          (1,l,p)A=(1,l,p)B'=(1,l,p)\sig(c)=0 .
+\]
+These equations give $l=a$ and $c=p=ab$ or $c=p=a+b$,
+respectively. Every linear system has determinant $1$ or $-1$,
+for all values of the operands.
+
+\subsection{Reading the circuit output in the last entry}
+
+Perform the circuit for $B$. At rank two use a last row
+$(1,w)$ with product zero against $\sig(B)$, giving $w=-B$.
+A fully specified column $(0,-t)$ gives $z=tB$ in this row.
+At rank three use $(1,0,w)$ and $(0,0,t)$ instead. We use no
+other measurement in this last column.
+
+Pad to a square by fully specified rows of $U$ or columns of
+$V$ with no further measurements. Each blank in $U,V$ has
+cost us one specified entry of $R$, including the four
+products per bit. The last entry $z$ is the only extra one.
+Thus there are $(n-r)^2-1$ blanks.
+
+\section{Why the equation specializes with multiplicities}
+\label{cr:finite}
+
+Let $Y$ denote all the data except $z$. Temporarily regard
+them as independent indeterminates. The pivot is now a general
+matrix and our products have the form $UP^{-1}V$. Fix a
+special value with identity pivot, allowing the products
+in \eqref{cr:quad}, at which every subsequent solve is
+invertible on all branches. We work
+in the local ring of the data at this point, extending the
+ground field if necessary. In particular we can divide by
+$\det P$.
+
+\begin{lemma}\label{cr:free}
+Before imposing the last answer $z$, the algebra of the
+completions over this local ring is free of rank $2^m$.
+\end{lemma}
+\begin{proof}
+Under perturbation the four equations are still bilinear in
+their pairs of blanks. The cross products express $v,y$ as
+linear fractional functions of $x,u$, respectively. Their
+two by two matrices specialize to invertible matrices, so each
+numerator and its denominator generate the unit ideal. In any solution
+the denominators are therefore units.
+
+After clearing them the remaining equations have bidegree
+at most $(1,1)$ in $x,u$ and specialize to $xu=a$,
+$(1-x)(1-u)=b$. Eliminate $xu$ by the first equation, solve
+the resulting linear equation for $x$, then obtain a quadratic
+in $u$ as in \eqref{cr:quad}. Each pivot specializes to a unit.
+The monic quadratic gives a free algebra of rank two. Its earlier
+denominators are units there too, since they specialize to
+constants $\pm1$.
+
+Tensor the $m$ algebras. This gives rank $2^m$. Each further
+determinant is a unit because it is nonzero at every geometric
+point of the special fibre. Indeed multiplication by it has
+invertible reduction, hence unit determinant. This works also
+for repeated roots. Solving does not change the algebra, and
+the remaining entries of $R$ are forced.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cr:norm}]
+The lemma gives dominance onto the $Y$ coordinates. Over their
+function field the answer $z$ is the value of the last product
+in a finite algebra of dimension $2^m$. Its characteristic
+polynomial $H(Z)$ is monic of degree $2^m$. The construction
+of the algebra did not use the last column of $V$. Consequently
+the coefficients of $H$ are polynomial in that column, with
+denominators involving only the other data.
+
+On the special family the characteristic polynomial is the
+product on the right of \eqref{cr:main}. The $g_j$ ensure
+that these $2^m$ answers are distinct over the rational function
+field of $X,g,t$. Thus the discriminant of $H$ is nonzero
+over the function field of the general data. Since the rank
+variety on the pivot chart is irreducible, its generic finite
+algebra over the $Y$ coordinates is a field. The characteristic
+polynomial of an element of a finite extension is a power of
+its minimal polynomial. Here the power is one. It follows that
+the image has a hypersurface as its closure and that $H$ is
+its monic equation in $Z$ over the function field.
+
+Clear denominators in $H$ and remove the common factor of
+the coefficients to obtain $Q$. The leading coefficient
+depends only on the data outside the last column, by monicity
+and the denominator observation above. It cannot vanish at
+any of the special points of Lemma~\ref{cr:free}. Indeed all
+coefficients of $H$ lie in the local ring there. An irreducible
+factor of the leading coefficient vanishing at the point would
+therefore divide every coefficient of $Q$, a contradiction.
+
+We obtain \eqref{cr:main} first on the open set where all
+systems are invertible and then identically. The leading
+coefficient is independent of $t$. At rank three it has no
+zero for any $X,g$ over the algebraic closure, so it is
+constant.
+\end{proof}
+
+At rank three we may therefore replace the bits in
+\eqref{cr:main} by roots of arbitrary monic quadratics, counted
+with multiplicity. Use \eqref{cr:quad} for each copy. On simple
+roots the product formula follows as above, and specialization
+gives it for repeated roots. The leading coefficient is constant
+even with the quadratic coefficients free, since the subsequent
+solves have constant pivots.
+
+\section{Sums, products and a single root}
+
+Recall that $\VP$ consists of polynomial families of polynomial
+degree in polynomially many variables computed by arithmetic
+circuits of polynomial size. In $\VNP$ we sum such a family
+over polynomially many additional Boolean variables
+\cite{cr:valiant}. We allow constants from the field.
+
+The calculation used here and again in the ideal proof
+of Theorem~\ref{rt:main} takes place modulo $t^2$. Store a
+polynomial as a pair consisting of its value and first
+coefficient. Addition acts componentwise and
+\begin{equation}\label{cr:pair}
+                 (a,b)(c,d)=(ac,ad+bc).
+\end{equation}
+Thus taking either coefficient costs a constant factor in circuit
+size. In particular for a product of factors $(1,-a_i)$ we obtain
+$(1,-\sum_i a_i)$, with repetitions counted.
+
+\begin{proof}[Proof of Corollary~\ref{cr:vp}]
+For any family $f(X)=\sum_\eta C(X,\eta)$ in $\VNP$, set
+$g=0$ and $z=1$. Equation~\eqref{cr:main} gives
+\begin{equation}\label{cr:ratio}
+                f(X)=-\frac{[t]Q}{[t^0]Q},
+\end{equation}
+with both coefficients given by \eqref{cr:pair}.
+The denominator has a nonzero constant term $a$
+in $X$. To divide, write it as $a(1-h)$ and multiply by
+$a^{-1}\sum_{j=0}^d h^j$, retaining degrees at most
+$d=\deg f$. Carrying the $d+1$ homogeneous parts at each gate
+costs only polynomial size. This works even when the degree
+of $Q$ is large. A quadratic extension can be removed by
+carrying two ground-field coordinates at each gate.
+
+To use a single sequence of patterns, take $s$ bit inputs and
+a programmable circuit with room for $s^2$ gates. At a new
+gate take a linear combination of $1$, the inputs, earlier
+values and all pairs of their products. The coefficients are
+extra inputs. Setting these to constants implements any
+prescribed circuit of the indicated size. The pattern depends
+only on $s$. When fewer than $s$ bits are wanted, multiply the
+desired summand by $\prod_{j>m}(1-\eta_j)$ inside the circuit,
+enlarging $s$ polynomially if needed. This keeps exactly one
+copy of each summand even in characteristic two.
+
+Choose the shifts of \S\ref{cr:two} after programming the
+circuit, so all solves work at the origin of the remaining
+variables. They are specified entries and do not affect the
+pattern. The argument of \S\ref{cr:finite} therefore applies
+to this family as well. It follows from \eqref{cr:ratio} that
+$f$ has polynomial-size circuits.
+\end{proof}
+
+In characteristic zero the same consequence holds for any
+one equation with the right zero set over the algebraic closure.
+Indeed such an equation is a nonzero scalar times $Q^h$,
+by unique factorization and the Nullstellensatz. Formula
+\eqref{cr:ratio} then gives $hf$. In positive characteristic
+this argument requires $h$ prime to the characteristic.
+
+\begin{proposition}\label{cr:products}
+At rank three a restriction of the reduced equations is complete
+under projections for exponential products of polynomial-size
+arithmetic circuits. There is also a sequence for which the
+negative first coefficient at $z=1$ on the indicated restriction
+is $\VNP$-complete under projections.
+\end{proposition}
+\begin{proof}
+Use $\VPP$ for the products of circuits of polynomial size,
+with polynomially many additional Boolean inputs and without
+a degree bound, as in \cite[\S2]{cr:kp}. Normalize $D=1$ in
+\eqref{cr:main} and set $g=0$. This gives a member of $\VPP$.
+Take the programmable circuits above and set $z=0,t=-1$.
+For a product of $C$ over fewer bits program
+\[
+                1+(C-1)\prod_{j>m}(1-\eta_j).
+\]
+This proves completeness by substituting variables and constants.
+
+For sums one wants a programmable circuit of polynomial degree
+also in its programming variables. Here are details. Keep
+components $1,\ldots,s^2$ of positive degree in the ordinary
+and bit inputs at every gate. The component of degree $l$
+can be an arbitrary linear combination of earlier components
+of that degree, products of two earlier components of positive
+degrees summing to $l$, and, for $l=1$, input variables. Use
+a separate programming variable for each coefficient. Constant
+parts of the original gates are field elements and can be
+absorbed in these coefficients. Permit also a variable for
+the constant output and sum the components at the end.
+This simulates the truncation through degree $s^2$ of any
+circuit of size at most $s^2$. Its size is polynomial in $s$.
+In the expansion of a monomial of input degree $l>0$ the
+tree has $l$ input leaves and depth $O(s^2)$, so at most
+$O(ls^2)$ programming factors occur. Thus its degree in all
+variables is polynomial. The negative first coefficient is
+in $\VNP$ by \eqref{cr:main}. The programming and padding for
+sums in the preceding proof show completeness.
+\end{proof}
+
+\subsection{Taking a limit at rank two}
+Every such product can also be obtained at rank two by affine
+substitution and taking a limit. This removes the factor $D$
+without division by a polynomial in $X$.
+Homogenize the circuit $C$ in $X$, giving weight zero to
+$\eta$, with a new variable $h$ and final degree $d$. The
+result is $C^*(X,h,\eta)=h^dC(X/h,\eta)$. It still has a
+small circuit even if $d$ is exponential. Assign formal
+degrees at the gates and equalize the degrees at each addition
+with powers of $h$ computed by repeated squaring.
+
+Use Theorem~\ref{cr:norm} for $C^*$, put $g=0$, replace
+$(X,h)$ by $(uX,u)$ and replace $t$ by $u^{-d}t$. We obtain
+\[
+             D(uX,u,0)\prod_\eta (z-tC(X,\eta)).
+\]
+Setting $u=0$ gives the product up to a nonzero scalar.
+All substitutions before the limit are affine over $k(u)$,
+with the possible field extension in the theorem. In particular
+a limit of small circuits for the equations also gives a limit
+of small circuits for every $\VNP$ family by taking the first
+coefficient in $t$ at $z=1$. For two successive formal limits,
+first approximate $Q$ with a new parameter $v$ and then put
+$v=u^N$ with $N$ larger than all pole orders introduced by
+the affine substitution on its finitely many monomials.
+
+\subsection{Testing one proposed root of a completion equation}
+\begin{proof}[Proof of Corollary~\ref{cr:sat}]
+For each length take a Boolean circuit evaluating a formula
+on a proposed assignment. The formula is supplied as input
+bits. Use as many assignment bits as the length allows,
+requiring unused bits to be zero. Such circuits can be
+constructed in polynomial time, for instance by simulating
+the evaluation algorithm. Express them with NAND gates.
+The resulting arithmetic circuit uses $1-ab$ on Boolean
+inputs. Take $g=0$, $t=1$ and test $z=1$. Every satisfying
+assignment gives one root at $1$ and every other assignment
+one at $0$. The inputs to this restricted problem retain
+the formula bits in specified positions. Thus a satisfying
+assignment certifies membership, and the reduction from
+satisfiability proves NP-completeness.
+
+At rank three every solve works. At rank two over a field
+with more than two elements choose $c\notin\{0,-1\}$, taking
+$c=1$ in characteristic zero. For Boolean operands use
+\eqref{cr:shift} with $d=c$, and compute $1-ab$ by subtracting
+$ab+c$ from $1+c$. This avoids all zero pivots. The extra
+terms $g_j\eta_j$ and their partial sums are zero on the
+specified inputs, so the same shifts work there. Thus
+ordinary completion has exactly the asserted interpretation,
+and Lemma~\ref{cr:free} proves it for the closure, including
+the multiplicity assertion. The argument uses multiplicity
+as an integer, without reducing a count modulo the
+characteristic.
+
+For rank two with data in $\F_2$, use one more copy of
+\eqref{cr:cycle} with the two diagonal products now zero.
+Thus $xu=yv=1$ and $x+v=y+u=1$, so that $u^2+u+1=0$.
+Its two simple roots over $\F_4$ can both serve as $c$.
+Use this column in the computation. Give the extra choice
+its own coefficient $g_0$ to distinguish the answers before
+specialization. For $g_0u$ use shifts $u$ for $g_0$ and $1$
+for $u$, valid at $g_0=0$. The quadratic calculation of
+Lemma~\ref{cr:free} works unchanged, with the two simple
+roots just described. There are two copies of each answer.
+Membership in the closure still tests satisfiability, though
+the extra copy of the cycle has no solution over $\F_2$.
+\end{proof}
+
+The zero set alone need not supply the coefficient in
+\eqref{cr:ratio} in positive characteristic. For example,
+in characteristic $p$ the $p$th power of $Q$ has the same zeros
+and zero first derivative. A uniform polynomial-time test of
+the zeros in Corollary~\ref{cr:sat} would imply
+$\mathsf P=\NP$. A nonuniform polynomial-size arithmetic
+circuit over a fixed finite field gives only a nonuniform
+Boolean circuit by this argument.
+
+\Needspace{16\baselineskip}
+\section{Ordinary completion over a field}\label{cr:ordinary}
+
+\begin{theorem}\label{cr:exact}
+Over a field $k$, deciding whether a partial matrix has a
+completion of rank at most two is polynomial-time equivalent
+to feasibility over $k$ of systems of polynomial equations.
+For systems with integer coefficients, it suffices to specify
+entries zero and one. The constructed matrices contain a
+prescribed identity pivot of order two. For a circuit of $g$
+addition and multiplication gates the construction uses one
+column per wire and at most $147g$ further rows and columns
+in total, apart from the pivot. Count the gates for building
+integer constants when only zero and one are prescribed.
+\end{theorem}
+\begin{proof}
+Represent a system by arithmetic circuits and require its
+outputs to vanish. Conversely one can use the equations for
+a product of two matrices with inner dimension two. Both
+reductions use the given field constants as input symbols.
+
+Suppose $|k|\ge3$. In \S\ref{cr:two} leave the first entry
+of each input column $\sig(x)$ blank. Use new free columns
+$\sig(c),\sig(d)$ for the shifts at each gate. In evaluating
+a solution we can choose $c$ to avoid $0,-x$ and $d$ to avoid
+$0,-y$. No further choices are needed. Conversely the prescribed
+products force each divisor to be nonzero and force exactly
+the answers in \eqref{cr:shift}. To copy a wire, require a
+fresh row $(1,t)$ to annihilate both $\sig(z)$ and a new column
+$\sig(z')$. Then $z=z'=-t$. We may therefore use the same
+wire twice in a gate. Set the output entries to zero in their
+wire columns. Doubling, addition and subtraction build integer
+constants from zero and one.
+
+Count each auxiliary row or column once. Subtraction and negative
+division in \S\ref{cr:two} use at most seven each, including the
+output copy when needed. Addition with a nonzero first input
+and multiplication of nonzero inputs each use at most
+$2\cdot7+3=17$, allowing for the intermediate column and a
+constant. Thus the two lines of \eqref{cr:shift} cost at most
+$2\cdot17+7+3=44$ and $7\cdot17+2\cdot7+10=143$ respectively,
+including the shifts and intermediate columns.
+
+Over $\F_2$ feasibility is in NP, and rank-two completion
+encodes graph three-colourability \cite{garey1976}. Delete isolated
+vertices. With the same pivot give vertex $i$ a free row
+$u_i$ and a free column $v_i$. Require $u_iv_i=0$ and
+$u_iv_j=u_jv_i=1$ on every edge $ij$, with the diagonal
+condition at each vertex. The edge products force every vector
+to be nonzero. Each nonzero row has a unique nonzero orthogonal
+column, so the three possible rows are exactly three colours,
+and adjacent rows have to differ. Every colouring conversely
+gives a completion.
+
+For a direct circuit construction over $\F_2$, write $N(x,y,z)$
+if the three bits are not all equal. Use a triangle in the
+colouring construction. Require its three rows to have product
+one with $\sig(x),\sig(y),\sig(z)$ respectively. The first row
+can have any colour except $(1,x)$, and similarly for the other
+two. The three rows can take distinct colours precisely when
+the forbidden colours are not all the same. This tests $N$.
+
+To impose $z=1+xy$, require $N(x,z,0)$ and $N(y,z,0)$, and for
+two fresh bits $t,u$ require
+\[
+              N(x,y,t),\qquad N(t,t,u),\qquad N(u,z,1).
+\]
+The first two tests force $z=1$ if either input is zero.
+The displayed tests exclude just $x=y=z=1$, since $u=1+t$.
+Thus one NAND costs at most $5\cdot6+4+2=36$, allowing four
+extra columns and two rows to set constants. Put
+$v=x\mathbin{\uparrow}y$, where $\uparrow$ denotes NAND. Then
+$N(v,v,z)$ imposes $z=xy$, at cost $36+6+1=43$. For addition use
+$x+y=(x\mathbin{\uparrow}v)\mathbin{\uparrow}(y\mathbin{\uparrow}v)$.
+The four NANDs and three intermediate columns cost at most $147$.
+\end{proof}
+
+Rank one is elementary. On each component of the bipartite
+graph of specified nonzero entries, a single row or column
+factor determines the others by division. Check consistency
+and reject also if a prescribed zero has both ends forced
+nonzero. All unused factors may be set to zero.
+
+% countcr23
+\section{How long does it take to find a completion?}
+
+The integer multiplicity in Corollary~\ref{cr:sat} gives a
+counting problem even in characteristic three. Its value on
+the indicated inputs is $\#\mathsf P$-complete under
+parsimonious reductions. So is the number of ordinary rank-two
+completions over $\F_3$, even on the same fixed patterns.
+Indeed a Boolean verifier can be written with NAND gates, and
+the construction gives exactly one completion per accepting
+witness. Conversely one can guess the missing entries in their
+unique binary encodings and check the rank. For the multiplicity
+assertion on this family one can simply guess the witness.
+
+Thus polynomial-time decision on the family is equivalent to
+$\mathsf P=\mathsf{NP}$. Polynomial-time computation of the
+multiplicity is equivalent to being able to compute every
+$\#\mathsf P$ function in polynomial time. There is also a
+common upper bound well below enumeration.
+
+\begin{proposition}\label{cr:time}
+Assume the fixed-width counting bounds of
+\cite[Theorem~1.1]{cr:eth}. Fix a finite field and an integer $r$.
+On a partial square
+matrix of order $n$ the number of completions of rank at most
+$r$ can be computed in polynomial space and deterministic time
+\[
+      2^{O(n\log\log n/\sqrt{\log n})}.
+\]
+With $O(n)$ specified entries, in particular on the patterns
+of Theorem~\ref{cr:norm}, the time is
+$2^{O(n/\sqrt{\log n})}$. The respective bounds also suffice
+to find a completion if one exists.
+\end{proposition}
+\begin{proof}
+For each $j\le r$ count factorizations $UV$ with inner dimension
+$j$ and both factors of rank $j$. Each row of $U$ and column
+of $V$ takes a value from a fixed finite alphabet, so altogether
+we need $O(n)$ bits. Exclude unused codes. For each specified
+entry exclude by one clause apiece all pairs of values giving
+a wrong scalar product. The clause width is bounded in terms of
+the field and $r$ alone. In particular a dense list of observations
+increases the number of clauses without increasing the number of
+variables at this step.
+
+To test full rank, scan the rows of $U$ and the columns of $V$,
+retaining the subspace spanned so far. There are constantly many
+states. The initial, transition and final conditions use $O(n)$
+further bits and clauses of bounded width, and each valid scan
+has a unique history. Pad shorter clauses by repeating literals.
+With $m$ observations there are $O(n)$ variables and
+$O(n+m)$ clauses.
+
+Apply the two bounds of \cite[Theorem~1.1]{cr:eth}.
+For each matrix of rank $j$ a choice of basis of the column
+space determines exactly one factorization. Divide by
+$|\mathrm{GL}_j|$ in the integers and sum over $j$.
+The empty basis handles rank zero. For search, fix the bits of
+the factors one at a time, preserving a positive count. This adds
+only $O(n)$ unit clauses. The sparse bound also follows from
+\cite[Theorem~1]{cr:ethc} by the linear-size conversion to
+three-literal clauses with one consistent assignment to the
+gate bits.
+\end{proof}
+
+The cited bounds would rule out an exponential lower bound in
+the side length even for exact counting.
+The proof uses a fixed field and a fixed rank. It gives no
+corresponding time bound at the ranks in Valiant's rigidity
+problem.

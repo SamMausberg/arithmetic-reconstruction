@@ -1,0 +1,1157 @@
+\input{notation}
+\section{Distances between marked integral models}\label{sec:positions}
+Let $R$ be a discrete valuation ring with fraction field $K$,
+uniformizer $\pi$ and residue characteristic $p>0$. Fix a finite
+group scheme $G/K$ of order $m$, with $n=v_p(m)>0$. A marking
+identifies the generic fibre of a model with $G$. Taking functions
+therefore identifies marked finite flat models with Hopf orders
+in $\OO(G)$, the full $R$-lattices stable under all Hopf operations. We shall measure the distance between two orders even when neither contains the other. For $n=2$ this will solve the problem of prescribing all subchains.
+
+\subsection{Two moments of the relative position}
+For orders $A,B$ write $z(A,B)$ for the sorted exponents in a basis of $B$ in which $A$ is diagonal. Negative exponents are allowed. Let $\mu$ and $V$ be their mean and variance, each computed with denominator $m$. Define
+\begin{equation}\label{moments}
+ S(A,B)=\frac{2\mu}{p-1},\qquad
+ D(A,B)^2=\frac{12V}{p^2-1},\qquad
+ \delta(A,B)^2=D(A,B)^2-\frac{S(A,B)^2}{n}.
+\end{equation}
+When $A\subset B$ these are the sum of the padded weights, the sum of their squares and the sum of their squared deviations from their mean, respectively. This follows by sampling each digit independently and uniformly. In particular $S$ is a difference of heights, since the sum of the $z_i$ is a determinant valuation.
+
+\begin{lemma}\label{signed}
+For arbitrary $A,B$ there are integers $x_i$, possibly negative, such that
+\[
+          \sum_j T^{z_j(A,B)}=\frac{m}{p^n}\prod_{i=1}^n F_{x_i}(T).
+\]
+Consequently $S=\sum x_i$ and $D^2=\sum x_i^2$. In particular $\delta^2\ge0$.
+\end{lemma}
+\begin{proof}
+Filter $\bar B$ by the images of $\{x\in B:\pi^j x\in A\}$ for all $j\in\Z$. The tensor basis argument of Theorem~\ref{weights} gives a graded Hopf algebra with the indicated Laurent polynomial. The unit has degree zero by integrality of the counit on both orders.
+
+Extend the residue field to an algebraic closure. Every homogeneous element of nonzero degree is nilpotent by finite support. Thus translation by a geometric point preserves the grading, and all local components have the Hilbert series of the identity component. This component is a graded subgroup. Indeed its defining idempotent has degree zero, since the grading torus fixes every point, and the product of two finite local schemes over this field is local.
+
+Apply the digit bases of Theorem~\ref{weights} to its local algebra.
+The derivations work in arbitrary degrees, giving one factor per
+cotangent lift, even in degree zero. The remaining factor is the number of components. Extract its $p$-part using $F_0=p$.
+\end{proof}
+
+The signs need not be determined by the polynomial. For instance $(-3,1,2)$ and $(-2,-1,3)$ give the same product, since $F_{-a}=T^{-(p-1)a}F_a$. Two signed weights, on the other hand, are determined by their sum and sum of squares.
+
+\subsection{Convexity of distance}
+Pass to the completion of the base and allow finite extensions in a fixed algebraic closure, keeping $v(\pi)=1$. Identify orders that agree over a common extension. We can now interpolate at every rational time. The distances in \eqref{moments} are independent of the common extension used to compute them.
+
+\begin{theorem}\label{ordergeometry}
+The function $D$ is a metric and $\delta$ a pseudometric. For either function $d$, the metric completion after identifying points at distance zero is a $\operatorname{CAT}(0)$ space. More precisely, along the interpolation $B_t$ from $B$ to $A$ one has
+\begin{equation}\label{convexorder}
+ d(C,B_t)^2\le (1-t)d(C,B)^2+t d(C,A)^2
+                           -t(1-t)d(A,B)^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+In Smith coordinates multiply the basis vectors of $B$ by $\pi^{t z_i(A,B)}$. The proof of Theorem~\ref{weightcomposition} applies verbatim to the structure coefficients, including negative exponents. This gives Hopf orders at rational times, with
+$d(B_s,B_t)=|t-s|d(A,B)$.
+
+Write $z_i(t)=z_i(B_t,C)$. The minor and pivot calculations in that proof show that these functions extend continuously and piecewise affinely to real times. On each open interval of a finite subdivision their slopes form the list $z(A,B)$ up to permutation. Each partial sum of the first $k$ is concave, and the total is affine. Write $\Delta_k$ for the right derivative minus the left derivative of the $k$th partial sum at a break. The derivative of $\sum z_i(t)^2$ jumps by
+\[
+              2\sum_{k<m}(z_k-z_{k+1})\Delta_k\ \ge\ 0 .
+\]
+The mean is affine. Thus the derivative of $d(C,B_t)^2$ also has nonnegative jumps. Between breaks its second derivative is $2d(A,B)^2$ by \eqref{moments}. Subtracting $t^2d(A,B)^2$ gives a convex function. The chord bound is \eqref{convexorder}.
+
+Symmetry follows by negating the exponents. Nonnegativity of the right side of \eqref{convexorder} gives the triangle inequality by putting $t=d(C,B)/(d(C,A)+d(C,B))$, taking limits at endpoints. If the denominator vanishes use $t=1/2$. Finally $D=0$ means all exponents coincide. The common exponent is zero, since the unit is a primitive lattice vector in both orders.
+
+For completeness, midpoints of Cauchy pairs form a Cauchy sequence. Apply \eqref{convexorder} with $C$ another such midpoint. Its distances to the two endpoints are at most half the other segment length plus the respective endpoint errors. The upper bound tends to zero. Thus the inequality extends first to midpoints in the completion, which are unique by the inequality itself, then to dyadic subdivisions and by continuity to whole segments. This is the squared distance characterization of $\operatorname{CAT}(0)$.
+\end{proof}
+
+% graphsigns
+\subsection{A common basis for a family of models}\label{sec:graphsigns}
+
+Let $X,Y$ be marked models of a commutative group of order $m$, with $n=v_p(m)>0$. The base can be any discrete valuation ring with residue field $l$ of characteristic $p$. Write $Z\subset X\times Y$ for the flat closure of the generic graph, with projections $f:Z\to X$, $g:Z\to Y$. Order the models by domination, so that a map extending the identity points from the larger model to the smaller one. In this order $Z$ is the join and $P=(X\times Y)/Z$ the meet. Raynaud \cite[Prop.~2.2.2]{raynaud} gives the join and existence of the meet. For this quotient description, take the coordinate maps into $P$ with opposite signs. They agree on the generic group. The difference of the maps to any common lower bound vanishes on $Z$ by flatness and descends uniquely to the quotient. We shall compute the four function lattices in a common basis.
+
+Let $a,b$ be the lists of \emph{positive} weights of $f,g$, respectively. For a model $X$ write $A_X=\OO(X)$.
+
+\begin{theorem}\label{graphsigns}
+In Lemma~\ref{signed} one may take the entries of $a$, the negatives of the entries of $b$, and zeros to length $n$. In particular
+\[
+ D(A_X,A_Y)^2=D(A_X,A_Z)^2+D(A_Y,A_Z)^2.
+\]
+In fact there is an $R$-basis of $A_Z$ in which the four orders have exponents
+\[
+\begin{array}{c|cccc}
+ & A_Z & A_X & A_Y & A_P \\ \hline
+ \text{exponents} & 0 & \alpha_i & \beta_i & \alpha_i+\beta_i .
+\end{array}
+\]
+For a uniformly chosen index $i$, the two degrees $\alpha_i,\beta_i$ are independent with the respective laws of the digit sums of $a,b$.
+
+More generally let $Z$ dominate a finite nonempty family $(X_i)_{i\in I}$ of marked models. Put $B_S=\bigwedge_{i\in S}X_i$ for $S\ne\varnothing$ and $B_\varnothing=Z$. Write $G=Z_l$, let $K_i$ be the kernel of $G\to(X_i)_l$, and let $U_i$ be the image of $A_{X_i}$ in $\OO(G)$. The following are equivalent.
+\begin{enumerate}
+\item Addition $\prod_i K_i\to G$ is a closed immersion.
+\item The dimensions at degree zero satisfy
+\begin{equation}\label{zerojoint}
+          \frac{\dim_l\bigcap_i U_i}{m}=\prod_i\frac{\dim_l U_i}{m}.
+\end{equation}
+\item There is one $R$-basis $(e_u)$ of $A_Z$ in which, for \emph{every} $S\subseteq I$,
+\begin{equation}\label{cornerjoint}
+        A_{B_S}=\bigoplus_u R\pi^{\,\sum_{i\in S}\alpha_i(u)}e_u .
+\end{equation}
+Here the $\alpha_i(u)$ are nonnegative integers.
+\item Writing $h(Y)=S(A_Y,A_Z)$ for $Y\le Z$, one has the single determinant equality
+\begin{equation}\label{detcube13}
+                         h(B_I)=\sum_i h(X_i).
+\end{equation}
+\end{enumerate}
+In this case, for uniform $u$ the $\alpha_i$ in any basis as in (3) are independent, each with the digit law for the positive list $a^{(i)}$ of $Z\to X_i$. The positive list for $Z\to B_S$ is $\bigsqcup_{i\in S}a^{(i)}$.
+\end{theorem}
+
+\illustration{rectangle10}{The models sit at the corners in the distance $D$. The list on each side is repeated on the opposite side. The two diagonals meet at their common midpoint.}
+\begin{proof}
+The ratio of the left side of \eqref{zerojoint} to the right side is the order of the kernel of addition. Indeed $U_i=\OO(G/K_i)$ consists of the functions invariant under $K_i$. Invariance under each $K_i$ is invariance under their sum, and passing to a quotient divides the order by the order of the subgroup. This gives (1) $\Leftrightarrow$ (2). Taking determinants gives (3) $\Rightarrow$ (4).
+
+\emph{Opposite sides.}
+Write $h:X\to P$, $k:Y\to P$ for $x\mapsto[x,0]$, $y\mapsto[0,-y]$. The quotient $q(x,y)=h(x)-k(y)$ is subtraction generically, and $hf=kg$. Pull back $h,k,hf$ along $q$. The resulting maps to $X\times Y$ are, up to isomorphism,
+\[
+           \id_X\times g,\qquad f\times\id_Y,\qquad f\times g .
+\]
+Indeed $h(x')=q(x,y)$ means $(x-x',y)\in Z$, and $k(y')=q(x,y)$ means $(x,y+y')\in Z$. For the last map $hf(z)=q(x,y)$ means $(x-f(z),y)=(f(z'),g(z'))$ for a unique $z'\in Z$. Thus $(x,y)=(f(z+z'),g(z'))$, giving the assertion by a change of variables. These identities hold on points over every test scheme.
+
+As in Theorem~\ref{contactlaw}, $A_{X\times Y}$ is free of rank $m$ over the semilocal ring $A_P$. Hence each pullback repeats every Smith exponent $m$ times. Taking products adds exponents in pairs. It follows that the positive lists of $h,k,hf$ are $b,a,a\sqcup b$. In particular $\#a+\#b\le n$.
+
+\emph{Faces.}
+Assume (1). For each $S$ the kernel of $G\to(B_S)_l$ is $\prod_{i\in S}K_i$ and the positive list is the asserted union. To induct, divide $S$ into two nonempty parts $J,L$. The two kernels already computed intersect trivially, so $Z\to B_J\times B_L$ is a closed immersion on the special fibre. It is a closed immersion by Nakayama's lemma on functions. Thus $Z$ is the closure of the generic graph. The preceding calculation gives the union of lists. The kernel contains the product, and Theorem~\ref{weights} gives equality of orders.
+
+\emph{One determinant.}
+The opposite sides give $h(X\wedge Y)+h(X\vee Y)=h(X)+h(Y)$ for $X,Y\le Z$. Order the indices arbitrarily, with $B_{<i}$ the meet before $X_i$ is used, starting at $Z$. Telescoping gives the exact defect
+\[
+                 \sum_i h(X_i)-h(B_I)=\sum_i h(B_{<i}\vee X_i).
+\]
+Each term is nonnegative and vanishes exactly when the join is $Z$. If (4) holds, then at every step $Z$ is the graph closure of the two models being combined. Their special kernels intersect trivially. By induction the preceding kernel is the product of the earlier $K_j$, by the face calculation. Thus each new factor embeds independently of the others, proving (1).
+
+\emph{The common basis.}
+Write $P=B_I$, $Y_i=B_{I\setminus\{i\}}$ and let $H,H_i$ be the images of $G$ in $P_l,(Y_i)_l$, respectively. The map $Y_i\to P$ has positive list $a^{(i)}$ by the opposite side calculation, with the one-index case immediate. On the special fibre its kernel contains the image of $K_i$, hence equals that image by order. Thus $H_i$ is the inverse image of $H$. The natural map
+\[
+             G\longrightarrow \prod_{i,H} H_i
+\]
+to the fibre product over $H$ is an isomorphism. It is the identity on the quotient $H$ and identifies the kernels by the coordinate projections of $\prod_iK_i$. Consequently multiplication gives
+\begin{equation}\label{cubetensor}
+       \OO(G)=\bigotimes_{i,T}\OO(H_i),\qquad T=\OO(H).
+\end{equation}
+
+Filter $\OO((Y_i)_l)$ by the images $F_j$ of the $y\in A_{Y_i}$ with $\pi^j y\in A_P$. The splitting in the proof of Theorem~\ref{weights} gives
+$\operatorname{gr} F=F_0\otimes_l E_i$ for a connected graded algebra $E_i$ with the digit polynomial of $a^{(i)}$. Lift a homogeneous basis of $E_i$ through the filtration. This gives an $F_0$-basis adapted to every step. Since $F_0$ is the algebra of the image of $(Y_i)_l$ in $P_l$, restriction to $H_i$ is extension of scalars along $F_0\to T$. The restricted elements are therefore a $T$-basis of $\OO(H_i)$.
+
+Lift the original adapted elements of degree $\alpha_i(r)$ to $y_{ir}\in A_{Y_i}$ with $\pi^{\alpha_i(r)}y_{ir}\in A_P$. Lift an $l$-basis of $T$ to elements $t$ of $A_P$. By \eqref{cubetensor} and Nakayama's lemma the products
+\[
+                    t\prod_{i\in I}y_{ir_i}
+\]
+are an $R$-basis of $A_Z$. The indices vary independently. Scaling the factors with $i\in S$ by their indicated powers puts the product in $A_{B_S}$, since $Y_i\le B_S$ for $i\notin S$. The two lattices in \eqref{cornerjoint} now have the same index in $A_Z$ by the union of lists, giving equality. In any other such basis the number of indices with $\alpha_i\le j_i$ for all $i$ is the dimension of the intersection of the corresponding Smith flags. These counts determine the joint law, so independence holds in every such basis.
+
+In the original graph the two kernels intersect trivially. The exponents of the first model relative to the second are the differences $\alpha_i-\beta_i$. Independence gives the signed list and the asserted formula for $D$.
+\end{proof}
+
+The basis depends on lifts. The graded Hopf algebra has a canonical factorization, since the splitting of a split projection of commutative groups respects the group law. In \eqref{cubetensor} the $i$th Smith flag for $Z\to X_i$ filters only the $i$th factor, as one sees on the product basis. Thus the graded algebra for the intersections of the flags, modulo the sum of the intersections one step lower in any one direction, is canonically
+\[
+        T\otimes_l\bigotimes_{i\in I} E_i .
+\]
+Here $E_i$ is the quotient of $\operatorname{gr}F$ by the augmentation ideal of $F_0$. This follows by taking the graded algebra in each factor of \eqref{cubetensor}. The free successive quotients justify each base change.
+
+\emph{Dimension of the test family.}
+Take $Z=\alpha_p^d$ over $\F_p[[\pi]]$, $d\ge2$. For each of the $d$ coordinate lines and their diagonal choose a linear coordinate system starting with that line, then multiply its first coordinate by $\pi$. Mark the target by this generic isomorphism. The special kernels are the corresponding copies of $\alpha_p$. Any $d$ have independent directions. All $d+1$ together have one relation, so the ratio in \eqref{zerojoint} is $p$. Every proper face through $Z$ has the required basis, but there can be no joint basis with independent degrees.
+
+\illustration{thirdline13}{Any two of the three lines span the plane. The dashed segment continues the prediction from independence for $\dim_l\bigcap_{i\le j} U_i$. The three models have equal pairwise distances, yet their hull for $\delta$ branches at $Z$.}
+
+For a family satisfying \eqref{zerojoint}, use the exponents $\sum_i s_i\alpha_i(u)$ in \eqref{cornerjoint} with rational $0\le s_i\le1$. After adjoining suitable roots of $\pi$ and keeping $v(\pi)=1$, this gives a Hopf order $A(s)$. Indeed the valuation inequalities for the Hopf structure coefficients are affine in $s$ and hold at all vertices. Uniqueness of interpolation along coordinate segments, successively in each variable, gives independence of the basis. By independence of the degrees,
+\[
+       D(A(s),A(t))^2=\sum_i (s_i-t_i)^2\|a^{(i)}\|^2 .
+\]
+For $s\le t$ coordinatewise, $A(t)\subseteq A(s)$ has list $\bigsqcup_i(t_i-s_i)a^{(i)}$, padded with zeros. In the rectangle this gives an isometric embedding when both lists are nonempty.
+
+In fact the box is closed under joins and meets. In the product basis choose $1$ as a degree-zero factor in every direction and include $1$ among the lifts from $T$. Then $A(\min(s,t))$ is generated by $A(s)$ and $A(t)$, since each scaled single factor belongs to one of the two orders. Thus it is their join. The order at the coordinatewise maximum lies below the meet and has the right determinant by the opposite sides identity, so it is the meet.
+
+In the rectangle the two diagonals have the same midpoint, the order $A(1/2,1/2)$. For a complete base with perfect residue field the graph also has a direct module interpretation when $m=p^n$. Exactness gives
+\[
+  0\longrightarrow M(P)\longrightarrow M(X)\oplus M(Y)
+   \xrightarrow{(1,1)} M(Z)\longrightarrow0 ,
+\]
+where $M(X),M(Y)$ are viewed as submodules of $M(Z)$. Thus their sum is $M(Z)$ and their intersection identifies with $M(P)$ via $t\mapsto(t,-t)$. When the generic group is killed by $p$, a Smith basis of these two lattices and Theorem~\ref{kisinsmith} identify the signed list with the relative exponents of $M(X)$ in $M(Y)$.
+
+\subsection{Projection onto an interval of models}
+
+We return to an arbitrary discrete valuation ring and any $m$ as at the start of the section. Write $D(X,Y)$ for $D(A_X,A_Y)$. If we require a model to lie between two specified models, there is a formula for the nearest one. No extension of the base is necessary.
+
+\begin{corollary}\label{nearestmodel}
+Let $L\le U$ in the order by domination. For any marked commutative model $X$ put
+\[
+                B=(X\vee L)\wedge U.
+\]
+Then $B=(X\wedge U)\vee L$ and, for every $L\le Y\le U$,
+\[
+             D(X,Y)^2\ge D(X,B)^2+D(B,Y)^2 .
+\]
+Thus $B$ is the unique nearest model in the interval. In particular the lattice of models is modular.
+\end{corollary}
+We prove this with Corollary~\ref{clip13} below. In particular, along a chain the two squared lengths add to the squared length of the composite precisely when its positive list is the union of the two positive lists.
+
+\subsection{Compatibility on a whole diagram}
+Fix a finite diagram on the generic fibre. Its arrows may have kernels, and we allow different paths between two vertices to induce different maps. Assume that each order is divisible by $p$. A choice of models is a tuple in the product of the spaces just constructed. We use the square root of the sum of the squared $D$-distances on this product.
+
+\begin{corollary}\label{diagramconvex}
+The tuples to which the prescribed diagram extends are closed under rational interpolation. Their closure in the completed product is convex. If nonempty, this closure has a unique nearest point to every given tuple.
+\end{corollary}
+\begin{proof}
+For an arrow $f:X_i\to X_j$ the condition is simply
+\[
+                              f^* A_j\subseteq A_i.
+\]
+There are no further tests for the relations in the diagram, since two maps agreeing generically agree integrally. Choose simultaneous Smith bases at each vertex for the two endpoint models. If a nonzero coefficient $b$ of the generic pullback has column exponent $a$ and row exponent $c$ in these bases, its valuation at time $t$ is
+\[
+                              v(b)+t(a-c).
+\]
+It is nonnegative at both ends. This proves the first assertion for all arrows at once. More generally the sum of the first $k$ finite exponents of any arrow is concave on the segment, by the same affine formula for minors.
+
+Sum \eqref{convexorder} over the vertices. The midpoint argument then gives convexity of the closure. If the infimum of distances from a fixed tuple is $r$, two approximants at distances $s,t$ from it have squared mutual distance at most $2s^2+2t^2-4r^2$, by considering their midpoint. Thus every minimizing sequence converges and the minimizer is unique.
+\end{proof}
+
+The nearest point belongs to the completion. The proof gives no descent to the original valuation ring. Also, prescribing exact exponents is stronger than requiring the arrows to extend. The following case admits an exact test for the exponents themselves.
+
+\subsection{Two weights and a tree}
+Suppose $n=2$. For $x\le y$ in Lemma~\ref{signed} set
+\[
+                w(A,B)=y-x=\sqrt{2}\,\delta(A,B).
+\]
+The two numbers $S,w$ give the position $(x,y)=((S-w)/2,(S+w)/2)$. The metric $D$ is the product distance in the height and width coordinates divided by $\sqrt 2$, since $2D^2=S^2+w^2$. We next determine the geometry of the width coordinate.
+
+\begin{proposition}\label{widthtree}
+The completion for $w$, after identifying pairs of width zero, is a real tree. For any four orders the largest of the three sums of widths of opposite pairs is attained at least twice.
+\end{proposition}
+\begin{proof}
+Let $L=w(A,B)$ and $f(t)=w(B_t,C)$. We claim
+\begin{equation}\label{treebend}
+                  f(t)=\max\{f(0)-tL,\ f(1)-(1-t)L\}.
+\end{equation}
+On each interval of affinity of the full exponent list, both signed weights at a rational time occur among the exponents. Choose infinitely many times with the same two indices and the same matching of digit sums to entries. These affine identities hold on the interval. The two selected functions may exchange order at a crossing, so subdivide there as well. Their slopes have digit sums $z(A,B)$ by the pivot calculation. By \eqref{moments} their difference has absolute value $L$. Thus $f$ has slopes $\pm L$. At a bend with $f>0$ the derivative cannot decrease, by the jump calculation for $f^2$. At a zero this follows from nonnegativity. This proves \eqref{treebend}.
+
+If $L>0$ let $P$ be the point where the two terms in \eqref{treebend} agree. Its parameter is rational for the original orders. Then $C$ lies at distance $(w(C,A)+w(C,B)-L)/2$ from $P$. Applying \eqref{treebend} to another order $E$ at $P$ and using the triangle inequality through $P$ gives
+\[
+ w(C,E)+w(A,B)\le
+       \max\{w(C,A)+w(B,E),\,w(C,B)+w(A,E)\}.
+\]
+For $L=0$ use the triangle inequality directly. Permuting the orders gives the assertion. In the completion the same formula \eqref{treebend} holds by continuity. It says that the three sides of a triangle meet along the three arms from $P$, by uniqueness of geodesics. This is the real tree property.
+\end{proof}
+
+\subsection{Prescribing all relative positions}
+Call a diagram marked if its generic groups have been identified with one group in such a way that every arrow induces the identity. A chain of generic isomorphisms has such a marking. In a diagram with two different paths between the same vertices their generic identifications must agree.
+
+\begin{theorem}\label{treerealization}
+Let $v_p(m)=2$. Prescribe a pair $0\le x_{ij}\le y_{ij}$ of integers on each indicated arrow $i\to j$ of a finite diagram. These pairs occur on a marked diagram of groups of order $m$, allowing the base to vary, exactly when there are integers $H_i$ and points $u_i$ at vertices of a tree with integral edge lengths such that
+\[
+           H_j-H_i=x_{ij}+y_{ij},\qquad
+               \operatorname{dist}(u_i,u_j)=y_{ij}-x_{ij}.
+\]
+Require also $\operatorname{dist}(u_i,u_j)\equiv H_j-H_i\pmod 2$ for every pair, including unspecified ones. Vertices may coincide.
+
+For a chain with all subchains prescribed it suffices to check additivity of sums, the triangle inequalities for widths, and the four-point condition of Proposition~\ref{widthtree}.
+\end{theorem}
+\begin{proof}
+Apply the preceding results to all pairs of coordinate orders, using $A_j$ relative to $A_i$ on the arrow $i\to j$. To see the integrality assertion directly, choose a root $o$, set $h_i=w(o,i)$, and put
+\[
+                 b_{ij}=(h_i+h_j-w(i,j))/2.
+\]
+The parity condition follows from integrality of the two signed weights. The triangle inequalities put $b_{ij}$ between zero and $\min(h_i,h_j)$. The four-point condition gives $b_{ij}\ge\min(b_{ik},b_{jk})$. Thus we may glue intervals $[0,h_i]$ at equal depths through $b_{ij}$, since these identifications are transitive. The resulting tree has the required distances. This is the rooted construction for the tree metric criterion of Buneman \cite[Theorem~2]{buneman}. For a chain the sums determine $H$ up to translation and give parity automatically.
+
+Conversely subdivide the tree into unit edges. At every vertex label the outgoing edges away from the root by distinct residue classes, enlarging the residue field if necessary. Write $a_i$ for the sum of lifts of the labels along the path to $u_i$, with coefficients $1,\pi,\ldots,\pi^{h_i-1}$. Take $H_o=0$ and form
+\[
+       M_i=R(1,a_i)+R(0,\pi^{h_i}),\qquad
+       L_i=\pi^{(H_i-h_i)/2}M_i .
+\]
+For $M_j$ relative to $M_i$ the smaller exponent is
+\[
+      \min\{0,\,v(a_j-a_i)-h_i,\,h_j-h_i\}=b_{ij}-h_i.
+\]
+Indeed the first unequal digits occur at depth $b_{ij}$ unless one path extends the other. The determinant exponent is $h_j-h_i$, so the width is $h_i+h_j-2b_{ij}$. Scalar multiplication preserves width and makes the determinant exponent for $L_j$ relative to $L_i$ equal to $H_j-H_i$. Thus $L_j\subset L_i$ on each arrow, with exactly the required exponents.
+
+A common rescaling places all lattices between $\pi^N R^2$ and $R^2$, with $N$ determined by their positions relative to the root. The construction in \S\ref{symm} following Theorem~\ref{weightcomposition} realizes the whole family over a sufficiently ramified mixed characteristic ring. Alternatively use Proposition~\ref{primitivecase} in equal characteristic. Adjoin a common constant factor of order $m/p^2$.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\node[markpoint,label=below:$0$] (o) at (0,0) {};
+\node[markpoint,label=left:$1$] (a) at (-1.12,.64) {};
+\node[markpoint,label=above:$2$] (b) at (0,1.29) {};
+\node[markpoint,label=right:$3$] (c) at (1.12,.64) {};
+\draw (a)--(o)--(b) (o)--(c);
+\node[anchor=west] at (2.4,.67) {$\begin{array}{c|ccc}
+       i\backslash j&1&2&3\\\hline
+       0&(0,1)&(1,2)&(2,3)\\
+       1&& (0,2)&(1,3)\\
+       2&&& (0,2)
+       \end{array}$};
+\end{tikzpicture}
+\caption{Four models in chain order. The widths give a star with three unit edges. Heights $0,1,3,5$ orient the inclusions. The tree alone would lose the sums.}\label{fig:star}
+\end{figure}
+
+For a quick obstruction prescribe $(0,1)$ on three successive arrows, $(0,2)$ on both two-step composites and $(1,2)$ on the whole chain. Every triple passes the Horn test. The opposite sums are $2,4,2$, so the chain cannot exist. In this example even ranks suffice. On the special fibre the images of the second arrow and the first two together have the same order $m/p$ and one contains the other. Applying the last arrow must give equal images, whereas the proposed orders are $m/p$ and $m/p^2$. Figure~\ref{fig:star} gives a realizable example with a branch point.
+
+% signedhorn13
+\subsection{The signed matrix problem}\label{sec:signedhorn13}
+
+The signs lost by the polynomial in Lemma~\ref{signed} are recovered by the graph. For marked commutative models write $d(X,Y)$ for the list measuring $A_Y$ relative to $A_X$. Use the positive weights of $X\vee Y\to Y$, the negatives of the positive weights of $X\vee Y\to X$, and zeros to length $n$. Sort in increasing order. Thus $d(X,Y)$ agrees with the earlier list when $X\to Y$ is integral.
+
+\begin{theorem}\label{signedhorn13}
+Let $X,Y,Z$ be three marked commutative models over any discrete valuation ring as above. Then
+\[
+                 d(X,Y),\quad d(Y,Z),\quad d(X,Z)
+\]
+satisfy the sum equality and all Horn inequalities of Theorem~\ref{commhorn}. Conversely every integral signed triple satisfying these conditions occurs, allowing the base and common generic group to vary with the order $m$ fixed. One can use a split generic group in mixed characteristic.
+\end{theorem}
+\begin{proof}
+\emph{A shift of lattices.}
+First take $m=p^n$ over a complete base with perfect residue field. Put $A=M(X), B=M(Y), C=M(Z)$ inside $M(X\vee Y\vee Z)[1/u]$. These modules have the same localization, and the graph sequence in \S\ref{sec:graphsigns} identifies $M(X\vee Y)$ with $A+B$ inside it. Write $d=d(X,Y)$ and $E_t(d)=\sum_i(d_i-t)_+$. For every integer $t$,
+\begin{equation}\label{negativetail13}
+                E_t(d)=\len_W((u^tA+B)/B).
+\end{equation}
+For $t\ge0$ this follows from Theorem~\ref{kisinsmith} on $B\subseteq A+B$. For $t=-q<0$ multiply by $u^q$. The length becomes
+\begin{align*}
+ \len_W((A+u^qB)/u^qB)
+   &=nq+\len_W((A+B)/B)-\len_W((A+B)/A)+E_q(-d)\\
+   &=nq+\sum_i d_i+E_q(-d)=E_{-q}(d).
+\end{align*}
+We used injectivity of $u$ and the same nonnegative calculation with $A,B$ exchanged.
+
+For large $N$ the list $\lambda(u^NB,A)$ of \S\ref{Mc:sec:small} therefore equals $d+N\mathbf1$. Its tail at $j\ge0$ is $E_{j-N}(d)$ by \eqref{negativetail13}, and first differences recover the list. Use the chain
+\[
+                          u^{2N} C\subseteq u^N B\subseteq A.
+\]
+The adjacent lists have been translated by $N$, the outer one by $2N$. The finite-length argument at the end of \S\ref{Mc:sec:small} applies to the three cokernels. It uses only $u$ and lengths, so no height condition on the shifted modules is required. The shifts cancel in every Horn inequality.
+
+\emph{The base and the order.}
+One may perfect the residue field without changing the uniformizer. To adjoin a missing $p$th root of a residue element $a$, adjoin a root of $T^p-\tilde a$ for a lift $\tilde a$. Its reduction is irreducible. The resulting finite free local ring has maximal ideal generated by $\pi$ and is a discrete valuation ring. Iterate over the missing roots, taking unions at limit stages and completing at the end. Every nonzero element in a union remains a power of $\pi$ times a unit. Graph closures commute with these flat extensions, by the kernel description of closure on functions.
+
+For general $m$ the primary factors split compatibly with the markings. Indeed over an algebraic closure of the generic field the group is the product of its identity component and the group of points, by translation. In characteristic zero the identity component is trivial. Otherwise its augmentation filtration would give a positive-degree primitive element in a finite connected graded Hopf algebra, impossible since the coproduct of its first vanishing power
+$x^a$ would contain $a x^{a-1}\otimes x\ne0$. In characteristic $p$, multiplication by $p$ sends the augmentation ideal of the local factor into its square, so some power kills the factor. Its order is a power of $p$ by the connected graded calculation on the augmentation filtration. Thus an integer $p^e r$, with $r$ prime to $p$, kills the group generically and hence integrally. The two B\'ezout idempotents split off finite flat retracts. The prime-to-$p$ factors agree since both projections of their graph have empty weight lists. They merely repeat each full exponent.
+
+\emph{Realization.}
+Given $a,b,c$, shift by $N,N,2N$ until the three lists are nonnegative and realize the shifted triple by matrices $P,Q,PQ$ using Theorem~\ref{commhorn}. Take the lattices
+\[
+            R^n,\qquad \pi^{-N}P R^n,\qquad \pi^{-2N}PQ R^n .
+\]
+Scale them all into one bounded interval of lattices. The construction after Theorem~\ref{weightcomposition} works for this whole interval after choosing sufficient ramification. Its order for the sum of two lattices is generated by their two orders, hence is their graph join. The positive and negative parts therefore recover the signed lists of the original pairs of lattices. A fixed constant prime-to-$p$ factor gives the required order.
+\end{proof}
+
+The theorem concerns one triangle. Realizing many such triangles in the same coordinates is a further condition, as shown by \S\ref{sec:allchains}. The shift in the proof works simultaneously on any fixed finite set of modules for computing tails. It does not turn those modules into free modules over a discrete valuation ring.
+
+\subsubsection{The two errors in the common basis test}
+In Theorem~\ref{graphsigns}, how far can the two sides of
+\eqref{detcube13} differ if we know the error in
+\eqref{zerojoint}? Make the preceding base changes and omit the
+common prime-to-$p$ factor. Set $A=M(Z)$, $A_i=M(X_i)$ and
+\[
+       Q=\cok\left(A\longrightarrow\bigoplus_i A/A_i\right).
+\]
+The kernel is $M(B_I)=\bigcap_i A_i$. Taking lengths and then
+reducing the presentation modulo $u$ gives
+\[
+  \sum_i h(X_i)-h(B_I)=\len_W Q,\qquad
+  \log_p\left|\ker\left(\prod_i K_i\to G\right)\right|
+       =\len_W(Q/uQ).
+\]
+Indeed $(A/A_i)/u(A/A_i)$ is the contravariant module of $K_i$ by
+exactness on the special fibre, and the reduced map is dual to
+addition. Thus the first error exceeds the second by exactly
+$\len_W(uQ)$. Nakayama gives the equivalence at zero.
+The first error can be arbitrarily large at fixed second error one.
+Take two equal models below $Z=\alpha_p$ by scaling with $\pi^d$
+in equal characteristic. Then $Q\simeq l[[u]]/(u^d)$.
+
+Make the same calculation directly on the primitive lattices of
+Proposition~\ref{primitivecase}. Lift a free code $C$ with onto
+coordinates over $l[[u]]/(u^s)$ as in \S\ref{obscost}. In its free
+coefficient module $A$ over $l[[u]]$ let $A_i$ impose precision
+$q_i$ on the $i$th form. Then
+$\len_W Q=\sum_i q_i-H_C(q)$. Each $A/A_i$ has length $q_i$,
+and the image records all observations. Thus the excess in
+Theorem~\ref{obsdual} measures exactly the decrease in this
+defect compared with treating the layers independently.
+
+\subsection{One projection for all convex costs}
+
+For $t\ge0$ put $T_t(X,Y)=E_t(d(X,Y))$. Only the positive entries contribute. Write $T_t(Y,X)$ for the corresponding sum over the absolute values of the negative entries.
+
+\begin{corollary}\label{clip13}
+Let $B$ be the projection of $X$ in Corollary~\ref{nearestmodel}. For $Y$ in the interval one has
+\[
+                   T_t(X,Y)\ge T_t(X,B)+T_t(B,Y)
+\]
+and the same inequality in the reverse direction. Thus $B$ simultaneously minimizes
+$\sum_i\phi(|d_i(X,Y)|)$ for every increasing convex $\phi$ on $[0,\infty)$ with $\phi(0)=0$. It is the unique minimizer whenever $\phi$ is positive away from zero. Moreover for every $L$,
+\[
+ T_t(X,Y)\ \ge\ T_t(X\wedge L,Y\wedge L)+T_t(X\vee L,Y\vee L).
+\]
+In particular, the two squared distances on the right add to at most $D(X,Y)^2$.
+\end{corollary}
+\begin{proof}[Proof of Corollaries~\ref{nearestmodel} and~\ref{clip13}]
+Use the reductions in Theorem~\ref{signedhorn13}. Joins and meets commute with the base changes by flat closure and quotient, and on modules become sums and intersections. Thus the modular identity holds. Identify models with their modules in one localization and put $A=M(X)$, $C=M(Y)$. For integral $t\ge0$, pass from the image of $u^t A$ modulo $C$ to its image modulo $C+L$. This gives an exact remainder
+\[
+\begin{aligned}
+ T_t(A,C)&-T_t(A\cap L,C\cap L)-T_t(A+L,C+L)\\
+ &=\len_W\frac{(u^t A\cap(C+L))+C}{u^t(A\cap L)+C}.
+\end{aligned}
+\]
+Indeed the numerator modulo $C$ is the kernel and the denominator modulo $C$ gives the intersection term by \eqref{negativetail13}. In particular all remainders vanish at $t=0$.
+
+If $L\subseteq C\subseteq U$, apply the formula first at $L$, then at $U$ to the pair $A+L,C$. The surviving terms are $T_t(B,C)$ and $T_t(A+L,U)=T_t(A,B)$, since $B=(A+L)\cap U$ and $u^tL\subseteq U$. In reverse order the terms are $T_t(C,B)$ and $T_t(L,A)=T_t(B,A)$ since $B=(A\cap U)+L$. This proves both inequalities, with the sum of the two remainders as exact loss. Real cutoffs follow by linear interpolation.
+
+Add both directions and interpolate $\phi$ on the finitely many absolute values, using nonnegative combinations of $(x-t)_+$. This gives the minimization and uniqueness, including both squared distance claims by $\phi(x)=x^2$. Along $A\supseteq L\supseteq C$ use the displayed formula at the middle model $L$. The loss for $x^2$ vanishes exactly when every integral tail agrees with the sum of the two tails, since all positive integral breakpoints have positive coefficients. First differences give the union criterion. Equivalently in the Hermitian realization of Theorem~\ref{commhorn} the loss for matrices $P,Q\ge0$ is $2\tr(PQ)=2\|P^{1/2}Q^{1/2}\|_{\rm F}^2$, zero exactly when $PQ=0$.
+\end{proof}
+
+There is also a sharp bound on how many directions can first obstruct the basis of Theorem~\ref{graphsigns}. A minimal dependent family of size $r$ has no trivial kernel. Its first $r-1$ kernels embed as a product, so $r\le n+1$. The axes and their diagonal attain equality for $n\ge2$.
+
+For a fixed special fibre $G$ the exact bound, if nontrivial special kernels exist, is
+\[
+              1+\max_D\dim_{\End D}\operatorname{Hom}(D,G),
+\]
+where $D$ ranges over simple group schemes over $l$ with connected dual. Indeed a nonzero kernel of addition contains such a simple subgroup by Theorem~\ref{flaglift13}. Thus dependence is precisely a relation between the subspaces $\operatorname{Hom}(D,K_i)$ inside $\operatorname{Hom}(D,G)$, over the division ring acting by precomposition. A minimal relation uses at most one more term than the dimension. A basis of these maps gives an embedding of the corresponding product of copies of $D$, since any nonzero kernel would again contain a copy of $D$. Its coordinate copies and the diagonal attain the bound, by Theorem~\ref{flaglift13}. When the dimension is one take the same direction at two different filtration scales.
+
+% flats15
+\subsection{A Helly bound for simultaneous diagonalization}\label{sec:flat15}
+
+Theorem~\ref{graphsigns} asked for more than a common basis.
+It required exponents to add on meets. Drop that requirement and
+allow even noncommutative groups. A bound in terms of the rank $m$
+of the function lattices would follow from the lattice theorem
+of Kashyap, Kaveh, Manon and Tsvelikhovskiy \cite[Theorem~1.2]{helly15}.
+Here the relevant dimension is much smaller.
+
+\begin{theorem}\label{flats15}
+Let $A_0,\ldots,A_s$ be Hopf orders in the same algebra of functions,
+$m$ its dimension, $n=v_p(m)>0$. The following are equivalent.
+\begin{enumerate}
+\item The lattices are diagonal in one basis.
+\item Every subfamily of size at most $n+1$ is diagonal in some basis.
+\item The convex hull for $D$ is Euclidean.
+\end{enumerate}
+For $n\ge2$ the bound is sharp. In any common basis let
+$\beta(u)\in\Z^s$ give the exponents of $A_1,\ldots,A_s$
+relative to $A_0$ at position $u$. As a multiset,
+\begin{equation}\label{jointdigits15}
+ \{\beta(u)\}_u=\frac{m}{p^n}\ \text{copies of}\
+ \left\{\sum_{j=1}^n c_j v_j:0\le c_j<p\right\},
+ \qquad v_j\in\Z^s.
+\end{equation}
+For marked commutative groups killed by $p$ over a complete base with
+perfect residue field, the three tests are also equivalent to simultaneous
+diagonalization of the $M(X_i)$ of Theorem~\ref{kisinsmith}.
+Their exponent vectors then serve as the $v_j$.
+\end{theorem}
+
+Here and below a Euclidean hull means one isometric to a convex
+subset of Euclidean space. Testing just the distances at the vertices
+would miss a tripod with three equal arms.
+
+\begin{proof}
+\emph{One interpolation reads all coordinates.}
+In common coordinates take the order with exponents $t\cdot\beta(u)$
+for rational $t_i>0$ with $\sum t_i<1$, after clearing denominators
+by ramification. The Hopf inequalities are affine and hold at the vertices.
+Every signed weight in Lemma~\ref{signed} occurs among these exponents
+by taking a single digit one. Choose $t$ separating the finitely many
+vectors $\beta(u)$ and all digit sums of $n$ of them, allowing
+repetitions. Reading the lemma backwards gives \eqref{jointdigits15}.
+In particular the hull is Euclidean for $D$, and for $\delta$ its
+dimension is at most $n-1$. Indeed for any parameter difference $a$
+the two squared distances are
+\[
+ \sum_j(a\cdot v_j)^2,\qquad
+ \sum_j(a\cdot v_j)^2-\frac1n\Big(\sum_j a\cdot v_j\Big)^2 .
+\]
+Rational parameters suffice by continuity.
+
+\emph{A test for flatness.}
+In a $\operatorname{CAT}(0)$ space let $x_1,\ldots,x_b$ have a
+Euclidean hull $C$. For another point $y$, put $v=\sum_i t_i x_i$
+in Euclidean coordinates on $C$, with $t$ in the probability simplex.
+The discrepancy
+\begin{equation}\label{bending15}
+ \sum_i t_i d(y,x_i)^2-\sum_i t_i\|x_i-v\|^2-d(y,v)^2
+\end{equation}
+is concave in $t$ by \eqref{convexorder}, hence nonnegative.
+Vanishing at one interior point forces vanishing everywhere.
+
+In this case $y$ extends the hull isometrically. Indeed
+$d(y,v)^2-\|v\|^2$ is affine on $C$, so $d(y,v)^2=\|v-w\|^2+h$
+for $w$ in its affine span. The distance function is $1$-Lipschitz,
+so $h\ge0$ by differentiating at a relative interior point away from
+$y$ (the constant case is immediate). Place $y$ at height $\sqrt h$
+over $w$. Each triangle from $y$ to a segment of $C$ is flat by
+the flat triangle lemma \cite[II.2.9]{flatBH15}. Indeed distances
+from $y$ along the base agree with the comparison triangle, so the
+base angles agree by first variation. Thus distances between any two
+points on the joining segments agree as well.
+
+Consequently if every subfamily of at most $d+2$ points has a Euclidean
+hull of dimension at most $d$, the whole finite family does.
+Induct by adding $y$. At fixed $v$ expression \eqref{bending15} is
+affine in the representing probabilities. Each extreme representation
+uses at most $d+1$ vertices, since an affine dependence would permit
+perturbation in both directions. Thus every extreme value is zero.
+The resulting hull still has dimension at most $d$, since otherwise
+$d+2$ vertices would be affinely independent.
+
+\emph{Returning to orders.}
+Apply this argument to $\delta$ with $d=n-1$. Restoring the affine
+height $S(-,A_0)/\sqrt n$ gives a Euclidean hull for $D$, by
+\eqref{moments}. In this reasoning projections preserve segments,
+since all three coordinates interpolate at constant speed.
+This proves (2) $\Rightarrow$ (3).
+
+Up to a fixed scale $D$ is the metric in the reduced Euclidean
+building of the function space, by the variance in \eqref{moments}.
+Here we may complete the base. In the norm description
+\cite[\S6.1]{cornutbuild}, apartments use a fixed basis, with real
+exponents modulo common translation. On rational points the metric
+agrees with our calculation over extensions. Indeed norms in a common
+basis extend in that basis, independently of the splitting chosen,
+by the coefficient inequalities for a change of basis and its inverse.
+Thus the hull calculated by repeated interpolation and closure is
+the same metric hull in this building.
+
+By Appenzeller, H\'ebert and Lytchak \cite[Theorem~1.1]{flat15}
+a Euclidean hull lies in an apartment of the maximal system.
+For a bounded subset an ordinary basis apartment suffices. In that
+apartment choose a segment so long in a regular direction that every
+root takes on the segment the full range of its values on the subset.
+Any basis apartment through the endpoints contains the subset,
+since apartment intersections in a simplicial building are intersections
+of root half-spaces. A basis over the completion descends by
+approximating its vectors closely enough to keep each of the finitely
+many scaled bases invertible over the valuation ring. This gives (1).
+
+\emph{Changing the dimension.}
+In the last assertion $D$ is also exactly the Euclidean distance in the
+\emph{extended} building of the free modules of rank $n$, since the
+relative signed exponents are the small list by
+\eqref{negativetail13}. The correspondence preserves rational
+interpolations by uniqueness of metric segments. Base change
+$u=v^e$ scales the module exponents by $e$, exactly as on functions.
+Thus the two hulls are isometric. The same apartment argument applies
+to the extended building, a product with the height line. In common
+bases take the separating $t$ above, also separating the digit sums
+of the small exponent vectors. The signed comparison at that one
+point gives the asserted choice of $v_j$.
+
+Finally use the $n$ axes and their diagonal in the example of
+\S\ref{sec:graphsigns}, taking the $n+1$ target orders alone.
+Any $n$ are diagonal in the monomials of a dual coordinate system.
+Each pair has signed weights $-1,1$ and zeros, so the points have
+mutual $\delta$-distance $\sqrt2$. A Euclidean simplex on these
+points would have dimension $n$. A constant factor prime to $p$
+changes neither distance nor bound.
+\end{proof}
+
+The proof gives another test. In any order, keep the mean of the
+preceding vertices, updating it towards vertex $i$ by the fraction
+$1/i$. At each step test \eqref{bending15} at equal weights for
+the preceding list and $y=x_i$, with metric $D$. The middle sum is
+half the mean squared pairwise distance of the preceding vertices.
+Stop at the first positive discrepancy. If there is none, the family
+has a common basis. Only rational interpolations are used.
+
+% bitprice15
+\subsection{A shared binary coordinate}\label{sec:wire15}
+
+There is a fifth test in Theorem~\ref{graphsigns}. Place one point
+$z_S$ for each meet $B_S$ in a real Euclidean space of arbitrary finite dimension, subject to
+\[
+                  \|z_S-z_T\|\le D(B_S,B_T).
+\]
+For a standard Gaussian vector $g$ put
+\[
+ W(z)=\sqrt{2\pi}\,\mathbb E\max_S\langle g,z_S\rangle .
+\]
+This normalization gives a segment its length. In the tensor geometry
+of OpenAI \cite[Theorems~1.1 and~5.3]{plane}, $W$ is the price
+of the tensor $\sum_{b=0,1}\bigotimes_S e_b$ sharing one bit at all
+these sites, grouping coincident sites. A wire between two sites costs their distance. The
+formulation below uses only the Gaussian formula and applies over
+every field for the tensor interpretation.
+
+\begin{theorem}\label{wire15}
+Write $r_i=D(Z,X_i)$. Then
+\[
+               \max_z W(z)\ \le\ \sum_i r_i ,
+\]
+with equality exactly when addition $\prod_i K_i\to G$ is a closed
+immersion. In this case every maximizing placement is congruent to
+the box $y_S=(r_i[i\in S])_i$. Thus the price of one shared bit reaches the sum of the
+separate wire budgets exactly when the special kernels are independent.
+\end{theorem}
+\begin{proof}
+First compute what every squared distance loses against the box with
+side lengths $r_i$. Make the reductions of Theorem~\ref{signedhorn13}
+and put $M_S=M(B_S)$, $M=M_\varnothing$. Let $C_t(S,T)$ be the
+cokernel of the diagonal map
+\[
+       u^t M_S \longrightarrow
+           \bigoplus_{i\in T\setminus S}
+                 (u^tM+M_{\{i\}})/M_{\{i\}}\qquad(t\ge0).
+\]
+Its kernel is $u^t M_S\cap M_T$ since meets correspond to intersections.
+By \eqref{negativetail13} the image length is $T_t(B_S,B_T)$.
+Adding both directions and summing tails gives
+\begin{equation}\label{wireloss15}
+ \sum_{i\in S\triangle T} r_i^2-D(B_S,B_T)^2
+ =\sum_{t\ge0}(2-[t=0])
+    \big(\len_W C_t(S,T)+\len_W C_t(T,S)\big).
+\end{equation}
+On edges $S\to S\cup\{i\}$ along any maximal chain the lengths
+at zero sum to $\sum h(X_i)-h(B_I)$ by telescoping. At every
+depth these are losses for one inclusion. In the target at zero
+write $L$ for the whole module and $P$ for the image. Then
+\[
+ 0\longrightarrow (P\cap u^t L)/u^t P\longrightarrow C_t(S,T)
+   =u^t L/u^tP\longrightarrow u^t(L/P)\longrightarrow0 .
+\]
+Thus even the discrepancy has two parts, the surviving quotient
+and the failure of the induced filtration to be intrinsic.
+
+\emph{From lengths to price.}
+Every feasible placement is therefore a contraction of the box.
+Its normalized mean width can only decrease, strictly unless the two
+placements are congruent by Gorbovickis \cite[Theorem~1.5]{gorb15}.
+Use a common ambient space of dimension at least two and integrate
+in polar coordinates to pass from spherical to Gaussian width.
+The maximum exists by compactness after fixing one site at zero
+and bounding the dimension by the number of sites. The box has
+width $\sum r_i$, by summing positive parts of independent normals.
+It is feasible under independence by Theorem~\ref{graphsigns}.
+Conversely equality forces every edge to have full length,
+hence the determinant test by the telescoping formula.
+\end{proof}
+
+In fact each loss in \eqref{wireloss15} has an explicit coefficient
+in the price. Here is the variation formula
+\cite[\S2.1, (8)]{gorb15} in this normalization.
+Discard zero sides and put $v_S(t)=(\sqrt{1-t}\,z_S,\sqrt t\,y_S)$.
+Write $\ell_{ST}=\|v_S-v_T\|$ and $\gamma_{ST}$ for the probability
+that $S,T$ maximize the scalar product with a standard Gaussian
+\emph{in} $(v_S-v_T)^\perp$. Summing over unordered distinct pairs,
+\begin{equation}\label{wireprice15}
+ \sum_i r_i-W(z)=\frac12\sum_{\{S,T\}}
+ \big(\|y_S-y_T\|^2-\|z_S-z_T\|^2\big)
+ \int_0^1\frac{\gamma_{ST}(t)}{\ell_{ST}(t)}\,dt .
+\end{equation}
+Indeed differentiate the Gaussian maximum for $0<t<1$, where
+ties have measure zero. On each winning cone integrate the Gaussian
+gradient $-g\varphi(g)$ by parts. The two boundary terms for
+$S,T$ sum after normalization to
+$\gamma_{ST}\langle v'_S-v'_T,v_S-v_T\rangle/\ell_{ST}$.
+Triple ties have codimension two by projection to the box.
+The derivatives are dominated locally by a multiple of $\|g\|$,
+and $1/\ell_{ST}=O(t^{-1/2})$, proving the formula by continuity.
+Every box edge has positive coefficient since a functional on the box
+alone exposes the edge. Hence the formula itself gives the strict
+arithmetic test. Compare Gaussian interpolation in \cite{sf15}.
+
+How close must the arithmetic be to equality? After discarding zero
+sides let $s\ge1$ remain and put $R=\max r_i$. Then
+\[
+  \sum h(X_i)-h(B_I)
+       \le 128\cdot 2^s s^2 R\,\Big(\sum r_i-W(z)\Big).
+\]
+Indeed take $1-t\le1/(32s^3)$ and condition the Gaussian on an
+edge tie in direction $i$. With probability at least $1/2$ every
+$z$-edge increment in direction $j$ has absolute scalar product
+at most $2\sqrt s\,r_j$. Conditional variances are at most $r_j^2$,
+so the failure probability is at most $s2^s e^{-2s}$.
+Independently the other $s-1$ box coordinates have the prescribed
+signs and magnitudes greater than $1/(2s)$ with probability at least
+$2^{-s}$, by the normal density bound. Moving toward the edge in
+each such direction strictly improves the score. Thus
+$\gamma_{ST}\ge2^{-s-1}$ there and $\ell_{ST}\le R$.
+Finally sum the zero-depth losses over all maximal chains.
+Each edge occurs at most $(s-1)!$ times. By \eqref{wireloss15}
+the edge deficits in squared length therefore sum to at least
+$s$ times the left side. Now apply \eqref{wireprice15}.
+
+% merge15
+\subsection{A numerical criterion for simultaneous splitting}\label{sec:merge15}
+
+The test by successive means has an algebraic version. It needs
+only sums, intersections and lengths. In particular it works even
+when an object has no decomposition into simple summands.
+
+On a finite length object $M$ in an abelian category write $\ell$ for
+any strictly positive additive length. A flag $X$ is an increasing
+sequence of subobjects starting with $X_{-1}=0$ and eventually
+equal to $M$. Put
+\[
+ (X*Y)_d=\sum_{a+b=d}(X_a\cap Y_b),\qquad
+ [X,Y]=\sum_{a,b\ge0} \ell\big(M/(X_a+Y_b)\big).
+\]
+Write $\|X\|^2=[X,X]=\sum_{a\ge0}(2a+1)\ell(M/X_a)$.
+Thus a factor first appearing at $d$ contributes $d^2$ per unit
+of length. Compare Cornut's pairing and concavity inequality
+\cite[Lemma~5]{cornutflag15}.
+
+\begin{theorem}\label{merge15}
+Starting with $A=X^1$, replace $A$ by $A*X^i$ for $i=2,\ldots,r$.
+Then
+\[
+          \|A\|^2-\sum_{i,j=1}^r[X^i,X^j]\ \ge\ 0.
+\]
+Equality in any one order is equivalent to the steps of all flags
+generating a distributive lattice. It then holds in every order.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the old flags generate a distributive lattice $L$.
+It is finite by expansion into sums of intersections. For a further
+flag $Z$ and each $b\ge0$, put $q:M\to M/Z_b$ and
+$f(B)=\ell(qB)$ on $L$. This is submodular since $q$ preserves sums and
+$q(B\cap C)\subseteq qB\cap qC$.
+
+View $L$ as the lower ideals of its join-irreducibles. Indeed each
+element is the join of those below it, and distributivity makes
+each join-irreducible prime. For each such point $u$ let $d_i(u)$
+be its entering index in $X^i$. In $A$ it enters at $\sum_i d_i(u)$
+by the definition of $*$. Insert the points in order of this sum,
+with predecessors first in a tie. Assign to $u$ the increment of $f$
+on insertion. Let $w(B)$ be the sum of these weights over $B$.
+Then $w(B)\le f(B)$, since on inserting just the points in $B$ in
+the same order their increments can only increase by submodularity.
+Equality holds at every step of $A$. Counting the entering indices gives
+\begin{equation}\label{greedygap15}
+ [A,Z]-\sum_i[X^i,Z]=
+       \sum_{b\ge0}\sum_i\sum_{a\ge0}\big(f(X^i_a)-w(X^i_a)\big),
+\end{equation}
+where $f,w$ depend on $b$. Indeed replace $f$ by $w$ in each pairing
+and each point is counted with multiplicity its entering index.
+
+The sets with $w=f$ are closed under union and intersection by
+submodularity. Thus equality holds exactly when every $q$ preserves
+intersections on $L$. Necessity follows since $w=f$ throughout $L$
+makes $f$ modular. Conversely modularity makes every increment
+independent of the other points already inserted.
+
+This is precisely the condition to adjoin the flag $Z$ distributively.
+Indeed it says that $B\mapsto B+Z_b$ preserves intersections,
+equivalently that $B\mapsto B\cap Z_b$ preserves sums, by lengths.
+Use decreasing lists $B_0\supseteq B_1\supseteq\cdots$ from $L$,
+ending at the last step of $Z$, and send a list to
+$\sum_b(B_b\cap Z_b)$. This preserves sums. In $Z_b/Z_{b-1}$
+the induced subobject is the image of $B_b\cap Z_b$, since later
+summands lie in $B_b$ and earlier ones in $Z_{b-1}$.
+The length of the sum is therefore
+$\sum_b(\ell(B_b\cap Z_b)-\ell(B_b\cap Z_{b-1}))$,
+a modular function of the list. Hence the map preserves intersections
+as well, by the length identity. Its image contains $L$ and $Z$.
+The reverse implication follows by distributivity.
+
+In particular any two flags generate a distributive lattice, since
+for one old flag $w=f$ on every step. For any pair, counting on its join-irreducibles proves
+$\|X*Y\|^2=\|X\|^2+2[X,Y]+\|Y\|^2$ and additivity of
+$h(X)=\sum_d\ell(M/X_d)$ under $*$.
+
+This also identifies the loss for \emph{arbitrary} old flags.
+Append $Z$ after their product $A$. For each $q:M\to M/Z_b$ form
+$P^b$ by multiplying their images in the same order.
+Then $qA_d\subseteq P^b_d$, since images preserve sums and can
+enlarge intersections. Half the increase in the defect is
+\[
+ [A,Z]-\sum_i[X^i,Z]
+ =\sum_b\big(h(qA)-h(P^b)\big)
+ =\sum_{b,d}\ell(P^b_d/qA_d).
+\]
+Thus no earlier loss can disappear. Until the first failure,
+\eqref{greedygap15} tests exactly when this increase is zero.
+\end{proof}
+
+For the distance squared $\|X\|^2+\|Y\|^2-2[X,Y]$, the two tests
+even agree numerically. For $k$ old flags in a distributive lattice
+their mean is $A/k$ (scale entering indices rationally). Expanding
+\eqref{bending15} for $Z$ gives $2/k$ times \eqref{greedygap15}.
+
+For vector spaces distributivity is equivalent to a simultaneous
+basis. Lift a basis at each join-irreducible modulo its unique lower
+cover. The lifts span every ideal and their number there is its
+dimension by the length identity. A failure of the test can therefore
+be detected without constructing the lattice of all sums and
+intersections.
+
+This tests the lattices of Theorem~\ref{flats15} as well.
+Rescale individually so $\pi^NU\subseteq A_i\subseteq U=A_0$,
+$N\ge1$. On $M=U/\pi^NU$ take the flags
+$(U\cap\pi^{-a}A_i)/\pi^NU$, $0\le a\le N$, and the flag
+$0\subseteq\pi M\subseteq M$. A common basis makes these distributive.
+Conversely distributivity makes reduction modulo $\pi M$ preserve
+their intersections. Split the reduced flags and lift each basis
+vector into the intersection of its entering steps. The lifts form
+a basis of $U$ and diagonalize each $A_i$, since the entering indices
+are its Smith exponents by dimension. Compare the lifting argument
+in \cite[proof of Theorem~3.4]{helly15}.
+
+% fixedbase
+\section{Realization over a fixed valuation ring}\label{sec:fixed}
+Assume in this section that $R$ has mixed characteristic and put
+\[
+                   e=v(p),\qquad H=\lfloor e/(p-1)\rfloor .
+\]
+We return to integral valuations, so that a strict step costs at least one unit of $S$. We consider commutative groups of order $p^n$.
+
+\subsection{An upper bound on individual weights}
+\begin{theorem}\label{fixedcap}
+For generic isomorphisms of groups killed by $p$, a nondecreasing list of $n$ nonnegative integers occurs over $R$ if and only if its largest entry is at most $H$. If $p\nmid e$, the same criterion holds without the hypothesis that $p$ kills the groups. For arbitrary $e$ there is a bound depending only on $R$, independent of $n$ and of the exponent of the groups.
+\end{theorem}
+\begin{proof}
+The realization needs only the cyclic maps $C_0\to C_t$ of \S\ref{Mb:boundary} for $0\le t\le H$. The addition calculation of Lemma~\ref{cyclic} works without a primitive root of unity, and for $p=2$ the formula in Theorem~\ref{realization} applies. If necessary construct the orders over the completion and take the inverse images of their reductions modulo a common power of $\pi$ contained in the orders as an ideal of the split function ring. The truncated rings agree, and faithful flatness checks all Hopf operations and maps. Take products.
+
+For comparison, after splitting and adjoining a primitive $p$th root $\zeta$, every arrow killed by $p$ lies between $\underline{\F_p^n}$ and $\mu_p^n$ by properness on points and dual points. Choose dual markings. The extreme composite has constant weights $e/(p-1)$ by Lemma~\ref{cyclic} in the original valuation, also for $p=2$ by direct evaluation. This already gives the cap by monotonicity.
+
+For the general argument pass to the completion with perfected residue field as in Theorem~\ref{signedhorn13}, preserving $e$ and the weights.
+
+Let $C$ be the relative cokernel of Theorem~\ref{kisinsmith} and put
+\[
+       C_a=p^a C,\qquad D_a=\min\{j\ge0:u^j C_a=0\}.
+\]
+Then $D_0$ is the largest weight, with value zero for the zero module. The two operators descend to $C$ and preserve these multiples. We claim
+\begin{equation}\label{drop}
+ \begin{cases}
+  pD_{a+1}=pD_a-e &\text{if } (p-1)D_a>e,\\
+  pD_{a+1}\le D_a &\text{if } (p-1)D_a\le e.
+ \end{cases}
+\end{equation}
+Indeed $\sigma^*C_a$ has nilpotence index $pD_a$ for $u$, by the basis of the Frobenius extension. For $j\ge D_a$, the map $\Phi$ kills $u^j\sigma^*C_a$, so $E$ kills it. Writing $E=pU+u^e c$ with $U,c$ units gives
+\[
+           u^{j+e}\sigma^*C_a=p u^j\sigma^*C_a=u^j\sigma^*C_{a+1}.
+\]
+Comparing the first $j\ge D_a$ at which the two sides vanish proves \eqref{drop}. In particular the first case requires $p\mid e$. If $p^rC=0$ and $r\ge1$, then
+\[
+                         D_0\le H+(r-1)e/p.
+\]
+For fixed $R$, Vasiu and Zink \cite[Theorem~1]{d18vz} give an $s=s(R)$ such that a reverse map exists with both composites multiplication by $p^s$. Hence $p^s C=0$, giving the uniform bound. One can take this $s$ over the original ring before extending scalars.
+\end{proof}
+
+The comparison in Theorem~\ref{kisinsmith} identifies the exponent of $u$ being bounded with a specific elementary divisor statistic on functions. The same bound applies to maps of varying generic rank by passage to the middle generic isomorphism.
+
+One can even give a bound in terms of $e$ alone. We include the calculation to make explicit the role of wild ramification. In their reduction to a truncated Barsotti--Tate target, Vasiu and Zink already bound the relative $u$-exponent by $(\tau e+\iota)/(p-1)$ \cite[\S4, p.~18]{d18vz}. We give a direct proof on the successive $p$-multiples of the cokernel. Put $m=v_p(e)$. Then
+\begin{equation}\label{uniformcap}
+                   (p-1)D_0\le (m+1)e+1 .
+\end{equation}
+We need only consider $p\mid e$ and $D=D_0>e/(p-1)$. Write $E=\sum a_j u^j$ with $a_0=p$. We can arrange $v_p(a_1)\le m+1$. Otherwise change uniformizer to $\pi/(1+\pi)$, with polynomial $(1-u)^e E(u/(1-u))$ whose linear coefficient is $a_1-ep$. Theorem~\ref{kisinsmith} ensures that $D$ is unchanged.
+
+Let $\tau$ be the least $v_p(a_j)$ for $p\nmid j$, and $i$ the least index attaining it. In particular $i<e$. Project $u^DE(1\otimes x)=0$ for $x\in C$ onto the summand indexed by $D+i$ modulo $p$ of the Frobenius extension. On $C$ we obtain the zero operator
+\[
+              \sum_{j\equiv i\bmod p}
+                   \sigma^{-1}(a_j)u^{\lfloor(D+j)/p\rfloor}.
+\]
+Here the inverse Frobenius acts only on $W$. Put $d=\lfloor(D+i)/p\rfloor$. If $D_\tau>d$, then $D_\tau-D_{\tau+1}>i/p$. Indeed in the first case of \eqref{drop} the difference is $e/p$, and in the second it is at least $(p-1)D_\tau/p>i/p$ since $(p-1)D>e>i$. Multiply the operator by $u^{D_\tau-d-1}$. Terms above $i$ vanish by their $u$-exponents. Those below $i$ have an extra factor of $p$ and vanish by the last strict inequality. The term at $i$ survives, a contradiction.
+
+Thus $pD_\tau\le D+i$. If $(p-1)D_{\tau-1}>e$, then $D_\tau=D-\tau e/p$, so $(p-1)D\le\tau e+i$. Otherwise $D\le e/(p-1)+(\tau-1)e/p$, which gives the same inequality. Either $\tau\le m$ or $\tau=m+1$ and $i=1$. This proves \eqref{uniformcap}.
+
+For $p\mid e$ the larger range is sometimes needed. With $\xi$ a primitive $p^2$th root in $R$, put $t=v(\xi-1)=e/(p(p-1))$. The cyclic Fourier formula in \S\ref{Mb:second} gives weights $t,(2p-1)t$ for $\underline{\Z/p^2}\to\mu_{p^2}$, the second exceeding $H$. Directly, evaluate $\prod_{i<j}(T-\xi^i)$ at $\xi^a$. The diagonal valuation $t(j+(p-1)\lfloor j/p\rfloor)$ is minimal in its column since $j$ consecutive integers contain at least $\lfloor j/p\rfloor$ multiples of $p$. Dividing by the diagonal gives a unit triangular matrix.
+
+\subsection{An exact test for two arrows}
+\begin{proposition}\label{fixedtwo}
+For groups of order $p^2$ killed by $p$, the three lists of two generic isomorphisms and their composite occur over $R$ exactly when they satisfy the Horn criterion and the largest composite weight is at most $H$.
+\end{proposition}
+\begin{proof}
+Only the construction remains. Write the lists as $(A,B),(C,D),(r,s)$, in increasing order. Put $k=B+C-r$. The two-dimensional Horn criterion gives
+\[
+           0\le k,\quad k+A\le B,\quad B+C\le s,\quad s=k+A+D.
+\]
+Use the models
+\[
+    X=C_k\times C_0,\quad Y=C_{k+A}\times C_B,\quad
+    Z=C_{B+C}\times C_s.
+\]
+Take $f(x,y)=(x+y,y)$ and $g(u,v)=(u-v,v)$ on labels. The first map is an automorphism of $X$ followed by the two cyclic comparisons with increments $A,B$. To check the second, precompose with $(u,v)\mapsto(u,v+u)$ on $Y$ and postcompose with $(w,z)\mapsto(w,z+w)$ on $Z$. These are integral automorphisms since $k+A\le B$ and $B+C\le s$. The result is $(-v,u)$ with increments $C,D$. The composite $gf$ fixes labels and has increments $B+C-k=r$ and $s$.
+\end{proof}
+
+\subsection{A finite search for diagrams}
+There is a direct inverse construction in arbitrary dimension when the residue field is finite. Suppose first that $R$ is complete, $p$ kills the groups and the diagram has an initial vertex $0$. Assume the lists of the arrows from $0$ are specified, with largest entry $N\le H$. Missing initial lists can simply be enumerated up to $H$.
+
+\begin{proposition}\label{fixedsearch}
+Put $L=l[[u]]^n$. The prescribed lists occur on a diagram of generic isomorphisms over $R$ exactly when the following finite test succeeds.
+\begin{enumerate}
+\item Choose lattices $u^N L\subseteq L_i\subseteq L$ with $L_0=L$. Check the prescribed exponents and the inclusions $L_j\subseteq L_i$ for $i\to j$.
+\item For one matrix $F$ on $L$, specified modulo $u^{N+e+1}$, check at every vertex that
+\[
+                    u^e L_i\subseteq F\sigma^*L_i\subseteq L_i .
+\]
+\end{enumerate}
+If $e\ge(p+1)N$ the second test always succeeds.
+\end{proposition}
+\begin{proof}
+The maps to $M(X_0)$ are injective with finite length cokernel and make every arrow an inclusion. In these coordinates the linearized Frobenius is one common matrix. Modulo $p$, $E$ is a unit times $u^e$, so \eqref{heightcondition} is exactly the displayed test. Conversely it gives $\Psi$ uniquely as $E\Phi^{-1}$ after inverting $u$. The inclusions respect both maps. The corresponding group maps are generic isomorphisms. Indeed a module inclusion with finite length cokernel is both monic and epic in this category, by $u$-regularity of every target. A nontrivial generic kernel or proper generic image on groups would contradict one of these properties by flat closure and quotient.
+
+All lattices can be enumerated in $L/u^N L$. In a basis matrix $B_i$ for $L_i$ the second test asks whether $B_i^{-1}F\sigma(B_i)$ is integral with all exponents at most $e$. Since $u^NB_i^{-1}$ is integral, the given precision determines integrality and the reduction modulo $u^{e+1}$, which suffices. Any lift of a passing matrix works. Finally $F=u^N\id$ works when $e\ge(p+1)N$ since $\sigma^*L_i$ contains $u^{pN}L$.
+\end{proof}
+
+\subsubsection{The sharp uniform threshold}
+For $n\ge2$ and $N\ge1$ the least $e$ for which \emph{every} family $u^NL\subset L_i\subset L$, including $L$, passes the operator test is
+\[
+                 (p+1)N-2\epsilon,\qquad
+                 \epsilon=\begin{cases}
+                      1&\text{if }l=\F_p,\\
+                      0&\text{otherwise}.
+                 \end{cases}
+\]
+This concerns the lattices themselves. The same lists may have a different realization.
+
+Indeed when $l=\F_p$ every $x\in L_i$ satisfies $x-\sigma(x)\in uL$. Thus $u^{N-1}\sigma(x)\in L_i$ and $u^{pN-1}x\in\sigma^*L_i$, since $u^{pN}L\subset\sigma^*L_i$. Take $F=u^{N-1}\id$.
+
+For necessity include $L_v=l[[u]]v+u^NL$ for each coordinate vector, their sum, and $v=e_1+t e_2$. Here $t=u$ when $\epsilon=1$ and $t\in l\setminus\F_p$ otherwise. A solution gives integral matrices $F$ and $J=u^eF^{-1}$ by the test on $L$. Each $F\sigma(v)$ is a multiple of $v$ modulo $u^N$, while each $Jv$ is a multiple of $\sigma(v)$ modulo $u^{pN}$. The axes and their sum make the two matrices scalar modulo the respective powers. The last vector forces each scalar times $t-\sigma(t)$ to vanish modulo the same power. Since $v_u(t-\sigma(t))=\epsilon$, the product $FJ=u^e\id$ is divisible by $u^{(p+1)N-2\epsilon}$, as claimed.
+
+\begin{example}\label{fixedbranch}
+Even for two weights the Frobenius test can exclude a diagram of lattices whose individual lists obey Theorem~\ref{fixedcap}. Take $e=3(p-1)$ and four vertices $W,U,V,Z$ after the initial vertex. Prescribe
+\[
+\begin{array}{c|cccc}
+ \text{vertex} & W & U & V & Z\\ \hline
+ \text{list from }0 &(0,1)&(0,2)&(1,3)&(1,3)
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+ \text{arrow}& W\to U& U\to V& W\to V& W\to Z\\ \hline
+ \text{list}&(0,1)&(0,2)&(1,2)&(0,3).
+\end{array}
+\]
+For a basis $x,y$ of $L$, the following lattices realize all the lists, as one checks from the entries and determinants of the inclusions.
+\[
+ \begin{aligned}
+ W&=\langle x,uy\rangle, & U&=\langle x,u^2y\rangle,\\
+ V&=u\langle x+uy,u^2y\rangle, & Z&=u\langle y,u^2x\rangle .
+ \end{aligned}
+\]
+Here brackets denote $l[[u]]$-span. We show that no realization by groups killed by $p$ exists over the given ring.
+
+In any lattice realization write $V=uV_0$ and $Z=uZ_0$. The lattices $U,V_0,Z_0$ have list $(0,2)$ in $L$. Modulo $u^2$ each specifies a free line. The lines of $U,V_0$ agree modulo $u$, since $uV_0\subset U$, but are distinct modulo $u^2$, since $V\ne uU$. The residual line of $W$ is that of $U$. The residual line of $Z_0$ differs, since otherwise $Z_0\subset W$ and the first weight of $W\to Z$ would be positive.
+
+Suppose a common matrix $F$ passes the test. Let $b=v_u(\det F)\ge0$. On $V$ its linearized map has determinant exponent $b+4(p-1)$ by the sum of the initial weights. Its largest exponent is at most $3(p-1)$, so the smaller is at least $b+p-1$. Cancelling the scalar $u$ in $V=uV_0$ gives $F\sigma^*V_0\subseteq u^b V_0$. The same holds for $Z_0$. Since their residual lines are independent, every entry of $F$ is divisible by $u^b$. Thus $b\ge2b$ and $F$ is invertible over $l[[u]]$.
+
+Now $\sigma^*U$ and $\sigma^*V_0$ give the same line modulo $u^2$, since $\sigma(u)=u^p$. Its image by $F$ would have to give both distinct lines of $U$ and $V_0$, a contradiction.
+
+The precise threshold is $e=3(p-1)+1$. Smaller values than $3(p-1)$ already fail Theorem~\ref{fixedcap}. At the threshold take the displayed lattices and $F=\id$. Only $V$ needs checking, as the other bases are diagonal. In the basis of $V$ the lower left entry of $B_V^{-1}\sigma(B_V)$ is $u^{p-1}(u^p-u)/u^2$, of valuation $p-2$. This is the smallest exponent. Subtracting it from $4(p-1)$ gives $3(p-1)+1$ for the larger one.
+\end{example}
+
+\subsection{Diagrams without an initial vertex}
+For completeness there is a larger finite search over a complete ring with finite residue field. It permits $p$-power torsion of any prescribed order, arbitrary generic maps and relations between composites. It also permits nontrivial generic automorphisms around a loop.
+
+Fix the orders. There are only finitely many generic \'etale algebras to try. For each field factor choose its unramified part, then an Eisenstein polynomial $f$ of the required remaining degree $d$. It suffices to take its coefficients modulo $\pi^{2v(d)+2}$. At a uniformizer root $\alpha$ use valuation normalized on the extension. The nonzero terms of $f'(\alpha)$ have distinct valuations modulo $d$, so
+\[
+                       v_{\rm ext}(f'(\alpha))\le d v(d)+d-1 .
+\]
+A congruent Eisenstein polynomial has at $\alpha$ valuation greater than twice this bound and the same derivative valuation. Hensel's lemma gives a root there, necessarily generating the same field. Generic group laws and homomorphisms are now finite choices of equivariant maps on the geometric point sets over a common splitting field.
+
+For a fixed algebra let $O$ be its integral closure of $R$. Every coordinate order $A$ of a group of order $p^n$ lies in the finite interval
+\[
+                          \pi^{ne}O\subseteq A\subseteq O.
+\]
+Indeed $O\subseteq O^\#\subseteq A^\#=\pi^{-\Delta}A$ by \eqref{different} and $\Delta\le ne$ by duality. Enumerate the submodules of the finite quotient, check the Hopf operations, then test the prescribed maps and their lists. Thus even without a marking one obtains a finite decision problem. The size of this second search grows rapidly with the order.
+
+% slopes
+\section{Variation of the Harder--Narasimhan polygon}\label{sec:slopes}
+Suppose $R$ is a complete discrete valuation ring of mixed characteristic with perfect residue field. For a commutative group $X$ of order $p^n$ write $\lambda(X)$ for the decreasing list of Harder--Narasimhan slopes, repeating each slope according to the height of its factor. The height of a group $U$ here is $\log_p|U|$, and we use degree $\Delta(U)$, so that $\mu_p$ has slope $e$.
+
+The polygon concerns one group. Our filtration concerns a map. The relation between the two is particularly simple for a map all of whose padded weights equal $d$. Every slope increases by $(p-1)d$. In general we have the following bound.
+
+\begin{theorem}\label{hnchange}
+For a generic isomorphism $f:X\to Y$ one has
+\[
+      \lambda(Y)-\lambda(X)\ \in\
+          (p-1)\operatorname{conv}\{\tau d(f):\tau\in\mathfrak S_n\}.
+\]
+In particular the sum of any $k$ coordinate differences lies between $p-1$ times the sum of the $k$ smallest weights and $p-1$ times the sum of the $k$ largest.
+\end{theorem}
+We prove this together with Theorem~\ref{hnmatched} and Corollary~\ref{hnsigned} below. A single calculation on the two endpoint flags will give the exact loss in squared norm.
+
+There is also a useful formula along the interpolation of orders. Split the generic group over a finite extension with the original normalization. The filtration commutes with this base change \cite[Prop.~6]{19-far}. Write $\pi^{tc_i}b_i$ for the moving basis from $\OO(X)$ to $\OO(Y)$ and $\Delta_t(U)$ for the degree of the closure of a generic subgroup $U$ of order $q$. Then
+\[
+      \Delta_t(U)-\Delta_0(U)
+         =\frac{2}{q}\min_{|I|=q}
+             \left(v(D_{U,I})+t\sum_{i\in I}c_i\right),
+\]
+where $D_{U,I}$ is the determinant of the restrictions of the $b_i$ for $i\in I$ in a basis of the image at zero. Indeed restriction gives the coordinate order of the closure, so apply Theorem~\ref{reflection} to its maximal minors. These degrees and the ordinates of their upper concave envelope are continuous piecewise affine functions. For the envelope take maxima of finitely many chords. Thus the maximizing generic flag at the strict vertices is fixed between finitely many breaks by uniqueness \cite[Theorem~2 and Prop.~7]{19-far}. On each block the slope change between rational times there is $p-1$ times the mean weight of the corresponding factor map, again by reflection.
+
+In particular each slope is nondecreasing. One can exclude a proposed arrow before constructing it. For instance if $p=3$ and $d=(1,3)$, the two slopes must each increase by at least $2$ and at most $6$, with total increase $8$. A change from $(4,4)$ to $(12,4)$ meets the degree constraint and violates the slope bound.
+
+\subsection{Recovery of the filtration}
+When the generic group is split, let $j_U:\underline U\to X_U$ be the map from a constant subgroup to its closure for each generic subgroup $U$. Its generic marking extends by properness. Since the degree of the constant group is zero, the labelled numbers
+\[
+                         (p-1)S(j_U)=\Delta(X_U)
+\]
+give every point used in the concave envelope. Thus they recover the polygon. The labels at strict vertices recover the filtration itself by taking closures. Even the sums of the weights suffice for this reconstruction.
+
+\begin{example}\label{hndistinction}
+A single filtered special fibre does not determine the polygon of the target. Take $k=\F_{p^2}$ and $R$ complete over $W(k)$ with $e>10(p-1)$. Compare $C_1^2\to C_2\times C_3$ on the two labels with the inclusion of orders on the additive group of $k$
+\[
+           R[\pi^2 x,\pi^3 x^p]\ \subset\ R[\pi x,\pi x^p],
+                               \qquad x(a)=[a].
+\]
+The digit monomials form a basis as in Proposition~\ref{threeweights}, since $x^{p^2}=x$, $2p>3$ and $3p>2$. The error in the primitive coproduct before scaling lies in $p$ times the integral tensor lattice. Scaling costs at most $10(p-1)$ in valuation. Thus both maps reduce to maps between products of $\alpha_p$, with zero pullback on the augmentation generators. Matching the two generators identifies the special Hopf algebras with their Smith filtrations, since the diagonal entries on digit monomials are $\pi^{i+2j}$ in both examples.
+
+The product target has slopes $3(p-1),2(p-1)$ by its two cyclic factors. The other target admits multiplication by every element of $k^\times$ as an automorphism. These act transitively on the generic lines. A proper Harder--Narasimhan step would give an invariant line, contrary to uniqueness of the filtration. Thus this target is semistable, with both slopes $5(p-1)/2$ by the determinant of its inclusion in the split function lattice.
+
+Conversely the two maps $X\to X^D$ used in the proof of Proposition~\ref{counter} have the very same endpoint groups, hence the same endpoint filtrations, but weights $(2,4)$ and $(3,3)$.
+\end{example}
+
+% hn8
+\subsection{Keeping the two generic flags}\label{sec:hnflags}
+The ordered slopes alone can understate the change. For example, in Lemma~\ref{cyclic} take $C_0\times C_1\to C_3\times C_1$ on the two labels, with $h\ge3$. In units of $p-1$ the changes in decreasing slope order are $2,1$. On the two coordinate lines they are $3,0$, giving the full weight list up to order.
+
+Let $f:X\to Y$ be as in Theorem~\ref{hnchange}, with $n>0$. Use $f$ to identify the generic fibres with $G$. Let
+\[
+ 0=A_0\subset\cdots\subset A_m=G,\qquad
+ 0=B_0\subset\cdots\subset B_r=G
+\]
+be the generic Harder--Narasimhan flags of $X,Y$, with strictly decreasing slopes $\alpha_i,\beta_j$ respectively. All sums and intersections below are on the generic fibre. Put
+\[
+ D_{ij}=A_i\cap B_j,\qquad C_{ij}=A_{i-1}+D_{ij}\quad(i\ge1).
+\]
+Reading $C_{ij}$ one row at a time gives a single flag since $C_{i0}=A_{i-1}$ and $C_{ir}=A_i$. Write $h$ for height and set
+\[
+ h_{ij}=h(C_{ij}/C_{i,j-1})
+       =h\bigl(D_{ij}/(D_{i-1,j}+D_{i,j-1})\bigr).
+\]
+Thus the row and column totals are the respective factor heights. Let $v$ contain $h_{ij}$ copies of $\beta_j-\alpha_i$.
+
+\begin{theorem}\label{hnmatched}
+The list $v$ is majorized by $(p-1)d(f)$. Equality up to permutation holds precisely when the following conditions hold on the flag $C_{ij}$, taking closures at both ends and omitting steps of height zero.
+\begin{enumerate}
+\item At step $(i,j)$ the two successive factors are semistable of slopes $\alpha_i,\beta_j$, and the induced map has constant padded weight list.
+\item At every step the short exact sequence of relative cokernels in the proof of Theorem~\ref{hnchange} remains exact modulo $u^q$ for every $q\ge1$.
+\end{enumerate}
+For the ordered differences $\lambda(Y)-\lambda(X)$ equality up to permutation requires in addition that the two generic flags admit a common refinement, and these conditions suffice.
+\end{theorem}
+
+\subsection{Comparing two models without an integral arrow}
+
+The graph construction removes the assumption in Theorems~\ref{hnchange} and~\ref{hnmatched} that the generic identification extends to a map $X\to Y$. Use $Z,f,g$ of Theorem~\ref{graphsigns}. Write $d(X,Y)$ for the signed list with positive entries from $g$, negative entries from $f$ and zeros to length $n$. This measures $A_Y$ relative to $A_X$, so it agrees with $d(f_0)$ whenever the identification extends to $f_0:X\to Y$.
+
+\begin{corollary}\label{hnsigned}
+For any two marked models the differences matched by the generic flags are majorized by $(p-1)d(X,Y)$. In particular
+\[
+ \|\lambda(Y)-\lambda(X)\|\ \le\ \|v\|\
+       \le\ (p-1)D(A_X,A_Y).
+\]
+The equality criterion in Theorem~\ref{hnmatched} applies with signed lists on the steps. In its second condition require exactness of the sequences of tails below for both orders of the models and every integral $t\ge0$.
+\end{corollary}
+
+\begin{proof}[Proof of the three comparisons]
+Write $d=d(X,Y)$ and $a=p-1$. We use signed lists throughout. For an integral arrow they specialize to ordinary padded lists. By reflection on the graph projections, $a\sum d_i=\Delta(Y)-\Delta(X)$.
+
+\emph{Loss on a common flag.}
+For any common generic flag take successive factors of its flat closures in the two models. Write $w$ for the concatenation of their signed lists multiplied by $a$. For $E_t(z)=\sum_k(z_k-t)_+$ we claim
+\[
+ E_{aq}(a d)-E_{aq}(w)=a\,\eta_q,\qquad q\in\Z ,
+\]
+where $\eta_q$ is a sum of lengths. To define it, put $A=M(X)$ and $B=M(Y)$ in their common localization. For $q\ge0$ use
+\[
+            T_q(A,B)=(u^q A+B)/B
+\]
+of length $E_q(d)$ by \eqref{negativetail13}. For each split of the flag into a subgroup and a quotient, denote the modules for the quotient by primes, those for the subgroup by double primes. Form
+\[
+  0\longrightarrow T_q(A',B')\longrightarrow T_q(A,B)
+               \longrightarrow T_q(A'',B'')\longrightarrow0 .
+\]
+The first arrow is injective and the second surjective by exactness of $M$ and compatibility in the localization. Indeed $B\cap A'[1/u]=B'$ since $B''$ is $u$-regular, and elements of $A''$ lift. The module of each new graph is the corresponding sum by Theorem~\ref{graphsigns}, even if a quotient of the old graph is larger. Now $\eta_q$ is the sum of the lengths of middle homology on successively splitting off the steps. This proves the claim by telescoping. For $q<0$ use $-q$ with $A,B$ reversed, by equality of totals and $(z-t)_+=z-t+(t-z)_+$. For integral arrows the complex consists of $u^q$ times the relative cokernels. Its homology length is the kernel length at the left after reducing their exact sequence modulo $u^q$, by subtracting lengths. Thus both exactness tests in the statements follow from the same calculation.
+
+\emph{Loss between flags.}
+Now take the flag $C_{ij}$ and denote the sublist on each cell by $w_{ij}$. Write $x(U),y(U)$ for degrees of closures in $X,Y$. We need three nonnegative differences.
+\begin{align}
+ R_{ij}&=y(C_{ij})-y(A_{i-1})-y(D_{ij})+y(D_{i-1,j}),\label{hnsum}\\
+ B_{ij}^*&=\beta_j\big(h(D_{ij})-h(D_{i,j-1})\big)
+                      -y(D_{ij})+y(D_{i,j-1}),\label{hnprojection}\\
+ X_{ij}^*&=\alpha_i\sum_{b\le j}h_{ib}-x(C_{ij})+x(A_{i-1}).\label{hnrow}
+\end{align}
+For the first, the quotient on the $D$ side maps by a generic isomorphism to the quotient on the $C$ side. For the second, project to the $j$th semistable factor after dividing by the closure of the generic kernel. Degree can only increase on passing to the closure of the image, by reflection \cite[compare the proof of Prop.~9]{19-far}. The third is semistability in the $i$th row.
+
+Regard the cells as vertices with value $v_{ij}=\beta_j-\alpha_i$. Send $R_{ij}+X_{ij}^*$ units from $(i,j+1)$ to $(i,j)$ and $B_{ij}^*$ units from $(i,j)$ to $(i+1,j)$. Boundary flows are zero by the definitions of the flags. Each edge thus points to a strictly larger value. Subtracting adjacent terms in the three displays gives
+\[
+       \sum_{z\in w_{ij}}(z-v_{ij})
+                =\text{incoming flow}-\text{outgoing flow}.
+\]
+Indeed $x,y$ enter through their successive differences on $C_{ij}$, whose difference is $\sum_{z\in w_{ij}}z$ by reflection.
+
+Sum over cells with $v_{ij}>t$. No flow leaves, so $E_t(v)\le E_t(w)$. Also $E_t(w)\le E_t(a d)$ by linear interpolation between the multiples of $a$. The totals agree, proving majorization. More precisely, if $F_e$ is the flow and $\delta_e$ the increase in value along an edge, then
+\[
+ \|a d\|^2-\|v\|^2=
+ 2a^2\sum_{q\in\Z}\eta_q+
+ \sum_{ij}\sum_{z\in w_{ij}}(z-v_{ij})^2+
+ 2\sum_e F_e\delta_e .
+\]
+For the first difference of squared norms translate both lists by a common large multiple of $a$ to make them positive. Sum the tail identities using $2\sum_{q\ge1}(k-q)_+=k^2-k$ for nonnegative integers. Tails below both lists have equal sums. For the second difference expand the squares and sum the flow identity with multipliers $2v_{ij}$. More generally for any convex cost $f$, choose nondecreasing supporting slopes $s(v)$ at the cell values. The loss from $w$ to $v$ is the sum of the errors above the supporting lines plus $\sum_e F_e\big(s(v_{\rm head})-s(v_{\rm tail})\big)$, by the same identity.
+
+\emph{Equality.}
+If the squared norms agree, all flows vanish, every $w_{ij}$ is constant with value $v_{ij}$, and the tail complexes are exact. Vanishing of $X_{ij}^*$ makes every row prefix in $X$ attain its semistable slope, hence each successive quotient is semistable of slope $\alpha_i$ by pulling subgroups back to the prefix. In $Y$ the same cell has slope $\beta_j$ by reflection. Any generic subgroup of height $h$ in it gains at most $h v_{ij}$ in degree from $X$, by the common flag bound applied inside that cell with its constant list. This proves semistability in $Y$. Conversely the stated slope and constancy conditions give $w=v$ by reflection, and exactness gives equality of all tails.
+
+Finally put $f_{ij}=f(\beta_j-\alpha_i)$ for any convex cost.
+Passing to decreasing slope order saves exactly
+\[
+ \sum_{i<m,j<r}
+ (f_{i+1,j}+f_{i,j+1}-f_{ij}-f_{i+1,j+1})
+ \big(\min(h(A_i),h(B_j))-h(D_{ij})\big).
+\]
+Indeed sum by parts twice. The matched table has prefix totals
+$h(D_{ij})$, the ordered one the displayed minima, and the margins
+agree. Convexity gives nonnegative coefficients. For squares they are
+$2(\alpha_i-\alpha_{i+1})(\beta_j-\beta_{j+1})>0$.
+Thus equality for squares means exactly that all the steps are
+comparable. This proves the remaining assertions by
+Theorem~\ref{graphsigns}.
+\end{proof}
+
+% limits
+\Needspace{9\baselineskip}
+\section{Stabilization of chains and limits of Smith distributions}\label{sec:limits}
+
+\subsection{A fixed generic group}
+In mixed characteristic put $e=v(p)$ and take a chain $X_0\to X_1\to\cdots$ of generic isomorphisms of commutative groups of order $p^n$ over a single discrete valuation ring. By Theorem~\ref{reflection} and duality,
+\[
+          (p-1)\sum_{i<r} S(X_i\to X_{i+1})
+               =\Delta(X_r)-\Delta(X_0)\le ne-\Delta(X_0).
+\]
+Each strict step contributes at least $p-1$ on the left. Thus the chain eventually consists of isomorphisms. In equal characteristic the iterates of multiplication by $\pi$ on $\alpha_p$ give an infinite strict chain. If ramification is allowed to increase in mixed characteristic, normalized steps can also be arbitrarily small, as the segments of Theorem~\ref{ordergeometry} show.
+
+\subsection{Growing order}
+Fix $p$ and sample one of the nonzero Smith entries uniformly, with multiplicity. Center its valuation at its mean and divide by its standard deviation. Exclude constant lists of valuations. Write $Z$ for a uniform digit from $0$ to $p-1$, centered and divided by $\sqrt{(p^2-1)/12}$. By Theorem~\ref{weights} the resulting random variable has exactly the law
+\[
+           \sum_{i\ge1} a_i Z_i,\qquad
+             a_i=\frac{d_i}{(\sum_j d_j^2)^{1/2}},
+\]
+where the $Z_i$ are independent copies of $Z$. Here we sort the weights in \emph{decreasing} order and append infinitely many zeros. In particular only the relative sizes of the weights enter the question. For an analogous compact space of laws for sums of continuous uniforms see Billey and Swanson \cite[Theorem~1.15]{billey}.
+
+\begin{theorem}\label{digitlimits}
+For a sequence of maps, the standardized laws converge weakly if and only if each coefficient $a_i$ converges. If the limits are $\alpha_i$, the limiting law is that of
+\begin{equation}\label{limitlaw}
+            \sum_{i\ge1}\alpha_i Z_i+
+              \sqrt{1-\sum_i\alpha_i^2}\,G,
+\end{equation}
+where $G$ is an independent standard normal variable. Every decreasing sequence $\alpha_i\ge0$ with $\sum\alpha_i^2\le1$ occurs, already over $\F_p[[\pi]]$.
+\end{theorem}
+\begin{proof}
+By diagonal selection there is always a subsequence along which all coefficients converge. The sum of squares of the limits is at most one, so the series in \eqref{limitlaw} converges in mean square. Write $\phi$ for the characteristic function of $Z$. Near zero,
+$\log\phi(t)=-t^2/2+O(t^4)$ by symmetry. For fixed $t$ and sufficiently large $k$, the logarithm of the tail product is
+\[
+             -\tfrac12 t^2\sum_{i>k}a_i^2+O_p(t^4/(k+1))
+\]
+uniformly along the subsequence, since $a_{k+1}^2\le1/(k+1)$. Take the subsequential limit for the first $k$ factors and the sum of squares in the tail, and then let $k$ increase. This gives the characteristic function of \eqref{limitlaw} and proves weak convergence.
+
+To see uniqueness put $s=\sqrt{(p^2-1)/12}$. Then
+\[
+                   \phi(t)=\frac{\sin(pt/(2s))}{p\sin(t/(2s))}
+\]
+with removable singularities filled in. Its first positive zero $t_0=2\pi s/p$ is simple. If $\alpha_1>0$, the first positive zero of the limiting characteristic function is $t_0/\alpha_1$, of order the multiplicity of $\alpha_1$. Indeed the small factors have uniformly summable logarithms on compact intervals after sufficiently many terms are removed. Divide out the factors found, extending across their isolated zeros by continuity, and repeat. If there is no zero, all coefficients vanish. Thus any two subsequential limits of coefficients giving the same law coincide. Diagonal compactness proves the converse.
+
+Finally keep $\alpha_1,\ldots,\alpha_k$ and distribute the remaining squared norm $1-\sum_{i\le k}\alpha_i^2$ equally among $k^2$ further coordinates. Their maximum is at most $1/k$. Approximate the finite vector by nonnegative rational vectors, to Euclidean error less than $1/(2k)$, clear denominators and sort. After normalization each fixed coordinate tends to $\alpha_i$. The integer entries occur by taking diagonal maps on powers of $\alpha_p$ in Proposition~\ref{primitivecase}.
+\end{proof}
+
+One moment detects the Gaussian case. For the standardized sum $X$
+and $m_*=\max_i a_i$, expanding fourth powers gives
+\[
+ m_*^4\le\frac{5(p^2-1)}{6(p^2+1)}(3-\mathbb E X^4)
+         =\sum_i a_i^4\le m_*^2 .
+\]
+Indeed $3-\mathbb E Z^4=6(p^2+1)/(5(p^2-1))$ by summing digits.
+Thus convergence to the standard normal, fourth moment tending to
+three and $\max_i d_i^2/\sum_j d_j^2\to0$ are equivalent.
+Over a fixed mixed characteristic ring this follows for commutative $p$-groups as soon as the number of positive weights tends to infinity, by Theorem~\ref{fixedcap}. Thus even the rank ratio $m/r$ predicts this limit. Growth of the order alone does not suffice. Adjoining identity factors leaves the law unchanged.
+
+% equality8

@@ -1,0 +1,714 @@
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\Log}{\log_2}
+
+\noindent
+A spread condition limits the fraction of terms of a DNF containing
+a given set of variables. To estimate the probability that all terms
+fail under limited independence, we pass to a product measure of
+smaller marginal. This attenuates the high-degree coefficients while
+preserving the equations expressing failure of a term.
+
+\section{A spread bound under limited independence}
+
+Specialize the tests of \S\ref{loc:lift16-7} to binary coordinates
+and require the value one on the entire support. The support itself
+then specifies the test. Call it a witness $M$. A bit vector contains
+$M$ when the test succeeds. A probability law $\mu$ on witnesses
+is $R$-\emph{spread} when
+\[
+                  \Pr_{M\sim\mu}(U\subseteq M)\le R^{-|U|}
+                    \qquad\text{for every }U.
+\]
+All logarithms have base two, except where indicated.
+
+\begin{theorem}\label{spread16}
+Let $w,D\ge1$ be integers and $0<q\le1$. Let $\mu$ be $R$-spread on witnesses of size at most $w$. Suppose $Y$ is $k$-wise independent with marginal $q$, where
+\[
+   k\ge52(w+D+1),\qquad qR\ge2^{31}(D+1+\lceil\log w\rceil).
+\]
+Then $Y$ misses every witness in the support of $\mu$ with probability at most $4^{-D}$.
+\end{theorem}
+
+\begin{corollary}\label{cores16}
+Every family of more than $R^w$ distinct witnesses of size at most $w$ contains a subfamily of at least two members with common intersection $J$ such that $Y$ misses all the members after erasing $J$ with probability at most $4^{-D}$.
+\end{corollary}
+\begin{proof}
+Choose $J$ maximizing $R^{|J|}$ times the number of members containing $J$. The maximum exceeds $R^w$ by taking $J=\varnothing$, so at least two members contain $J$. They have intersection exactly $J$ since $R>1$. Erase $J$ from a uniformly chosen one of these members. Comparing the maximum with the value at $J\cup U$ for each $U$ disjoint from $J$ shows that this law is $R$-spread. Apply Theorem~\ref{spread16}.
+\end{proof}
+
+For $0<\delta\le1/2$, taking $D=1+\lfloor\log(1/\delta)/2\rfloor$ gives error strictly below $\delta$, as required in \cite[Definition~2.10]{cfmsylift}. The error bound is unconditional. Even if the common part and the remainders are dependent under the sample law, the probability that replacing the subfamily by its common part changes rejection to acceptance is at most $\delta$.
+
+For $1/2<\delta<1$ and $w\ge2$, the bound for $\delta=1/2$ suffices after doubling the constant. At $w=1$, an empty term suffices. For $m$ distinct singleton terms the second moment of their sum gives success probability at least $mq/(1+mq)$, greater than $1-\delta$ when $mq>2\log(1/\delta)$. If there is just one term, erasing its core gives the empty term, as allowed in the cited definition.
+
+The same result holds for signed terms without repeated variables with individual literal probabilities at least $q$. Indeed, fix an independent fair choice of sign per variable. In expectation at least a $2^{-w}$ fraction of terms agree with these choices. Keep such a fraction and flip the chosen negative coordinates. Discard unused variables and independently thin each resulting bit of marginal $q_i$ to marginal $q$ by keeping its ones with probability $q/q_i$. Limited independence persists and each remainder can only become harder to satisfy. This costs a factor of two in the base. For the unbiased precedent see \cite[Remark~2.12]{cfmsylift}.
+
+The earlier estimate of Cavalar, Bor\'em Fabris, Mukhopadhyay, Srinivasan and Yehudayoff \cite[Theorems 1.1 and 2.3]{cfmsylift} uses $qR$ and independence of order $wD$ and allows a local perturbation of the marginals. For exact independence our orders give the tradeoff conjectured in \cite[\S1.3, Question~1]{cfmsylift}. Section~\ref{mixtures16} treats the perturbations separately.
+
+\section{Lowering the marginal while preserving failure}\label{loc:spread16-4}
+
+For a set $Z$ of independent bits of marginal $p$ write
+\[
+             W_p(\mu,Z)=\sum_{M\subseteq Z}\mu(M)p^{-|M|}.
+\]
+This is the normalized total weight of contained witnesses. It has mean one. The estimate needed for Theorem~\ref{spread16} concerns the probability that it is very small.
+
+\begin{lemma}\label{change16}
+Suppose $0<p<q<1$, $\ell\ge w$ and $Y$ is $2\ell$-wise independent with marginal $q$. Let $\alpha$ be the probability that $Y$ misses all the witnesses of an $R$-spread law $\mu$ of width at most $w$. Put
+\[
+         \rho^2=\frac{p(1-q)}{q(1-p)},\qquad
+         \eta=\rho^2\bigl(1+1/(pR)\bigr).
+\]
+For $\eta\le1$ and $a>0$ we have
+\[
+       \sqrt\alpha\le
+       \sqrt{\Pr(W_p(\mu,Z)<a)}
+          +\sqrt{2^w\eta^{\ell-w+1}/a}.
+\]
+\end{lemma}
+\begin{proof}
+Write $T$ for the event of missing all witnesses. For $0<r<1$ set
+\[
+     \chi_A^r(x)=\prod_{i\in A}\frac{x_i-r}{\sqrt{r(1-r)}},
+       \qquad a_r=\sqrt{(1-r)/r}.
+\]
+Use the coefficients $c_A=\EE[\mathbf 1_T\chi_A^q(Y)]$ for $|A|\le\ell$. These characters are orthonormal under the law of $Y$ since any two involve at most $2\ell$ bits. Thus
+\[
+                       \sum_A c_A^2\le\alpha.
+\]
+On the product space of marginal $p$ consider the polynomial
+\[
+                 G(Z)=\sum_{|A|\le\ell}\rho^{|A|}c_A\chi_A^p(Z).
+\]
+It has mean $\alpha$ and second moment at most $\alpha$.
+
+Fix a witness $M$ of positive weight. On setting its coordinates to one, the coefficient of $\chi_B^p$ for $B$ disjoint from $M$ becomes
+\begin{equation}\label{bias16}
+  \rho^{|B|}\sum_{C\subseteq M,\ |B|+|C|\le\ell}
+                               a_q^{|C|} c_{B\cup C},
+\end{equation}
+because $\rho a_p=a_q$. If $|B|\le\ell-w$, the sum includes every $C\subseteq M$ and is zero. Indeed it is
+\[
+ \EE\left[\mathbf 1_T\chi_B^q(Y)\prod_{i\in M}(1+a_q\chi_{\{i\}}^q(Y))\right]
+   =\EE\left[\mathbf 1_T\chi_B^q(Y)\prod_{i\in M}(Y_i/q)\right]=0.
+\]
+
+For the remaining $B$ use Cauchy--Schwarz in \eqref{bias16} with at most $2^w$ summands. Orthogonality on coordinates outside $M$ gives
+\[
+ \EE[G(Z)^2\mid M\subseteq Z]
+   \le 2^w\sum_{|A|>\ell-w}\rho^{2|A|}c_A^2 p^{-|A\cap M|}.
+\]
+Here each $A$ has just one decomposition $B=A\setminus M$, $C=A\cap M$, and $a_p^2\le1/p$. For every fixed $A$,
+\[
+ \EE_{M\sim\mu}p^{-|A\cap M|}
+   =\sum_{U\subseteq A}(p^{-1}-1)^{|U|}\Pr(U\subseteq M)
+   \le(1+1/(pR))^{|A|}.
+\]
+Averaging over $M$ now gives
+\[
+          \EE[W_p(\mu,Z)G(Z)^2]\le 2^w\eta^{\ell-w+1}\alpha .
+\]
+Split $\EE G=\alpha$ according as $W_p<a$ or $W_p\ge a$. Cauchy--Schwarz on the two parts, using respectively the ordinary and weighted second moments, proves the lemma.
+\end{proof}
+
+There is a shorter comparison when the number $m$ of witnesses is small. It requires no spread. For each fixed $M$, retain from $G$ only the terms indexed by $A$ with $|A\setminus M|>\ell-w$. This projection agrees with $G$ on $M\subseteq Z$ by the same cancellation, and its unconditional second moment is at most $\rho^{2(\ell-w+1)}\alpha$. A union bound on the weighted events $\EE[\mathbf1_{M\subseteq Z}G^2]$ gives
+\[
+    \sqrt\alpha\le \sqrt{\Pr(Z\text{ misses all witnesses})}
+                      + \sqrt{m}\,\rho^{\ell-w+1}.
+\]
+The averaging in Lemma~\ref{change16} avoids paying for $m$, even for very small marginals.
+
+\section{Total weight of the satisfied terms}\label{loc:spread16-6}
+
+\begin{lemma}\label{weighted16}
+Let $w,D\ge1$ be integers, $0<p<1$, and $L=D+\lceil\log w\rceil$. Let $\mu$ be $R$-spread on witnesses of size at most $w$. If $pR\ge2^{29}L$ and $Z$ has independent bits of marginal $p$, then
+\[
+      \Pr\bigl(W_p(\mu,Z)<2^{-24(w+D)}\bigr)\le4^{-D}.
+\]
+\end{lemma}
+
+The proof uses the posterior resampling of Mossel, Niles-Weed, Sun and Zadik \cite[\S2]{posterior}. Two details matter for a bound on weight. We retain a subprobability measure without renormalizing it. We also vary the sampling rates as the witnesses shorten, to control the loss when the weights are compared across steps.
+
+\begin{proof}
+For a subprobability measure $\nu$ use the same definitions of $W_p$ and spread, replacing probabilities of containment by masses. Start with $\nu=\mu$. The successive positive widths $s$ are $w,\lfloor w/2\rfloor,\lfloor w/4\rfloor,\ldots,1$. At width $s$ let
+\[
+             b=\frac p8\left(\frac1L+\frac{s}{w+D}\right),
+                     \qquad \tau=2^{-6s}.
+\]
+Thus $bR\ge2^{26}$.
+
+\subsubsection{Shortening witnesses with a product sample}
+Draw a product sample $V$ of rate $b$. For each possible witness $E$ with mass $\nu(E)$, put $U=V\cup E$ and set
+\[
+                   H(U)=W_b(\nu,U).
+\]
+Discard the mass if $H(U)<\tau$. Otherwise redistribute it to $F\subseteq U$ in proportions $\nu(F)b^{-|F|}/H(U)$. Keep only those outcomes with $|F\setminus V|\le s/2$, placing their mass on the remainder $F\setminus V$.
+
+For fixed $V$ this defines a subprobability measure $\nu'$ of width at most $\lfloor s/2\rfloor$. It is still $R$-spread, since every remainder is contained in its original $E$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.83cm,y=.7cm]
+\fill[black!7] (1.75,0.7) rectangle (10.25,1.3);
+\foreach \y/\t in {2/E,1/V,0/F,-1/{F\setminus V}} {
+ \node[anchor=east] at (-.12,\y) {$\t$};
+ \foreach \x in {1,...,10}{\draw[black!40] (\x,\y) circle(2.1pt);}
+}
+\foreach \x in {1,4,7,8,9,10}{\fill (\x,2) circle(2.1pt);}
+\foreach \x in {2,3,5,6,7,10}{\fill (\x,1) circle(2.1pt);}
+\foreach \x in {3,4,5,6,8,10}{\fill (\x,0) circle(2.1pt);}
+\foreach \x in {4,8}{\fill (\x,-1) circle(2.1pt);\draw[densely dashed] (\x,1.83)--(\x,1.18) (\x,.82)--(\x,.17);\draw[->] (\x,-.16)--(\x,-.83);}
+\end{tikzpicture}
+\caption{A trial at width six. The new witness $F$ lies in $E\cup V$. Its two coordinates outside $V$ must belong to $E$, which preserves the spread estimate on the remainders.}
+\label{trial16}
+\end{figure}
+
+\subsubsection{The expected mass discarded in a trial}
+Averaging over $V$, the mass of each possible $U$ before discarding is $H(U)$ times its probability under the rate-$b$ product law. Indeed, forcing a fixed $E$ into $V$ gives that product law conditioned on containing $E$. Thus the expected mass discarded at $H<\tau$ is at most $\tau$.
+
+For the second discard, bound $1/H$ by $1/\tau$. The probability that $F\subseteq V\cup E$ is $b^{|F\setminus E|}$. A remainder longer than $s/2$ requires $|E\cap F|>s/2$. Hence this part of the expected loss is at most
+\[
+   \frac1\tau \sum_{E,F}\nu(E)\nu(F)
+                 \mathbf 1_{|E\cap F|>s/2}\,b^{-|E\cap F|}
+       \le \frac1\tau\sum_{j>s/2}\binom sj (bR)^{-j}
+       \le 2^{-6s}.
+\]
+For the middle inequality, fix $E$ and bound the mass of $F$ containing each $j$-subset of $E$ by $R^{-j}$.
+
+Call the trial rejected if the mass lost exceeds $4^{-s}$. By Markov's inequality the rejection probability is at most $2\cdot16^{-s}\le 2^{-3s}$.
+
+\subsubsection{Comparing weights before and after shortening}
+Fix an accepted trial and a proposed $F$. The mass contributed by this $F$ to $\nu'(F\setminus V)$ is at most
+\begin{align*}
+ \tau^{-1}\nu(F)b^{-|F|}\sum_{E\supseteq F\setminus V}\nu(E)
+   &\le \tau^{-1}\nu(F)b^{-|F\cap V|}(bR)^{-|F\setminus V|}.
+\end{align*}
+Multiply by $p^{-|F\setminus V|}$ and sum over $F$ with $F\setminus V\subseteq B$. For every set $B$ we get
+\begin{equation}\label{weight16}
+   W_p(\nu',B)\le 2^{6s}(p/b)^s W_p(\nu,B\cup V).
+\end{equation}
+
+\subsubsection{Induction on the remaining witness width}
+Write $b=u+sv$ with $u=p/(8L)$ and $v=p/(8(w+D))$. We allow a rejected trial at width $s$ to spend $s$ units from an integer budget $m$. Define
+\[
+ B(s,m)=(\lceil\log(s+1)\rceil+m)u+(2s+m)v,\quad
+ A_s=\frac{2048(w+D)}{s+1},\quad
+ K_s=\prod_{j=1}^s(1-2^{-j})^{-1}.
+\]
+Here $B$ reserves enough sampling probability for the future trials, and $A_s^{2s}$ bounds the future loss of weight. We have $K_s\le4$ since the factors $1-2^{-j}$ for $j\ge2$ have product at least $1-\sum_{j\ge2}2^{-j}=1/2$.
+
+Let $\nu$ be any $R$-spread subprobability of width $s\le w$ and mass at least $1-4^{-s}/3$. For a product sample $Z_x$ of rate $x\ge B(s,m)$, we claim
+\begin{equation}\label{budget16}
+         \Pr\bigl(A_s^{2s} W_p(\nu,Z_x)<1/2\bigr)\le K_s4^{-m}
+               \qquad(m\ge0).
+\end{equation}
+Induct on $s+m$. At $s=0$ the empty witness has mass at least $2/3$. For $s>0$, realize $Z_x=V\cup E_0$ with independent product samples of rates $b$ and $(x-b)/(1-b)\ge x-b$. Run the trial on $V$ and condition on $V$.
+
+If the trial is accepted, put $s'=\lfloor s/2\rfloor$. The mass of $\nu'$ is at least $1-4^{-s'}/3$, and $B(s',m)\le x-b$. Moreover $A_{s'}\le2A_s$ and $64p/b\le A_s/2$ since $s+1\le2s$. Thus \eqref{weight16} gives
+\[
+  A_{s'}^{2s'} W_p(\nu',E_0)
+   \le (2A_s)^s(A_s/2)^s W_p(\nu,Z_x)
+   = A_s^{2s} W_p(\nu,Z_x).
+\]
+The conditional failure probability is at most $K_{s'}4^{-m}$ by induction.
+
+If rejected, ignore $V$ and retain $\nu$. This can only decrease the weight. For $m\ge s$, the bound $B(s,m-s)\le x-b$ gives conditional failure probability at most $K_s4^{s-m}$. This also holds trivially for $m<s$. Averaging gives \eqref{budget16}, since $K_{s'}+2^{-3s}4^sK_s\le K_s$.
+
+Finally take $\nu=\mu$, $s=w$, $m=L+1$. Then $B(w,L+1)\le7p/8$ using $1\le L\le w+D$ and $\lceil\log(w+1)\rceil\le L$. Also
+\[
+           2w\log A_w\le22w+2w\log(1+D/w)\le22w+3D.
+\]
+Thus \eqref{budget16} at $x=p$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spread16}]
+The case $q=1$ is immediate. For $q<1$ we prove a slightly stronger statement. One can trade spread for independence. It suffices to have integers $z\ge1$ and $\ell\ge w$ such that
+\begin{equation}\label{trade16}
+ \begin{aligned}
+ k&\ge2\ell,\qquad z(\ell-w+1)\ge25w+26(D+1),\\
+ qR&\ge2^{30+z}(D+1+\lceil\log w\rceil).
+ \end{aligned}
+\end{equation}
+Take $p=q/2^{z+1}$ and apply Lemma~\ref{weighted16} with $D+1$ in place of $D$. In Lemma~\ref{change16} take $a=2^{-24(w+D+1)}$. We have $\rho^2\le p/q$, $\eta\le2^{-z}$ and
+\[
+  \sqrt\alpha\le 2^{-D-1}+\bigl(2^{w-z(\ell-w+1)}/a\bigr)^{1/2}
+             \le 2^{-D}.
+\]
+Setting $z=1$ and $\ell=26(w+D+1)$ gives Theorem~\ref{spread16}.
+\end{proof}
+
+\subsection{The exact obstruction at unbounded spread}
+
+ The worst case reduces to a moment problem on one block. In the limit below we fix $q,w,k$, with $0<q\le1$ and $w,k\ge1$.
+
+Write $P$ for the product law of $w$ bits of marginal $q$. For a measure on these bits, agreement through order $j$ means agreement on all patterns on at most $j$ bits, including the empty pattern. Put $r=\lfloor k/2\rfloor$. Consider the following linear program in two measures $\pi,\sigma$ on the block, writing $a$ for the total mass of $\sigma$.
+\begin{equation}\label{local16}
+ \begin{aligned}
+     &\text{maximize }a,\qquad 0\le\sigma\le\pi,\qquad \sigma(\mathbf1)=0,\\
+     &\pi\text{ agrees with }P\text{ through order }k,\\
+     &\sigma\text{ agrees with }aP\text{ through order }r .
+ \end{aligned}
+\end{equation}
+Let $B$ be its optimum. We can average over permutations, leaving only $2(w+1)$ masses on Hamming levels. For example, if $\sigma_j$ is the mass on level $j$, the last line amounts to
+\[
+          \sum_j\binom ji\sigma_j=a\binom wi q^i\qquad (0\le i\le\min(r,w)).
+\]
+Indeed the left side counts all-one patterns, and inclusion-exclusion gives the other patterns.
+
+\begin{theorem}\label{limiting16}
+Let $b_R$ be the supremum of the miss probability over all $R$-spread witness laws of width at most $w$ on finite ground sets and all $k$-wise independent input laws of marginal $q$. Then
+\[
+          B\le b_R\le B+O_{q,w,k}\bigl(\sqrt{b_R w/R}\bigr).
+\]
+In particular $b_R\to B$, and $b_R=O_{q,w,k}(1/R)$ if $B=0$.
+\end{theorem}
+\begin{proof}
+The program is feasible at $(P,0)$ and compact. For a feasible pair with $0<a<1$, take a single random choice of law, $\sigma/a$ with probability $a$ and $(\pi-\sigma)/(1-a)$ otherwise. Conditional on this choice, sample $N\ge\max(1,R^w)$ disjoint blocks independently from that law. Both choices agree with $P$ through order $r$. Any $k$ queried bits can use more than $r$ bits in at most one block. On that block the mixture gives $\pi$, so the queried bits are independent. With probability at least $a$ no block is all ones. The uniform law on the blocks is $R$-spread. For $a=1$ take independent blocks from $\pi=\sigma$, and the bound at $a=0$ is immediate.
+
+Conversely, let $T$ be the miss event and $a=\Pr(T)$. Draw a witness independently of the input. Read its bits, pad to $w$ with fresh independent bits of marginal $q$, and permute uniformly. Use the resulting word's law for $\pi$, and the joint masses of the word and $T$ for $\sigma$. Only the last line of \eqref{local16} needs checking.
+
+For a pattern on at most $r$ positions let $G$ be its probability given the input, averaging over the witness, padding and order. Its mean is the product probability. To compute $\EE G^2$, draw two independent probes of the same input. Unless their witnesses intersect, the two patterns have independent outcomes by $2r\le k$. The intersection probability is at most $w/R$ by the singleton spread bound. Thus
+\[
+             \operatorname{Var}G\le w/R,\qquad
+             |\EE[\mathbf1_T(G-\EE G)]|\le\sqrt{aw/R}.
+\]
+The second expression is precisely the absolute error in one equality of the last line. Fix an optimal dual solution of the finite linear program. Multiplying the errors by the absolute values of its corresponding multipliers bounds the possible excess over $B$ by a constant times $\sqrt{aw/R}$. Taking the supremum proves the result.
+\end{proof}
+
+The same limit holds for the worst achievable error after choosing a subfamily of at least two distinct witnesses and erasing its common intersection, as the original family size $N$ tends to infinity. For the upper bound take $R=(N/2)^{1/w}$ in the core selection in Corollary~\ref{cores16}. For the lower bound every such subfamily of the disjoint blocks has empty intersection.
+
+For $0<q<1$, the limit is positive precisely when there exists a law on a single block agreeing with $P$ through order $r$ and avoiding the all-ones word. One direction uses $\sigma/a$. For the other, choose $\pi=P$ and a small positive multiple of that law for $\sigma$. At $q=1$ the limit is zero.
+
+\subsubsection{Evaluation for $q\le1/2$}
+Let $M=M(w,r,q)$ be the largest probability of the all-ones word among laws agreeing with $P$ through order $r$. In particular $M(w,0,q)=1$. For $q\le1/2$ we have
+\[
+        B=\begin{cases}
+             1 & k<w,\\
+             1-q^w/M(w,r,q) & k\ge w .
+           \end{cases}
+\]
+For $k<w$ sample fair bits of parity opposite to $w$ and thin their ones independently to marginal $q$. This avoids the all-ones word and preserves independence on every proper subset, as in \cite[Proposition~26]{bgp16}. Use this law for both measures.
+
+For $k\ge w$, $\pi=P$. All the mass $q^w$ at the all-ones word must be in $\pi-\sigma$, so $q^w\le(1-a)M(w,r,q)$. To attain equality let $\rho$ realize $M=M(w,r,q)$. For any word $x$ having $s$ zeros, flip the corresponding bits of a sample from $\rho$ and independently retain ones on those flipped bits with probability $q/(1-q)$. The resulting law still agrees through order $r$ and yields the all-ones word with probability
+\[
+                \rho(x)\left(\frac q{1-q}\right)^s\le M .
+\]
+Thus $(q^w/M)\rho\le P$ pointwise. Subtract this subprobability from $P$ to obtain $\sigma$.
+
+Benjamini, Gurel-Gurevich and Peled studied disjoint blocks in the growing-width Tribes problem \cite[Theorem~11]{bgp16} and the minimum all-ones probability in \cite[\S4.9]{bgp16}. For the maximum, Berend, Ernst, Kontorovich and Kumar \cite[Theorem~2.2]{bekk16} give $M(w,r,q)=q^r$ for $2\le r<w$ precisely when $q\le1/(w-r+1)$. At $r=1$ use equal bits.
+
+In particular at $k=2w-1$ and $q\le1/2$ the limit is $1-q$. For fair bits the obstruction simply gives all blocks the same random parity. At $k=2w$ the limit is zero. Even at logarithmic spread the leading coefficient two can be approached. For any $\epsilon>0$, \eqref{trade16} with $z=\lceil52/\epsilon\rceil$ gives miss probability at most $4^{-D}$ for
+\[
+      k\ge2w+2\lceil\epsilon(w+D)\rceil,\qquad
+      qR\ge C_\epsilon(D+1+\lceil\log w\rceil).
+\]
+The fixed-parameter limit by itself would give no such uniform estimate.
+
+\subsubsection{A dual formula and a finite bound}
+When $k\ge w$, let $J$ have the binomial law with parameters $w,q$. For any $q$ the dual of \eqref{local16} gives
+\[
+        B=\min_{\deg u\le r,\ \EE u(J)=1}
+                     \EE\bigl[\mathbf1_{\{J<w\}} u(J)_+\bigr].
+\]
+Indeed $\pi=P$, and the moment equalities for $\sigma$ say that every centred polynomial of degree at most $r$ integrates to zero against $\sigma$. Add any such polynomial to the constant objective coefficient one. Maximizing over $0\le\sigma_j\le\Pr(J=j)$ for $j<w$ gives the displayed positive parts. Finite linear programming duality gives equality.
+
+For $q\le1/2$ there is a nonnegative minimizer on the integer levels. By the same duality $M$ is the minimum of $\EE v(J)$ over degree-$r$ or lower polynomials majorizing $\mathbf1_{\{J=w\}}$ on those levels. An optimum has $v(w)=1$ by rescaling. Hence $u=v/M$ attains the displayed minimum by the formula for $B$.
+
+This removes the unspecified constant from Theorem~\ref{limiting16} in this range. We have
+\[
+ b_R-B\le
+ \sqrt{b_R(1-b_R)\left[\left(1+\frac{1-q}{qR}\right)^w-1\right]}.
+\]
+Indeed, given the input, let $G$ be the conditional mean of $u$ evaluated at the number of ones in a probe. Then $\EE G=1$ and $\EE[\mathbf1_TG]\le B$, since a miss excludes count $w$ and $u$ is nonnegative. For $a=\Pr(T)$ we get
+\[
+               a-B\le\sqrt{a(1-a)\operatorname{Var}G}
+\]
+by Cauchy--Schwarz on the covariance.
+
+For fixed witnesses $E,F$ in the two probes, the expected product of the two polynomial values is unchanged by passing to independent input bits, since $2r\le k$. In that product law, condition on the shared bits $E\cap F$. The two values are now conditionally independent. Each conditional mean is nonnegative and averages to one, so the first is at most $q^{-|E\cap F|}$ since each shared assignment has probability at least $q^{|E\cap F|}$. Multiply by the second and average. Expanding over subsets of $E$ gives
+\[
+       \EE G^2\le \EE_{E,F}q^{-|E\cap F|}
+          \le \left(1+\frac{1-q}{qR}\right)^w .
+\]
+Take the limit along a sequence approaching the supremum.
+
+\subsubsection{The obstruction above marginal one half}
+For $q>1/2$, $w\ge2$ and $r=w-1$, conditioning on the first $w-2$ ones leaves each of the two remaining bits with marginal $q$. They can both be one with probability at least $2q-1>0$, so $B=0$.
+
+Even a positive limit need not equal $1-q^w/M$. At $w=k=3$ and $q=3/5$ this expression gives $16/25$, since $M=q$. But $3qa=\sigma_1+2\sigma_2\le a+\sigma_2$ and $\sigma_2\le54/125$, giving $a\le27/50$. Equality holds with $\sigma_2=54/125$, $\sigma_1=27/250$ and all other masses zero.
+
+\section{Counting distinct errors}\label{loc:spread16-10}
+
+A monotone circuit has binary AND and OR gates, input bits and constants, with unrestricted reuse. A family of terms represents their disjunction, where each term is a conjunction of the indicated bits. Thus the empty family rejects and the empty term accepts.
+
+Let $X,Y$ be random bit vectors. For an arbitrary field $K$, put
+\[
+ H_Y(s)=\dim_K\left\langle
+       y\longmapsto \prod_{i\in J}y_i:\ |J|\le s
+         \right\rangle_{\operatorname{supp}Y}
+\]
+where the subscript means that we restrict the functions to possible values of $Y$. In particular, linear dependence over a finite field can save a factor in an estimate over the reals.
+
+\begin{lemma}\label{transfer16}
+Suppose $t,D\ge1$ and the parameters $q,R$ and the law of $Y$ satisfy Theorem~\ref{spread16} for $w=2t$. Suppose
+$\Pr(J\subseteq X)\le(\beta/R)^{|J|}$ for $|J|\le2t$, with $0<\beta\le1/16$. For every monotone circuit $C$ with $s$ gates there is a family $F$ with at most $R^j$ terms of each size $j\le t$ and no longer terms such that
+\begin{align*}
+ \Pr(C(X)=1)&\le\Pr(F(X)=1)+s\sum_{j=t+1}^{2t}\beta^j,\\
+ \Pr(F(Y)=1)&\le\Pr(C(Y)=1)+2tsH_Y(2t-1)4^{-D}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use the approximation method in \cite[\S3]{binaryrank12}. At a gate take the union of the two current families for OR, or all unions of one term from each for AND. Starting at $j=2t$, process each size down to one. While more than $R^j$ terms of size $j$ remain, replace a subfamily as in Corollary~\ref{cores16}, applied at width $j$, by its common intersection. This creates strictly shorter terms. Discard the remaining terms of that size if $j>t$. Only discarding can cause a loss on $X$, costing at most $\beta^j$ at that size.
+
+For a gain on $Y$ during one size, some new core is present and all old terms of that size were absent. Take a basis from the indicators of the new cores on the support of $Y$. If any is nonzero at an input, some basis indicator is nonzero there. Its own old subfamily failed, so Corollary~\ref{cores16} charges at most $4^{-D}$ per basis member. There are at most $H_Y(2t-1)$ of them. These events are defined once per gate and size. Outside their union the relevant one-sided comparisons propagate by monotonicity, even at reused gates.
+\end{proof}
+
+\subsection{Counting by random affine restrictions}
+
+A stronger compression is available when the input comes from a uniform seed over a finite field. For an ordered family of tests, the first test that succeeds can be much easier to describe than the full string of answers.
+
+\begin{theorem}\label{slice16}
+Let $P_1,\ldots,P_m$ be polynomials of degree at most $u$ on $\F_Q^h$. Label an arbitrary subset of the inputs by the first index $i$ with $P_i\ne0$, leaving the other inputs unlabelled. At a uniform input, let $p_i$ be the probability of label $i$. For any integer $d\ge1$, put $N=Q^d$ and let $H$ count the monomials of total degree at most $u$ with each exponent below $Q$ in $d$ variables. Thus $H\le\binom{d+u}u$. Then
+\[
+                        \sum_i\frac{Np_i}{1+Np_i}\le \sum_i\frac{Np_i}{1+(N-1)p_i}\le H.
+\]
+In particular at most $2H$ indices have $p_i\ge1/N$, and the remaining indices have total probability at most $2H/N$.
+\end{theorem}
+\begin{proof}
+Choose a uniformly random affine map $T:\F_Q^d\to\F_Q^h$. Its values at any two distinct points are independent and uniform. Let $Z_i$ count the points whose image has label $i$. Then $\EE Z_i=Np_i$ and $\EE Z_i^2=Np_i+N(N-1)p_i^2$. Hence $\Pr(Z_i>0)\ge Np_i/(1+(N-1)p_i)$ by Cauchy--Schwarz.
+
+For each occupied index choose one point giving that index. Evaluate the corresponding $P_i\circ T$ at these points, in order of the indices. The matrix is triangular with nonzero diagonal. Thus at most $H$ indices can occur, since reducing by $x_i^Q=x_i$ does not raise degree. Take expectations.
+\end{proof}
+
+\begin{corollary}\label{sliceerror16}
+In Lemma~\ref{transfer16}, if $Y$ is given by polynomials of degree at most $Q-1$ in a uniform seed over $\F_Q$, then for $D=256Q^3t$ the second error bound can be replaced by $2ts\,2^{-5t}$.
+\end{corollary}
+\begin{proof}
+At a gate and a size, restrict attention to seeds giving a gain. Give each such seed the first new core present, in any fixed order. Each such label has unconditional probability at most $4^{-D}$, by the failed subfamily it certifies. Core indicators have degree at most $u=(Q-1)(2t-1)$. Take $d=256Q^2 t$. Then $Q^d4^{-D}<1$, and by Theorem~\ref{slice16} the gain probability is at most
+\[
+          2Q^{-d}\binom{d+u}u\le2^{-5t},
+\]
+since $\log\binom{d+u}u\le 2Qt\log(e(128Q+1))$. Sum over the sizes and gates.
+\end{proof}
+
+\subsection{Length of a decision list}
+
+A decision list returns the value attached to the first successful test, or a default value if none succeeds. A sublist deletes tests, preserving the order, values and default. We measure error under a uniform input.
+
+\begin{corollary}\label{compression16}
+A list testing nonvanishing of polynomials of degree at most $u$ over $\F_Q$ has a sublist of length at most $H$ and error at most $(H-1)/(Q^d-1)$, for every $d\ge1$, with $H$ as in Theorem~\ref{slice16}. For fixed $Q$ and $u\ge1$, the worst minimum length at error $\delta$ is
+\[
+                (1+o(1))\frac{(\log_Q(1/\delta))^u}{u!}
+                    \qquad(\delta\to0).
+\]
+For $Q=2$ the same asymptotic holds for approximating width-$u$ DNFs by DNFs, even if the new terms may be chosen freely.
+\end{corollary}
+\begin{proof}
+Append a final test $1$ returning the default. Label every input by
+its first success. Retain the indices seen on one random affine image,
+keeping the default in any event. At most $H$ tests remain before
+the default. Error is bounded by the unseen label mass, of expectation
+\[
+ \sum_i p_i\Pr(Z_i=0)\le
+ \sum_i\frac{p_i(1-p_i)}{1+(N-1)p_i}
+ =\frac{1}{N-1}\left(\sum_i\frac{Np_i}{1+(N-1)p_i}-1\right)
+ \le\frac{H-1}{N-1}\le\frac HN .
+\]
+
+Write $h=\lceil\log_Q(1/\delta)\rceil$. For $d=h+\lceil2u\log_Q(h+1)\rceil$ and $h$ sufficiently large we have $\binom{d+u}u\le(h+1)^{2u}$, so the error is at most $\delta$. Conversely list all squarefree monomials of degree $u$ in $h-1$ variables with value one on success and default zero. For each monomial, the indicator of its support is an input of probability $Q^{1-h}>\delta$ on which only it succeeds. All $\binom{h-1}u$ tests are necessary. Both binomial bounds are asymptotic to $h^u/u!$, even for $u^2\log h=o(h)$.
+
+Over $\F_2$ a width-$u$ conjunction is a polynomial test. The lower example is the threshold function used in \cite[discussion after Corollary~1.5]{lwz16}. Every DNF approximant here must agree everywhere. Any accepting term on a weight-$u$ input must require all its $u$ ones, so a different term is needed for each such input.
+\end{proof}
+
+For all $u\ge1$ and $0<\delta\le1/2$, taking $d=\lceil16(u+\log(1/\delta))\rceil$ gives error at most $\delta$ with
+\[
+                \bigl(C(1+\log(1/\delta)/u)\bigr)^u
+\]
+tests for an absolute $C$. Indeed $H\le(e(1+d/u))^u$ and $\log(e(18+16x))\le6+2x$ for $x=\log(1/\delta)/u$. Lovett, Wu and Zhang \cite[Theorem~1.1]{lwz16} proved a bound $(2+\log(1/\delta)/u)^{O(u)}$ for lists of Boolean conjunctions. The affine argument fixes the exponent of the logarithm and applies also to arbitrary polynomial tests.
+
+\section{Rank and girth in the spanning test}\label{loc:spread16-17}
+
+For comparison, the uniform parallel construction of \cite[Theorem~4.16]{binaryrank12} has lower bound $2^{n^{1/3-o(1)}}$ in the input length. For a function in $\mathrm{NP}$, Cavalar, Kumar and Rossman \cite[Theorem~2.19]{ckrsun} obtain exponent $\Omega(\sqrt n/\log n)$. For prime $n$ the parameterized bound of Rao \cite[Theorem~9]{raospread} gives $\Omega(\sqrt{n/\log n})$ by taking his $k$ of order $\sqrt{n\log n}$ and his $d$ a sufficiently small constant times $\sqrt{n/\log n}$. We reach the latter order with a fixed list of columns and $\Omega(\sqrt n)$ when a short matrix description is supplied among the inputs.
+
+Let $A$ be a list of $b$ vectors of rank $r\ge1$ over $\F_Q$. Write $g$ for the fewest vectors in a dependent sublist, setting $g=\infty$ if there is none. A bit selects each vector. The test $f_A$ asks whether the selected vectors span the original space. The generator-matrix criterion of \cite[Theorem 4.3]{binaryrank12} has hypotheses on both the distance and the dual distance of a binary code. Here only the first dependence among the columns and a density enter.
+
+\begin{theorem}\label{girth16}
+Let $t\ge2$, $D\ge1$ be integers and $u=(Q-1)(2t-1)$. Put $d=D+1+\lceil\log(2t)\rceil$. If
+\[
+    g>52(D+2t+1),\qquad
+    \frac br\ge 2^{35}Qd,\qquad
+    4^D\ge 2^{4t}\binom{r+u}{u},
+\]
+then every monotone circuit for $f_A$ has more than $2^t$ gates.
+\end{theorem}
+\begin{proof}
+First choose a nonempty sublist $E$ maximizing $|E|/\rk(E)$. Write $m=|E|$ and $h=\rk(E)$. Fix to one the bits of columns completing a basis of $E$ to one of $A$, and fix the other bits outside $E$ to zero. The remaining test is precisely $f_E$.
+
+There is a law on bases $X$ of $E$ with $\Pr(J\subseteq X)\le(h/m)^{|J|}$. Here are details of the rounding argument of Chekuri, Vondr\'ak and Zenklusen \cite[Theorem I.1]{cvz16}. The constant vector $h/m$ is a convex combination of basis indicators. Indeed for any real weights on $E$, the greedy basis in decreasing order meets every prefix in its rank, at least its length times $h/m$. Summing by parts, its weight dominates that of the constant vector. Separation proves the claim.
+
+Merge any two bases $B,C$ of positive coefficients $a,c$ in the combination. For $i\in B\setminus C$ there is $j\in C\setminus B$ exchangeable in both directions. In the expansion of $i$ in $C$, some contributing $j$ must be outside the span of $B\setminus\{i\}$. With probability $c/(a+c)$ replace $i$ by $j$ in $B$, otherwise replace $j$ by $i$ in $C$. This preserves the current vector in expectation. Each product of a subset of its entries is concave along the change, since two entries move in opposite directions. Hence its expectation can only decrease. The bases draw closer at each exchange. Merge equal bases and continue to one basis, giving the required law.
+
+For $Y$ choose a uniform linear form on the span of $E$ and retain exactly the vectors it kills. Then $\Pr(f_E(Y)=1)=Q^{-h}$, and the bits are $(g-1)$-wise independent of marginal $1/Q$, since the values on independent vectors can be prescribed freely. On the $h$ coefficients of the form, each bit is $1-L^{Q-1}$ for a linear polynomial $L$. Thus over $K=\F_Q$
+\[
+                   H_Y(2t-1)\le\binom{h+u}{u}\le\binom{r+u}{u}.
+\]
+Here functions on the support can be pulled back injectively to functions of the coefficients.
+
+Apply Lemma~\ref{transfer16} with $R=2^{31}Qd$ and $\beta=1/16$. If $s\le2^t$, the comparison on $X$ forces an empty term, since otherwise
+\[
+           1\le\sum_{j=1}^t16^{-j}+2^t\sum_{j>t}16^{-j}<1.
+\]
+The comparison on $Y$ would then give $1\le Q^{-h}+2t\,2^{-3t}<1$.
+\end{proof}
+
+\begin{corollary}\label{explicit16}
+For each fixed prime power $Q$ and every sufficiently large $t$ there is a polynomial-time constructible list over $\F_Q$ of length $b=O_Q(t^2\log t)$ for which the spanning test needs more than $2^t$ monotone gates.
+\end{corollary}
+\begin{proof}
+Set $D=256Q^3t$, $k=52(D+2t+1)$ and $R=2^{31}Q(D+1+\lceil\log(2t)\rceil)$. The proof of Theorem~\ref{girth16} with Corollary~\ref{sliceerror16} in place of the global dimension bound needs only $g>k$ and $b/r\ge16R$.
+
+Take $b=Q^l$ the first power of $Q$ at least $B_Qt^2\lceil\log t\rceil$, for a sufficiently large integer $B_Q$. Use the columns
+\[
+        (1,x,\ldots,x^{k-1})^\top,\qquad x\in\F_{Q^l},
+\]
+expanding coordinates over $\F_Q$. Every $k$ columns are independent by the Vandermonde determinant, and $r\le kl$. Since $l=(2+o(1))\log_Q t$ and $k,R=O_Q(t)$, both conditions hold. Even trial division to find a monic irreducible polynomial of degree $l$ takes polynomial time in $b$.
+\end{proof}
+
+\subsection{The cost of spanning one prescribed target}
+
+The logarithm in the length above has a source. Independence of all small sets of columns forces the ambient dimension up. Asking for a single target vector allows a positive certificate to be shorter than the dimension. The following construction pays for both the target and the matrix in the input length.
+
+\begin{theorem}\label{target16}
+For every fixed prime power $Q$ there is a monotone Boolean family in logspace-uniform $\mathrm{NC}^2$ requiring $2^{\Omega_Q(\sqrt n)}$ monotone gates at every sufficiently large input length $n$. The underlying problem is whether selected columns of a Toeplitz matrix over $\F_Q$ span a specified vector.
+\end{theorem}
+\begin{proof}
+Use $D,k,R$ as in Corollary~\ref{explicit16}. Choose fixed positive integers $A,B$ with $At\ge 4k$ and $Bt\ge192 A R$ for all $t\ge2$. Put
+\[
+       r=At\lceil\log_Q t\rceil,\qquad b=Bt^2,\qquad L=4At.
+\]
+Choose a uniform Toeplitz matrix $M\in\F_Q^{r\times b}$ by sampling its $r+b-1$ diagonals independently. Also choose a uniform independent target $v\in\F_Q^r$. For every nonzero $z\in\F_Q^b$, the vector $Mz$ is uniform. Indeed the first nonzero coordinate of $z$ gives a triangular system in $r$ distinct diagonal variables. Consequently, with probability tending to one, every set of at most $k+1$ columns of $[M\mid v]$ is independent. A union bound on nonzero coefficient vectors of weight at most $k+1$ costs at most
+\[
+                  ((b+2)Q)^{k+1}Q^{-r}=o(1).
+\]
+
+For $J\subseteq[b]$ of size $j\le 2t$, let $Z_J$ count the $L$-sets $S$ containing $J$ with $M\mathbf1_S=v$. Then
+\[
+           \EE Z_J=\binom{b-j}{L-j}Q^{-r},\qquad
+           \operatorname{Var}(Z_J)\le\EE Z_J.
+\]
+Indeed distinct $S,S'$ satisfy both equations with probability $Q^{-2r}$. Their difference vanishes under $M$ with probability $Q^{-r}$, and then the independent target must equal their common value. For large $t$ the expectations are uniformly greater than $b^{4t}$, since
+\[
+       \binom{b-j}{L-j}Q^{-r}\ge (b/L)^{L-2t} Q^{-r}
+                              = t^{(3A-2+o(1))t}.
+\]
+By Chebyshev's inequality and a union bound over at most $(b+1)^{2t}$ sets, all counts lie within half their means with probability tending to one.
+
+Fix any successful pair $M,v$. A uniform solution $X$ among the $L$-sets spans $v$, and for $1\le j\le 2t$,
+\[
+            \Pr(J\subseteq X)=Z_J/Z_\varnothing
+               \le 3(L/b)^j\le (16R)^{-j}.
+\]
+Choose a uniform linear functional $\lambda$ subject to $\lambda(v)=1$ and let $Y$ select all columns it kills. These columns cannot span $v$. Augmented independence gives $k$-wise independent bits of marginal $1/Q$. The coefficients of $\lambda$ depend affinely on a uniform seed, so each selection bit is a polynomial of degree at most $Q-1$. As in Theorem~\ref{girth16}, Lemma~\ref{transfer16} and Corollary~\ref{sliceerror16} rule out monotone size $2^t$ or less.
+
+To obtain a uniform function, give the matrix diagonals and target as data. Represent each bit in a fixed binary encoding of field elements by a pair, with $01$ and $10$ the two valid values. Reject if any pair is $00$, otherwise accept if any pair is $11$. With all pairs valid, decode the data and test the indicated span using the $b$ selection bits. Unused binary codes can denote zero. This rule is monotone, since comparable valid encodings coincide. Fixing the data to a successful pair recovers the hard restriction.
+
+The length is $b+2\lceil\log Q\rceil(b+2r-1)=\Theta_Q(t^2)$. For any sufficiently large $n$ take the largest dyadic $t$ that fits and ignore spare bits. Then $t=\Omega_Q(\sqrt n)$. Parallel evaluation follows below.
+\end{proof}
+
+\subsection{Parallel evaluation of matrix rank}
+We recall a short argument for the parallel rank bound of Mulmuley \cite{mul16}. For a matrix $B$ let $D_1,D_2$ be diagonal matrices on the row and column indices, respectively, each with diagonal entries $y^i$ in index order. Then
+\[
+            \rk B=\deg_x\det(I+xD_1 B D_2 B^\top).
+\]
+Indeed by Cauchy--Binet the coefficient of $x^j$ sums the squared $j$-minors, each multiplied by $y$ to the sum of its row and column indices. At $j=\rk B$, a minor is nonzero precisely when both index sets are bases. This follows by factoring $B$ through its rank. The greedy row basis uniquely minimizes the index sum, since it takes the maximum possible number of indices in every prefix. The same holds for columns. The lowest power of $y$ in that coefficient thus occurs once, even in characteristic two.
+
+Here is the depth calculation. To compute $\det(I+xN)$ for the resulting $m$ by $m$ matrix, work modulo $x^{m+1}$. For each trailing principal submatrix
+$\left(\begin{smallmatrix}a&u\\v&M\end{smallmatrix}\right)$
+form the scalar series
+\[
+                 1+xa-x^2u\left(\sum_{j=0}^m(-xM)^j\right)v .
+\]
+Their product equals the determinant by successive block elimination. All powers and the final product use balanced multiplication trees with $O(\log n)$ levels. Each matrix product over bivariate polynomials of polynomially bounded degrees takes depth $O(\log n)$ by direct coefficient convolution and balanced sums over the fixed field. One may discard all $y$-degrees above $m(m+n)$, since the desired determinant has no higher terms. Set the unselected columns to zero. Compare ranks with and without the target column, or compare with the rank of the entire list for the full spanning test.
+
+The circuit descriptions use logarithmic space. All dimensions and indices use $O(\log n)$ bits. The rounded parameters use integer lengths. Each extension-field element uses $O(\log n)$ bits, so one may enumerate monic polynomials and trial divisors and compute each required power by repeated multiplication. The balanced trees above are indexed by level and position.
+
+\section{Limitations of the circuit bound}
+
+One might hope to locate the source of hardness in the number of answers a circuit must reverse as its input grows. The spanning test gives a quantitative limit to this approach. Here $\log^{(j)}$ denotes $j$ iterations.
+
+\begin{corollary}\label{negative16}
+There is a single-output monotone family in logspace-uniform $\mathrm{NC}^1$ on $N$ input bits such that every polynomial-size circuit family for it requires at least
+\[
+             \log N-2\log^{(2)}N-O(1)
+\]
+NOT gates at all sufficiently large lengths.
+\end{corollary}
+\begin{proof}
+For $1\le j\le\lfloor\log\log N\rfloor$ reserve $\lfloor N/2^{j+1}\rfloor$ bits. In this block put disjoint copies of Theorem~\ref{target16}'s binary test with $t=2^j\lceil\log N\rceil$, using as many as fit. Ignore leftovers. Take the disjunction of all the tests. Each individual copy has length polynomial in $\log N$, so its parallel evaluation has depth $O((\log\log N)^2)$. The final balanced OR has depth $O(\log N)$, with the same logspace uniformity.
+
+A circuit with $q$ NOT gates and $s$ binary gates for an OR of $2^q$ disjoint copies of a function vanishing at zero gives a monotone circuit of size at most $s+q$ for one copy \cite[Theorem 2]{cruznot}. For a given polynomial budget choose a fixed $j$ so that $2^t$ exceeds the budget. Setting all the other blocks to zero leaves $\Omega_j(N/t^2)$ copies, necessarily fewer than $2^q$. Take logarithms.
+\end{proof}
+
+This improves the loss $2\log^{(2)}N+\log^{(3)}N+O(1)$ in Theorem~\ref{binary12}. Replacing the hard block by any other test cannot push this particular argument to within a constant of $\log N$. Indeed $2^q$ disjoint blocks then leave only constantly many bits per block. Even $O(\log N)$ bits per block admit polynomial monotone size by listing the minimal positive sets.
+
+There is also a reason to ask for a constant loss. Karde\c{s} \cite[Theorem 1.3]{kardesnot} proves that any monotone family in $\mathrm P/\mathrm{poly}$ has polynomial-size circuits with at most $\lceil\log N\rceil-c$ negations for each fixed $c$. Thus a superpolynomial lower bound at this budget for a monotone family in $\mathrm{NP}$ would separate $\mathrm P$ from $\mathrm{NP}$. Our estimate remains on the side where polynomial-time examples exist.
+
+\subsection{A fixed number of negations}
+Write $M(g)$ for monotone size and $S_a(g)$ for the least number of binary gates using at most $a$ NOT gates. The binary gates computing any negated test count toward this size. The following application also follows with the full-rank test of Corollary~\ref{explicit16}.
+
+\begin{corollary}\label{power16}
+For each fixed $a\ge1$ and $1<c<2^{a/2}$ there are single-output monotone functions $g$ with arbitrarily large $S_a(g)$ and $M(g)>S_a(g)^c$. For $a=1$ this remains true when the allowed negation is restricted to majority of all the inputs.
+\end{corollary}
+\begin{proof}
+Use the interval proof of Theorem~\ref{power12}, with the $n$-bit test in Theorem~\ref{target16}.
+It uses only polynomial-size ordinary circuits and the lower bound
+on monotone size. If the assertion failed, merging $2^a$ consecutive
+weight intervals at a time would give
+$\log(M(f)+2)=O(n^{(\log c)/a}\log n)$.
+This contradicts $\log M(f)=\Omega(\sqrt n)$.
+For $a=1$ the same proof pads the weight threshold to a majority.
+\end{proof}
+
+\section{Local mixtures of product laws}\label{mixtures16}
+
+Orthogonality was essential in the change of marginal. A different polynomial argument works when the marginals may vary a little within a mixture. Its spread requirement is larger.
+
+Say that $Y$ has the \emph{local product property} to order $k$ with parameters $q,\epsilon$ if, on each set of at most $k$ coordinates, its law is a mixture of product measures with success probabilities in $q[1-\epsilon,1+\epsilon]$. The mixing law may depend on the set. At $\epsilon=0$ this gives $k$-wise independence with marginal $q$. This is the pseudo-independence condition of Cavalar, Bor\'em Fabris, Mukhopadhyay, Srinivasan and Yehudayoff \cite[Theorem 1.1]{cfmsylift}.
+
+\begin{theorem}\label{perturbed16}
+Let $w,D\ge1$ be integers and $0<q\le1$. Suppose $\mu$ is $R$-spread on witnesses of size at most $w$. If $Y$ has the local product property with
+\[
+      k=2(w+D-1),\qquad \epsilon\le 1/(24w),\qquad R\ge 1152wD/q ,
+\]
+then the probability that $Y$ contains no witness in the support of $\mu$ is at most $4^{-D}$.
+\end{theorem}
+
+For the same orders of $R$ and $\epsilon$, the moment argument of \cite[Theorems 1.1 and 2.3]{cfmsylift} uses independence of order $O(wD)$. Thus for $D=w$ the order here is linear in the width. Question~1 of that paper asks for a better tradeoff. Theorem~\ref{spread16} obtains smaller spread in the unperturbed case.
+
+\begin{proof}
+Write $L_i=Y_i/q-1$ and $L_A=\prod_{i\in A}L_i$. On a missed input, for any witness $M$ disjoint from $A$,
+\begin{equation}\label{replacement16}
+ L_A=-\sum_{\varnothing\ne B\subseteq M} L_{A\cup B}.
+\end{equation}
+Indeed the missing term on the right completes the product $L_A\prod_{i\in M}(1+L_i)$, which vanishes.
+
+Start at $A=\varnothing$. As long as $|A|<D$ replace $L_A$ by the average of the right side of \eqref{replacement16}, choosing $M$ under $\mu$ conditioned to avoid $A$. This condition has probability at least $1-|A|/R\ge1/2$. The support strictly increases. The resulting polynomial
+\[
+                 P=\sum_{D\le |A|\le D+w-1}c_A L_A
+\]
+equals one on every missed input.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.96cm,y=.72cm]
+\fill[black!6] (5.95,-1.85) rectangle (11.25,2.34);
+\foreach \x/\v in {0/0,2.4/1,4.8/2,7.2/3,9.6/4}{
+  \node at (\x,1.96) {degree $\v$};
+}
+\node (a) at (0,.15) {$1$};
+\node (b) at (2.4,1) {$L_1$};
+\node (c) at (2.4,-.65) {$L_2$};
+\node (d) at (4.8,.15) {$L_{12}$};
+\node (e) at (7.2,1) {$L_{123}$};
+\node (f) at (7.2,-.65) {$L_{124}$};
+\node (g) at (9.6,.15) {$L_{1234}$};
+\foreach \i/\j in {a/b,a/c,a/d,d/e,d/f,d/g}{\draw[->] (\i) -- (\j);}
+\draw[densely dashed,->] (b) -- ++(1.1,0);
+\draw[densely dashed,->] (c) -- ++(1.1,0);
+\node at (8.45,-1.45) {stop};
+\node at (2.4,-1.45) {expand};
+\end{tikzpicture}
+\caption{Two substitutions before averaging, with $w=2$ and $D=3$. Choosing $\{1,2\}$ at the root gives three terms. On the middle branch, choosing $\{3,4\}$ gives three terminal terms. Dashed arrows omit the continuations of the other branches.}
+\label{tree16}
+\end{figure}
+
+We count the paths that carry specified coordinates. For $D\le a\le D+w-1$ and $U$ any set,
+\begin{equation}\label{paths16}
+         \sum_{|A|=a,\ A\supseteq U}|c_A|
+                 \le (3w)^a\left(\frac D{Rw}\right)^{|U|}.
+\end{equation}
+Fix the successive positive increments $b_1,\ldots,b_l$ of the degree along a path, summing to $a$. Assign each member of $U$ to the step where it enters. There are at most $l^{|U|}\le D^{|U|}$ assignments. At a step of size $b$ required to add a set $J$ of size $j\le b$, the sum of the absolute weights of the possible branches is at most
+\[
+ \Pr(J\subseteq M\mid M\cap A=\varnothing)\binom{w-j}{b-j}
+                    \le 2R^{-j}w^{b-j}.
+\]
+Here $A$ is the support before the step. Multiply these bounds and sum over compositions. The total factor from the twos is at most
+$\sum_{l=1}^a\binom{a-1}{l-1}2^l=2\cdot3^{a-1}$. This proves \eqref{paths16} without using any cancellation.
+
+For two terminal sets $A,B$ of sizes $a,b$, put $j=|A\cap B|$. In each product component on their union, $|\EE L_i|\le\epsilon$ and $\EE L_i^2\le 2/q$. Hence
+\[
+             |\EE L_A L_B|\le \epsilon^{a+b-2j}(2/q)^j.
+\]
+For fixed $A$ group $B$ by the intersection and apply \eqref{paths16} with $U=A\cap B$. Apply it again with $U=\varnothing$ to sum over $A$. The total contribution to $\EE P^2$ from degrees $a,b$ in absolute value is at most
+\begin{align*}
+ (3w)^{a+b}\sum_{j=0}^{\min(a,b)}\binom aj\epsilon^{a+b-2j}
+                 \left(\frac{2D}{qRw}\right)^j
+ &\le (3w)^{a+b}2^a(24w)^{-a-b} \\
+ &\le 4^{-a-b}.
+\end{align*}
+The double sum is at most $(\sum_{a\ge D}4^{-a})^2\le4^{-D}$. Since $P=1$ on failure, this proves the theorem.
+\end{proof}
+
+\section{All positive powers of a determinant polynomial}\label{radical16}
+
+Cavalar and coauthors \cite[Theorem~3.1]{cfmsylift} give explicit multilinear polynomials with small circuits for which every positive power needs monotone size $\exp(n^{\Omega(1)})$. Their negative examples for the Boolean approximation method come from balanced columns of a design. We use the same idea, bounding products of the conditional errors directly and using the dense sublist from Section~\ref{loc:spread16-17}. This gives a concrete exponent without a separate expansion theorem for the design.
+
+\begin{theorem}\label{real16}
+For all sufficiently large $n$ one can construct in polynomial time a multilinear polynomial $P_n$ in $n$ variables with nonnegative integer coefficients and an ordinary arithmetic circuit of polynomial size for it. For every integer $m\ge1$, any circuit with nonnegative real constants and binary addition and multiplication gates computing $P_n^m$ has size
+\[
+                  2^{\Omega(n^{1/7}/\sqrt{\log n})}.
+\]
+\end{theorem}
+
+Only one estimate in the local-mixture proof uses the mixture property. For $K=2(w+D-1)$, any $Y$ with
+\begin{equation}\label{joint16}
+ |\EE L_A L_B|\le (24w)^{-|A\triangle B|}(2/q)^{|A\cap B|}
+                \qquad (|A\cup B|\le K)
+\end{equation}
+suffices for the same conclusion. Here $L_A=\prod_{i\in A}(Y_i/q-1)$. The approximation lemma then applies at $w=2t$ with $R=2304tD/q$, by using the local-mixture proof at each width at most $w$.
+
+\begin{lemma}\label{signs16}
+Let the columns be incidence vectors of sets of even size $s$, any two meeting in at most three positions. Assign independent uniform signs to the positions. Set $Y_i=1$ when the sum on column $i$ is zero, and zero otherwise. Put $q=2^{-s}\binom{s}{s/2}$. If $s\ge C wK$ for an absolute constant $C$, then \eqref{joint16} holds.
+\end{lemma}
+\begin{proof}
+Fix $A,B$ and condition on the signs in positions used by two or more of the indicated columns. The remaining bits $Y_i$ are conditionally independent. In column $i$ write $d_i\le3K$ for the number of exposed positions and $X_i$ for their sign sum. Its conditional probability $p_i$ of balance satisfies
+\[
+           |p_i/q-1|\le C_0(d_i+X_i^2)/s,\qquad p_i/q\le 2.
+\]
+Indeed the central mass of a symmetric walk of length $s-d_i$ divided by that at time $s$ is between one and $1+O(d_i/s)$. This follows by taking out steps one at a time, using the two central binomial coefficients at odd times. Moving from the nearest central position to $-X_i$ in steps of two multiplies by successive ratios of consecutive binomial coefficients. At distance $j$ each ratio is at least $1-O((j+1)/s)$, so the total fractional loss is $O(X_i^2/s)$. Parity agrees because $s$ is even. This also gives $\EE[L_i^2\mid X_i]\le2/q$ for $L_i=Y_i/q-1$, since $q\le1/2$.
+
+Let $J=A\triangle B$ have size $a>0$. On $J$ write $X=U\sigma$ with $\sigma$ the exposed signs. The row sums of $UU^\top$ are at most $6K$ by the intersection hypothesis. For an independent standard Gaussian vector $g$ of length $a$,
+\begin{align*}
+ \EE\exp(\|X\|^2/(24K))
+ &=\EE\exp(\langle g,U\sigma\rangle/\sqrt{12K})\\
+ &\le \EE\exp(\|U^\top g\|^2/(24K))\le 2^{a/2}.
+\end{align*}
+Here $\cosh u\le\exp(u^2/2)$ and $\|U^\top g\|^2\le6K\|g\|^2$. By the arithmetic--geometric mean inequality,
+\[
+  \EE\prod_{i\in J}(d_i+X_i^2)
+  \le \EE(3K+\|X\|^2/a)^a\le (C_1 K)^a .
+\]
+The last step uses $z^a\le a^a e^z$ at $z=a/8+\|X\|^2/(24K)$, so $C_1=40$ suffices. Multiply the conditional first and second moment bounds and average. This gives \eqref{joint16} for sufficiently large $C$, also when $J$ is empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{real16}]
+For a large integer $t$ choose $D=\lceil 12t\log t\rceil$, $w=2t$ and $K=2(w+D-1)$. Take $s$ the first power of two at least $CwK$ and use as columns the graphs of distinct polynomials of degree at most three on $\F_s$, viewed as subsets of $\F_s^2$. Any pair meets in at most three positions. With $q$ as in Lemma~\ref{signs16} and $R=2304tD/q$, take any
+\[
+                  b=\lceil16 R s^2\rceil
+                  =\Theta\bigl(t^7(\log t)^{7/2}\bigr)
+\]
+such columns. There are enough, since $q=\Theta(s^{-1/2})$ and $s^4>b$ for large $t$.
+
+Their real rank is at most $s^2$. Restrict the spanning test to a densest sublist as in Theorem~\ref{girth16}, and take the same law on bases. The signs of Lemma~\ref{signs16} define a random linear form, so spanning on $Y$ requires at least a fixed remaining column to be balanced. Thus its probability is at most $q\le1/2$. Since $H_Y(2t-1)\le(b+1)^{2t}$ and
+$4^D\ge2^{4t}(b+1)^{2t}$ for large $t$, the two comparisons in Lemma~\ref{transfer16} again force size greater than $2^t$.
+
+Take a row basis $B$ of the original incidence matrix. By Cauchy--Binet,
+\[
+              P(x)=\det\bigl(B\operatorname{diag}(x)B^\top\bigr)
+                  =\sum_{I:\ |I|=\rk B}\det(B_I)^2\prod_{i\in I}x_i.
+\]
+The determinant has polynomial-size ordinary arithmetic circuits, for instance by the elimination with truncated series in Section~\ref{loc:spread16-17}. On Boolean inputs $P^m$ is positive exactly on spanning sets. Replacing addition and multiplication by OR and AND, and constants by their positivity bits, therefore transfers the lower bound to every power, as in \cite[Lemma~3.3 and Remark~3.4]{cfmsylift}.
+
+One can round $\log t$ upwards in the construction. Finite fields and graph columns are then explicit in polynomial time, as is a row basis by rational elimination. To reach every sufficiently large $n$, use the largest dyadic $t$ whose construction fits, ignoring leftover variables.
+\end{proof}

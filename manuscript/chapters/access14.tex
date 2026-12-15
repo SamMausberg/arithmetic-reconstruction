@@ -1,0 +1,274 @@
+\newcommand{\wdth}{\operatorname{width}}
+\newcommand{\valq}{\operatorname{ord}}
+\newcommand{\alg}{\mathcal A}
+
+\noindent
+Consider an operator $D$ that is invertible on every finite module in a class. The graph of $D^{-1}$ takes no hidden vectors to check. On input $x$ and proposed answer $w$ just test $Dw=x$. Now apply an arbitrary operator $y$ to the answer. The obvious test for the new graph is
+\[
+                       \exists h\quad Dh=x,\qquad w=yh.
+\]
+The input still determines $h$ uniquely. With only $x,w$ visible
+we can no longer apply $D$ directly to $h$.
+
+Proposition~\ref{strictlogic} gives an example in which no list of equations on $x,w$ alone can verify the new answer. Here one input and one output will suffice for an unbounded hierarchy. The lower bound allows the witnesses to be chosen jointly, with no requirement that they be unique or computed by linear maps.
+
+Theorem~\ref{th:width} gives the exact cost. It persists if we split the verification into arbitrarily many separate counting questions (Theorem~\ref{th:parallel}). Theorem~\ref{th:menu} uses the formula in Theorem~\ref{th:width} to realize any decreasing table of costs.
+
+\section{A universal algebra for the operations}
+
+Fix $k=\F_p$ and a prime $\ell\ne p$. In the unital associative $k$-algebra $\alg$ take invertible generators $u,v,t,z$ subject to
+\begin{equation}\label{rel:A}
+ tut^{-1}=u^\ell,\qquad uv=zvu,\qquad
+ zu=uz,\quad zv=vz,\quad zt=tz.
+\end{equation}
+Adjoin three free generators $a,b,y$. In particular $z$ need not commute with any of these three. The inverted generators have two-sided inverses in the finite list of symbols.
+
+On a finite-dimensional module the order $m$ of $u$ is prime to $\ell$ by conjugacy. Since $u^m v=z^mvu^m$, the order of $z$ divides $m$. Call a monic irreducible $q\in k[Z]$, $q\ne Z$, \emph{allowed} if a root has multiplicative order divisible by $\ell$. This condition is the same for every root. Thus $q(z)$ is always invertible, by coprimality with $Z^m-1$. In particular the inverse exists even on nonsemisimple modules.
+
+Take a matrix $M=N/D$ with $N$ over $k[Z]$ and $D$ a product of allowed factors with repetitions. For $M$ of size $h$ by $n$ define the unary operation
+\begin{equation}\label{eq:F}
+                 F_M(x)=\sum_{i=1}^{h}\sum_{j=1}^{n}
+                            b^i y M_{ij}(z)a^j x .
+\end{equation}
+Inverses commute with every intertwiner, so this rule is natural across all finite modules. The two outside powers let us address many inputs and outputs with a single vector on each side.
+
+Fix a finite set $E$ of allowed factors. The language has addition, zero and the actions of the displayed generators, including the specified inverses. There are no parameters. Give each $q(z)^{-1}$ for $q\in E$ its own unary symbol. The \emph{width} $\wdth_E(F)$ is the smallest $d$ for which one formula
+\[
+            \exists H_1\cdots\exists H_d\ \Phi(x,w,H_1,\ldots,H_d)
+\]
+defines $w=F(x)$ on all finite modules. Here $\Phi$ is a finite Boolean combination of equations of terms. We count vectors in a single existential block. We impose no bound on word length or the number of tests. This is a measure of uniform definition, independent of any choice of a matrix algorithm for evaluating the formula.
+
+Take a Smith form $PNQ=\diag(s_1,\ldots,s_f,0,\ldots)$ with $P,Q$ unimodular over $k[Z]$, the nonzero entries ordered by divisibility. For a monic irreducible $q$ set
+\[
+ d_{qj}=\max(0,\valq_q D-\valq_q s_j),\qquad
+ r_q=\#\{j:d_{qj}>0\}.
+\]
+Zero diagonal entries contribute nothing. These are the pole orders and their number in the local Smith--McMillan convention \cite[\S2]{noferini14}. Multiplying $N,D$ by the same polynomial leaves them unchanged.
+
+\begin{theorem}\label{th:width}
+For all these data,
+\[
+                       \wdth_E(F_M)=\max_{q\mid D,\ q\notin E} r_q ,
+\]
+where the empty maximum is zero. A conjunction of equations attains the bound with unique witnesses.
+\end{theorem}
+
+\begin{example}\label{ex:cost}
+If $q$ and $q'$ are distinct allowed factors, the matrices
+\[
+       \begin{pmatrix}1/q&0\\0&1/q\end{pmatrix},\qquad
+       \begin{pmatrix}1/q&0\\0&1/q'\end{pmatrix}
+\]
+cost two and one respectively with $E=\varnothing$. For the second matrix, solve $q(z)q'(z)H=q'(z)ax+q(z)a^2x$. A polynomial equal to one modulo $q$ and zero modulo $q'$ recovers the first fraction from $H$ up to a known polynomial multiple of the inputs. The complementary polynomial does the same for the second fraction. In the first matrix no Boolean combination of equations with one witness can do this.
+\end{example}
+
+\subsection{One witness for each diagonal entry with an unnamed pole}
+In the ring $k[Z][q^{-1}:q\in E]$ only the first $r=\max_{q\notin E} r_q$ diagonal entries can require a denominator. Indeed the negative orders at any one $q$ form an initial segment. Apply $Q^{-1}(z)$ to the column $(a^j x)_j$. For each of the first $r$ coordinates $c_j$ give the unique witness $H_j$ satisfying $D(z)H_j=c_j$. The other diagonal quotients are already terms. Apply the diagonal entries, using $s_j(z)H_j$ where necessary, undo $P$, and finish with $b^i y$ and addition. All this can be written in the single concluding equation for $w$.
+
+\section{Independent poles at one irreducible factor}
+
+In fact one can split the verification into a fixed finite list of inquiries. Each counts the tuples of at most $d$ vectors satisfying a Boolean combination of equations on them and $x,w$. Allow any final decision based on these counts and the module, with no further access to $x,w$.
+
+\begin{theorem}\label{th:parallel}
+The least possible maximum $d$ per inquiry is still $\max_{q\mid D,\ q\notin E}r_q$.
+\end{theorem}
+
+The upper bound takes one inquiry. Since an existential test just checks positivity, it remains to prove one lower bound for both theorems. We will force a single inquiry to account for all the directions at one pole.
+
+\subsection{Changes of coordinates}
+
+Use the group $G$ of quadruples $(x_1,x_2,c,s)\in\Z[1/\ell]^3\times\Z$ with product
+\[
+ (x_1,x_2,c,s)(x'_1,x'_2,c',s')=
+ \big(x_1+\ell^s x'_1,\ x_2+\ell^{-s}x'_2,\
+        c+c'+x_1\ell^{-s}x'_2,\ s+s'\big).
+\]
+This is the Heisenberg group extended by the automorphism scaling the two coordinates inversely. The unit steps in the first, second, fourth and third coordinates, respectively, give $u,v,t,z$ satisfying \eqref{rel:A}. In $G$ the element $z$ is central of infinite order. We need no finite presentation of $G$.
+
+\begin{lemma}\label{lem:box}
+Every finite subset of $G$ injects into a finite quotient. For each finite $B\subseteq G$ containing the identity there are nonempty finite sets $U$ with $|UB|/|U|$ arbitrarily close to one.
+\end{lemma}
+\begin{proof}
+Reduce the first three coordinates modulo an arbitrarily large integer coprime to $\ell$, and the last modulo a sufficiently large multiple of the order of $\ell$ in the unit group of that residue ring. The product formula descends. After clearing the finitely many denominators, these reductions separate the prescribed points.
+
+For the second assertion use $|s|\le L$, $|x_i|\le \ell^{3L}$ on the grid $\ell^{-2L}\Z$, and $|c|\le \ell^{6L}$ on $\ell^{-4L}\Z$. For large $L$ right multiplication by a member of $B$ preserves these grids. It increases the absolute bounds by at most $O_B(1)$, $O_B(\ell^L)$ and $O_B(\ell^{4L})$, respectively. The enlarged box has $(1+o(1))|U|$ points.
+\end{proof}
+
+Identify $k[Z,Z^{-1}]$ with the central subring generated by $z^{\pm1}$ in $R=k[G]$. Coset representatives for $\langle z\rangle$ make $R$ free over that subring. Consequently $q(z)$ acts injectively and $\bigcap_{m\ge1}q(z)^mR=0$ for $q\ne Z$.
+
+\begin{lemma}\label{lem:inject}
+Take $r$ nonzero polynomials $c_i$ with $\valq_q c_i<\valq_q D$ for every $i$. For any $r$ by $r$ matrix $A$ over $R$, the rows of
+\[
+                       L=\diag(c_i)-D A
+\]
+are left linearly independent over $R$.
+\end{lemma}
+\begin{proof}
+If a row $f$ satisfies $fL=0$, then each $f_i c_i$ is a multiple of $D$. In the Laurent polynomial basis just described each $f_i$ is divisible by $q$. Cancel $q$ from the relation and repeat. Infinite divisibility forces $f=0$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{A finite module forcing the lower bound}
+
+\begin{proof}[Lower bound in Theorems~\ref{th:width} and~\ref{th:parallel}]
+Fix $q\mid D$ outside $E$ with $r=r_q>0$. Assume a verifier with $d<r$ witnesses. Let $\Gamma$ be a finite quotient of $G$, to be chosen last, and put $R_\Gamma=k[\Gamma]$. Test the verifier on the module
+\[
+        kx\ \oplus\ R_\Gamma^{\,n}\ \oplus\
+        \langle f_0,\ldots,f_h\rangle_k .
+\]
+The group acts by left multiplication in the middle and trivially elsewhere. Write $e_j$ for the identity element in the $j$th copy. Let $a$ send $x$ to $e_1$, $e_j$ to $e_{j+1}$ for $j<n$, and every other basis vector to zero. Let $b$ shift $f_i$ to $f_{i+1}$ for $i<h$ and kill all other basis vectors. Let $y$ carry the middle summand to $kf_0$ and kill the rest.
+
+Use Lemma~\ref{ppcollapse} and Theorem~\ref{logicdom}, applied to the algebra with the named inverses adjoined. It has the same finite modules and maps. There is one system of equations with at most $d$ witnesses which accepts all correct pairs and rejects $(0,w)$ whenever the cyclic submodule of $w$ maps onto the trivial line taking $w$ to $1$. Here the group acts trivially and $a,b,y$ act as zero on the line. Every nonzero $w$ in the output summand meets this test, by quotienting its cyclic span by $\langle bw,b^2w,\ldots\rangle$. The first nonzero coordinate of $w$ survives. By subtraction the system therefore detects any error in this summand. We need no assertion about other errors.
+
+At $y=0$ fix accepting witnesses for $(x,0)$ and put their middle components in the rows of a matrix $W$ over $R_\Gamma$, padding to $d$ rows. Expand the equations into words. Evaluate the suffix strictly to the right of each rightmost $y$ and span the middle components so obtained. This span must contain every row
+\[
+                     \rho_i=\sum_j M_{ij}(z)e_j .
+\]
+Otherwise take a linear form $\lambda$ killing the span but nonzero on some $\rho_i$. Change $y$ to $v\mapsto\lambda(v) f_0$ on the middle summand. The words keep their values, yet the correct output is now $\sum_i\lambda(\rho_i) f_i\ne0$, a contradiction.
+
+There is a product $H$ of powers of members of $E$ and a finite subset of $G$, both independent of $\Gamma$ and of the witnesses, such that
+\begin{equation}\label{eq:control}
+                       H\,M=A+B W\quad\text{over }R_\Gamma,
+\end{equation}
+where the entries of $A,B$ lift to elements of $R$ supported in that subset. Indeed a suffix with no $a,b$ acts on the middle by a group word and named inverses. A $b$ sends everything into the output space, which all remaining letters in the suffix preserve. In any other suffix containing $a$, the last $a$ applied resets the middle component into the span of the $e_j$. From that point on we have only group words and named inverses. Clear these inverses by $H$ after the reset, without commuting them past $a$. This leaves a fixed finite list of translates of the $e_j$ and the rows of $W$, giving \eqref{eq:control}. The linear combination coefficients may depend arbitrarily on the module and witnesses.
+
+Multiply by $D$, apply $P$ on the left and $Q$ on the right, and keep the first $r$ rows and columns. We get
+\begin{equation}\label{eq:short}
+          \diag(Hs_i)_{i\le r}-D A'= B' W'
+                   \quad\text{over }R_\Gamma .
+\end{equation}
+Here $A'$ comes from $PAQ$, $B'$ from $DPB$, and $W'$ from $WQ$. The left matrix and $B'$ lift with support in a fixed finite set $B_0\subset G$ containing the identity. Use the indicated form for the lift of the left side.
+
+Choose $U$ by Lemma~\ref{lem:box} so that $r|U|>d|UB_0|$, then choose $\Gamma$ injective on $UB_0$. All earlier bounds were independent of these choices. The $r|U|$ rows obtained by left translating the left side of \eqref{eq:short} by $U$ are independent over $k$ in $R^r$ by Lemma~\ref{lem:inject}, since $q$ does not divide $H$. Their supports lie in $UB_0$, so they remain independent in $R_\Gamma^r$. The translated right side lies in the span of at most $d|UB_0|$ translates of rows of $W'$. This is impossible.
+\end{proof}
+
+The inquiries here do not pass witnesses to later tests.
+
+\Needspace{7\baselineskip}
+\section{Differences of the witness counts}
+
+\begin{corollary}\label{cor:ideals}
+One can recover the entire list of positive pole orders at every irreducible from the function $g\mapsto\wdth_\varnothing(F_{gM})$ on $k[Z]$. In fact the polynomials giving width at most $j$ form the principal ideal
+\[
+     \{g:\wdth_\varnothing(F_{gM})\le j\}=(D/\gcd(D,s_{j+1})),
+\]
+where entries beyond the rank are zero. Equivalently, its monic generator is $\prod_q q^{d_{q,j+1}}$. With named inverses omit the corresponding factors.
+\end{corollary}
+\begin{proof}
+Multiplying by $g$ decreases the pole orders at $q$ by $\valq_q g$, stopping at zero. At most $j$ survive there precisely if $\valq_q g\ge d_{q,j+1}$. Intersect these divisibility conditions. The zero polynomial belongs to every ideal.
+\end{proof}
+
+For a list $4,2,2$ at one factor $q$, the widths after multiplying by $1,q,q^2,q^3,q^4$ are $3,3,1,1,0$. The successive drops give the multiplicities. This is exactly the conjugate-partition calculation of Theorem~\ref{obsrecovery}, there obtained by stripping a layer from an order of observations. Here a layer disappears because a formula no longer needs a witness. The table cannot recover polynomial summands of $M$.
+
+\begin{corollary}\label{cor:bounded}
+For each dimension bound every $F_M$ is a term on the modules up to that bound, even with no named inverses. On all finite modules we can choose one operation of each finite width so that naming a \emph{single} inverse makes them all terms. This enlargement is conservative.
+\end{corollary}
+\begin{proof}
+In bounded dimension take a common multiple $m$ of all the orders of $z$ that occur, still prime to $\ell$. Invert $D$ modulo $Z^m-1$. For the second assertion fix one allowed factor $q$ and take $M=q^{-1}I_n$ for $n\ge1$. Their widths are $n$. Include the zero operation for width zero. Name $q(z)^{-1}$ by the equation $q(z)w=x$. Each finite module has a unique expansion and all old morphisms are preserved.
+\end{proof}
+
+A fixed closed lemma of proof cost $b$ gives no superpolynomial speedup. A tree costing $a$ in old rules with $j$ new citations expands at cost $a+jb$, and shared lines need one copy. This excludes search costs and families of growing proofs.
+
+\section{Realization of decreasing cost tables}\label{sec:menu}
+
+Three operations can have the following property. The graph of each is verifiable by one equation. Naming any one leaves the cost of a fourth operation at a million vectors. Naming any two brings its cost to zero. In fact there is no further restriction on a finite table of such costs.
+
+\begin{theorem}\label{th:menu}
+Fix a finite menu index set $I$. For any finite family of decreasing functions $f_h:2^I\to\N$ (ties allowed), there are \emph{one} matrix $M$, polynomials $g_h$ and names $L_i$ for inverses of products of allowed factors such that
+\[
+           \text{width of }F_{g_h M}\text{ with the names in }S=f_h(S).
+\]
+For each $T\subseteq I$ collect the distinct values
+\[
+ C_T=\{f_h(T):\ f_h(T)>0,\quad f_h(T)>f_h(U)\text{ whenever }U\supsetneq T\}.
+\]
+The minimum number of pole factors of $M$ is the number of nonempty $C_T$. The minimum total pole order $\sum_{q,j}d_{qj}$ is
+\[
+                          \sum_T\sum_{c\in C_T}c .
+\]
+Both minima are attained together, with $g_h=1$ in the single-table case.
+
+The menu can be fixed before the tables are given. A universal menu needs at least $2^{|I|}-1$ distinct factors in total and at least $2^{|I|-1}$ in each polynomial inverted. Both bounds are sharp.
+\end{theorem}
+\begin{proof}
+An inverse of a product gives the inverse of each factor by multiplying by the others. Thus a pole $q$ survives exactly on the subsets of $T_q=\{i:q\text{ is absent from the polynomial inverted by }L_i\}$. At $T$, call a table essential if it contributes to $C_T$. Some surviving pole must attain each essential value $c=f_h(T)$. It must have $T_q=T$, since $f_h(T_q)\ge c$.
+
+At $q$ the possible positive contributions after polynomial multiplication are the nonzero column lengths
+\[
+                     \#\{j:d_{qj}>a\},\qquad a=0,1,\ldots .
+\]
+Their sum counts the boxes in the pole partition. Hence factors with $T_q=T$ must pay at least one column of height $c$ for each distinct $c\in C_T$.
+
+Choose a different allowed $q_T$ for every $T$, for example minimal polynomials of roots of distinct orders $\ell^a$, $a\ge1$. Offer
+\[
+                 L_i=\left(\prod_{T:\,i\notin T}q_T(z)\right)^{-1}.
+\]
+Give $q_T$ precisely the columns in $C_T$ in decreasing order. Explicitly take a diagonal $M$ with entry $\prod_T q_T^{-\#\{c\in C_T:c\ge j\}}$ in position $j$, stopping at the largest column height. Use zero for empty data. For table $h$ select its essential column at each $T$ by taking $\valq_{q_T}g_h$ equal to the number of preceding columns. Where it is inessential clear all columns. These prescriptions are independent. The maximum surviving height at $S$ is $f_h(S)$, since a positive value persists to some maximal $T\supseteq S$ with that value. Apply Theorem~\ref{th:width}.
+
+The table $f(S)=|I|+1-|S|$ requires every pattern $T_q$. Each proper $T$ forces a distinct factor into the menu, and exactly $2^{|I|-1}$ patterns omit any given $i$. The displayed menu attains both bounds.
+\end{proof}
+
+For one table the essential sets ($C_T\ne\varnothing$) support Grabisch's least nonnegative ordinal M\"obius transform \cite[Theorem~14]{grabisch14} in reverse inclusion order. Its lower covers are one-element enlargements, enough to test strictness by monotonicity. In our opening example $f(S)=10^6$ for $|S|\le1$ and zero otherwise. Use one factor per singleton, the reciprocal product repeated $10^6$ times on the diagonal and each name inverting the other two factors. Merely asserting unique existence supplies no new terms.
+
+These menus exhaust universally invertible polynomials up to nonzero scalars and powers of $Z$, already invertible by terms. For a nonzero root of order $m$ prime to $\ell$, reduce the group of Lemma~\ref{lem:box} modulo $m$ (trivial for $m=1$). The central element acts on the regular basis in $m$-cycles, hence with minimal polynomial $Z^m-1$. Every irreducible containing such a root acts singularly.
+
+\subsection{Size of the presentation}
+
+A matrix of order $2^s$ need not take $2^s$ steps to specify. For example start with $T_0=yq(z)^{-1}$ and form
+\[
+          T_{i+1}=T_i+b^{2^i}T_i a^{2^i}.
+\]
+Treat $T_i$ as an endomorphism, with multiplication meaning composition. By induction $bT_s a=F_{I_{2^s}/q}$. Reuse and repeated squaring describe this endomorphism with $O(s+1)$ ring operations. Its graph in the old language requires exactly $2^s$ hidden vectors. This presentation uses a circuit of operators. Two applications of the same operator to different vectors need not share their evaluated results.
+
+\section{Necessity of a hidden vector}
+
+Encode a circuit $C(T,w)$ on $n$ choice bits and $a$ witness bits by its gate list, including inputs. Take the first $n+a$ primes $r_i$ other than $p,\ell$, and $m=\prod_i r_i$. Put
+\[
+ D_m(Z)=\frac{Z^{\ell m}-1}{Z^m-1}=\sum_{j=0}^{\ell-1} Z^{jm},
+ \qquad
+ e_i(Z)=r_i^{-1}\sum_{j=0}^{r_i-1}Z^{j\ell m/r_i}.
+\]
+Substitute $e_i$ for each bit, multiplication for AND and $1-X$ for NOT, keeping constants. Write $P_C$ for the output polynomial. The scalar matrix $P_C/D_m$ uses just one division.
+
+For the choice bits offer the names $L_i=(D_m(z)/D_{m/r_i}(z))^{-1}$. Inside the parentheses the quotient is polynomial. With $U=Z^{m/r_i}$ it is
+\[
+          (1+U^{r_i}+\cdots+U^{(\ell-1)r_i})/(1+U+\cdots+U^{\ell-1}),
+\]
+since the denominator's simple zeros are nonidentity $\ell$th roots, also zeros of the numerator.
+
+\begin{theorem}\label{cor:sat}
+Without names $F_{P_C/D_m}$ needs one witness for satisfiable $C$ and none otherwise. For these descriptions positive width is $\mathrm{NP}$-complete and width zero is $\mathrm{coNP}$-complete.
+\end{theorem}
+
+\begin{theorem}\label{th:NPmenu}
+With names $S\subseteq[n]$ the same graph has positive width exactly when
+\[
+                      \exists T\supseteq S\quad\exists w\quad C(T,w)=1 .
+\]
+Thus polynomial-time constructible circuit families express exactly the downward closed languages in $\mathrm{NP}$ by positive width. Given $C$ and a budget $b$, deciding whether some $|S|\le b$ makes the width zero is $\Sigma_2^{\mathrm P}$-complete.
+\end{theorem}
+\begin{proof}[Proof of both theorems]
+The roots $\xi$ of $D_m$ are simple, of orders divisible by $\ell$. The geometric sum $e_i(\xi)$ is one if $\xi^{\ell m/r_i}=1$, zero otherwise. Every Boolean assignment occurs. Take a primitive root of order $\ell$ times the product of primes at its zero bits, possible since this order is prime to $p$. Exactly the roots with bit one belong to $D_{m/r_i}$. Thus $L_i$ removes precisely the factors with bit zero. By Theorem~\ref{th:width} the width is the maximum of $C(T,w)$ over $T\supseteq S$. At $S=\varnothing$ this tests satisfiability, since divisibility by $D_m$ means all values vanish.
+
+All descriptions have polynomial size. Sieving finds the primes in polynomial time since $\binom{2u}{u}\ge4^u/(2u+1)$ contains each prime to a power at most $2u$ by subtracting factorial valuations one power at a time. Thus there are $\Omega(u/\log u)$ primes up to $2u$. Divide in $U$ and use repeated squaring for the polynomial-bit exponents. The menu depends only on $n,a$.
+
+Assignments certify positivity. Any polynomial-time verifier compiles into a circuit by recording successive tape configurations, each cell updated locally. This gives both completeness assertions without names and, with polynomial witness padding, the language characterization. A downward closed language contains $S$ precisely when it contains some superset.
+
+The budget problem has an existential choice followed by a universal test. Reduce the complete circuit problem $\exists x\,\forall w\,B(x,w)$, with $k$ bits in $x$, using $k$ pairs of names and budget $k$. Let $C$ accept when $T$ misses a pair, or when it picks one per pair spelling $x$ and $B(x,w)=0$. Taking $T=S$ forces every successful $S$ to meet every pair, hence exactly once. Only $S$ itself then qualifies in the second case, giving precisely the universal test.
+\end{proof}
+
+For an unsigned integer output with bit polynomials $P_j$ starting at the low bit, take $2^j$ diagonal copies of $P_j/D_m$. At each root the number of pole directions equals the encoded integer. Hence the width is
+\[
+                      \max_{T\supseteq S,\,w} C(T,w).
+\]
+The doubling formula with $T_0=yP_j(z)D_m(z)^{-1}$, shifting both outside powers by preceding block lengths, gives polynomial-size operator circuits. Thus small circuits for decreasing integer tables suffice however many essential sets occur. Membership for arbitrary rational descriptions remains open here.
+
+The root encoding follows Plaisted. Bi, Cheng and Rojas use varying prime fields and randomization \cite[Theorem~1.10]{bi14}. Kaltofen and Koiran \cite[\S5, Proposition~2]{kaltofen14} handle tuples over arbitrary finite fields using orders prime to the characteristic. Here divisibility by $\ell$ also excludes every test root from every finite spectrum of $z$.
+
+\section{Uniformity in the module dimension}
+
+Prest's ring of definable scalars uses functions given by projections of linear systems \cite[Theorem~7.3(i)]{prest14}. Theorem~\ref{logicdom} characterizes uniform definability by a tensor identity. All the operations in \eqref{eq:F} pass that test. On a fixed finite domain Bul\'in and Kompatscher \cite[Definition~4]{bulin14} count symbols in primitive positive definitions. Lagerkvist and Wahlstr\"om \cite[Definition~7]{lagerkvist14} ask for a bound on the number of existential variables polynomial in the arity of the relation. Here the graph always has arity two and the domains grow.
+
+In the free-field problem the rank is the dimension of a minimal linear representation \cite[Definition~1.6]{schrempf14}. A closer matrix bound holds for realizations $M=D_0-CA^{-1}B$ over an elementary divisor domain, with $A$ square and $\det A\ne0$. The size of $A$ is at least the number of nonunit Smith--McMillan denominators \cite[Theorems~3.5 and~4.7]{dopico14}. Over $k[Z][q^{-1}:q\in E]$ this number is exactly $\max_{q\notin E}r_q$, since the denominators form a divisibility chain. Theorems~\ref{th:width} and~\ref{th:parallel} force this bound even when the verifier can use arbitrary Boolean combinations and separate counts, without supplying a matrix realization.
+
+Theorem~\ref{blockequivalence} realizes the finite module category using two kinds of path tests on a fixed star. This requires prescribing the generic type with $C=1$ and reversing the morphisms between diagrams. The width assertion refers to the module language on that realization. Allowing quantification over arbitrary subgroups or naming new path operations would require a separate comparison. We make no lower-bound claim for unrestricted alternating formulas or the time needed to evaluate the operations.

@@ -1,0 +1,176 @@
+\section{A linear bound on the number of designations}\label{fw:sec:linear-rows}
+
+Theorem~\ref{fw:thm:rowsize} required two columns with disjoint
+sets of designated colours. We can allow overlaps by following
+a path of exchanges. Two rank inequalities will bound how
+often a path can use any one destination.
+
+\begin{theorem}[Linear row bound]\label{fw:thm:linear-rows}
+Designate at most $t$ labels in each of $m$ input bases. If $8t\le m$,
+there is a partition into $m$ bases rainbow on the designated
+labels, with at most $2t+1$ of them per output. When the designated
+set has rank at most $m$, the condition $7t+1\le m$ also suffices.
+\end{theorem}
+
+Different occurrences of a point may be designated
+independently. In a square, for example, we can require
+distinct destinations for any $\lfloor(n-1)/7\rfloor$
+specified entries of each row.
+
+\begin{theorem}[Maximum, average and rank]\label{fw:thm:mixed-rows}
+Let $T$ be the designated set. Suppose $t\ge1$ bounds its size
+in each row and $|T|\le am$. For any nonnegative integer $q$ satisfying
+\begin{align}
+ m+2|T|+r_M(T)&<(m-2t+1)(q+1),\label{fw:eq:charge-total}\\
+ 2a+2t+q&\le m,\label{fw:eq:charge-room}
+\end{align}
+there is a partition into $m$ bases rainbow on $T$, each containing
+at most $2a+1$ labels of $T$.
+\end{theorem}
+\begin{proof}[Derivation of Theorem~\ref{fw:thm:linear-rows}]
+If $t=0$ keep the initial partition. Otherwise take $a=t$. In
+the first case take $q=4t$ and use $r_M(T)\le |T|$. The right
+side of \eqref{fw:eq:charge-total} exceeds $m+3tm$ by $t(m-8t)+2t+1$.
+In the second case take $q=3t+1$. The right side exceeds $2m+2tm$
+by $t(m-6t-1)+2$. Both choices satisfy \eqref{fw:eq:charge-room}.
+\end{proof}
+
+\subsection{Balancing without losing a distinction}
+\begin{lemma}\label{fw:lem:cycle-exchange}
+Let $C,D$ be disjoint bases and let $A\subseteq C$, $Y\subseteq D$
+satisfy $|A|>|D\setminus Y|$. There exist nonempty subsets of
+$A$ and $Y$ that can be exchanged while keeping both sets bases.
+\end{lemma}
+\begin{proof}
+Draw arcs from $x\in A$ to the members of $Y$ in its fundamental
+circuit on $D$. Draw the reverse kind of arcs from $y\in Y$ using
+$C$. If this directed graph were acyclic, in reverse topological
+order each vertex would be spanned by $(C\setminus A)\cup(D\setminus Y)$.
+A vertex lies in the span of these labels and its out-neighbours.
+This would span $C$ with fewer than $|C|$ elements. A shortest
+directed cycle has no chord. Thus each incoming label on the cycle
+has exactly its intended outgoing label among the cycle members
+of the opposite basis in its fundamental circuit. After exchanging
+the cycle vertices each removed element is spanned by the new
+set. The two sizes are preserved.
+\end{proof}
+
+We will sometimes exempt one designated label $f$ from the rainbow
+requirement, while still charging it in the count of designations.
+In a partition satisfying the requirement with or without this
+exemption, minimize the sum of squares of the column counts of
+$T$. Let $C,D$ have counts $u,v$, respectively. If $u>2v+1$, choose
+$v+1$ designated labels in $C$ that can be sent together to $D$
+without repeating a required colour. At most $v$ labels in $C$
+are excluded by the required colours already in $D$. The exempt
+label can always be included. Use this choice as $A$ and take
+$Y=D\setminus T$. Lemma~\ref{fw:lem:cycle-exchange} transfers
+$s$ designations from $C$ to $D$ for some $1\le s\le v+1<u-v$,
+without creating a conflict. The sum of squares decreases by $2s(u-v-s)$.
+This contradiction gives $u\le 2v+1$. Taking $v$ at most the average
+proves the claimed $2a+1$ bound whenever a partition exists.
+
+\Needspace{8\baselineskip}
+\subsection{The order of the search}
+\begin{proof}[Proof of Theorem~\ref{fw:thm:mixed-rows}]
+Induct on $|T|$ with $m,t,a,q$ fixed. The empty case is immediate.
+Choose $f\in T$ and apply induction to $T\setminus\{f\}$, since
+\eqref{fw:eq:charge-total} can only become easier. Rebalance with
+$f$ exempt. If its column already satisfies the requirement on
+all of $T$, we are done. Otherwise remove $f$ from that column
+and use the search of Theorem~\ref{fw:thm:partial}. Since the
+remaining labels already obey the requirement, a successful path
+makes the partition rainbow on $T$. The arriving colours are distinct
+in each column and absent among the retained labels. Rebalancing
+again gives the desired capacity.
+
+Use $R,R_j,C_j$ as in \eqref{fw:eq:admissible}. Say a colour
+$i$ on $T$ is \emph{locked} at $j$ if it occurs in $C_j$
+or if a step $(i,j)$ was used on the path to \emph{some}
+marked label of colour $i$. By \eqref{fw:eq:rowcharge} each
+such colour is locked at most $2t-1$ times. A private colour
+can always move when \eqref{fw:eq:admissible} holds. Let
+$\lambda_j$ count the marking steps with a designated
+sender and destination $j$. Set all counters initially to zero.
+For a designated sender we now allow only unlocked destinations.
+
+\begin{enumerate}[label=\arabic*.]
+\item Prefer any available private step. Thus, before a designated
+step is chosen, the set $S=R\setminus T$ satisfies
+\begin{equation}\label{fw:eq:quiet}
+ S\subseteq\operatorname{cl}(R_k)\qquad\text{for every $k$.}
+\end{equation}
+\item For a designated sender $x$ having an available step, take
+a destination $j$ minimizing $\lambda_j$ among the unlocked destinations
+satisfying \eqref{fw:eq:admissible} for $x$.
+\end{enumerate}
+
+This rule can exclude more destinations than checking
+the single path to $x$. At column $j$ it excludes at most
+$\lambda_j$ colours absent from $C_j$, since each must
+have been sent there before.
+
+\emph{A rank drop.}
+Write
+\[
+ d(A,X)=r_M(A\cup X)-r_M(A).
+\]
+It is nonincreasing in $A$. Suppose $A\subseteq A'$, $U\subseteq X$,
+and $z$ is spanned by $A\cup X$, outside the span of $A\cup U$,
+and spanned by $A'\cup U$. Then
+\begin{equation}\label{fw:eq:drop}
+ d(A',X)+1\le d(A,X).
+\end{equation}
+Indeed split $d(A,X)$ into the increment on $U$ and the increment
+on $X$ over $A\cup U$. In the latter, adjoining $z$ to the contracting
+set costs exactly one unit. Replacing that set by $A'\cup U$,
+which spans it, can only decrease the increment further. The first
+increment cannot increase.
+
+\emph{The total count.}
+Throughout the search,
+\begin{equation}\label{fw:eq:all-counters}
+ \sum_j\lambda_j+d(S,T)\le |R\cap T|+r_M(T).
+\end{equation}
+It holds initially and private steps preserve it. Consider a designated
+step with sender $x$ into $j$, using primes for the new sets.
+The circuit marking ensures $x\in\operatorname{cl}(R'_j)$. If
+a new designation was marked the right side has increased. Otherwise
+put $U=R_j\cap T$. By \eqref{fw:eq:quiet} the sender is outside
+the span of $S\cup U$ but is now spanned by $S'\cup U$. Apply
+\eqref{fw:eq:drop} with $X=T$. This proves \eqref{fw:eq:all-counters}.
+
+\emph{A single destination.}
+Put $T_k=T\cap D_k$, where $D_k$ is the original column before
+removing $f$. We claim that for every $j$
+\begin{equation}\label{fw:eq:compare}
+ \sum_k\left((\lambda_j-\lambda_k-1)_++d(R_j,T_k)\right)
+ \le |T|+(2t-1)\lambda_j .
+\end{equation}
+Initially $d(R_j,T_k)\le |T_k|$. All terms are nonincreasing unless
+a designated step goes into $j$. If it does, say from $x$, the
+positive part at $k$ can increase only when $\lambda_k<\lambda_j$
+before the step. For any such $k$ unlocked for the colour of $x$,
+minimization implies $x\in\operatorname{cl}(R_k)$. The private
+portion of $R_k$ is spanned by $R_j$ by \eqref{fw:eq:quiet}. Thus
+\[
+ x\in\operatorname{cl}(R_j\cup T_k)\setminus\operatorname{cl}(R_j),
+ \qquad x\in\operatorname{cl}(R'_j).
+\]
+By \eqref{fw:eq:drop} with $U=\varnothing$ the increment $d(R_j,T_k)$
+drops by at least one. The only unpaid increases come from at
+most $2t-1$ locked destinations. This proves \eqref{fw:eq:compare}.
+
+Combining the two counts gives
+\[
+ (m-2t+1)\lambda_j\le m+|T|+\sum_k\lambda_k
+       \le m+2|T|+r_M(T),
+\]
+so $\lambda_j\le q$ by \eqref{fw:eq:charge-total}. If the
+search stops without success, take $I,J$ as in
+Theorem~\ref{fw:thm:partial}. Every pair in $I\times J$ is
+locked. Thus $|J|\le 2t-1$, whereas $|I|\le2a+1+q$ by
+the initial balancing and the counter bound. This contradicts
+\eqref{fw:eq:charge-room} since $|I|+|J|>m$. Each marking
+step increases $|R|$, so the search terminates.
+\end{proof}

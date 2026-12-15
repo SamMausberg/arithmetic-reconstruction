@@ -1,0 +1,1471 @@
+\begingroup
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\D}{\mathcal D}
+
+\section{Systems of lines from commuting Jacobians}\label{app10}
+\subsection{From a field to a cubic}\label{p10-sec1}
+Let $K$ be a number field. In a quadratic extension $M=K(\sqrt a)$ the trace-zero space $W=K\sqrt a$ is closed under cubing. Given only the cubic $P(x)=x^3$ on the rational vector space $W$, we recover a copy of $K$ inside $\End_{\Q}(W)$ as the span of the differentials $dP_x$. Indeed these derivatives multiply by $3ab^2$ for $x=b\sqrt a$, and $(b+1)^2-(b-1)^2=4b$.
+
+ On a line a root of unity $u$ commutes with $z\mapsto z^3$ only if $u^2=1$. The map $p(z)=z^2\bar z$ satisfies $p(uz)=up(z)$ for every phase. We use maps of bidegree $(2,1)$ and differentiate with $\bar z$ fixed. Thus $J_p(z)=2|z|^2$, the complex-linear part of the real differential.
+
+\subsection{The Jacobian criterion}\label{p10-sec2}\label{p10-criterion}
+Let $G$ be finite, $V$ a nonzero complex representation and $\rho$ its action. Fix an invariant Hermitian inner product, linear in the first slot. Such a product is obtained by averaging any positive Hermitian form over $G$. Write $\mathcal P$ for the vector space of maps of bidegree $(2,1)$ satisfying $P(\rho(g)z)=\rho(g)P(z)$ for every $g$. In the projective space of $\mathcal P$ impose
+\begin{equation}\label{p10-eq}
+                       [J_P(x),J_P(y)]=0\qquad (x,y\in V).
+\end{equation}
+Here $[A,B]=AB-BA$. We identify two nonzero maps that differ by a scalar. Expanding in $x,\bar x,y,\bar y$ gives finitely many homogeneous quadratic equations in the coefficients of $P$. Variables and their conjugates can be compared formally since their change from real and imaginary parts is invertible over $\CC$.
+
+A \emph{system of lines} is a direct sum decomposition of $V$ into lines which $G$ permutes transitively. In an irreducible representation such a system is orthogonal. Indeed choose a metric making the lines orthogonal and average over $G$. The resulting invariant metric is unique up to scale by Schur's lemma.
+
+\begin{theorem}\label{p10-1}\label{p10-main}
+Suppose $V$ is irreducible. The projective solutions of \eqref{p10-eq} are in bijection with the systems of lines of $V$. In unit coordinates for a system the corresponding point is
+\[
+                            [P],\qquad P_i(z)=|z_i|^2z_i .
+\]
+The simultaneous eigenlines of the derivatives recover the system. The projective scheme cut out by \eqref{p10-eq} is finite and reduced. It may be empty.
+\end{theorem}
+
+Equivalently the points classify pairs $(H,\lambda)$ up to $G$-conjugacy, where $H\leq G$, $\lambda$ is linear and $V\simeq\Ind_H^G\lambda$. A line gives its stabilizer and the action on it. Conversely the induced basis gives the lines, and the choice of intertwining map changes them only by a scalar. There are finitely many such pairs. Several different characters can in principle have the same base subgroup.
+
+For the symmetries of a square both axes and diagonals work. The corresponding Jacobians distinguish the systems by their images.
+
+\illustration{lines}{Two systems of lines for the square, drawn in the real plane. The matrices below are obtained by evaluating the Jacobian at one unit vector. Their images distinguish the two systems. A third system over $\CC$ consists of the lines spanned by $e_1\pm i e_2$.}
+
+\subsubsection{Minimality of degree three}
+Under phase covariance $P(uz)=uP(z)$ for $|u|=1$, each monomial has one more ordinary than conjugated factor. Degrees therefore begin with $1,3,5$. For irreducible $V$ of dimension greater than one a linear map is scalar by Schur's lemma and cannot separate lines. Theorem~\ref{p10-main} attains the next possible degree.
+
+\subsection{One projection at a time}\label{p10-sec3}\label{p10-tracecase}
+Identify $\bar V$ with $V^*$ by the invariant metric. Write $P(z)=T(z,z;\bar z)$ with $T$ symmetric in the first two slots, and set $A(x,\phi)y=T(x,y;\phi)$. Since $J_P(z)=2A(z,\bar z)$, comparing coefficients of $x_i\bar x_j y_k\bar y_l$ in \eqref{p10-eq} says that all $A(x,\phi)$ commute. For a reducible representation we impose the normalization
+\[
+                     \tr A(x,\phi)=\phi(x).
+\]
+It is the polarization of $\tr J_P(x)=2\|x\|^2$.
+
+\begin{theorem}\label{p10-2}\label{p10-normalized}
+Over any algebraically closed field, for every finite-dimensional representation of $G$, the equivariant polarized tensors satisfying symmetry, commutation and this trace equation form a smooth affine scheme. Its points correspond to direct sums of lines permuted by $G$, possibly in several orbits. Every infinitesimal deformation comes from a change of basis commuting with $G$, even when the characteristic divides $|G|$.
+\end{theorem}
+\begin{proof}
+We first solve the equations on finite free modules over any ring,
+with third argument in the dual. As in Theorem~\ref{p13-theta} even
+symmetry up to a unit will suffice.
+
+At a geometric point with field $k$ take a common eigenvector $v$ of the commuting
+contractions. Then $A(v,\phi)y$ is proportional to
+$A(y,\phi)v\in kv$. For $\phi(v)=1$ the operator is a projection by
+its trace. Repeat in the invariant common kernel of the projections
+already found. The new projections commute with and annihilate all the
+earlier ones. Their images are exactly the common eigenlines.
+
+Some linear combination of contractions therefore has distinct
+eigenvalues. This open condition on the coefficients has a point over
+the separable closure of the residue field. Lift locally and split
+the characteristic polynomial \'etale locally, where its discriminant
+is a unit. The interpolation projectors give line summands preserved
+by every contraction. Symmetry up to a unit kills mixed entries and
+trace fixes the others. In the resulting basis
+\[
+        T(x,y;\phi)=\sum_i x_i y_i\,\phi(e_i)e_i,\qquad
+        A(x,\phi)=\diag(x_i\phi(e_i)).
+\]
+Thus symmetry holds exactly. The formula is independent of rescalings,
+and the lines are intrinsic as the images of the primitive diagonal
+idempotents locally. Equivariance says precisely that $G$ permutes them.
+
+Over a local Artin algebra over our field with that residue field,
+label the lifted projectors $Q_i$ by their reductions $P_i$, viewed
+also as constant projectors. Then
+\[
+                         g=\sum_i Q_i P_i
+\]
+is the identity modulo the maximal ideal, commutes with $G$ by
+permutation of the indices and satisfies $gP_i=Q_i g$. This gives the
+claimed conjugacy to all orders. In particular the orbit differential
+of $\End_G(V)^\times$ surjects onto the tangent space. Its rank bounds
+the local dimension from below while the tangent dimension bounds it
+from above, giving smoothness.
+\end{proof}
+
+\begin{corollary}\label{p10-3}
+Each connected component consists of a single orbit under invertible changes of basis commuting with $G$. For $t$ orbits of lines its dimension is $\dim\End_G(V)-t$, hence $\sum_\lambda m_\lambda^2-t$ in the semisimple case with irreducible multiplicities $m_\lambda$.
+\end{corollary}
+\begin{proof}
+The group is open in a vector space, hence smooth and connected.
+Each orbit is open by surjectivity of the differential between
+smooth varieties. The stabilizer permutes the finitely many lines
+and its subgroup fixing each scales each orbit independently, giving
+dimension $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p10-main}]
+The polarized assertion again works over any algebraically closed field. By Schur's lemma $\tr A(x,\phi)=c\phi(x)$. The common eigenvectors span $V$, since their span is nonzero and $G$-stable. If $c=0$, each $A(v,\phi)$ for a common eigenvector $v$ is diagonalizable, of rank at most one and of trace zero. Hence it vanishes. Spanning gives $T=0$, excluded in projective space.
+
+Thus the whole projective solution scheme lies in the chart $c\ne0$. Normalize to $c=1$ and apply Theorem~\ref{p10-normalized}. Irreducibility forces transitivity, and scalar changes of basis fix the tensor. The tangent spaces vanish, so the scheme is finite and reduced. Over $\CC$ in orthonormal coordinates the displayed tensor gives the claimed cubic.
+\end{proof}
+
+Transitive solutions up to equivariant change of basis classify inducing pairs up to conjugacy. Indeed a matched line determines the stabilizer and its character, and two realizations of one induced model are related by an intertwiner. Transitivity means that $G$ and all $A(x,\phi)$ have no common proper nonzero invariant subspace, since the projections force such a subspace to be a sum of lines.
+
+\subsection{Presentations of an Artin series}\label{p10-sec4}\label{p10-artin}
+Let $\rho$ be a continuous complex representation of $\Gamma_{\Q}=\Gal(\overline{\Q}/\Q)$ with finite image. Its full finite-prime Artin series determines the representation up to isomorphism. Indeed the unramified Euler factors determine the trace on Frobenius elements. Chebotarev places a Frobenius element in every conjugacy class of the common finite quotient for two candidate representations. Their characters therefore coincide. Write $G$ for the image and $M$ for the fixed field of the kernel. Then the pairs described above correspond precisely to the expressions
+\[
+                           L_{\Q}(s,\rho)=L_K(s,\chi)
+\]
+with $\chi$ a continuous finite-order linear character. Indeed Artin formalism gives induction. In any competing induced representation the common kernel fixes the distinguished coset and acts trivially on its line, so the competing pair descends to $G$ \cite{8-b1}. Conversely $H$ gives $K=M^H$ and $\lambda$ inflates to $\chi$. The cubic equations impose no bound on the orders of the inducing characters.
+
+To see the field directly, put
+\[
+               \D_P=\operatorname{span}_{\CC}\{J_P(x):x\in V\}.
+\]
+It is the algebra of all diagonal operators for the recovered lines. Its primitive idempotents, the projections onto the individual lines, form a transitive $G$-set $S$. The field is the algebra of functions
+\[
+           \{f:S\longrightarrow M : f(gs)=g(f(s))\}.
+\]
+Evaluation at a chosen point identifies this algebra with $M^H$. The Galois action on the values is essential. The complex algebra of diagonal operators by itself remembers only the number of coordinates.
+
+For irreducible $\rho$ this lists all presentations of the full series. The argument gives no finite cutoff for how many Dirichlet coefficients identify $\rho$. Section~\ref{app11} treats their multiplicity. The recovered diagonal algebra is the invariant split Cartan algebra in Sage's criterion \cite{10-b2}. For equations for orthogonal and unitary decompositions see \cite{10-b3}.
+
+\par\endgroup
+
+\par\needspace{14\baselineskip}
+\begingroup
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathrm U(1)}
+\newcommand{\Frob}{\operatorname{Frob}}
+
+\section{Inducing fields and integral systems of lines}\label{app11}
+\subsection{A series with three base fields}\label{p11-sec1}\label{p11-fieldsfirst}
+The symmetries of a square preserve its axes and its diagonals. Over the complex numbers they preserve a third pair of lines, spanned by $(1,i)$ and $(1,-i)$. Each pair gives a different stabilizer and the same two-dimensional representation by induction. The dihedral example is classical \cite[Remark 10.3]{8-b1}. See also Li and Rudnick \cite{11-b2} for quadratic base fields.
+
+For an explicit example take $K=\Q(\sqrt2)$ and $M=K(\sqrt[4]{2})$. The function $\zeta_M/\zeta_K$ can be presented over three fields.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lines & Base field & Order of character\\
+\midrule
+Axes & $\Q(\sqrt2)$ & 2\\
+Real diagonals & $\Q(\sqrt{-2})$ & 2\\
+Complex diagonals & $\Q(i)$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the standard lattice the last two tensors differ in the sign of one coefficient on each line and merge modulo two. Theorem~\ref{p11-count} counts the fields in the full signed case. Theorem~\ref{p11-closure} computes multiplicities after reduction. Theorems~\ref{p11-pair} and~\ref{p11-plane} address the choice of lattice.
+
+\subsubsection{Equivalence of presentations of an Artin series}
+A presentation is a number field together with a continuous finite-order linear character giving the specified finite-prime $L$-series. Pairs are taken up to transport by a field isomorphism. An involution has order exactly two.
+
+For use below, a system of lines is a direct sum decomposition into complex lines permuted transitively by the group. For an irreducible representation we use an invariant Hermitian product and choose one unit vector on each line. In the resulting coordinates the cubic of Section~\ref{app10} and its polarized tensor are
+\[
+            P_i(z)=z_i^2\bar z_i,\qquad T_i(x,y,u)=x_i y_i u_i.
+\]
+The third input belongs to the conjugate space. We treat it as an independent variable when reducing coefficients. Both tensors are unchanged by rephasing the unit vectors. By Section~\ref{app10} a system gives an inducing subgroup and its character, and conversely. In the arithmetic case the subgroup fixes the corresponding base field.
+
+\subsection{The full signed image}\label{p11-sec2}\label{p11-signed}
+Let $K/\Q$ have degree $n$, normal closure $N$, group $G=\Gal(N/\Q)$ and set of embeddings $\Omega$. Let $M=K(\sqrt a)$ be quadratic and $\chi$ its character. Assume that inducing $\chi$ to $\Q$ gives the full group
+\[
+                 W=A\rtimes G,\qquad A=\{\pm1\}^{\Omega}
+\]
+in its signed coordinate action. Equivalently the conjugates of $a$ have independent square classes in $N^\times/N^{\times 2}$. Indeed, the Galois group over $N$ obtained by adjoining these square roots is exactly the sign kernel, by Kummer theory. The representation is irreducible since $A$ has distinct coordinate weights and $G$ is transitive.
+
+\begin{theorem}\label{p11-1}\label{p11-count}
+Write $t$ for the number of involutions in $\Aut(K)$. The $L$-series of $\chi$ has exactly $1+2t$ presentations, all on pairwise nonisomorphic fields. In addition to $K$, each involution $\tau$ contributes the following two fields. Put $F=K^{\langle\tau\rangle}$, write $K=F(\sqrt d)$ and let $b=N_{K/F}(a)$. Then the fields and orders are
+\[
+                 F(\sqrt b)\quad (2),\qquad
+                 F(\sqrt{db})\quad (4).
+\]
+Thus $1+t$ presentations use a quadratic character.
+\end{theorem}
+
+\illustration{fields}{The three quadratic subfields of the biquadratic extension attached to an involution. Each edge has degree two. The middle row lists the base fields, whereas the extension defining the original character is $K(\sqrt a)/K$.}
+
+Independence ensures that $b$ is a nonsquare in $K$. Indeed the product representing $b$ uses two distinct conjugates of $a$ and so remains nonsquare even in $N$. Hence the three quadratic subfields in Figure~\ref{fig:fields} are distinct.
+
+\begin{proof}
+By Section~\ref{app10} it suffices to classify transitive systems of independent lines. For an $A$-orbit of lines, the weights on its span form a coset of a subgroup of $\widehat A$. Indeed the span is induced from an $A$-line stabilizer with its character, so its weights are precisely all the extensions of that character. Distinct orbits give disjoint sets of weights. Here the weights are coordinate vectors over $\F_2$. Four points of an affine plane would sum to zero. Independence therefore bounds each orbit by two. Normality and transitivity give equal orbit sizes.
+
+Size one gives the original axes. Size two partitions the axes into pairs. Exchanging partners commutes with $G$ and hence comes from a unique involution of $K$. In a paired plane the two lines have the form
+\[
+                   \langle e_i+c e_j\rangle,\qquad
+                   \langle e_i-c e_j\rangle,\qquad c\ne0.
+\]
+Some element of $G$ exchanges the partners, since the pairing is invariant and $G$ is transitive. Its unsigned lift sends $c$ to $1/c$. Thus $c^2=1$ or $-1$. The choice is uniform over all pairs. Conversely either choice works, since the independent signs exchange the two lines.
+
+For a paired line the intersection of its stabilizer with $A$ is the equality of the two signs on that pair. This recovers the unordered pair, and its $G$-translates recover the pairing. Thus different involutions give nonconjugate stabilizers, and none gives the original stabilizer. For a fixed pairing, the unsigned swap lies in the real line stabilizer and exchanges the two complex lines. No conjugacy can change the type, since every signed permutation preserves it. The real line character takes both signs. In the complex case a swap with one sign reversed acts by a primitive fourth root on the line, and all scalars are fourth roots.
+
+The pair stabilizer in the absolute group is $\Gamma_F$. The product of the signs on the two embeddings is the character of $\sqrt a\sqrt{\tau a}=\sqrt b$, up to the initial choice of signs of the roots. The swap character is that of $\sqrt d$. A real line is fixed when the sign product is positive. A complex line is fixed when the sign product equals the swap character. Taking kernels proves the formulas for the two fields. The equivalence with presentations follows from induction and Chebotarev, as in Section~\ref{app10}.
+\end{proof}
+
+\subsubsection{Discriminant bounds}
+For a fixed field $K$ write $H(\chi)$ for the norm of the finite conductor. Let $D(\chi)$ be the product of all odd rational primes unramified in $N$ which divide $H(\chi)$ exactly once. The empty product is one.
+
+\begin{corollary}\label{p11-2}\label{p11-discgap}
+If $D(\chi)>1$ the signed image is full. For every $p\mid D(\chi)$ and every alternative field $L$ in Theorem~\ref{p11-count},
+\[
+              v_p(\operatorname{disc}L)=1.
+\]
+The inducing character on $L$ is unramified at every prime above $p$.
+For $1\le Y\le X$ and $0<\delta<1/2$,
+\[
+ \#\{\chi:H(\chi)\le X,\ D(\chi)\le Y\}
+                \ll_{K,\delta} X(Y/X)^\delta .
+\]
+Thus outside $O_{K,\delta}(X^{1-\delta})$ exceptions the field $K$ has strictly least absolute discriminant. More generally, for every $Y=o(X)$ all the other absolute discriminants exceed $Y$ outside $o(X)$ exceptions.
+\end{corollary}
+\begin{proof}
+At every $p\mid D(\chi)$ there is exactly one ramified prime in the quadratic extension over $K$ above $p$, of residue degree one over $p$. Inertia changes one sign, so conjugation gives all signs. On every alternative system that element exchanges the two lines in the pair containing the changed coordinate. All other lines are fixed pointwise. Tame inertia thus has one orbit of size two and all remaining orbits of size one. The tame discriminant exponent is the degree minus the number of inertia orbits, hence one. For each prime of $L$ above $p$, inertia over $L$ is the stabilizer in inertia of the corresponding line, up to conjugacy. Its action on that line is trivial. This proves the assertion about the character as well.
+
+For the estimate, separate the factors of the conductor ideal over $2$ and the primes ramifying in $N$. They have boundedly many possibilities by finiteness of the local square classes. Split the remaining ideal into the part of norm $D(\chi)$ and a part of squarefull norm $b$ (every prime exponent is at least two). This refines the squarefull count of Kl\"uners \cite[Lemma 6]{8-b3}. At a fixed ideal there are boundedly many characters, since the valuation parities are fixed away from two and both units modulo squares and the two-torsion of the ideal class group are finite.
+
+Write $a_K(b)$ for the number of ideals of norm $b$. The number of ideals of norm at most $T$ is $O_K(T)$ \cite{11-idealcount}. Hence the required count is bounded up to a constant by
+\[
+ \sum_{b\ {\rm squarefull}} a_K(b)\min(Y,X/b)
+ \ \le\ Y^\delta X^{1-\delta}
+        \sum_{b\ {\rm squarefull}}\frac{a_K(b)}{b^{1-\delta}} .
+\]
+The series converges. For any $\epsilon>0$ the divisor bound gives $a_K(b)\ll_{K,\epsilon} b^\epsilon$. Take $\epsilon<1/2-\delta$ and write $b=u^2v^3$ with $v$ squarefree. Both resulting series converge. The two assertions follow by taking $Y=|\operatorname{disc} K|$ and then allowing $Y/X$ to tend to zero.
+\end{proof}
+
+\subsection{The common diagonal algebra}\label{p11-sec3}\label{p11-commondiag}
+Let $V$ be any irreducible complex representation with a system of lines. For each system $S$ write $\D_S$ for the endomorphisms diagonal in $S$. Section~\ref{app10} obtains $\D_S$ by taking the span of the complex derivatives of a cubic. Form
+\[
+                           \D_* = \bigcap_S \D_S .
+\]
+This is a unital, invariant subalgebra of a diagonal algebra. Its primitive idempotents group the coordinates into blocks. The resulting decomposition is the finest one coarsening every system of lines. Any other such decomposition has projectors diagonal in each system and thus in $\D_*$. The group acts transitively on the blocks by irreducibility.
+
+\begin{proposition}\label{p11-3}\label{p11-common}
+For the full signed representation of \S\ref{p11-signed} let $U$ be the subgroup of $\Aut(K)$ generated by the involutions. Then
+\[
+              \D_* = \CC^{\Omega/U}\subseteq\CC^\Omega .
+\]
+Galois descent on these blocks recovers $K^U$.
+\end{proposition}
+\begin{proof}
+A diagonal operator with entries $a_i,a_j$ preserves the line through $e_i+c e_j$, $c\ne0$, exactly when $a_i=a_j$. Imposing this equality for every involution makes the entries constant exactly on the $U$-orbits. These orbits are the fibres of restriction to $K^U$. Apply the equivariant function description of Section~\ref{app10}.
+\end{proof}
+
+This also identifies the exponent in the upper bound of Section~\ref{app8}. Let $b=\dim_{\CC}\D_*$ for the full signed action on $n=[K:\Q]$ coordinates. The action of $U$ on embeddings is free, so $b/n=1/|U|$. When $b<n$, at most $O_K(X^{b/n})$ quadratic characters of conductor norm at most $X$ identify $K$. The algebra is computed in the full image, whereas the characters being counted necessarily have smaller image. Equality of growth exponents need not follow.
+
+The compatibility requirement is important. For example, take $K$ to be the splitting field of $x^3-2$ over $\Q$. Its group $S_3$ is generated by its involutions, so $K^U=\Q$. Yet each alternative field in Theorem~\ref{p11-count} contains a copy of the same abstract cubic field. The three order-two subgroups of $S_3$ are conjugate. Their fixed cubic subfields are isomorphic, but they occupy different positions inside $K$.
+
+In the first basis, join two indices when a projector from some system has a nonzero entry between them. Commuting with that projector imposes equality of the two diagonal values, so the components are the blocks. Theorem~\ref{p21-block} proves over any field that the generated algebra consists of arbitrary endomorphisms on these blocks.
+
+\subsubsection{Reduction to a single block}
+Choose one block space $B$ and let $H$ stabilize it. Then $B$ is irreducible under $H$, since a proper nonzero subrepresentation and all its translates would give a proper nonzero subrepresentation of $V$. Every system restricts to a transitive $H$-system in $B$. Conversely each such system extends uniquely by translation. The common diagonal algebra for $B$ is scalar. Otherwise extend a nonscalar common diagonal operator by zero off $B$ to contradict the definition of the block. This reduces the problem of describing all presentations to the part with no further common splitting.
+
+\subsection{Weight partitions and phase parameters}\label{p11-sec4}\label{p11-weights}
+The signs in the preceding example forced every orbit to have at most two lines. For a general abelian normal subgroup larger orbits occur. We first fix the partition into orbits. The remaining freedom consists of phases in a Fourier basis, subject to explicit relations.
+
+Let $E$ be a finite group and $V$ an irreducible complex representation. Suppose $A\triangleleft E$ is abelian and its weights on $V$ are distinct. In a unit weight basis $e_x$, $x\in\Omega\subset\widehat A$, the group permutes the lines transitively. Choose the basis by transporting one unit vector so that the nonzero matrix entries are roots of unity. Write $\widehat A$ additively.
+
+As in \S\ref{p11-signed}, each system partitions $\Omega$ into the weight sets of its $A$-orbits. These sets are cosets of subgroups of $\widehat A$. Fix any $E$-invariant partition of this type. Pick one part $S=x_0+B$ and set $H=\operatorname{Stab}_E(S)$. Then $H$ acts transitively on $S$ by affine permutations. Put
+\begin{align*}
+ M_S &= \{m\in\Z^S : \sum_x m_x=0,\quad \sum_x m_x(x-x_0)=0\text{ in }B\},\\
+ C_S &= M_S\big/\langle hm-m : h\in H,\ m\in M_S\rangle .
+\end{align*}
+Changing $x_0$ does not change either group. The relations in $M_S$ remove the common phase and the characters of $B$. Passing to $C_S$ will impose invariance under the stabilizer of $S$. The lattice $M_S$ has finite index in the augmentation lattice. Over $\Q$ the latter has zero coinvariants by transitivity and averaging. Hence $C_S$ is finite.
+
+\begin{theorem}\label{p11-4}\label{p11-lattice}
+For the chosen partition either no system exists or $\operatorname{Hom}(C_S,\CC^\times)$ acts freely and transitively on its systems. In particular a nonempty partition contributes exactly $|C_S|$ systems.
+\end{theorem}
+
+\begin{proof}
+A line with the required $A$-orbit has full support on $S$. Its translates are orthogonal. Their sum of orthogonal projectors is the identity on this block, so all its coordinate magnitudes are equal. The orbit therefore has unit representatives
+\[
+       |B|^{-1/2}\sum_{x\in S} f_x\eta(x-x_0)e_x,
+       \qquad \eta\in\widehat B,\qquad |f_x|=1 .
+\]
+All $\eta$ occur, since restriction of characters of a finite abelian group to a subgroup is onto. Conversely these vectors form an orthonormal basis by character orthogonality. The orbit is unchanged by multiplying $f$ by a constant phase times a character of $B$.
+
+The ratios $f^m=\prod_x f_x^{m_x}$, $m\in M_S$, classify the phases up to this ambiguity. Indeed $\Z^S/M_S\simeq\Z\oplus B$ via the two displayed sums. Every homomorphism $M_S\to\U$ extends to $\Z^S$, by taking roots in a basis in Smith normal form.
+
+Write $h e_x=u_{h,x} e_{hx}$. The orbit is $H$-stable exactly when
+\begin{equation}\label{p11-phase}
+                       f^{hm-m}=\prod_x u_{h,x}^{m_x}
+                       \qquad (h\in H,\ m\in M_S).
+\end{equation}
+Indeed transporting the phase vector replaces its entry at $hx$ by $u_{h,x} f_x$ and transports an affine character to another affine character. Two solutions differ by precisely a homomorphism from $C_S$ to $\U$. Every solution on $S$ extends to the other parts by translation. There is just one orbit of parts, and stability makes the extension independent of the translating element. This proves the theorem.
+\end{proof}
+
+Equation \eqref{p11-phase} also tests existence. Check whether the prescribed roots of unity respect the integer relations between the generators $hm-m$. If they do, extend the resulting homomorphism from that sublattice to $M_S$. The phase ratios are roots of unity since $C_S$ is finite.
+
+\subsection{The scheme-theoretic closure in a weight basis}\label{p11-sec5}\label{p11-integral}
+We now ask what remains of the phase parameters at a finite prime. Choose a ring of integers $R$ in a number field large enough to contain the monomial entries and the phases of one solution per nonempty partition, chosen to be roots of unity. In the chosen weight basis we use the projective coefficients of the polarized tensor
+\[
+           T(z,y;w),\qquad P(z)=T(z,z;\bar z).
+\]
+The first two inputs are symmetric but their coefficients are recorded \emph{before} the two inputs are set equal. We take the scheme-theoretic closure of the characteristic-zero solution set in this projective space over $R$. For instance, the two solutions of $u^2=1$ over $\Q$ give the equation $(u-1)^2=0$ over $\F_2$. The square records the multiplicity of the merged point. Starting instead with the Jacobian equations in positive characteristic can introduce solutions that do not lift to characteristic zero. We exhibit this phenomenon in \S\ref{p11-examples}.
+
+\begin{theorem}\label{p11-5}\label{p11-closure}
+For each nonempty partition the closure is, after choosing an initial solution, isomorphic to $\Spec R[C_S]$, where $R[C_S]$ denotes the group algebra. The closures for different partitions are disjoint. Over an algebraically closed residue field of characteristic $p$, a partition contributes $|C_S|/|C_S[p^\infty]|$ distinct points, each of length $|C_S[p^\infty]|$.
+\end{theorem}
+\begin{proof}
+Write $d=|B|$. All parts have this size. Multiplying the cubic tensor of an orthonormal line system by $d$ gives coefficient at output $i$ and ordered inputs $r,s,t$ in $S$
+\[
+             \begin{cases}
+              f_i f_t/(f_r f_s), & i+t=r+s,\\
+              0,&\text{otherwise}.
+             \end{cases}
+\]
+Indeed summing over the $d$ Fourier vectors above gives exactly this equality by orthogonality. Mixed parts give zero.
+
+The entry $(i;i,i,i)$ is one. The entry $(i;i,s,s)$ is one exactly when $i,s$ are in the same part, and zero otherwise. These entries separate the partitions even after reduction.
+
+The exponents $[i]+[t]-[r]-[s]$ in the nonzero entries generate $M_S$. To see this, identify $S$ with $B$ using $x_0$ and quotient $\Z^S$ by the parallelogram relations. Then $[x]-[0]$ is additive in $x$, and $[0]$ remains free. Thus the quotient is precisely $\Z\oplus B$. Negative exponents are also present by interchanging the two sides.
+
+Relative to the initial solution, each nonzero entry on this part is a unit of $R$ times a basis character of the group algebra $R[C_S]$. The other parts are translates, introducing only fixed units and a permutation of indices. Thus these coordinates define a morphism from $\Spec R[C_S]$, and generate its entire coordinate ring by the preceding paragraph. This is a closed immersion in the chart where the normalizing entry is one. It is closed in projective space as well, since the source is finite over $R$. It has the required generic fibre and is flat over $R$ because the group algebra is free. It is therefore the specified closure.
+
+Finally split $C_S$ into cyclic factors. A factor of order $p^k m$, $p\nmid m$, contributes the equation $(u^m-1)^{p^k}=0$ in the special fibre. Multiplying the lengths gives the assertion.
+\end{proof}
+
+\subsection{Signs and finite Heisenberg groups}\label{p11-sec6}\label{p11-examples}
+\subsubsection{Pairs of weights}
+For the full signed group the only possible nonsingleton part is a pair. Then $M_S=2\Z([i]-[j])$ and the swap acts by negation, so $C_S=\Z/2$. Each involution contributes one copy of $\mu_2=\Spec R[u]/(u^2-1)$ in addition to the single coordinate solution shared by the problem as a whole. On a pair $i,j$ the cubic, scaled as in the proof, has component
+\[
+       P_i=z_i^2\bar z_i+2z_i z_j\bar z_j+u z_j^2\bar z_i,
+                    \qquad u=1\text{ or }-1.
+\]
+The two values give the real and complex diagonals. Modulo two they become one point with $(u-1)^2=0$. If instead one takes arbitrary coefficients on the first and third terms and reduces the raw Jacobian equations modulo two, the derivatives of both terms vanish. Already for one pair this gives an entire projective line of spurious possibilities. The choice of integral model matters.
+
+\subsubsection{Finite Heisenberg groups}
+Let $B$ be a finite abelian group. On functions $f:B\to\CC$ consider the operators
+\[
+       (U_b f)(x)=f(x-b),\qquad (M_\chi f)(x)=\chi(x)f(x),
+       \quad b\in B,\quad\chi\in\widehat B.
+\]
+They generate a finite Heisenberg group, since $M_\chi U_b=\chi(b)U_bM_\chi$. The coordinate lines have distinct weights for the multipliers, and translations act transitively on them. This proves irreducibility. Use the diagonal subgroup for $A$. The weight set is a translate of $B$ in $\widehat A$. Translation-invariant partitions are the cosets of subgroups $D\leq B$. Each is realized by the ordinary Fourier basis on each coset, since multiplication by characters permutes its lines. This is the classical setting of maximal invariant diagonal algebras \cite{13-pv}.
+
+For the part $D$ the action of its stabilizer on positions consists of the translations by $D$. Write $I$ for the augmentation ideal in $\Z[D]$. Then $M_D=I^2$ by the parallelogram calculation and $C_D=I^2/I^3$. In fact
+\[
+                         C_D\simeq\operatorname{Sym}^2_{\Z} D.
+\]
+To check this choose cyclic generators of orders $n_j$ and set $x_j=[g_j]-1$. Modulo degree three the relations are $n_jx_j+\binom{n_j}{2}x_j^2$ and their linear multiples. No nonzero integral combination of the former has vanishing degree-one part. Thus the only relations in degree two are $n_jx_jx_k=0$ for every $j,k$. These present the symmetric square.
+
+For $B=\Z/p$ there are two partitions. The result is a single point and a copy of $\mu_p$. The $p$ Fourier choices merge at $p$ into a point of length $p$. The classification over $\CC$ is classical \cite{13-pv}. The group algebra also records the length of each special fibre in the chosen coordinates.
+
+\subsection{Two lattices for the signed action}\label{p11-sec7}\label{p11-lattices}
+A lattice over a discrete valuation ring is a free module of full rank spanning the vector space over the fraction field. It is stable if every element of the group carries it to itself. To reduce a projective tensor, use a basis of the lattice and scale the tensor until all entries are integral and at least one is a unit. This is called a primitive representative. Its reduction is well defined up to a nonzero scalar. A change of basis within the lattice preserves the answer.
+
+Consider the rational full signed representation. Its standard lattice at $2$ is $L_0=\Z_2^n$. Put $w=\sum_i e_i$ and choose a second stable lattice
+\[
+                 L=\Z_2 w+2 L_0 .
+\]
+Its vectors have coordinates of the same parity. This lattice is the inverse image of the binary repetition code.
+
+In fact the stable lattices in this rational space, up to homothety, come from nonzero $G$-invariant binary linear codes. Scale a stable lattice to be contained in $L_0$ with a vector having a unit coordinate. Subtract its image under the flip of that coordinate. This supplies $2e_i$ after multiplication by a unit, and transitivity supplies $2L_0$. Reduction now gives the code. Conversely the preimage of every such code is stable.
+
+\begin{proposition}\label{p11-6}\label{p11-separate}
+For $n\ge3$, all $1+2t$ projective tensors of Theorem~\ref{p11-count} have distinct reductions in the lattice $L$. In the standard lattice there are only $1+t$ distinct reductions.
+\end{proposition}
+\begin{proof}
+We use the rational coordinates of the polarized tensors, with $L$ in each input and in the output. Reduce a projective tensor by scaling it until it is integral and primitive. Write $T_0(x,y,z)_i=x_i y_i z_i$ for the coordinate tensor. For $j=\tau(i)$ write the paired tensor as
+\[
+ T_{\tau,u}(x,y,z)_i=x_i y_i z_i+(x_i y_j+x_j y_i)z_j+u x_j y_j z_i,
+            \qquad u=\pm1 .
+\]
+The third argument denotes the conjugate slot. The tensor $T_0$ preserves $L$ and is primitive since $T_0(w,w,w)=w$. The paired tensor maps $L^3$ into $2L$. Indeed the value on three copies of $w$ is $(3+u)w$. With one input $2e_i$ and two copies of $w$, all coordinates are multiples of four, as they are with at least two even inputs from $2L_0$.
+
+Write $v_i$ for the class of $2e_i$ in $L/2L$. The only relation between the $v_i$ is $\sum_i v_i=0$. Their span does not contain the class of $w$, denoted by $\bar w$. Evaluation on two triples now gives
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tensor & $(w,w,w)$ & $(w,w,2e_i)$\\
+\midrule
+$T_0$ & $\bar w$ & $v_i$\\
+$T_{\tau,+}/2$ & $0$ & $v_i+v_{\tau(i)}$\\
+$T_{\tau,-}/2$ & $\bar w$ & $v_{\tau(i)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n\ge3$ the $v_i$ are distinct. Thus every row is primitive and the values for all $i$ distinguish every choice. In $L_0$ the preceding calculation with $\mu_2$ gives the other count.
+\end{proof}
+
+For a concrete comparison, take the regular action of the Klein four-group on four coordinates. It has three commuting partner exchanges, given by its three nontrivial translations. The seven complex tensors specialize to four distinct points in $L_0$ and seven in $L$. In dimension two a change of lattice changes which pair merges, as Figure~\ref{fig:fibres} illustrates. The separate calculation in \texttt{checks/10/lattices.py} includes both examples.
+
+For two coordinates the only nonzero swap-invariant binary codes are the repetition code and the full space. The two lattices therefore exhaust the rational possibilities up to scaling. Put $b=2e_1$. In the basis $w,b$ the primitive tensors in the repetition lattice reduce as follows. A word denotes an ordered input triple. The first two inputs can be interchanged.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $www$ & $wwb$ & $bww$ & $bbw$ & $bwb$ & $bbb$\\
+\midrule
+$T_0$ & $w$ & $b$ & $b$ & $0$ & $0$ & $0$\\
+$T_{\tau,+}/4$ & $w$ & $w$ & $w$ & $w$ & $w$ & $b$\\
+$T_{\tau,-}/2$ & $w$ & $b$ & $b$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\illustration{fibres}{The three systems in dimension two. A circled dot marks the common reduction of two tensors. The two lattices distinguish different pairs, so recording both reductions separates all three systems.}
+
+\subsection{Separating a specified system at every prime}\label{p11-sec8}\label{p11-pairsection}
+The following result needs no assumption on the weights of an abelian subgroup.
+
+Use the setting of Section~\ref{app10}, with an irreducible representation and at least one system of lines. Work over a number field $E$ large enough to write the action, all the unit bases and their conjugates. Such choices are possible. Start with an induced unit basis and use monomial matrices with entries in roots of unity. The other induced models admit algebraic intertwining matrices by linear algebra. Normalize them using Schur's lemma and a positive square root, and enlarge $E$ to be closed under conjugation.
+
+For a system $S$, take the lattice $L_S$ spanned over $\OO_E$ by its unit basis, chosen by translating one vector by group elements. Use the conjugate basis in the third slot of the polarized tensor. At a prime we localize these two lattices separately. This convention also makes sense at a prime moved by conjugation.
+
+\begin{theorem}\label{p11-7}\label{p11-pair}
+At every finite prime, the tensor of $S$ in $L_S$ has different projective reduction from the tensor of every other system. In particular the joint record over the lattices $L_S$ separates all systems at every prime.
+\end{theorem}
+\begin{proof}
+In this basis the group permutes vectors up to roots of unity. The tensor of $S$ is diagonal with entries one. Suppose that the tensor of a system $S'$ has the same projective reduction. Scale it locally to be integral and primitive. Its reductions with the first and third inputs fixed at corresponding basis vectors are nonzero scalar multiples of the coordinate projections.
+
+Each line of $S'$ is invariant under every such operator before reduction. Choose a primitive vector on that line. An integral operator preserving the line acts on this vector by an integral scalar, as one sees in a unit coordinate. The reduced line is therefore stable under all coordinate projections. It must be a coordinate line.
+
+Reduction gives an equivariant map $S'\to S$. It is onto by transitivity, hence bijective. Now work in characteristic zero. Project each line of $S'$ onto its matched coordinate line and sum these restrictions using the direct sum $S'$. Each restriction is nonzero by the reduction just found. Their sum commutes with the group, since it permutes the summands and their matched projections together. Schur's lemma makes this map a nonzero scalar. Consequently $S'=S$.
+\end{proof}
+
+Thus in the product of the projective spaces for these lattices the closure is a disjoint union of sections. Indeed the generic points extend by properness over the local discrete valuation rings, and the sections are disjoint in every fibre. Their union is flat and has the required generic fibre. The cost is that we used the list of systems to choose the lattices.
+
+\subsection{One lattice for the Heisenberg action on a line}\label{p11-sec9}\label{p11-primecase}
+Take the example of \S\ref{p11-examples} with $B=\F_p$ for an odd prime $p$. Now a single lattice separates all $p+1$ systems. Write $\zeta$ for a primitive $p$th root of unity, $\pi=\zeta-1$ and $R=\Z_p[\zeta]$. This is a discrete valuation ring with uniformizer $\pi$ and $p$ has valuation $p-1$, by the Eisenstein polynomial of $\pi$. Set
+\[
+     L_0=R^{\F_p},\qquad w=\sum_i e_i,\qquad L=Rw+\pi L_0.
+\]
+Translations preserve $L$ and all phases are one modulo $\pi$. Conjugation preserves $L$ since $\bar\pi=-\zeta^{-1}\pi$.
+
+\begin{proposition}\label{p11-8}\label{p11-prime}
+The polarized tensors for the $p+1$ systems have distinct projective reductions in $L$.
+\end{proposition}
+\begin{proof}
+Besides the coordinate system, the phases $\zeta^{a i^2/2}$ for $a\in\F_p$ give the distinct tensors
+\[
+            T_a(e_r,e_s,e_t)=\zeta^{a(r-t)(s-t)}e_{r+s-t}.
+\]
+By \S\ref{p11-integral} this exhausts the list. We claim $T_a(L^3)\subseteq\pi^2L$. Test on $w$ and $\pi e_j$. With no point inputs each output is the constant character sum $p$ or $p^2$. With two, removal of $\pi^2$ leaves a constant modulo $\pi$. Three are immediate.
+
+With one point input, strip off $\pi$. Each output sums $p$ phases. Modulo $\pi^2$ this is $\pi$ times the sum of the exponents in $\F_p$. For $r=j$ that sum is $\sum_t a(j-t)(i-j)=0$ at output $i$. For $t=j$ it is $\sum_r a(r-j)(i-r)$, again independent of $i$. Thus the output lies in $\pi^2L$.
+
+Put $v_i=[\pi e_i]\in L/\pi L$. Their sole relation is $\sum_i v_i=0$ and their span excludes $[w]$. The decisive evaluation is
+\[
+      \pi^{-2}T_a(w,\pi e_1,\pi e_0)
+        =\sum_i\zeta^{a(i-1)}e_i
+        \equiv [w]+a\sum_i(i-1)v_i\pmod{\pi L}.
+\]
+These values are nonzero and pairwise nonproportional. The primitive coordinate tensor vanishes on this triple and takes $(w,w,w)$ to $w$.
+\end{proof}
+
+\subsection{The Heisenberg action on a plane}\label{p11-sec10}\label{p11-planecase}
+Write $B=\F_p^2$ for odd $p$ and let the translations and characters of $B$ act as in \S\ref{p11-examples}. Keep $R,\pi$ from \S\ref{p11-primecase} and put $L_0=R^B$. The $p+1$ lines through the origin now give partitions intermediate between singletons and the full plane. The tensor supported on one such partition has a different integral scale from the tensor for the full plane. The next theorem uses the same lattice for both.
+
+\illustration{directions}{The four directions in $\F_3^2$. In each panel the three marker shapes distinguish the cosets of the indicated line, with $c$ running through $\F_3$. Each partition supports three systems of lines in the complex representation.}
+
+\begin{theorem}\label{p11-9}\label{p11-plane}
+Put $k=(p-3)/2$. Let $C\subseteq\F_p^B$ be the functions represented by polynomials of total degree at most $k$, and let
+\[
+                 L=\{x\in L_0:x\bmod\pi\in C\}.
+\]
+Then $L$ is stable and all $(p+1)(p^2+1)$ systems have distinct projective tensor reductions in $L$. In the standard lattice only $p+3$ distinct reductions occur.
+\end{theorem}
+
+The formula before Theorem~\ref{mixedprecision} recovers $C$ from the character lattice by dividing by $\pi^k$ and taking integral values modulo $\pi$. At $p=3$ the functions in $C$ are constant. All coordinates of a lattice vector then agree modulo $\pi$.
+
+\illustration{deployment}{Reduction at $3$ in the standard lattice. The zero space, the four lines and the full plane contribute $1$, $4\cdot3$ and $27$ systems. Their reductions give six points. The lattice of Theorem~\ref{p11-plane} separates all forty.}
+
+\begin{proof}
+Stability follows from translation invariance of $C$ and triviality of the phases modulo $\pi$. Conjugation preserves $L$. For a subspace $D\le B$ and a symmetric bilinear form $b$ on $D$, write
+\[
+ T_{D,b}(e_r,e_s,e_t)=
+ \begin{cases}
+   \zeta^{b(r-t,s-t)}e_{r+s-t} & r-t,s-t\in D,\\
+   0 &\text{otherwise}.
+ \end{cases}
+\]
+Indeed on each coset take the phase $\zeta^{b(x,x)/2}$ relative to a coset origin. Changing the origin multiplies the phases by a constant and a character. These tensors exhaust the possibilities by \S\ref{p11-examples}, since the counts are $1$, $p(p+1)$ and $p^3$ in dimensions zero, one and two. In $L_0$ only $D$ survives.
+
+Division by $\pi$ identifies the kernel of $L/\pi L\to C$ with $\F_p^B/C$. We use polynomial generators of degree $\le k$ with values lifted to integers, together with $\pi e_j$. Let $w$ be the constant one.
+
+\paragraph{The two scales.}
+For $r=\dim D=1,2$ we have $T=T_{D,b}:L^3\to\pi^r L$. To see both cases at once, recall that a polynomial of degree $<m(p-1)$ sums to zero on $\F_p^m$, by summing each monomial in a variable of exponent below $p-1$. With $a=0,1$ point inputs $\pi e_j$, remove $\pi^a$ and expand the phase to order $r-a$. On each nonempty output the degree bounds are
+\[
+\begin{array}{c|cc}
+ a&\text{free variables}&\text{maximum degree}\\ \hline
+ 0&2r&3k+2r\\
+ 1&r&2k+2(r-1).
+\end{array}
+\]
+Indeed fixing the output leaves two free differences in $D$ or one, and each power of the phase exponent costs two degrees. Both bounds are below the summation threshold. For $p\ge5$ integer multiples of $p$ vanish modulo $\pi^3$, so the output lies in $\pi^{r+1}L_0$. At $p=3$ only $r=2,a=0$ needs more precision. There the inputs are constant and the sum on $(w,w,w)$ is $p^2|\operatorname{rad}b|$ by orthogonality. With two point inputs the factor $\pi^2$ suffices, since for $r=2$ the remainder reduces to a translate or reflected translate of the polynomial. Three are immediate.
+
+\paragraph{Line partitions.}
+Evaluate $\pi^{-1}T$ on $(w,\pi e_s,\pi e_t)$. The result in the kernel above is zero if $s-t\notin D$, and otherwise is represented by the indicator of $s+D$. This is nonzero in $\F_p^B/C$, since its restriction to a transverse line has degree $p-1$. Thus the reduction is primitive and distinguishes the lines. It also fixes the projective scale for each $D$.
+
+Choose a generator $d$ of $D$ and let $f$ lift the $k$th power of a linear functional taking $d$ to one. Compare two forms whose values on $(d,d)$ differ by $c$. The difference of the normalized outputs at $(f,f,\pi e_0)$ lies in the kernel. At $i=jd$ its class is represented by
+\[
+           c\sum_{u\in\F_p}u^{k+1}(j-u)^{k+1}=(-1)^k c.
+\]
+It vanishes off $D$. Here $2k+2=p-1$, so exactly the leading term contributes. This explains the choice of $k$. We require $2k<p-1$ to annihilate the first sum and $2k+2=p-1$ to detect the coefficient of the phase.
+
+\paragraph{The full plane.}
+At $(w,\pi e_s,\pi e_t)$ the tensor $\pi^{-2}T$ projects to the constant one in $C$. Thus it is primitive, its scale is fixed, and it differs from every line case. For two forms with difference $b'\ne0$ choose $s$ with $\ell(i)=b'(i,s)$ nonzero. Let $f$ lift $\ell^k$. At $(f,\pi e_s,\pi e_0)$ the difference lies in the kernel and is represented by
+\[
+                  i\longmapsto \ell(i-s)^k b'(i-s,s)=\ell(i-s)^{k+1}.
+\]
+This exceeds degree $k$ on a suitable line and is nonzero in the quotient.
+
+Finally the coordinate tensor $T_0$ itself is primitive on $L$ when $k=0$. For $k>0$, $\pi T_0$ is integral and primitive. Indeed products of polynomials of degrees $k,1,0$ can have degree $k+1$, so some output survives in $\pi L_0/\pi L$. In both cases the primitive tensor vanishes modulo $\pi L$ on all triples $(w,\pi e_s,\pi e_t)$. This distinguishes it from both preceding types.
+\end{proof}
+
+\subsection{The minimum number of lattices}\label{p11-sec11}\label{p11-minimum}
+Fix the coefficient field and the convention for the conjugate input. Let $m\ge1$ be the fewest stable lattices whose joint reductions separate all systems. Over a field defining all bases, Theorem~\ref{p11-pair} needs at most one lattice per system, omitting any one when there are at least two. Every pair still meets the list.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Representation and coefficients & Systems & $m$\\
+\midrule
+Full signs, dimension two over $\Q_2$ & 3 & 2\\
+Full signs, $n\ge3$ over $\Q_2$ & $1+2t$ & 1\\
+Heisenberg on $\F_p$, $p$ odd & $p+1$ & 1\\
+Heisenberg on $\F_p^2$, $p$ odd & $(p+1)(p^2+1)$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows use rational tensors with the same lattice in all slots. Individual lines may require a larger field. The last two use $\Q_p(\zeta_p)$. For $B=\F_p^d$ in every dimension, Theorem~\ref{p12-main} gives $m=1$ by choosing a lattice closed under pointwise multiplication. At $p=2$ that construction uses $\Q_2(i)$, so the first row of the table is unaffected.
+
+The scripts in \texttt{checks/10} test $319768$ coefficient vectors over $\F_3,\F_5,\F_7$, the line at those primes and every generator triple for all forty systems on the plane at three. The proofs of the integral statements are independent of these computations.
+
+\par\endgroup
+
+\begingroup
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gam}{\Gamma}
+
+\section{Counting characters that identify a field}\label{app8}
+\subsection{Identification by a single character}\label{p8-sec1}
+A quadratic extension $M/K$ with character $\chi$ gives the quotient
+\[
+                   \frac{\zeta_M(s)}{\zeta_K(s)}=L_K(s,\chi).
+\]
+For fixed $K$ we count the characters for which this function determines $K$.
+
+Put $\Gam_F=\Gal(\overline{\Q}/F)$ for a number field $F\subset\overline{\Q}$. All characters are continuous, one-dimensional and of finite order. Say that $\chi$ \emph{identifies} $K$ if for every $F$ and every character $\psi$ of $\Gam_F$,
+\[
+                 L_K(s,\chi)=L_F(s,\psi)\quad\Longrightarrow\quad K\simeq F.
+\]
+We use the finite-prime Artin series. The competitor may have any order. We ask only to recover the isomorphism class of the base field.
+
+Cornelissen, de Smit, Li, Marcolli and Smit \cite[Thm.~10.1]{8-b1} show that an identifying character exists for every prescribed order at least three. Pintonello asks whether one quadratic character suffices \cite[Question~3.1.1]{8-b2}. He proves that two suitable quadratic characters always suffice and that for $\Q(\sqrt[8]{5})$ every single quadratic character fails \cite[Thms.~2.2.2 and~3.2.2]{8-b2}.
+
+Involutions of $K$ determine whether the proportion of identifying quadratic characters tends to zero or one (Theorem~\ref{p8-main}). To count more precisely we consider the subgroup acting by signs alone in the induced representation. It is a binary linear code. For a fixed image with nonzero code, its minimum distance determines the power of $X$, and the orbits of its minimum words determine the power of $\log X$ (Corollary~\ref{p8-image}). Corollary~\ref{embeddingcounts} recovers both exponents by counting field embeddings. In odd degree the quotient alone determines the sign code and a subfield common to all inducing fields (Theorem~\ref{intrinsicodd}). Theorem~\ref{p8-four} characterizes the exponents $1/2,1/4$ and $1/7$ when $K$ has no involution. Theorem~\ref{p8-support} tests which images occur by solving linear equations over $\F_2$. For odd degree, Theorem~\ref{degreecriterion} avoids that test when only the code and the possible competing systems matter. It gives the counting exponents at every prescribed relative degree of the normal closures.
+
+For a character $\chi$ of order two let $H_K(\chi)$ be the absolute norm of the relative discriminant of its quadratic extension, equivalently the norm of its finite conductor. Write $T_K(X)$ for their number up to height $X$, and $I_K(X)$ for the number that identify $K$. We count characters individually. In particular we do not divide out by field automorphisms.
+
+\subsection{The density theorem}\label{p8-sec2}
+\begin{theorem}\label{p8-1}\label{p8-main}
+Let $U\leq\Aut(K)$ be generated by all automorphisms of order two, and write $m=|U|$. For every $\varepsilon>0$,
+\[
+\begin{array}{ll}
+ m=1 &: \quad T_K(X)-I_K(X)\ll_{K,\varepsilon}X^{1/2+\varepsilon},\\[2pt]
+ m>1 &: \quad I_K(X)\ll_K X^{1/m}.
+\end{array}
+\]
+In the second case all the identifying quadratic characters lie in a finite union of families $\chi_j\cdot\Res_{K/K^U}\eta$, where $\eta$ ranges over the characters of order dividing two of $K^U$.
+\end{theorem}
+The quadratic extension count gives $T_K(X)\sim c_K X$ with $c_K>0$ \cite[Corollary 2]{8-b3}. Thus the limiting proportion is either one or zero. The proof uses only quadratic extension counts and a ramification test. In odd degree the same tools give the sharper bound $O_K(X^{1/7})$ for the exceptions (Corollary~\ref{p8-seven}). The asymptotics in Theorem~\ref{p8-four} use an additional counting theorem of Alberts and O'Dorney. The case $m>1$ allows both an empty set of successful choices and an infinite one. Section~\ref{app9} gives examples of both with the same permutation group.
+
+\subsubsection{Passing to a finite group}
+Let $N$ be the normal closure of $K$, let $G=\Gal(N/\Q)$, and let $\Omega$ be the $n$ embeddings of $K$ in $N$. The group $G$ acts transitively and faithfully. Set
+\[
+             V=\F_2^\Omega,\qquad W=V\rtimes G,
+             \qquad (v,g)e_i=(-1)^{v_{gi}}e_{gi}.
+\]
+Choosing representatives for the cosets of $\Gam_K$ realizes $\Ind_{\Gam_K}^{\Gam_\Q}\chi$ as signed permutations. Write $E\leq W$ for its image and $A=E\cap V$. Its projection is the given action on $\Omega$. The sign on the line of the distinguished embedding recovers $\chi$ on $\Gam_K$.
+
+Inductivity of Artin $L$-series and Chebotarev turn equality of the two series into isomorphism of the induced complex representations \cite[Lemma 10.2]{8-b1}. Indeed their traces agree at almost all primes and every conjugacy class in a common finite quotient occurs. Conversely an isomorphism gives equality at every prime.
+
+\begin{lemma}\label{p8-2}\label{p8-finite}
+The character identifies $K$ precisely when every expression of the signed representation of $E$ as $\Ind_J^E\lambda$, with $\lambda$ linear, has $J$ conjugate to a point stabilizer on $\Omega$.
+\end{lemma}
+\begin{proof}
+In the competing induced representation each element of the common kernel acts trivially. It fixes the distinguished coset and acts on its line by $1$, hence belongs to $\ker\psi\subseteq\Gam_F$. The competitor therefore descends to $E$. Conversely a subgroup and character of $E$ inflate to a field and character. Isomorphic subfields correspond to conjugate subgroups in the common normal extension.
+\end{proof}
+
+\subsection{Involutions and systems of lines}\label{p8-sec3}
+A decomposition into lines permuted by $E$ is a \emph{monomial structure}. Cornelissen and Peyerimhoff call the inducing character \emph{solitary} if all such structures are isomorphic as $E$-sets \cite[Defs.~5.1.1, 5.1.3 and Lemma~5.1.4]{8-cp}. We call $E$ \emph{identifying} if it passes Lemma~\ref{p8-finite}. This asks for uniqueness up to isomorphism among \emph{transitive} monomial structures, since each is induced from a line stabilizer. The conditions agree for irreducible induction, as the span of each orbit is invariant.
+
+\begin{lemma}\label{p8-3}\label{p8-pairs}
+If $E$ is identifying, each $a\in A$ is constant on every $U$-orbit of embeddings, where $U$ acts by precomposition.
+\end{lemma}
+\begin{proof}
+An involution pairs $i$ with $j=i\circ\tau$. There are no fixed embeddings. The pairs are permuted transitively by $G$. Replace the two lines of each pair by
+\[
+                   \langle e_i+e_j\rangle,\qquad \langle e_i-e_j\rangle .
+\]
+Every signed permutation above $G$ permutes the new lines. If $a_i\ne a_j$ for even one pair, $a$ exchanges those two lines. Transitivity on pairs now gives transitivity on all the new lines. The resulting representation is induced from the character on one such line. Its stabilizer misses an element of $A$, whereas every old stabilizer contains $A$. Lemma~\ref{p8-finite} rules this out. Applying the argument to each involution proves the claim.
+\end{proof}
+
+\illustration{pairs}{The two diagonal lines over a pair of embeddings. Changing one sign interchanges the lines (left). Changing both signs preserves each line (right). The arrows indicate the images of directions on the first diagonal.}
+
+\begin{lemma}\label{p8-4}\label{p8-full}
+For the full image $E=W$, identification holds exactly when $m=1$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{p11-count} the number of pairwise nonisomorphic presenting fields is one plus twice the number of involutions. For smaller
+kernels with distinct coordinate weights the same orbit argument
+applies. An orbit of size two still forces a pairing. Larger orbits
+require four distinct weights summing to zero by the affine plane
+argument there.
+\end{proof}
+
+\subsubsection{Comparison with the literature}
+Solomatin \cite[Theorem 3 and Lemma 4]{8-b6} uses this restriction to abelian subgroups when the orbit of weights contains no coset of a nontrivial subgroup. Over $\F_2$ every pair is such a coset \cite[Example 6 and the preceding discussion]{8-b6}. What matters here is whether these pairs can partition the entire orbit equivariantly. That condition is exactly the existence of an involution of $K$.
+
+\subsection{Counting by ramification}\label{p8-sec4}
+We use the transposition and squarefull-number arguments of Kl\"uners \cite[Lemma 6 and \S5]{8-b3}. Here the ground field in the quadratic extension count is fixed.
+
+\begin{lemma}\label{p8-5}\label{p8-prime}
+Fix a number field $F$ and a finite set $S$ of rational primes containing $2$ and the ramified primes of its normal closure. With $O_{F,S,\varepsilon}(Y^{1/2+\varepsilon})$ exceptions, every quadratic character of $F$ of height at most $Y$ has a $p\notin S$ dividing its height exactly once. Such a $p$ gives the full signed image for $F$.
+\end{lemma}
+\begin{proof}
+The inertia assertion is Corollary~\ref{p11-discgap} over $F$.
+Every exception there to finding a prime outside $S$ has
+$D(\chi)\le\prod_{p\in S}p$. Apply the count in the same corollary
+with $\delta=1/2-\varepsilon$, decreasing $\varepsilon$ if necessary.
+\end{proof}
+
+\subsubsection{Twists from a subfield}
+For $F\subseteq K$, $r=[K:F]$ and a fixed character $\xi$ of $K$ of order dividing two, put $H_K(1)=1$. Then
+\begin{equation}\label{p8-height}
+             H_K(\xi\cdot\Res_{K/F}\eta)\asymp_{K,F,\xi} H_F(\eta)^r.
+\end{equation}
+Away from $2$, the ramification of $K/F$ and that of $\xi$, a ramified quadratic character stays ramified under unramified extension. The conductor exponent is one and the local degrees sum to $r$. The excluded factors are bounded. Restriction has finite kernel since $K$ contains only finitely many quadratic extensions of $F$.
+
+\begin{proof}[Proof of Theorem~\ref{p8-main}]
+For $m=1$ combine Lemmas~\ref{p8-full} and~\ref{p8-prime}. Otherwise take $F=K^U$. The fibres of $\Omega\to\operatorname{Hom}(F,N)$ are exactly the $U$-orbits. By Lemma~\ref{p8-pairs}, $A$ lies in the space of signs constant on these fibres. Fix one lift to each realized identifying image $E\leq W$. Any other lift of the same Galois action to $E$ differs by a crossed homomorphism into $A$. On $\Gam_F$, its value on the distinguished fibre is a homomorphism to $\F_2$, as that fibre is fixed. Thus the ratio on $\Gam_K$ is the restriction of a character of $F$. There are only finitely many $E$. Apply \eqref{p8-height} and $T_F(Y)\ll_F Y$.
+\end{proof}
+
+\subsection{Lifting an image with independent block signs}\label{p8-sec5}
+Consider any $E\leq W$ mapping onto $G$ for which $A$ is \emph{all} signs constant on the fibres of the embeddings of $K$ over those of a subfield $F$. Put $d=[F:\Q]$ and $r=[K:F]$. Fix the quotient map $\rho:\Gam_\Q\to G$. A lift is a continuous homomorphism to $E$ over $\rho$. Locally we restrict $\rho$ to a decomposition group. We allow smaller images in the local problem.
+
+\begin{theorem}\label{p8-6}\label{p8-lift}
+The following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item At every place of $\Q$ there is a local lift to this same $E$.
+\item There is a global lift to $E$.
+\item There is a surjective global lift to $E$.
+\end{enumerate}
+When they hold, the number of distinct quadratic characters of $K$ of height at most $X$ arising from surjective lifts to this $E$ is $\asymp_{K,E} X^{1/r}$.
+\end{theorem}
+
+\begin{proof}
+Choose a section of $E\to G$ as a map of sets. Its failure to multiply gives an extension class. Pulling it back along $\rho$ gives
+\[
+        o\in H^2(\Gam_\Q,A)
+        \simeq H^2(\Gam_F,\F_2)
+        \simeq \Br(F)[2].
+\]
+The first identification is Shapiro's lemma for functions on the embeddings of $F$. It restricts to $\Gam_F$ and evaluates at the distinguished block. The second is Kummer theory. A lift exists precisely when the factor set is a coboundary, since the correcting cochain then makes the section multiplicative.
+
+At a place $v$ the block set splits into decomposition group orbits indexed by $w\mid v$ in $F$. Shapiro on each orbit gives the restrictions in $\Br(F_w)[2]$. If they vanish, the global class vanishes by the Brauer local-to-global theorem \cite{8-b4}. This proves the first implication. We give the argument for surjectivity since a weak solution alone could produce a different signed image.
+
+Fix a lift $f$. For a quadratic character $\eta$ of $F$, use Shapiro in degree one to obtain a cocycle $z$ with values in $A$ whose evaluation on $\Gam_F$ is $\eta$ in additive notation. Twist $f$ to $\gamma\mapsto z(\gamma)f(\gamma)$. In coordinates, choose coset representatives $t_i$ for the blocks, taking $t_0=1$. At $\gamma i$ the sign of the cocycle is $\eta(t_{\gamma i}^{-1}\gamma t_i)$. In particular the character on the distinguished line is multiplied by $\Res_{K/F}\eta$.
+
+Exclude all primes ramified in the finite extension cut out by $f$, and $2$. At any prime supplied by Lemma~\ref{p8-prime} for $\eta$ outside this set, the old lift is trivial on inertia. The new lift contains one block sign, by the same inertia calculation. Its conjugates give every block sign and the projection is still onto $G$. The new lift is therefore surjective. The reverse implications are immediate.
+
+By \eqref{p8-height}, taking $H_F(\eta)\leq c X^{1/r}$ for small fixed $c>0$ produces characters of height at most $X$. Lemma~\ref{p8-prime} discards a lower order term, and restriction has bounded fibres. A surjective lift acts nontrivially by a sign on the chosen line, so this character has order two. The upper bound follows from the same difference-of-lifts argument as in Theorem~\ref{p8-main}. Finally, the signed representation of a lift is induced from its distinguished line, since the translates of this line are a basis of lines.
+\end{proof}
+
+\subsection{All exceptions in odd degree}\label{p8-sec6}
+In odd degree, a competing system of lines gives a proper subfield and persists under \emph{every} quadratic twist from that subfield. This makes the exponent computable in the normal closure alone.
+
+The same argument will allow us to split signed images without changing their systems of lines.
+
+\begin{lemma}\label{blocksplit15}
+Let $E\le V\rtimes G$ project onto $G$, with kernel $A$.
+Take an invariant partition into odd-sized blocks on which $A$ acts by
+scalars. Let $B$ stabilize the distinguished block, $H$ the stabilizer of the original
+point, and $C$ be all block signs. There is a section $s:G\to CE$.
+For systems of lines supported within blocks, the transitive systems
+for $E$, $CE$ and $A\rtimes s(G)$ coincide, with the same permutations.
+They correspond to transitive systems of
+$\Ind_H^B\lambda$, where $\lambda$ is the sign of $s(H)$ on the
+distinguished coordinate. A block line stabilizer $J$ gives the
+$G$-set $G/J$.
+\end{lemma}
+\begin{proof}
+Sum signs within each block and repeat the sum on that block. This
+equivariant retraction to $C$ gives a unique lift in $CE$ with all
+block sums zero. These lifts form $s(G)$. Block signs fix the lines,
+so all three actions agree there. The distinguished block affords
+the stated induction. Any element taking one line there to another
+preserves the block. Conversely translate a block system to all
+blocks. This construction works for any section of $CE$.
+\end{proof}
+
+\begin{theorem}\label{p8-7}\label{p8-odd}
+Suppose $n=[K:\Q]>1$ is odd. Put $H=\Gal(N/K)$. For each $H<B\le G$ and $\lambda:H\to\{\pm1\}$, retain $(B,\lambda)$ if
+\[
+    \Ind_H^B\lambda\simeq\Ind_J^B\psi
+\]
+for a linear character $\psi$ of some $J\le B$ which is not $G$-conjugate to $H$. For each retained pair put $F=N^B$ and inflate $\lambda$ to $\Gam_K$. The nonidentifying quadratic characters are exactly the nontrivial members of
+\[
+     \bigcup_{(B,\lambda)\ {\rm retained}}
+     \{\lambda\cdot\Res_{K/F}\eta:\ \eta:\Gam_F\to\{\pm1\}\}.
+\]
+If the list is nonempty and $r$ is the least retained index $[B:H]$, then
+$T_K(X)-I_K(X)\asymp_K X^{1/r}$. Otherwise all quadratic characters identify $K$.
+\end{theorem}
+\begin{proof}
+A retained equality inflates to $\Gam_F$. Tensor by $\eta$ and induce to $\Gam_\Q$. The new base field $N^J$ is not isomorphic to $K$, since a field isomorphism would extend to a conjugacy in $G$.
+
+Conversely, take a competing presentation with a different base field. Join an original coordinate to a competing line when its coefficient there is nonzero. This bipartite graph is invariant under the signed action of $E$. Each component contains equally many original and competing lines since the change-of-basis matrix is invertible and block diagonal by components. The group permutes the components transitively. Their common size on either side is odd and exceeds one, since singleton blocks would give the same inducing field.
+
+The normal sign group $A$ has equal orbits on the competing lines, of size a power of two dividing $n$. Thus each competing line is an eigenline for $A$. Across an edge its eigencharacter equals the coordinate character. Consequently $A$ acts by scalars on each component.
+
+Apply Lemma~\ref{blocksplit15} to these components and put $F=N^B$.
+On $\Gam_F$ normalization to zero block sum twists by the product
+$\eta$ of the signs on the distinguished block. Thus
+$\chi=\lambda\cdot\Res_{K/F}\eta$. The competing block gives
+$\Ind_J^B\psi$ on the same space, and $J$ is not $G$-conjugate to $H$
+since its line set gives a different field.
+
+Finally \eqref{p8-height} and the quadratic extension count give order $X^{1/[B:H]}$ for each retained family. A largest family bounds the union below and the finite sum bounds it above. Corollary~\ref{p21-number} explains how to read the exponent from the support of the change-of-basis matrices.
+\end{proof}
+
+\begin{corollary}\label{p8-8}\label{p8-seven}
+In odd degree $T_K(X)-I_K(X)\ll_K X^{1/7}$. Every quadratic character identifies its base field in degrees three and five. The exponent $1/7$ is best possible.
+\end{corollary}
+\begin{proof}
+Take a retained pair and put $r=[B:H]$. Let $C$ be the kernel of the permutation action on $B/H$. On the signed representation its image consists of diagonal signs. On the competing system of $r$ lines this normal $2$-group has equal orbit sizes dividing the odd number $r$. It fixes every line. Hence $C\subseteq J$, even if $\psi$ takes nonreal values.
+
+We have reduced to a transitive group $P=B/C\le S_r$ with an index-$r$ subgroup $D=J/C$ that fixes no letter. Indeed a fixed letter would make $D$ a point stabilizer by the index. For $r=3,5$ the order of $D$ divides $(r-1)!$, so $D$ is intransitive. At three this gives a fixed point. At five its only remaining orbit sizes are $2,3$. Then $6\mid |D|$ and $D\le S_2\times S_3$, so $|P|$ is $30$ or $60$. In either case $[S_5:P]\le4$. The coset action kills $A_5$ by simplicity and order, so $P=A_5$. But the partition stabilizer in $A_5$ has order six, whereas $|D|=12$. This excludes both degrees.
+
+For sharpness take $K$ generated by a root of $X^7-7X+3$. The classical example in \cite[p.~1116]{8-fano} has group $\GL_3(\F_2)$ acting on the seven points or the seven lines of the Fano plane. The characters agree since $g-I$ and its transpose have equal nullity. The stabilizers are not conjugate, since a plane stabilizer fixes no nonzero vector. Thus $B=G$ with trivial $\lambda$ passes the test. The rational quadratic twists alone give the matching lower bound by \eqref{p8-height}.
+\end{proof}
+
+The bound concerns the exponent for each fixed $K$. The implied constant may depend on $K$. For this example the script \texttt{checks/short\_proofs.py} compares both characters on all $168$ group elements.
+
+\subsection{Existence at density zero}\label{p8-sec7}
+If one quadratic character identifies $K$, all its nontrivial rational quadratic twists do, by twisting back any competitor. Equation~\eqref{p8-height} gives $I_K(X)\gg_K X^{1/n}$. In Section~\ref{app9} this bound is attained for $\Q(\sqrt[8]{3})$, whereas $\Q(\sqrt[8]{5})$ has no identifying quadratic character despite the same permutation action.
+
+\subsection{Counting by minimum distance}\label{p8-counting}
+Let $E\le V\rtimes G$ project onto $G$, with sign kernel $A=E\cap V\ne0$. Since conjugation by a lift of $g$ permutes the coordinates of $A$ by $g$, the kernel is a $G$-invariant binary linear code of length $n$. Write $|a|$ for the Hamming weight of $a$, the number of signs it changes. Put
+\[
+ w=\min_{0\ne a\in A}|a|,\qquad
+ \nu=\#\bigl(G\backslash\{a\in A:|a|=w\}\bigr).
+\]
+The distance between two words is the weight of their difference. Thus $w$ is the minimum distance and $\nu$ counts the $G$-orbits of words of minimum nonzero weight.
+
+Theorem~\ref{p8-lift} used a permutation kernel to pass from local lifts to a global lift. For general abelian kernels P\'al and Schlank \cite[Thm.~1.1]{8-b5} characterize global solvability by the Brauer--Manin obstruction. Once a global lift exists, the theorem of Alberts and O'Dorney \cite[Cor.~1.2]{8-ao} applies to every sign kernel. As the signs of the coordinate vectors are arbitrary, we specify the image up to conjugation by $V$.
+
+\begin{corollary}\label{p8-image}
+If the given quotient $\Gam_\Q\to G$ admits a global lift to $E$, it admits a surjective lift. For some $c_E>0$ the number of quadratic characters of $K$ with this signed image and height at most $X$ is asymptotic to
+\[
+                     c_E X^{1/w}(\log X)^{\nu-1}.
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{p8-support} below gives a surjective lift $f$ by prescribing inertia at split primes. Its proof uses only the cocycle construction of Theorem~\ref{p8-lift}.
+
+Act on the $2n$ symbols $\pm e_i$. The action of $E$ is faithful and transitive, since $G$ is transitive and $A$ changes at least one sign. A surjective lift gives the quadratic extension $M/K$ fixed by the stabilizer of $+e_0$, with $0$ the distinguished embedding. The discriminant in this action is
+\[
+             |\operatorname{disc} M|=|\operatorname{disc} K|^2 H_K(\chi).
+\]
+All lifts are twists of $f$ by $A$-valued cocycles. Apply \cite[Cor.~1.2 and the formula following it]{8-ao} to the normal subgroup $A\triangleleft E$ with this permutation action and no local restrictions. It counts surjective twists modulo $A$-conjugacy with a positive leading constant. For the exponents see \cite[Thm.~3.3]{8-alberts}. A sign $a$ is a product of $|a|$ disjoint transpositions, so its permutation index is $|a|$. The cyclotomic power action on elements of order two is trivial, and conjugation on $A$ factors through $G$. The two parameters are therefore $w$ and $\nu$.
+
+Finally two lifts give the same character on the distinguished line exactly when they are conjugate by $V$. Indeed transport a chosen vector on that line to each coordinate using the same coset representatives in both lifts. In the transported bases both actions have the same signed matrices. For two surjections onto $E$ the conjugator must normalize $E$. The stabilizer of each lift in $V$ is $V^G$, the constant signs. Hence each character accounts for exactly
+$[N_V(E):A V^G]$ classes modulo $A$-conjugacy. Dividing by this fixed index and rescaling the discriminant bound proves the assertion.
+\end{proof}
+
+\emph{Reading the exponents from square classes.}
+Suppose the image comes from $K(\sqrt b)/K$ and $A\ne0$. Let $b_i$ be the class of $i(b)$ in the additive group of square classes $N^\times/N^{\times2}$. Kummer duality \cite[p.~75]{8-kummer} gives
+\[
+ A^\perp=\left\{u\in\F_2^\Omega:\ \sum_i u_i b_i=0\right\}.
+\]
+Indeed, choose $\sqrt{i(b)}$ for each embedding. The sign vectors of $\Gam_N$ on these roots are exactly $A$, since $\Gam_N$ is the kernel of the action on the embeddings. Thus $\prod_i(\sqrt{i(b)})^{u_i}$ is fixed by $\Gam_N$ precisely when $a\cdot u=0$ for every $a\in A$. This is equivalent to $\prod_i i(b)^{u_i}\in N^{\times2}$.
+
+To compute $w$, find the smallest number of entries whose deletion from $(b_i)_{i\in\Omega}$ lowers its rank over $\F_2$. Then $\nu$ is the number of $G$-orbits of sets of positions attaining this minimum. To see this, dualize the relation above. The words of $A$ are exactly $(\ell(b_i))_i$ for linear forms $\ell$ on the span of the classes. Deleting the support of a nonzero word leaves the remaining classes in a proper hyperplane. Conversely, if deletion lowers the rank, some nonzero form vanishes on the remaining classes. Its word is supported on the deleted set, with equality for a minimum deletion. A binary word is determined by its support.
+
+In matroid terminology, $w$ is the \emph{cogirth} of the vector matroid represented by the indexed classes $b_i$ \cite[\S1]{8-oxley}. The smallest cocircuits are precisely the deletion sets above. The exponent of $\log X$ is one less than the number of $G$-orbits of these cocircuits. Whether the image identifies $K$ is a separate question, settled by Lemma~\ref{p8-finite}.
+
+\emph{Example.} In the first construction of Theorem~\ref{p8-four}, a codeword has even weight on each block of four. Each block supports $\binom{4}{2}=6$ minimum words, one for each pair of positions. The theorem shows that all these words form a single $G$-orbit. Thus $(w,\nu)=(2,1)$ and the contribution is asymptotic to $c_E X^{1/2}$. In the second construction the fourteen affine planes in each block of eight give $(w,\nu)=(4,1)$ and a contribution asymptotic to $c_E X^{1/4}$.
+
+\emph{Combining images.} For either the identifying or the nonidentifying characters, take one representative of each $V$-conjugacy class of images passing the corresponding finite test and admitting a lift. Images with $A=0$ account for only finitely many characters, since the character then factors through $\Gal(N/K)$. If the set of characters is nonempty, rational twists give infinitely many members with the same identification property. Hence some $A\ne0$ occurs. Among these images first minimize $w$, then maximize $\nu$. Summing the finitely many disjoint counts gives an asymptotic of the displayed form. Theorem~\ref{p8-support} gives a finite test for these lifts.
+
+\subsubsection{The remainder term}
+A separate theorem of Alberts \cite[Thm.~1.15, Def.~1.16 and Cor.~1.17]{8-power} gives a power saving. For each image in Corollary~\ref{p8-image} the count has the form
+\[
+      X^{1/w}P_E(\log X)+O_{K,E}(X^{1/w-\epsilon_E}),
+       \qquad \deg P_E=\nu-1,\quad \epsilon_E>0.
+\]
+Apply his bound with $D=2w$ to the same action on $2n$ symbols. After summing the residues the error has exponent strictly less than $1/w$. In the half-plane $\Re s>1/(2w)$ the only possible poles are at reciprocals of nonzero sign weights. Shrinking $\epsilon_E$ absorbs all terms below $1/w$. The residue at $1/w$ gives a polynomial in $\log X$ times $X^{1/w}$. Alberts counts individual cocycles. Each character therefore contributes $[N_V(E):V^G]$ terms before division, since we have yet to quotient by $A$-conjugacy. We again rescale the discriminant bound by $|\operatorname{disc}K|^2$. Comparison with Corollary~\ref{p8-image} gives the stated degree and leading coefficient $c_E$.
+
+Summing over the finitely many images gives the same form for either nonempty class of characters, with $w$ minimal and then $\nu$ maximal. In particular a pure main term $cX^\delta$ in Theorem~\ref{p8-four} or Corollary~\ref{p21-number} has error $O_K(X^{\delta-\epsilon})$ for some $\epsilon>0$ depending on $K$.
+
+\subsection{The first three possible exponents}
+A block of size $r$ means a fibre of restriction of embeddings to a subfield $F$ with $[K:F]=r$. Equivalently it is a part of size $r$ in a $G$-invariant partition. Indeed the stabilizer of the part through the inclusion contains $H=\Gal(N/K)$ with index $r$, and we may take its fixed field for $F$.
+
+\begin{theorem}\label{p8-four}
+Suppose $\Aut(K)$ has no involution. The following estimates count nonidentifying quadratic characters of height at most $X$. Use the first row whose condition holds.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & $T_K(X)-I_K(X)$\\
+\midrule
+There is a block of size four & $\sim c X^{1/2}$ \\
+There is a block of size eight on which the stabilizer & \\[-2pt]
+\quad acts by affine maps in some labelling by $\F_2^3$ & $\sim c X^{1/4}$\\
+Neither condition holds & $O_K(X^{1/7})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $c>0$ may depend on the field. In the last row there is an asymptotic $cX^{1/7}$ exactly when the test in Theorem~\ref{p8-odd} retains an index-seven pair. Otherwise the bound is $O_{K,\varepsilon}(X^{1/8+\varepsilon})$.
+\end{theorem}
+
+\begin{proof}
+Fix a nonidentifying image $E$ and a competing system of lines giving a nonisomorphic field. Each coordinate defines a character of $A$, called a weight of the representation. These characters have a common multiplicity $h$ by transitivity. Their equal-weight classes are blocks of size $h$, so $h$ divides every sign weight $|a|$. Also $h\ne2$, since a pairing would give an involution. As in Lemma~\ref{p8-full}, on the span of any one $A$-orbit of competing lines the weights are distinct and form an affine space over $\F_2$. The orbits have a common size $s$.
+
+\emph{Odd multiplicity.}
+Suppose $h$ is odd. In the span of each competing $A$-orbit replace its $s$ lines by its $s$ weight lines. Together these give $n$ independent lines permuted by $E$. Each new line belongs to one of the $n/h$ original weight spaces and one of the $n/s$ competing orbit spans. Both assignments are equivariant. Hence every orbit of new lines maps onto each of these two transitive sets, with constant fibre size for each map. Its cardinality is divisible by both $n/h$ and $n/s$. Since $s$ is a power of two, their least common multiple is $n$. Thus the new system is transitive.
+
+If the new stabilizer is nonconjugate to the original one,
+Lemma~\ref{blocksplit15} on the weight spaces now gives a retained pair
+of odd index $h$ in the finite test of Theorem~\ref{p8-odd}. In particular $h>1$, and the exclusions of indices three and five in Corollary~\ref{p8-seven} use only oddness of the index. Hence $h\ge7$.
+
+Otherwise identify the new system equivariantly with the original coordinates. The orbit spans give a partition into blocks of size $s$ on the embeddings. Each block is labelled by the distinct weights on its span, an affine subspace of $A^*$. Its stabilizer acts by affine maps since conjugation acts linearly on $A^*$. We have $s\ne1$, for then the competing lines would be unchanged by replacement, and $s\ne2$ by exclusion of pairings. A sign $a$ has $0,s/2$ or $s$ negative eigenvalues on each orbit span, according to the restriction of its linear functional to the affine space. The total is $|a|$ in any basis, so the equivariant bijection need not preserve the character on each line. In particular all sign weights are even.
+
+\emph{Weight two.}
+Weight one is excluded by the preceding argument, since it would force $h=1$. If weight two occurs then $h=1$ as well. Thus there are affine blocks of size $s\ge4$, and $s/2\le2$ forces $s=4$. The weight spaces are now one-dimensional, so the replacement lines are the original coordinate lines. Each sign of weight two flips an edge of one block.
+The block stabilizer acts transitively on the six edges. Indeed a proper nonempty edge orbit is a regular graph on four vertices of degree one or two. It or its complement gives an invariant matching, which translates to a pairing on all embeddings. Consequently $\nu=1$.
+
+Conversely, given a partition into blocks of size four, let $A$ consist of the signs of even weight on each block independently and take $E=A\rtimes G$. In each block take the four lines spanned by sign vectors of product $+1$, identifying opposite vectors. Distinct lines are orthogonal since representatives then differ in exactly two signs. The group acts transitively on all these lines, and a line stabilizer misses some of $A$. Every original point stabilizer contains $A$. Thus $E$ is nonidentifying by Lemma~\ref{p8-finite}. It admits a section, so Corollary~\ref{p8-image} applies.
+
+\emph{Weight four without a block of size four.}
+Now $h$ divides four and can be neither two nor four, so $h=1$. The affine blocks then have size $s\ge8$. A sign of weight four changes at least $s/2$ coordinates on some block, so $s=8$. Each weight-four sign has support an affine plane in just one block.
+
+In this action the stabilizer is transitive on the fourteen affine planes. First its linear part preserves no proper nonzero subspace, since parallel cosets of that subspace would give a partition into pairs or fours on translating to all blocks. Thus its action on the dual space is also irreducible. On the seven nonzero forms an orbit of size at most two cannot span, while an orbit of size three either fails to span or is a basis with nonzero fixed sum. This proves transitivity on the seven directions. Each orbit of planes therefore has size seven or fourteen. Size seven gives $7\cdot4$ incidences distributed equally among eight points, which is impossible. This proves $\nu=1$.
+
+Conversely transport such an affine labelling to every block of size eight. All changes between transported coordinates are affine. Take as $A$ the functions affine on each block independently, with values in $\F_2$, and again put $E=A\rtimes G$. Its least nonzero weight is four. The eight lines of the functions $x\mapsto(-1)^{\ell(x)}$ for linear $\ell$ on a block are independent by character orthogonality. They are permuted transitively by the block signs, and affine substitutions preserve the system. As before this gives a nonidentifying image with a section.
+
+\emph{Exclusion of weight six.}
+Suppose $h=6$ and a sign of weight six occurs. It flips one weight class, so its translates supply all independent block signs. The distinct weights of $A$ are a basis of $A^*$. Thus $s=1$ or $2$, since an affine plane would give four distinct weights summing to zero. Replace each orbit by its weight lines as above. These lines are transitive or, when $s=2$, form two orbits of size $n/2$ since each orbit maps onto all $n/2$ spans. Each orbit maps onto the $n/6$ blocks, so the block stabilizer acts transitively on the six replacement lines there or has two transitive triples.
+
+We show that these six lines are always equivalent as a permutation set to the original six. Translating the equivalence to all blocks then contradicts the competing stabilizer when $s=1$, and gives a forbidden pairing by the orbit spans when $s=2$.
+
+Write $Q$ for the signed image on this block, $P\le S_6$ for its permutation image and $C$ for the diagonal kernel. No $P$-invariant matching is possible, since it would translate to all blocks. The coordinate weights of $C$ thus have multiplicity one, three or six. In the first case the $C$-orbits of replacement lines have size one or two, since their common size on each $Q$-orbit is a power of two dividing three or six. Size two can occur only in the transitive case and gives a matching by the two weights in each span. Size one recovers the original lines. We may assume multiplicity three or six.
+
+If $5\mid |P|$, a five-cycle rules out a partition into triples, so $C$ is scalar. The action on the replacement lines factors through $P$. Two transitive triples would make every lift of a five-cycle fix every line. All these lifts would commute, impossible since conjugate five-cycles can have different fixed points. In the transitive case a replacement stabilizer $J\le P$ has index six and contains a five-cycle. Thus $J$ fixes a point or is transitive. In the latter case $36\mid |P|$, so $P$ contains a three-cycle by Sylow's theorem. Every lift to $Q$ has nonzero trace, a sum of three signs at the fixed letters. Yet a point stabilizer in $J$ has order $|P|/36$ dividing $20$, so no conjugate of $J$ contains a three-cycle. This gives trace zero on the replacement basis. Hence $J$ fixes a point, and the equal indices give the assertion.
+
+If $5\nmid |P|$, the fifteen pairs cannot be transitive. A nonempty proper orbit or its complement gives a regular graph of degree one or two. A matching and a six-cycle are excluded, the latter by pairing opposite vertices. Thus $P$ preserves two triangles. Put $R_0=P\cap(A_3\times A_3)$ in the triangle action. Its index in $P$ divides eight. If $|R_0|=3$, the interchange of triangles makes both projections nontrivial. Choose the two rotations so this subgroup is diagonal. Then any element of $P$ preserves both orientations or reverses both, possibly exchanging triangles, so $[P:R_0]\le4$. But for $|P|=6$ or $12$ the normalizer of a point stabilizer modulo that stabilizer contains an involution, by taking a Sylow two-subgroup containing it. This again gives a matching.
+
+Thus $R_0=A_3\times A_3$. It fixes the parts of every invariant partition into two triples, so those parts are the triangles. Consequently $C$ is constant on each triangle. The preimage of $R_0$ centralizes $C$, so it is $C\times R$ for a Sylow three-subgroup $R$. This $R$ is unique there and hence normal in $Q$. Its weights in additive notation are $0,0,\pm x,\pm y$, with $x,y$ a basis over $\mathbf F_3$ and the two axes interchanged by $Q$. Indeed the two independent rotations act as three-cycles on their triangles and elements of odd order have positive sign at every fixed coordinate.
+
+Any three-line orbit of $R$ has as weights an affine line by induction from its stabilizer. The only such lines in this weight set are the two axes. Neither is $Q$-invariant, so a transitive $Q$-triple must consist of $R$-eigenlines. A basis of eigenlines with orbits of size three or six is impossible since exactly two lines have weight zero. Hence $Q$ is transitive and $R$ has two three-line orbits, matched equivariantly to the original triangles by their axes. For the triangle corresponding to the $x$-axis, the stabilizer of an original point intersects $R$ in $\ker x$. All weights of the matched orbit lie on that axis, so $\ker x$ fixes its lines. The point stabilizer therefore acts on the three lines through a two-group and fixes one of them. Equal indices again give the required equivalence.
+
+\emph{The remaining images.}
+An odd sign weight forces odd $h$ and excludes the affine alternative, so $h\ge7$ and weights three and five cannot occur. In the absence of both types of blocks in the table, weight six would require $h=6$. Indeed odd $h$ would require affine blocks of size at least sixteen, and $h=2$ is excluded. We have just ruled out $h=6$ with weight six.
+
+Weight seven forces $h=7$ and gives a retained pair of index seven by the odd-multiplicity argument. All such signs flip a single weight class, so $\nu=1$ by transitivity. Conversely each retained equality at index seven gives $\gg_K X^{1/7}$ nonidentifying characters by induction, twisting and \eqref{p8-height}, regardless of the parity of $n$. Corollary~\ref{p8-image} gives all the asserted estimates, since the finitely many contributions with $w\ge8$ are $O_{K,\varepsilon}(X^{1/8+\varepsilon})$.
+\end{proof}
+
+The odd-multiplicity argument also gives a test on an individual quadratic extension $K(\sqrt a)/K$. Its sign kernel contains a vector of odd weight exactly when $N_{K/\Q}(a)$ is a nonsquare in $N$. Indeed the product of the conjugate square roots transforms under $\Gam_N$ by the product of the signs. In this case, under the same assumption on $\Aut(K)$, nonidentification is equivalent to membership in one of the families of Theorem~\ref{p8-odd} with odd retained index, even when $[K:\Q]$ is even. The converse uses only induction and twisting.
+
+\subsection{The case of involutions}
+
+There is a corresponding equality criterion when $m=|U|>1$. By Lemma~\ref{p8-pairs} all weights of an identifying image are multiples of $m$. Weight $m$ gives one whole $U$-orbit flip and hence, by conjugation, every such flip. Thus $I_K(X)\sim cX^{1/m}$ for some $c>0$ exactly when an identifying image with the full kernel of signs constant on $U$-orbits admits a lift. This last condition is local for each fixed image by Theorem~\ref{p8-lift}. Otherwise $I_K(X)\ll_{K,\varepsilon}X^{1/(2m)+\varepsilon}$ by Corollary~\ref{p8-image}.
+
+\subsection{A finite test for every signed image}\label{p8-finite-lifts}
+To use Corollary~\ref{p8-image} one must decide which images admit a global lift. For split embedding problems with abelian kernel, Legrand \cite[Thm.~1.2]{8-legrand} constructs solutions that split over the given extension at a prescribed finite set of places. Here we allow nonsplit extensions and seek a finite set \emph{outside} which we can remove all ramification whenever a lift exists. One such set works for all the signed images of $K$.
+
+Keep $N,G,\Omega,V$ and the quotient $\rho:\Gam_\Q\to G$ of this section. Choose a finite set $S$ of rational primes containing $2$ and the primes ramifying in $N$. Require
+\[
+   \#\operatorname{Cl}(\OO_{F,S})\ \text{odd}\qquad
+   \bigl(F=K\ \text{or}\ F=N^D,\ D\le G\ \text{cyclic}\bigr),
+\]
+where $\OO_{F,S}$ inverts the primes over $S$. Such an $S$ is effective. For instance, include the rational primes up to the largest Minkowski bound of these fields. Then every ideal class is generated by primes over $S$ \cite[Thm.~4.3]{8-milne}. In practice it suffices to generate each class group modulo squares.
+
+\begin{theorem}\label{p8-support}
+Let $E\le V\rtimes G$ project onto $G$, with $A=E\cap V$. The following are equivalent.
+\begin{enumerate}
+\item The quotient $\rho$ has a lift to $E$, with no condition on the image.
+\item It has a lift to $E$ unramified outside $S$ at the finite places.
+\item A character defined by a square root of an $S$-unit of $K$, possibly the trivial character, has signed image contained in $E$ up to conjugation by $V$.
+\end{enumerate}
+When these conditions hold, choose one prime above each $p\notin S$,
+with decomposition group $D_p$ in $G$. The inertia images may be
+prescribed independently as $\langle a_p\rangle$ for
+$a_p\in A^{D_p}$ of finite support. If these words generate $A$ as
+a $G$-module the lift is surjective. Thus for a surjective lift it
+suffices to enlarge $S$ to $S'$ by any $n=[K:\Q]$ completely split
+primes, or just as many as a smallest module generating set.
+Such primes exist by Chebotarev \cite[Cor.~8.32]{8-milne}.
+\end{theorem}
+
+\begin{proof}
+Let $f$ be a lift and $p\notin S$ any prime. Fix a prime of $\overline{\Q}$ above $p$, write $P$ for its restriction to $N$ and $I$ for its inertia group. As $N/\Q$ is unramified at $p$, $I\subseteq\Gam_N$ and $f(I)\subseteq A$. All ramified quadratic characters of $N_P$ agree on inertia. Indeed a unit at odd residue characteristic gives an unramified or trivial character, while a uniformizer gives a ramified one. Thus $f(I)=\{0,a\}$ for some $a\in A$. The absolute decomposition group normalizes $I$ and surjects onto the decomposition group $D\le G$ of $P$. Conjugation on $A$ factors through $G$, so $D$ fixes $a$. Also $D$ is cyclic.
+
+To change $a$ to $a_p$, write $b=a+a_p$. Put $F=N^D$ and $w=P\cap\OO_F$. Only $P$ lies above $w$ in $N$, because $D$ fixes $P$ and acts transitively on the primes above $w$ \cite[Prop.~8.11(a)]{8-milne}. The class of $w$ in $\operatorname{Cl}(\OO_{F,S})$ has odd order $j$. Choose $u\in F^\times$ with $u\OO_{F,S}=w^j\OO_{F,S}$. Its quadratic character $\eta$ ramifies at $w$ and at no other finite prime away from $S$.
+
+Use the cocycle of Theorem~\ref{p8-lift} on the cosets $G/D$. Explicitly, choose $t_i\in\Gam_\Q$ carrying $D$ to $i$, with $t_D=1$. In additive notation put
+\[
+   z(\gamma)_{\gamma i}=\eta(t_{\gamma i}^{-1}\gamma t_i),\qquad
+   \phi:\F_2^{G/D}\longrightarrow A,\quad e_{gD}\longmapsto gb .
+\]
+The map $\phi$ is well defined and equivariant. For $\gamma\in I$ the cosets are fixed, and the $i$th coordinate tests inertia at the prime under $t_i^{-1}P$. This prime of $F$ is $w$ only when $i=D$, by uniqueness above $w$. At the coset $D$ the character remains ramified since $N_P/F_w$ is unramified. Thus $\phi z$ has inertia label $b$ and vanishes on inertia at every
+other rational prime outside $S$. Twisting $f$ by this cocycle adds
+$b$ to the label. Iteration realizes every prescribed list, including
+the zero list in (2). Conjugation supplies every $G$-translate of the
+labels, proving the surjectivity assertion.
+
+The character of the distinguished line of a lift in (2) is defined by $\sqrt{b}$ for some $b\in K^\times$. At each prime of $K$ away from $S$ the character is unramified and the residue characteristic is odd. Thus all valuations of $b$ there are even, so $b\OO_{K,S}=\mathfrak a^2$. The odd class number makes $\mathfrak a$ principal. Dividing $b$ by a square now gives an $S$-unit. Transporting one basis vector along coset representatives identifies the action with induction from this character up to conjugation by signs. This proves (3), and (3) gives (1) since sign conjugation does not change the quotient map.
+
+\end{proof}
+
+\subsubsection{A binary linear system for lifting}
+Let $u_1,\ldots,u_t$ represent a basis of $\OO_{K,S}^\times$ modulo squares. If $K$ has signature $(r_1,r_2)$ and $S_K$ denotes the primes of $K$ over $S$, then $t=r_1+r_2+|S_K|$ by the unit theorem \cite[Thm.~5.11]{8-milne}, since the roots of unity form a cyclic group of even order. Thus even enumeration suffices. Test $S$-units for independence by testing their products for squareness in $K$ until $t$ independent classes have been found. A square root in $K$ of an $S$-unit is again an $S$-unit.
+
+Take the compositum $L$ of $N$ and the fields obtained by adjoining $b_{ji}=\sqrt{i(u_j)}$ for $i\in\Omega$. It is Galois over $\Q$. For $\gamma\in\Gal(L/\Q)$ write $g=\gamma|_N$ and define
+\[
+       \gamma b_{ji}=(-1)^{z_j(\gamma)_{gi}}b_{j,gi}.
+\]
+For each $g\in G$ choose $(c_g,g)\in E$. The test in Theorem~\ref{p8-support}(3) is exactly the consistency of
+\[
+     \sum_{j=1}^t x_j z_j(\gamma)+(1+g)v\equiv c_g\pmod A,
+           \qquad x_j\in\F_2,\quad v\in V .
+\]
+Indeed the sum gives the signs on the roots of $\prod_j u_j^{x_j}$ and the last term conjugates by $v$. It suffices to impose the equations on generators of $\Gal(L/\Q)$, since the resulting signed map is a homomorphism and $E$ is a subgroup. The field $L$ is independent of $E$. With $A=0$ one may exclude the trivial character by requiring a solution with $x\ne0$.
+
+\subsubsection{The norm as a special case}
+Suppose $A$ consists of all signs of even weight. Then $V/A=\F_2$ by summing coordinates. Let $d\in\Q^\times$ represent the quadratic character $g\mapsto\sum_i(c_g)_i$ of $G$, allowing $d=1$. Multiplying the roots $b_{ji}$ over $i$ gives a square root of the norm of $u_j$. Thus the linear test reduces to
+\[
+          d\in N_{K/\Q}(\OO_{K,S}^\times)\,\Q^{\times 2}.
+\]
+For $K$ quadratic and $d$ defining $K$, the desired group $E$ is cyclic of order four. The lift fails for $K=\Q(i)$ since norms are positive. For $K=\Q(\sqrt2)$ the element $2+\sqrt2$ has norm $2$ and is a unit away from $2$.
+
+\subsubsection{A finite bound for witnesses}
+Every signed image arising from a nontrivial quadratic character occurs for one with
+\[
+                    H_K(\chi)\le\Bigl(4\prod_{p\in S'}p\Bigr)^n .
+\]
+Indeed a surjective lift gives a nontrivial character when $A\ne0$, and when $A=0$ the lift is unique. At a finite prime $\mathfrak p$ over $S'$ choose a local radicand of valuation zero or one. The discriminant of its power basis bounds the relative discriminant exponent by $2v_{\mathfrak p}(2)+1$. Taking norms gives the inequality. This gives a finite cutoff for the existence of each image over the fixed field $K$. It gives no useful estimate for the running time.
+
+% embeddingcounts
+\subsection{The exponents from embedding counts}
+We give two formulas for the exponents of Corollary~\ref{p8-image}, one using subfields and the other using splitting of primes.
+
+\begin{corollary}\label{embeddingcounts}
+Let $P$ and $N$ be the normal closures over $\Q$ of $M$ and $K$, respectively, for a quadratic extension $M/K$. Suppose $[P:N]=2^k>1$. For $1\le j\le k$ set
+\[
+           h_j=\max_{\substack{N\subseteq D\subset P\\ [P:D]=2^j}}
+                     \#\operatorname{Hom}_{\Q}(M,D).
+\]
+Then $n-h_j/2$ is the $j$th generalized Hamming weight of the sign code $A$, that is, the least size of the union of the supports of a $j$-dimensional subcode. In particular
+\[
+  w=n-h_1/2,\qquad
+  \nu=\#\{\text{$\Q$-isomorphism classes of fields attaining }h_1\}.
+\]
+In every degree the pair $(\zeta_K,\zeta_M)$ determines the code up to
+coordinate permutation, its conjugation action, every $h_j$ and both
+counting exponents. Even the splitting frequencies below give the
+ordinary weight enumerator.
+\end{corollary}
+\begin{proof}
+The action on the $2n$ embeddings of $M$ is the action on the signed letters. Its kernel fixes $P$, so $E=\Gal(P/\Q)$ and $A=\Gal(P/N)$. The field $D$ corresponds to a $j$-dimensional subgroup $U\subset A$. An embedding has image in $D$ precisely when $U$ fixes its letter. Each position outside the union of the supports contributes two fixed letters and each position inside contributes none. This proves the first assertion. A line in $A$ has a unique nonzero vector. Two of the corresponding fields are isomorphic precisely when their subgroups are conjugate in $E$, and conjugation on $A$ factors through $G$. This proves the formula for $\nu$.
+
+Indeed the two zeta functions determine the two permutation
+representations of $\Gam_\Q$ by Chebotarev, hence their kernels,
+$P,N,E,A$ and conjugation. Subtracting the base representation
+gives the signed one. Its restriction to $A$ lists all coordinate
+characters with multiplicities. Evaluating them on $A$, with $-1$
+read as $1\in\F_2$, reconstructs the code.
+
+For a rational prime $\ell$ unramified in $P$ and split completely in $K$, Frobenius lies in $A$ since the action on the embeddings of $K$ is faithful on $G$. If its weight is $i$, precisely $2n-2i$ primes of $M$ above $\ell$ have degree one. The Euler factors of the two zeta functions detect both conditions. By Chebotarev, among primes split completely in $K$ the relative density with this count is
+\[
+                         \#\{a\in A:|a|=i\}/|A|.
+\]
+The density at $i=0$ is $1/|A|$. Thus the frequencies give the actual counts.
+\end{proof}
+
+The two parts use different data. The splitting calculation counts words of each weight. To recover the logarithmic exponent by the first formula one also needs the orbits of minimum words. For example, when $k=1$ the only field in the maximum is $N$, and $M$ has no embedding in $N$ by normality. Hence $w=n$ and $\nu=1$.
+
+\subsection{The quotient in odd degree}
+The preceding calculation counts Frobenius elements without distinguishing their conjugacy classes. Retaining that distinction recovers more. Write $O_2(E)$ for the largest normal $2$-subgroup of $E$.
+
+\begin{theorem}\label{intrinsicodd}
+Suppose $n$ is odd. Among quadratic presentations the single function $\zeta_M/\zeta_K$ determines the normal closures $P,N$ inside $\overline{\Q}$, the sign code up to coordinate permutation and the conjugation action on it. In particular when $A\ne0$ it determines both exponents of Corollary~\ref{p8-image} and all the numbers $h_j$.
+
+Let $a$ be the number of distinct characters occurring on restriction of the induced representation to $O_2(E)$. The same function determines, up to isomorphism, a field of degree $a$ which embeds into the base of \emph{every} competing presentation, including those of arbitrary character order. If $a=n$ the character identifies $K$.
+\end{theorem}
+\begin{proof}
+As in Lemma~\ref{p8-finite}, the series determines the induced representation of $\Gam_\Q$ up to isomorphism. Its kernel fixes precisely $P$, since a signed matrix is the identity exactly when it fixes every signed letter. Thus we know $E$ as a quotient of $\Gam_\Q$.
+
+A normal $2$-subgroup in any transitive permutation action of odd degree fixes every point. Its orbits have equal size, a power of two dividing the degree. Applied to the original lines this gives $O_2(E)\subseteq A$, and the reverse inclusion holds by normality. Hence $N=P^{O_2(E)}$. Now recover the code and its orbits by restriction as in Corollary~\ref{embeddingcounts}.
+
+Apply the same orbit argument to the lines of any competing induction. Each line lies in an eigenspace for $A$. The eigenspaces are transitively permuted, since the original lines are. For any constituent $\alpha$, the stabilizer $E_\alpha$ has index $a$. Every line stabilizer lies in a conjugate of $E_\alpha$. Thus $P^{E_\alpha}$ embeds into every inducing field. All such fields have degree $n$, proving the last assertion.
+\end{proof}
+
+Compare Solomatin \cite[Thm.~3]{8-b6}, where a condition on the orbit of a character of a normal abelian subgroup forces uniqueness of the inducing subgroup. Here odd degree forces the normal $2$-subgroup to fix each competing line, and repeated eigencharacters are allowed.
+
+The reconstruction of the code from the series and $N$ works in even degree as well. The pair of zeta functions in Corollary~\ref{embeddingcounts} supplies $N$ in every degree, since the permutation representation recovered from $\zeta_K$ has kernel $\Gam_N$. For the quotient alone it is the equality $A=O_2(E)$ that permits us to discard this extra input in odd degree.
+
+\subsection{Information in the upper zeta function}
+
+Solomatin \cite[Cor.~29]{8-b6} constructs a quadratic extension whose zeta function identifies the base among quadratic towers. Fix instead a field $K$ of odd degree $n>1$ and vary the extension. Count a character of $M/K$ in $U_K(X)$ if $H_K(\chi)\le X$ and
+\[
+       \zeta_M=\zeta_{M'}\qquad\text{for some quadratic }M'/F
+                          \text{ with }F\not\simeq K .
+\]
+Call a field $F$ nonisomorphic to $K$ a Gassmann partner of $K$ if $\zeta_F=\zeta_K$.
+
+Suppose first that $P\ne N$. Then \emph{$\zeta_M$ alone determines $\zeta_K$ and the quotient $\zeta_M/\zeta_K$}. Indeed it gives the permutation representation on the $2n$ embeddings, hence the quotient $E$ and its subgroup $A=O_2(E)$ by Theorem~\ref{intrinsicodd}. This nonzero sign group interchanges the two embeddings above each embedding of $K$, by transitivity. Its orbits are precisely those pairs. The $A$-invariants therefore afford the permutation representation for $K$, and the quotient by the invariants affords the signed representation. The same reasoning applies to $M'/F$, since $[F:\mathbb Q]=n$ and the group $O_2(E)$ is intrinsic. In particular $F$ must be a Gassmann partner. If all sign characters on the coordinates are distinct, Theorem~\ref{intrinsicodd} rules out even this possibility.
+
+The exact count up to finitely many exceptions follows from the same finite test as Theorem~\ref{p8-odd}. In that test require also
+\[
+       \psi^2=1,\qquad
+       \Ind_H^G 1\simeq\Ind_J^G 1 .
+\]
+If $K$ has no Gassmann partner, $U_K(X)=O_K(1)$. Otherwise the modified list is nonempty and, for its least index $r=[B:H]$,
+\[
+       U_K(X)=c X^{1/r}+O_K(X^{1/r-\epsilon}),
+          \qquad c,\epsilon>0,\qquad r\ge7 .
+\]
+
+To prove this, omit the finitely many $M$ contained in $N$. For every remaining collision the two quotients agree by the invariant-space argument. Apply the proof of Theorem~\ref{p8-odd}. The competing character stays of order dividing two after the block twist. Equality of the base zeta functions gives the second condition by Chebotarev. Conversely, the twists from any retained pair give equal quotients over bases with equal zeta functions, hence equal upper zeta functions. Only finitely many twists can make either character trivial, since both restriction maps have finite kernel. A Gassmann partner gives a retained pair already at $B=G$ with $\lambda=\psi=1$, since the two permutation representations have the same kernel and hence the same normal closure.
+
+The twist count gives $U_K(X)\asymp_K X^{1/r}$ when the list is nonempty. The collision condition depends only on the signed image for $A\ne0$. In Lemma~\ref{p8-finite} require the inducing character to have order two and the coset representation to agree with that on $\Omega$. This is equivalent by the invariant-space argument and Artin formalism. Sum Corollary~\ref{p8-image} and its power saving over these images. The two-sided estimate forces exponent $1/r$ and excludes a logarithmic factor. Corollary~\ref{p8-seven} gives the bound on $r$.
+\par\endgroup
+
+\par\needspace{14\baselineskip}
+\begingroup
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\gam}{\Gamma}
+\newcommand{\HHt}{\mathcal H}
+
+\section{The obstruction in degree eight}\label{app9}
+\subsection{A criterion for pure octic fields}\label{p9-sec1}
+Let $a$ be a squarefree integer divisible by an odd prime, let $\alpha^8=a$ and let $K=\Q(\alpha)$. Denote by $S$ the set of residues modulo eight of the odd prime divisors of $a$. The sign of $a$ and the set $S$ determine whether any quadratic character identifies $K$. When one does, the same data determine the counting exponent.
+\begin{theorem}\label{p9-1}\label{p9-pure}
+The following table lists all cases in which one quadratic character identifies $K$. The last column gives $\delta$ in $I_K(X)\asymp_K X^\delta$, where $I_K(X)$ counts identifying quadratic characters of conductor norm at most $X$.
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Sign & Condition & $\delta$\\
+\midrule
+$+$ & $S\subseteq\{1,7\}$ or $S\subseteq\{1,3\}$ & $1/8$\\
+$-$ & $S\subseteq\{1,5\}$ & $1/2$\\
+$-$ & $S\subseteq\{1,7\}$ and $7\in S$ & $1/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all other cases $I_K(X)=0$.
+\end{theorem}
+The field with $a=3$ satisfies the second alternative in the first row. The field with $a=5$ satisfies neither, recovering Pintonello's example \cite[Theorem 3.2.2]{8-b2}. The integer $21$ illustrates a different failure. Each prime factor separately belongs to an allowed set. No one set contains both.
+For $a=5$, Section~\ref{appoctic} uses the three orbits of unordered pairs of embeddings to determine the least index of a generator.
+
+Here and below, a character $\chi$ of order two on $\gam_K=\Gal(\overline{\Q}/K)$ \emph{identifies} $K$ if
+\[
+             L_K(s,\chi)=L_L(s,\psi)\quad\Longrightarrow\quad L\simeq K
+\]
+for every number field $L$ and every continuous finite-order linear character $\psi$ of $\gam_L$. We take the full finite-prime Artin series. In particular, the competitor may have order greater than two. The data consist of the ratio $\zeta_M/\zeta_K$ for a quadratic extension $M/K$.
+
+\subsubsection{Relation to earlier work}
+The choice of data matters. Pintonello \cite[Thm.~2.3.1]{8-b2} shows that every $K$ can be identified by a suitable quadratic $L$-function together with $\zeta_K$. Solomatin \cite[Cor.~29]{8-b6} chooses $M/K$ quadratic so that equality $\zeta_M=\zeta_{M'}$ for a quadratic extension $M'/K'$ forces $K'\simeq K$. Here only the quotient is given.
+
+For this question Pintonello \cite[\S3.2]{8-b2} already found the four candidate images for $8\T15$ and excluded all four for $a=5$. We use his reduction, repeat the finite calculation in explicit coordinates and determine the obstruction for an arbitrary field in the family. Each of the four kernels is a permutation module. Theorem~\ref{p8-lift} therefore reduces its lifting problem to a single Brauer class. Below we compute each class as a cup product of two explicitly given characters.
+
+\subsection{The four quaternion classes}\label{p9-sec2}
+Let $N$ be the normal closure of the octic field $K$ and let $G=\Gal(N/\Q)$ act on its eight embeddings. In case $8\T15$ label them by $\Z/8\Z$, with the inclusion labelled zero. Then $G$ consists of all maps
+\[
+             x\longmapsto b+ux,\qquad u=(-1)^{r}5^{s},\qquad r,s\in\F_2.
+\]
+Here $b$ is read modulo eight. For $d=1,2,4,8$ let $B_d$ consist of the elements with $d\mid b$ and put $F_d=N^{B_d}$. This gives
+\[
+             \Q=F_1\subset F_2\subset F_4\subset F_8=K.
+\]
+For $d=1,2,4$ write $b_d(g)=b(g)/d\bmod 2$ on $B_d$. It is a character there since $u$ is odd. The restrictions of $r$ and $s$ are characters too. Inflate them to the appropriate absolute Galois groups.
+
+For two such characters over $F$ write $(\alpha,\beta)_F$ for their cup product in $\Br(F)[2]$. In square-class notation it is the class of the quaternion algebra on the corresponding two elements of $F^\times$. Vanishing means that the second element is a norm from the quadratic algebra defined by the first. Equivalently it is a norm at every completion \cite{8-b4}.
+
+\begin{theorem}\label{p9-2}\label{p9-all}
+Every octic field whose permutation action differs from $8\T15$ admits an identifying quadratic character. In case $8\T15$ such a character exists exactly when at least one entry of the last column vanishes.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Row & $d$ & Signed image order & Class\\
+\midrule
+A & 1 & 64  & $(b_1,s)_{\Q}$\\
+B & 1 & 64  & $(b_1,r+s)_{\Q}$\\
+C & 2 & 128 & $(b_2,r)_{F_2}$\\
+D & 4 & 512 & $(b_4,b_4)_{F_4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If some row works, take $d_*$ to be the largest successful $d$. The number of identifying quadratic characters of conductor norm at most $X$ satisfies
+\[
+                        I_K(X)\asymp_K X^{d_*/8}.
+\]
+\end{theorem}
+The same row must pass at every place. It suffices to check the infinite places and those above $2$ or a rational prime ramifying in $N$. Elsewhere both characters are unramified and the local cup product vanishes.
+
+Each row gives two ways to read the exponent. Its sign kernel consists of the signs constant on each of $d$ blocks. A minimum word flips one block, so its weight is $8/d$. All $d$ such words form one orbit. Thus Corollary~\ref{p8-image} gives exponent $d/8$ with no logarithm. Equivalently, this is the dimension of the algebra generated by the block signs divided by eight. Indeed half the difference of the identity and a block flip is the corresponding projector.
+
+\subsection{From fields to signed permutations}\label{p9-sec3}
+We recall the reduction from Section~\ref{app8}. Put $V=\F_2^8$. An induced quadratic character acts on a basis by
+\[
+ (v,g)e_i=(-1)^{v_{gi}}e_{gi},\qquad
+ (v,g)(w,h)=(v+gw,gh),\qquad (gw)_i=w_{g^{-1}i}.
+\]
+Its finite image $E\le V\rtimes G$ projects onto $G$. Write $A=E\cap V$ and $H$ for the inverse image of a point stabilizer. The representation $P$ of $E$ is induced from the sign on that point. Call $E$ identifying if
+\begin{equation}\label{p9-test}
+             P\simeq\Ind_J^E\lambda\quad\Longrightarrow\quad J\sim_E H
+\end{equation}
+for every subgroup $J$ and linear character $\lambda$ of $J$. Indeed equality of $L$-series gives equality of induced representations by Chebotarev \cite[Lemma 10.2]{8-b1}. The common kernel acts trivially on the competing basis lines and on their vectors. Thus the competing subgroup and character descend to $E$. A subgroup of $E$ conversely gives a field by taking its inverse image in $\gam_\Q$. This proves the equivalence with the field question.
+
+\subsubsection{Restrictions on a competing subgroup}
+If $C$ is a conjugacy class in $E$ and $x\in C$, the induction formula gives
+\begin{equation}\label{p9-class}
+      \sum_{y\in C\cap J}\lambda(y)=\frac{|C|\tr P(x)}8=:k_C.
+\end{equation}
+In particular $|C\cap J|\ge |k_C|$. In case of equality with $k_C\ne0$, every summand is its sign. If the scalar $-I$ belongs to $E$, it belongs to $J$ and has character $-1$.
+
+Suppose also that $A$ consists of all signs constant on the blocks of some partition and $A\subset J$. The coordinate spaces of the blocks are the distinct weight spaces for $A$. In the induced basis each line is an eigenline for $A$, since $A$ is normal in $E$. Conjugate $J$ so that its line belongs to the block containing zero. Its projection lies in the stabilizer of that block. Whenever a lift preserving the block has nonzero trace on its space, it must fix at least one of the induced lines there. Thus its projection belongs to a conjugate of the projection of $J$ by an element of the block stabilizer. We use this observation several times.
+
+\subsubsection{Lifting a block sign kernel via a Brauer class}
+For a full block sign kernel, Theorem~\ref{p8-lift} reduces the existence of a surjective lift to a Brauer class over the block field. Shapiro's lemma computes this class by restricting the factor set to the stabilizer of one block and evaluating on that block. The same theorem gives the two-sided estimate of order $X^{d/8}$ for each successful row.
+
+\subsection{Sign kernels for the affine action}\label{p9-sec4}
+Write $t(x)=x+1$, $R(x)=-x$ and $S(x)=5x$. The pairs $\{i,i+4\}$ are permuted by $G$. If any element of $A$ separates the signs on a pair, changing the basis on each pair to $e_i\pm e_{i+4}$ gives a transitive system of lines whose stabilizers miss part of $A$. This violates \eqref{p9-test}. Consequently $A$ has period four.
+
+The translation $t$ makes $V$ a free rank-one module over $\F_2[t]/(t+1)^8$. Its submodules are the powers of $(t+1)$. Hence $A=V_d=\ker(t+1)^d$ for $0\le d\le4$. For $d=1,2,4$ this is the space of all signs constant modulo $d$. Each $V_d$ is $G$-stable since conjugation takes $t$ to an odd power.
+
+Encode $v$ by the integer $\sum 2^i v_i$. After fixing $d$, the group $E$ is specified by masks $(i,j,k)$ on lifts of $(t,R,S)$ modulo $V_d$. Choose the least representative of each mask, then the lexicographically least triple under simultaneous conjugation by signs. Here are all triples. The entries in a product vary independently.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$d$ & Triples with $i=0$, given by $(j,k)$ & Triples with $i=1$, given by $(j,k)$\\
+\midrule
+0 & $\{0,255\}^2$ & none\\
+1 & $\{0,85\}^2$ & none\\
+2 & $\{0,51\}^2$ & $\{1,50\}\times\{10,57\}$\\
+3 & $\{0,17\}^2$ & $\{1,16\}\times\{10,27\}$\\
+4 & $\{0,15\}^2$ & $\{1,14\}\times\{5,10\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent To reproduce the table, the image of $1+t$ is the even-weight subspace, so the first mask reduces to zero or one. With $T,U,W$ the three lifts, impose modulo $V_d$
+\[
+ T^8=U^2=W^2=1,\quad UT=T^7U,\quad WT=T^5W,\quad UW=WU.
+\]
+These relations suffice by the normal form $t^bR^rS^s$. Retain the least pair $(j,k)$ under the changes $((1+R)v,(1+S)v)$ with $(1+t)v\in V_d$.
+
+The zero triple with $d=0$ induces the trivial point character. The certificate in \S\ref{p9-cert} excludes 27 other triples. The four left over, in order A through D, are
+\[
+       (0,0,85),\qquad (0,85,85),\qquad(0,51,0),\qquad(1,14,10).
+\]
+We verify each positive case by hand in \S\ref{p9-positive}.
+
+\subsection{Identification for the four remaining images}\label{p9-sec5}\label{p9-positive}
+Write $J$ for a competitor as in \eqref{p9-test} and $P_0$ for its projection in $G$. By \eqref{p9-class}, $P_0$ contains conjugates of $R$ and $S$. Indeed lifts of $R$ have nonzero trace in all four rows since their signs at $0,4$ agree. For $S$ use the listed lift in each row, whose signs agree at the four even positions. Thus $P_0$ maps onto the four units. Conjugate so that $R\in P_0$.
+
+\subsubsection{Rows A and B}
+Here $A=\{I,-I\}\subset J$ and $|P_0|=4$. The conjugates of $S$ are $S$ and $t^4 S$. If $S\in P_0$ we are done. Otherwise $J$ is the full preimage of $\langle R,t^4S\rangle$. Put $a=0$ in A and $a=1$ in B. In $J$ take
+\[
+                   X=(85a,R),\qquad Y=(85,t^4S).
+\]
+The fixed positions of $R,t^4S,Rt^4S$ are respectively $\{0,4\}$, the odds, and $\{2,6\}$. The traces of $X,Y,XY$ have signs $(-1)^a,1,(-1)^{a+1}$. Each of these classes meets $J$ in just one element. The unit fixes the projection uniquely and the two possible lifts have opposite nonzero traces. Equation \eqref{p9-class} forces these signs for $\lambda$, contradicting multiplicativity.
+
+\subsubsection{Rows C and D}
+In C the square of any lift of $R$ is mask $170$. Together with $255$ this generates $A$, so $A\subset J$. In D let $e_i'$ denote the sign flip on block $i$ modulo four. Its conjugacy class has four elements of trace four, so $J$ contains at least two individual flips. It contains their ambient scalar $-I$ as well. If $A\not\subset J$, then $A\cap J$ has rank three and contains exactly two individual flips. Both have $\lambda=1$ by \eqref{p9-class}.
+
+In D a lift of $R$ squares to mask $238$ or $68$, by squaring $(14+v,R)$ with $v\in V_4$ (mask addition is bitwise exclusive-or). With the scalar this supplies $e'_0$ or $e'_2$. The two individual flips form an $R$-stable set, so they must be $e'_0,e'_2$. For elements with unit $-1$ precisely half the translations give trace $\pm2$, and the rest give zero. The sum of $|k_C|$ over these classes is $|E|/32=|J|/4$. This is the whole number of elements of $J$ with that unit. All bounds are therefore equalities. Multiplying a lift of $R$ in $J$ by $e'_0$ reverses its trace sign, contradicting $\lambda(e'_0)=1$. Hence $A\subset J$ also in D.
+
+In both rows we now know that $A\subseteq J$ and $|P_0|=4$. Use the block observation of \S\ref{p9-sec3}, now conjugating $J$ to a line over the zero block. The lift of $S$ has nonzero trace on this block. Since $S$ commutes with every even translation, it is central in the block stabilizer. Thus $S\in P_0$. The lift of $R$ has nonzero trace there as well, so $P_0$ contains a conjugate of $R$ in the block stabilizer. Conjugating back within it leaves $S$ fixed and proves $P_0\sim\langle R,S\rangle$. This finishes \eqref{p9-test}.
+
+\subsection{Computing the obstruction classes}\label{p9-sec6}
+Choose the least mask $c_g$ in the fibre above $g$. For $g\in B_d$ define $q(g)$ by the following table. The last column expresses the mask in terms of $q(g)$ and the multiplier $u$.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Row&$d$& $q(g)$ & $c_g$ on $B_d$\\
+\midrule
+A &1& $s(g)$ & $85 q(g)$\\
+B &1& $r(g)+s(g)$ & $85 q(g)$\\
+C &2& $r(g)$ & $51 q(g)$\\
+D &4& $b_4(g)$ & $m(u)\mathbin{\mathrm{xor}}(15q(g))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $m(1),m(7),m(5),m(3)$ are $0,14,10,4$. To see the table, multiply the listed lifts in the order $T^bU^rW^s$ and reduce the mask modulo $V_d$. In D, $T^4$ has mask 15 and the mask of $UW$ reduces to 4. In C even translations preserve mask 51 modulo $V_2$.
+
+On the zero block, at $x$ divisible by $d$, this says simply
+\[
+                 c_g(x)=q(g)\big(1+x/d\bmod 2\big)\quad\text{in }\F_2 .
+\]
+Evaluating the factor set on that block gives, for $g,h\in B_d$,
+\begin{align*}
+ (c_g+g c_h+c_{gh})(0)
+ &=q(g)+q(h)(1+b_d(g))+q(gh)\\
+ &=b_d(g)q(h).
+\end{align*}
+Here $g^{-1}0=-u^{-1}b$ and $u$ is odd. The last expression represents exactly the cup product in Theorem~\ref{p9-all}. This proves the criterion for $8\T15$ by the lifting argument. The rows are distinct modulo conjugation by signs, so their counts add. The two-sided estimates of Theorem~\ref{p8-lift} give the stated order. With the analytic input of Corollary~\ref{p8-image} we obtain $I_K(X)\sim c_K X^{d_*/8}$ for some $c_K>0$ whenever a row succeeds.
+
+\subsection{The other octic fields}\label{p9-sec7}
+A Gassmann partner of a point stabilizer is a nonconjugate subgroup with the same permutation character. If no partner exists, take the scalar sign extension $E=C_2\times G$ using a quadratic field disjoint from $N$, as in Pintonello \cite[Prop.~3.1.2]{8-b2}. The scalar belongs to any competing subgroup $J$, so $J=C_2\times J_0$. Restriction to $G$ gives its permutation representation as an induction from $J_0$. The presence of the trivial constituent forces the inducing character on $J_0$ to be trivial by reciprocity. Thus $J_0$ is conjugate to the original stabilizer.
+
+Bosma and de Smit \cite[Theorem 3]{9-b3} leave only $8\T15$ and $8\T23$. The latter is $\GL_2(\F_3)$ acting on the eight nonzero vectors. Pair opposite vectors into four blocks. We claim that the split extension by all four independent block signs is identifying. It is realized by Section~\ref{app8} since it already has a section.
+
+Write $A$ for the four-dimensional sign group and take a competing $J$. The single block flips form a class of four elements of trace four. As in D, $A\cap J$ contains two of them and the full scalar. If proper in $A$, it contains exactly two individual flips, and $J$ projects to a subgroup of order $12$. This subgroup would preserve the set of these two blocks. But an element of order three acts as a three-cycle on the four projective points, since the action has scalar kernel of order two. This is impossible.
+
+Thus $A\subset J$. Choose the inducing line above the first block. Its projection subgroup has order six. Every element fixing the first vector fixes its negative as well. The unsigned lift acts identically on this block space. Its two induced lines are therefore fixed individually. The entire vector stabilizer of order six lies in the projected subgroup, giving equality. This proves Theorem~\ref{p9-all}, subject to the finite exclusions below.
+
+\subsubsection{A count for this action}
+The split image contributes $\gg_K X^{1/2}$ characters by Section~\ref{app8}. The map $v\mapsto -v$ commutes with the group and gives an involution of $K$. Hence the upper bound in Section~\ref{app8} gives $I_K(X)\asymp_K X^{1/2}$ for $8\T23$.
+
+\subsection{Evaluation of the quaternion classes}\label{p9-sec8}
+Take $a$ as in Theorem~\ref{p9-pure}. At any odd prime dividing $a$, the polynomial $x^8-a$ is still Eisenstein over $\Q(\zeta_8)$, which is unramified there. The splitting field therefore has degree 32 and the action on the roots $\zeta_8^i\alpha$, $\alpha^8=a$, is the full affine group. The characters $r,s$ cut out $\Q(i),\Q(\sqrt2)$, respectively. Also $F_d=\Q(\alpha^{8/d})$ and $b_d$ cuts out $F_{2d}/F_d$.
+
+\illustration{tower}{Each field extension has degree two. The arrows name the characters defining the extensions. The lower row shows which obstruction classes must be checked over each base field.}
+
+Thus the four classes in square-class notation are
+\[
+ (a,2)_\Q,\quad (a,-2)_\Q,\quad
+ (\alpha^4,-1)_{F_2},\quad (\alpha^2,-1)_{F_4}.
+\]
+For the last class we used $(x,x)=(x,-1)$, since $-x$ is a norm from adjoining $\sqrt{x}$.
+
+\begin{proof}[Proof of Theorem~\ref{p9-pure}]
+At an odd prime $p\mid a$ the quadratic extension defined by $a$ is ramified. A unit is a norm precisely when its residue is a square. At odd $p\nmid a$ the algebra is unramified or split and every unit is a norm. In row A the infinite place always passes. In row B it passes exactly for $a>0$. For either row reciprocity takes care of the single remaining place at two once all the others pass. By the supplementary laws,
+\[
+ (2/p)=1\iff p\equiv1,7\pmod 8,\qquad
+ (-2/p)=1\iff p\equiv1,3\pmod 8.
+\]
+
+If $a>0$, each of $F_2$ and $F_4$ has a real embedding at which its displayed first entry is negative. Rows C and D both fail. Now suppose $a<0$ and put $b=-a$. Neither field has real places. For $d=2,4$, write $\beta=\alpha^{8/d}$. At each odd $p\mid b$ the polynomial $X^d-a$ is Eisenstein, so $\beta$ is a uniformizer with residue field $\F_p$. The class $(\beta,-1)$ vanishes there exactly when $p\equiv1\pmod4$. At every other odd prime both entries are units.
+
+Suppose all odd primes pass. There is one dyadic place of $F_2$. For even $b$ this follows by Eisenstein, and for odd $b$ we have $a\equiv 3,7\pmod8$. Reciprocity proves C. For D, if there is only one dyadic place, the same argument works. Otherwise $\sqrt a$ is a square in $\Q_2(\sqrt a)$, so its norm $b$ is a square in $\Q_2$. Then $\Q_2(\sqrt a)=\Q_2(i)$ and $-1$ is already a square at every place above two. This proves D as well.
+
+Thus rows C and D succeed together or fail together. Taking the largest successful $d$ in Theorem~\ref{p9-all} gives the table. In particular the exponent $1/4$ allowed by the general four-row criterion never occurs in this family.
+\end{proof}
+
+\subsubsection{Dependence on the chosen row}
+For $a=65$, at every rational place at least one row admits a local lift. At $5$ and $13$ row C works because $-1$ is a square. At $2$ row A works because $65\equiv1\pmod8$. At all other places A works as well. Yet no row works globally. Both primes are $5$ modulo eight and both higher rows fail at infinity. Thus
+\[
+            (\forall v)(\exists E)\ \text{a lift at }v
+            \quad\not\Rightarrow\quad (\exists E)\ \text{a global lift}.
+\]
+There is no additional obstruction after a single row passes everywhere.
+
+\subsubsection{Changing the sign}
+For $a=-5$ rows C and D pass, giving exponent $1/2$. For $a=-7$ only A passes, giving exponent $1/8$. The odd primes of $-35$ pass individually in these examples, yet no row accommodates both of them.
+
+For squarefree $b>0$ with an odd prime factor, both signs admit identifying characters precisely when every odd prime dividing $b$ splits in $\Q(\sqrt2)$. Indeed, the supplementary laws of quadratic reciprocity identify the three sets $\{1,7\},\{1,3\},\{1,5\}$ with splitting in $\Q(\sqrt2),\Q(\sqrt{-2}),\Q(i)$ respectively. The two sign conditions intersect in the first case, since the other two sets meet only at $1$. Among these $b$, changing the sign changes the exponent exactly when all odd prime factors are $1$ modulo eight.
+
+\subsubsection{The obstruction for the eighth root of five}
+For $a=5$ the two order-64 rows fail at $5$. Equivalently tame inertia acts by an odd translation $x$ and a Frobenius lift acts by an affine map $y$ of multiplier $5$. No lifts into A or B satisfy $yxy^{-1}=x^5$. The two higher rows fail at the real place. This agrees with \cite{8-b2}.
+
+\subsection{The 27 competing characters}\label{p9-sec9}\label{p9-cert}
+In the table at the end of this section the first four entries specify the image $E$ of \S\ref{p9-sec4}. Read $P_v^a$ as the generator $(v,P)$ of $J$ with value $\exp(2\pi i a/n)$, with decimal mask $v$. Keep the affine $R,S$ and set
+\[
+ I=1,\quad T=t,\quad U=t^2,\quad Z=t^4,\quad L=t^2S,\quad Y=t^4RS.
+\]
+
+\subsection{Verification of the certificates}\label{p9-sec10}
+The verifier \texttt{checks/08/verify.py} uses integer masks and permutations of sixteen symbols. Compute $V_d$ by applying $(1+t)^d$ to all $256$ masks. For first mask $0$ or $1$ take the least masks for $U,W$ satisfying the power and translation relations of \S\ref{p9-sec4}. Impose commutation and minimize under the remaining sign changes. For $d=0,1,2,3,4$ this gives $4,4,8,8,8$ triples. Adjoining $V_d$ gives groups of order $32\cdot2^d$.
+
+Starting at the identity of $J$, multiply by the printed generators and add their exponents modulo $n$. Agreement at every revisit proves the character is well defined. Check $J\subset E$, $8|J|=|E|$ and absence of a common fixed coordinate. For each $x\in E$ tally the exponents of $y^{-1}xy$ over the fixed cosets $yJ$. Subtract $\tr P(x)$ from bin zero. In every row opposite bins $a,a+n/2$ have equal counts, so their roots cancel. This verifies all the character identities with integer arithmetic.
+
+\subsubsection{A second enumeration}
+For the positive cases grow subgroups by adjoining elements of a conjugacy class whose bound in \eqref{p9-class} is still unmet, up to conjugacy. The sums $\sum_C|k_C|$ in A, B, C, D and the split $8\T23$ case are $8,8,14,46,86$, each greater than half the required subgroup size. A proper subgroup of a solution cannot meet every bound. The search leaves $2,2,2,3,2$ classes of subgroups respectively. In each unwanted class there are three elements $x,y,xy$ whose forced signs contradict multiplication.
+
+The program checks the factor sets on $1024+1024+256+64$ pairs.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$d$ & $i$ & $j$ & $k$ & $n$ & Generators with exponents\\
+\midrule
+
+% octic-table
+0 & 0 & 0 & 255 & 2 & $R_{0}^{0},\; Y_{255}^{1}$\\
+0 & 0 & 255 & 0 & 2 & $R_{255}^{1},\; Y_{255}^{1}$\\
+0 & 0 & 255 & 255 & 2 & $R_{255}^{1},\; Y_{0}^{0}$\\
+\midrule
+1 & 0 & 0 & 0 & 2 & $I_{255}^{1},\; R_{0}^{0},\; Y_{0}^{0}$\\
+1 & 0 & 85 & 0 & 2 & $I_{255}^{1},\; R_{85}^{1},\; Y_{85}^{1}$\\
+\midrule
+2 & 0 & 0 & 0 & 2 & $I_{255}^{1},\; R_{0}^{0},\; S_{85}^{1},\; Z_{85}^{1}$\\
+2 & 0 & 0 & 51 & 4 & $I_{85}^{2},\; I_{170}^{0},\; R_{0}^{0},\; Y_{51}^{0}$\\
+2 & 0 & 51 & 51 & 4 & $I_{85}^{2},\; I_{170}^{0},\; R_{51}^{2},\; Y_{0}^{0}$\\
+2 & 1 & 1 & 10 & 2 & $I_{85}^{0},\; I_{170}^{1},\; R_{1}^{0},\; Y_{21}^{0}$\\
+2 & 1 & 1 & 57 & 16 & $I_{255}^{8},\; T_{1}^{1}$\\
+2 & 1 & 50 & 10 & 4 & $I_{85}^{0},\; I_{170}^{2},\; R_{50}^{1},\; Y_{38}^{1}$\\
+2 & 1 & 50 & 57 & 16 & $I_{255}^{8},\; T_{1}^{1}$\\
+\midrule
+3 & 0 & 0 & 0 & 2 & $I_{85}^{1},\; I_{170}^{0},\; R_{0}^{0},\; S_{0}^{0},\; Z_{51}^{0}$\\
+3 & 0 & 0 & 17 & 2 & $I_{85}^{1},\; I_{170}^{0},\; R_{0}^{0},\; S_{34}^{0},\; Z_{51}^{0}$\\
+3 & 0 & 17 & 0 & 2 & $I_{85}^{1},\; I_{170}^{0},\; R_{17}^{1},\; S_{0}^{0},\; Z_{51}^{1}$\\
+3 & 0 & 17 & 17 & 2 & $I_{85}^{1},\; I_{170}^{0},\; R_{17}^{1},\; S_{34}^{0},\; Z_{51}^{1}$\\
+3 & 1 & 1 & 10 & 8 & $I_{85}^{0},\; I_{170}^{4},\; S_{10}^{2},\; U_{3}^{1}$\\
+3 & 1 & 1 & 27 & 8 & $I_{85}^{0},\; I_{170}^{4},\; S_{27}^{2},\; U_{3}^{1}$\\
+3 & 1 & 16 & 10 & 8 & $I_{85}^{0},\; I_{170}^{4},\; S_{10}^{2},\; U_{3}^{1}$\\
+3 & 1 & 16 & 27 & 8 & $I_{85}^{0},\; I_{170}^{4},\; S_{27}^{2},\; U_{3}^{1}$\\
+\midrule
+4 & 0 & 0 & 0 & 2 & $I_{34}^{0},\; I_{85}^{1},\; I_{136}^{0},\; R_{0}^{0},\; S_{0}^{0},\; Z_{17}^{0}$\\
+4 & 0 & 0 & 15 & 4 & $I_{17}^{0},\; I_{68}^{0},\; I_{170}^{2},\; R_{0}^{0},\; U_{0}^{0}$\\
+4 & 0 & 15 & 0 & 4 & $I_{17}^{0},\; I_{68}^{0},\; I_{170}^{2},\; S_{0}^{0},\; U_{0}^{0}$\\
+4 & 0 & 15 & 15 & 4 & $I_{17}^{0},\; I_{68}^{0},\; I_{170}^{2},\; R_{15}^{1},\; L_{15}^{1}$\\
+4 & 1 & 1 & 5 & 4 & $I_{17}^{0},\; I_{34}^{0},\; I_{68}^{2},\; I_{136}^{0},\; R_{1}^{0},\; Y_{11}^{0}$\\
+4 & 1 & 1 & 10 & 8 & $I_{17}^{0},\; I_{68}^{0},\; I_{170}^{4},\; S_{10}^{2},\; U_{3}^{1}$\\
+4 & 1 & 14 & 5 & 4 & $I_{17}^{0},\; I_{34}^{0},\; I_{68}^{2},\; I_{136}^{0},\; R_{14}^{1},\; Z_{15}^{1}$\\
+\bottomrule
+
+\end{tabular}
+\end{center}
+
+\par\endgroup
+
+\begingroup
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\kk}{\kappa}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\cent}{\operatorname{Cent}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cok}{\operatorname{coker}}
+
+\section{The counting exponent from common operators}\label{app21}
+\subsection{The common algebra over a field}\label{p21-sec1}\label{p21-field}
+For a decomposition $S$ of a finite-dimensional vector space $V$ into lines, let $D_S$ be the algebra of endomorphisms diagonal in those lines. Each $D_S$ is its own centralizer. Hence the intersection of several such algebras is the centralizer of the algebra they generate. Under a transitivity hypothesis the generated algebra is in turn the full centralizer of the intersection. The distinction matters in Section~\ref{app20}, where the reduced algebras need no longer be diagonal in any basis.
+\begin{theorem}\label{p19-2}\label{p21-block}
+Let $V\ne0$ and let a group act linearly on $V$, permuting the lines of each of a nonempty finite family of decompositions into lines. Suppose it acts transitively on the lines of one of them. Let $D$ be the intersection of their diagonal algebras and $A$ the algebra they generate. There is a decomposition into $c$ blocks of equal size $r$ such that
+\[
+    D=\prod_{j=1}^c k\,1_{V_j},\qquad
+    A=\prod_{j=1}^c\End_k(V_j),\qquad
+    \frac{\dim D}{\dim V}=\frac{\dim V}{\dim A}=\frac1r .
+\]
+Here $k$ denotes the ground field. Each block is spanned by lines from each system. No irreducibility or inner product is required.
+\end{theorem}
+\begin{proof}
+Use the transitive system as coordinate axes. Since $A$ contains every diagonal matrix, the usual description of structural matrix algebras by preorders applies \cite[Prop.~4]{21-foldes}. We give the short argument to see where transitivity enters. Draw an arrow $j\to i$ if a coordinate projector of any system has a nonzero $ij$ entry. Multiplying on both sides by coordinate projectors gives the matrix unit $E_{ij}$. Multiplication along a path gives the matrix unit of its endpoints. Conversely every word has support in this reachability relation.
+
+Collapse each strongly connected component to a vertex. The resulting finite acyclic graph is transitive on vertices since the group permutes the original arrows. It has a source, so every vertex is a source. There are no arrows between distinct components. This proves the description of $A$. Commuting with every projector means being diagonal in every system, so the centralizer is $D$. Each rank-one projector lies in one block, proving the assertion on spans.
+\end{proof}
+
+\subsection{An exponent read from two presentations}
+Fix a number field $K$ of odd degree $n$. For a quadratic character $\chi$ let $V$ be its representation induced to the absolute Galois group of $\Q$. Its coset lines give a system $S$. Allow another induction from a linear character over a nonisomorphic field, and transport its coset lines to $V$ by any intertwining isomorphism, giving $S'$.
+
+Only the support of the change-of-basis matrix is needed to evaluate each term in the maximum below. Choose a nonzero vector on each line and write the vectors of $S'$ as columns in the basis $S$. Join row $i$ to column $j$ when the entry $ij$ is nonzero. If this bipartite graph has $c$ connected components, the pair contributes $c/n$. Rescaling or reordering the chosen vectors leaves this ratio unchanged. The maximum ranges over $\chi$, the competing presentation and the intertwiner.
+\begin{corollary}\label{p19-3}\label{p21-number}
+If any competitor occurs, the number of nonidentifying quadratic characters up to conductor norm $X$ is asymptotic to $c_K X^\delta$ for some $c_K>0$, where
+\[
+ \delta=\max_{S,S'}\frac{c}{n}=\max_{S,S'}\frac{\dim(D_S\cap D_{S'})}{n}
+       =\max_{S,S'}\frac{n}{\dim\langle D_S,D_{S'}\rangle}
+       \le\frac17 .
+\]
+\end{corollary}
+\begin{proof}
+A diagonal operator with entries $d_i$ acts by the scalar $e_j$ on column $j$ exactly when $d_i=e_j$ along every edge. One may therefore choose one scalar independently on each component. Thus $\dim(D_S\cap D_{S'})=c$, and Theorem~\ref{p21-block} gives the other algebra formula.
+
+Let $r_0$ be the least retained index in Theorem~\ref{p8-7}. Each component has $r=n/c$ rows and as many columns, and the proof there gives a retained pair of index $r$. Hence $c/n\le 1/r_0$. For equality, choose an intertwiner realizing a retained equality of index $r_0$. Twist the two presentations by a quadratic character of the block field so that the original character becomes nontrivial, possible since restriction has finite kernel. Inducing to the absolute group gives a matrix supported on the coset blocks of size $r_0$. No component can be larger, so $r=r_0$.
+
+Theorem~\ref{p8-7} gives a two-sided estimate of order $X^{1/r_0}$, and Corollary~\ref{p8-seven} gives $r_0\ge7$. The finite sum of the asymptotics in Corollary~\ref{p8-image} has positive leading coefficient. The two-sided estimate forces the leading power to be $1/r_0$ and the logarithmic exponent to vanish.
+\end{proof}
+
+% leading
+\subsection{Images of maximal exponent}
+At equality the support graph in Corollary~\ref{p21-number} is forced by the representation. This relates its maximum to the exponents of a \emph{single} image.
+
+\begin{corollary}\label{leadingimages}
+Keep the hypotheses of Corollary~\ref{p21-number}, put $r_0=1/\delta$ and let $c_0=n/r_0$. Among nonidentifying images with $A\ne0$, an image contributes to the leading term exactly when its sign code consists of all vectors constant on the parts of a partition into $c_0$ sets of size $r_0$.
+
+For such an image every competing presentation and every intertwiner give these same parts on the original coordinates. The common diagonal algebra is the complex span of the sign matrices. The field of Theorem~\ref{intrinsicodd} has degree $c_0$, and the generalized weights are $r_0,2r_0,\ldots,c_0r_0$.
+\end{corollary}
+\begin{proof}
+By Corollaries~\ref{p8-image} and~\ref{p21-number}, positivity and the finiteness of the sum force $w\ge r_0$, with $\nu=1$ whenever $w=r_0$. Precisely these latter images contribute to the leading term.
+
+Choose any competitor and intertwiner. As in Theorem~\ref{p8-odd}, each sign is constant on every connected component, and the common size $r$ on the original side satisfies $r\ge r_0$. If $w=r_0$, a word of minimum weight must therefore be the indicator of one component and $r=r_0$. Transitivity gives every component indicator. These generate all words constant on components. Conversely the stated code has minimum weight $r_0$.
+
+Two positions now belong to the same component precisely when they agree under every sign. This gives the assertion for all intertwiners and identifies the components with the eigenspaces in Theorem~\ref{intrinsicodd}. Subtracting the sign of a component from the identity and dividing by two gives its projector. These projectors span the common algebra. Finally a $j$-dimensional subcode uses at least $j$ components and the span of $j$ indicators attains the bound.
+\end{proof}
+
+In particular the common algebra for a leading image can be computed from the series before constructing any competing lines. Its primitive idempotents specify the blocks. The assertion requires that the image be nonidentifying and attain the maximum. A general competitor may split an eigenspace into several components.
+
+For the full signed representation of Section~\ref{app11}, the family of all systems gives $r=|U|$, where $U$ is generated by the involutions of $K$. There the ratio bounds the number of \emph{identifying} characters when $|U|>1$. The two counting statements concern different sets of characters.
+
+% degreecriterion
+\subsection{The exponent from the two normal closures}
+Fix $K$ of odd degree $n>1$. Write $P,N$ for the normal closures of $M,K$ over $\Q$ for a quadratic extension $M/K$. Put $G=\operatorname{Gal}(N/\Q)$, $H=\operatorname{Gal}(N/K)$ and $k=\log_2[P:N]=\dim_{\F_2}A$ as in Corollary~\ref{embeddingcounts}.
+
+Corollary~\ref{p21-number} expressed $n\delta$ as the largest
+common diagonal dimension of competing presentations. We now
+recover the same integer by maximizing $k$ among nonidentifying
+extensions.
+
+For a $G$-invariant binary code $A$ on $G/H$, group letters on which all words agree. Let $B_A$ stabilize the part containing $H$. The parts are the fibres of $G/H\to G/B_A$. For $H\le B\le G$ write $C_B$ for the full code of words constant on the fibres of $G/H\to G/B$. Thus $A\subseteq C_B$ exactly when $B\le B_A$.
+
+\begin{theorem}\label{degreecriterion}
+Every signed image with $A\ne0$ has a split realization with the same code and the same transitive systems of lines, including the action of $G$ on each. For a given nonzero invariant code $A$, a nonidentifying realization exists precisely when $(B_A,\lambda)$ is retained in Theorem~\ref{p8-odd} for some sign character $\lambda$ of $H$. An identifying realization exists precisely when some such pair is not retained, counting $B_A=H$ as never retained.
+
+If any competitor occurs then
+\[
+               n\delta=\max_{M/K\ {\rm nonidentifying}}\log_2[P:N].
+\]
+A nonidentifying image contributes to the leading term exactly when it attains this maximum. For every maximizing extension the map $\operatorname{Gal}(P/\Q)\to G$ splits. In particular $[P:N]>2^{n/7}$ guarantees identification.
+\end{theorem}
+\begin{proof}
+Take $B=B_A$ and apply Lemma~\ref{blocksplit15} to the common
+eigenspaces, with $C=C_B$. Every transitive system for $E$ or
+$E'=A\rtimes s(G)$ is supported there since $A$-orbits have equal
+size dividing $n$, hence size one. The lemma gives equality of the
+systems and exactly the retention test for competitors. Composing
+the quotient onto $G$ with $s$ gives a lift to $E'$, so
+Corollary~\ref{p8-image} supplies surjective lifts.
+
+Conversely for prescribed $A,\lambda$, use the signed matrices of
+$\operatorname{Ind}_H^G\lambda$ as section and form $E'$ directly.
+The same block argument applies.
+
+Retention persists on enlarging $B$ by induction in stages. Hence the nonzero codes admitting nonidentification are exactly the invariant subcodes of the $C_B$ for retained pairs. If there are no retained pairs the nonidentifying set is empty. Otherwise write $r_0$ for the least retained index. Then $k\le\dim C_B\le c_0=n/r_0=n\delta$ for the nonidentifying codes. Equality throughout forces $A=C_B$ and $[B:H]=r_0$.
+Conversely each full code at the least retained index occurs.
+Corollary~\ref{leadingimages} identifies exactly these images
+as the ones contributing to the leading term. In this case $E=CE$, so the lemma splits the original extension. The threshold follows from $r_0\ge7$.
+\end{proof}
+
+\subsubsection{Counting at a prescribed relative degree}
+For $k>0$ take the $k$-dimensional invariant codes passing the desired test for identification or nonidentification. If none pass the count is zero. Otherwise take the smallest minimum distance $w$ on $G/H$, then maximize the number $\nu$ of $G$-orbits of minimum words among the minimizers. Summing Corollary~\ref{p8-image} over the finitely many contributing images gives a count up to height $X$ asymptotic to $cX^{1/w}(\log X)^{\nu-1}$ with $c>0$. Split realizations suffice for both exponents. Theorem~\ref{p8-support} may still be needed for a specified image or the leading constant. When $k=0$ simply test the finitely many nontrivial sign characters of $H$ for retention at $G$.
+
+\subsubsection{Counting characters below the maximal relative degree}
+Assume that there are retained pairs and $c_0>1$. The next distinct retained index $r_1$ exists since $G$ is retained. Let $t$ be the largest number of $G$-orbits on unordered pairs of distinct blocks in $G/B$ for retained pairs with $[B:H]=r_0$. The count of nonidentifying characters with $k<c_0$ is asymptotic, for some $C_K>0$, to
+\[
+            C_K\begin{cases}
+                X^{1/r_1},& r_1<2r_0,\\
+                X^{1/(2r_0)}(\log X)^{t-1},&r_1>2r_0.
+            \end{cases}
+\]
+Oddness excludes a tie. Almost all have $k=n/r_1$ or $k=c_0-1$, respectively.
+
+Indeed at index $r>r_0$ the distance is at least $r\ge r_1$. Equality at $r_1$ requires a single block indicator, whose translates give the full code and one orbit. At index $r_0$ a proper subcode contains no block indicator by the same argument. Its distance is at least $2r_0$, and at equality its minimum words are a union of at most $t$ orbits of pairs. The even-parity code on the blocks attains both bounds for a choice of $B$ realizing $t$. Conversely attaining both requires all pairs, which span that code of dimension $c_0-1$. The count follows by summing as above. Both types split. For the even-parity code compose block summation with the retraction adding total parity to each entry on the odd number of blocks. Again the kernel of this retraction on signs specifies a section.
+
+Finally, suppose a competitor exists. If $n<21$ or $n$ is prime, $r_0\mid n$ and $r_0\ge7$ force $c_0=1$. For each exception either $P=N$ or the signs are constant, giving a direct product. Then $P$ is $N$ or its compositum with a quadratic field.
+
+\par\endgroup

@@ -1,0 +1,950 @@
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\M}{\mathcal M}
+
+\noindent
+A table of ranks can miss even a common kernel. On three coordinates
+take $X=e_{12}$ and $Y=e_{13}$, where $e_{ij}$ is a matrix unit.
+Compare the pair with its two transposes. All products of two
+generators vanish. Every polynomial with nonzero constant term acts
+invertibly, and every nonzero linear combination of the generators
+has rank one on both pairs. Yet the common kernels have dimensions
+one and two. The map $v\mapsto(Xv,Yv)$ distinguishes the pairs.
+
+To put this example back into arithmetic, use the star of
+Theorem~\ref{blockequivalence} for the free algebra on two generators.
+There is one middle group and a list of arrows into and out of it.
+Once the generic type is fixed as there, a polynomial rank is the
+number of zero weights along a further path. Over $\F_p$ these
+pairs give nonisomorphic diagrams with the same ranks on all scalar
+polynomial tests. We shall use simultaneous equations to test diagrams
+of arbitrary order and bound the precision needed to form them.
+
+\section{Measuring the size of a kernel by three queries}
+
+We first need only finite abelian $p$-groups. Measure size by
+$\ell(U)=\log_p |U|$. The character group $U^\vee$ is the group
+of homomorphisms into $\mathbb Q/\Z$. It has the same size as $U$,
+and characters of a subgroup extend. These facts follow from the
+cyclic decomposition and divisibility of $\mathbb Q/\Z$, or by
+adjoining one generator at a time.
+
+For a homomorphism $\partial:U\to W$ form three subgroups of
+$W\oplus U\oplus U$, given by the images of
+\begin{equation}\label{pad18}
+          x\longmapsto(\partial x,x,x),\qquad
+          y\longmapsto(0,y,0),\qquad
+          z\longmapsto(0,0,z).
+\end{equation}
+The input is a character of their sum. A reader asks for its
+restriction to just one of the three groups and may probe
+$\ell(U)$ cells, each a letter from a $p$-element alphabet.
+Storage and reading may use arbitrary deterministic functions and
+adaptive probes. Answers must always be correct.
+
+\begin{lemma}\label{padtheorem18}
+Under uniform input the three answers are pairwise independent.
+The least number of cells in excess of the joint information is
+exactly $\ell(\ker\partial)$. With $N$ independent inputs and
+$N\ell(U)$ probes per reader it is $N\ell(\ker\partial)$.
+\end{lemma}
+\begin{proof}
+Every pair of answers is uniform on the full product since the
+two subgroups meet in zero and characters extend. Their only
+relations are consequently measured by the whole kernel of the sum,
+\[
+                \{(x,-x,-x):\partial x=0\}.
+\]
+By Proposition~\ref{storage19} applied to the character group
+of the sum, this length, multiplied by $N$, is the redundancy.
+Equivalently the paths of any three answers fit in one array
+(\S\ref{pairrule19}), forcing the $3N\ell(U)$ cells of separate storage.
+\end{proof}
+
+\subsection{Distance to a distributive triple}\label{loc:depth18-3}
+
+For finite length submodules $X,Y,Z$ with zero pairwise
+intersections, the defect in Theorem~\ref{budget19} is
+$d=\ell(X)+\ell(Y)+\ell(Z)-\ell(X+Y+Z)$. Here every $v_i=0$.
+Thus enlarging $Y$ to $(Y+X)\cap(Y+Z)$ costs just $d$ additions.
+At rates $a,b\ge0$ per removal and addition, a simple edit changes
+the defect by at most one. The price is therefore at least
+$\min(a,b)d$, with equality for $b\le a$. In \eqref{pad18}
+the unit repair cost and the redundant cells per copy both
+count $\ell(\ker\partial)$.
+
+For an explicit description, put $X_0=X\cap(Y+Z)$ and
+$Z_0=Z\cap(X+Y)$. The enlarged member is $Y'=Y+X_0$ by modularity,
+and $Y'\cap(X+Z)=X_0\oplus Z_0$ by the projections of the relations.
+The sums over the lower sets of the five symbols $X_0,Z_0,X,Z,Y'$
+ordered by these inclusions have additive weights
+$\ell(X_0),\ell(Z_0),\ell(X/X_0),\ell(Z/Z_0),\ell(Y'/(X_0+Z_0))$.
+Thus sums also preserve meets, by the modular identity.
+
+\subsection{Counting maps of diagrams}
+
+A diagram $A$ now assigns a finite abelian $p$-group to each vertex
+of a finite directed graph and a homomorphism to each arrow.
+Loops and parallel arrows are allowed. For a test diagram $D$ of
+the same shape form
+\begin{equation}\label{derivative18}
+ \begin{split}
+     \partial_{D,A}:\ \bigoplus_i\Hom(D_i,A_i)
+       &\longrightarrow \bigoplus_{\alpha:i\to j}\Hom(D_i,A_j),\\
+     (x_i)&\longmapsto(A_\alpha x_i-x_jD_\alpha)_\alpha.
+ \end{split}
+\end{equation}
+Let $R(D,A)$ be the measured excess in \eqref{pad18} for this map.
+These are open tests in the following precise sense. A test specifies
+$D$ and uses copies of the unknown groups and their arrows in the
+fixed construction \eqref{derivative18}. It observes only one number.
+It is not a request for three preassigned characters of $A$.
+
+\begin{theorem}\label{diagramcount18}
+The numbers $R(D,A)$ determine $A$ up to labelled isomorphism.
+For comparison with $A'$ one needs only tests with
+$|D_i|\le\max(|A_i|,|A'_i|)$ at every vertex.
+\end{theorem}
+\begin{proof}
+The kernel of \eqref{derivative18} is $\Hom(D,A)$, so
+$|\Hom(D,A)|=p^{R(D,A)}$. The kernel count in the finite-field
+proof of Theorem~\ref{growdet} applies verbatim. Every quotient
+$D/K$ by a subdiagram obeys the size bounds. Subtracting the
+injection counts for the proper quotients, once per kernel,
+leaves the injection count from $D$. Now take $D=A,A'$ to
+obtain injections both ways.
+\end{proof}
+
+This is the categorical Lov\'asz argument \cite[Theorem~1]{contextcount}.
+Here Hom sets are finite and both images and pushouts are computed
+vertex by vertex. The bound on the test orders comes from the use of
+quotients.
+In \eqref{growidentity} a tensor test measures the dimension of a
+space of maps and deletions restrict the possible sources. Here
+copies of arrows and test coefficients are available, so we can
+measure all the required counts. Two pairwise independent answers
+would have zero excess throughout.
+
+\section{A uniform bound on precision}
+
+Let $R$ be a complete discrete valuation ring with perfect residue
+field $k$ of characteristic $p$, fraction field of characteristic
+zero, and normalized $e=v_R(p)$. Put $\Sch=W(k)[[u]]$, with
+$\sigma$ Witt Frobenius on coefficients and $\sigma u=u^p$.
+Use the Eisenstein equation $E$ of a uniformizer, scaled to
+constant term $p$. In particular $E=u^e a+p b_0$ with $a$ a unit.
+Write $\sigma^*M=\Sch\otimes_{\sigma,\Sch}M$.
+
+We use Lau's equivalence \cite[Remark 6.3 and Corollary 6.8]{d18lau}
+with Cartier duality as in the classification preceding \eqref{heightcondition}.
+To a commutative finite flat group killed by $p^n$ it assigns,
+contravariantly, a finite type $\Sch$-module $M$ killed by $p^n$
+on which $u$ acts injectively, with linear maps
+\[
+      \Phi_M:\sigma^*M\to M,\qquad \Psi_M:M\to\sigma^*M,
+      \qquad \Phi_M\Psi_M=E,\quad\Psi_M\Phi_M=E .
+\]
+After inverting $u$, $E$ is a unit on these modules.
+Write $M_s=M/u^sM$. A map at precision $s$ means an
+$\Sch$-linear map of the reductions commuting with the additive
+operators $\varphi_M(x)=\Phi_M(1\otimes x)$ and all diagram arrows.
+Equivalently it commutes with linearized Frobenius after reduction.
+No condition on $\Psi$ is imposed on this map. A map of integral
+modules commutes with $\Psi$ as soon as it commutes with $\Phi$,
+by inversion and injectivity of $u$.
+
+\begin{theorem}[Correction and sharp depth]\label{depth18}
+Let $n\ge1$, $b>e/(p-1)$ an integer and $s=ne+b$.
+For any two such diagrams $\M,\mathcal N$ reduction induces a
+bijection
+\begin{equation}\label{image18}
+ \Hom(\M,\mathcal N)\ \xrightarrow{\ \sim\ }\
+ \im\big(\Hom(\M_s,\mathcal N_s)\longrightarrow
+                         \Hom(\M_b,\mathcal N_b)\big).
+\end{equation}
+In particular isomorphism at precision $s$ is equivalent to
+integral isomorphism. The least uniform precision for detecting
+isomorphism over these bases is
+\[
+                         ne+\lfloor e/(p-1)\rfloor+1 .
+\]
+Even for a single vertex with a module free of rank two over
+$\Sch/p^n$ one cannot decrease it.
+\end{theorem}
+
+Compare Theorem~\ref{p14-thm:lifting}. In both problems we
+lift through $ne$ further levels and then take the image at
+depth $b$. One reduction is on subgroup equations modulo
+$\pi^b$, the other on modules over $\Sch$ modulo $u^b$.
+Equality of the cutoffs gives no identification of the two
+finite categories.
+Here the loss $ne$ comes from an inverse Eisenstein factor. The
+remaining depth makes Frobenius improve precision.
+
+\subsection{Comparison with existing bounds}
+For $n=1$ the object upper bound is already in Caruso and Lubicz
+\cite[\S2.4, p.~34]{d18cl}, following Caruso \cite[Lemma 5]{d18ca}.
+For the congruence iteration compare Pappas and Rapoport
+\cite[Proposition 2.2, Lemma 2.3 and \S3.b.2]{d18pr}. Their
+height-one multiplicative threshold is $ne/(p-1)$. The image
+comparison of Caruso and Liu \cite[Proposition 2.3.3]{d18liu}
+uses maps into Witt period rings. For nilpotence on the kernel
+of a frame map see Lau \cite[Theorem 3.2]{d18frames}.
+Extending a generic morphism after multiplication by a bounded
+power of $p$ is another question \cite[Corollary 2]{d18vz}.
+Here we compare arbitrary torsion modules on both sides. We need
+the accumulated precision loss, a converse for the last digit
+and a test against every competing reduction ideal.
+
+\subsection{Loss of precision under iteration}
+For $r\ge0$ set $D_r=\prod_{j=0}^{r-1}\sigma^jE$ and put
+\[
+   L_0=0,\qquad L_r=e(1+p+\cdots+p^{r-1})+(n-1)e p^{r-1}
+       \quad(r\ge1).
+\]
+On a module killed by $p^n$ the operator $D_r^{-1}$ loses at most
+$L_r$ powers of $u$. Indeed factor $u^{e p^j}\sigma^ja$ from
+each factor. Expand the remaining inverses geometrically. A term
+of total degree at least $n$ in $p$ vanishes. The largest possible
+loss for the other terms puts all $n-1$ additional factors in
+the last position. Charging $ne$ separately at every position
+would give a worse bound.
+
+\begin{proof}[Proof of correction]
+For one vertex write $M,N$ for the modules and $h$ for the map
+at precision $s$. Denote the iterates by
+$\Phi_N^{(r)}:\sigma^{r*}N\to N$ and
+$\Psi_M^{(r)}:M\to\sigma^{r*}M$, with the same twists as in
+$D_r$. Form
+\begin{equation}\label{iterate18}
+ h_r=D_r^{-1}\Phi_N^{(r)}(\sigma^{r*}h)\Psi_M^{(r)}
+             \pmod {u^{p^rs-L_r}N}.
+\end{equation}
+This expression takes values initially in $N[1/u]$ modulo the
+indicated submodule. It makes sense without lifting $h$ to a
+linear map $M\to N$. Base change of $h$ is defined modulo
+$u^{p^rs}$, and division loses at most $L_r$.
+
+Before division the difference of consecutive expressions over
+the denominator $D_{r+1}$ contains the factor
+\[
+              \sigma^{r*}\big(\Phi_N(\sigma^*h)\Psi_M-Eh\big)
+                         \equiv0\pmod{u^{p^rs}} .
+\]
+Indeed the inner congruence follows from Frobenius compatibility.
+Thus $h_{r+1}$ agrees with $h_r$ through precision
+\begin{equation}\label{gain18}
+          p^rs-L_{r+1}
+              = p^r\big(b-e/(p-1)\big)+e/(p-1).
+\end{equation}
+This starts at $b$ and tends to infinity. Starting from $h_0=h$,
+all the classes are integral. Completeness gives a linear map $H$
+agreeing with $h$ modulo $u^b$. The operation
+$T(f)=E^{-1}\Phi_N(\sigma^*f)\Psi_M$ is continuous for this
+limit, since agreement to order $d$ gives agreement to order at
+least $pd-ne$. Applying it to the truncated expressions
+\eqref{iterate18} gives the next expression up to a precision
+tending to infinity. Hence $T(H)=H$, which gives the two
+intertwining relations after inverting $u$ and then integrally.
+
+For uniqueness let the difference of two corrections be nonzero.
+Multiply by the largest power of $p$ leaving a nonzero map $J$.
+Its image is killed by $p$ and lies in $u^b N[p]$, since $u$ is
+injective. If it lies in $u^dN[p]$, the equation $T(J)=J$
+puts it in $u^{pd-e}N[p]$. Only $e$ is lost on this image.
+Iteration from $d=b$ contradicts separatedness.
+
+The two composites around each arrow square agree modulo $u^b$.
+They agree integrally by uniqueness. Correcting inverse maps gives
+inverse corrections by the same argument. This proves \eqref{image18}
+and the upper bound.
+\end{proof}
+
+The loss $ne$ is necessary at \emph{every} $b$ in the theorem.
+On two free lines with $\Phi_M=E$ and $\Phi_N=1$, set
+\[
+                 x=\sum_{r\ge0}\frac{u^{p^r s}}{D_{r+1}}
+                                    \quad\text{in }\Sch/p^n .
+\]
+By \eqref{gain18} the series converges. Its first term has order
+exactly $b$, since the last nonvanishing term of the inverse
+expansion has leading coefficient $p^{n-1}$ times a unit.
+Every other term has higher order. Telescoping gives
+$E x-\sigma x=u^s$. Thus $x$ represents a map at level $s$
+whose unique correction through depth $b$ is zero, and it cannot
+be corrected through $b+1$.
+
+\subsection{Sharpness at the endpoint}
+Take $k=\F_p$, $E=p+u^e$, $R=\Sch/(E)$ and $a=\lfloor e/(p-1)\rfloor$.
+On $(\Sch/p^n)^2$ take
+\[
+        \Phi_z=\begin{pmatrix}1&z\\0&E\end{pmatrix},
+        \qquad
+        \Psi_z=\begin{pmatrix}E&-z\\0&1\end{pmatrix}.
+\]
+Compare $z=0$ with $z=u^{ne+a}$. The reductions through depth
+$ne+a$ coincide, even with both operators.
+
+\begin{lemma}\label{lastdigit18}
+In $(\Z/p^n)[[u]]$, if $z$ has order $ne+a$ with unit leading
+coefficient, the equation $E x-\sigma x=z$ has no solution.
+\end{lemma}
+\begin{proof}
+Modulo $p$ the operator is $L(x)=u^e x-x(u^p)$.
+A leading index $j<a$ gives output order $pj$.
+An index $j>a$ gives $e+j$. At $j=a$ the order is $pa<e+a$
+unless $(p-1)a=e$, in which case this monomial is killed.
+Removing that monomial if necessary proves the result for $n=1$.
+
+Let $n\ge2$. Modulo $p$ a solution must start in degree
+$(n-1)e+a$, apart from a possible multiple of $u^a$ in the
+equality case. That multiple must vanish. Indeed in the equality
+case sum all coefficients of degrees strictly below $e+a$.
+For each monomial, the two terms of $L$ are either both in or
+both out of the sum. Over $\Z/p^n$ this leaves just $p$ times
+the corresponding sum for $x$, which must be zero. Modulo $p$
+only the exceptional coefficient could have contributed.
+
+Lift the reduction of $x$ coefficientwise to $x_0$ starting at
+$(n-1)e+a$. Then $(z-E x_0+\sigma x_0)/p$ has order
+$(n-1)e+a$ with unit leading coefficient modulo $p^{n-1}$.
+Indeed the two shifted terms begin strictly later, so the leading
+term is contributed by $-p x_0$ before division. The element
+$(x-x_0)/p$ would solve the smaller equation. This contradicts
+induction.
+\end{proof}
+
+An isomorphism from $\Phi_0$ to $\Phi_z$ would have lower left
+entry $c=E\sigma c$, hence $c=0$ by iteration in the maximal
+ideal. Its lower right entry would be a unit $d=\sigma d$.
+The upper right entry would satisfy $E x-\sigma x=zd$,
+contradicting the lemma. This proves sharpness in
+Theorem~\ref{depth18}.
+
+\subsection{Layerwise precision}
+
+Write $S_n=\Sch/p^n$. We can keep fewer coefficients by reducing
+modulo the ideal
+\[
+              I_b=\sum_{i=0}^{n-1} p^i u^{(n-i)e+b} S_n.
+\]
+For a $\sigma$-stable ideal $I\subseteq u^bS_n$ write
+$\M_I$ for the reduction modulo $I$ with the same arrows and
+additive Frobenius. The map to depth $b$ still makes sense.
+
+\begin{proposition}\label{stair18}
+In \eqref{image18} one can replace the source of the reduction
+on the right by $\Hom(\M_{I_b},\mathcal N_{I_b})$.
+At $b=\lfloor e/(p-1)\rfloor+1$, $I_b$ is the largest ideal
+generated by monomials $p^i u^j$ that uniformly detects isomorphism.
+\end{proposition}
+\begin{proof}
+The ideal $I_b$ is stable under $\sigma$. For any ideal $I$ let
+$I^{[r]}$ denote the ideal generated by $\sigma^r(I)$.
+In \eqref{iterate18} the numerator is now defined modulo
+$I_b^{[r]}N$, by base change of the quotient. The numerator of
+the consecutive difference over $D_{r+1}$ vanishes modulo the
+same submodule by Frobenius compatibility. For its $i$th summand
+one can use $n-i$ in the loss estimate, since $p^{n-i}$ kills
+$p^iN$. Consequently
+\[
+ D_{r+1}^{-1}p^i u^{p^r((n-i)e+b)}N
+   \subseteq u^{g_r}N,\qquad
+ g_r=p^r\big(b-e/(p-1)\big)+e/(p-1).
+\]
+The same inclusion holds with $D_r$ in the denominator, since
+$D_{r+1}/D_r$ is integral. Thus both the ambiguity of each expression
+and the consecutive difference are controlled through $g_r$.
+The limit and uniqueness arguments apply unchanged.
+
+For sharpness write $a=b-1$ at the least $b$. Any monomial
+outside $I_b$ divides some $z=p^i u^{(n-i)e+a}$, $0\le i<n$.
+Use the two matrices of the preceding example with this $z$.
+An isomorphism would give $E x-\sigma x=z$ after dividing the
+upper right entry by the fixed unit $d$. If $i>0$, reduction
+modulo $p$ puts $x$ in the kernel of $L$. In the equality case
+$(p-1)a=e$ the sum of coefficients below $e+a$ again kills the
+possible term in degree $a$, since $n\ge2$ and $z$ has no terms
+there. Thus $x$ is divisible by $p$. Divide the equation by $p$
+and repeat until Lemma~\ref{lastdigit18} applies. Hence no ideal
+containing this monomial can work uniformly.
+\end{proof}
+
+One can improve on $I_b$ using relations between coefficients.
+For example put
+\[
+ m_i=\max\left\{b,\left\lceil\frac{(n-i)e+b}{p}\right\rceil\right\},
+ \qquad B=\sum_{i=0}^{n-1}p^iu^{m_i}S_n,\qquad J_b=E B .
+\]
+We have $I_b\subseteq J_b\subseteq u^b S_n$. Indeed, expanding
+$p^iu^{(n-i)e+b}/E$ as before gives terms in
+$p^{i+j}u^{(n-i-j-1)e+b}S_n$ for $0\le j<n-i$, and
+$(n-i-j-1)e+b\ge m_{i+j}$. Also $B^{[1]}\subseteq I_b$, so
+$J_b$ is $\sigma$-stable. In $D_{r+1}^{-1}J_b^{[r]}N$ the factor
+$\sigma^r E$ cancels. For $r=0$ this leaves $BN\subseteq u^bN$.
+For $r\ge1$ the result lies in
+$D_r^{-1} I_b^{[r-1]}N\subseteq u^{g_{r-1}}N$.
+This proves the same correction statement for $J_b$.
+
+On a single free $S_n$-line the Witt lengths of the quotients
+by $u^{ne+b}$, $I_b$ and $J_b$ are respectively
+\[
+      n(ne+b),\qquad nb+e\binom{n+1}{2},\qquad
+      ne+\sum_{i=0}^{n-1}m_i .
+\]
+For a monomial ideal with nonincreasing cutoffs, the $i$th
+$p$-layer retains precisely the degrees below its cutoff.
+For $J_b$ use multiplication by $E$ to identify
+$S_n/B$ with $E S_n/J_b$, and $S_n/E S_n=R/p^nR$ has Witt
+length $ne$. If $n\ge2$, $m_{n-2}\le e+b-1$, so the last
+quotient is strictly smaller.
+
+\subsection{The largest ideals that preserve isomorphism or allow correction}
+
+Over any perfect $k$ fix $R$, $E$, $n$ and the integer $b$
+from Theorem~\ref{depth18}. For $z\in S_n$ put
+\[
+   T(x)=\sigma(x)/E,\qquad
+   y_i(z)=T^i(z/E)=\frac{\sigma^i z}{D_{i+1}}\in S_n[1/u].
+\]
+For $c=0,b$ define
+\[
+ C_c=\{z\in S_n:\ y_i(z)\in u^cS_n\text{ for every }i\ge0,
+                         \quad y_i(z)\longrightarrow0\}.
+\]
+The limit is $u$-adic. These are ideals since
+$y_i(tz)=\sigma^i(t)y_i(z)$. They are $\sigma$-stable since
+$y_i(\sigma z)=(\sigma^{i+1}E)y_{i+1}(z)$.
+Both contain $u^s$ for $s=ne+b$ by \eqref{gain18}.
+Also $C_b\subseteq u^bS_n$ since $z=E y_0(z)$.
+
+\begin{theorem}\label{largest18}
+Over finite $k$, among $\sigma$-stable ideals of $S_n$, $C_0$ is the largest
+for which reduction detects isomorphism on all diagrams.
+Among such ideals contained in $u^bS_n$, $C_b$ is the largest
+for which \eqref{image18} holds with precision $s$ replaced
+by reduction modulo the ideal. Each ideal is determined by
+a finite test. A single vertex suffices for both upper bounds
+on the ideals.
+\end{theorem}
+\begin{proof}
+First take $I=C_c$. All $y_i(z)$ for $z\in I$ lie in $uS_n$,
+even for $c=0$. Indeed $\sigma y_i=E y_{i+1}$ gives
+$\sigma^n(y_i(0))=p^n y_{i+n}(0)=0$ on constant terms.
+Let $A_i$ be the ideal generated by the $y_i(z)$ for $z\in I$.
+Then $A_i$ tends to zero since it suffices to take a finite
+set of generators of $I$. In particular $I\subseteq uS_n$.
+
+Use \eqref{iterate18} for a map modulo $I$. Its ambiguity lies in
+$D_i^{-1} I^{[i]}N=(\sigma^i E)A_i N$, and the consecutive
+difference lies in $D_{i+1}^{-1}I^{[i]}N=A_iN$.
+Hence the expressions are integral and converge to a Frobenius
+map agreeing with the given map modulo $u$, and modulo $u^b$
+if $c=b$. They respect every arrow in the limit. Indeed
+precomposing or postcomposing the expression with an integral
+arrow gives the expression for the composite, by the two
+intertwining relations. Thus the two paths around an arrow
+square differ by at most the ambiguity just estimated.
+For $c=b$ uniqueness follows as before. For $c=0$, if the given
+map is an isomorphism, correct also its inverse. Both composites
+are the identity modulo $u$, hence automorphisms by Nakayama's
+lemma, since surjective endomorphisms of Noetherian modules
+are injective. This proves sufficiency.
+
+For necessity we use one test also needed for infinite fields.
+Compare the two free modules with Frobenius matrices
+\[
+       F_z=\begin{pmatrix}Q&zh\\0&E\end{pmatrix},
+       \qquad F_0=\begin{pmatrix}Q&0\\0&E\end{pmatrix},
+\]
+where $Q$ is invertible over $W_n(k)=W(k)/p^n$ and $h$ is a
+constant column. These are allowed since $E F_z^{-1}$ is integral.
+For $z$ in a sufficient ideal there must be an isomorphism
+$F_0\to F_z$, congruent to the identity modulo $u^b$ in the
+correction case. Its lower left block satisfies $wQ=E\sigma w$,
+so vanishes by iteration in the maximal ideal. The last diagonal
+entry is a unit fixed by $\sigma$. Dividing the upper right
+column by it gives
+\begin{equation}\label{eq:fixed21}
+          x-QT(x)=(z/E)h,\qquad x_i\in u^c S_n .
+\end{equation}
+We show in the next subsection that over finite $k$ it suffices
+to use one cycle of size at most $ns+1$ and scalar units $Q$.
+The proof there treats every perfect field at once.
+
+The finite test for the ideals themselves is simpler. Form
+ideals of $S_n$ by
+\[
+      K_0=u^s S_n,\qquad
+      K_{j+1}=u^c S_n\cap\sigma^{-1}(E K_j).
+\]
+These ideals increase since $T$ preserves $K_0$. There are at most
+$n(s-c)$ strict inclusions, the Witt length of $u^c S_n/K_0$.
+By induction $K_j$ consists of the elements whose first $j$
+iterates under $T$, starting with the element itself, lie in
+$u^c S_n$ and whose next iterate belongs to $K_0$. Hence
+$C_c=E K_{n(s-c)}$. Indeed every sequence in the definition of
+$C_c$ eventually reaches $K_0$, and every sequence reaching
+$K_0$ tends to zero thereafter.
+\end{proof}
+
+\emph{A second proof over finite fields.}
+For finite $k$ one can prove necessity using just one longer
+cycle. On the finite set $S_n/u^s S_n$ let $P$ apply $T$ to
+a lift and retain degrees $0,\ldots,s-1$. This is well defined
+since $T(u^s S_n)\subseteq u^{ps-ne}S_n\subseteq u^sS_n$.
+Take $L$ a sufficiently large multiple of the eventual period
+of the powers of $P$, so $P^{L-1}=P^{2L-1}$. In \eqref{eq:fixed21}
+take $h=e_1$ and $Q$ the cycle sending $e_j$ to $e_{j+1}$ on
+$2L$ letters. Since $x_{j+1}=T(x_j)$ for $j<2L$, we have
+$x_L\equiv x_{2L}\pmod{u^s}$. Thus $z/E=x_1-T(x_{2L})$
+gives, by iteration,
+\[
+ y_i(z)\equiv x_{i+1}-x_{L+i+1}\pmod {u^sS_n}
+                    \qquad(0\le i<L).
+\]
+All these terms lie in $u^cS_n$ and the last lies in $u^sS_n$.
+Subsequent iterates tend to zero by \eqref{gain18}, proving $z\in C_c$.
+
+All three inclusions
+\[
+                       I_b\subsetneq J_b\subsetneq C_b\subsetneq C_0
+\]
+can hold at once. Take $k=\F_2$, $E=2+u^2$, $n=3$, $b=3$.
+Here $B=(u^5,2u^4,4u^3)$. For $y=u^4+2u^3$ we have
+$y\notin B$ and $T(y)=u^6$. For $y'=2u^3+4u^2$ we have
+$y'\notin u^3 S_n$ and $T(y')=2u^4$. For $h=2,3$ the estimate
+for $L_r$ with $n$ replaced by $h$ gives
+\[
+     T^r(2^{3-h}u^{2h})\in u^{(h-1)2^r+2} S_n\qquad(r\ge1).
+\]
+Consequently
+$E y\in C_b\setminus J_b$ and $E y'\in C_0\setminus C_b$.
+
+In particular the two last ideals can differ even at the least
+allowed $b$. The free-line quotient sizes on the logarithmic
+scale are displayed below.
+
+\illustration[ht]{digits18}{Witt lengths for $p=e=2$, $n=b=3$
+and $E=2+u^2$. The first two reductions retain individual
+coefficients. The last three can use relations among coefficients.
+The terminal two values follow by the ideal recursion, also checked
+by solving the linear congruences directly.}
+
+\subsubsection{A two-cycle detects what scalar tests miss}
+For the pairs $F_t=\left(\begin{smallmatrix}Q&t e_1\\0&E\end{smallmatrix}\right)$
+and $F_0$, a two-cycle can detect an ideal missed by every scalar unit
+$Q=(\lambda)$. In $S_3=(\Z/8)[[u]]$ take
+\[
+ E=2+u^3,\qquad b=4,\qquad z=u^8-2u^7-2u^5+4u^4,\qquad I=C_0+(z).
+\]
+Here $\sigma z\in I_4$, so $I$ is stable. Write $v=z/E=u^5-2u^4+4u^2$.
+Then $y_0(uz)=uv$ and
+$y_1(uz)=u^9-2u^7-2u^6+4u^4\in B=(u^7,2u^5,4u^4)$.
+Thus $E y_1(uz)\in J_4\subseteq C_0$, giving $uz\in C_0$.
+
+For constant odd $\lambda$ we claim that $Ex-\lambda\sigma x=t$
+is soluble for every $t\in I$. On $C_0$ use $\sum_{i\ge0}\lambda^i y_i(t)$.
+Since $uz\in C_0$ and $u^{13}\in C_0$, it remains to handle $z$
+modulo $u^{13}$. Direct substitution gives the solution
+\[
+             x=(6-\lambda)u^7+(7-2\lambda)u^5+(6-2\lambda)u^4+4u^2 .
+\]
+For any unit $\lambda$ put $w=\prod_{j\ge0}\sigma^j(\lambda/\lambda(0))$.
+Then $\lambda\sigma w=\lambda(0)w$, so $x=wx'$ reduces the equation
+to $\lambda(0)$ and $t/w\in I$. This gives an isomorphism $F_0\to F_t$
+with diagonal entries one and upper right entry $x$.
+
+For a two-cycle an isomorphism $F_0\to F_z$ would force
+$(A,D)=(Ex-\sigma y,Ey-\sigma x)=(z,0)$ as above.
+Writing subscripts for coefficients gives
+$A_2-A_5+2A_8+4A_{11}+D_4=8x_8=0$,
+whereas $(z,0)$ gives $4$.
+
+A different rank-two pair already detects $I$. Compare
+$\left(\begin{smallmatrix}1&u\\0&H\end{smallmatrix}\right)$
+for $H=E$ and $H=E+z=E(1+v)$. An isomorphism in this order is
+upper triangular by the same iteration in the maximal ideal.
+Normalize its last entry $d$ by $d(0)=1$. Then
+$d=(1+v)\sigma d=\prod_{j\ge0}\sigma^j(1+v)$,
+and the upper right entry must satisfy $A=Ex-\sigma x=u(\sigma d-a)$
+for a constant $a$. The left side has $A_6+2A_9+4A_{12}=0$.
+The right side gives $4$ since $(\sigma d)_8=2$.
+
+% endpoint21
+\Needspace{11\baselineskip}
+\subsection{The last coefficient over a fixed residue field}
+
+The sharp depth can change when the residue field is fixed. In
+characteristic two, for instance, passing from a finite field to
+its algebraic closure saves one coefficient for every $e$ and $n$.
+
+\begin{theorem}\label{endpoint21}
+Fix $k$ perfect and fix $E$. Write $a=e/(p-1)$ and let
+$\epsilon=1$ if $a$ is an integer and every finite extension of $k$
+has degree prime to $p$. Otherwise put $\epsilon=0$.
+The least depth detecting isomorphism on all diagrams is
+\[
+                 ne+\lfloor a\rfloor+1-\epsilon .
+\]
+Put $b_*=\lfloor a\rfloor+1-\epsilon$. The largest monomial ideal
+detecting isomorphism is $I_{b_*}$, given by the same layerwise formula also at $b_*=a$. The lower bounds already hold
+for a single free module over $S_n$.
+\end{theorem}
+
+The same operator decides whether the two notions of sufficient
+precision agree. Keep $s=ne+b$ with $b>a$. In $S_n$ put
+\[
+ J=\{v:T^r v\in S_n\text{ for all }r\ge0\},\qquad
+ J'=\{v\in J:p T^r v\longrightarrow0\}.
+\]
+Here $T(v)=\sigma v/E$. Both are ideals since multiplication by
+$t$ multiplies the $r$th iterate by $\sigma^r t$. Both contain
+$u^s S_n$, on which $T$ contracts, and lie in $uS_n$ by the
+constant-term argument of Theorem~\ref{largest18}. They are
+stable under $T$. Hence $EJ$ and $EJ'$ are $\sigma$-stable.
+
+\begin{proposition}\label{free24}
+If $\epsilon=1$, the largest reduction ideal detecting isomorphism
+of single free $S_n$-modules with Frobenius is $EJ$. For all
+diagrams $EJ'$ suffices. In particular $EJ$ is largest even for
+diagrams if $n=1$ or $p\nmid e$.
+\end{proposition}
+
+\begin{proof}[Proof of both results]
+\emph{An upper bound on the ideal.}
+For $c=0,b$ form the Witt submodule $B_c$ of $u^c S_n/u^s S_n$
+of classes whose iterates all stay in $u^c S_n$. As $T$ preserves
+$u^s S_n$, this is well defined. It suffices to check the first
+$j=n(s-c)$ iterates. The successive conditions form a descending
+chain, stationary as soon as two consecutive terms agree.
+
+Put $v=z/E$ in \eqref{eq:fixed21}. For $Q$ a cycle of size
+$j+1$ and $h=e_1$ we have $x_{i+1}=T(x_i)$ for $1\le i\le j$.
+Thus $x_1$, then all entries, have classes in $B_c$. So does
+$v=x_1-T(x_{j+1})$. In particular every sufficient ideal for
+free modules lies in $EJ$.
+
+Split $B_c$ into the stable image $D$ of $T$ and the kernel of
+a sufficiently high power. This is the usual Fitting decomposition,
+valid for a semilinear endomorphism since $k$ is perfect and $B_c$
+has finite length. The $p$-torsion of $D$ has dimension at most
+one over $k$. Indeed a nonzero class killed by $p$ is represented
+by $p^{n-1}f(u)$. Its order $l$ changes to $pl-e$ under $T$.
+All iterates of a nonzero class in $D$ remain integral and nonzero, so $l=a$.
+The coefficient at $a$ is therefore injective on $D[p]$.
+In particular for $c=b$ we have $D=0$, as $a<b$.
+This proves necessity for correction. For $c=0$, if $D\ne0$
+then $a$ is integral, and $D\simeq W_t(k)$ for some $1\le t\le n$,
+with $T$ acting as $\gamma\sigma$ for a unit $\gamma$.
+
+Suppose first $\epsilon=0$ and the projection $w$ of $v$ to $D$
+is nonzero.
+
+\Needspace{10\baselineskip}
+There is a finite extension $L/k$ and $c\in L$ outside the image
+of $1-\sigma$ on $L$. Indeed a finite Galois group of order
+divisible by $p$ has a cyclic subgroup of order $p$. Take its
+fixed field and apply Artin--Schreier theory \cite{as21}.
+Lifts of a $k$-basis of $L$ give a $W_t(k)$-basis of $W_t(L)$,
+by reduction modulo successive powers of $p$. Write Frobenius
+in this basis as $P\sigma$.
+Lift $\gamma^{-1}P$ to $Q$ over $W_n(k)$ and choose $h$ so
+that $wh$ represents $p^{t-1}[c]$, where $[c]$ is the
+Teichm\"uller lift. This is possible since $w\ne0$.
+Any integral solution of \eqref{eq:fixed21} has all iterates
+integral by that equation, so projection to $D$ would give
+\[
+                         y-\sigma y=p^{t-1}[c]
+                         \quad\text{in } W_t(L).
+\]
+Modulo $p^{t-1}$ the element $y$ is fixed, so its reduction
+lifts to an element of $W_t(\F_p)$. Subtract this lift and divide
+by $p^{t-1}$ to contradict the choice of $c$. For finite $k$ take $L=k$, using any
+element $c$ of nonzero trace. Thus scalar units suffice after the
+cycle. This completes the necessity proof in Theorem~\ref{largest18}.
+
+\emph{Lifting when $\epsilon=1$.}
+On every finite-length Witt module with semilinear endomorphism
+$F$, $1-F$ is onto. By the $p$-filtration it suffices to work
+over $k$. Over an algebraic closure the additive polynomial map
+has identity Jacobian. Its image is open by \'etaleness and hence
+the whole space, since two nonempty open sets meet. Average a
+solution over a finite Galois extension containing it. The degree
+is invertible.
+
+For a single free object lift an isomorphism modulo $EJ$ to any
+linear $H:M\to N$. Its error
+$T(H)-H$, where $T(H)=E^{-1}\Phi_N(\sigma^*H)\Psi_M$, takes
+values in $JN$ by Frobenius compatibility. For diagrams modulo
+$EJ'$ we first obtain such an $H$ respecting the underlying
+linear diagrams. Indeed in \eqref{iterate18} the differences
+lie in $JN$, and the ambiguities tend to zero. For each generator
+$Ev$ of $EJ'$ these estimates amount respectively to
+\[
+  T^r v\in J,\qquad (\sigma^r E)T^r v\longrightarrow0,
+\]
+since $\sigma^r E=p+o(1)$. Hence $h_r$ is integral, agrees
+with the given map modulo $u$ and commutes with the arrows
+to precision tending to infinity. For large $r$ lift
+$h_r\bmod u^s$ to an integral linear map $H$ of diagrams.
+Indeed the images at any fixed depth of the spaces of maps
+at higher depths stabilize by finite Witt length. The stable
+images map onto one another, so completeness supplies the lift.
+As $ps-ne>s$, $T(H)$ agrees with $h_{r+1}$ modulo $u^s$.
+Thus $T(H)-H$ again takes values in $JN$.
+
+In either case the linear maps into $JN$ modulo those into
+$u^s N$ form a finite-length Witt module stable under $T$.
+Surjectivity of $1-T$ lets us adjust $H$ by such a map until
+the error takes values in $u^s N$. Iteration then converges to
+a Frobenius map unchanged modulo $u$. Do the same for the inverse
+and use Nakayama's lemma as before.
+
+We have $J'=J$ precisely when $pD=0$ for $c=0$. This holds for
+$n=1$. If it fails, choose a class $y\in D$ of order $p^2$
+and $x\in D$ with $T(x)=y$. Represent both by multiples of
+$p^{n-2}$ with zero constant term. In $Ey$ the coefficient of
+$u^a$ is nonzero. Indeed $py$ starts at $a$ and $e\ge a$.
+But $Ey\equiv\sigma x\bmod u^s$, so $p\mid a$, hence $p\mid e$.
+This proves Proposition~\ref{free24}.
+
+\emph{Individual coefficients.}
+For $z=p^i u^{(n-i)e+d}$, $0\le i<n$, the order of $T^r(z/E)$
+is exactly $p^r(d-a)+a$. The unique largest loss in the expansion
+of $D_{r+1}^{-1}$ puts all $n-i-1$ extra factors of $p$ in the
+last position. Thus $d<a$ gives a counterexample by the cycle,
+and $d=a$ fails when $\epsilon=0$ by the stable image test.
+When $\epsilon=1$ and $d=a$, the entire lowest-order summand
+is killed by $p$. For $r\ge1$ every other term gains at least
+$e(p^r-p^{r-1})$ in order. Thus $z\in EJ'$.
+For $d>a$ we already have $z\in C_0$. Since each excluded
+monomial divides one of the tested ones, this proves
+Theorem~\ref{endpoint21}.
+\end{proof}
+
+\begin{corollary}\label{extension21}
+For every perfect $k$, $C_b$ is the largest $\sigma$-stable ideal
+in $u^b S_n$ with the correction property of Theorem~\ref{largest18}.
+If $\epsilon=0$, $C_0$ is still the largest $\sigma$-stable ideal
+detecting isomorphism on all diagrams.
+\end{corollary}
+\begin{proof}
+Combine the cycle and stable image tests with the sufficiency
+argument in Theorem~\ref{largest18}, valid over every perfect field.
+\end{proof}
+
+% ideals21
+\subsection{Two sufficient reductions whose sum fails}
+
+Even over an algebraically closed field one cannot always discard
+two sets of coefficients together just because each can be discarded
+separately.
+
+\begin{theorem}\label{ideals21}
+For $k=\overline{\F}_2$, $n=3$ and $E=2-2u+u^2$ there is no
+largest $\sigma$-stable ideal detecting isomorphism on all diagrams.
+\end{theorem}
+
+Work in $S=S_3$. Put
+\[
+ Y=u^2+2u,\quad z=E(2Y+u^9),\qquad
+ I=(z,\sigma z,\sigma^2z,\ldots),\quad I'=(u^9).
+\]
+Theorem~\ref{depth18} applies to $I'$. We show that $I$ works too
+but $I+I'$ fails. Note that $2EY=2\sigma Y$.
+
+\subsubsection{The obstruction in the sum}
+The ideal $I+I'$ contains $2EY$. Take the lines with Frobenius $1,E$
+and the two extensions
+\[
+               F_v=\begin{pmatrix}1&v\\0&E\end{pmatrix},
+                   \qquad v=u^3,\ u^2-u .
+\]
+Use inclusion of the first line and projection to the second on
+both extensions. From $F_{u^2-u}$ to the first line add one arrow.
+Compare the choices
+\[
+                          (4,Y),\qquad (4,Y+4u^2).
+\]
+They commute with Frobenius since $\sigma Y-EY=4(u^2-u)$ and
+$4\sigma(u^2)=4Eu^2$. Modulo $2EY$ multiply the second line by
+$1+2Y$ and use $\diag(1,1+2Y)$ on both extensions. This identifies
+the diagrams since $2\sigma Y=0$ and $2Y^2=4u^2$ in that quotient.
+
+Integrally the scalars on the two lines are units $a,d$ fixed by
+$\sigma$. The maps on the extensions have this diagonal and upper
+entry $x_v$ satisfying
+\[
+                         Ex_v-\sigma x_v=(d-a)v .
+\]
+For $v=u^3$ this forces $d=a$. Indeed, modulo two, degree three
+cannot be the first nonzero degree of $u^2x-\sigma x$. Its kernel
+is $\{0,u^2\}$. Modulo four the latter class lifts to $Y$ in the
+kernel. Modulo eight it cannot occur in a solution with right side
+supported in degree three. The coefficients in degrees zero, one
+and two give $x_0=0$, $2x_1=0$, $2x_2=\sigma x_1$, so $x_2$ is
+even. Divide first by two and then, after subtracting $Y$ if
+necessary, by two again. This proves the assertion. The same
+coefficient test now makes $x_{u^2-u}$ even. The extra arrow
+would give $4x_{u^2-u}=4a u^2$, a contradiction.
+
+\subsubsection{The coefficient that corrects the arrows}
+Put $J=(2Y,u^9)$. It lies in $uS$ and is stable under
+$T(x)=\sigma x/E$. We shall use
+\begin{equation}\label{eq:small21}
+ D_{r+1}^{-1} I^{[r]}\subseteq J\quad(r\ge0),\qquad
+ D_r^{-1}\sigma^r z=4u^2+o(1),\qquad
+ D_r^{-1}\sigma^r(\sigma^j z)=o(1)\quad(j\ge1).
+\end{equation}
+Here $o(1)$ means divisible by $u^{d_r}$ with $d_r\to\infty$,
+uniformly in $j$. Indeed $T^r(z/E)=2Y+T^r(u^9)$, and the last term
+tends to zero by $d\mapsto 2d-6$. For the other generators use
+$T^r(\sigma^j z/E)=
+ (\prod_{i=r+1}^{r+j}\sigma^i E)T^{r+j}(z/E)$.
+Multiplication by $\sigma^r E=2+o(1)$ gives the other assertions.
+
+Modulo $(2,u)I$ the coefficients of $z$ and $\sigma z$ in a
+presentation by the indicated generators are well defined. In any
+relation, reduction modulo two makes the coefficient of $z$
+divisible by $u^{11}$, since $z\equiv u^{11}\bmod 2$. Modulo
+four the term of degree eight in $\sigma z$ is $2u^8$, and
+no other summand of the relation contributes at that degree.
+Thus the coefficient of $\sigma z$ vanishes modulo $(2,u)$ too.
+Define $\mu:I\to S/(u)$ by taking four times this second coefficient.
+It is $S$-linear and kills $EI$. In particular $\mu(\sigma z)=4$
+and $\mu(\sigma^{j+1}z)=0$ for $j\ge1$.
+
+For any target module $N$, this gives a natural map
+\[
+        \mu_N:IN\longrightarrow 4(N/uN),\qquad
+            \sum_i a_i n_i\longmapsto \sum_i\mu(a_i)\bar n_i.
+\]
+Indeed every Witt-linear functional on $N/uN$ with values in
+$W_3(k)$ lifts to an $S$-linear functional on $N$. Given the
+coefficient $l_i$ in degree $i$, prescribe $l_{i+1}(ux)=l_i(x)$
+and extend Witt-linearly. This is possible by injectivity of $u$
+and self-injectivity of $W_3(k)$, since a map on $(2^j)$ extends
+by dividing the value at $2^j$ by $2^j$ (Baer's criterion).
+The resulting series
+is $S$-linear. Such functionals separate points modulo $u$ by
+cyclic decomposition, proving well-definedness.
+
+Write $A^{[r]}=\sigma^{r*}A$ also for a module or a map, and
+$\Phi_r=\Phi_N^{(r)}$. These base changes are flat, since $S$ is
+free over $\sigma^r S$ with basis $1,u,\ldots,u^{2^r-1}$.
+In particular $(IN)^{[r]}=I^{[r]}N^{[r]}$. For $r\ge1$ and
+$w\in I^{[r]}N^{[r]}$ the last two estimates in
+\eqref{eq:small21} say exactly that
+\begin{equation}\label{eq:correction21}
+  D_r^{-1}\Phi_r w =
+  u^2\Phi_{r-1}\mu_N^{[r-1]}\big(\Phi_N^{[r-1]}w\big)+o(1).
+\end{equation}
+To check this take $w=\sigma^r(\sigma^j z)n$.
+The coefficient on the right is four if $j=0$ and zero otherwise.
+The output of $\mu_N^{[r-1]}$ is read modulo $u^{2^{r-1}}$,
+so any lift gives the same assertion.
+
+\subsubsection{Lifting a comparison}
+Let $h$ be an isomorphism modulo $I$. At each vertex take a
+finite free presentation $P\twoheadrightarrow M$. Lift $h$ to
+$H:P\to N$ and $\Psi_M$ to $\psi:P\to P^{[1]}$. Denote the
+twisted iterates of $\psi$ by $\psi_r$. Put
+\[
+ X=\Phi_N H^{[1]}\psi-EH:P\to IN,\qquad
+ U_r=D_r^{-1}\Phi_r H^{[r]}\psi_r .
+\]
+The target of $X$ follows from Frobenius compatibility modulo $I$.
+By \eqref{eq:small21} the consecutive differences
+$U_{r+1}-U_r=D_{r+1}^{-1}\Phi_r X^{[r]}\psi_r$ take values in $JN$.
+Thus the maps are integral and agree with $H$ modulo $u$.
+Correct them by
+\[
+             V_r=U_r-u^2\Phi_{r-1}(\mu_N X)^{[r-1]}\psi_{r-1},
+\]
+using arbitrary lifts into $4N$ before twisting. The correction
+takes values in $JN$ since $4u^2=4Y$.
+
+We verify that $V_r$ descends to a map of the underlying linear
+diagrams up to $o(1)$. For an arrow $M\to M'$ with target arrow
+$N\to N'$ compare the two paths from $P$ to $N'$, using any lift
+$P\to P'$ of the source arrow. For descent through $P\to M$ use
+instead the two inputs $x,0$ for $x\in\ker(P\to M)$ at the same
+vertex. In either comparison use $\Delta$ for the difference of
+the two evaluations, transporting target values along the arrow
+when present. By naturality of $\Psi$ and of $h$ modulo $I$,
+\[
+            w_j=\Delta(H^{[j]}\psi_j)\in I^{[j]}(N')^{[j]} .
+\]
+Thus $\Delta U_r=D_r^{-1}\Phi'_r w_r$. On the other hand,
+\[
+ \Delta(X^{[r-1]}\psi_{r-1})=
+       (\Phi_{N'})^{[r-1]}w_r-(\sigma^{r-1}E)w_{r-1}.
+\]
+Applying $\mu_{N'}^{[r-1]}$ kills the last term.
+Formula~\eqref{eq:correction21} on $N'$ now gives
+$\Delta V_r=o(1)$ in both comparisons.
+
+Consequently, as in Theorem~\ref{endpoint21}, for large $r$
+there is an integral linear map of diagrams agreeing with $V_r$
+modulo $u^9$. Its Frobenius error under $T$ takes values in $JN$,
+since $T$ carries $U_r$ to $U_{r+1}$ on the presentations and
+preserves both $J$ and $(u^9)$. On the maps into $JN$ modulo
+those into $u^9N$, $1-T$ is surjective. Indeed this is a
+finite-length Witt module with semilinear operator, so apply the
+vector space argument of Theorem~\ref{endpoint21} to successive
+$2$-layers. Correcting the error and iterating now gives an
+integral Frobenius map agreeing with $h$ modulo $u$. Applying
+the argument to $h^{-1}$ proves Theorem~\ref{ideals21}.
+\hfill$\square$
+
+\Needspace{17\baselineskip}
+\section{Isomorphism tests at finite precision}
+
+Now suppose $k$ finite and choose the least $s$ in
+Theorem~\ref{depth18}. On each vertex of the contravariant diagram
+$\M_s$ retain its additive group. Represent $u$, a generating set
+of $W(k)/p^n$ as a ring, and $\varphi$ by labelled loops. Include
+all arrows. Denote this finite additive diagram by $A$. Additive
+maps commuting with the loops are precisely the maps used at
+precision $s$.
+
+\begin{corollary}\label{threeprice18}
+For a fixed base and presentation as above, two diagrams of
+commutative finite flat groups killed by $p^n$ are isomorphic if
+and only if their triples \eqref{pad18} constructed from
+\eqref{derivative18} have identical redundant storage for every
+test $D$. At a vertex of group order $p^h$ the additive group
+has size $p^{s h[k:\F_p]}$. Thus the size limits on the tests
+are explicit. The conclusion holds with any fixed number of
+independent copies and with either adaptive or fixed reading.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{diagramcount18} and then Theorem~\ref{depth18}.
+The successive $u$-layers are isomorphic by injectivity, and
+$M/uM$ has Witt length $h$ by the classification.
+\end{proof}
+
+There is a second use for the identity. For two given integral
+module diagrams let $A,B$ be their additive diagrams at depth $s$.
+The base-$p$ logarithm of the number of integral diagram maps is
+\[
+                         R(A,B)-R(A,u^bB).
+\]
+Indeed the second term counts, on the logarithmic scale, the kernel
+of reduction to depth $b$ in the first term. Use \eqref{image18}.
+Here $u^bB$ is stable under all the loops, including Frobenius.
+For groups reverse the arrows by the chosen contravariant
+classification. Equivalently one may use $C_b$ for counting maps
+and $C_0$ for identifying objects.
+
+For an infinite perfect residue field the correction theorem remains
+valid but the finite counting argument no longer applies. In equal
+characteristic even the uniform depth fails. With $E=p$ on
+$k[[u]]$ killed by $p$ take both structure maps zero. A single
+arrow $u^j$ then agrees through depth $j$ with the zero arrow
+but cannot be isomorphic to it. Also the preceding proofs require
+the linear classification of commutative groups. The Smith factorization in Theorem~\ref{weights} holds without commutativity.

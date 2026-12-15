@@ -1,0 +1,6 @@
+p 3 nonsquare 2 conic 4 off conic 9 five relations modulo 9
+p 5 nonsquare 2 conic 6 off conic 25 five relations modulo 25
+p 7 nonsquare 3 conic 8 off conic 49 five relations modulo 49
+p 11 nonsquare 2 conic 12 off conic 121 five relations modulo 121
+p 13 nonsquare 2 conic 14 off conic 169 five relations modulo 169
+p 17 nonsquare 3 conic 18 off conic 289 five relations modulo 289

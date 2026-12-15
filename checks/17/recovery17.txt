@@ -1,0 +1,3 @@
+2144 one- and two-clause formulas on two variables, direct twin-graph counts
+50625 nonempty binary two-bit tables, all support tests and same-input comparisons
+10000 three- and four-bit tables, 8798 exact splits and 1202 correct infeasibility rejections

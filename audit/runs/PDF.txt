@@ -1,0 +1,15 @@
+python3 tools/verify.py --rasters
+Arithmetic-reconstruction 1031 pages, 6111 destinations
+SHA256 8854b4664cb823c0e15b695752cbbbfb1ead416a3d0a875026bbd29562e5891c
+Title, byline, acknowledgment and 127 proof index destinations checked.
+All 1031 page rasters match the release.
+1621 bookmarks and 125 numbered contents entries checked.
+5975 internal links, 1142 citation links, 658 distinct references, 725 external links.
+Finite-witnesses 112 pages, 731 destinations
+SHA256 341ef01e035b638d54bedddf1038cadedd6713ab646e7cc36c9eb44ea86f2bc4
+Title, byline, acknowledgment and 127 proof index destinations checked.
+All 112 page rasters match the release.
+205 bookmarks and 24 numbered contents entries checked.
+561 internal links, 87 citation links, 58 distinct references, 63 external links.
+External URLs were checked for inclusion, without testing remote availability.
+PASS

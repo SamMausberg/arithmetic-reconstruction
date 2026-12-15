@@ -1,0 +1,432 @@
+\section{A comparison parametrized by a cubic}\label{fw:sec:elliptic}
+
+We give triples of matrices for which Hom order always holds.
+Whether there is an exact sequence depends on the sum of points
+on an elliptic curve. A single Hom test permits a different
+choice of auxiliary point for each test. An exact sequence has
+to work for a whole family of tests at once.
+
+Recall that $D\preceq F$ means that
+\[
+ 0\longrightarrow W\longrightarrow W\oplus D\oplus Z
+       \longrightarrow F\oplus Z\longrightarrow0
+\]
+is exact for some $W,Z$. Over an algebraically closed field
+this is virtual degeneration
+\cite[\S3.4]{Riedtmann}, \cite[Theorem~1]{Zwara}.
+We work over the ground field throughout.
+
+Let $E$ be a smooth Weierstrass cubic over a field $k$, with
+origin $O$ at infinity. Write its affine equation and ring as
+\[
+ y^2+c(x)y=f(x),\qquad
+ R=k[x,y]/(y^2+c(x)y-f(x)),
+ \qquad \deg c\le1,\quad f\text{ monic cubic}.
+\]
+For $p=(a,b)$ write $a_p=x-a$, $b_p=y-b$ and $J_p=(a_p,b_p)$.
+Put $J_O=R$. The inverse of $p$ is $-p=(a,-b-c(a))$.
+
+Give $x,y$ weights $2,3$ and let $U_d$ be spanned by the
+$x^i,x^iy$ of weight at most $d$. Define
+\[
+ U_d(p)=J_p\cap U_{d+1}\quad(p\ne O),\qquad U_d(O)=U_d.
+\]
+Our triples are the multiplication maps
+\[
+ M_d=(U_d\xrightarrow{\ 1,x,y\ }U_{d+3}),\qquad
+ N_d(p)=(U_d(p)\xrightarrow{\ 1,x,y\ }U_{d+3}(p)).
+\]
+Both have dimension vector $(d,d+3)$ for $d\ge1$.
+Indeed the monomials of positive weight start at two, one
+in each weight. A finite point imposes one evaluation condition.
+The weight of $u+vy$, for $u,v\in k[x]$, is the degree of its
+norm $u^2-cuv-fv^2$, with $\deg0=-\infty$. The first and last
+terms have different parities of degree and the middle term has
+lower degree than their maximum. In particular weights add
+under multiplication.
+
+\begin{theorem}[Zero-sum criterion]\label{fw:thm:elliptic}
+Fix $d\ge4$ and put
+\[
+ A_t=M_d\oplus N_d(t),\qquad B=M_{d-2}\oplus M_{d+2}.
+\]
+Then $A_t\le_{\rm H}B$ for every $t\in E(k)$. For any list
+$t_1,\ldots,t_r$ of rational points, with repetitions allowed,
+\begin{equation}\label{fw:eq:elliptic}
+ \bigoplus_{i=1}^r A_{t_i}\preceq rB
+       \quad\Longleftrightarrow\quad\sum_{i=1}^r t_i=O .
+\end{equation}
+More generally, for $z,w\in E(k)$,
+\begin{equation}\label{fw:eq:moving}
+ \left(\bigoplus_{i=1}^r A_{t_i}\right)\oplus N_{d+1}(z)
+ \ \preceq\ rB\oplus N_{d+1}(w)
+       \quad\Longleftrightarrow\quad w=z+\sum_{i=1}^r t_i .
+\end{equation}
+\end{theorem}
+
+In particular the allowed positive multiplicities of the
+comparison for $t$ are the multiples of its order. There
+are none if $t$ has infinite order. We need no lower bound
+on the size of $E(k)$.
+
+The use of section spaces and of a determinant obstruction
+is due to Tang \cite[Part~2, Proposition~2.1 and \S5]{Tang}.
+Here we use the affine coordinate ring. Formula
+\eqref{fw:eq:moving} will follow by moving the auxiliary point
+in a pair of short exact sequences.
+
+\begin{corollary}[Three integer matrices on each side]\label{fw:cor:small}
+Over any field of characteristic zero take $y^2=x^3-2$,
+$t=(3,5)$ and $d=4$. The two triples have shape $14\times8$.
+All the rank inequalities of Lemma~\ref{fw:lem:hom} hold, but
+for every $m>0$ and every $Z$,
+\[
+                m A_t\oplus Z\not\leadsto m B\oplus Z.
+\]
+\end{corollary}
+
+\paragraph{The six matrices.}
+Use increasing weight for every unmarked space. In $U_4(t)$ use
+$a_t,b_t,xa_t,xb_t$, and append $x^2a_t,x^2b_t,x^3a_t$ in the
+target. Distinct leading weights and dimension prove these are
+bases. The first two arrows include and shift the lists. For the
+third arrow the only additional rules are
+\[
+ y^2=x^3-2,\qquad
+ ya_t=xb_t-3b_t+5a_t,\qquad
+ yb_t=(x^2+3x+9)a_t-5b_t.
+\]
+The last two rules also apply after multiplication by $x$. This
+specifies the integer matrices without a choice of auxiliary points.
+
+\begin{proof}[Proof of the corollary from the theorem]
+The tangent formula over $\Q$ gives
+\[
+  x(2P)=\frac{x(P)^4+16x(P)}{4(x(P)^3-2)}.
+\]
+If $v_2(x(P))=s\le0$, the numerator has valuation $4s$ and
+the denominator $2+3s$. Starting at $t$ we get distinct finite
+points $2^jt$ with valuations $-2j$. Thus $t$ has infinite
+order, also over every characteristic-zero extension.
+The asserted degeneration would give a certificate for a
+positive multiple by Proposition~\ref{fw:prop:closurepre},
+contradicting \eqref{fw:eq:elliptic}.
+\end{proof}
+
+\subsection{Moving a point by one summand}
+
+We first record two ideal identities, including multiplicities.
+For $p=(a,b)$ we have $J_p J_{-p}=(a_p)$. In fact the product
+is contained in $(a_p)$ by the equation modulo $a_p$. If
+$p\ne-p$ the two linear factors in $y$ differ by a nonzero
+constant, so the product contains $a_p$. For any finite $p$ put
+\[
+                D_p(x)=\frac{f(x)-f(a)-b(c(x)-c(a))}{x-a}.
+\]
+Then $(y-b)(y+c(x)+b)=a_pD_p(x)$. If $p=-p$, smoothness gives
+$D_p(a)\ne0$. Since $J_p^2$ contains both $a_pD_p(x)$ and
+$a_p^2$, it contains $a_p$.
+In particular all the $J_p$ are invertible, including at
+points of order two.
+
+Suppose $p,q,t$ are finite and $p+q=t$. Take the line
+$y=\ell(x)$ through $p,q$, tangent if $p=q$. Set
+\[
+ F=y+c(x)+\ell(x),\qquad G=y-\ell(x).
+\]
+Then
+\begin{equation}\label{fw:eq:line-ideals}
+ FG=a_pa_qa_t,\qquad
+ (G)=J_pJ_qJ_{-t},\qquad(F)=J_{-p}J_{-q}J_t .
+\end{equation}
+Indeed $R/(G)=k[x]/(a_pa_qa_t)$, so the product of the
+three ideals maps to zero there. This product has codimension
+three. Each successive multiplication of an invertible ideal
+$I$ by $J_s$ contributes one since $I/J_sI$ has dimension
+one over $R/J_s=k$. This also proves the formula for the
+reflected line.
+
+\begin{lemma}\label{fw:lem:elliptic-steps}
+Let $t\ne O$ and $q=t-p$. For every $p\in E(k)$ there are
+exact sequences
+\begin{align*}
+ 0&\to N_{d-1}(p)\to A_t\to N_{d+1}(q)\to0,\\
+ 0&\to M_{d-2}\to N_{d-1}(p)\oplus N_{d+1}(-p)\to M_{d+2}\to0.
+\end{align*}
+\end{lemma}
+\begin{proof}
+We use the same formulas at both vertices, so the maps
+commute with the arrows. In each row it suffices to check
+injectivity and the middle kernel. Dimensions give surjectivity.
+
+First suppose $p,q$ are finite. In the first row take
+\[
+ u\longmapsto (u,Fu/a_p),\qquad (v,w)\longmapsto Gw/a_t-a_qv.
+\]
+The fractions have weight one. By \eqref{fw:eq:line-ideals},
+\[
+           (F/a_p)J_p=J_{-q}J_t,\qquad
+           (G/a_t)J_t=J_pJ_q .
+\]
+These identities give the required vanishing conditions.
+The middle kernel is given by $w=Fv/a_p$. For $p=(a,b)$ we have
+$\ell(a)=b$, so modulo $a_p$ the factor $F$ becomes $y+c(a)+b$ in
+$k[y]/((y-b)(y+c(a)+b))$. Its annihilator is generated by $y-b$,
+even when the roots coincide. Thus $v\in J_p$, and its weight is
+already small enough. When $p=O$ or $q=O$ use instead
+\[
+\begin{array}{c|cc}
+  & u\longmapsto & (v,w)\longmapsto\\ \hline
+ p=O &(u,a_tu)& w-a_tv\\
+ q=O &(u,u)&w-v .
+\end{array}
+\]
+In the first case the weight of $a_tv$ bounds that of $v$.
+In the second, $v=w$ vanishes at $t=p$.
+
+In the second row for finite $p$ use
+\[
+ u\longmapsto(a_pu,su),\qquad
+ (v,w)\longmapsto w-sv/a_p,\qquad
+ s=\begin{cases}a_p&p\ne-p,\\ b_p&p=-p.\end{cases}
+\]
+The quotient is regular since $s\in J_{-p}$. For $p\ne-p$
+a kernel vector has $v=w\in J_p\cap J_{-p}=(a_p)$.
+For $p=-p$ it satisfies $b_pv\in J_p^3$. Since
+$J_p=(b_p)+J_p^2$ and $v\in J_p$, this gives
+$J_pv\subseteq J_p^3$. Cancel $J_p$ to obtain $v\in(a_p)$
+again. In either case $u=v/a_p$ has the required weight.
+At $p=O$ take $u\mapsto(u,yu)$ and $(v,w)\mapsto w-yv$.
+\end{proof}
+
+For $t=O$ we have $A_O\preceq B$ directly. The maps
+$u\mapsto(u,xu)$ and $(v,w)\mapsto w-xv$ give an extension
+of $M_{d+2}$ by $M_{d-2}$ with middle term $2M_d$.
+In all cases, taking $p=-z$ in the lemma when $t\ne O$,
+the rules of \S\ref{fw:sec:curve} give
+\begin{equation}\label{fw:eq:port}
+      A_t\oplus N_{d+1}(z)\preceq B\oplus N_{d+1}(z+t).
+\end{equation}
+Apply this successively to $t_1,\ldots,t_r$. The intermediate
+terms agree on the two sides and may be cancelled. This proves
+sufficiency in both formulas of Theorem~\ref{fw:thm:elliptic}.
+
+For a fixed test $X$, choose $z$ so that
+$[N_{d+1}(z+t),X]$ is as small as possible. Translation by
+$t$ is a bijection, so this number is at most $[N_{d+1}(z),X]$.
+Taking Hom dimensions in \eqref{fw:eq:port} gives $[A_t,X]\le[B,X]$.
+The choice of $z$ may depend on $X$.
+
+\subsection{What pointwise equality forces on a family}
+
+For a commutative affine $k$-algebra $S$, choose $s_0,s_1,s_2\in S$.
+For an $S$-module $V$ let $T(V)$ have both vertices $V$ and the
+arrows multiplication by $s_i$. Write
+\[
+        H(C,V)=\operatorname{Hom}(C,T(V)),\qquad H(C)=H(C,S).
+\]
+The maps at the vertices are $k$-linear. Multiplication on the
+output makes these Hom spaces $S$-modules.
+
+\begin{lemma}[From finite equality to a splitting]\label{fw:lem:family}
+Suppose $D\preceq F$ and $[D,T(V)]=[F,T(V)]$ whenever $V$ is finite dimensional over $k$. Then
+\[
+                  H(D)\oplus L\simeq H(F)\oplus L
+\]
+over $S$, for some finitely generated $S$-module $L$.
+\end{lemma}
+\begin{proof}
+Use a witnessing sequence $0\to W\to C\to F\oplus Z\to0$ with
+$C\simeq W\oplus D\oplus Z$. Restriction $H(C,V)\to H(W,V)$ has
+kernel $H(F\oplus Z,V)$, so is onto for the stated $V$.
+
+It is onto for every finitely generated $S$-module $V$.
+Indeed extending a given map amounts to solving $Pu=b$ in
+copies of $V$. The rows of $P$ impose the intertwining and
+restriction equations. Let $Q$ be its cokernel. For a maximal
+ideal $\mathfrak m$, the field $S/\mathfrak m$ is finite over
+$k$ by Zariski's lemma. Each $V/\mathfrak m^n V$ is therefore
+finite dimensional, by filtering by powers of $\mathfrak m$.
+Solving in these quotients shows that the class $\bar b$
+lies in $\mathfrak m^n Q$ for all $n$. If $\bar b\ne0$,
+choose $\mathfrak m$ containing its annihilator. Then $\bar b$
+survives in $Q_{\mathfrak m}$, contradicting Krull intersection
+there.
+
+The module $H(W)$ is a submodule of a finite free module over
+the Noetherian ring $S$. Its dual $V=\operatorname{Hom}_S(H(W),S)$
+is finitely generated. At either vertex the map $w\mapsto(f\mapsto f(w))$
+defines the universal element of $H(W,V)$. Extend it to $C$ and
+evaluate at each $f$. The resulting assignment $f\mapsto\widetilde f$
+is $S$-linear and splits restriction $H(C)\to H(W)$. Take $L=H(W)\oplus H(Z)$.
+This argument allows $L$ to have torsion.
+\end{proof}
+
+Specialize to $S=R$ and $(s_i)=(1,x,y)$. A morphism is given by
+a map on the larger section space whose restriction to the smaller
+one commutes with multiplication by $x,y$ wherever the input lies
+in that smaller space.
+
+\begin{lemma}\label{fw:lem:recover-ell}
+For every $R$-module $V$ and $j\ge3$,
+\[
+ H(N_j(p),V)\simeq\operatorname{Hom}_R(J_p,V).
+\]
+Also $H(M_j,V)\simeq V$ for $j\ge2$. In particular
+$H(N_j(p))\simeq J_{-p}$ for $j\ge3$, and
+$\dim_k H(N_j(p),V)=\dim_k V$ when this is finite.
+\end{lemma}
+\begin{proof}
+For $M_j$ start at $1$. Multiplication by $x$ supplies the
+powers of $x$ up to weight $j+2$, and multiplication by $y$
+supplies $x^iy$ up to weight $j+3$. If $j+3=2i+6$ we also
+need $x^{i+3}$. Obtain it from $y(x^iy)=x^if-cx^iy$, using
+$2i+3=j$. Thus evaluation at $1$ determines the morphism,
+and $z\mapsto zv$ realizes every $v\in V$.
+
+Suppose $p=(a,b)$. Subtracting the value at $p$ from each
+monomial in the preceding argument, now with $j+1$ in place
+of $j$, shows that a morphism is determined by its values
+$v,w$ on $a_p,b_p$. Indeed the extra term when multiplying by
+$x$ or $y$ is a scalar multiple of $a_p$ or $b_p$. These
+values satisfy
+\begin{equation}\label{fw:eq:opposite-values}
+ (y-b)v=(x-a)w,\qquad (y+c(x)+b)w=D_p(x)v .
+\end{equation}
+Both relations can be read within the given spaces since
+$xa_p$ belongs to the smaller one. Conversely $a_p,b_p$ form
+a free $k[x]$-basis of $J_p$. The two relations say exactly
+that the $k[x]$-linear map with these values commutes with $y$.
+Its restriction gives the required morphism.
+
+The dual of $J_p$ is the fractional ideal $J_p^{-1}$,
+isomorphic to $J_{-p}$. For a finite-dimensional $V$, use a
+composition series. The functor $\operatorname{Hom}_R(J_p,-)$
+is exact since $J_p$ is invertible, and it preserves the
+$k$-dimension of each simple factor since $J_p$ has local
+rank one.
+\end{proof}
+
+A related extension, useful below, is
+\begin{equation}\label{fw:eq:vertical}
+  0\to N_j(p)\to M_{j+2}^{\oplus2}\to N_{j+4}(-p)\to0
+     \qquad (p=(a,b)).
+\end{equation}
+Take $s=y+c(x)+b$ and use $u\mapsto(u,su/a_p)$ and
+$(v,w)\mapsto a_pw-sv$. The same annihilator calculation
+modulo $a_p$ gives $v\in J_p$ in the kernel. Since $s$ has weight three,
+the condition on $w=sv/a_p$ gives the weight bound on $v$.
+Again dimensions give surjectivity.
+
+\subsection{A determinant that survives a common summand}
+
+We include the cancellation argument because the common summand
+is completely unrestricted. For a finitely generated module $L$
+over a domain $R$, take a largest nonzero evaluation determinant
+\[
+            d=\det(b_i(z_j))_{1\le i,j\le h},
+        \qquad b_i\in L^*,\quad z_j\in L.
+\]
+Here largest refers to the size $h$, with determinant $1$ in size
+zero. The size is bounded by the number of generators, by passing
+to the fraction field. Let $I$ be the ideal generated by these
+determinants for the fixed rows $b_i$ and arbitrary columns in
+$L$.
+
+For every $f\in L^*$, expansion in the first column after adjoining
+the row $f$ and a variable column $z$ shows $df=\sum_i c_i b_i$
+for some $c_i\in R$. Call such a system of rows full if one nonzero
+denominator works for all $f$. If two full systems of the same
+size have nonzero determinant ideals $I,I'$, then
+\[
+                            aI=bI'\qquad(a,b\ne0).
+\]
+Indeed multiply each row of the second by the first denominator
+and express it in the first system. Take determinants, so the
+multipliers are the determinant of the coefficient matrix and
+the denominator to power $h$. The latter product ideal is nonzero,
+hence so is the former multiplier. The argument also applies after
+transporting rows by an isomorphism.
+
+Adjoin a nonzero ideal $J$ to the module and the inclusion $J\to R$
+to the rows. The new ideal is $JI$ by Laplace expansion and evaluation
+on separate blocks. Fullness persists because $s f(u)=u f(s)$
+for any $s,u\in J$, and we can fix $s\ne0$. In particular adjoining
+a free module of rank one leaves $I$ unchanged.
+
+\begin{lemma}[Denominator test]\label{fw:lem:norm-test}
+In $R$, if $I\ne0$ is an ideal, $a\ne0$ and
+$w I\subseteq a I$, then $a$ divides $w$.
+\end{lemma}
+\begin{proof}
+The smooth affine curve has integrally closed coordinate
+ring. Multiplication by $w/a$ stabilizes the finite nonzero
+module $I$, so the determinant trick makes $w/a$ integral over
+$R$. Explicitly, write its action on a generating set as a
+matrix over $R$. The characteristic polynomial annihilates $I$,
+hence vanishes at $w/a$.
+
+For the short equation $c=0$ one can see this without using
+normality. Let $N$ be the norm to $k[x]$. The ideal generated
+by the $N(z)$, $z\in I$, is nonzero and principal. Multiplication
+by $N(w)$ takes it into its multiple by $N(a)$, whence
+$N(a)\mid N(w)$. Multiply the given inclusion by the conjugate
+of $a$ to reduce to denominator $d=N(a)$ and numerator
+$u+vy$. Apply this norm divisibility to the numerator and
+to its translate by $d$. Thus $d^2$ divides both
+\[
+                     u^2-v^2f,\qquad (u+d)^2-v^2f .
+\]
+The short smooth equation has characteristic different from two.
+Subtract to get $d\mid u$ and hence $d^2\mid v^2f$. Smoothness
+makes $f$ squarefree, so $d\mid v$. Cancel the conjugate of $a$.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{fw:thm:elliptic}]
+Apply Lemmas~\ref{fw:lem:family} and~\ref{fw:lem:recover-ell} to
+\eqref{fw:eq:moving}. Both sides have the same Hom dimension
+against each finite $T(V)$. Thus
+\[
+ R^r\oplus\bigoplus_i J_{-t_i}\oplus J_{-z}\oplus L
+            \simeq R^{2r}\oplus J_{-w}\oplus L .
+\]
+Write $P=J_{-z}\prod_i J_{-t_i}$, $Q=J_{-w}$.
+The determinant argument gives $aQI=bPI$ for nonzero $a,b$
+and $I\ne0$. Multiply by $Q^{-1}$. Every element of
+$(b/a)PQ^{-1}$ stabilizes $I$, so belongs to $R$ by
+Lemma~\ref{fw:lem:norm-test}. Interchanging sides gives
+$(b/a)P=Q$.
+
+Finally $p\mapsto[J_p]$ is an injective homomorphism to the
+ideal class group. The product formulas for vertical lines
+and \eqref{fw:eq:line-ideals} give the group law, including
+tangents. If $J_p=(h)$ at a finite point, multiplication by
+$h$ on the free $k[x]$-module $R$ has cokernel of dimension
+one over $k$. By Smith form this dimension is the degree
+of its determinant, the weight of $h$. There is no element
+of weight one. Thus $[P]=[Q]$ implies
+$w=z+\sum_i t_i$. Taking $z=w=O$ gives the other necessity,
+since we can add a common summand.
+\end{proof}
+
+\subsection{A comparison in the other direction}
+On the short cubic, for $t$ of infinite order, we also have
+\[
+                   2M_7\le_{\rm H}N_3(t)\oplus M_{11}
+\]
+with no certificate at any positive multiplicity. To see this,
+put $p=-(j+3)t$, $q=(j+4)t$ and use the functions $F,G$
+from \eqref{fw:eq:line-ideals}. There is an exact sequence
+\[
+       0\to N_3(t)\to N_5(p)\oplus N_9(q)\to M_{11}\to0
+\]
+given by $u\mapsto(a_pu,-Gu/a_t)$ and $(v,w)\mapsto v+Fw/a_q$.
+In the kernel $v$ vanishes at $-p,t$ as well as $p$, so
+$v/a_p$ is the required preimage. The weight bounds and
+surjectivity follow as in Lemma~\ref{fw:lem:elliptic-steps}.
+Choose $j\ge0$ with $[N_9((j+3)t),X]\le[N_9((j+4)t),X]$.
+Such a step exists in every sequence of nonnegative integers.
+Apply \eqref{fw:eq:vertical} at $j=5$ with point $p$, then
+the last sequence, to obtain the Hom inequality.
+The family test would now give a principal power of $J_{-t}$.
+The two dimension vectors are $(14,20)$.

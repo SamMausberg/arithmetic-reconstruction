@@ -1,0 +1,18 @@
+python3 checks/witnesses/curves/elliptic_fields.py --extended
+F_2  16/16 smooth models, d = (4, 5, 8)
+  672 short exact sequences at both vertices, including 24 flex cases and 24 first sequences at nonzero points of order two.
+  712 Hom dimensions on two-dimensional modules verified.
+F_3  162/162 smooth models, d = (4, 5, 8)
+  11826 short exact sequences at both vertices, including 324 flex cases and 648 first sequences at nonzero points of order two.
+  13932 Hom dimensions on two-dimensional modules verified.
+F_5  2500/2500 smooth models, d = (4, 5, 8)
+  394500 short exact sequences at both vertices, including 6000 flex cases and 24000 first sequences at nonzero points of order two.
+  511000 Hom dimensions on two-dimensional modules verified.
+F_7  128/14406 smooth models, d = (4, 5, 8)
+  36126 short exact sequences at both vertices, including 342 flex cases and 1896 first sequences at nonzero points of order two.
+  48572 Hom dimensions on two-dimensional modules verified.
+python3 checks/witnesses/curves/chord_ideals.py --extended
+F_2 {'models': 16, 'vertical products': 32, 'ramified': 8, 'annihilator tests': 128, 'split lines': 24, 'double and simple': 16, 'flexes': 8, 'chord products': 48}
+F_3 {'models': 162, 'vertical products': 486, 'ramified': 108, 'annihilator tests': 4374, 'split lines': 459, 'double and simple': 270, 'flexes': 108, 'chord products': 918}
+F_5 {'models': 2500, 'vertical products': 12500, 'ramified': 2000, 'annihilator tests': 312500, 'split lines': 16250, 'double and simple': 8500, 'flexes': 2000, 'chord products': 32500}
+F_7 {'models': 14406, 'vertical products': 100842, 'ramified': 12348, 'annihilator tests': 4941258, 'split lines': 165669, 'double and simple': 76146, 'flexes': 12348, 'chord products': 331338}

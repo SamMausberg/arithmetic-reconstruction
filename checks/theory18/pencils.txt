@@ -1,0 +1,7 @@
+degree 2 irreducibles 1 optimal charge 0
+degree 3 irreducibles 2 optimal charge 3
+degree 4 irreducibles 3 optimal charge 8
+degree 5 irreducibles 6 optimal charge 25
+degree 6 irreducibles 9 optimal charge 48
+262 direct rank and deletion checks with and without padding
+1600 generic minor exception bounds on sampled probes

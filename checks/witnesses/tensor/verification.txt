@@ -1,0 +1,20 @@
+End quotient over F_2, m = 3 factors = 1 multiplicity histogram {0: 24, 1: 6}
+End quotient over F_2, m = 3 factors = 2 multiplicity histogram {0: 30}
+End quotient over F_2, m = 4 factors = 2 multiplicity histogram {0: 28, 1: 2}
+End quotient over F_2, m = 4 factors = 3 multiplicity histogram {0: 30}
+End quotient over F_2, m = 5 factors = 3 multiplicity histogram {0: 30}
+End quotient over F_2, m = 5 factors = 4 multiplicity histogram {0: 30}
+Sharp hyperplane examples m = 3,4,5 and doubled circuit verified
+Labelled extremal line products over F_2, m = 3: 1
+Labelled extremal line products over F_2, m = 4: 3
+Labelled extremal line products over F_2, m = 5: 15
+Labelled extremal line products over F_3, m = 3: 1
+Labelled extremal line products over F_3, m = 4: 4
+Labelled extremal line products over F_3, m = 5: 25
+Labelled extremal line products over F_5, m = 3: 1
+Labelled extremal line products over F_5, m = 4: 6
+Labelled extremal line products over F_5, m = 5: 51
+Ordinary binary powers over F_2, n = 1..31: 5 circuits / 5 normalized sets
+Ordinary binary powers over F_4, n = 1..31: 14 circuits / 35 normalized sets
+Ordinary binary powers over F_8, n = 1..31: 17 circuits / 330 normalized sets
+Ordinary binary powers over F_16, n = 1..31: 26 circuits / 3876 normalized sets

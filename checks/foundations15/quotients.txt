@@ -1,0 +1,2 @@
+F2^3: 3472 families, 875 distributive. Exact defect checked on 875 families, 105 nonzero.
+F2^4: 750 families, 244 distributive. Exact defect checked on 323 families, 79 nonzero.

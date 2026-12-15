@@ -1,0 +1,2 @@
+Disjoint diagonal terms: 487963
+Disjoint bordered terms: 50769

@@ -1,0 +1,3 @@
+§I.E, p. 3. The discussion is of the algorithm of Shum et al. for the original spaces.
+This culminated in a quadratic time algorithm (with nearly cubic time preprocessing) to encode these codes.
+The number of places in the indicated splitting locus is q^n(q^2−q).

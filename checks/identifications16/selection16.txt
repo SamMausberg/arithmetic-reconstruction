@@ -1,0 +1,14 @@
+F2, n=1, 2 instances, 4 budgets, 4 strict extensions, rank-critical 0, dot-critical 0
+F2, n=2, 4 instances, 12 budgets, 5 strict extensions, rank-critical 2, dot-critical 2
+F2, n=3, 16 instances, 64 budgets, 52 strict extensions, rank-critical 5, dot-critical 5
+F2, n=4, 128 instances, 640 budgets, 542 strict extensions, rank-critical 37, dot-critical 36
+F2, n=5, 2048 instances, 12288 budgets, 11867 strict extensions, rank-critical 475, dot-critical 483
+F3, n=1, 2 instances, 4 budgets, 4 strict extensions, rank-critical 0
+F3, n=2, 6 instances, 18 budgets, 5 strict extensions, rank-critical 3
+F3, n=3, 54 instances, 216 budgets, 164 strict extensions, rank-critical 25
+F3, n=4, 1458 instances, 7290 budgets, 6389 strict extensions, rank-critical 430
+K(2,2,1) has costs (2,3) and every deletion has costs (2,2).
+F2, 30-vertex clique reduced to 6, 7 extending diagonals.
+F3, 30-vertex clique reduced to 6, 13 extending diagonals.
+F2, K(20,20) reduced to 8, 9 rank witnesses, 9 Gram witnesses.
+All rank, Gram cost, critical size and extension tests passed.

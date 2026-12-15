@@ -1,0 +1,5 @@
+n=1: 1 ordered pairs, break bound 0
+n=2: 3 ordered pairs, break bound 1
+n=3: 19 ordered pairs, break bound 3
+n=4: 213 ordered pairs, break bound 6
+n=5: 3781 ordered pairs, break bound 10

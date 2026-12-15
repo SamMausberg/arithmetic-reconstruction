@@ -1,0 +1,446 @@
+\input{notation}
+\section{Distance matrices of subspaces}\label{sec:metricembed}
+
+Let $G$ be a finite connected graph, with shortest path distance $d$. We study realizations of its vertices by matrices $M_x$ over $\F_p$ satisfying
+\[
+                        \rk(M_x-M_y)=h\,d(x,y)
+\]
+for all pairs and some positive integer $h$. The common matrix size is unrestricted. Passing from a code to the table of all distances forgets the origin, dimension and coordinates. The complete tables from Theorem~\ref{completegap} let us recover the data we need despite these losses.
+
+For subspaces in one vector space write
+\[
+             d_S(X,Y)=\dim X+\dim Y-2\dim(X\cap Y).
+\]
+This is the usual subspace distance of coding theory. The graph of a linear map gives the familiar passage from rank distance to subspace distance \cite[Proposition~4]{skklift}.
+
+\begin{theorem}\label{metricundecidable}
+For each fixed prime $p$ the matrix question is undecidable, even for bipartite graphs of diameter five with two vertices $o,t$ such that
+\[
+                     d(o,x)+d(x,t)=5\quad\text{for every }x.
+\]
+One may require the matrices to be symmetric. The same is true for labels by subspaces with $d_S(X_x,X_y)=h\,d(x,y)$, whether or not all the subspaces are required to have the same dimension.
+\end{theorem}
+
+\subsection{Recovering the origin}
+
+Consider subspaces $U,W$ and write $K=U\cap W$. The equality
+\[
+       d_S(U,X)+d_S(X,W)=d_S(U,W)
+\]
+holds exactly when $K\subseteq X$ and $X=(X\cap U)+(X\cap W)$. Indeed half the excess on the left is
+\[
+  \dim\frac{X}{(X\cap U)+(X\cap W)}
+          +\dim\frac{K}{X\cap K}.
+\]
+Modulo $K$, the two summands of $X$ now lie in complementary spaces $U/K,W/K$. Replace the first summand by its annihilator in $(U/K)^*$, leaving the other unchanged. Subspace distance adds on direct sums, and annihilators preserve it. Thus on the whole interval this operation preserves distances, sends $U$ to zero and $W$ to the whole space of dimension $d_S(U,W)$.
+
+In particular, if distances are scaled by $h$, the spaces after the change have dimensions $h\,d(o,x)$ and intersection dimensions
+\[
+               \tfrac h2\bigl(d(o,x)+d(o,y)-d(x,y)\bigr).
+\]
+For fixed $h$ over a finite field this gives a finite decision procedure for interval metrics, irrespective of any initial ambient dimension.
+
+\subsection{Five dimensions per copy}
+
+We use the undecidable family of partially prescribed incidence tables in the proof of Theorem~\ref{completegap}. At size $h$ the points are images of injections $v_i:V\to C$ and the lines kernels of surjections $w_j:C\to V$, with $V=\F_p^h$ and $C=V^3$. At a tested pair we require $w_jv_i$ to be zero or invertible. We will encode this problem by a complete table of dimensions and pairwise intersections in ambient dimension $5h$. We may extend scalars to any finite extension during the construction. Restriction of scalars then multiplies all dimensions, including $h$, by the extension degree.
+
+Work in $C\oplus D$, with $D=V\oplus V$ and coordinates $(c,x,y)$. Mark zero and the whole space, denoted by $o,t$, as well as $C,D$ and
+\[
+\begin{array}{ll}
+ A_\infty=\{(0,0,y)\}, & A_j=\{(0,x,\alpha_j x)\},\\
+ S_j=C\oplus A_j, & T_i=\{(v_i(x),x,y)\},\\
+ H_j=\ker\big((c,x,y)\mapsto w_j(c)+\lambda_j(y-\alpha_j x)\big).
+\end{array}
+\]
+Mark $R_{ij}=T_i\cap S_j=\{(v_i(x),x,\alpha_j x)\}$ only at a tested pair.
+
+Take distinct scalars $\alpha_j$. First rescale each $v_i$ by a nonzero scalar so that $v_i-v_k$ is injective whenever $i\ne k$. At each step a maximal minor with nonzero leading coefficient excludes only finitely many scalars. Next choose nonzero $\lambda_j$ so that
+\[
+                w_jv_i+\lambda_j(\alpha_k-\alpha_j)1_V
+\]
+is invertible for every marked $R_{ik}$ with $k\ne j$. Again each determinant excludes only finitely many values. All choices are therefore possible in a finite extension.
+
+Here is the complete table in units of $h$. Set the ranks of $C,D,A,S,T,H,R$ to $3,2,1,4,2,4,1$ respectively, including $A_\infty$ among the $A$'s. Use the indicated containments
+\[
+ A_a\subset D,\quad A_j,C\subset S_j,\quad A_j\subset H_j,\quad
+ A_\infty\subset T_i,\quad R_{ij}\subset S_j,T_i.
+\]
+Also put $R_{ij}\subset H_j$ for a required incidence. Include the relations to $o,t$ and take transitive closure. For each pair $X,Y$ with ranks $a,b$ prescribe
+\[
+       c_{XY}=\max\{a+b-5,\ \text{ranks of all named common lower spaces}\}.
+\]
+To verify this rule, the hyperplane rows of distinct $H_j$ are jointly onto already on $D$. Each $H_j$ cuts $C,D,S_k,T_i$ in codimension $h$, contains exactly its own tag $A_j$ among the $A$'s, and meets $R_{ik}$ in zero except for prescribed incidences. Distinct $T_i$ intersect in $A_\infty$ by injectivity of the differences. The intersection $T_i\cap S_j$ has dimension $h$ even for an untested pair. The rest follows from the distinct slopes and the injectivity of each $v_i$.
+
+Conversely $C,D$ must be complementary. Project each $T_i$ to $C$ along $D$. Its image is a point of dimension $h$, since $T_i\cap D$ has dimension $h$. Each marked $R_{ij}$ projects isomorphically onto this point because $R_{ij}\cap D=0$. Since $S_j=C\oplus A_j$ and $A_j\subset H_j$, membership in $H_j$ on $R_{ij}$ is equivalent to membership of the projection in $C\cap H_j$. These projected points and lines recover every test.
+
+\subsection{Realization by graph distances}
+
+Use $a+b-2c_{XY}$ as the prescribed distance. If the metric tests fail, the original instance is impossible and we can answer it directly. Join every comparable pair in the displayed order by a path of length equal to its rank difference, using fresh internal vertices. This bipartite graph has the prescribed distances on the original vertices. Indeed each such path realizes the prescribed endpoint distance. Conversely the formula for $c_{XY}$ gives a shortest route via a common lower vertex or via $t$. All vertices lie on a length-five geodesic from $o$ to $t$, so the diameter is five.
+
+No extra obstruction is introduced by the internal vertices. For a path from $A$ to $B$, choose a generic complete chain of intermediate spaces inside $B/A$ at the prescribed ranks. For an intermediate rank $z$ and each earlier space $Y$ outside this path, the corresponding intersection rank in units of $h$ is
+\[
+         c_{ZY}=\max\{c_{AY}, c_{BY}-(b-z)\},\qquad b=\dim B/h .
+\]
+Indeed the intersection with $((B\cap Y)+A)/A$ has the smallest dimension permitted by the dimension formula. For each $Y$ and $z$ this is a nonempty open condition on a basis of $B/A$, as seen by choosing the basis in reverse order to one adapted to the subspace. Finitely many such conditions hold together over the algebraic closure and hence over a finite extension. The resulting distance to $Y$ is the shorter of the two routes through $A$ and $B$. Distances within the path are differences of ranks. This proves the assertion by adding one path at a time. Conversely the two endpoints of the graph allow us to recover every original dimension and intersection by the interval argument.
+
+\subsection{Symmetric matrices and equal dimensions}
+
+In fact the matrices can be required to be symmetric. Give the ambient space $E$ a symmetric bilinear form $G$ nonsingular on $E$ and on every subspace $X$ in our finite family. Over a finite extension this is possible even in characteristic two. Each restriction determinant is a nonzero polynomial in the entries of a symmetric matrix, as one sees in a basis adapted to that particular $X$. Their product is nonzero.
+
+Write $P_X$ for orthogonal projection onto $X$. Then $GP_X$ is symmetric and
+\[
+ \ker(P_X-P_Y)=(X\cap Y)\oplus (X^\perp\cap Y^\perp).
+\]
+Indeed the common projection gives the first summand and the residue gives the second. Taking dimensions yields
+\[
+                         \rk(GP_X-GP_Y)=d_S(X,Y).
+\]
+To descend a symmetric form, compose its values with any nonzero $\F_p$-linear functional from the extension to $\F_p$. Its radical is unchanged as a set, since a nonzero row attains every value. This works on differences as well. Thus restriction of scalars multiplies all ranks by the same extension degree.
+
+Conversely the graph of a matrix has subspace distance twice the rank distance from any other such graph. All graphs have the same dimension. For symmetric maps $E\to E^*$ they are even Lagrangian for the alternating form $(x,f),(y,g)\mapsto f(y)-g(x)$. Hence the negative decision result holds with either of these added requirements. This proves Theorem~\ref{metricundecidable}.
+
+No computable function of the number of vertices bounds the least admissible scale on positive instances. For subspaces a bound would give a finite search by the interval argument. For matrices, translate one label to zero. The sums of the column and row spaces then each have dimension at most the sum of the distances to that label. Bases of these two sums compress all matrices simultaneously without changing ranks. For symmetric forms one can instead quotient by the common radical, of codimension bounded by the same sum.
+
+In particular the positive instances can be enumerated by a search through scales. There is no sound, complete and effectively checkable system of finite certificates for the negative instances. Otherwise parallel searches would decide the problem.
+
+\subsection{Local realizations at one prescribed scale}
+
+\begin{corollary}\label{metriclocal}
+Theorem~\ref{metricundecidable} still holds under the following promise. Write $m$ for the number of vertices and let $r$ be the least positive integer with $p^r>100m^2$. Every restriction of the distance table to at most $m/15$ vertices is realizable by subspaces and by symmetric matrices at scale $r$, and by equal-dimensional subspaces at scale $2r$.
+\end{corollary}
+\begin{proof}
+Use the matrix equations of Theorem~\ref{completegap}. Introduce one further unknown $z$ and replace every equation $f=0$ by $zf=0$. In the point and line construction of Theorem~\ref{blockequivalence} this has a scalar solution with $z=0$. Require the point $P_z$ to equal the frame point $I$ by a path of $L$ equality tests as in the proof of Theorem~\ref{localchainhard}. This restores the original problem in every dimension. Indeed two lines of dimension $2h$ in dimension $3h$, separated by an $h$-space in one and transverse to the other, intersect in dimension exactly $h$.
+
+Each link has six comparisons. Delete any one of them and its two endpoints can be chosen arbitrarily at size one. If a distinguishing comparison is missing, take the two lines equal through the endpoints. If an endpoint comparison is missing, take one line through the endpoints and a distinct second line through the endpoint still required on both. In each case choose the distinguishing point to meet the remaining tests. Hence a single missing comparison suffices to admit the scalar solution, with the two runs of point copies taking the values $P_0$ and $I$.
+
+In the complete table every comparison has a separate rank-one space $R_{ij}$. If this space is omitted, the scalar construction of the remaining table needs no answer at that pair. In particular all original triples of vertices have realizable distances when $6L>3$, so the metric tests pass.
+
+Write $m_0$ for the vertex count from the construction before the path is added, including subdivisions. Each link adds at most two point labels, two line labels and six comparisons, hence at most $2+3\cdot 2+6=14$ original metric vertices. Each such vertex contributes three internal vertices on its two paths to $o,t$ together. Apart from these, the paths from $A_j$ to $S_j,H_j$ contribute at most eight internal vertices per link. The paths from $R_{ij}$ to $S_j$ contribute twelve, and those from $R_{ij}$ to $H_j$ at most ten since just five comparisons are incidences. Every other new comparable pair differs in rank by one. Thus $m\le m_0+86L$. Take $L>m_0$.
+
+Given at most $m/15$ vertices, retain the endpoints of each subdivision path they touch in its interior. Every such path touches at most one $R_{ij}$ at its ends, since the latter all have rank one. Thus fewer than $6L$ comparison spaces are required. Use the scalar solution with a missing comparison and construct the table omitting that space. Insert the required paths as before. This realizes the original distances on the selected vertices, even if the shortest paths between them visit omitted vertices.
+
+The scalar choices and flags can all be made over $\F_{p^r}$. For the scalars each step excludes at most $m+1$ values. For each new path choose a basis of the quotient by avoiding zeros of the product of its determinant and one maximal minor per earlier space and intermediate rank. There are at most four intermediate ranks and each minor has degree at most five. The product is nonzero and has degree below $100m^2$. The same bound works for the form in the projection construction, using one restriction determinant per space. A nonzero polynomial of degree below the field size cannot vanish everywhere, by induction on the variables. Restriction of scalars gives the stated scales.
+\end{proof}
+
+\subsection{Realization at unit scale}
+
+Over a fixed finite field the interval argument bounds the number of distinct labels for a given diameter at scale one. We allow the diameter to grow logarithmically. This leaves room for a table in which almost every label can be retained without seeing the obstruction.
+
+\begin{theorem}\label{metricfixed}
+Fix a prime $p$ and an integer $k\ge 2$. On integer metrics with $m$ labels, diameter $O(\log m)$ and all labels on a single interval from $o$ to $t$, the following problems are $\mathrm{NP}$-complete.
+\begin{enumerate}
+\item Can one realize the distances exactly by ranks of matrix differences over $\F_p$, with or without the requirement of symmetry?
+\item Can one realize the distances exactly by $d_S$ over $\F_p$, or twice the distances by $d_S$ on spaces of equal dimension?
+\end{enumerate}
+In the reduced instances the distances have greatest common divisor one and every restriction to at most $m-m^{1/k}$ labels has all the indicated realizations. The negative instances produced by the reduction admit no positive integral scale for any of the problems.
+\end{theorem}
+
+\begin{proof}
+The preceding dimension bounds give polynomial certificates. For equal dimensions, quotient by the intersection of the endpoint spaces inside their sum. This preserves both distances and equality of dimensions.
+
+Encode Boolean circuit satisfiability by the equations $x^2=x$ on inputs, requiring all inputs to commute. Use $xy$ for AND, $1-x$ for NOT and require output $1$. In any positive dimension, repeatedly splitting into image and kernel decomposes the space into simultaneous zero-one eigenspaces. At least one is nonzero and supplies a satisfying assignment. Conversely a satisfying assignment gives a scalar solution. Use one variable per gate to keep the equations short.
+
+Apply the switch and path construction of Corollary~\ref{metriclocal} to these equations. Keep only the original table in five dimensions, without subdivision. Denote by $m_0$ the number of labels before adding the path. Take $L=(m_0+2)^k$ links, and let $m$ count all labels including one further label to be added at the end. Thus $m\ge L$, and $m$ is polynomial in the circuit size for fixed $k$.
+
+We claim that deleting \emph{any one} of the labels added by the path makes the rest of the table realizable in dimension five over $\F_{p^r}$, for the least positive $r$ with $p^r>100m^2$. Put the switch at zero. When a link breaks, give the two runs of copies the values $P_0$ and $I$, as before. The case of a missing $R_{ij}$ was proved in Corollary~\ref{metriclocal}. If $H_j$ is missing, drop every comparison on that line. The other line can pass through both endpoints with the distinguishing point on or off it as required. Take its slope as usual for $A_j,S_j$ and the column of spaces $R_{ij}$. No test of membership in $H_j$ remains.
+
+If $T_i$ is missing, replace its point by separate copies, one for each comparison involving it. For an internal point use $P_0$ on the left link and $I$ on the right. For a distinguishing point take both lines through the two endpoints and use separate points on and off this line. Construct the table for the split points and then forget their $T$'s. The affected $R$'s still have distinct line indices and are pairwise disjoint. All remaining entries are unchanged.
+
+It remains to omit $A_j$ or $S_j$. We identify each scalar injection $v_i$ with $v_i(1)$. Take the other line of this link through the distinct endpoints $P_0,I$. Choose the distinguishing point distinct from both endpoints, on or off this other line as required. Take a functional $w_j$ nonzero on the three points. Rescale their three representatives so that
+\[
+                 w_j(v_i)=1
+       \quad\Longleftrightarrow\quad
+                 \text{the comparison with $j$ requires incidence}.
+\]
+These representatives remain distinct. Choose all remaining representatives afterwards as before. Their rescaling does not alter any homogeneous test.
+
+Use slope zero in the row for $H_j$ and slope one for the column of $R$'s. More precisely put
+\[
+       H_j=\ker(w_j(c)-y),\qquad R_{ij}=\langle(v_i,1,1)\rangle.
+\]
+If $A_j$ remains, use $\langle(0,1,0)\rangle$ for it. If $S_j$ remains, use $C\oplus\langle(0,1,1)\rangle$. Thus $A_j\subset H_j$ or $R_{ij}\subset S_j$, whichever is required. When $S_j$ remains, $H_j$ still cuts it in codimension one, since $w_j$ is onto on $C$. In particular the entry for $H_j,S_j$ does not force their slopes to agree.
+
+Choose all other slopes distinct, avoiding $0,1$ and the values $w_j(v_i)$ for all points. This keeps $H_j$ disjoint from every $R_{i\ell}$ with $\ell\ne j$. On $D$ its row is independent of each other row. It cuts every $T_i$ in codimension one by the free $y$ coordinate. For the other rows choose the coefficients $\lambda_\ell$ as before, using slope one on the exceptional column. These choices exclude fewer than $3m+10$ values at any step. This verifies the claim.
+
+Every triple of labels in the original table misses some path label, so the distances form a metric. Multiply them by $r$. Add a new endpoint $t'$ at distance $1+d(t,x)$ from each old label $x$, where $d$ denotes the scaled distance. This preserves the interval property and gives gcd one. To realize $t'$ use the old top with one extra independent dimension, or its matrix with a further diagonal entry $1$ while the other matrices receive a zero. Taking graphs gives equal dimensions at twice the distances.
+
+A satisfying assignment realizes the full table by the scalar construction over $\F_{p^r}$ followed by restriction of scalars. The same construction works with any one path label missing, including the construction of symmetric matrices since the product of restriction determinants still has degree at most $5m$. A selection of at most $m-m^{1/k}$ labels omits a path label because $m^{1/k}\ge m_0+2$. Conversely, a full realization at any positive scale recovers the incidence tests by the interval formula, using graph lifting for matrices and discarding $t'$. The commuting idempotents then give a satisfying assignment.
+\end{proof}
+
+\begin{corollary}\label{nearchain}
+Fix a prime $p$ and an integer $k\ge2$. For a chain of $l$ arrows the assertions of Theorem~\ref{localchainhard} hold with the following stronger requirements.
+\begin{enumerate}
+\item The matrices have size $O(\log l)$.
+\item Every restriction to at most $l+1-(l+1)^{1/k}$ vertices is realizable.
+\item In a negative instance even multiplying all multiplicities by the same positive integer cannot give a realization.
+\end{enumerate}
+In the mixed characteristic version the order of every group is polynomial in $l$.
+\end{corollary}
+\begin{proof}
+Use the five-dimensional table in the proof of Theorem~\ref{metricfixed}, before adjoining $t'$. There are $l=m-1$ labels. Take their dimensions and intersections multiplied by $r$, in ambient dimension $5r$. Make $C$ the first summand and $D$ the last. Use the initial lists and \eqref{pairpartition} with $N=1$ so that one further vertex represents the initial lattice. A full realization, even at a multiple, gives all intersections and recovers a satisfying assignment.
+
+Any restriction of the stated size misses one label introduced by the path, since the other labels including the initial lattice number just $m_0+1$. The deletion argument realizes all the remaining summands at the original scale $r$. Choose coordinates adapted to $C,D$. The lattices in Section~\ref{sec:allpositions} give the prescribed lists, including products skipping the missing summand. The same inclusions for $F=1$ as in Corollary~\ref{chainramification} work at every retained lattice. Since $r=O(\log l)$, the group order $p^{5r}$ is polynomial in $l$.
+\end{proof}
+
+The same deletion argument also applies to the undecidable family before subdivision. Start from arbitrary matrix equations as in Theorem~\ref{completegap}, use the same switch and take $L=(m_0+2)^k$. The full table can be realized at some common scale exactly when the equations have a solution in some positive size. Indeed any solution gives the table over a finite extension, and restriction of scalars absorbs the extension degree in that scale. Every restriction of the size in the corollary still works at the prescribed $r$ by the scalar solution with switch zero. Thus even on this family no computable cutoff for the common multiplier can suffice.
+
+% ten11
+\section{The linear rank cone on ten labels}\label{sec:tenrank}
+
+For a list of $k$ subspaces write $r(A)$ for the dimension of the sum of the spaces with labels in $A$. For a nonempty collection $\mathcal F$ of fields let $C_k(\mathcal F)$ be the closed convex cone generated by these vectors, allowing all finite ambient dimensions over fields in $\mathcal F$. A finite list of homogeneous linear inequalities would describe the cone exactly if it were polyhedral.
+
+Sun proves nonpolyhedrality, and in fact nonsemialgebraicity, for $k\ge 11$ \cite[Appendix B, Theorem~3]{sunrank}. His bound of ten for nonclosedness concerns the conic hull \emph{before} closure. He asks for the first nonpolyhedral closed cone \cite[\S10]{sunrank}.
+
+Two computations dated 12 December 2026 in Mergen's collection
+\cite{mergenrank} also give the ten-label bound. Setting the
+invariance defect of the seed to zero in Claim~2 of the second
+computation gives \eqref{tenclosed}, with the same cyclic examples.
+We give the argument with a different choice of the five graphs.
+
+\begin{theorem}\label{tenrank}
+For every nonempty $\mathcal F$, the cone $C_k(\mathcal F)$ is not semialgebraic for $k\ge 10$. In particular no finite list of linear rank inequalities suffices, even over one fixed field.
+\end{theorem}
+
+It suffices to take ten labels. Projection onto ten labels maps
+the larger closed cone onto this one, since adjoining zero spaces
+gives a linear section. Thus semialgebraicity of the larger cone
+would imply that of the smaller. Since the cone is polyhedral through
+five labels \cite[\S10]{sunrank}, the first failure lies between six
+and ten. Its exact location remains open.
+We compute a projection of a linear section exactly. Its first
+boundary points, in coordinates $(p,s,v)$, are
+\[
+                         (1,1,1),\quad (3,2,1),\quad (7,3,1).
+\]
+To see the middle point, take the vectors on seven cyclic positions
+whose coordinates sum to zero. Let $P$ consist of these vectors on
+positions $1,2,3,4$ and $S$ of those on $1,2,4$. Doubling permutes
+the three positions of $S$. Translation by four puts the support of
+$P$ across the circle, with one position in common. The two spaces
+intersect trivially, since a vector supported on one position and
+of sum zero vanishes. Translating twice moves the interval by just
+one step. Thus $\dim P=3$, $\dim S=2$ and $\dim(P+T^2P)-\dim P=1$,
+where $T$ is translation by four.
+
+\subsection{Counting the lost dimensions}
+
+Let $M,T$ be automorphisms in dimension $D$ and let $S,P$ have
+dimensions $s,p$. Write $[X:Y]=\dim(X+Y)-\dim Y$ and put
+\[
+ v=[T^2P:P],\qquad e=\rk(MT-T^2M)+[MS:S]+[S:P]+\dim(P\cap TP).
+\]
+Sun's estimate \cite[Lemma~2]{sunrank} gives
+$s\le 2^{-L}D+L(v+e)$ for each integer $L\ge0$. Keep the first
+translate separate. Put $K_j=\sum_{0\le i<j}T^iS$,
+$B_j=\sum_{0\le i<j}T^{2i}S$ and $b_j=\dim K_j$.
+Moving $M$ past one $T$ at a time gives
+\[
+ [MK_j:B_j]\le j[MS:S]+(j-1)\rk(MT-T^2M),\qquad
+ [B_j:P]\le j[S:P]+(j-1)v .
+\]
+Indeed the first discrepancy is covered by $j$ even translates
+of a supplement for $MS$ modulo $S$ and $j-1$ of the image of
+$MT-T^2M$. The second uses the same telescoping for $T^2P$.
+Since $K_{2j}=B_j+TB_j$, using $B_j\cap P$ and its translate gives
+\[
+ b_j\le p+(j-1)v+je,\qquad
+ b_{2j}\ge 2b_j-2(j-1)v-2je .
+\]
+Divide by $2j$ and sum over $j=1,2,\ldots,2^{L-1}$ through powers
+of two. With $b_{2^L}\le D$ this recovers Sun's estimate. With
+the first inequality instead we get
+\begin{equation}\label{tenbound}
+ 2^Ls\le p+\big(2^L(L-1)+1\big)v+2^L(L+1)e .
+\end{equation}
+
+\subsection{Encoding two operators by ten subspaces}
+
+Use four axes $E_0,\ldots,E_3$, five graphs $G_0,\ldots,G_4$ and one space $U$. In expressions involving $r$, a sum denotes the union of the indicated labels. Write $E$ for the sum of the axes, $E_{\hat i}$ for the sum omitting $i$, and $E_{\hat i\hat j}$ for the sum omitting $i,j$. Let $N$ be the rank of all labels. Impose
+\[
+ r(E)=\sum_i r(E_i)=N,\qquad
+ r(E_{\hat i}+G)=r(E_{\hat i})+r(G)=N
+\]
+for every $i$ and graph $G$. Thus every graph projects isomorphically to each axis, and all axes have dimension $D=r(E_0)$. Set
+\[
+ p_i=r(E_{\hat i}+U)-r(E_{\hat i}),\qquad \sum_i p_i=r(U).
+\]
+The last equality forces $U=\bigoplus_i U_i$, where $U_i$ is its projection onto $E_i$.
+
+Use $G_0$ to identify all axes with the first. Write a graph as the image of the column of maps $(X_0,X_1,X_2,X_3)$, with $X_0=1$. Its map from axis $i$ to axis $j$ is $X_jX_i^{-1}$. With $A=E_{\hat i\hat j}$ put
+\[
+ \Delta_{ij}(G,H)=r(A+G+H)-r(A+G),\qquad
+ b_{ij}(G)=r(A+G+U)-r(A+G).
+\]
+In the two remaining coordinates quotient by the graph using $(x,y)\mapsto y-X_jX_i^{-1}x$. Hence $\Delta$ is the rank of the difference of the two maps, and $b_{ij}(G)=\dim(U_j+X_jX_i^{-1}U_i)$.
+
+In the table, $ij:H$ means $\Delta_{ij}(G,H)=0$ for the row being constructed. The last column is a consequence of the middle one. We write the four entries horizontally.
+\[
+\begin{array}{cll}
+ \toprule
+ G&\text{Comparisons}&(X_0,X_1,X_2,X_3)\\
+ \midrule
+ G_0&\text{choice of coordinates}&(1,1,1,1)\\
+ G_1&02:G_0,\quad 13:G_0 &(1,M,1,M)\\
+ G_2&12:G_0,\quad 03:G_1 &(1,T,T,M)\\
+ G_3&02:G_2,\quad 23:G_1,\quad 13:G_2 &(1,T^2,T,MT)\\
+ G_4&01:G_3,\quad 12:G_1,\quad 03:G_0 &(1,T^2,M^{-1}T^2,1)\\
+ \bottomrule
+\end{array}
+\]
+Indeed $M$ and $T$ are the second entries of $G_1,G_2$. In $G_3$ the last entry is $MT$ and the second entry $X$ satisfies $MTX^{-1}=MT^{-1}$. This gives $X=T^2$. Now impose just one more comparison, $23:G_2$ in row $G_4$. It says
+\[
+                       T^{-2}M=MT^{-1},\qquad\text{or}\qquad MT=T^2M .
+\]
+
+Require in addition
+\[
+ \begin{aligned}
+ b_{01}(G_0)&=p_0=p_1,& b_{23}(G_0)&=p_2=p_3,& b_{02}(G_0)&=p_0,\\
+ b_{23}(G_1)&=p_2,& b_{01}(G_2)&=p_0+p_1 .
+ \end{aligned}
+\]
+The first line gives $U=P\oplus P\oplus S\oplus S$ with $S\subseteq P$. The second gives $MS=S$ and $P\cap TP=0$. Thus the linear coordinates
+\[
+                  s=p_2,\qquad v=b_{01}(G_3)-p_0
+\]
+read off the seed dimension and the loss $[T^2P:P]$, with $e=0$. Conversely, given such $M,T,P,S$, the displayed rows and split space realize all these requirements.
+
+\subsection{The projected inequalities on the closed rank cone}
+
+The projection of this linear section of the closed cone onto
+$(D,p,s,v)$, where $p=p_0$, is exactly
+\begin{equation}\label{tenclosed}
+ D\ge 2p\ge 2v\ge0,\qquad s\ge0,\qquad
+ 2^Ls\le p+\big(2^L(L-1)+1\big)v\quad(L=0,1,\ldots).
+\end{equation}
+For necessity, normalize by $N=1$. All rank coordinates then lie in $[0,1]$. Each point of the section is a finite convex combination of limits of normalized individual rank vectors. Indeed any convex combination can be shortened by affine dependence to at most one more than the ambient dimension many terms. Pass to a subsequence on each term and coefficient.
+
+For the axes and complements the equalities set nonnegative quantities to zero, by subadditivity and monotonicity. Hence they hold separately on each limit with positive coefficient. For a sequence giving such a limit use $N$ again for its actual total dimension. An error $o(N)$ means that the error divided by $N$ tends to zero. We can change a space by subspace distance $o(N)$ without changing the limit. Intersecting the old and new spaces first proves this for every sum rank.
+
+Choose independent subspaces of the four axes successively, losing $o(N)$ dimensions in total. All axis and graph dimensions differ from $N/4$ by $o(N)$, by the complement equations. Trim the axes to their smallest remaining dimension and intersect the other spaces with their sum, of codimension $o(N)$. In each graph every projection has kernel of dimension $o(N)$. Intersect four complements to these kernels \emph{inside the graph}. All four projections on the result are injective. Complete the four projected bases separately to bases of the axes and pair the added vectors in order. This gives true graphs at cost $o(N)$.
+
+Now $\sum p_i-r(U)\ge0$ on each limit. Its vanishing on the mixture lets us replace $U$ by the sum of its projections in every contributing sequence at cost $o(N)$. The remaining comparisons are again zeros of nonnegative quantities, using
+\[
+       \Delta_{ij}\ge0,\qquad \max(p_i,p_j)\le b_{ij}\le p_i+p_j .
+\]
+They therefore hold on each limit separately. In particular paired projections of $U$ differ by subspace distance $o(N)$. Use the first and third as $P,S$.
+
+In the row calculation interpret equality of maps as agreement up to a difference of rank $o(N)$. This relation respects products and inverses, since multiplication by an isomorphism preserves rank and $X^{-1}-Y^{-1}=X^{-1}(Y-X)Y^{-1}$. Changing a map by rank $a$ changes the dimension of a sum with its image on any subspace by at most $a$. Thus the same row calculation gives $e=o(N)$ and reads $v$ up to $o(N)$. Also $2p\le D+o(N)$ by the comparison for $P,TP$, and $v\le p+o(N)$. Apply \eqref{tenbound} for each \emph{fixed} $L$, divide by $N$, and pass to the limit. Taking the convex combination and rescaling proves necessity.
+
+\subsection{Cyclic realizations of the boundary segments}
+
+For $k\ge1$ set $q=2^{k+1}-1$. Modify Sun's cycles
+\cite[Lemma~1]{sunrank} by working inside the space of vectors of
+sum zero on $\Z/q$. Let $M$ double the positions and $T$ translate
+them by $2^k$. Take $P$ and $S$ to be the subspaces supported on
+\[
+                  \{1,\ldots,2^k\},\qquad \{2^i:0\le i\le k\},
+\]
+respectively. Then $MT=T^2M$, $MS=S$ and $P\cap TP=0$ by the
+one-position overlap. Since $T^2$ translates by one, $P\cap T^2P$
+has codimension one in $P$. Over every field this gives
+\[
+                   (D,p,s,v)=(2p_k,p_k,k,1),\qquad p_k=2^k-1.
+\]
+
+Normalize $p=1$ and take $D=2$. On
+$1/p_{k+1}\le v\le1/p_k$ the line in \eqref{tenclosed} for $L=k$
+joins precisely the two consecutive normalized examples. Hence
+the entire segment is attained. Taking $S=0$ in both examples
+fills everything below it down to $s=0$. This also describes
+equality in each bound. At $p=1$ the line for $L=k\ge1$ has slope
+$k-1+2^{-k}$. These slopes are strictly increasing in $k$, so the
+adjacent lines exclude equality outside the stated interval.
+The line for $L=0$ touches only at $v=s=1$. At $v=0$ the inequalities
+force $s=0$, attained in the limit by compactness of normalized
+rank vectors. For larger $D$ add copies of $M=T=1$, $P=S=0$.
+This also handles $p=0$.
+
+\begin{center}
+\begin{tikzpicture}[x=6.0cm,y=3.0cm]
+  \draw[->] (0,0)--(1.12,0) node[right] {$v$};
+  \draw[->] (0,0)--(0,1.14) node[above] {$s$};
+  \node[below left] at (0,0) {$0$};
+  \draw[black!55,densely dotted] (1,0)--(1,1)--(0,1);
+  \draw[black!55,densely dotted] (1/3,0)--(1/3,2/3);
+  \node[below] at (1,0) {$1$};
+  \node[left] at (0,1) {$1$};
+  \node[below] at (1/3,0) {$1/3$};
+  \foreach \k in {1,...,11}{
+    \draw[thick] ({1/(2^\k-1)},{\k/(2^\k-1)})--
+       ({1/(2^(\k+1)-1)},{(\k+1)/(2^(\k+1)-1)});
+  }
+  \foreach \k in {1,2,3,4}{
+    \fill ({1/(2^\k-1)},{\k/(2^\k-1)}) circle (1.5pt);
+  }
+  \node[above left=1pt] at (1/3,2/3) {$k=2$};
+  \node[below right] at (1/7,3/7) {$k=3$};
+  \draw[dashed,black!65] (0,0) rectangle (.15,.46);
+  \begin{scope}[xshift=8.55cm,x=32cm,y=6.5cm]
+   \draw[->] (0,0)--(.166,0) node[right] {$v$};
+   \draw[->] (0,0)--(0,.505) node[above] {$s$};
+   \foreach \k in {3,...,12}{
+    \draw[thick] ({1/(2^\k-1)},{\k/(2^\k-1)})--
+      ({1/(2^(\k+1)-1)},{(\k+1)/(2^(\k+1)-1)});}
+   \foreach \k in {3,4,5}{
+    \draw[black!60,densely dotted] ({1/(2^\k-1)},0)--
+      ({1/(2^\k-1)},{\k/(2^\k-1)}) node[above left] {$k=\k$};
+    \fill ({1/(2^\k-1)},{\k/(2^\k-1)}) circle(1.5pt);}
+   \node[below] at (1/7,0) {$1/7$};
+   \node[below] at (1/15,0) {$1/15$};
+   \node[below] at (1/31,0) {$1/31$};
+   \node[below left] at (0,0) {$0$};
+  \end{scope}
+\end{tikzpicture}
+\par\smallskip
+{\small The upper boundary for $D=2$, $p=1$, with the region near
+the origin enlarged. The $k$th corner is $(1,k)/(2^k-1)$.}
+\end{center}
+
+Every rational point with $v>0$ is realized after
+a common scaling by direct sums over any chosen field.
+At $v=0<p$ no scaling works. Indeed $T^2$ is similar to $T$,
+so over its field $F$ the inclusion $F[T^2]\subseteq F[T]$ is equality
+by dimension. Thus $T^2P=P$ would give $TP=P$, a contradiction.
+
+If the closed cone were semialgebraic, the graph of the upper
+boundary at $D=2$, $p=1$ would be semialgebraic by
+Tarski--Seidenberg. A graph has empty interior, so a product of
+finitely many nonzero polynomials from its sign conditions must
+vanish on it. Every segment would supply a different linear factor.
+This proves Theorem~\ref{tenrank}.
+
+At $D=1$ the maximum of $s$ for $v\le\varepsilon\le1/2$ is
+obtained at $p=1/2$, $v=\varepsilon$, since every right side
+in \eqref{tenclosed} is nondecreasing in both variables.
+The segment formula gives
+$\varepsilon\log_2(1/\varepsilon)+O(\varepsilon)$ as
+$\varepsilon\downarrow0$.
+
+\emph{A shorter argument for the asymptotic.}
+One can also dispense with the exact segments. Sun's estimate
+with $L=\lceil\log_2(1/\varepsilon)\rceil$ gives the upper bound.
+For the lower bound take his original cycles \cite[Lemma~1]{sunrank}
+on $d=3(2^\mu-1)$ positions. Let $M$ double the positions and $T$
+translate by $(d+1)/2$. In the full coordinate space put
+\[
+ P=\langle e_j:3\le j\le3\cdot2^{\mu-1}\rangle,\qquad
+ S=\langle e_{3\cdot2^i}:0\le i<\mu\rangle .
+\]
+Doubling permutes the positions of $S$. The interval supporting
+$P$ misses its translate under $T$, and $T^2$ shifts it by one.
+Dividing by $d$ gives $(v,s)=(1/d,\mu/d)$. Take the largest
+$\mu$ with $d\le1/\varepsilon$. Give this point mass $\varepsilon d$
+and the trivial example $P=S=0$ the remaining mass, both at $D=1$.
+Then $v=\varepsilon$ and $s=\mu\varepsilon$, as required.
+
+This asymptotic alone excludes a semialgebraic cone. Otherwise
+the maximum as a function of $\varepsilon$ would satisfy a
+nonzero polynomial equation by the same sign argument. Choose
+a term of least total degree and, among those, of largest degree
+in the maximum. Every other term divided by it tends to zero,
+since any power of the logarithm grows more slowly than every
+positive power of $1/\varepsilon$.
+
+% results12
+% noise12

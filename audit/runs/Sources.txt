@@ -1,0 +1,14 @@
+Attachment 1 : 2215 source labels, 1912 statement and proof environments, 1026 bibliography items. Complete index coverage.
+Attachment 2 : 2097 source labels, 1788 statement and proof environments, 970 bibliography items. Complete index coverage.
+All original label addresses match the two source snapshots.
+2153 Results spans verified against the recorded source bytes.
+3700 Origins spans verified against the recorded source bytes.
+All result IDs in Origins.csv resolve.
+4 cited files located in the collection and its source archive.
+263 mathematical labels from the note and 294 current labels agree with their source addresses.
+171 Lean sources matched to Arithmetic-reconstruction-revised.zip
+1508 Lean sources matched to LeanProofs.zip
+1 Lean sources matched to Paper-and-checks.zip
+1744 inputs agree with the fresh Lean build, including 1733 modules.
+127 statements matched to the book, extracts and source files.
+PASS

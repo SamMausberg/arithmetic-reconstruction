@@ -1,0 +1,22 @@
+Suppose a choice $y$ of two bits costs
+\[
+                 p_b(y)=c(y)+2d(y,b)
+\]
+at setting $b$, where $d$ is Hamming distance and $c$ is either
+zero or one. At $b=00$ we choose $00$, at $b=11$ we choose $11$.
+Suppose both choices cost one. How much do we pay if we must
+make the same choice twice?
+
+Every word has total distance two from the endpoints, so the
+answer is $4+2\min_y c(y)$. Changing $c(01)$ from one to zero
+can save two units without affecting either separate optimum.
+Theorem~\ref{geo18} realizes the whole table, up to an additive
+constant, by the costs of actual binary bases. Even the possibility
+of choosing an arbitrary basis introduces no saving.
+
+One may instead allow a change of basis and charge for the rank
+of the change. Or one can require a choice at every vertex of a
+cube and bound the rank on each edge. The latter requirement can
+force an answer to depend on only part of its input
+(Proposition~\ref{section}). We first ask when two problems can
+be interchanged in all comparisons of a given kind.

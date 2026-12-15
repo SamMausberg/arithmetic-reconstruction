@@ -1,0 +1,5 @@
+Simplex: 70 comparisons for k=2..6, d² and chain identities over Z,
+cohomology isomorphisms over F_2, F_3 and F_5 on all stalks and identity disks.
+Edge flags: 720 orders, 16 tree complements, integral identities verified.
+Shared edge over F_2: 168 invertible maps, 16 ordered pairs of gluings.
+Shared edge over F_3: 11232 invertible maps, 81 ordered pairs of gluings.

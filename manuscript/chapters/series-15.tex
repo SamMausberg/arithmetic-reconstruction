@@ -1,0 +1,886 @@
+\input{notation}
+\section{Equality in composition}\label{sec:equality}
+Suppose that the groups in $X\xrightarrow f Y\xrightarrow g Z$ are commutative of order $p^n$, the arrows are generic isomorphisms and the base is a complete discrete valuation ring with perfect residue field $l$ of characteristic $p$. Write $a=d(f)$, $b=d(g)$ and $c=d(gf)$ in increasing order. The sum of the $k$ largest weights of $gf$ is at most the sum of the corresponding weights of $f$ and $g$. The reductions of the arrows alone do not suffice. On $\alpha_p^2$ over $\F_p[[u]]$ use $\diag(u,u^2)$ twice, then interchange the two diagonal entries in the second arrow. All arrows reduce to zero and the two input lists stay $(1,2)$. The composite list changes from $(2,4)$ to $(3,3)$.
+
+To decide equality at any one cut, two filtrations on the
+reduction $M(Y)/uM(Y)$ of the contravariant Breuil module suffice,
+even with repeated weights. They also give a lower bound for the composite. To recover the exact list it suffices to record which classes in each intersection lift to both steps at once.
+
+\subsection{How the two weight lists are paired}
+Use Theorem~\ref{kisinsmith} to write
+\[
+ L=M(Z)\subset M=M(Y)\subset N=M(X),\qquad H=M/uM .
+\]
+Put $W=W(l)$. In fact the calculations below work for any such chain of finitely generated $u$-regular modules over $W[[u]]$ killed by a power of $p$, with finite length quotients. Write $\ell$ for length over $W$, take $n=\ell(H)$ and use the lists of $N/M,M/L,N/L$ for $a,b,c$, respectively. All intersections are in $N[1/u]$.
+
+For $i,j\ge0$ put $U_i=M\cap u^iN$ and $Q_j=M\cap u^{-j}L$. Use bars for images in $H$ and set
+\[
+ V_i=\overline{U_i},\qquad P_j=\overline{Q_j},\qquad
+ I_{ij}=\overline{U_i\cap Q_j}\subset V_i\cap P_j .
+\]
+The lengths of $V_i,P_j$ are $\#\{q:a_q\ge i\},\#\{q:b_q\le j\}$ by the layer calculation of \S\ref{Mc:sec:small}. Indeed for $i\ge1$ division by $u$ identifies $V_i$ with the kernel of $u$ on $u^{i-1}(N/M)$, and multiplication by $u^j$ identifies $H/P_j$ with $u^j(M/L)/u^{j+1}(M/L)$. Put $P_{-1}=0$. Make a table with one pair $(i,j)$ for each unit of length in
+\[
+             \frac{V_i\cap P_j}{(V_{i+1}\cap P_j)+(V_i\cap P_{j-1})}.
+\]
+By telescoping, $\ell(V_s\cap P_r)$ counts the pairs with $i\ge s,j\le r$. In particular the two columns give $a,b$ up to order. Let $z$ be the list of the $n$ sums $i+j$ in the table.
+
+Write $H_k(x)$ for the sum of the $k$ largest entries in a list $x$. For integers $t\ge0$ put $E_t(x)=\sum_q(x_q-t)_+$. For example $E_t(c)=\ell(u^t(N/L))$.
+
+\begin{theorem}\label{matchedweights}
+For $1\le k\le n$ one has
+\[
+            H_k(z)\le H_k(c)\le H_k(a)+H_k(b).
+\]
+More precisely,
+\begin{equation}\label{liftinggap}
+ E_t(c)-E_t(z)=\sum_{i=1}^t \ell\frac{V_i\cap P_{t-i}}{I_{i,t-i}},
+ \qquad
+ \|c\|^2-\|z\|^2=2\sum_{i\ge1,\ j\ge0}\ell\frac{V_i\cap P_j}{I_{ij}} .
+\end{equation}
+When the modules are killed by $p$, equality $c=z$ after sorting holds exactly when the three lattices have a simultaneous diagonal basis.
+\end{theorem}
+
+\begin{proof}
+For $s,r\ge0$ put $T_{s,r}=u^sN\cap u^{-r}L$. Then
+\begin{equation}\label{tailsgap}
+ D_{s,r}:=E_s(a)+E_r(b)-E_{s+r}(c)
+       =\ell\frac M{U_s+Q_r}+\ell\frac{T_{s,r}}{M\cap T_{s,r}} .
+\end{equation}
+Indeed the three tails are the lengths of $u^sN/U_s,M/Q_r,u^sN/T_{s,r}$. Calculate modulo $M\cap T_{s,r}=U_s\cap Q_r$. Since
+\[
+                 H_k(x)=\min_{t\ge0}\bigl(kt+E_t(x)\bigr),
+\]
+taking $s,r$ to be the $k$th largest entries of $a,b$ gives the upper bound.
+
+Take $s=0,r=t$. The first term on the right of \eqref{tailsgap} vanishes. Filter $T_{0,t}$ by its intersections with $u^{-i}M$ for $0\le i\le t$. Multiplication by $u^i$ identifies the $i$th successive quotient with $I_{i,t-i}$. On the other hand $\sum_{i=1}^t\ell(V_i\cap P_{t-i})$ counts a pair $(x,y)$ exactly $\min(x,(t-y)_+)$ times. Subtracting this number from $x+(y-t)_+$ gives $(x+y-t)_+$. This proves the first identity of \eqref{liftinggap}, and minimization gives the lower bound. Sum over $t\ge1$ and use $2\sum_{t\ge1}(x-t)_+=x^2-x$ and equality of the totals to get the second identity.
+
+For modules killed by $p$, choose a basis of the vector space $H$ adapted to both filtrations by lifting bases of the quotients in the table. Those lifts span by induction on the two flags and there are $n$ of them. If $c=z$ after sorting, \eqref{liftinggap} permits a lift $m_q\in U_i\cap Q_j$ of each basis vector with pair $(i,j)$. For $i=0$ this is automatic. The $m_q$ form a basis of $M$ over $l[[u]]$. The vectors $u^{-i}m_q$ in $N$ and $u^jm_q$ in $L$ are bases by the sums of the exponents. Conversely simultaneous diagonal coordinates give the table and $c=z$ directly.
+\end{proof}
+
+For ordinary lattices the inequality $\|z\|\le\|c\|$ also has a geometric explanation. Passing from the two lattices to their directions at the middle lattice contracts distances in the building \cite[\S\S5.5.9 and~6.4.13]{cornutbuild}. Formula~\eqref{liftinggap} measures the contraction, including for the modules with relations.
+
+For instance, take $M$ free over $l[[u]]$ with basis $x,y$. Let $N$ have basis $u^{-h}x,y$ and $L$ have basis $x+u^d y,u^h y$, where $1\le d\le h$. Both lists are $(0,h)$ and the table has pairs $(h,0),(0,h)$. The composite has list $(d,2h-d)$. For $1\le i\le h$, $0\le j<h$, the class of $x$ in $V_i\cap P_j$ lifts exactly when a multiple of $u^i$ is congruent to $u^d$ modulo $u^{h-j}$. The failures form the rectangle $i>d$, $j<h-d$. Its $(h-d)^2$ entries account for the entire difference of squared norms in \eqref{liftinggap}.
+
+\subsection{Equality at one cut}
+\begin{theorem}\label{matchedcuts}
+Equality $H_k(c)=H_k(a)+H_k(b)$ holds if and only if one can select $k$ pairs in the table that give the $k$ largest entries of both columns at once. When $k<n$ and both lists have strict gaps at this cut, equality means
+\[
+                    V_{a_{n-k+1}}\oplus P_{b_{n-k}}=H .
+\]
+In particular $c=a+b$ if and only if the table consists of the pairs $(a_q,b_q)$ in increasing order up to a common permutation.
+\end{theorem}
+\begin{proof}
+For any $s,r\ge0$,
+\begin{equation}\label{flagvanish}
+ D_{s,r}=0\quad\Longleftrightarrow\quad
+       V_s+P_r=H,\qquad V_{s+1}\cap P_{r-1}=0.
+\end{equation}
+The sum condition means $U_s+Q_r=M$ by Nakayama's lemma. Under this condition, if $r>0$, each class in $V_{s+1}\cap P_{r-1}$ lifts to $U_{s+1}\cap Q_{r-1}$. Indeed write the difference of the two lifts as $u(x+y)$ with $x\in U_s,y\in Q_r$ and adjust the lifts by $-ux,+uy$. Dividing a lift of a nonzero common class by $u$ gives an element of $T_{s,r}$ outside $M$. Conversely for $q\in T_{s,r}$ outside $M$ take the least $h>0$ with $u^hq\in M$. Then $h\le r$ and the class of $u^hq$ is nonzero in $V_{s+1}\cap P_{r-1}$. This proves \eqref{flagvanish}, including $r=0$ when $T_{s,0}\subset M$.
+
+Suppose $D_{s,r}=0$. The two neighboring defects are
+\[
+ D_{s+1,r}=\ell\bigl(H/(V_{s+1}+P_r)\bigr),\qquad
+ D_{s-1,r}=\ell(V_s\cap P_{r-1})\quad(s>0).
+\]
+For the first, $T_{s+1,r}\subset M$ and $uM\subset U_{s+1}+Q_r$. For the second, the first length in \eqref{tailsgap} vanishes. Multiplication by $u$ takes $T_{s-1,r}$ into $T_{s,r}\subset M$ and injects its quotient by $M\cap T_{s-1,r}$ into $V_s\cap P_{r-1}$. Surjectivity for $r>0$ follows by the same adjustment of lifts, now using $uU_s\subset U_s$. For $r=0$ both sides are zero.
+
+Put $t=s+r$. Taking first differences, we obtain
+\begin{align*}
+ \#\{q:c_q>t\}&=\#\{(i,j):i>s\ \text{or}\ j>r\},\\
+ \#\{q:c_q\ge t\}&=\#\{(i,j):i\ge s\ \text{and}\ j\ge r\},
+\end{align*}
+with multiplicities. In the second count, if $s=0<r$, use $D_{0,r-1}=0$ from \eqref{flagvanish}. At $s=r=0$ this count is $n$.
+
+Now take $s=a_{n-k+1}$ and $r=b_{n-k+1}$. Equality at the cut is equivalent to $D_{s,r}=0$ and $\#\{q:c_q>t\}\le k\le\#\{q:c_q\ge t\}$ by the minimum formula for $H_k$. The two conditions in \eqref{flagvanish} exclude respectively the pairs $i<s,j>r$ and $i>s,j<r$. Thus all pairs forced by a strict inequality in either column are eligible in both. The two counts say precisely that one can enlarge the forced set to $k$ eligible pairs.
+
+With strict gaps this selection requires all $k$ pairs with $i\ge s$ to satisfy $j>b_{n-k}$, giving the direct sum assertion. Finally equality for every $k$ gives $H_k(z)=H_k(a+b)$ for every $k$. Thus $\sum ij=\sum_q a_q b_q$ by squaring. A strict inversion of the two columns would increase the former sum upon exchange, contrary to the rearrangement inequality. The converse follows by selecting the last $k$ pairs.
+\end{proof}
+
+The upper defect also has a length formula. For every $t\ge0$,
+\[
+ E_t(a+b)-E_t(c)=\min_{s+r=t}D_{s,r},\qquad
+ \|a+b\|^2-\|c\|^2=2\sum_{t\ge1}\min_{s+r=t}D_{s,r}.
+\]
+Indeed $(a_q+b_q-t)_+\le(a_q-s)_++(b_q-r)_+$. Choose a cut after the last sum at most $t$, allowing the empty cut. The intervals between consecutive entries of $a,b$ there, with outside endpoints $0,+\infty$, have a sum containing $t$. Choose integers $s,r$ in them with sum $t$. Equality holds term by term. Summation gives the second formula.
+
+\subsection{Recovering the intermediate group}
+On $C=N/L$ the two flags $A_s=u^s C$ and $B_r=\ker u^r$ already
+give an intermediate module when the two lists miss equality.
+
+\begin{proposition}\label{alignedmiddle}
+For any increasing lists $a,b$ of $n$ nonnegative integers
+(repetitions allowed) put
+\[
+   P_*=\sum_{q=1}^n(A_{a_q}\cap B_{b_q}),\qquad M_*/L=P_* .
+\]
+Its two lists $a',b'$ satisfy
+\[
+     a'+b'=c,\qquad
+     \|a'-a\|_1+\|b'-b\|_1=\|c-a-b\|_1.
+\]
+Thus they are nearest among all aligned pairs with sum $c$.
+For any actual middle $P=M/L$ with lists $a,b$,
+\[
+              \ell\frac{P+P_*}{P\cap P_*}
+                   \ \le\ \tfrac12(\|a+b\|^2-\|c\|^2).
+\]
+In particular when $a+b=c$ the unique middle is
+$M_*=\sum_q(u^{a_q}N\cap u^{-b_q}L)$ for $n>0$.
+For a fixed generic isomorphism of groups this factorization exists
+precisely when both operators of \eqref{heightcondition} restrict to
+$M_*$. It is then unique up to unique isomorphism of factorizations.
+\end{proposition}
+
+\begin{proof}
+The two flags generate a distributive lattice by
+Theorem~\ref{merge15}. For lengths we can therefore count the boxes
+$(i,d)$ with $0\le d<c_i$, taking $A_s$ to mean $d\ge s$ and
+$B_r$ to mean $d\ge c_i-r$. Indeed intersections have the right
+length $E_s(c)-E_{s+r}(c)$, and inclusion-exclusion gives every sum.
+
+In row $i$ the boxes of $P_*$ start at
+\[
+ a'_i=f(c_i),\quad
+ f(x)=\min\big(\{x\}\cup\{\max(a_q,x-b_q):1\le q\le n\}\big).
+\]
+Counting $A_s/(A_s\cap P_*)$ and $P_* /(P_*\cap B_r)$ gives the
+tails of $a'$ and $b'=c-a'$. Both $f(x)$ and $x-f(x)$ are
+nondecreasing. At $x=a_i+b_i$, the term $q=i$ in the minimum
+is $a_i$. The terms with $q<i$ have $x-b_q\ge a_i$, and those
+with $q>i$ have $a_q\ge a_i$. Hence $f(a_i+b_i)=a_i$.
+Thus $a'_i-a_i$ and $b'_i-b_i$ have the same weak sign, that of
+$c_i-a_i-b_i$. This is exactly equality in the triangle inequality
+row by row and proves both assertions about distance.
+
+By distributivity $P_*$ is also the intersection of
+$A_{a_{q+1}}+B_{b_q}$ for $0\le q\le n$, with $B_{b_0}=A_{a_{n+1}}=0$.
+Now \eqref{tailsgap} bounds the image length of each summand of $P_*$
+modulo $P$ by $D_{a_q,b_q}$, and that of $P$ modulo each intersectand
+by $D_{a_{q+1},b_q}$. Indeed its second quotient gives the first
+image, and its first quotient surjects onto the second image at the
+respective cuts. The two outside images vanish.
+Drop repeated summands and intersectands. Each remaining charge at
+$(s,r)$ equals $E_{s+r}(a+b)-E_{s+r}(c)$ by the common cut.
+Equal depths give equal pairs, and a pair common to both sums
+need only be charged once by \eqref{tailsgap}. Summing proves the
+bound. It is attained for $a=b=(0,1)$, $c=(1,1)$ and any line
+$P$ in $C=l^2$ with $uC=0$.
+
+When $a+b=c$, $L\subset u^{a_1}N$ gives the asserted inverse image.
+If the operators restrict, classification gives a group of the same
+order by length modulo $u$. The arrows are generic isomorphisms since
+their composite is one. Necessity and uniqueness follow by full
+faithfulness.
+\end{proof}
+
+\emph{A direct calculation at equality.}
+Suppose $n>0$ and $a+b=c$. One can then recover $M_*$
+without a distance estimate.
+In fact $D_{a_q,b_q}=0$ for each $q$ by the common cut, so
+\eqref{tailsgap} puts every summand in any proposed middle $M$.
+At depth $h$ let $q$ be the last index with $a_q\le h$. The image of
+$M_*\cap u^hN$ in $u^hN/u^{h+1}N$ vanishes if there is no such index.
+Otherwise it is the image of $u^hN\cap u^{-b_q}L$. Later summands
+vanish there, earlier ones lie in $u^{-b_q}L$ and the intersection
+itself lies in summand $q$. Its length is
+$\#\{i:c_i\le h+b_q\}=q$. Thus $N/M_*$ has list $a$ and equality
+of colengths gives $M=M_*$ whenever a solution exists.
+To check the other list directly, for $0<r\le b_n$ take the first
+$q$ with $b_q\ge r$. The summands before $q$ lie in $u^{-r}L$ and
+the rest in $u^{a_q}N$, while $T_{a_q,r}\subset M_*$. Both terms
+of \eqref{tailsgap} vanish for this middle. Hence
+$\ell(u^r(M_*/L))=E_{a_q+r}(c)-E_{a_q}(a)=E_r(b)$.
+For $r>b_n$ both tails vanish.
+
+For free lattices with finite residue field the uniqueness also follows from Hall polynomials \cite[II, (4.3)]{machall}. Read the three lists backwards as partitions. For the coordinatewise sum the Hall polynomial has degree zero and its leading Littlewood--Richardson coefficient is one. Indeed in the skew tableau the first row must consist of ones, and successively the $i$th row must consist of $i$'s by the content and the lattice word condition. The intersection formula above also specifies the module on which to test the operators.
+
+\begin{example}\label{missingmiddle}
+The operator condition can fail. In equal characteristic over $R=l[[\pi]]$ take the endomorphism $x\mapsto\pi x$ on $\alpha_{p^2}$. The power basis gives $c=(1,p)$. Take $a=(0,1)$ and $b=(1,p-1)$. An intermediate order would be a proper suborder of $R[x]/(x^{p^2})$ containing $\pi x$. Both entries of $b$ are positive, so the second map is zero on the special fibre. Thus $\pi x$ must belong to $\pi$ times the intermediate order. Cancellation puts $x$ in that order, a contradiction.
+\end{example}
+
+\begin{example}\label{torsionextension}
+A different equality concerns the union of the two lists, after dropping zeros. Over a valuation ring equality of the middle list in a short exact sequence of finitely presented torsion modules with the union of the outer lists is equivalent to splitting \cite[Lemmas~1.7--1.8]{cornutpeche}. For the sequence
+\[
+          0\longrightarrow M/L\longrightarrow N/L\longrightarrow N/M\longrightarrow0
+\]
+our lists give this equality precisely when the sequence stays exact modulo $u^j$ for every $j\ge1$, by counting lengths. Splitting can fail.
+
+In equal characteristic take $N=W[[u]]/(p^2)$ with $\Phi=1,\Psi=p$ under $\sigma^*N=N$, and take $M=(p,u^p)$ and $L=(pu,u^p)$. Both ideals satisfy $\sigma^*J\subset J$ and $pJ\subset\sigma^*J$, as is seen on their generators. Thus these are Breuil modules for $E=p$. The inclusions give generic isomorphisms. Indeed the inclusions are both monic and epic in the module category, since the quotients are killed by powers of $u$ and all targets are $u$-regular. A nonzero generic kernel or cokernel on groups would contradict this by taking a flat closure of the kernel or the quotient by the flat closure of the image.
+
+The outer terms are $l$ and $l[[u]]/(u^p)$. The middle term has layer lengths $2,1,\ldots,1$ in depths $0$ through $p-1$, giving list $(1,p)$. Yet $p(N/L)\ne0$, so the sequence does not split even over $W$.
+\end{example}
+
+% extremepairs
+\section{Encoding equations by incidences of points and subspaces}\label{sec:arithpairs}
+
+Fix a field $k$, put $O=k[[u]]$, and let $T=O/u^N O$ for $N\ge1$. Consider a diagram with a single middle vertex, one incoming arrow for each label $i$ and one outgoing arrow for each label $j$. Start with free $O$-modules of rank three. Require every arrow to have Smith exponents $(0,N,N)$. If $r_{ij}$ is the smallest exponent of the composite through the middle vertex, then
+\begin{equation}\label{extremechoices}
+                      0\le r_{ij}\le N .
+\end{equation}
+We shall prescribe equality on the left for some pairs, equality on the right for others, and leave the remaining pairs free.
+
+Already these two choices allow polynomial arithmetic in $T$. For example, one can prescribe a fixed finite pattern of choices for which the number of isomorphism classes over $\F_q[[u]]$ is $q^{\lfloor N/2\rfloor}$. It will be the pattern for $x^2=0$. Replacing the equation by $x=0$ gives exactly one class at every depth. At depth one these two problems agree over every field.
+
+% frame15
+\subsection{One calculation for points and subspaces}
+
+We can do the calculation in blocks of any size $h$. This lets us see both how the answer changes with precision and what happens if the variables are matrices.
+
+Write $V=T^h$, $L=O^{3h}$. A point $P$ and a line $W$ are summands of $V^3$ of ranks $h$ and $2h$. Write $P=\operatorname{im}v$, $W=\ker w$ for a split injection from $V$ and a surjection onto $V$. Write $\Lambda_U$ for the inverse image of a summand $U$ in $L$.
+
+\begin{proposition}\label{pairingincidence}
+Up to bases at the ends, stars of free modules with fixed middle basis and arrow lists $(0^h,N^{2h})$ are labelled configurations of points and lines. For a pair the composite list consists of
+\[
+                    (s_i,\,2N-s_i,\,2N)\qquad (1\le i\le h),
+\]
+taken together and sorted, where the $s_i$ are the Smith exponents of $wv$ over $T$ with zeros of the matrix counted at depth $N$. In particular $r_{ij}=v_u(w_jv_i)$ for $h=1$. Forgetting the middle basis gives orbits under $\operatorname{PGL}_{3h}(T)$.
+\end{proposition}
+\begin{proof}
+Identify generic spaces along the arrows. Smith reduction at the middle lattice $u^NL$ gives exactly the inclusions
+\[
+                 u^N\Lambda_P\subseteq u^NL\subseteq\Lambda_W .
+\]
+Every basis change over $T$ lifts, and scalar units act trivially.
+
+Subtract $N$ from the composite list to compare $\Lambda_P$ with $\Lambda_W$. The negative entries in absolute value are the cyclic lengths of $(\Lambda_P+\Lambda_W)/\Lambda_W$, and the positive entries those of $(\Lambda_P+\Lambda_W)/\Lambda_P$, by a common diagonal basis for the lattices. In $V^3/W$ and $V^3/P$ these are the images of $P$ and $W$. The first is the image of $wv$. Both have cokernel $V^3/(P+W)$, so their lengths are $N-s_i$ in both cases, with $h$ extra lengths $N$ in the second since its ambient rank is $2h$. Omit zero lengths and restore the shift.
+\end{proof}
+
+Thus all $s_i=N$ means incidence $P\subset W$, and all $s_i=0$ means transversality $P\oplus W=V^3$. In the scalar case these say the point is on the line, or off it even on reduction. At intermediate values the product measures the failure of incidence.
+
+\subsection{Arithmetic in a frame}
+Require three points $X,Y,O_0$ each to lie on two sides of a triangle and to be transverse to the opposite side. The projections modulo those sides are diagonal isomorphisms on the direct sum of the three points. Thus the points are coordinate summands and the sides their pairwise sums. A fourth point $D$ transverse to all three sides projects isomorphically to each axis. Use it to identify the axes with $V$, making $D$ the diagonal. The remaining changes of basis act identically on the three copies.
+
+For $a,b\in\End_T(V)$ put
+\[
+ [a,b]=\{(at,bt,t):t\in V\},\qquad P_a=[a,0],\qquad Q_b=[0,b].
+\]
+A point on $A=O_0X$ transverse to $H=XY$ is exactly a $P_a$, with $P_0=O_0$. Here juxtaposition denotes a sum. Put $B=O_0Y$ and construct
+\[
+ I=A\cap YD=P_1,\quad J=B\cap XD=Q_1,\quad
+ T_\infty=H\cap IJ=\{(t,-t,0):t\in V\}.
+\]
+Include $O_0D$ and the vertical $P_aY$ for each input. Transfer $a$ to the other axis by $Q_a=P_aT_\infty\cap B$. Now use
+\[
+\begin{aligned}
+ C=P_aY\cap Q_bX&=[a,b], & CT_\infty\cap A&=P_{a+b},\\
+ R=IY\cap Q_bX&=[1,b], & O_0R\cap P_aY&=[a,ba],\\
+ [a,ba]X\cap B&=Q_{ba},& Q_{ba}T_\infty\cap A&=P_{ba}.
+\end{aligned}
+\]
+
+\begin{figure}[htb]
+\centering
+\input{figures/frameops10}
+\caption{For scalars, lines through $T_\infty$ transfer coordinates. The line through the origin and $(1,b)$ has height $ab$ above $a$. In blocks the height is $ba$.}\label{fig:arithframe}
+\end{figure}
+
+Indeed $O_0R$ consists of $(z,bz,t)$ and the vertical sets $z=at$. Each indicated sum has two independent free vector coordinates and each intersection one, by the displayed parametrizations. They split by coordinate projections, so two incidences force each answer, even for singular matrices and in characteristic two. The comparison of $P_a$ with $P_bY$ reads $a-b$.
+
+Consequently any system of polynomial equations, even in noncommuting variables, can be imposed by the two tests. Move negative terms across, give every step a fresh label, allow coincidences and compare the outputs. In the fixed frame every assignment extends uniquely. Moreover, for two assignments of possibly different sizes, a linear map carrying just the marked points into their counterparts has the form
+\[
+              \diag(B_0,B_0,B_0),\qquad B_0a=a'B_0
+                          \quad\text{for every input}.
+\]
+The axes, diagonal and input graphs force this. The lines alone force the same condition by the coordinate sides, $O_0D$, $XD$ and the verticals. Conversely such a map preserves every sum and intersection used in the construction.
+
+\begin{theorem}\label{circuitrealization}
+Let $\mathcal X$ be an affine scheme of finite type over $\Z$. A presentation by polynomial equations gives a finite pattern of equalities in \eqref{extremechoices}, independent of $k,N$, whose labelled diagram classes are naturally parametrized by $\mathcal X(k[u]/u^N)$. The normalized configurations form the $(N-1)$st jet scheme of $\mathcal X_k$. With points and lines distinguished, the two relations on all pairs recover $T$ up to isomorphism.
+\end{theorem}
+\begin{proof}
+Take $h=1$ in the construction. Scalar changes act trivially, so normalization is unique and commutes with truncation. Choosing any frame in the relations gives the same ring up to isomorphism \cite[Lemma~2.8.2 and Theorem~2.8.13]{kryftis}.
+
+With the frame fixed, the construction works over $C[u]/u^N$ for every commutative $k$-algebra $C$. Use locally direct summands, requiring the sum map in each transversality test to be an isomorphism. Incidence is closed and transversality open. The same split projections give the formulas over $C$, so the functor is exactly the jet functor \cite[Definition~2.1 and \S2.2]{ishiijets}. More generally for size $h$ the same proof gives jets of the scheme of matrix solutions, before changing the basis of $T^h$.
+\end{proof}
+
+The projective arithmetic is classical. Kapovich and Millson \cite[Theorems~12.5--12.6]{kapmill} already realize polynomial maps and arbitrary closed affine subschemes over $\Z$ by based arrangements. For Mn\"ev universality with more incidence conditions, see Lee and Vakil \cite[\S1]{lv} and Cartwright \cite[Theorem~5.3]{cartwright}. The point here is that two equalities for the elementary divisors suffice. Allowing unconstrained pairs and coincident labels here makes the affine coordinates exact, without a generic choice of auxiliary points. In particular they work over the field of two elements. The scheme assertion concerns the normalized configurations. It does not identify a coarse moduli scheme of group schemes over arbitrary nonreduced bases.
+
+\subsection{The rank-two exception}
+Use the same middle diagram with lists $(0,N)$ in rank two. Both sets of labels now range over the projective line over $T$. For two points represented by primitive columns $v,w$ the first composite exponent is $v_u(\det(v,w))$, truncated at $N$. Indeed a primitive row killing $w$ is given by its two entries in reverse order with one sign changed. The other exponent follows from the sum $2N$.
+
+The first exponent is the largest depth at which the reductions of these points coincide, with depth zero allowed. To see this, complete one column to a basis and compute the determinant there. Thus the whole table of exponents is a rooted tree of reductions. For a residue field of size $q$ its first level has $q+1$ vertices and every subsequent vertex below the last level has $q$ children, by the affine charts. For infinite fields use the corresponding cardinalities. This description works over any discrete valuation ring. In particular the tables for $\Z/p^N$ and $\F_p[u]/u^N$ agree after relabelling in rank two. In rank three the two extremal tests recover their different characteristics for $N>1$, by the same projective construction over either ring.
+
+\subsection{Application to finite flat groups}
+In characteristic $p$ these diagrams are realized on powers of $\alpha_p$ by taking the opposite arrows on primitives. The primitive elements of the coordinate algebra of $\alpha_p^n$ are exactly the linear forms in the $n$ coordinates. Indeed a nonlinear monomial with each exponent below $p$ has a nonzero mixed term in its coproduct that cannot be cancelled by another monomial. Thus every matrix occurs, and the Smith bases give the digit monomials on functions. This identifies the isomorphism classes for diagrams on these groups with the matrix classes just counted.
+
+For example, over $\F_2[[u]]$ the middle group can have order eight. At depth one the two kinds of composites then have weight lists $(0,2,2)$ and $(1,1,2)$. At depth $N$ the equation $x^2=0$ allows precisely the elements divisible by $u^{\lceil N/2\rceil}$, giving the count at the start of the section. All diagrams for the same equation have identical specified weights. Their mutual arrangement at the middle group carries the parameter.
+
+% wall
+\section{Counting the diagrams as ramification varies}\label{sec:countwall}
+
+We now count actual diagrams of commutative finite flat groups of order $p^3$ killed by $p$. The count includes all generic fibres. The discrete valuation ring $R$ is complete of mixed characteristic, with perfect residue field $k$ of characteristic $p$, and $e=v_R(p)$. In counting assume $k=\F_q$. All arrows are generic isomorphisms and isomorphisms of diagrams preserve every label. In particular an isomorphism must use the same map at the middle vertex for every incident arrow.
+
+Keep the pattern for $\mathcal X$ in Theorem~\ref{circuitrealization}. Reverse the arrows to pass from modules to groups. Give each outer label its own vertex, even if two lattices coincide. Prescribe the padded weights $(0,N,N)$ on each arrow and only the indicated extreme values on composites. Let $Z_N(e)$ count isomorphism classes over $R$. We shall see that any two such rings with the same $k,e$ give the same count. Write $T_a=k[u]/u^a$ for $a\ge1$.
+
+\begin{theorem}\label{counts}
+Set $e_0=2(p-1)N$. For $0\le j<N$ put
+\[
+ J_j=\#\{x\in\mathcal X(T_N):
+      x\bmod u^{N-j}\text{ is a constant point in }\mathcal X(\F_p)\}.
+\]
+There are no diagrams for $e<e_0$. For $0\le d<2N$, the first differences of the counts are
+\begin{equation}\label{interiordifference}
+ Z_N(e_0+d)-Z_N(e_0+d-1)
+        =(p-1)q^{8j}J_j,\qquad j=\lfloor d/2\rfloor .
+\end{equation}
+At $d=2N$ all points contribute to the difference.
+\begin{equation}\label{walldifference}
+ \boxed{\displaystyle
+ Z_N(2pN)-Z_N(2pN-1)
+  =(p-1)|\operatorname{PGL}_3(k)|\,q^{8(N-1)}
+                              \#\mathcal X(T_N).}
+\end{equation}
+Every diagram counted through $e=2pN$ has automorphism group $\F_p^\times$.
+\end{theorem}
+
+For example take $p=q=2$ and $N=1$. The counts at $e=2,3,4$ are respectively $1,2,170$ times $\#\mathcal X(\F_2)$, since $|\operatorname{PGL}_3(\F_2)|=168$. In particular, over one fixed ring of ramification index two, each solution of a system of Boolean equations gives exactly one isomorphism class. One can write conjunction as $ab$, negation as $1+a$ and disjunction as $a+b+ab$. The groups all have order eight.
+
+\subsection{Frobenius operators on the marked diagrams}
+
+We apply Theorem~\ref{kisinsmith}. We recall exactly which part is needed here.
+
+For a chosen uniformizer, the contravariant classification gives a free $O=k[[u]]$-module $M$ of rank $3h$ (here $h=1$) with a linearized Frobenius satisfying
+\begin{equation}\label{operatorinterval}
+                         u^eM\subseteq F\sigma M\subseteq M .
+\end{equation}
+Here $\sigma$ raises coefficients to the $p$th power and sends $u$ to $u^p$. The notation $\sigma M$ in a marked vector space denotes the $O$-span of the transformed vectors. The other operator is determined by $F$, since the image of the Eisenstein polynomial modulo $p$ is a unit times $u^e$. The classification is Lau's \cite[Corollary~6.8]{d18lau} composed with Cartier duality. Theorem~\ref{kisinsmith} identifies the Smith exponents of the inclusion of modules with the padded weights of the corresponding generic isomorphism. Conversely, an inclusion of finite colength respecting $F$ gives a generic isomorphism. Indeed it is both monic and epic among these modules, and a nontrivial generic kernel or proper generic image would give a contrary morphism by taking flat closures on groups.
+
+Thus the lattice diagrams of Proposition~\ref{pairingincidence} require exactly one more datum, a common $F$ satisfying \eqref{operatorinterval} at \emph{every} vertex. Use the frame to normalize the labels. We must divide the resulting choices of $F$ by the changes of basis preserving this configuration. Compare Kisin's moduli of lattices for a fixed representation when $p>2$ \cite[Proposition~2.1.7 and Corollary~2.1.13]{kisinmoduli}. For $p>2$ and a totally ramified extension of $\mathbb Q_p$, Imai \cite[Theorem~2.1]{imaimodels} counts models of the constant group on a two-dimensional vector space over a finite field, with a chosen linear identification of the generic fibre. Our labels specify maps between integral models. We divide by changes of the common generic basis and initially let the operator vary.
+
+% operators15
+\subsection{Two maps on the truncated module}
+Set $d=e-2(p-1)N$. For tuples $x,y$ of input matrices over $T=T_N$ write $\mathcal I(x,y)$ for the space of intertwiners $C$ with $Cx_i=y_iC$ for every input, and $C^{(3)}=\diag(C,C,C)$. Apply $\sigma$ entrywise.
+
+\begin{lemma}\label{constantdepth}
+For a normalized configuration $x$ of any block size $h$, \eqref{operatorinterval} at all the vertices is equivalent to integrality of both $F$ and $H=u^dF^{-1}$ on $L$, together with
+\begin{equation}\label{framebounds}
+ F\bmod u^N=C^{(3)},\quad C\in\mathcal I(\sigma x,x),\qquad
+ H\bmod u^N=E^{(3)},\quad E\in\mathcal I(x,\sigma x).
+\end{equation}
+In module direction the maps from $(x,F)$ to $(y,F')$ are precisely integral matrices $B$ with $BF=F'\sigma(B)$ and $B\bmod u^N\in\{C^{(3)}: C\in\mathcal I(x,y)\}$.
+\end{lemma}
+\begin{proof}
+Sum the upper inclusions on the coordinate lines and intersect the lower ones on the coordinate points. This gives
+\[
+             FL\subseteq L,\qquad u^{e+2N}L\subseteq u^{2pN}FL,
+\]
+exactly the two integrality conditions. In particular $d\ge0$. These conditions settle the middle lattice, the upper inclusions on points and the lower ones on lines, since $pN\ge2N$ and $e-d\ge pN$. The tests left are
+\[
+       F\sigma\Lambda_W\subseteq\Lambda_W,\qquad
+       u^{(p-1)N} H\Lambda_P\subseteq\sigma\Lambda_P.
+\]
+The first asks that $F$ carry transformed lines into the original ones modulo $u^N$. For the second, $\sigma\Lambda_P$ is generated by transformed point columns and $u^{pN}L$. In a basis extending these columns, the test asks just that $H$ carry points into the transformed points modulo $u^N$. Either family alone reads the intertwiners by the frame calculation. A morphism is a single rational matrix along the entire star, integral by the middle lattice. The outer lattices impose the same test without the twist.
+\end{proof}
+
+We use the following lifting argument for Frobenius conjugacy \cite[Proposition~2.2, (2.5) and \S3.b.2]{d18pr}.
+
+For $B\mapsto F'\sigma(B)F^{-1}$, agreement to depth $s$ improves to depth at least $ps-D$ if the largest exponent of $F$ exceeds the smallest of $F'$ by at most $D$. Thus at depth $t$ with $(p-1)t>D$, any residue satisfying the fixed point equation to that depth lifts uniquely by iteration. In particular $F=u^bG$ with $G$ invertible over $O$ can be taken to $u^bG(0)$ by a basis change equal to $1$ on reduction. Every nonzero rational intertwiner between $u^b A$ and $u^{b'} A'$ with constant invertible $A,A'$ is a single term $u^jB$. Indeed $b+pj=b'+j$ at its first degree (using $u^b A\sigma(B(u))=B(u)u^{b'}A'$), and subtracting that term rules out a second degree. These arguments also work for rectangular intertwiners.
+
+\subsection{Counting by block size}
+Let $\mathcal X_h$ be the affine scheme of matrix solutions to the chosen equations, with $\mathcal X_1=\mathcal X$. We count with weight $1/|\operatorname{Aut}|$ first. A change of basis acts by $F\mapsto B^{-1}F\sigma(B)$, changing $x$ by the corresponding conjugation. For $h=1$ the changes are
+\[
+          \Gamma_N=\{B\in\GL_3(O): B\bmod u^N\text{ is scalar}\}.
+\]
+
+\begin{lemma}\label{gaugecount}
+Fix $d\ge0$ and any list of operator exponents $0\le b_1\le\cdots\le b_{3h}\le d$. Let $a_{\mathbf b}$ count row lattices with this list, and $K=\GL_{3h}(T_N)$. Put $W=\diag(u^{b_i})$, $W'=\diag(u^{d-b_i})$. For each $x\in\mathcal X_h(T_N)$ let $P_x$ be the probability that
+\[
+               (F,H)=(UWV,V^{-1}W'U^{-1})
+\]
+passes \eqref{framebounds}, for independent uniform $U,V\in K$. The total weight with this list is
+\[
+              a_{\mathbf b}\frac{|K|}{|\GL_h(T_N)|}\sum_x P_x .
+\]
+For $b_i=b$ throughout, put $m=\max(0,N-b,N-d+b)$. If $m=0$ all $P_x=1$. Otherwise the weight simplifies to
+\[
+        q^{8h^2(N-m)}
+        \sum_{[z]}\#\{x\in\mathcal X_h(T_N):x\bmod u^m=z\},
+\]
+where $z$ runs through representatives of the $\sigma$-stable conjugacy classes in $\mathcal X_h(k)$. For a constant exponent list and $h=1$ every stabilizer is $\F_p^\times$.
+\end{lemma}
+\begin{proof}
+Choose $t\ge N$ with $(p-1)t>b_{3h}-b_1$, and put $K_t=1+u^t\operatorname{Mat}_{3h}(O)$. Changes of basis by $K_t$ stay in the left coset $K_t F$ since $F\sigma(K_t)F^{-1}\subseteq K_t$. Conversely for $F'\in K_t F$ the identity modulo $u^t$ solves $B=F'\sigma(B)F^{-1}$ to depth $t$, so it lifts uniquely. We can therefore count cosets and configurations and divide by the remaining group order
+\[
+           |\GL_h(T_N)|\,q^{9h^2(t-N)}
+\]
+by the frame. Every stabilizer in this finite action lifts uniquely.
+
+Each row lattice gives $|\GL_{3h}(T_t)|$ left cosets. Ordinary left and right multiplication by integral invertible matrices act transitively on the whole finite set of cosets by Smith reduction and normality of $K_t$. They factor through reduction to depth $t+b_{3h}-b_1$ since conjugation by $F$ loses at most $b_{3h}-b_1$ digits. Uniform multiplication on both sides of $W$ therefore samples the cosets uniformly. The two tests use only the first $N$ digits of the multipliers, giving exactly $P_x$ and the stated weight.
+
+For a constant list take $t=N$. Now $a_{\mathbf b}=1$. Write $G=UV$. If $m>0$, \eqref{framebounds} asks exactly that $G\bmod u^m=C^{(3)}$ with $C$ an isomorphism from $\sigma z$ to $z$ for $z=x\bmod u^m$. Its inverse gives the reverse test. Such a $z$ is conjugate to its constant term by iterating $\sigma$ a sufficiently large multiple of $[k:\F_p]$ times. Reduction distinguishes the constant orbits. All members have equally many lifts, and the orbit size times the number of choices for $C$ is $|\GL_h(T_m)|$. The lifts of $G$ contribute $q^{9h^2(N-m)}$ against $q^{h^2(N-m)}$ lifts of a basis change.
+
+For $h=1$ the action multiplies $G$ by $a^{p-1}$ for $a\in T_N^\times$. Its kernel is $\F_p^\times$ since $a^p=a$ forces a prime-field constant. These scalars lift to actual automorphisms. Thus for each allowed scalar configuration the ordinary count is $(p-1)q^{8(N-m)}$ if $m>0$, when $G$ must be scalar to depth $m$, and $(p-1)|\operatorname{PGL}_3(k)|q^{8(N-1)}$ if $m=0$, when $G$ is unrestricted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{counts}]
+Let $b,c$ be the extreme exponents of $F$. By Lemma~\ref{constantdepth}, $0\le b\le c\le d$. For $h=1$, if $b<N$ or $d-c<N$, one of $F,H$ has nonzero scalar leading coefficient and hence $b=c$. Otherwise both reductions vanish and every configuration works. This is precisely where block size one matters.
+
+For $0\le d<2N$ we therefore have $b=c$. At $0\le b\le d$ put $j=N-m=\min(b,d-b)$. The allowed configurations are constant over $\F_p$ modulo $u^m$. By Lemma~\ref{gaugecount} their contribution is
+\[
+                           A_j=(p-1)q^{8j}J_j .
+\]
+Read $j$ as $b$ increases. At $d=2i$ the contributions run from $A_0$ to $A_i$ and back, and at $2i+1$ the middle term occurs twice. Subtraction gives \eqref{interiordifference}. At $d=2N$ the contributions with $b\ne N$ sum to exactly the preceding count. The new case is $b=c=N$ with unrestricted $G$ and unrestricted configuration. Lemma~\ref{gaugecount} gives \eqref{walldifference}.
+\end{proof}
+
+% fixedgeneric
+\subsection{Fixing the generic fibre}
+
+Fix the generic group up to isomorphism. No marking is needed. The star is a tree, so all generic arrows may be made identities.
+
+\begin{theorem}\label{fixedgenericcount}
+At $e=e_0$ there are $p-1$ possible generic types before imposing the equations. For each of them the number of classes is exactly $\#\mathcal X(\F_p)$. Within one type, the incoming arrows are mutually isomorphic when viewed separately, as are the outgoing arrows. The same holds for individual tested paths of length two with the same prescribed equality. Here we forget the labels on the individual paths.
+
+At $e=2pN$ take $A\in\GL_3(k)$ which is not of the form $B^{-1}a\sigma(B)$ for $a\in k^\times$ and $B\in\GL_3(k)$. Fix the generic group given by the lattice $L$ with $F=u^N A$. Put
+\[
+ C_\sigma(A)=\{B\in\GL_3(k): B^{-1}A\sigma(B)=A\}.
+\]
+The number of classes with this generic group is
+\begin{equation}\label{onetypenumber}
+       \frac{(p-1)|\GL_3(k)|}{(q-1)|C_\sigma(A)|}\,
+             q^{8(N-1)}\#\mathcal X(T_N).
+\end{equation}
+Such a choice of $A$ exists for every $k=\F_q$.
+\end{theorem}
+\begin{proof}
+Two lattices give isomorphic generic groups precisely when their modules become isomorphic with Frobenius after inverting $u$. Indeed the flat closure of the graph of a generic isomorphism maps to both groups by generic isomorphisms. Conversely, identify the two rational modules and take the intersection of the lattices. It satisfies \eqref{operatorinterval}, since extension by $\sigma$ is flat and preserves the intersection. The two finite-colength inclusions give the assertion.
+
+By the single-term calculation after Lemma~\ref{constantdepth}, for $F=u^bG$ with $G\in\GL_3(O)$ the complete invariants are $b$ modulo $p-1$ and the orbit of $G(0)$ under $A\mapsto B^{-1}A\sigma(B)$ over $k$.
+
+At $e=e_0$ the only case is $b=0,m=N$. The reduction is scalar and its possible classes are $k^\times/(k^\times)^{p-1}$. Indeed a nonzero entry of a residue intertwiner expresses the ratio of the two scalars as a $(p-1)$st power, and conversely a scalar intertwiner suffices. Use a constant representative for $G$ by lifting, first taking a scalar basis change modulo $u^N$ by the same iteration. The configurations are over $\F_p$. Changes of basis in $\GL_3(\F_p)$ commute with Frobenius and are transitive on points, on lines, and on point-line pairs of each specified kind. This proves the first assertion.
+
+At $e=2pN$ all contributions with $b\ne N$ still have scalar reduction after dividing out $u^b$. The selected generic type therefore occurs only at $b=N$. For each configuration we may take any of the $|\GL_3(k)|/|C_\sigma(A)|$ reductions and then any of $q^{9(N-1)}$ lifts modulo $u^N$. Dividing by $|T_N^\times|/(p-1)$ gives \eqref{onetypenumber}.
+
+Finally write $q=p^f$. If $A$ is equivalent to a scalar, the product $A\sigma(A)\cdots\sigma^{f-1}(A)$ is scalar. Take $A=1+tE_{12}$ with $t$ of nonzero trace to $\F_p$. Such $t$ exists since the trace polynomial is nonzero of degree less than $q$. The product is $1+\operatorname{Tr}(t)E_{12}$.
+\end{proof}
+
+For $k=\F_2$ the transvection $1+E_{12}$ has conjugacy class of size $21$. Its difference from the identity is specified by one of seven nonzero columns and one of the three nonzero rows killing it. Thus over a single ring with $e=4N$, even after fixing this generic group, division by $21\cdot 2^{8(N-1)}$ gives the count of all solutions modulo $u^N$.
+
+% tangentjets
+\subsection{Tangent spaces from counts}
+
+Over every field the equations $x=0$ and $x^2=0$ have the same solution. Their truncated solution counts differ. Take $p=q=2$ and $N=2$. The first two columns below agree. In the third column a single free coefficient has doubled the increment.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$e$&4&5&6&7&8\\
+\midrule
+$x=0$   &1&2&258&514&43\,522\\
+$x^2=0$ &1&2&514&1\,026&87\,042\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the lifts of zero are $a u$ with $a\in\F_2$. The first equation forces $a=0$ and the second puts no condition on $a$.
+
+For an affine presentation in $s$ variables let $t_x$ be the dimension of the kernel of the Jacobian at $x\in\mathcal X(\F_p)$. This space has an intrinsic description. Its elements are the lifts $x+\epsilon v$ of $x$ over $\F_p[\epsilon]/(\epsilon^2)$, that is, the tangent vectors to the special fibre.
+
+\begin{corollary}\label{tangentcounts}
+For $0\le 2j\le N$ and $j<N$,
+\[
+                      J_j=\sum_{x\in\mathcal X(\F_p)} q^{j t_x}.
+\]
+Thus a single depth $N\ge\max(2,2s)$ and the counts in \eqref{interiordifference} determine the multiset of tangent dimensions at all prime-field points. At arbitrary depth
+\begin{equation}\label{smoothcount}
+                 J_{N-1}\ \le\ \sum_{x\in\mathcal X(\F_p)}q^{(N-1)t_x}.
+\end{equation}
+There is equality at every depth if and only if at every such point the completed local ring of $\mathcal X_{\F_p}$ is a power series ring over $\F_p$ in $t_x$ variables.
+\end{corollary}
+\begin{proof}
+When $2j\le N$ the ideal $u^{N-j}T_N$ has square zero. Each of the $j$ coefficients of the correction to $x$ can therefore be chosen independently in the kernel over $k$. If $n_a$ counts the points with $t_x=a$, the first $s+1$ values are $\sum_{a=0}^s n_a(q^a)^j$. The Vandermonde matrix is invertible over $\mathbb Q$. Alternatively
+if $q>p^s$, a single difference at depth two gives $J_1$. Its
+base-$q$ digits are the $n_a$, since $n_a\le p^s$.
+
+Translate a given $x$ to the origin. Choose $s-t_x$ equations and as many variables giving an invertible minor. For each choice of the remaining $t_x$ series without constant term, the chosen equations determine the other series uniquely. At each degree the same invertible matrix solves for the next coefficients. This works for truncated series and also formally in the $t_x$ variables themselves. Thus the completed local ring is a quotient of a power series ring in those variables by the remaining equations after substitution. There are at most $q^{(N-1)t_x}$ choices, with equality if there are no further conditions.
+
+Suppose a remaining equation is a nonzero series of initial degree $a$. Choose positive integers $w_i$ giving distinct weights to the monomials of degree $a$, for instance successive powers of $a+1$. Substitute $u^{M+w_i}$ for variable $i$, where $M>a\max_i w_i$. The term of lowest order is unique. It survives at some finite depth, even over the prime field. Thus the inequality is strict at that depth. Conversely a power series ring gives all tuples at every depth by its universal property.
+\end{proof}
+
+Over large residue fields we can read the first obstruction as well.
+Let $a\ge2$ be the least degree of a nonzero term after substitution
+at any prime-field point. At $N\le a$ equality still holds.
+At $N=a+1$ let $Z_x$ be the common zeros of the degree-$a$ parts in
+the $t_x$ free variables. The loss in \eqref{smoothcount} is
+\[
+               \sum_x q^{(a-1)t_x}\big(q^{t_x}-\# Z_x(k)\big).
+\]
+Only the first coefficient matters to this order. The loss is
+positive if $q>a$ by polynomial interpolation.
+To test points over $\F_{p^d}$ instead, expand variables and
+equations in an $\F_p$-basis of that field. The same expansion
+works on series. Tangent dimensions multiply by $d$, so use
+\eqref{smoothcount} on this system at $q=p$.
+
+No bound on the degree of the equations was used. In particular there is no fixed finite list of depths that suffices for the last test in this generality. Choose $h\ge2$ greater than every tested depth. The equations $x^h=0$ and $0=0$ near the origin agree on every lift of the origin through depth $h$. They differ at depth $h+1$. For the global counts in \eqref{smoothcount} over $\F_p$ one may use $(x^p-x)^h=0$ in place of $x^h=0$ to obtain the same comparison at every prime-field point.
+
+% closurejets
+\subsection{Redundant equations and integral closure}
+
+Suppose we build the diagram for $x^2=y^2=0$, including the construction of $xy$, and then impose one more incidence, $xy=0$. At every depth, over every field, the added test is redundant. Both $x$ and $y$ must be divisible by $u^{\lceil N/2\rceil}$. Yet in the ring
+\[
+                           \F_p[x,y]/(x^2,y^2)
+\]
+the element $xy$ is nonzero. Imposing the extra equation reduces the dimension of this algebra from four to three. Even the sets of solutions at all depths, with their reduction maps, miss this difference. Allowing a coefficient algebra with nilpotents detects it already at depth one.
+
+There is an exact description of this loss. Work in $S=\F_p[x_1,\ldots,x_s]$. Recall that $f$ lies in the \emph{integral closure} $\overline I$ of an ideal $I$ if for some $h\ge1$
+\[
+                 f^h+b_1 f^{h-1}+\cdots+b_h=0,\qquad b_i\in I^i .
+\]
+In the example $(xy)^2=x^2y^2$ belongs to $I^2$.
+
+We can also measure how far a comparison can fail. Fix a block size $h$ and use the polynomial ring $S$ in the entries of the input matrices. Take $I$ generated by the entries of the defining equations, allowing noncommuting variables before passing to entries. Lift coefficients to integers for the diagram construction. For any output matrix $f$ write $D_i(f)$ for its ideal of $i$-rowed minors, $D_0(f)=S$. A solution at depth $N$ gives Smith exponents $s_1\le\cdots\le s_h\le N$ for $f$, visible on comparing it with zero by Proposition~\ref{pairingincidence}. Put
+\[
+       R_r(f)=\sum_{j=1}^r (1-s_j/N)\qquad(1\le r\le h).
+\]
+In particular $R_h(f)=\dim_k\operatorname{im}f/N$.
+
+\begin{theorem}\label{invisible}
+Suppose $0\ne I\ne S$. For each normalized Rees valuation $v$ of $I$ put
+\[
+       R_{v,r}(f)=\max_{0\le i\le r}
+             \left(i-\frac{v(D_i(f))}{v(I)}\right),\qquad v(0)=\infty .
+\]
+For any finite list of outputs and nonnegative weights,
+\begin{equation}\label{reesprofiles}
+   \max_{\substack{N,\ k\ \mathrm{finite}\\ x\in\mathcal X_h(T_N)}}
+                 \sum_{f,r} c_{f,r}R_r(f(x))
+         = \max_v\sum_{f,r} c_{f,r}R_{v,r}(f).
+\end{equation}
+Each vector on the right occurs at depth $v(I)$. One common depth $\operatorname{lcm}_v v(I)$ suffices for every such maximum.
+
+In particular an additional test $f=0$ removes no diagram over any finite residue field, at any depth or ramification, exactly when all its entries lie in $\overline I$. At depth one alone the criterion is membership in $\sqrt I$. It suffices to compare total counts at $e=2pN$. For $h=1$ we can even restrict to the single generic type in Theorem~\ref{fixedgenericcount}.
+\end{theorem}
+\begin{proof}
+Rees's theorem supplies finitely many discrete valuations such that $g\in\overline{I^a}$ exactly when $v(g)\ge a v(I)$ for all of them \cite[Remark~10.1.4 and Theorem~10.2.2]{rees15}. For any lift of a solution to $k[[u]]$ write $\nu$ for order after substitution. Then for any nonzero ideal $J$,
+\[
+                   \frac{\nu(J)}N\ge\min_v\frac{v(J)}{v(I)}.
+\]
+Indeed if the minimum is $a/b>0$, every $g\in J$ has $g^b\in\overline{I^a}$. Since $\nu(I)\ge N$, an integral dependence equation forces $b\nu(g)\ge aN$, or its leading power would have uniquely smallest valuation.
+
+Smith reduction on the lift gives $R_r(f(x))=\max_{i\le r}(i-\nu(D_i(f))/N)$, including $i=0$. Take integer weights and choose a maximizing $i$ for each term. Apply the preceding bound to the product of the chosen minor ideals, repeated with their weights. A \emph{single} valuation therefore bounds the whole sum. Scaling and continuity give the upper bound for real weights. Compare the use of products in asymptotic ideal containment \cite[Theorem~2.1 and Corollary~2.2]{idealcone15}.
+
+Conversely complete the valuation ring of $v$. It is $K[[u]]$ for its residue field $K$ by the Cohen structure theorem \cite{cohen15}. The input entries give a solution modulo $u^{v(I)}$ with precisely the indicated Smith lists. Over this truncated ring each list is witnessed by two invertible changes of basis taking the given output to its diagonal form. These witnesses and the input coefficients solve finitely many polynomial equations over $\F_p$, including inverses for the constant determinants. Hence there is such a solution over a finite field by the Nullstellensatz \cite{nullfinite}. Substituting $u^a$ for $u$ multiplies all exponents and the depth by $a$, preserving the vector.
+
+Now $R_1(f)=0$ everywhere precisely when $v(D_1(f))\ge v(I)$ for all $v$. This recovers the regular ambient case of jet support closure \cite[Propositions~4.4 and~4.12]{jetclosure}. Every solution gives a diagram at $e=2pN$ by taking $F=u^N1$. The counts are finite by Lemma~\ref{gaugecount}. When $h=1$ each solution even contributes the same positive count in \eqref{onetypenumber}. Compute $f$ with the same fresh labels before and after imposing the test, so equality of counts means no loss. At depth one use the Nullstellensatz directly. If $I=0$, generic ranks are attained simultaneously at depth one over a finite extension by keeping finitely many nonzero minors nonzero. If $I=S$ there are no solutions.
+\end{proof}
+
+The depth depends on the equations, while the finite extension can depend on the outputs. For $x^2=y^2=0$ the scalar maximum of $R_1(x)+R_1(y)$ is one, attained by $x=y=u$ at depth two. At the same depth blocks of size two already see $xy\ne0$ by taking $x=u\,1$ and $y$ a nonzero square-zero constant matrix. Testing the normalized configuration on all coefficient algebras recovers the original ideal at depth one by the universal tuple in $S/I$. Equal counts of unrelated systems would give no such conclusion.
+
+% beyond
+\subsection{Higher truncation levels}
+For $d\ge 2N$ the same argument separates the dependence on the equations from the dependence on the operator. Let $K_{N,d}(k)$ count the $\Gamma_N$-orbits of matrices with all three exponents in $[N,d-N]$. Then
+\begin{equation}\label{afterwall}
+                   Z_N(e_0+d)=2\sum_{j=0}^{N-1}A_j
+                                      +K_{N,d}(k)\#\mathcal X(T_N).
+\end{equation}
+Indeed the indices $b<N$ and $b>d-N$ each give one copy of the sum. In the remaining interval every configuration works. Finiteness follows from the finite quotient of Lemma~\ref{gaugecount}.
+
+In particular, subtracting the count at $e_0+2N-1$ and dividing by the corresponding difference for the pattern of a single constant solution gives $\#\mathcal X(T_N)$ at every $d\ge2N$. This conclusion concerns differences of cardinalities. It requires no map of valuation rings between the two ramification indices.
+
+% mass
+\subsection{Counting with automorphisms}
+There is a closed formula at every ramification index if a diagram $\mathcal D$ is counted with weight $1/|\operatorname{Aut}(\mathcal D)|$. Denote this sum over classes by $M_N(e)$. For $e\le 2pN$ we already know that $M_N(e)=Z_N(e)/(p-1)$.
+
+\begin{proposition}\label{weightedmass}
+For $d\ge2N$ put $D=d-2N$. Write $a_{n,D}(q)$ for the number of submodules of $(k[u]/u^D)^n$, counting the zero module once when $D=0$. Then
+\[
+ M_N(e_0+d)-M_N(2pN-1)
+   =\frac{|\GL_3(T_N)|}{|T_N^\times|}\,
+                      a_{3,D}(q)\,\#\mathcal X(T_N).
+\]
+For any block size $h$ the same formula with $3,1$ replaced in the group orders by $3h,h$, $a_{3,D}$ by $a_{3h,D}$ and $\mathcal X$ by $\mathcal X_h$ counts the mass with all exponents of $F$ in $[N,N+D]$.
+\end{proposition}
+\begin{proof}
+In this range both reductions vanish, so every $P_x=1$ in Lemma~\ref{gaugecount}. Dividing the operator by $u^N$ identifies the row lattices, over all these lists, with the lattices between $u^D L$ and $L$. Their number is $a_{3h,D}(q)$. For $h=1$ this range gives exactly the difference by \eqref{afterwall}.
+\end{proof}
+
+One can evaluate the lattice factor without listing submodules. Let $P_{n,D}(t)$ count these lattices by colength, so that $P_{n,D}(1)=a_{n,D}(q)$. Then $P_{n,0}(t)=1$ and for $D\ge1$
+\[
+ P_{n,D}(t)=\sum_{r=0}^n \genfrac{[}{]}{0pt}{}{n}{r}_q\, t^{n-r} P_{n-r,D-1}(q^r t),
+\]
+where the bracket counts $r$-planes in $k^n$. Indeed choose the image $U$ of the lattice modulo $u$ and a fixed complement $W$. Projection onto $O U$ is surjective and the kernel is $u\Lambda'$ in $O W$, with $\Lambda'$ containing $u^{D-1}O W$. Lifts of a basis of $U$ differ from that basis by vectors in $u O W$ modulo $u\Lambda'$. For colength $b$ of $\Lambda'$ this gives $q^{rb}$ choices and colength $n-r+b$ for the original lattice.
+
+% orbits8
+\subsection{The ordinary count at every ramification index}
+
+Two correction terms convert the weighted count to the number of isomorphism classes. They come from nilpotent matrices of
+ranks one and two and can be counted on the same row lattices as in
+Proposition~\ref{weightedmass}.
+
+Put $D=d-2N\ge0$, so $e=2pN+D$. Write $\mathcal H_D$ for the upper
+Hermite bases of the row lattices between $u^D O^3$ and $O^3$. Thus
+\[
+ H=\begin{pmatrix}u^j&x&y\\0&u^\ell&z\\0&0&u^c\end{pmatrix},
+ \qquad 0\le j,\ell,c\le D .
+\]
+Use polynomial representatives for $x$ modulo $u^\ell$ and $y,z$
+modulo $u^c$. Indeed successive projections give the pivots, and
+subtracting multiples of the later rows gives these unique residues.
+Write $\nu$ for $u$-adic valuation with $\nu(0)=+\infty$.
+The remaining requirement is integrality of $u^D H^{-1}$, or
+\begin{equation}\label{hermitebounds}
+ \nu(x)\ge j+\ell-D,\quad \nu(z)\ge\ell+c-D,\quad
+ \nu(xz-u^\ell y)\ge j+\ell+c-D .
+\end{equation}
+
+Let $B_s$ count the $H\in\mathcal H_D$ with $c-j=(p-1)s$.
+For $a,b\ge N$ put $m=\min(a,b)$ and let $v$ range over polynomials
+of degree less than $m$ divisible by $u^N$, including zero.
+Let $C_{a,b}(v)$ count the $H\in\mathcal H_D$ satisfying
+\begin{equation}\label{regularcongruence}
+ \begin{gathered}
+   \ell=j+(p-1)a,\qquad c=\ell+(p-1)b,\\
+   u^j\sigma(v)+u^{pb}x-u^az\equiv u^cv\pmod{u^{c+m}} .
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{firstextra}
+Set $r=\lfloor D/(p-1)\rfloor$ and
+$c_N=(p-1)|\GL_3(T_N)|/|T_N^\times|$. In \eqref{afterwall} one has
+\[
+ \frac{K_{N,d}(k)}{c_N}
+      = a_{3,D}(q)+\sum_{s=N}^r B_s
+           +\sum_{\substack{a,b\ge N\\a+b\le r}}\ \sum_v C_{a,b}(v).
+\]
+Below $e=(3p-1)N$ every diagram has automorphism group $\F_p^\times$.
+At equality every normalized configuration admits a diagram with a
+larger automorphism group, and the correction to $a_{3,D}(q)$ is
+$(D+1)q^{2D}$.
+\end{theorem}
+\begin{proof}
+\emph{Counting stabilizers.}
+Write $G=u^{-N}F$, with exponents in $[0,D]$, and $T_G(X)=G\sigma(X)G^{-1}$. Every automorphism $B\in\Gamma_N$ is fixed by $T_G$. Its characteristic polynomial has coefficients in $\F_p$ and reduces to $(T-\lambda)^3$, so its unique root lies in $\F_p^\times$. Hence $B=\lambda(1+Y)$ with $Y$ nilpotent. A nonzero scalar leading coefficient would make $Y$ invertible, so $u^N\mid Y$.
+
+A nonzero fixed matrix has valuation at most $r$ since $\nu(T_G(X))\ge p\nu(X)-D$, using the least entry valuation. This applies also to products. Conversely every fixed $Y$ divisible by $u^N$ is therefore nilpotent and gives an automorphism. Choose $h>2r+N$. By the lifting argument after Lemma~\ref{constantdepth}, these $Y$ correspond bijectively to residues divisible by $u^N$ satisfying
+\begin{equation}\label{fixednilpotent}
+                       T_G(Y)\equiv Y\pmod {u^h}.
+\end{equation}
+The test depends only on the left coset $\mathcal K_hG$ for $\mathcal K_h=1+u^h\operatorname{Mat}_3(O)$, since replacing $G$ conjugates the left side by an element of $\mathcal K_h$.
+
+By the proof of Lemma~\ref{gaugecount}, each row lattice gives $|\GL_3(T_h)|$ cosets $G=UH$, with $U$ ranging over lifts of $\GL_3(T_h)$. To pass from mass to classes multiply each weight by the stabilizer order. Thus $K_{N,d}/c_N$ counts pairs of cosets and solutions of \eqref{fixednilpotent}, divided by $|\GL_3(T_h)|$.
+
+For conjugate $Y$ the number of cosets is the same by the permutation $G\mapsto B^{-1}G\sigma(B)$ for $B\in\GL_3(O)$. For fixed $Y,H$, the admissible $U$ conjugate $H\sigma(Y)H^{-1}$ to $Y$ modulo $u^h$. If this matrix is integral and conjugate, there are exactly as many choices as elements of the centralizer. Multiplication by the conjugacy class size cancels the denominator. Thus we count one per qualifying $H$ for each conjugacy type.
+
+\emph{Conjugacy of the possible residues.}
+Besides zero the representatives are drawn from
+\[
+ u^s E_{13}\quad(N\le s\le r),\qquad
+ Y(a,b,v)=\begin{pmatrix}0&u^a&v\\0&0&u^b\\0&0&0\end{pmatrix}
+             \quad(a,b\ge N,\ a+b\le r),
+\]
+with $v$ as in \eqref{regularcongruence} and $E_{13}$ the matrix unit.
+Indeed in rank one take a basis adapted to the saturation of the image
+and the kernel. In rank two take a basis adapted to the kernels of
+$Y,Y^2$. These are saturated, and rescaling by units normalizes the
+two entries immediately above the diagonal. Upper triangular elementary
+changes of basis can add any multiple of $u^a$ or $u^b$ to the last
+entry $v$. The bounds follow from the valuations of $Y$ and $Y^2$.
+
+Reduction modulo $u^h$ distinguishes the three cases by the vanishing
+of $Y$ and $Y^2$, and distinguishes the rank-one representatives by
+valuation. We need a slightly stronger test in rank two. Suppose an
+integral matrix $Y(a',b',v')$ of the same triangular shape is conjugate
+to $Y(a,b,v)$ modulo $u^h$, without any prior bound on $a',b'\ge0$.
+Squaring gives $a'+b'=a+b=t$ and forces the intertwiner to commute
+with $E_{13}$ modulo $u^{h-t}$. Thus at this precision it is upper
+triangular with equal first and third diagonal entries. All diagonal
+entries are units. Comparing positions $(1,2),(2,3)$ gives $a'=a$ and
+$b'=b$ since $h-t>t$. Comparing $(1,3)$ now gives
+$v'\equiv v\bmod u^m$. Conversely these three conditions give conjugacy
+over $O$ by the elementary changes above. In particular all displayed
+representatives are distinct up to conjugacy modulo $u^h$.
+
+For zero all $a_{3,D}(q)$ lattices work. In rank one the transformed
+matrix is $u^{j+ps-c}E_{13}$, giving $B_s$. In rank two the entries
+at $(1,2),(2,3)$ are $u^{j+pa-\ell},u^{\ell+pb-c}$. Matching these
+gives the first line of \eqref{regularcongruence}. Under that condition
+the entry at $(1,3)$ is
+\[
+                 u^{-c}\bigl(u^j\sigma(v)+u^{pb}x-u^a z\bigr).
+\]
+The second line of \eqref{regularcongruence} is exactly the remaining
+test, including integrality.
+
+When $D<(p-1)N$ only zero occurs. Lemma~\ref{gaugecount} gives the
+same scalar stabilizer for the other diagrams. At $D=(p-1)N$ the
+matrix $G=\diag(1,1,u^D)$ is fixed by $1+u^N E_{13}$ and works for
+every configuration. The sole extra term $B_N$ requires $j=0,c=D$.
+Now \eqref{hermitebounds} just requires $u^\ell\mid z$, leaving
+$q^\ell q^D q^{D-\ell}=q^{2D}$ choices for each $0\le\ell\le D$.
+This proves the correction. The rank-two term first occurs at $D=2(p-1)N$. Put $A=(p-1)N$. Then $a=b=N$, $(j,\ell,c)=(0,A,2A)$ and $v=0$. The congruence forces $z=u^A x$ modulo $u^{2A}$ and leaves $x,y$ free, contributing $q^{3A}$.
+\end{proof}
+
+% automorphisms8
+\subsection{Bounds for automorphism groups}
+\begin{corollary}\label{allautotypes}
+Fix a normalized configuration in $\mathcal X(T_N)$ and put $A=(p-1)N$. For $D\ge0$ the largest possible automorphism order above this configuration at $e=2pN+D$ is
+\begin{equation}\label{largestaut}
+ (p-1)\begin{cases}
+     1 & D<A,\\
+     p^2 & A\le D<2A,\\
+     p^3 & D\ge2A .
+ \end{cases}
+\end{equation}
+More precisely the group is $\F_p^\times\times P$. The possibilities for $P$ are as follows.
+\begin{itemize}
+\item The trivial group occurs throughout.
+\item At $D=A$ both $\mathbb Z/p$ and $(\mathbb Z/p)^2$ become possible.
+\item At $D=2A$ the upper unitriangular group of degree three over $\F_p$ becomes possible, as does the cyclic group of order four if $p=2$.
+\end{itemize}
+Each remains possible at every subsequent level. There are no others.
+\end{corollary}
+\begin{proof}
+Outside the interval $[N,N+D]$ only scalar stabilizers occur by Lemma~\ref{gaugecount}. Inside it put $J=\{Y:u^N\mid Y,\ T_G(Y)=Y\}$, so $P=1+J$. Fixed matrices independent over $\F_p$ stay independent over $k((u))$. Otherwise normalize one coefficient of a shortest dependence to one and subtract its transform, forcing all coefficients to be fixed. Every product of $t$ members vanishes for $tA>D$ by the valuation bound. In a basis adapted to the successive images $J^i k((u))^3$, the algebra is strictly block upper triangular.
+
+Thus below $A$ it vanishes. Below $2A$ there are at most two blocks, giving dimension at most two and zero multiplication. In general the dimension is at most three. Equality gives the full strictly upper triangular algebra after scalar extension. Over $\F_p$ the group embeds in the upper unitriangular group as well. Indeed it is a $p$-group acting faithfully on the geometric generic fibre by flatness. Counting orbits on nonzero vectors modulo $p$ gives a fixed vector and induction on the quotient gives a flag. The full group has exponent $p$ for odd $p$ and every subgroup of order $p^2$ is abelian. This gives the stated possibilities.
+
+For sharpness use $G=B^{-1}U\sigma(B)$, with $B$ respectively
+\[
+          1,\qquad\diag(1,1,u^N),\qquad\diag(1,u^N,u^{2N}).
+\]
+Take $U=1$, or in the last two cases $U=1+tL'$ for $t$ of nonzero trace to $\F_p$ and $L'=E_{12},E_{12}+E_{23}$ respectively. The extreme exponents are unchanged since $B^{-1}UB$ is integral and invertible. By the single-term calculation $X=BYB^{-1}=U\sigma(X)U^{-1}$ is constant. Divisibility of $Y$ allows respectively no entries, positions $13,23$, or all strictly upper positions. With $U=1$ this gives the three maxima, and hence the exhibited groups persist at all later levels.
+
+Otherwise iteration over $[k:\F_p]$ steps forces $X$ to commute with the product of the conjugates of $U$. Its coefficient of $L'$ is the nonzero trace of $t$, and $(L')^2$ commutes with all allowed $X$. Thus $X$ commutes with $L'$ and is over $\F_p$. This leaves the multiples of $E_{13}$ in the middle case and the span of $L',(L')^2$ in the last. At two the latter gives the cyclic group generated by $1+L'$.
+\end{proof}
+
+% polynomial8
+\begin{corollary}\label{polyfactor}
+For fixed $p,N$ and $d\ge 2N$, the factor $K_{N,d}(k)$ is a polynomial in $q$ with integer coefficients. Its evaluation requires only integer sums over bounded ranges, without arithmetic in $k$.
+\end{corollary}
+\begin{proof}
+We give the sums explicitly. Fix the three diagonal exponents $j,\ell,c$ of $H$ and put
+\[
+        \rho=\min(\ell,\max(0,j+\ell+c-D)).
+\]
+For fixed $x,z$ satisfying the first two bounds in \eqref{hermitebounds}, the last bound is soluble for $y$ precisely when $\nu(x)+\nu(z)\ge\rho$, with $\nu(0)=+\infty$. Indeed it prescribes $u^\ell y$ to the indicated precision. When soluble it gives $q^{\min(c,D-j)}$ choices.
+
+For $\max(0,j+\ell-D)\le X\le\ell$ put
+\[
+        Z_X=\max(0,\ell+c-D,\rho-X).
+\]
+This is at most $c$. To count pairs with $\min(\ell,\nu(x))=X$, count the pairs with $\nu(x)\ge X,\ \nu(z)\ge Z_X$ and, if $X<\ell$, subtract the count with the first bound raised by one and the second unchanged. Without \eqref{regularcongruence} the count with lower bounds $X,Z$ is simply $q^{\ell-X+c-Z}$.
+
+For the sum over $v$ in the rank-two term impose also \eqref{regularcongruence}. The map $(x,z)\mapsto u^{pb}x-u^az$ on the indicated pair of ideals has image the ideal of depth
+\[
+                  w=\min(c+m,pb+X,a+Z)
+\]
+in $T_{c+m}$. Indeed $pb+\ell=c+b\ge c+m$ and $a+c\ge c+m$, so both terms are defined on the given quotients. Each fibre in the image has $q^{\ell-X-Z-m+w}$ elements. For $v\ne0$ of degree below $m$ one has
+\[
+                 \nu(u^j\sigma(v)-u^cv)=j+p\nu(v)
+\]
+since $c-j=(p-1)(a+b)$ and $\nu(v)<m$. Hence the number of permitted $v$, including zero, is
+\[
+                  q^{m-\min(m,\max(N,\lceil(w-j)/p\rceil))}.
+\]
+Multiply this by the fibre size for the new count with bounds $X,Z$. Applying the subtraction above and multiplying by the number of $y$ gives all the required sums. Finally
+$c_N=(p-1)q^{8(N-1)+3}(q^2-1)(q^3-1)$.
+\end{proof}
+
+For example, at $p=q=2$ and $N=1$ the first extra automorphisms occur at $e=5$. Here $D=1$ and there are $1+7+7+1=16$ subspaces of $\F_2^3$. The correction adds $2\cdot 2^2=8$ in the same units. Including the two earlier contributions gives
+\[
+                 Z_1(5)=\bigl(2+168(16+8)\bigr)\#\mathcal X(\F_2)
+                          =4\,034\,\#\mathcal X(\F_2).
+\]
+In particular all the dependence on the equations in \eqref{afterwall} is confined to the point counts. The polynomial factor need not make those counts polynomial. Already $x^2+x+1=0$ over $\F_{2^f}$ has two roots for even $f$ and none for odd $f$, since its roots are the nontrivial cube roots of unity.
+
+\subsection{Dependence on the ramification index}
+\begin{corollary}\label{countrecurrence}
+Fix $p$ and $k$. The series
+\[
+             \sum_{N\ge1,\ D\ge0}K_{N,2N+D}(k)\,X^N Y^D
+\]
+is rational, with denominator a product of factors $1-q^a X^b Y^c$ for integers $a$ and nonnegative $b,c$ with $b+c>0$. In particular for a fixed $N$ the sequences $Z_N(e)$ for all the constructed patterns eventually satisfy one common linear recurrence.
+\end{corollary}
+\begin{proof}
+Expand the prefactor $c_N$ and split the sums in Corollary~\ref{polyfactor} according to which bound attains each minimum and maximum, breaking ties by the first index. For the ceiling use $v-j$ with $v\ge0$ and $p(v-1)<w+(p-1)j\le pv$. Each piece is a signed sum of $q^L X^N Y^D$ over nonnegative integer tuples satisfying affine linear inequalities, with $L$ integral affine. Replace strict integer inequalities by weak ones. Include the redundant bounds that all auxiliary coordinates are at most a sufficiently large constant times $N+D+1$, immediate from their ranges.
+
+For clarity, introduce a homogenizing coordinate $t\ge0$, replacing each constant by that constant times $t$. Sum over the resulting cone with a further factor $Z^t$, then take the coefficient of $Z$. The cone lies in the nonnegative orthant. Intersect it with the hyperplane where the coordinates sum to one. The vertices of this bounded polytope are rational by the active linear equations. Triangulate by coning each face from its barycentre over its already triangulated boundary. Taking cones and using inclusion and exclusion for common faces reduces the sum to cones with independent integral ray generators.
+
+Each lattice point in such a cone is uniquely the sum of a lattice point in the half-open fundamental parallelepiped and nonnegative integer multiples of the generators, by taking integer parts of the ray coefficients. Hence each ray gives one geometric series. Only finitely many terms of the rays with $t>0$ enter the coefficient of $Z$. On a nonzero ray with $t=0$ the bounds force $N+D>0$. This proves the denominator assertion. Fixing $N$ therefore gives a rational series in $Y$. Equation~\eqref{afterwall} adds only a constant sequence and a constant multiple of its coefficients, giving the recurrence.
+\end{proof}
+
+ Along the line $e=2pN$ the normalized difference in \eqref{walldifference} gives the whole series
+$\sum_{N\ge1}\#\mathcal X(k[u]/u^N)X^N$. A rationality statement for these differences for every pattern would therefore give one for the point counts of jets of every affine scheme of finite type over $\F_p$. The recurrence above makes no such assertion.
+
+% allpositions
+\section{Prescribing every subchain}\label{sec:allpositions}
+
+So far we have left many composites unspecified. This freedom could hide the difficulty of the realization problem. We show that it can be removed if we allow the rank to grow.
+
+\begin{theorem}\label{allsubchains}
+Given polynomial equations over $\Z$, possibly noncommutative, one can prescribe Smith lists for every consecutive product of a chain of square matrices. Over $k[[u]]$, multiply the exponents by $N\ge1$ and their multiplicities by $h\ge1$. The resulting lists are realizable exactly when the equations have a solution in $\operatorname{Mat}_h(T)$ for $T=k[u]/u^N$. Every realization gives a solution up to simultaneous conjugation and every solution occurs. In particular for $h=1$ the solution is determined and both rank and length are independent of $N,k$.
+\end{theorem}
+
+% tables15
+\subsection{Encoding a family of summands}
+Call two summands of $T^n$ split together if one basis makes both coordinate submodules. For summands $U_i$ of ranks $a_i$, use their inverse images $\Lambda_i$ to form the chain
+\[
+ O^n=L_0\supseteq L_1\supseteq\cdots\supseteq L_l,\qquad
+ L_i=u^{(i-1)N}\Lambda_i.
+\]
+The lists from $L_i$ to $L_0$ contain $(i-1)N$ and $iN$ with multiplicities $a_i,n-a_i$. They force this description by Smith reduction.
+
+For $0<i<j$, subtract $(j-i)N$ from the list for $L_j\subseteq L_i$. The pair splits together with intersection of rank $c$ precisely for
+\begin{equation}\label{pairpartition}
+\begin{array}{c|ccc}
+ \text{entry}&-N&0&N\\ \hline
+ \text{multiplicity}&a_j-c& n-a_i-a_j+2c &a_i-c .
+\end{array}
+\end{equation}
+A common basis gives the list. Conversely the negative entries give the cyclic lengths of the image of $U_j$ modulo $U_i$, as in Proposition~\ref{pairingincidence}. Thus this image is a free summand of rank $a_j-c$. Lift its basis into $U_j$. The kernel $U_i\cap U_j$ splits in $U_j$, hence in the ambient space and in $U_i$. Extend its basis in $U_i$, then add the lifts and a complementary basis modulo $U_i$.
+
+\subsection{Keeping the untested pairs free}
+
+\begin{proof}[Proof of Theorem~\ref{allsubchains}]
+
+Take a partial pattern of $m$ points and $s$ lines from the frame construction. Write $V=T^h$ and represent points by split injections $v_i:V\to C=V^3$, lines by surjections $w_j:C\to V$. Enlarge the ambient space to
+\[
+      C\oplus\bigoplus_{i=1}^m A_i\oplus V^s,\qquad A_i=V\oplus V .
+\]
+Mark $C,A_i,S_i=C\oplus A_i$ and $R_i=\{v_i(t)+(t,0)_i:t\in V\}$. Also mark kernels $H_j$ of rows with values in $V$. Use $w_j$ on $C$, projection $j$ on $V^s$, and on $A_i$ use
+\[
+        (x,y)\longmapsto
+ \begin{cases}
+       0&\text{if the pair }(i,j)\text{ is tested},\\
+       (1-w_jv_i)x+y&\text{otherwise}.
+ \end{cases}
+\]
+
+Every pair splits together with prescribed intersection. Indeed the row is onto on $C$ and each $S_i$, zero or onto on $A_i$, and zero or invertible as prescribed on tested $R_i$. On an untested $R_i$ it gives the identity. Different rows are jointly onto by the last summand. Each $R_i$ lies in $S_i$ and forms a split direct sum with each of $C$, all $A_j$, and all $R_j,S_j$ for $j\ne i$, by the private coordinates and the split injection $v_i$. The other pairs are coordinate. Thus the ranks and intersections are known multiples of $h$, even before solving the equations.
+
+Conversely in any such table $S_i=C\oplus A_i$ by containment and rank. Project $R_i$ to $C$ along $A_i$ and restrict the row of $H_j$ to $C$. These give a point and a line by the prescribed splittings. On a tested pair the row kills $A_i$, so its value survives projection. This recovers every test. Notice also that deleting $R_i$ removes all need to satisfy the tests at point $i$ in the forward construction. Its injection can then be arbitrary.
+
+Order the family with $C$ first and $A_1$ last. The initial lists and \eqref{pairpartition} give the chain with
+\[
+                  n=h(3+2m+s),\qquad l=1+3m+s.
+\]
+The projection recovers the starting configuration, so normalizing the frame recovers the solution up to a change of basis on $V$. Different enlarged configurations can lie over it.
+
+\end{proof}
+
+\subsection{The exact ramification needed for the chain}
+In equal characteristic take the opposite chain on powers of $\alpha_p$. In mixed characteristic the cost comes entirely from the last lattice.
+
+\begin{corollary}\label{chainramification}
+Over a complete discrete valuation ring of mixed characteristic with perfect residue field $k$, the lists occur for generic isomorphisms of commutative groups of order $p^n$ killed by $p$ exactly when
+\[
+       \mathcal X_h(k[u]/u^N)\ne\varnothing
+                \qquad\text{and}\qquad e\ge (p-1)lN,
+\]
+where $\mathcal X_h$ denotes matrix solutions. One may prescribe the generic type $F=1$.
+\end{corollary}
+\begin{proof}
+Forgetting the common operator gives the solution. Since $FL_0\subseteq L_0$,
+\[
+ u^{e+lN}L_0\subseteq u^{e+lN}F^{-1}L_0
+       \subseteq u^e F^{-1}L_l\subseteq\sigma L_l .
+\]
+The largest exponent on the right is $plN$ since the last summand is proper. This forces the bound.
+
+Conversely make the first and last summands coordinate in one basis and take $F=1$. At $i=0,1,l$ the lattice exponents lie in $[0,lN]$, giving \eqref{operatorinterval}. For $2\le i<l$ use $(p-1)i+1\le(p-1)l$ and $p(i-1)\ge i$ to get
+\[
+ u^e L_i\subseteq u^{piN} L_0\subseteq\sigma L_i
+      \subseteq u^{p(i-1)N}L_0\subseteq L_i .
+\]
+\end{proof}
+
+There is a related use of incidence in the proof of Payne's universality theorem for rank-three toric vector bundles \cite[Theorem~4.2]{payne}. There, filtrations attached to rays specify positions of points and lines. Here the two equalities for a composite specify these positions. Our passage to all subchains uses the extra summands above. Passing to mixed characteristic instead imposes the common Frobenius of \eqref{operatorinterval}. These are different restrictions, as the count in \eqref{interiordifference} illustrates.
+
+% observation9

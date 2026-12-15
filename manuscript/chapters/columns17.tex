@@ -1,0 +1,426 @@
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\gap}{\mathcal G}
+
+\noindent
+After deleting any column of $[1\ 1\ 1]$, the remaining columns
+contain two disjoint bases. For a general matrix the corresponding
+condition is a matroid union inequality. Its slack controls both the cost of simultaneous equations
+in \S\ref{test} and the diagonal entries of a real
+orthogonal projection. For instance the least possible largest
+entry on this triple is $1/3$, attained by equal scalings.
+
+\section{The matroid union identity}\label{columns:identity}
+
+Let $a_i$ be a finite list of columns over any field, indexed
+by $E$. Write $r(S)$ for the rank on $S\subseteq E$ and fix
+an integer $q\ge1$. Set
+\[
+ d(S)=|S|-q r(S),\qquad d_*=\max_{S\subseteq E}d(S).
+\]
+Call a maximizing set optimal. The optimal sets have a smallest
+member $L$ and a largest member $U$ by supermodularity
+(Lemma~\ref{largest:fixed}).
+
+Now replace the decision to take or leave column $i$ by the
+choice of a subspace $T_i$ of a common $b$-dimensional vector
+space $V$. Put
+\[
+ H=\sum_i a_i\otimes T_i,\qquad
+ \gap(T)= b d_*-\left(\sum_i\dim T_i-q\dim H\right).
+\]
+Here $a_i\otimes T_i$ denotes the image of $v\mapsto a_i\otimes v$
+on $T_i$. In particular a zero column contributes the zero
+space.
+
+\begin{theorem}\label{C2:profile}\label{columns:union}
+Take $q$ disjoint independent sets $I_1,\ldots,I_q$ of maximum
+total size. Write $Z$ for the uncovered indices and put
+$H_j=\sum_{i\in I_j}a_i\otimes T_i$. Then
+\begin{equation}\label{identity}
+ \boxed{\displaystyle
+  \gap(T)=\sum_{i\in Z}\codim_V T_i+
+                            \sum_{j=1}^q\dim(H/H_j).}
+\end{equation}
+The minimum is zero. It is attained exactly when
+\[
+          \{i:v\in T_i\}\text{ is optimal for every }0\ne v\in V.
+\]
+In fact
+\begin{equation}\label{C2:ends}
+  \gap(T)\ \ge\
+     \codim_V\bigcap_{i\in L}T_i+\dim\sum_{i\notin U}T_i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Matroid union \cite[Theorem~4]{union} gives
+\[
+    \sum_j|I_j|=\min_S(|E\setminus S|+q r(S))=|E|-d_*.
+\]
+The sums in each $H_j$ are direct, with nonzero columns.
+Substitution proves \eqref{identity}. Take $T_i=V$ on an
+optimal set and zero elsewhere to attain zero.
+
+For a scalar set $S$, equality in this argument means exactly
+that $Z\subseteq S$ and $I_j\cap S$ spans the columns on $S$
+for every $j$. If every nonzero vector has an optimal membership
+set, then $T_i=V$ on $Z$. For $0\ne v\in T_i$ express $a_i$
+using the columns of $I_j$ whose spaces contain $v$. Thus
+$a_i\otimes v\in H_j$, proving equality in \eqref{identity}.
+Conversely, if $\gap(T)=0$, express $a_i\otimes v$ in $H_j$
+for $0\ne v\in T_i$. The coefficient vectors in this expression
+must be the scalar coordinates of $a_i$ in the independent
+list $I_j$ times $v$. To see this apply a functional taking
+$v$ to one and then use uniqueness. Consequently each column
+with nonzero coefficient has its space containing $v$.
+This proves the scalar condition.
+
+\smallskip
+\noindent\emph{The two losses.}
+On any full flag $0=V_0<\dots<V_b=V$, let $S_t$ consist of
+the indices where $\dim(T_i\cap V_t)$ increases. In the $t$th
+quotient of the induced flag on $H$ we see at least the span
+of the columns on $S_t$, by projecting simple tensors.
+Consequently
+\begin{equation}\label{C2:flags}
+               \gap(T)\ge\sum_{t=1}^b(d_*-d(S_t)).
+\end{equation}
+First suppose $L=E$. Refine the chain obtained by intersecting
+$V$ with the $T_i$ successively. At every step of the refined
+flag above their common intersection, some $T_i$ does not grow.
+Indeed between $X\cap T_i$ and $X$ that intersection stays
+fixed. Each such step costs at least one in \eqref{C2:flags}.
+If $U=\varnothing$, instead refine the chain of successive
+sums. Between $X$ and $X+T_i$ the intersection with $T_i$
+grows at every step. This gives the other bound.
+
+For general $L,U$ split the columns into $L,U\setminus L,E\setminus U$
+in this order. In each part project away the span of preceding
+parts. The three scalar maxima are $d_*,0,0$, since adjoining
+a set in the next part to the preceding indices adds exactly
+its projected score. The first part has unique optimum $L$
+and the last has unique optimum $\varnothing$.
+The original $\dim H$ is at least the sum of the three projected
+dimensions, by successive projection. Thus the three gaps add
+to at most the original gap. Apply the preceding two arguments
+on the outside parts and nonnegativity in the middle.
+\end{proof}
+
+One can charge for the ties too. Take a maximal chain of
+optimal sets $L=S_0\subsetneq S_1\subsetneq\cdots\subsetneq S_t=U$.
+For each successive difference $D=S_j\setminus S_{j-1}$ one
+may \emph{add} to the right of \eqref{C2:ends} the term
+\begin{equation}\label{C2:width}
+           \dim\sum_{i\in D}T_i-\dim\bigcap_{i\in D}T_i .
+\end{equation}
+Indeed use these differences as successive middle parts in
+the projection argument. In each, only the empty and full sets
+are optimal. Fix $a\in D$. Refine the chain from the common
+intersection to $T_a$ obtained by intersecting $T_a$ with
+the other spaces in succession, and from $T_a$ to the sum
+by adjoining them. In the first range $T_a$ grows while some
+space stalls. In the second it stalls while some space grows.
+Each step therefore costs at least one in \eqref{C2:flags}.
+
+This describes the minimizers by ordinary inclusions. Force
+$T_i=V$ on $L$, $T_i=0$ outside $U$ and impose $T_i\subseteq T_j$
+whenever every optimal set containing $i$ contains $j$.
+These conditions suffice. Each membership set is the union of
+$L$ and the smallest optimal sets containing its indices.
+Optimal sets are closed under unions and intersections.
+No common coordinate basis of the $T_i$ is required.
+
+\subsection{Correcting a tuple with small deficit}
+
+There are two polynomial-time ways to make an arbitrary tuple
+optimal after losing at most $\gap(T)$ dimensions in the
+\emph{common} space. More precisely there are subspaces
+$W,D\subseteq V$ with
+\[
+              \codim W\le\gap(T),\qquad \dim D\le\gap(T)
+\]
+such that $(T_i\cap W)_i$ is optimal over $W$ and
+$((T_i+D)/D)_i$ is optimal over $V/D$.
+Both bounds can be attained. Take three equal nonzero columns,
+$q=2$ and three copies of a single proper subspace.
+
+For the quotient, put into $D$ a complement of $T_i$ for
+each $i\in Z$. For each $j$, take simple tensors $a_i\otimes v$
+whose classes form a basis of $H/H_j$. Adjoin their vectors $v$
+to $D$. The cost is at most \eqref{identity}. In the quotient
+each uncovered space is full and the images of $H,H_j$ coincide.
+
+For the restriction start with $W=\bigcap_{i\in Z}T_i$.
+For each $j$ extend the independent columns on $I_j$ to a basis
+of the column span $P$. In these coordinates
+$(P\otimes V)/H_j$ is a direct sum of $V/T_i$ for $i\in I_j$
+and copies of $V$. Coordinate functionals on these summands
+separate $H/H_j$. Select $\dim(H/H_j)$ of them forming a basis
+on its dual. Each acts on $a\otimes v$ by a scalar depending
+on $a$ times one linear form in $v$. Intersect $W$ with the
+kernels of these forms, for all $j$. Again \eqref{identity}
+pays for the loss. If $v\in W\cap T_i$, then $a_i\otimes v$
+lies in every $H_j$, and its coefficients on $I_j$ are multiples
+of $v$. Hence it already lies in the restricted $H_j$.
+
+All choices use matroid intersection and elimination.
+The smallest optimal set is obtained by testing whether
+forbidding each index lowers the scalar maximum.
+To keep the original space, take the restricted solution and
+add a fixed complement of $W$ to its members indexed by $L$.
+This is optimal by the membership criterion. A member in $L$
+now contains $T_i$ since $W\subseteq T_i$, and every other
+member shrank. Each distance is at most $\gap(T)$.
+
+\subsection{Distance from a tensor kernel to a direct sum}\label{loc:columns17-4}
+
+Let $K$ be the kernel of the matrix of the columns, and set $q=2$.
+The distance of $K\otimes V$ to $\bigoplus_i T_i$, measured by
+the sum of the two codimensions of the intersection, is
+\[
+                 b(\dim K-d_*)+\gap(T).
+\]
+Indeed the map on the proposed subspace has image $H$. For
+$b=1$ this gives the fixed-basis price of one member in \S\ref{loc:repair16-10}. The uncovered indices of a maximum packing
+give its saving over deleting that member.
+
+Suppose now there are $2r(E)+1$ columns and deleting any one
+leaves two disjoint bases of their span. Then $d_*=1$ and
+$L=E$ by matroid union on each deletion. Thus the only nearest
+sum is the whole space, and the excess is at least
+$\codim_V\bigcap_i T_i$. Equality holds whenever all $T_i$
+coincide, by direct substitution. This is the calculation
+for an arbitrary batch of equations in Lemma~\ref{F:projection}.
+
+\subsection{Reconstruction from deficits}
+
+Fix the ambient dimension. Allow repeated uses of the same
+label among the columns and ask for $\gap$ at $q=1$ only.
+The resulting numbers determine the entire labelled arrangement
+up to a linear change of basis, over any field.
+
+Indeed a single zero column gives $b-\dim T_i$.
+Knowing these dimensions, we can read $\dim H$ from each error.
+For arbitrary subspaces $B_i$ take as columns an arbitrary basis
+of each $B_i$, using the same $T_i$ on all its columns. This
+reads exactly $\dim\sum_i B_i\otimes T_i$. By the rank criterion
+following \eqref{growkernel}, the arrangement
+in its span is determined. Extend the resulting isomorphism
+over complementary spaces. This also proves the converse.
+The repetitions are how a scalar column test implements an
+arbitrary subspace test.
+
+\section{Diagonal bounds for projections}
+
+Suppose the columns are real. For $c_i\ge0$ multiply column $i$ by $\sqrt{c_i}$
+and write $p_i(c)$ for the $i$th diagonal entry of the orthogonal
+projection onto the new row space. This number is also called
+a leverage score.
+
+\begin{theorem}\label{cap}
+For a nonempty list the following conditions are equivalent.
+\begin{enumerate}
+\item $E$ is the unique maximizer of $|S|-q r(S)$.
+\item Deleting any one column leaves $q$ disjoint bases of the
+original span.
+\item Some positive scalings give $p_i(c)<1/q$ for every $i$.
+\end{enumerate}
+Under these conditions there is a coordinatewise greatest
+$c$ with $0<c_i\le1$ and $p_i(c)\le1/q$. At this choice
+every shortened column has $p_i(c)=1/q$.
+\end{theorem}
+
+In the proof about factors, a column is useful when its projection
+entry on a smaller set is strictly less than one half. Restricting
+the set can only increase that entry, as one sees by maximizing
+the squared coordinate over unit vectors in the row space. Hence the greatest
+choice for $q=2$ leaves every useful column at its original
+length. This lets us return to the original covariance matrix.
+
+\subsection{Feasible supports under unequal diagonal bounds}
+
+We prove the theorem by allowing a different cap $u_i>0$ at
+each column and permitting $c_i=0$. Call $c$ feasible if
+$0\le c_i\le1$ and $p_i(c)\le u_i$ for all $i$. Write
+\[
+ u(S)=\sum_{i\in S}u_i,\qquad f(S)=u(S)-r(S),\qquad
+ f_*=\max_{S\subseteq E}f(S).
+\]
+Let $L_u$ be the smallest maximizer. For $u_i=1/q$ this is $L$
+from \S\ref{columns:identity}.
+
+Applied to the transpose of a row basis matrix, the theorem of
+Cohen and coauthors \cite[Theorem~2]{cohen} gives a feasible $c$
+with $u(\{i:c_i<1\})\le r(E)$. We determine which multipliers
+can be positive and recover their bound. Their Algorithm~1
+also suggests the greatest feasible vector. In a cyclic update with
+a strict violation test $p_i>u_i$, decrease $c_i$ just to its largest
+admissible value for the other current coordinates. The quadratic
+inequality below shows that this preserves domination of every
+feasible vector, starting at all ones. The decreasing limit is
+feasible by closedness, using the subsequence just after each
+coordinate is visited. We characterize its support directly.
+
+\begin{theorem}\label{supportcap}
+There is a greatest feasible $c$. Its support $P$ maximizes $f$
+and is the union of $L_u$ with all nonempty sets
+$D\subseteq E\setminus L_u$ satisfying
+\begin{equation}\label{tightpart}
+ f(D)=0,\qquad f(S)<0\quad(\varnothing\ne S\subsetneq D).
+\end{equation}
+If $0<c_i<1$ then $p_i(c)=u_i$. In particular
+\[
+ \sum_{i:c_i=1}\bigl(u_i-p_i(c)\bigr)=f_*,
+ \qquad u(\{i:c_i<1\})\le r(E).
+\]
+\end{theorem}
+\begin{proof}
+The cap at $i$ says exactly that for every vector $x$
+\[
+ c_i(a_i^\top x)^2\le u_i\sum_j c_j(a_j^\top x)^2 .
+\]
+Thus the feasible set is compact, contains zero and is closed
+under coordinatewise maximum. Indeed for the $i$th inequality
+start from the list with larger $c_i$. A maximizer of $\sum_i c_i$
+therefore dominates every feasible choice. Increasing a positive
+$c_i$ preserves all the other caps and varies $p_i(c)$ continuously,
+since rank stays fixed. This proves saturation for $0<c_i<1$.
+
+\smallskip
+\noindent\emph{Positive multipliers.}
+Consider a nonempty set $B$ with $f(B)\ge0$ and
+$f(S)<f(B)$ for every nonempty proper $S\subset B$.
+We show that all of $B$ can be kept, with zero multipliers
+elsewhere. For rank zero this is immediate. Otherwise use
+$r(B)$ independent rows on $B$. Following the determinant
+method of Barthe \cite[Appendix~B]{hardt}, minimize
+\[
+ \Phi(t)=\log\det\Bigl(\sum_{i\in B}e^{-t_i}a_i a_i^\top\Bigr)
+             +\sum_{i\in B}u_i t_i,\qquad t_i\ge0.
+\]
+Subtracting $\min_i t_i$ from every entry decreases the objective
+by $f(B)\min_i t_i$. Normalize this minimum to zero. Take a basis
+$J$ greedily in increasing order of $t_i$. For
+$S_s=\{i\in B:t_i\le s\}$ we have $|J\cap S_s|=r(S_s)$, so
+\[
+ \sum_{i\in B}u_i t_i-\sum_{i\in J}t_i
+  =\int_0^{\max_i t_i}\bigl(f(B)-f(S_s)\bigr)\,ds .
+\]
+For $|B|>1$ this is at least a positive constant times $\max_i t_i$.
+The $J$ term in Cauchy--Binet bounds $\Phi$ below by the left
+side plus the logarithm of the squared basis determinant, bounded
+below over the finitely many bases. Thus a minimum exists, also
+for a singleton. It is a minimum on the whole orthant.
+Write $M$ for the matrix inside the determinant.
+With $c_i=e^{-t_i}$ on $B$ the first order conditions give
+\[
+ 0\le \partial_i\Phi=u_i-c_i a_i^\top M^{-1}a_i=u_i-p_i(c),
+\]
+proving feasibility.
+
+\smallskip
+\noindent\emph{The support.}
+This argument applies to $L_u$ if nonempty and to every $D$
+in \eqref{tightpart}. The greatest choice therefore contains
+them all in its support. Write $p(S)=\sum_{i\in S}p_i(c)$.
+For $S\subseteq P$ we have $p(S)\le r(S)$ since the principal
+block of the projection is a contraction of rank $r(S)$.
+As $p(P)=r(P)$,
+\[
+ r(P)-r(L_u)\le p(P\setminus L_u)\le u(P\setminus L_u)
+                         \le r(P)-r(L_u).
+\]
+The last inequality uses maximality of $f(L_u)$. Thus $f(P)=f_*$,
+$p(L_u)=r(L_u)$, and every entry on $P\setminus L_u$ attains
+its cap.
+
+Whenever $p(S)=r(S)$ on $S\subseteq P$, the principal block has
+only zero and one as eigenvalues. Squaring the projection shows
+that the off-diagonal block vanishes. In particular the projection
+splits across $L_u$ and $P\setminus L_u$. On the latter set
+$p_i(c)=u_i$, hence $f$ is nonpositive on all subsets and zero
+on the whole set. Any nonempty proper subset with $f=0$ again
+splits the projection, so its complement there has $f=0$ too.
+Splitting until no such subset remains gives precisely pieces
+of type \eqref{tightpart}.
+
+Finally sum the slacks on $P$ and use saturation. This gives
+the displayed identity and
+$u(\{i:c_i<1\})\le u(E)-f_*\le r(E)$.
+\end{proof}
+
+One can also certify the greatest choice. For a feasible $c$ with
+support $P$ as in Theorem~\ref{supportcap}, two tests suffice and
+are necessary. If $0<c_i<1$ its cap must be attained.
+Each nonempty $S\subseteq P$ with $r(S)+r(P\setminus S)=r(P)$
+must contain an $i$ with $c_i=1$. Indeed at such a split the row
+space is a direct sum on the two parts. Multiplying a whole part
+by a common positive factor leaves the projection unchanged.
+
+To see sufficiency let $c^*$ be the greatest feasible choice.
+Suppose the maximum of $c_i^*/c_i$ on $P$ is $\lambda>1$ and
+let $S$ be the set of all maximizers. For $i\in S$ the projection of $e_i$ onto the
+row space for $c$ attains the cap. Rescale this vector on $P$ by
+$\sqrt{c_j^*/c_j}$ in coordinate $j$ to obtain a vector in the row
+space for $c^*$. Its squared $i$th coordinate grows by a factor
+$\lambda$ while its squared norm grows by at most this factor.
+Feasibility forces equality,
+so this vector is supported on $S$. This holds at every $i\in S$,
+hence the projection splits across $S$ and $P\setminus S$. But all
+$c_i$ on $S$ are less than one, contradicting the second test.
+
+Thus all multipliers can be positive exactly when $E$ maximizes
+$f$ and each maximizer $S$ satisfies $r(S)+r(E\setminus S)=r(E)$.
+Indeed under positive feasibility each such $S$ splits the
+projection as above. Conversely, split first at $L_u$. Then
+$f(E\setminus L_u)=0$ and $f$ is nonpositive on its subsets.
+Any subset there with $f=0$ gives a maximizer on adjoining
+$L_u$, so splits rank there too. Continuing gives the pieces
+in \eqref{tightpart}.
+
+In particular the exact common cap is
+\[
+ \inf_{c_i>0}\max_i p_i(c)=
+ \max_{S\subsetneq E}\frac{r(E)-r(S)}{|E|-|S|}.
+\]
+Indeed the right side is the smallest constant cap for which
+$E$ maximizes $f$. Any larger one makes it the unique maximizer.
+The infimum is attained just when each maximizing cut on the right
+splits rank. If the displayed number is zero all columns vanish
+and the same conclusion holds directly.
+
+For example, take $e_1,e_1,e_2,e_1+e_2$ with cap $1/2$.
+The full set maximizes $f$, but the first pair ties it and
+fails to split rank. The greatest feasible choice keeps only
+the first pair.
+
+\begin{proof}[Proof of Theorem~\ref{cap}]
+Matroid union \cite[Theorem~4]{union} says that condition 2 holds exactly when
+$|E|-1-|S|+q r(S)\ge q r(E)$ for every proper subset $S$.
+This is condition 1. Under this condition $L_u=E$ for the
+constant cap $1/q$, so Theorem~\ref{supportcap} gives the
+greatest positive choice and saturation. Decreasing every
+cap by a sufficiently small positive amount still gives
+$L_u=E$, proving condition 3. Conversely, condition 3 gives
+$r(E)-r(S)\le\sum_{i\notin S}p_i(c)<|E\setminus S|/q$
+for every proper $S$, recovering condition 1.
+\end{proof}
+
+\section{Attaining matroid union rank with powers of linear forms}
+A representation of the union matroid usually uses independent
+multipliers on each column in each block. Prescribed multipliers
+can give the same rank. For pairwise nonproportional nonzero real
+columns, $p>1$ nonintegral and $h(t)=\operatorname{sgn}(t)|t|^{p-1}$,
+the columns
+\[
+                \bigoplus_{j=1}^q h(a_i^\top x_j)a_i
+\]
+have maximum rank $|E|-d_*$. The upper bound follows on restricting
+to each $S$. For the reverse take the sets $I_j$ of
+Theorem~\ref{C2:profile}. In the corresponding minor one needs to
+isolate their term from all other partitions. The continuation
+argument in \S\ref{lp:noninteger} does this. The hyperplanes
+$a_i^\top x_j=0$ are distinct. Winding once about just one of them
+and subtracting the original value multiplies terms using that
+factor by $\exp(2\pi\mathrm i(p-1))-1$ and kills the others.
+This multiplier vanishes at integral $p$. For $a_i=e_u-e_v$ we shall see how comparing
+vertex orders instead settles every odd integer $p\ge3$.

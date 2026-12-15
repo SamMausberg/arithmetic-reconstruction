@@ -1,0 +1,20 @@
+# Comparison ledger
+
+| id | claim | source | locator | quote |
+|---|---|---|---|---|
+| C1 | Singularity for a matrix with entries in zero, one and variables over a fixed finite field is NP-complete. | S1 | §9, Lemma 9 and Corollary 10, pp. 18–19 | "the decision problems MAXRANK, NONSING, MINRANK and SING are all NP-complete." |
+| C2 | Rudoy gave a coNP-completeness argument for permutation testing at output locality three. | S2 | First sentence and the four output rules in The reduction | "This problem with $k=3$ is coNP-hard (and therefore coNP-complete)." |
+| C3 | Błasiok et al. use disjoint variable sets to bound bias for bounded-read polynomials. | S3 | §5, proof idea preceding Lemma 27, p. 20 | "the product of the biases of these polynomials upper bounds the bias" |
+| C4 | Kearns proved a statistical-query lower bound for learning parity concepts. | S4 | §7, Theorem 5 and first proof sentence, pp. 998–999 | "We prove that it is impossible to learn ^n from statistical queries in time polynomial in n" |
+| C5 | For the explicit noisy likelihood at any fixed positive error below 1/4, deterministic polynomial-time estimation would give P = NP, and conversely. | S5 | Theorem 5.2, labelled noisecost13 | "A deterministic polynomial-time algorithm estimating $J$ to additive error $\rho$ exists if and only if $\mathrm P=\mathrm{NP}$." |
+| C6 | Krotov and Vorob’ev treat orthogonal arrays of different sizes at a related threshold. | S6 | §6, Theorem 26, p. 19 | "There are exactly 16 inequivalent orthogonal arrays OA(1024, 12, 2, 7)." |
+| C7 | Stinson proves the repeated-row bound whose binary specialization gives m times (k + 1) at most N. | S7 | Theorem 2.2 on p. 4, displayed inequality | "containing a row that is repeated m times, then λ ≥ m(k(n − 1) + 1)/n²." |
+| C8 | Kopparty, Ta-Shma and Yakirevitch introduce odd-power evaluation followed by the binary trace in their exposition of the Weil construction. | S8 | §1, Theorem 1.1 and the paragraph immediately before it | "we consider the evaluation code spanned by all odd degree monomials" |
+| C9 | Any parity of explicitly given quadratic bits can be evaluated for bias in polynomial time. | S5 | Proposition 5.1, labelled maskcost13 | "Each parity of the readings has an exactly computable bias in polynomial time." |
+| C10 | For large M, the independence order used in revision 13 was the integer part of the square root divided by the binary logarithm of M+2. | S5 | Theorem 5.2, labelled noisecost13 | "k_M=\max\{1,\lfloor\sqrt M/\log_2(M+2)\rfloor\}" |
+| C11 | In the positive odd-degree case, the additive character bound used here is (degree − 1) times the square root of the field size. | S8 | §1, Theorem 1.1, display, applied only to positive odd degree | "Theorem 1.1 (Weil bound, additive characters). … ≤ (d − 1)√q" |
+| C12 | The full one-point spaces, with evaluation at the split places, have polynomial time encoding including preprocessing. | S9 | §I.E p. 3, original tower algorithm, refs. 31–33 | This culminated in a quadratic time algorithm (with nearly cubic time preprocessing) to encode these codes. |
+| C13 | The genus at level j is smaller than q^j by the two genus formulas. | S10 | §6.1, Genus, p. 21. The formulas use r,e in place of q,j. | g_e=(r^{e/2}−1)^2 for even e, (r^{(e−1)/2}−1)(r^{(e+1)/2}−1) for odd e. |
+| C14 | There are N=(q−1)q^j split rational places and a further rational place at infinity. | S10 | §6.1, Rational places, pp. 20–21 | The function field K_e has at least r^{e-1}(r^2-r)+1 rational places. |
+| C15 | For fixed width three the deterministic exact count takes time two to the order of m over the square root of log m in the clause count. | S11 | Theorem 1, pp. 1–2, equation (1) | O(min{k² n log log n/√log n, km/√log m}) |
+| C16 | OpenAI also reports a deterministic subexponential exact counter for fixed-width CNF. Its formal time bound differs from the manuscript. | S12 | docs/378.md, fixed k comparison | Lean proves that a deterministic machine exactly counts satisfying assignments |

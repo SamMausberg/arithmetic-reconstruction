@@ -1,0 +1,4 @@
+Guard chains of weights 1 to 64 agree on all four input patterns.
+280 circuit/input cases pass by direct Horn model counting, including degree three.
+228 parity laws pass strict-majority, tie and proper-marginal checks.
+6432 rare-event cases pass posterior and information bounds.

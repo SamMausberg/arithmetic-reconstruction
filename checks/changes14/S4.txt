@@ -1,0 +1,1 @@
+the addition on $V$ can be recovered from the knowledge of which permutations of $V$ are automorphisms

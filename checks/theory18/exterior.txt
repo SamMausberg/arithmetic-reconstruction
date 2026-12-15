@@ -1,0 +1,5 @@
+3 labels, 9 ordered powers, 31 basis elements, total top dimension 8
+4 labels, 16 ordered powers, 156 basis elements, total top dimension 22
+5 labels, 25 ordered powers, 781 basis elements, total top dimension 63
+6 labels, 36 ordered powers, 3906 basis elements, total top dimension 185
+86 products checked

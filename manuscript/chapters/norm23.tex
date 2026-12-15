@@ -1,0 +1,542 @@
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\RR}{\mathbb R}
+
+\noindent
+Colour the six edges of a tetrahedron in two colours, three of
+each, so both colours give paths. For instance take
+\[
+                    1\!-\!2\!-\!3\!-\!4,\qquad
+                    3\!-\!1\!-\!4\!-\!2.
+\]
+In a plane with the $\ell_p$ norm this colouring contributes a
+term to the determinant testing infinitesimal rigidity. It uses
+the first coordinates on one path and the second on the other.
+How can we be sure the other colourings do not cancel it?
+For $p=2$ they do. An infinitesimal rotation survives.
+
+For $p=5/2$ the term contains a factor
+$\sgn(t)|t|^{3/2}$, with $t=x_1-x_2$. Continue the determinant
+around a small complex loop where just this difference winds
+around zero. Half the difference between the two values keeps
+precisely the terms using edge $12$ in the first colour.
+We can do this for every edge. The argument works in every
+dimension, and the exponent need only be nonintegral.
+
+For an integer exponent the same loop does nothing. At odd $p$
+we can still change signs by reversing the order of two groups
+of coordinates. The difficulty is that this changes the signs of
+several differences at once. At even $p$ we use a finite test
+at a single vertex, with at most seven edges to consider when $d\le4$.
+
+\begin{theorem}
+Let $G=(V,E)$ be a finite simple graph, $d\ge1$ and $1<p<\infty$,
+$p\ne2$. Suppose that at least one of the following holds.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item $p$ is nonintegral.
+\item $p$ is an odd integer at least three.
+\item $p-1\ge2^{2d-2}$ or $d\le4$.
+\end{enumerate}
+Then $G$ is independent in $\ell_p^d$ if and only if
+\[
+                     |E(S)|\le d(|S|-1)
+                     \quad(\varnothing\ne S\subseteq V),
+\]
+where $E(S)$ consists of the edges within $S$.
+\end{theorem}
+
+This proves the indicated cases of the sparsity conjecture
+\cite[Conjecture~2.7]{lp:dkn}. Kitson and Power
+\cite[Remark~3.16]{lp:kp} proposed the tight graph criterion
+after proving the planar case. Tightness characterises
+\emph{minimal} rigidity. Adding edges preserves rigidity.
+The general converse was known for graphs on at most $2d$ vertices
+and several other classes \cite[\S2.5]{lp:dkn}.
+The theorem leaves the general conjecture undecided for $d\ge5$
+and even integers $4\le p\le2^{2d-2}$.
+
+\section{A minor for a forest partition}
+
+Orient each edge. In a placement with coordinates $x_{v,j}$ put
+$s=p-1$, $h_s(t)=\sgn(t)|t|^s$ and let $a_{uv}=e_u-e_v$.
+Up to nonzero row scaling the rigidity matrix has one row per edge
+$uv$ with $j$th block
+\begin{equation}\label{lp:row}
+                      h_s(x_{u,j}-x_{v,j})a_{uv}^{\top}.
+\end{equation}
+This follows by differentiating the $p$th powers of the lengths.
+Independence of a graph means that for \emph{some} placement
+these rows are independent, equivalently for every placement
+of maximum rank \cite[\S\S2.2--2.4]{lp:dkn}. A set of edges on
+$S$ sees at most $d(|S|-1)$ independent columns, since the
+columns in each block sum to zero.
+
+For sufficiency use the scalar matroid union identity
+\cite[Theorem~4]{union}. The largest subset of $E$ covered by
+$d$ disjoint forests has size
+\[
+               |E|-\max_{A\subseteq E}(|A|-d\,r(A)),
+               \qquad r(A)=|V|-\#\text{components of }(V,A).
+\]
+Indeed the independent sets of the columns $a_e$ are exactly
+the forests, by removing leaves and summing round cycles.
+Applying the assumed inequality within each component shows
+that the maximum is zero.
+
+Partition $E$ into forests $I_1,\dots,I_d$. In block $j$ take a
+set of columns giving a nonsingular incidence minor on $I_j$.
+Expand the resulting square minor by column blocks. Each
+partition $E=F_1\sqcup\cdots\sqcup F_d$ of the appropriate sizes
+contributes
+\begin{equation}\label{lp:term}
+                    c_F\prod_{j=1}^d
+                       \prod_{uv\in F_j}h_s(x_{u,j}-x_{v,j}).
+\end{equation}
+Here $c_F$ is up to sign the product of the incidence minors.
+It vanishes unless every $F_j$ is a forest, and $c_I\ne0$.
+
+\subsection{Nonintegral powers}\label{lp:noninteger}
+
+Fix any region specified by strict orders of the coordinates in
+each block. At a point there all factors admit holomorphic germs,
+choosing branches to agree with their real values. If the minor
+vanishes on a real open subset then the corresponding holomorphic
+germ is zero, by successive use of the one-variable identity theorem.
+
+For each edge $uv$ and coordinate $j$, the hyperplane
+$x_{u,j}=x_{v,j}$ differs from all the others by simplicity.
+Go to a small transverse circle around a point on no other
+hyperplane, go round once and return by the reverse path.
+The complement is path connected, as a complex line through
+two of its points meets only finitely many hyperplanes.
+The chosen factor is multiplied by $\lambda=\exp(2\pi\mathrm i s)$,
+and all others return unchanged. Subtract the original germ
+and divide by $\lambda-1$. Applied to a putative identity this
+retains exactly the terms using that factor. Repeating for all
+factors in the chosen partition isolates a single nonzero term,
+a contradiction. In particular the desired rank holds on a
+dense open set of full measure.
+
+The same proof works for any finite family of nonzero pairwise
+nonproportional real columns $a_e$ in place of incidence columns,
+using $h_s(a_e^\top x_j)a_e^\top$ in block $j$. The row matroid
+is the union of $d$ copies of the column matroid. Thus the scalar
+maximum in the rank identity of \S\ref{columns:identity} computes
+the rank loss for these constrained coefficients.
+
+\subsection{Large integral powers}
+
+For $m\ge1$ and independent variables $b_1,\ldots,b_m$ the
+$2^m$ polynomials
+\[
+                  \prod_{i\in S}(X-b_i)^s,\qquad S\subseteq[m],
+\]
+are independent over $\RR(b_1,\ldots,b_m)$ if $s$ is an integer
+at least $2^{m-1}$. Indeed by induction the polynomials omitting
+$b_m$ span a space $U$ of dimension $h=2^{m-1}$. The first $h$
+Taylor coefficients at $b_m$ distinguish its elements, even
+after adjoining $b_m$ to the coefficient field. The determinant
+of the derivatives of orders $0,\dots,h-1$ is a nonzero polynomial
+before substitution. To see this, choose a basis of distinct
+degrees by elimination. The top term has coefficient equal to the
+product of the leading coefficients times the Vandermonde in those
+degrees, using falling factorials. Since $b_m$ is a new variable,
+the determinant stays nonzero. Thus $U$ meets $(X-b_m)^s U$
+trivially. This proves the induction, starting with $U$ the
+constants.
+
+Every nonempty induced subgraph has a vertex of degree
+$m\le 2d-1$ by the assumed count. In a relation among the products
+\[
+                      \prod_{uv\in F}(x_u-x_v)^s,\quad F\subseteq E,
+\]
+group terms by the chosen edges at this vertex. The univariate
+independence just proved separates these groups, taking all other
+variables in the coefficient field. If $m=0$ there is only one
+group. Delete the vertex and continue. All coefficients vanish.
+On a fixed region of strict orders the signs of the factors
+are constant, so the same conclusion holds for $h_s$. Independent
+families in disjoint variable sets have independent products,
+by fixing the other variables in turn. This proves that
+\eqref{lp:term} cannot sum to zero.
+
+% normtrees23
+\section{Changing signs at odd exponents}
+
+Suppose $s=p-1$ is even and $s\ge2$. On a fixed set of $n$
+labels orient each labelled tree $T$ arbitrarily and put
+\[
+      P_T(x)=\prod_{u\to v\text{ in }T}(x_u-x_v)^s,\qquad
+      H_T(x)=\prod_{u\to v\text{ in }T}h_s(x_u-x_v).
+\]
+The first product ignores orientations. The second changes sign
+on reversing any edge.
+
+\begin{theorem}\label{lp:trees}
+The functions $H_T$, one for each labelled tree, are linearly
+independent even with affine linear forms in $x$ as coefficients.
+\end{theorem}
+
+This suffices for the opening theorem. Add isolated vertices if
+needed to make $n\ge2d$, and extend the union of forests to a
+basis of the union matroid on $K_n$. This basis splits into
+$d$ spanning trees. Indeed for a partition into $t$ components
+at least $n(t-1)/2$ edges of $K_n$ cross between them, by
+summing the component sizes times the numbers of outside vertices
+and dividing by two. Matroid union thus gives rank $d(n-1)$.
+Delete one vertex column per block in the minor for this basis.
+The nonzero terms in \eqref{lp:term} are products of tree
+functions in separate sets of variables. Theorem~\ref{lp:trees}
+gives independence, hence a placement of full rank.
+Keeping just the original rows and vertices proves the claim.
+Here we only need some strict order region on which the determinant
+does not vanish identically.
+
+\subsection{Signs from a hierarchy of vertex sets}
+
+A binary hierarchy on the labels starts with singletons and
+repeatedly joins two clusters, in a specified left and right order,
+until one remains. A tree is compatible if its restriction to
+every cluster is connected. Then exactly one edge joins the two
+children at each step. Let $\varepsilon_T$ be zero on incompatible
+trees, and otherwise the product of signs $+1$ for arrows from
+the left child to the right and $-1$ for the reverse.
+
+Suppose $\sum_T L_T(x) H_T(x)=0$. On any fixed strict order it
+becomes a polynomial identity, valid for \emph{independent formal}
+variables. At each join choose independently whether all coordinates
+in the left child exceed those in the right or the reverse.
+Average the polynomial identities multiplied by the product
+of these choices of signs. An edge uses just the sign at its
+first joining cluster. For a term to survive, each of the $n-1$
+choices must be used an odd number of times. Since there are
+$n-1$ edges, each is used once. Thus for every hierarchy
+\begin{equation}\label{lp:flag}
+                   \sum_T\varepsilon_T P_T(x)L_T(x)=0.
+\end{equation}
+
+We prove the stronger assertion that these polynomial identities
+alone force every $L_T$ to vanish. Induct on $n$, the case $n=1$
+being immediate. Separate constants from homogeneous linear forms
+by degree. When changing the orientation of an edge, change the
+sign of $L_T$ too. This convention leaves \eqref{lp:flag}
+unchanged.
+
+We will repeatedly use the following consequence of induction.
+On any proper cluster $B$ the vectors
+\[
+                    \big(\varepsilon_U P_U(x_B)x_v\big)
+                         _{\text{hierarchies on }B}
+             \qquad (U\text{ a tree on }B,\ v\in B)
+\]
+are linearly independent, as are the vectors without $x_v$.
+We may therefore compare these coefficients on several disjoint
+clusters simultaneously. This is just independence of tensor
+products of independent lists.
+
+\subsection{Cutting a tree in two}
+
+Split the labels into nonempty sets $A,B$ and make this the
+last join, with $A$ on the left. Exactly one edge crosses.
+Translate all variables on $A$ by $t$. The internal factors
+do not change.
+
+First take constant $L_T$. For an edge $u\to w$ from $A$ to $B$
+the crossing factor is $(t+x_u-x_w)^s$. In the coefficient of
+$t^{s-2}$ take the part of degree one more than the internal
+degree $s(|A|-1)$ on $A$ and likewise on $B$. It comes from
+\[
+                              -s(s-1)x_u x_w.
+\]
+The induction hypothesis inside $A,B$ separates the internal
+trees \emph{and} the labels $u,w$. Thus each constant is zero.
+This proves the constant case at size $n$.
+
+Now suppose $L_T$ is homogeneous linear. Translating all labels
+together and using the constant case gives $L_T(\ind)=0$, where
+$\ind$ has every coordinate one. Hence $L_T$ is a unique
+linear combination of the $n-1$ differences along $T$. They
+are independent by leaf removal.
+
+We can therefore mark one edge of a tree and use the corresponding
+difference as the linear factor. Call its coefficient $c(T,e)$
+with the following convention. Orient every other edge away from
+the marked edge, absorbing the necessary signs in $c(T,e)$. The
+marked edge itself can point either way, since reversing it changes
+both the sign in $\varepsilon_T$ and the sign of the difference.
+Thus the coefficients are indexed by trees with an
+\emph{unoriented} marked edge.
+
+\subsection{Varying the edge joining two trees}
+
+Fix a tree on $A$ with root $r$, and a tree on $B$ with root $p$.
+Write $T_{uw}$ for their union with the edge $uw$, where $u\in A$,
+$w\in B$. Compare now at $t^{s-1}$, again taking one extra degree
+on each side. Inside the two clusters use the trees oriented away
+from their roots, and compare at the extra factors $x_r,x_p$ by
+induction. There are three contributions.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item Mark the crossing edge. Its polynomial is
+$(t+x_u-x_w)^{s+1}$, choosing the arrow towards $B$. The mixed
+term contributes $-s(s+1)c(T_{rp},rp)$.
+\item Mark an edge inside $A$. It must be incident to $r$ in
+order to supply $x_r$, and the crossing edge must end at $p$.
+Point the mark from $r$ towards the neighbour $v$. All internal
+orientations now agree with the chosen ones, and the crossing
+arrow points towards $B$. The coefficient from that edge is
+$-s$ for $x_p$.
+\item Mark an edge inside $B$, pointing from $p$ to a neighbour
+$z$. The crossing edge must meet $r$. Its contribution for $x_r$
+is $s$, but its arrow now points towards $A$ so the sign is
+reversed. Again the coefficient is $-s$.
+\end{enumerate}
+After division by $-s$ we obtain
+\begin{equation}\label{lp:edge}
+ (s+1)c(T_{rp},rp)+
+      \sum_{v\sim_A r}\sum_{u\in A}c(T_{up},rv)+
+      \sum_{z\sim_B p}\sum_{w\in B}c(T_{rw},pz)=0 .
+\end{equation}
+
+\subsection{An operator on rooted trees}
+
+Deleting the marked edge and retaining its ends as roots identifies
+a marked tree with an unordered pair of rooted trees on complementary
+nonempty sets. Use these pairs and all single rooted trees on the
+full label set as bases for two real vector spaces.
+
+Define $\mu$ from pairs to single trees by attaching the root of
+one tree to any vertex of the other, retaining the other root.
+Sum over all attachments in both directions. In reverse, define
+$\partial$ on a rooted tree by cutting an edge incident to its
+root and marking the two ends as the new roots. Sum over all such
+cuts.
+
+In $\partial\mu$ the original pair occurs twice, when the
+attachment joins the two roots and the new edge is cut.
+The other cuts give precisely the two sums in \eqref{lp:edge}.
+Thus, as a linear functional on pairs, $c$ satisfies
+\begin{equation}\label{lp:eigen}
+                          c\,\partial\mu=-(s-1)c.
+\end{equation}
+If $c\ne0$ then $c\,\partial\ne0$, so $\mu\partial$ would have a
+negative eigenvalue, since a matrix and its transpose have the same
+characteristic polynomial. We finish by computing the possible eigenvalues.
+
+Record a rooted tree by its root $r$ and the parent $p_j$ of every
+other label $j$, setting $p_r=*$.
+The transpose of $\mu\partial$, acting on basis trees, has this
+description. Choose any $i\ne r$, erase its parent pointer and
+join the two resulting roots $i,r$. Keep either one as the root.
+Equivalently the two choices are
+\[
+ \begin{array}{c|cc}
+       \text{new root}&p_r&p_i\\ \hline
+         r& * &r\\
+         i&i&*
+ \end{array}
+\]
+and all other pointers stay fixed. Indeed to recover a predecessor
+of a given tree the last attachment may have been any of its
+$n-1$ edges. After undoing it, the previous cut must have joined
+the two roots, with either choice of root.
+
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.78cm,
+  labelnode/.style={circle,inner sep=.9pt,minimum size=14pt},
+  topnode/.style={labelnode,draw,fill=black!8},
+  ptr/.style={-{Stealth[length=3.5pt,width=3.3pt]}}]
+\foreach \a/\s in {0/A,4/B,8/C}{
+  \begin{scope}[xshift=\a cm]
+   \ifnum\a=8
+      \node[labelnode] (\s-r) at (0,1.65) {$r$};
+      \node[topnode] (\s-i) at (1.7,1.65) {$i$};
+   \else
+      \node[topnode] (\s-r) at (0,1.65) {$r$};
+      \node[labelnode] (\s-i) at (1.7,1.65) {$i$};
+   \fi
+   \node[labelnode] (\s-p) at (0,.25) {$p$};
+   \node[labelnode] (\s-j) at (1.7,.25) {$j$};
+   \draw[ptr] (\s-p)--(\s-r);
+   \draw[ptr] (\s-j)--(\s-i);
+  \end{scope}
+}
+\draw[ptr,dashed] (A-i)--(A-p);
+\draw[ptr,thick] (B-i)--(B-r);
+\draw[ptr,thick] (C-r)--(C-i);
+\node at ($(A-j)!.5!(B-p)+(0,.70)$) {$\longrightarrow$};
+\node at ($(B-j)!.5!(C-p)+(0,.70)$) {or};
+\end{tikzpicture}
+
+\small The arrows point to parents. Detach $i$ from $p$ and attach
+it to $r$, keeping $r$ or $i$ as root.
+\end{center}
+
+Thus $(\mu\partial f)(T)$, with $f$ a column of values, sums
+$f(S)$ over these $2(n-1)$ predecessors $S$ of $T$, counting multiplicities. Let $U_m$ be the span of functions depending
+on the root and at most $m$ specified parent pointers, and put
+$U_{-1}=0$. For a generator $g(r,p_S)$, $|S|=m$, a move with
+$i\in S$ or $r\in S$ uses at most $m-1$ of the old pointers
+since the entries at $i,r$ are overwritten. The test for this
+case requires just the old root. Modulo $U_{m-1}$ only moves
+with both labels outside $S$ matter.
+
+In particular the spaces $U_m$ are invariant. On the quotient
+we need only generators supported on $r\notin S$, since $p_r=*$
+is known. For these the formula, when $r\notin S$, is
+\[
+        g(r,p_S)\longmapsto
+          (n-m-2)g(r,p_S)+\sum_{i\notin S}g(i,p_S).
+\]
+One may take $g$ on all formal pointer assignments and then
+restrict to trees. The displayed operator on the larger space
+therefore maps onto the corresponding action on the quotient,
+summing over all $S$ of size $m$. For fixed $p_S$ its matrix
+is $(n-m-2)I$ plus the all-ones matrix of order $n-m$.
+The constant vectors have eigenvalue $2(n-m-1)$ and the
+zero-sum vectors have eigenvalue $n-m-2$. When $m=n-1$ the
+latter space has dimension zero. There are no negative eigenvalues.
+
+Finally $U_{n-1}$ is the whole function space, since we may fix
+the root and prescribe every other pointer. This contradicts
+\eqref{lp:eigen} unless $c=0$, completing the induction.
+\hfill$\square$
+
+% normfour23
+\section{Seven edges at a vertex}
+
+It remains to deal with $d\le4$ and odd integers $3\le s\le63$.
+Here $h_s(t)=t^s$. We give a finite proof, independent of the size
+of the graph. Seven edges at a vertex in dimension four can be
+coloured in $4^7=16384$ ways. We shall have to distinguish just
+$1156$ polynomials. The saving comes from asking which motions of
+the vertex are still available.
+
+\subsection{Leaving coordinates free in the forest determinant}
+
+As in the proof for odd $p$, extend to a simple graph on $V$ whose
+edges partition into $d$ spanning trees. Temporarily replace some
+rows by fixed rows of colour $j$, meaning the incidence row in
+block $j$ and zero in all other blocks. Suppose the fixed colours
+extend to a colouring by spanning trees. We claim that with the
+other rows given by \eqref{lp:row} the matrix has independent rows
+over the field of rational functions in the vertex coordinates.
+
+Induct on the number $m$ of unfixed edges. The case $m=0$ follows
+from the tree incidence matrices. Otherwise call a vertex active
+if it meets an unfixed edge, and let $n$ count active vertices.
+Let $n_j$ count components of the fixed forest of colour $j$
+meeting the active set, including isolated vertices there. Put
+$D=\sum_j(n-n_j)$. Contracting the fixed edges separately in each
+tree of a completing colouring gives
+\[
+                    m\le\sum_j(n_j-1)=d(n-1)-D .
+\]
+For each active vertex $v$ let $a_v$ be its unfixed degree and
+$t_v$ the number of colours in which $v$ shares a fixed component
+with another active vertex. A class of $h\ge2$ active vertices adds
+$h$ to $\sum_v t_v$ and $h-1$ to $D$. Thus
+\[
+             \sum_v (a_v+t_v)\le2m+2D\le2d(n-1).
+\]
+Choose $v$ with $a_v+t_v\le2d-1$. Put $a=a_v\le7$. In at least
+$d-t_v\ge a-d+1$ colours we can move $v$ without moving another
+active vertex, by translating its whole fixed component in that
+coordinate. Use the first
+\[
+                            f=\max(0,a-3)
+\]
+colours for such motions, renumbering from zero. There are enough
+since $d\le4$.
+
+Write the unfixed neighbours as $u_0,\ldots,u_{a-1}$.
+Fix the colours on these $a$ edges according to a completing
+colouring. By induction the resulting matrix has full row rank.
+The rows kill translations, so the corresponding square matrix
+on velocities modulo translations is invertible. Use the $f$
+motions above as its first columns and complete to a constant
+basis. The motions are independent modulo translations by
+comparing $v$ with $u_0$.
+
+Make the directions on these $a$ edges variable again, using
+$y_{ij}a_{vu_i}^{\top}$ in block $j$ of row $vu_i$. The determinant
+is a nonzero polynomial in $y$, by the fixed choice just made.
+Its coefficients involve no coordinates of $v$. Each of the first
+$f$ columns vanishes off the $a$ rows and there gives the
+corresponding column of $y$. Expansion along these columns writes
+the determinant as a linear combination of
+\begin{equation}\label{lp:generators}
+               \det(y_{ij})_{i\in I,\ 0\le j<f}
+                       \prod_{i\notin I}y_{i,c_i},
+               \qquad |I|=f,
+\end{equation}
+with the rows in $I$ taken in increasing order. The empty
+determinant is one.
+
+\subsection{A basis indexed by words}
+
+Allow all four colours in \eqref{lp:generators}, adding unused
+variables when $d<4$. Each monomial corresponds to a word $c$,
+with letter $c_i$ giving the variable chosen in row $i$.
+The lexicographically first word in \eqref{lp:generators} has
+letters $0,1,\ldots,f-1$ on $I$ in order. For each word containing
+this subsequence, choose its positions greedily, taking each next
+letter as early as possible. Keep just the polynomial with this
+choice of $I$. The retained polynomials are independent by their
+distinct first words.
+
+They span. In a nongreedy choice let the first delayed letter
+be $j$ and let $h$ be its earlier available position. Expand a
+vanishing determinant on $I\cup\{h\}$ using the first $f$ columns
+and a second copy of column $j$. Expanding along that copy and
+multiplying by the remaining factors expresses our polynomial by
+terms in which $h$ replaces a member of $I$. Replacing the old
+position of $j$ keeps the first word and corrects the delay.
+Replacing an earlier position of $i<j$ changes its letter to $j$.
+Replacing a later position of $i>j$ changes the letter at the
+old position of $j$ to $j+1$. In both cases the first word
+increases. Descending induction on the first word and then
+successive correction of delays prove the claim.
+
+\subsection{The finite test for the remaining powers}
+
+The required substitution is
+\[
+     y_{ij}=(X_j-b_{ij})^s,\qquad X_j=x_{v,j},\quad b_{ij}=x_{u_i,j}.
+\]
+The $b_{ij}$ are distinct indeterminates by simplicity. For each
+$a=4,5,6,7$ we check that the retained list remains independent
+as polynomials in $X$ over the rational function field of the
+$b_{ij}$. This also covers $a\le3$ by prefixing enough zeros to
+make length four. The new first zero supplies the one-row minor
+and the added positions give a common nonzero factor. Restricting
+to fewer colours and adjoining other independent variables preserve
+the conclusion.
+
+Here are complete instructions for the finite test. Use residues
+modulo $65537$ and put $z_h=3^{h^4}$. Take the retained polynomials
+as columns in lexicographic order of their first words. Set
+$b_{ij}=z_{4i+j}$. In row $l$, starting at zero, evaluate at
+$X_j=z_{32+4l+j}$. Use as many rows as columns. Write $D_{a,s}$
+for the determinant. Ordinary modular elimination gives
+\[
+\begin{array}{c|rrrr}
+ a &4&5&6&7\\ \hline
+ \text{order}&175&376&694&1156\\
+ D_{a,3}&20098&7620&24323&46687\\
+ \prod_{s=3,5,\dots,63}D_{a,s}&46605&63881&48221&41356\\
+\end{array}
+\]
+For reproducibility, \texttt{evaluate\_star23.cpp} implements these
+instructions with exact integer arithmetic. The orders in the table
+also follow by counting greedy matches, giving
+$\sum_{i=f}^a\binom ai 3^{a-i}$.
+
+Lifting the evaluation points for $X$ to integers, each nonzero
+determinant certifies a nonzero integer polynomial in the $b_{ij}$.
+Thus the substituted list is independent in characteristic zero.
+The determinant of the rigidity matrix therefore stays nonzero,
+proving the induction. A nonzero real polynomial admits a
+nonvanishing placement with distinct coordinates, as required.
+\hfill$\square$

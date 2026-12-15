@@ -1,0 +1,247 @@
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\expec}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Ad}{\mathrm{Ad}}
+
+\noindent
+A quarter turn through a uniformly chosen oriented plane in
+$\mathbb R^N$ leaves an $(N-2)$-space fixed. After $k$ independent
+turns the expected trace of the product is $N(1-2/N)^k$, by
+rotational symmetry. The trace under Haar measure has mean zero and
+variance one. This suggests $\tfrac12N\log N$ turns. Can some
+other statistic keep track of the starting point for longer?
+
+\section{Total variation for rotations in even dimension}
+
+Start at the identity of $\SO(N)$, $N\ge3$. At each step multiply
+on the left by an independent Haar conjugate of a rotation by
+$\theta$ in the first two coordinates. The angles may themselves be
+independent draws from a fixed law $\xi$ on $[0,\pi]$, independent
+of the conjugators. Write
+\[
+ s(\theta)=\sin^2(\theta/2),\qquad
+ \alpha=\expec_\xi s(\theta)>0,\qquad
+ t_N(c)=\frac N{4\alpha}(\log N+c).
+\]
+Let $d_N(k)$ be the total variation distance to Haar probability after
+$k$ steps, with maximum possible distance one.
+
+\begin{theorem}\label{kw:main}
+There are $A,b>0$ depending on $\xi$ such that for all $N\ge3$
+and $c\ge0$,
+\[
+ d_N(\lceil t_N(c)\rceil)\le A e^{-bc}.
+\]
+For fixed $c\ge0$ we also have
+$\liminf_{N\to\infty}d_N(\lfloor t_N(-c)\rfloor)\ge1-8e^{-2c}$.
+\end{theorem}
+
+For a fixed nonzero angle, replacing $c$ by $4s(\theta)c$ gives
+the exponential upper bound after
+$N\log N/[2(1-\cos\theta)]+cN$ steps asked for in
+\cite[p.~31, remark~2]{kw:r}. Rosenthal proved the lower bound
+and the upper bound for $\theta=\pi$. Hough and Jiang
+\cite[Theorems~1.1 and~1.2]{kw:h} proved cutoff for odd $N$ and
+expected the even case to follow, as they explain on p.~2250.
+We use their Proposition~3.1. There is no need to estimate an
+even-dimensional character integral.
+
+The random plane is Haar distributed. Choosing only among coordinate
+planes would give a different walk. Haar conjugation makes the average
+of each irreducible representation a scalar by Schur's lemma.
+
+Here is why restriction might work. An irreducible representation of
+dimension $D$ splits on restriction into $B$ pieces of dimensions
+$d_1,\ldots,d_B$. Write $r$ for the character divided by the
+dimension and $r_j$ for the corresponding ratios of the pieces.
+For a rotation in the subgroup, if $|r_j|\le d_j^{-a}$ and $0<a<1$,
+concavity gives
+\begin{equation}\label{kw:transfer}
+ |r|\le \frac1D\sum_{j=1}^B d_j^{1-a}\le (B/D)^a .
+\end{equation}
+For instance the defining representation splits into the defining
+representation in one fewer dimension and a trivial line. The line
+alone has ratio one. Taking the worst ratio would lose everything.
+
+\section{Counting the summands in the branching rule}
+
+Put $N=2n+\delta$ with $\delta\in\{0,1\}$, $n\ge2$.
+An irreducible complex representation has integral highest weight
+$\lambda_1\ge\cdots\ge\lambda_{n-1}\ge|\lambda_n|$, with
+$\lambda_n\ge0$ required for odd $N$. Write $x_i=|\lambda_i|$,
+$g_i=x_i-x_{i+1}$ and $q=x_n$.
+Its dimension $D$ contains the product
+\begin{equation}\label{kw:weyl}
+  \prod_{i<j}\left(1+\frac{x_i-x_j}{j-i}\right)
+              \left(1+\frac{x_i+x_j}{2n+\delta-i-j}\right).
+\end{equation}
+This is Weyl's dimension formula \cite[Proposition~3-1]{kw:r}.
+For odd $N$ there are additional factors
+$1+x_i/(n-i+1/2)$. For even $N$ changing the sign of the last
+coordinate merely interchanges factors.
+
+\begin{lemma}\label{kw:branches}
+For $N=2n$ let $B$ count the irreducible pieces on restriction to
+$\SO(2n-1)$, with multiplicities. Then
+\[
+       \log D\ \ge\ H_{n-1}\log B,\qquad
+                 H_{n-1}=\sum_{j=1}^{n-1}\frac1j .
+\]
+\end{lemma}
+\begin{proof}
+By the classical branching rule \cite[Theorem~9.16(b)]{kw:k} the
+pieces occur once each, with highest weights $\mu$ given by
+$x_i\ge\mu_i\ge x_{i+1}$ for $1\le i<n$.
+Thus $B=\prod_{i<n}(1+g_i)$.
+For an interval $I=\{i,\ldots,j-1\}$, the first factor of
+\eqref{kw:weyl} has logarithm
+\[
+      \log\left(\frac1{|I|}\sum_{k\in I}(1+g_k)\right)
+                  \ \ge\ \frac1{|I|}\sum_{k\in I}\log(1+g_k).
+\]
+Each gap occurs in at least one interval of every length.
+Adding these lower bounds gives the assertion.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.36cm]
+ \foreach \j in {1,...,5}{
+    \node at (\j,1.25) {$g_{\j}$};}
+ \foreach \a/\b/\y/\z in {2/2/0/1,1/2/-1/2,2/3/-2/2,
+ 1/3/-3/3,2/4/-4/3,1/4/-5/4,2/5/-6/4,1/5/-7/5}{
+   \draw[gray!70,line width=1.1pt] (\a-.32,\y) -- (\b+.32,\y);
+   \fill[black] (2,\y) circle (1.75pt);
+   \node[anchor=west,font=\footnotesize] at (5.6,\y) {\ifnum\z=1 $1$\else $1/\z$\fi};}
+ \node[anchor=west] at (5.6,1.25) {weight};
+\end{tikzpicture}
+\caption{All intervals containing $g_2$ when $n=6$. Even a gap
+at the end of the list receives weight $1+1/2+1/3+1/4+1/5$.}
+\end{figure}
+
+For summation we can afford to lose a constant in this argument.
+We give the details for both groups.
+
+\begin{lemma}\label{kw:sum}
+For $n\ge2$ and $u\ge6$, uniformly in the parity,
+\[
+        \sum_{\lambda\ne0} D_\lambda^{-u/\log n}
+                    =O(2^{-u/3}).
+\]
+\end{lemma}
+\begin{proof}
+For the gap $g_j$ write $m=\min(j,n-j)$. There are
+$\min(m,h,n-h)$ intervals of length $h$ containing it. Its total
+weight $w_j$ is therefore at least $m$ by using $1\le h\le m$,
+and at least $m\log(n/(2m))$ by using $m\le h\le\lfloor n/2\rfloor$.
+Since $\log(2m)\le2\sqrt m$, we have $3w_j\ge\sqrt m\log n$.
+The second factors of \eqref{kw:weyl} with $j=n$ contribute at least
+$\prod_{i<n}(1+q/(n-i))\ge(1+q)^{H_{n-1}}$, again by concavity.
+Sum over $q$ allowing both signs when $q>0$, and independently over
+all gaps. Including the trivial representation, the sum is at most
+\[
+            (2\zeta(u)-1)\prod_{m\ge1}\zeta(u\sqrt m/3)^2 .
+\]
+For $v\ge2$ one has $\zeta(v)-1\le3\cdot2^{-v}$ by integration.
+Thus the logarithm of the product is $O(2^{-u/3})$, since
+$\sum_{m\ge1}2^{-2(\sqrt m-1)}$ converges. Subtract one.
+\end{proof}
+
+\section{Transferring the odd-dimensional character estimate}
+
+Write $r_\lambda(\theta)$ for the ratio on the plane rotation.
+Hough and Jiang \cite[Proposition~3.1]{kw:h} give, on $\SO(2m+1)$,
+\[
+     |r_\mu(\theta)|\le
+      d_\mu^{-2s(\theta)/[m(\log m+C_0)]}
+  \quad\text{for }\ (\log m)/\sqrt m\le\theta\le\pi
+\]
+with $m$ sufficiently large and $C_0$ absolute. The trivial piece
+satisfies the weak inequality too. In even dimension take $m=n-1$.
+The rotation fixes the last coordinate. By \eqref{kw:transfer} and
+Lemma~\ref{kw:branches} we may replace $d_\mu$ by $D_\lambda$ at
+the cost of multiplying the exponent by $1-1/H_{n-1}$.
+Since $H_{n-1}\ge\log n$ and
+$(\log n+C_0)/(1-1/\log n)=\log n+O(1)$, for both parities
+we obtain, with an absolute $C>0$,
+\begin{equation}\label{kw:ratio}
+   |r_\lambda(\theta)|\le
+   D_\lambda^{-4s(\theta)/[N(\log N+C)]}
+   \quad\left(\frac{4\log N}{\sqrt N}\le\theta\le\pi\right)
+\end{equation}
+for all sufficiently large $N$.
+
+Condition on the angles $\theta_1,\ldots,\theta_k$ and let $S$ be
+the sum of $s(\theta_i)$ over those meeting the threshold in
+\eqref{kw:ratio}. For the rest use $|r|\le1$.
+Each step acts by a scalar in every irreducible representation, by
+conjugation invariance. These scalars multiply. Thus the upper bound
+lemma \cite[Lemma~4-3]{kw:r} gives the conditional estimate
+\[
+  4d_{\TV}^2\ \le\ \sum_{\lambda\ne0}D_\lambda^2
+           \prod_{i=1}^k|r_\lambda(\theta_i)|^2
+       \le \sum_{\lambda\ne0}
+               D_\lambda^{\,2-8S/[N(\log N+C)]}.
+\]
+If $4S\ge N(\log N+c/2)$, the exponent is at most
+$-(c-2C)/(\log N+C)$. For large $N,c$ this is at most
+$-c/(4\log n)$. Lemma~\ref{kw:sum} gives exponential decay in $c$.
+
+Take $k=\lceil t_N(c)\rceil$. Each truncated summand is in $[0,1]$
+and has mean at least $\alpha-4\log^2 N/N$. For all large $N$ and
+$c\ge1$ the mean of $S$ therefore exceeds the required threshold
+by at least $Nc/16$. Hoeffding's inequality bounds the probability
+of failure by
+\[
+      \exp(-N^2c^2/(128k))\le e^{-b_\xi c}
+\]
+for some $b_\xi>0$. Average the conditional distances, using one
+on failure. This proves the upper bound for large $N$. Bounded $c$
+is covered by increasing $A$.
+
+\paragraph{The finitely many smaller groups.}
+Fix $N\ge3$ and a nonzero angle in the support of $\xi$. Some
+convolution power dominates a positive multiple of Haar measure
+near the identity. Here are details since a single step can be singular.
+Take a product of pairs $R_{ij}R_{ij}^{-1}$ of rotations in all
+coordinate planes at this angle. The inverse is a conjugate in
+$\SO(N)$, by reversing one coordinate in the plane and one outside.
+Vary the conjugator of the first factor of a pair. At this product
+the differential is $1-\Ad(R_{ij})$ on its Lie algebra variable.
+On the span of the skew generators $E_{ik},E_{jk}$, for $k$ distinct
+from $i,j$, this map is invertible. Such spans cover all generators.
+
+The product map is therefore a submersion. In local coordinates a
+nonsingular minor persists for all nearby angles. The inverse function
+theorem with parameters, using positive smooth Haar densities in these
+charts, gives a common positive lower bound on a common neighbourhood.
+Those angles have positive probability. Take a continuous minorant
+positive on a symmetric identity neighbourhood. Its convolution powers
+are positive on successive products of that neighbourhood, which
+cover the compact connected group after finitely many steps.
+Thus a fixed power dominates $\eta$ times Haar probability for some
+$\eta>0$. If $\ell$ is the block length, subtracting this Haar
+component gives $d(k+\ell)\le(1-\eta)d(k)$.
+
+\paragraph{Before the cutoff.}
+For completeness put $Z=\operatorname{tr}(X_k)$ for the product and
+$\rho=1-4\alpha/N$. Then $\expec Z=N\rho^k$. For $N\ge5$ the
+tensor square of the defining representation splits as the trivial
+line, the alternating square and the traceless symmetric square
+\cite[Lemma~5-1]{kw:r}. The last two dimensions are $N(N-1)/2$
+and $(N-1)(N+2)/2$. Their mean ratios are respectively
+\[
+    1-\frac{8(N-2)\alpha}{N(N-1)},\qquad
+    1-\frac{8\alpha}{N-1}+
+      \frac{32\expec_\xi s(\theta)^2}{(N-1)(N+2)},
+\]
+by taking half the difference or sum of $(\operatorname{tr}R)^2$
+and $\operatorname{tr}(R^2)$, removing the trivial line in the sum.
+Both are $\rho^2+O(N^{-2})$.
+At $k=\lfloor t_N(-c)\rfloor$ for fixed $c$ we get
+$\expec Z\to e^c$ and $\operatorname{Var} Z=1+o(1)$ by raising
+these ratios to the $k$th power. Haar trace has mean zero and
+variance one by character orthogonality. Test whether the trace
+exceeds $\tfrac12\expec Z$ and apply Chebyshev's inequality under
+both laws. This proves the lower bound of Theorem~\ref{kw:main}.

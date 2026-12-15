@@ -1,0 +1,141 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arithmetic}[2026/12/15 Mathematical articles]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{newtxtext}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{newtxmath}
+\RequirePackage{enumitem}
+\RequirePackage{microtype,geometry,booktabs,tabularx,fancyhdr,needspace}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,positioning}
+\RequirePackage[hypcap=false,font=small,labelfont=sc,labelsep=period,margin=12pt]{caption}
+\RequirePackage{titlesec}
+\RequirePackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\author{Samuel Mausberg}\hypersetup{pdfauthor={Samuel Mausberg},pdfdisplaydoctitle,linktoc=all,pdfcreator={LaTeX}}
+
+\geometry{letterpaper,hmarginratio=1:1,textwidth=6.52in,textheight=9.41in,top=.83in,headsep=15pt,headheight=15pt,footskip=25pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\small\thepage}
+\fancyhead[C]{\small\scshape\leftmark}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\renewcommand{\subsectionmark}[1]{}
+\newcommand\articlehead{Elementary divisors of homomorphisms of finite flat groups}
+\fancypagestyle{initial}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\titleformat{\section}{\centering\large\bfseries}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.62em}{}
+\titleformat{\subsubsection}[runin]{\normalsize\itshape}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{2.2ex plus .35ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .35ex minus .2ex}{.7ex}
+\titlespacing*{\subsubsection}{0pt}{1.65ex plus .3ex minus .15ex}{.5em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=6000
+\setlength{\textfloatsep}{12pt plus 2pt minus 1pt}
+\setlength{\intextsep}{12pt plus 2pt minus 1pt}
+\renewcommand{\arraystretch}{1.08}
+\linespread{1}
+\let\journalnormalsize\normalsize
+\renewcommand{\normalsize}{\journalnormalsize\fontsize{10}{12}\selectfont}
+\normalsize
+\setlength\parskip{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\fboxsep}{2.5pt}
+\renewcommand{\floatpagefraction}{.8}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.10}
+\usetikzlibrary{patterns,arrows.meta}
+\selectcolormodel{gray}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5.5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5.5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\newtheoremstyle{result}{6pt plus 2pt minus 2pt}{6pt plus 1pt minus 2pt}
+ {\itshape}{}{\normalfont\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\AddToHook{env/theorem/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/proof/before}{\needspace{2.4\baselineskip}}
+\raggedbottom
+\newcounter{chapter}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\providecommand{\theHchapter}{\arabic{chapter}}
+\counterwithin{section}{chapter}
+\renewcommand{\theHsection}{\theHchapter.\arabic{section}}
+\numberwithin{equation}{chapter}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{case}{6pt plus 2pt minus 2pt}{6pt plus 1pt minus 2pt}
+ {\normalfont}{}{\normalfont\bfseries}{.}{.55em}{}
+\theoremstyle{case}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}\newcommand{\OO}{\mathcal O}\newcommand{\m}{\mathfrak m}
+\newcommand{\id}{\mathrm{id}}\newcommand{\uT}{U_2(k)}
+\newcommand{\ord}{\mathcal L}\newcommand{\FK}{\mathbb F_q}
+\newcommand{\HH}{\mathcal H}\newcommand{\LL}{\mathcal L}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sources}{\needspace{6\baselineskip}\section*{References}\small\setlength{\parindent}{0pt}}
+\newcommand{\illustration}[3][htb]{\begin{figure}[#1]\centering
+  \input{figures/#2}\caption{#3}\label{fig:#2}\end{figure}}
+\tikzset{every picture/.style={line width=.55pt,>={Stealth[length=4.5pt,width=4pt]},font=\small},
+         markpoint/.style={circle,inner sep=0pt,minimum size=3.6pt,fill=black}}
+
+\newcommand{\compactrefs}{\setlength{\itemsep}{1.55pt}\setlength{\parsep}{0pt}}
+
+\theoremstyle{case}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{result}
+\newtheorem*{corollary*}{Corollary}
+\makeatletter
+\def\toclevel@chapter{0}
+\def\toclevel@part{-1}
+\makeatother
+\hypersetup{pdftitle={Arithmetic reconstruction},pdfsubject={Observations, simultaneous coordinates and elementary divisors},
+  hidelinks,bookmarksopen=true,bookmarksopenlevel=0}
+\newcommand{\unitref}[1]{\ref{unit:#1}}
+\newcommand{\newmark}[1]{\markboth{#1}{#1}}
+\fancyhf{}
+\fancyhead[CE]{\small\scshape Samuel Mausberg}
+\fancyhead[CO]{\small\scshape\nouppercase{\rightmark}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\renewcommand{\thepart}{\Roman{part}}
+\newcommand{\division}[2]{%
+ \clearpage\thispagestyle{start}\refstepcounter{part}
+ \pdfbookmark[-1]{\Roman{part}. #1}{part#2}\phantomsection\label{part:#2}
+ \newmark{#1}\begingroup\centering
+ {\large\scshape Part \Roman{part}\par}\nobreak\vspace{5pt}
+ {\fontsize{18}{21}\selectfont\bfseries #1\par}
+ \endgroup\nobreak\vspace{13pt}\noindent\ignorespaces}
+\newcommand{\chapterhead}[2]{%
+ \par\Needspace{14\baselineskip}\addvspace{19pt plus 3pt minus 3pt}
+ \refstepcounter{chapter}\label{unit:#1}\pdfbookmark[0]{\thechapter. #2}{ch#1}
+ \newmark{#2}%
+ \begingroup\centering\fontsize{15}{18}\selectfont\bfseries
+ \thechapter.\enspace #2\par\endgroup
+ \nobreak\vspace{9pt plus 1pt minus 1pt}\nobreak\ignorespaces}
+\newcounter{tocpartno}
+\newcommand{\tocpart}[2]{\par\Needspace{5\baselineskip}\vspace{6pt plus 2pt minus 1pt}\stepcounter{tocpartno}
+\noindent\hyperref[part:#1]{{\bfseries\makebox[3.25em][l]{\Roman{tocpartno}}#2}}\par\nobreak\vspace{2.5pt}}
+\newcommand{\tocentry}[2]{\noindent\hyperref[unit:#1]{\makebox[3.25em][l]{\ref*{unit:#1}.}#2\nobreak\hfill\makebox[2.7em][r]{\pageref*{unit:#1}}}\par}
+
+\newcommand{\ARthm}[1]{\ref{#1}}
+\newcommand{\ARunit}[1]{\unitref{#1}}
+\newcommand{\ARref}[1]{\eqref{#1}}

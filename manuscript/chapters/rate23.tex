@@ -1,0 +1,117 @@
+\newcommand{\blin}{\beta_{\rm lin}}
+
+\noindent
+Take all $k$-subsets of a set of $v$ elements. Join two of them when their intersection has odd size. If $k$ is odd, $v$ bits suffice to broadcast one bit per vertex. For each element broadcast the sum modulo two of the bits on sets containing it. A receiver adding the $k$ sums for its set obtains its own bit plus bits it already knows.
+
+We shall use this graph and its analogue modulo three. Their disjoint union still has a short code. A linear encoder over a single field has to work with the same characteristic on both components.
+
+In the unicast problem on a graph $G$ each vertex wants its own message and knows its neighbours' messages. All messages range independently over the same alphabet. A common broadcast must permit recovery for every assignment. Write $\beta(G)$ for the infimum of the ratio of broadcast bits to bits per message, allowing arbitrary positive binary message lengths. Write $\blin(G)$ for the corresponding infimum with linear encoding over one finite field, measured in field symbols, allowing all fields and positive message dimensions. Decoding may be arbitrary. Let $\alpha(G)$ denote the independence number.
+
+\begin{theorem}
+For every $\epsilon>0$ and every sufficiently large $n$ there is an explicit undirected graph $G$ of order $n$ with
+\[
+          \alpha(G)=\beta(G)=\Theta_\epsilon(\log n),\qquad
+          n^{1/2-\epsilon}\le\blin(G)\le n^{1/2+\epsilon}.
+\]
+For one-bit messages the broadcast uses at most
+$\lceil(1+\log_2 3)\alpha(G)/2\rceil$ bits.
+\end{theorem}
+
+Lubetzky and Stav \cite[Theorem~1.2]{fa:ls} give a scalar linear lower bound $\sqrt n$ over all fields with an unrestricted code of length at most $n^\epsilon$. The AI-assisted calculation in Mergen's collection \cite[\S\S1--3]{gm} gives a stronger separation as a function of $n$ alone. Its ratio of vector-linear to unrestricted rates is at least $n\exp(-O(\sqrt{\log n\log\log n}))$. We use its affine binomial interpolation and the same two characteristics. Here we require the unrestricted rate to be logarithmic and determine it exactly. The upper and lower estimates on the linear rate concern this family. We do not know an optimal exponent subject to the logarithmic constraint.
+
+\section{Two incidence codes}
+
+Take integers $a\ge1$, $c\ge2$ and put
+\[
+        P=4^a,\qquad k=2P-1,\qquad v=c(k+1),\qquad M=\binom vk.
+\]
+For $p=2,3$ let $G_p$ have vertex set $\binom{[v]}k$, with distinct sets $A,B$ adjacent when $|A\cap B|\not\equiv0\pmod p$. Put $G=G_2\sqcup G_3$. The choice of $P$ gives $k\equiv1\pmod6$ and $P-1\equiv0\pmod3$. The first identity gives the exact broadcast rate. The second will give a lower bound for every binary linear encoder.
+
+\begin{proposition}
+We have $\alpha(G)=\beta(G)=2v$.
+\end{proposition}
+\begin{proof}
+Partition $[v]$ into $c$ blocks of size $k+1$. The $k$-sets contained in one of these blocks form an independent family of size $v$ in each component. Indeed their pairwise intersections have size $0$ or $k-1$. Thus $\alpha(G)\ge2v$. Fixing messages outside an independent set, the broadcast must distinguish all assignments on it. Hence $\beta(G)\ge\alpha(G)$.
+
+In each component use the incidence sums described above over $\F_p$. The receiver's own coefficient is $k=1$ in that field. For $b$ bits per message, encode each ternary message in $s=\lceil b/\log_2 3\rceil$ trits. Pack the $vs$ ternary sums jointly into bits. This costs $vb+\lceil vs\log_2 3\rceil=2vb+O(v)$ bits in all. Letting $b$ tend to infinity gives the rate. Taking $b=1$ gives the one-bit bound.
+\end{proof}
+
+\section{Rank bounds when the coding field changes}
+
+A scalar matrix fits a graph if it has diagonal one and vanishes at distinct nonadjacent pairs. Rank $r$ gives a length-$r$ scalar code. Send the image of the message vector in a basis of the column space. Each receiver then knows its row of the product and can remove the known summands.
+
+We recall the corresponding lower bound for blocks, cf.\ \cite[\S2]{bc} and \cite[\S2]{gm}. If an encoder of length $L$ over a field $K$ works for messages of dimension $b$, let $E_j$ be its matrix on message $j$. When the neighbours of $i$ have zero messages, the desired projection factors linearly through the encoder. Indeed every vector in the restricted kernel has zero message at $i$, by correct decoding on that vector and on zero. Extend this linear factor from the image to a matrix $D_i$ on the whole broadcast space. Then $T=(D_iE_j)_{ij}$ has rank at most $L$, diagonal blocks $I_b$, and zero blocks on distinct nonadjacent pairs.
+
+Suppose a scalar matrix $H$ fits the \emph{complement} of a component on $M$ vertices. Restrict $T$ to that component. Its entrywise product with $H\otimes J_b$, for $J_b$ all ones, is the identity. Expanding a product of two matrices entrywise in rank-one summands therefore gives
+\begin{equation}\label{IC:bound}
+                              L/b\ge M/\rk H .
+\end{equation}
+
+\begin{proposition}\label{rates}
+Put $D=P-1$ and $R=\sum_{j=0}^D\binom vj$. Then
+\begin{equation}\label{trade}
+           \frac{M}{R}\ \le\ \blin(G)\
+                      \le v+\binom vD+\binom v{D+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $s=|A\cap B|$. The matrix with entries $\binom sj$ has rank at most $\binom vj$ over every field. It is the product of the incidence matrix on contained $j$-sets with its transpose.
+
+\smallskip\noindent
+\emph{Characteristic two.}
+Use $H_{AB}=\binom s{P-1}$ on $G_3$. Since $(1+z)^P=1+z^P$, this coefficient of $(1+z)^s$ is nonzero for just two possible intersection sizes,
+\[
+                                 s=P-1,\quad 2P-1 .
+\]
+The first is divisible by three. The second occurs only on the diagonal. Hence $H$ fits the complement of $G_3$ and has rank at most $\binom vD$.
+
+\smallskip\noindent
+\emph{Odd characteristic $\ell$.}
+Use $G_2$. The off-diagonal edges have sizes $s=k-2j$ with $1\le j\le D$. Following \cite[\S1]{gm}, take a power $Q>D$ of $\ell$ and nonnegative integers $u,w$ with $2u\equiv1$ and $w+uk\equiv D\pmod Q$. Use
+\[
+                       H_{AB}=\binom{w+us}{D}.
+\]
+By $(1+z)^Q=1+z^Q$ this depends only on the upper argument modulo $Q$. It equals one at $k$ and zero at $k-2j$, since the upper residue there is $D-j$. The rank is at most $R$ by the identity
+\[
+       \binom{w+us}{D}
+          =\sum_{j=0}^D\binom sj[z^D](1+z)^w
+                                      \big((1+z)^u-1\big)^j .
+\]
+In particular no factorial needs to be inverted. The lower bound now follows from \eqref{IC:bound}.
+
+\smallskip\noindent
+\emph{An upper bound over $\F_3$.}
+Use the incidence code of length $v$ on $G_3$. For each row $A$ split its elements into two sets $A_0,A_1$ of sizes $D,D+1$. The matrix
+\[
+                (-1)^{|A_0\cap B|}-(-1)^{|A_1\cap B|}
+\]
+is nonzero precisely at odd intersection sizes. Scale its rows to obtain diagonal one. Each summand has at most as many distinct rows as there are choices for the corresponding part. This gives the upper bound.
+\end{proof}
+
+\Needspace{32\baselineskip}
+\section{Adjusting the number of vertices without increasing the rate}
+
+We give the details since successive powers of four alone would leave large gaps. For fixed $c$ and large $k$,
+\[
+   M\ge c^k,\qquad
+   \max\left\{R,v+\binom vD+\binom v{D+1}\right\}
+                   \le (k+v+2)(4\mathrm e c)^{(k+1)/2}.
+\]
+The latter follows from $\binom vj\le(\mathrm e v/j)^j$ at $j=D,D+1$, using $v/D\le4c$. For any given $\eta>0$ the right side is at most $M^{1/2+\eta}$ for all large $k$ if $c$ exceeds a sufficiently large constant $C=C(\eta)$ and stays in a fixed bounded interval. Thus \eqref{trade} bounds the linear rate between $M^{1/2-\eta}$ and $M^{1/2+\eta}$.
+
+Write $M(a,c)$ for $M$. For large $n$ choose the largest $a$ with $2M(a,C)\le n$, taking $C$ integral, then the largest $c$ with $2M(a,c)\le n$. Since the next value of $k$ is $4k+3$,
+\[
+              n<2M(a+1,C)\le 2(2\mathrm e C)^{4k+3},
+                 \qquad c^k\le M(a,c)\le n/2 .
+\]
+This bounds $c$ in terms of $C$ alone. Moreover
+\[
+     \frac{n}{2M(a,c)}<\frac{M(a,c+1)}{M(a,c)}
+             =\prod_{i=0}^{k-1}\left(1+\frac{k+1}{v-i}\right)
+             \le (1+1/(C-1))^k .
+\]
+Increasing $C$ if necessary gives $n\le M^{1+2\eta}$ for large $k$. Taking $\eta>0$ sufficiently small proves the desired exponents, and $v=\Theta_\epsilon(\log n)$.
+
+Finally replace one vertex by a clique of the required size, with the same outside neighbours. Choosing one member of the clique gives the original graph as
+an induced subgraph. Fix the extra messages to zero to recover
+both lower bounds. In each upper bound substitute the sum of the clique messages for the old message over the field used by its component. Every member knows the other summands, so can recover its own. This reaches size $n$ and preserves $\beta=\alpha=2v$ as well as the claimed linear upper bound.

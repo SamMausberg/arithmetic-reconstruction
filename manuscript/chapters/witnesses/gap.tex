@@ -1,0 +1,170 @@
+\section{Correcting an almost commuting operator}\label{fw:sec:expander}
+The Hilbert--Schmidt norm of a matrix can be small even when
+its rank is full. Suppose the error comes from commutators
+with a fixed list of unitaries. A spectral gap then allows us
+to pass from a norm estimate to a rank estimate by varying a
+graph subspace under changes of coordinates in the commutant.
+
+\begin{theorem}[Relative rank correction]\label{fw:thm:expander}
+Let $U_1,\ldots,U_h$, $h\ge1$, be unitaries on a finite-dimensional
+complex Hilbert space $V$ with common commutant $C$. Suppose
+that for all $B\in\End V$
+\[
+ 4\kappa h\min_{A\in C}\|B-A\|_2^2\le \sum_i\|[B,U_i]\|_2^2
+\]
+with ordinary Hilbert--Schmidt norm and $\kappa>0$. Then
+\[
+ \kappa h\min_{A\in C}\rk(B-A)\le\sum_i\rk[B,U_i].
+\]
+Thus, with a uniform gap, vanishing normalized commutator ranks
+imply vanishing normalized rank distance to $C$. No bound on
+$\|B\|$ is needed.
+\end{theorem}
+For the relation between a spectral gap and dimension expansion
+see \cite{LZ,LQWWZ}. The commutant here may have arbitrary
+multiplicities. Compare also the tracial ultraproduct setting
+of \cite{ALT}. We assume the gap at the finite levels throughout.
+
+\begin{proof}
+Write $\mathcal L$ for the common invariant subspaces. They
+are reducing since the $U_i$ are unitary and $\dim V<\infty$.
+For subspaces $X,Y$ put
+$d(X,Y)=\dim X+\dim Y-2\dim(X\cap Y)$ and write $P_X$ for
+orthogonal projection. We first prove
+\begin{equation}\label{fw:eq:orbitdistance}
+ \min_{Y\in\mathcal L}d(X,Y)=
+ \sup_{\substack{S\in C^\times\\\|S\|\le1}}
+ \inf_{Y\in\mathcal L}\|P_{SX}-P_Y\|_2^2 .
+\end{equation}
+The right side is at most the left since
+$\operatorname{Tr}(P_XP_Y)\ge\dim(X\cap Y)$ and $S$ permutes
+$\mathcal L$.
+
+For the other direction put
+\[
+ D=\max_{Y\in\mathcal L}\big(2\dim(X\cap Y)-\dim Y\big),
+ \qquad
+ \Phi(S,X)=\log\frac{\operatorname{vol}(S|_X)^2}{\operatorname{vol}(S)}.
+\]
+Here volume is the product of the singular values. In particular
+$\Phi(RS,X)=\Phi(R,SX)+\Phi(S,X)$.
+
+If the singular values of $S$ lie in $[e^{-L},1]$, we claim
+\[
+                      \Phi(S,X)\ge-DL-C_X.
+\]
+Order a right singular basis by decreasing singular values
+$s_i$. Express an orthonormal basis of $X$ in these coordinates.
+From the top down select a row whenever it increases the rank.
+In each tail the number of selected rows is $\dim X$ minus
+the rank of the preceding rows. This is the dimension of the
+intersection of $X$ with the tail. Hence in every invariant
+tail twice the number selected is at most the tail size plus $D$.
+
+We need a uniform lower bound on the selected minor. At each
+orthonormal basis fix the row choice just made. Its determinant
+stays bounded away from zero in a neighbourhood of that basis.
+Each noninvariant tail stays noninvariant after shrinking the
+neighbourhood, since invariance is closed. Thus the fixed
+choice still satisfies every required tail bound. A finite
+subcover gives a constant $c_X>0$.
+
+At a strict jump of $-\log s_i$ the tail is invariant, since
+$S^*S$ commutes with the unitaries. The full space is invariant
+as well. Multiply the tail inequalities by the successive jumps,
+starting at zero, to get
+\[
+      2\sum_{i\ {\rm selected}}(-\log s_i)
+                \le\sum_i(-\log s_i)+DL.
+\]
+By Cauchy--Binet, $\operatorname{vol}(S|_X)$ is at least
+$c_X\prod_{i\ {\rm selected}}s_i$. This proves the claim.
+
+If \eqref{fw:eq:orbitdistance} failed, some $\epsilon>0$ would
+have the following property. For every $Z=SX$ in the supremum
+one could find $Y\in\mathcal L$ with
+$2\operatorname{Tr}(P_ZP_Y)-\dim Y\ge D+\epsilon$.
+Multiply $S$ on the left by $I-tP_Y$ with $0<t<1$.
+The squared singular values on $Z$ are the eigenvalues of
+$I_Z-(2t-t^2)P_ZP_Y|_Z$. Apply $\log(1-u)\le-u$ and
+$-\log(1-t)\le a=t/(1-t)$ to get
+\[
+ \Phi(I-tP_Y,Z)\le-a\big(2\operatorname{Tr}(P_ZP_Y)-\dim Y-3t\dim V\big).
+\]
+Choose $3t\dim V<\epsilon/2$ and iterate $k$ times. The resulting
+inverse norm is at most $e^{ka}$ but the potential at most $-ka(D+\epsilon/2)$,
+contradicting the lower bound. This proves the identity.
+
+Now symmetrize a best commuting approximant to $P_Z$ and round
+its eigenvalues to zero or one. Its spectral spaces are
+invariant. On one such space let $r_0,r_1$ be the squared errors
+of the two choices. A real scalar $s$ costs
+$(1-s)^2r_0+s^2r_1$ if $r_0$ denotes the error of zero and
+$r_1$ that of one. Indeed $P_Zu$ and $(I-P_Z)u$ are orthogonal.
+The minimum is $r_0r_1/(r_0+r_1)$, at least half the cheaper
+rounded cost. Also
+\[
+ \|[P_Z,U_i]\|_2^2=\|P_Z-P_{U_iZ}\|_2^2
+               \le 2\big(\dim Z-\dim(Z\cap U_iZ)\big).
+\]
+When $Z=SX$ the dimensions on the right are unchanged.
+The gap and \eqref{fw:eq:orbitdistance} therefore give
+\[
+ \kappa h\min_{Y\in\mathcal L}d(X,Y)\le\sum_i(\dim X-\dim(X\cap U_iX)).
+\]
+Apply this to the graph $X$ of $B$ and the doubled list
+$U_i\oplus U_i$. The gap follows by adding the four block
+inequalities. The right side becomes the sum of the commutator
+ranks. A stable linear relation $Y\subseteq V\oplus V$ has
+invariant domain and vertical space $M$. On its domain select
+the unique image perpendicular to $M$ and extend by zero on the
+orthogonal complement. This defines an operator $A$ commuting
+with the list. On the projection of $X\cap Y$ to the domain,
+$B-A$ takes values in $M$. Hence, for $r=\dim(X\cap Y)$,
+\[
+             \rk(B-A)\le\dim V-r+\dim M\le d(X,Y),
+\]
+since $X\cap Y$ meets the vertical space trivially.
+\end{proof}
+
+\subsection{Directed and rectangular forms}
+For arbitrary operators put $N=\sum U_iU_i^*$, $M=\sum U_i^*U_i$,
+$D=N-M$. Assume $N\le mI$, $BD=DB$ and the same gap for the adjoint-closed
+list of length $2h$ with commutant $C_*$. Then
+\[
+ \kappa h\min_{A\in C_*}\rk(B-A)\le m\dim\sum_i\im(BU_i-U_iB).
+\]
+Indeed let $X\subseteq Y$ with $U_iX\subseteq Y$, and let
+$P,Q$ be their projections. The diagonal and off-diagonal
+blocks relative to $P$ give
+\[
+ \sum_i\|[U_i,P]\|_2^2
+    =2\sum_i\|(Q-P)U_iP\|_2^2+\operatorname{Tr}(PD).
+\]
+Take $X$ to be the graph of $B$ and enlarge it vertically by
+$\sum_i\im(BU_i-U_iB)$ to obtain $Y$. Use the doubled list.
+After simultaneous scaling by its adjoint-closed commutant
+the trace term is still zero. Indeed $x\mapsto S(x,Bx)$
+intertwines $D$ and $D\oplus D$, and $\operatorname{Tr}D=0$.
+The sum on the right is at most $m(\dim Y-\dim X)$ before
+multiplication by two, by $N\le mI$. Apply the preceding
+argument to the reducing subspaces for this list. Appending
+the adjoints doubles both the sum for the projection and
+the length of the list.
+
+If $M=N=mI$, a gap for the original list suffices. Expanding
+the squares and using cyclicity of trace gives
+$\sum_i\|[B,U_i]\|_2^2=\sum_i\|[B,U_i^*]\|_2^2$. In particular
+the two commutants coincide.
+
+In particular let $T_i\colon V\to W$ satisfy $\sum T_i^*T_i=aI$
+and $\sum T_iT_i^*=bI$ with $b>0$. Place each $T_i$ in the lower
+left corner on $V\oplus W$ with the doubled-list gap just stated.
+For any $A,B$ there exist $P,Q$ intertwining all arrows and adjoints,
+$QT_i=T_iP$, $PT_i^*=T_i^*Q$, with
+\[
+ \kappa h\big(\rk(A-P)+\rk(B-Q)\big)\le b\dim\sum_i\im(BT_i-T_iA).
+\]
+Indeed on $V\oplus W$ the imbalance is scalar on each block.
+Commutation with $\diag(0,bI)$ forces the corrected operator
+to be block diagonal. Its two diagonal entries give $P,Q$.

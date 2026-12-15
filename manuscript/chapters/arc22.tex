@@ -1,0 +1,763 @@
+\newcommand{\supp}{\operatorname{supp}}
+
+\noindent
+How many entries of a Walsh matrix of order $N$ must one change to reduce its rank to $\lfloor N^{3/5}\rfloor$? Over every field of characteristic different from two, at least
+\[
+                        N^{9/5}\,2^{-O(\sqrt{\log N})}
+\]
+changes are necessary. The exponents $3/5$ and $4/5$ are the two coordinates of a point on the unit circle. Here we explain how the circle enters and where this argument ceases to give a lower bound.
+
+Write $R_M(r)$ for the least number of entries one must change to bring the rank of $M$ down to at most $r$. Logarithms are binary. Let $F$ be the full character table of a finite abelian group of order $N\ge 2$. The field contains all character values and its characteristic does not divide $N$.
+
+\begin{theorem}
+Let $0\le a,b\le1$ and suppose that
+\[
+         F=L+S,\qquad \rk L\le N^a,\qquad |\supp S|\le N^{1+b}.
+\]
+Put $m=\log N$, $\alpha=\arccos a$, $\beta=\arcsin b$. If $\beta<\alpha$, then
+\begin{equation}\label{mid}
+ m\left(1-\cos\frac{\alpha-\beta}{2}\right)
+          \le \cos\frac{\alpha+\beta}{2}+\sin\frac{\alpha+\beta}{2}.
+\end{equation}
+This remains true for a limit of such sums in the Zariski topology over the algebraic closure.
+\end{theorem}
+
+In particular $\alpha\le\beta+O(m^{-1/2})$, so
+\begin{equation}\label{arc}
+                 b\ge\sqrt{1-a^2}-O(m^{-1/2}),\qquad
+                 a\ge\sqrt{1-b^2}-O(m^{-1/2}).
+\end{equation}
+The constants are absolute. The inequality is necessary up to the displayed error. We do not know whether the arc is attained.
+
+For comparison, write $s=N^2 2^{-A}$. Williams \cite[Theorem~1]{rw} proves $\log\rk L>\sqrt{mA}/7$ when $|\supp S|\le s$ and $16\le A\le m$. Kominers and Thaler \cite[Theorem~1.2]{kt} obtain $\log\rk L>\sqrt m/2$ for one per cent errors and large $N$. At the opposite end OpenAI \cite[Theorem~1.2]{ff} gives $R_F(\lfloor cN\rfloor)\ge c'N2^{\sqrt m/8}$ for absolute positive $c,c'$. Tomar \cite[Corollary~5.13]{tom} obtains bounds at intermediate ranks by restricting to smaller blocks, under his Hypothesis~F. This applies to products of nonsingular matrices of order two without zero entries and to his binary construction over $\F_2$. We use the same spectral results and optimize the two splits of a single rectangle independently.
+
+\section{Horizontal and vertical splits of the rectangle}
+
+For a matrix $M$ make the four-index tensor
+\[
+             C_M(i,j,i',j')=M_{ij}\mathbf1_{i=i'}\mathbf1_{j=j'}.
+\]
+The tensor remembers a row index twice and a column index twice.
+Put the two copies of the row at the left corners of a rectangle of width $w$ and height $h$, and the two copies of the column at the right corners. Write $P_M(w,h)$ for the spectral price of this placement in bits.
+The lower bound uses just two properties of the price. We take
+them from \cite[Theorems~2.1--2.2, (2.2)--(2.4)]{ff}, based on
+\cite[Theorem~1.1]{plane}.
+\begin{enumerate}
+\item For $M\ne0$ the price is subadditive in the pair $(w,h)$. It is at most
+\[
+                 m\bigl(h+\sqrt{w^2+h^2}\bigr),
+\]
+with equality for $F$. On the two axes $P_M(w,0)=w\log\rk M$ and $P_M(0,h)=h\log|\supp M|$.
+\item At a fixed nonzero rectangle let $\Phi(M)=2^{P_M(w,h)/(w+h)}$, with $\Phi(0)=0$. Then $\Phi(L+S)\le\Phi(L)+\Phi(S)$. The sets $\{M:\Phi(M)\le c\}$ are Zariski closed over the algebraic closure.
+\end{enumerate}
+The two axis readings come from ordinary matrices. On collapsing the height one sees $M$, with some extra zero rows and columns. On collapsing the width one sees a diagonal matrix listing all the entries of $M$.
+
+\begin{lemma}\label{RC:cut}
+Take $w=\cos\theta$, $h=\sin\theta$ with $\beta<\theta<\alpha$. For nonzero summands as in the theorem,
+\begin{align*}
+ P_L(w,h)/m &\le h+\cos(\alpha-\theta),\\
+ P_S(w,h)/m &\le h+\cos(\theta-\beta).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Peel off a horizontal segment of length $w-t$. For $0\le t\le w$ the first bound on the price gives
+\[
+           P_L(w,h)/m\le h+\sqrt{t^2+h^2}+(w-t)a.
+\]
+Take $t=ha/\sqrt{1-a^2}$, allowed since $w>a$. The result is $h+aw+h\sqrt{1-a^2}$. For $S$ keep the full width and a height $u$ and use the support bound on the remaining vertical segment. Thus
+\[
+ P_S(w,h)/m\le u+\sqrt{w^2+u^2}+(h-u)(1+b).
+\]
+Take $u=wb/\sqrt{1-b^2}$, allowed since $h>b$. The result is $h+bh+w\sqrt{1-b^2}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.47]
+\draw[->] (0,0)--(1.22,0) node[right] {$a$};
+\draw[->] (0,0)--(0,1.14) node[above] {$b$};
+\draw[black!50,thin] (1,0) arc (0:90:1);
+\draw[thick] (15:1) arc (15:64:1);
+\draw[thin,dashed] (0,0)--(15:1) (0,0)--(64:1);
+\draw[->] (0,0)--(39.5:1);
+\draw[black!60,dotted] (0,{sin(15)})--(15:1) ({cos(64)},0)--(64:1);
+\fill (15:1) circle (.024) node[right] {$B$};
+\fill (64:1) circle (.024) node[above right] {$A$};
+\fill (39.5:1) circle (.024) node[above right] {$T$};
+\node[below left] at (0,0) {$0$};
+\node[below] at ({cos(64)},0) {$a_0$};
+\node[left] at (0,{sin(15)}) {$b_0$};
+\begin{scope}[shift={(1.85,.18)}]
+\fill[black!18] (.31,0) rectangle (.772,.636);
+\draw (0,0) rectangle (.772,.636);
+\draw (.31,0)--(.31,.636) (0,.636)--(.31,0);
+\draw[<->] (0,-.095)--(.31,-.095) node[below,midway] {$t$};
+\node at (.386,.8) {$L$};
+\end{scope}
+\begin{scope}[shift={(3.04,.18)}]
+\fill[black!18] (0,.207) rectangle (.772,.636);
+\draw (0,0) rectangle (.772,.636);
+\draw (0,.207)--(.772,.207) (0,.207)--(.772,0);
+\draw[<->] (.866,0)--(.866,.207) node[right,midway] {$u$};
+\node at (.386,.8) {$S$};
+\end{scope}
+\end{tikzpicture}
+\caption{For proposed exponents $a_0,b_0$, take the direction $T$ halfway between $A$ and $B$. The diagonal of the unshaded rectangle points, up to reflection, towards $A$ on the left and $B$ on the right. On the shaded width use the rank. On the shaded height use the support.}
+\end{figure}
+
+\begin{proof}[Proof of the theorem]
+For every $\beta<\theta<\alpha$ divide the sum inequality by $\Phi(F)$. Lemma~\ref{RC:cut} gives
+\[
+ 1\le 2^{-m(1-\cos(\alpha-\theta))/(w+h)}
+        +2^{-m(1-\cos(\theta-\beta))/(w+h)} .
+\]
+The same estimate holds on taking closures, since the upper bound on the value of a sum holds on a closed set. At $\theta=(\alpha+\beta)/2$ the two terms agree, which gives \eqref{mid}.
+\end{proof}
+
+\section{Consequences and limits}
+
+\subsection{Rank and support near the ends of the arc}
+For fixed $A>4$, changing at most $2^{-A}N^2$ entries leaves a matrix of rank $r$ satisfying
+\begin{equation}\label{RC:ends}
+       \log r\ge\bigl(\sqrt{2A}-2\sqrt2-o(1)\bigr)\sqrt m .
+\end{equation}
+Indeed $b=1-A/m$ and $\pi/2-\beta=(\sqrt{2A}+o(1))/\sqrt m$. If $\alpha>\beta$ both angles tend to $\pi/2$ and the right side of \eqref{mid} tends to one. Hence $(\alpha-\beta)\sqrt m\le 2\sqrt2+o(1)$. The case $\alpha\le\beta$ is stronger. At one per cent error the leading constant in \eqref{RC:ends} exceeds $0.81$. Interchanging the coordinates gives
+\[
+      R_F(\lfloor 2^{-A}N\rfloor)\ge
+       N\,2^{(\sqrt{2A}-2\sqrt2-o(1))\sqrt m}.
+\]
+Here one first takes $b=\max(0,\log_N(|\supp S|/N))$ for a nonzero error. The positive lower bound rules out $b=0$ for large $N$. At ranks $N2^{-A}$ with $A\to\infty$ and $A=o(m)$ the logarithmic gain above $N$ is at least $(\sqrt2-o(1))\sqrt{Am}$ by \eqref{arc}.
+
+\subsection{One binary matrix over every field}
+We record how to keep the exponents in \eqref{arc} without choosing the matrix according to the field. This uses the two characteristics in the construction of Williams \cite[Theorem~7]{rw}. For a given $N$ take the largest powers $n_2,n_3$ of two and three at most $N/3$. In disjoint diagonal blocks put the binary inner product on the binary cube of size $n_2$, and two indicators of ternary inner product, for the values zero and one, on the ternary cube of size $n_3$. Fill unused entries with zeros.
+
+Outside characteristic two, subtracting twice the first block from the all-ones matrix gives the binary character table, at a cost of at most one extra rank. In characteristic two let $z$ be a primitive cube root in an extension. From the two ternary blocks $D_0,D_1$ recover the ternary character table as
+\[
+                 z^2\mathbf{1}+(1-z^2)D_0+(z-z^2)D_1,
+\]
+where $\mathbf{1}$ denotes the all-ones matrix. The rank cost is at most $2r+1$ and the error weight is at most the original total. Thus at each fixed $0<a<1$ the same binary matrix, constructible entry by entry in time polynomial in $\log N$, has
+\[
+             R(\lfloor N^a\rfloor)\ge
+             N^{1+\sqrt{1-a^2}}2^{-O_a(\sqrt{\log N})}
+\]
+over every field. Changing the order by a bounded factor changes the logarithms by $O(1)$.
+
+\subsection{The range of the circular lower bound}
+The scalar data used here have a precise limitation. If $a^2+b^2\ge1$, at each unit direction either $w\le a$ or $h\le b$. One of the two optimized upper bounds is then the full price. Indeed for that summand the minimum is attained without removing a segment, as follows by differentiating the bound in Lemma~\ref{RC:cut}. This proves a limitation of these two estimates alone. For the Walsh matrix itself, Alman and Williams \cite[Theorem~1.1]{alman-williams-rank} give rank $N^{1-\Theta(\epsilon^2/\log(1/\epsilon))}$ at a cost of $N^\epsilon$ changes in each row, over every field for small fixed $\epsilon>0$. Thus this family cannot give the power saving sought by Valiant \cite[Problem~4]{val} at half rank. 
+At the precise rank $N/2$ there is an even cheaper repair over $\mathbb C$. Write $W$ for the Walsh matrix of order $N=2^m$, $m\ge1$. It satisfies $W^2=NI$ and has trace zero, by taking tensor powers of the table of order two. Hence both eigenvalues have multiplicity $N/2$. Changing the $N$ diagonal entries to subtract $\sqrt N I$ suffices. A lower bound at a small fixed fraction of $N$ cannot simply be carried up to half rank.
+
+% blockarc23
+\section{When each entry is a matrix}\label{sec:blockarc}
+
+Suppose we are given $k$ signals on the same group. At any one
+position we can form arbitrary linear combinations of the $k$ readings
+there. What is the cost of mixing the positions? We begin with errors.
+In $F\otimes I_k$ we allow a change at a position $ij$ to replace
+the whole matrix $F_{ij}I_k$ by any $k$ by $k$ matrix. Even inside
+one block we impose no bound on the rank of the change.
+
+\begin{theorem}\label{arc:blocks}
+The opening theorem holds, with exactly the same inequality
+\eqref{mid}, for
+\[
+        F\otimes I_k=L+S,\qquad \rk L\le kN^a,\qquad
+           \#\{ij:S_{ij}\ne0\}\le N^{1+b}.
+\]
+Here $S_{ij}$ denotes a block and $k$ is arbitrary. The conclusion
+again holds on taking Zariski closures.
+\end{theorem}
+
+\begin{proof}
+Write an entry of a block matrix $M$ as $M_{iu,jv}$. Copy the two
+position labels $i,j$ to the corners as before. Leave the two
+signal labels $u,v$ single and place them at the midpoints of the
+vertical sides. In other words, the tensor has entries
+\[
+              M_{iu,jv}\mathbf1_{i=i'}\mathbf1_{j=j'}.
+\]
+Write $\widetilde P_M(w,h)$ for its price. The two new sites are in
+the old convex hull, so its semiperimeter is still $w+h$.
+
+\illustration{replicas23}{The two indices inside a block go at the midpoints. On flattening the rectangle horizontally they remain on opposite sides. On closing it from the sides they meet, so an entire nonzero block counts just once.}
+
+Put $P^*_M(w,h)=\widetilde P_M(w,h)-w\log k$. For the target
+we have exactly
+\[
+                 P^*_{F\otimes I_k}(w,h)=P_F(w,h),
+\]
+since the extra tensor factor is a wire of length $w$. The same
+subtraction preserves subadditivity in the position variables.
+For nonzero $M$ the three upper bounds we used were
+\begin{align*}
+ P^*_M(w,h)&\le m\bigl(h+\sqrt{w^2+h^2}\bigr),\\
+ P^*_M(w,0)&= w\log(\rk M/k),\\
+ P^*_M(0,h)&= h\log \#\{ij:M_{ij}\ne0\}.
+\end{align*}
+For the first, send the two signal labels to the centre at total
+cost $w\log k$. Supply the two position labels on their triangles
+and apply the entries of $M$ at the centre. The second is a rank
+calculation. In the third, the top and bottom each carry the pair
+$ij$, and at the common midpoint we place the vector of entries of
+its block. We may supply this vector from a copy of $ij$ at the
+midpoint at no extra cost. Conversely a general functional at
+the midpoint is nonzero on every nonzero block, so the two ends
+recover a diagonal matrix of the stated rank.
+
+On the fixed rectangle the spectral value has been divided throughout
+by the same number $k^{w/(w+h)}$. The sum inequality and closedness
+therefore remain valid. Applying Lemma~\ref{RC:cut} with $P^*$ proves
+the assertion.
+\end{proof}
+
+The midpoint matters. If the two extra indices are moved to the
+top corners, the two trips to the centre can cost
+$\sqrt{w^2+h^2}\log k$. Even a small excess over $w\log k$ would
+leave an error depending on the number of signals.
+
+\subsection{Linear computation with messages of varying lengths}
+
+The input and the output each consist of $N$ messages of length $k$
+over the field. An internal state $i$ is a message of length $k_i$.
+It is an arbitrary linear function of $b_i$ messages, each of which
+is an input or a state. We allow feedback, requiring a unique
+solution for each input. Each output is a linear image of one
+message. We omit states of fan-in zero and charge
+\[
+                       W=\sum_i k_i\lceil\log b_i\rceil .
+\]
+In particular a change of coordinates within a message is free.
+At a binary gate, one pays just for the length of the result.
+
+\begin{theorem}\label{arc:vector}
+For all sufficiently large $N$, a computation of $F\otimes I_k$
+requires
+\[
+                           W\gg kN\sqrt{\log N}.
+\]
+The same holds if we may add a matrix of rank at most $2^{-12}kN$
+and make arbitrary changes to at most $N2^{\sqrt{\log N}/4}$ blocks,
+even in the closure of these sums. For equal lengths $k$ and binary
+gates the least number of gates for exact computation is
+$N(\log N)^{1/2+o(1)}$, uniformly in $k$.
+\end{theorem}
+
+This counts a different resource from the scalar work of computing
+many transforms in \cite[Theorem~1.1]{ff}. A gate may combine two
+messages by a dense matrix of order $k$. To prove the lower bound
+we use the time coordinate of \cite[Lemma~3.3]{ff}. Varying the
+delay with the number of arguments permits arbitrary fan-in.
+
+\begin{proof}
+Fix a positive integer $d$. We claim that if the computation has
+matrix $M$, then $M\otimes I_d$ is in the closure of the sums
+of a matrix of rank at most $W$ and a matrix with at most $2^d$
+nonzero blocks per block row, in blocks of order $kd$.
+
+Take $R=I_d+D$, where $D$ sends each basis vector to the next
+and the last to zero. The vectors $R^j e_1$, $0\le j<d$, form
+a basis by triangularity. In this basis let $R_0$ agree with $R$
+on the first $d-1$ vectors and kill the last. Then $R_0^d=0$
+and $\rk(R^\ell-R_0^\ell)\le\ell$ by telescoping. Repeat each
+message on $d$ time coordinates. After state $i$ acts separately
+on the copies, apply $R^{\ell_i}$ on the time coordinate, with
+$\ell_i=\lceil\log b_i\rceil$. Do the same with $R_0$ in a second
+system.
+
+The first system is triangular in the original time coordinates,
+with the original invertible system at every time on the diagonal.
+For the second, the zero-delay states have only one argument. We
+can first eliminate these states. A cycle among them has no other
+inputs and only its zero solution, since the corresponding diagonal
+block of the original system is invertible. All remaining zero-delay
+states simply pass on a linear image of one message. On each path
+the delays now add, and on reaching $d$ the product of time shifts
+is zero. This proves unique solvability also for the second system.
+From any one output the number of input leaves in the truncated
+expansion is at most $2^d$. Indeed branching into $b_i$ subtrees
+uses $\ell_i$ units of the budget and $b_i\le 2^{\ell_i}$.
+Thus each row of blocks meets at most $2^d$ input positions.
+
+Insert the second solution into the first system. The residual at
+state $i$ takes values in a space of dimension at most $k_i\ell_i$.
+Applying the inverse of the first system and reading off the output
+shows that the two transfers differ by rank at most $W$. The first
+transfer is triangular in time, with diagonal copies of $M$.
+Conjugate on the time coordinate by
+$\diag(1,t,\ldots,t^{d-1})$ and let $t$ tend to zero. Block support
+and rank budgets have been preserved, proving the claim.
+
+Now take $d=\lfloor\sqrt m/2\rfloor$ and suppose $W\le 2^{-12}kNd$.
+Repeating the two permitted corrections on the time coordinate and
+using the claim puts $F\otimes I_{kd}$ in the closure of sums with
+rank at most $2^{-11}kdN$ and block support at most $N2^{d+1}$.
+The argument passes to the joint closure because tensoring with
+$I_d$ is linear. But \eqref{RC:ends} with the two coordinates
+interchanged, applied through Theorem~\ref{arc:blocks} at $A=11$,
+requires a logarithmic gain over $N$ of at least
+$(\sqrt{22}-2\sqrt2-o(1))\sqrt m$. This is a contradiction.
+Finally, use the same scalar gate on each of the $k$ coordinates
+in the upper bound of \cite[Theorem~1.1]{ff}.
+\end{proof}
+
+% modular22
+\section{Divisible changes and changes of bounded size}
+
+The diagonal repair at half rank has large entries. How many changes of size at most $B$ would it take? We can also allow any number of changes divisible by a sufficiently large power of two. We use the determinant argument from the section on rank with two errors in \cite{atg}, applied directly to the Walsh matrix. The proof below does not use a spectral theorem.
+
+Write $W_m$ for the Walsh matrix of order $N=2^m$. Fix integers $a\ge1$ and $b\ge0$. In
+\begin{equation}\label{rc:two}
+           W_m=Z+G+E,\qquad Z\in 2^{-b}\mathbb Z^{N\times N},
+                     \quad G\in 2^a\mathbb Z^{N\times N},
+\end{equation}
+only entries of $E$ are charged. Require $|E_{ij}|\le B$.
+
+\begin{theorem}
+Fix $\eta>0$. If $a\ge (1+\eta)(m+b)$, $2\le B\le\sqrt N$ and $m$ is sufficiently large, the least support of $E$ in \eqref{rc:two} with $\rk_{\mathbb Q}Z\le N/2$ is
+\[
+                              \Theta_\eta(N^2/B^2).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $\epsilon=\|E\|_F/N$ and $k=\rk(W_m-E)$. On the kernel of $W_m-E$ the error agrees with $W_m$, which scales norms by $\sqrt N$. Summing on an orthonormal basis gives $k\ge(1-\epsilon^2)N$.
+If $\epsilon\ge 1/2$ the required support bound follows at once. Otherwise $k>N/2$.
+
+Take any nonzero minor of order $k$ of $Z+G$. A term in the expansion by columns uses at most $N/2$ columns from $Z$ if it is nonzero. Hence the minor is an integer multiple of $2^{ak-(a+b)N/2}$. On the other hand, by the arithmetic and geometric means of the squared singular values of this submatrix, its absolute value is at most
+\[
+                 \left(\frac{(1+\epsilon)N}{\sqrt k}\right)^k .
+\]
+Taking binary logarithms gives
+\[
+       \left(a-\frac m2-\log\frac{1+\epsilon}{\sqrt{1-\epsilon^2}}\right)
+                  (1-\epsilon^2)\le \frac{a+b}{2}.
+\]
+The coefficient on the left is positive for large $m$. The logarithmic term is less than one. Thus
+$2a\epsilon^2\ge a-m-b-2\ge \eta a/(1+\eta)-2$.
+Since $B^2|\supp E|\ge\epsilon^2N^2$, this proves the lower bound.
+
+For the reverse bound take $j=\lfloor\log B\rfloor$ and use
+\[
+            Z=(W_{2j}-2^j I)\otimes W_{m-2j},\qquad G=0
+\]
+with $W_0=(1)$. This has rank $N/2$ by the eigenvalue calculation above. The remaining summand has entries of modulus $2^j$ on $N^2/4^j$ positions and vanishes elsewhere.
+\end{proof}
+
+If one allows only divisible changes, the answer at every precision follows from the elementary divisors. For $E=0$ the least possible rank of $Z$ is
+\[
+                       \sum_{i=0}^{\min(a-1,m)}\binom mi .
+\]
+Indeed the table of order two is integrally equivalent to $\diag(1,2)$. Take tensor powers. Erasing the diagonal entries divisible by $2^a$ proves the upper bound after reversing the unimodular operations. Conversely $Z$ is then integral and has the same image modulo $2^a$ as $W_m$. This image needs the displayed number of generators, by reducing the image module modulo twice itself. The image of an integral matrix modulo $2^a$ is generated by at most its rational rank many elements, by Smith form.
+
+The bound with both errors depends on the size constraint. Removing it permits the $N$ diagonal changes at even $m$, irrespective of the congruence allowance.
+
+We return to the two estimates for character tables, now in fixed positive characteristic.
+
+% walsh22
+\section{One approximation gives two upper bounds}\label{walsh:sec}
+
+A character of $G\times G$ gives a rank-one matrix when the two
+arguments index rows and columns. Used as an eigenvalue function in
+Fourier coordinates, the same character gives a permutation matrix of
+order $|G|^2$. We use both readings of a short sum of characters.
+
+\begin{theorem}\label{walsh:both}
+Fix a prime $p$ and a positive integer $\ell$ prime to $p$. Let $F$
+be the character table of an abelian group of order $N$ and exponent
+dividing $\ell$, over a splitting field of characteristic $p$.
+For $m=\log N$ and $1\le\lambda\le m$ put
+\[
+                   D=2^{C_{p,\ell}\sqrt{m\lambda}}.
+\]
+For a sufficiently large constant $C_{p,\ell}$ one can reduce the
+rank of $F$
+\begin{enumerate}
+\item to at most $D$ by changing at most $2^{-\lambda}N$ entries in
+each row and column, keeping all entries $\ell$th roots of unity,
+\item to at most $2^{-\lambda}N$ by changing at most $D$ entries in
+each row and column.
+\end{enumerate}
+\end{theorem}
+
+At one per cent error the first bound gives $\log\rk L=O_{p,\ell}
+(\sqrt m)$. For the Walsh matrix this removes the factor $2^{O_p(\log^*m)}$ in the log rank in \cite[Proposition~1.3]{kt}. In the second bound taking
+$\lambda=m\epsilon^2/C_{p,\ell}^2$ gives rank at most
+$N^{1-c_{p,\ell}\epsilon^2}$ at a cost of $N^\epsilon$ changes per
+row and column, for fixed small $\epsilon>0$ and large $N$.
+The lower bounds \eqref{RC:ends} and \eqref{arc} give the same orders
+for $\log\rk L$ in the first case and the exponent drop in the second.
+
+\subsection{One list for every function of the counts}
+
+For example let the local entries be $0,1,-1$. To multiply
+them we need only count zeroes and minus signs. The same two
+counts also decide whether zeroes outnumber minus signs.
+The cost below is the same for both questions.
+
+\begin{lemma}\label{walsh:lift}
+On each finite $X_i$, $1\le i\le n$, fix at most $K$ functions
+including one and spanning all functions. Call a product of one
+function per set a term. Let $b_i:X_i\to\mathcal A$ take values
+in a fixed finite alphabet. For $1\le\lambda\le n$ there is a
+random guess for the counts of all symbols among the $b_i(x_i)$,
+correct with probability at least $1-2^{-\lambda}$ at each input.
+Every function of the guessed counts belongs to the span of a
+common list of $2^{O_{p,K,|\mathcal A|}(\sqrt{n\lambda})}$ terms,
+over any field of characteristic $p>0$.
+\end{lemma}
+\begin{proof}
+For each symbol use the weight indicators of \S\ref{sp:recover}
+on its $n$ occurrence bits, with error at most
+$2^{-\lambda}/|\mathcal A|$. If the requested precision exceeds
+$n$ bits, use exact indicators. Multiply the lists to read the
+tuple, assigning inconsistent guesses to a fixed possible tuple.
+The joint monomials have degree $O(\sqrt{n\lambda})$ and number
+$2^{O(\sqrt{n\lambda})}$. In each monomial collect all factors
+on one coordinate before expanding in its local functions. This
+costs at most $K$ per coordinate used. The error estimate is a
+union bound.
+\end{proof}
+
+In particular, take residues modulo $\ell$ as symbols and apply
+$b\mapsto\rho^b$ to their sum, where $\rho^\ell=1$. Every guess
+is then a power of $\rho$, even on failure.
+
+\subsection*{A second proof for a single residue}
+
+For a single character we can work with signed representatives
+instead of finding all the counts. Assume $p\nmid\ell$ and the
+local lists are closed under multiplication. At level $j$ keep
+an integer $B$ satisfying $p^j B\equiv\sum b_i\pmod\ell$ on the
+block. Require $\mathbb E e^{tB}\le e^{v^2t^2/2}$ for all real
+$t$ at each input, and use the bound $L$ of Lemma~\ref{digit}
+for the coefficients of $(1+z)^B$ in terms of the local lists.
+Signed exponents are allowed in formal power series.
+
+At a leaf choose adjacent representatives of each residue on
+either side of zero, with probabilities giving mean zero.
+We can take $v=\ell$ and $L=\log K$. Join $k=4p^2$ independent
+blocks by writing $U=\sum B_i=pV+u$, $0\le u<p$. Put
+$B'=V+a(u)$, choosing $a(u)$ independently of the blocks in
+the class $p^{-1}u\bmod\ell$ with mean $u/p$ by the same
+two-point rule. Then $p B'\equiv U\pmod\ell$ and
+\begin{equation}\label{walsh:step}
+            v'=2v+\ell,\qquad L'=p(L+\log(k+1))
+\end{equation}
+suffice. Indeed the rounding error is conditionally centred and
+bounded by $\ell$, so the exponential moment is at most
+$\exp((4v^2+\ell^2)t^2/2)$. In
+$\binom{B'}s=\sum_{h=0}^s\binom V{s-h}\binom{a(u)}h$
+expand the last factor in the basis $\binom ui$, $0\le i<p$.
+For $h>0$ we obtain $\binom U{p(s-h)+i}$, with index less
+than $ps$. The term $h=0$ is $\binom U{ps}$.
+Apply Lemma~\ref{digit}.
+
+Pad to the least $k^j\ge n$. At the root $Lv=O_{p,\ell,K}(\sqrt n)$.
+Take $A=\lceil v\sqrt{2(\lambda+1)\ln 2}\rceil$, so
+$\Pr(|B|>A)\le2^{-\lambda}$. Modulo $z^P$, with $P$ the least
+power of $p$ above $2A$, the powers $(1+z)^i$ for $0\le i<P$
+form a basis and $(1+z)^P=1$. Map the basis linearly to the
+field, sending exponent $b\bmod P$ to $\rho^{p^j b}$ for
+$|b|\le A$ and all others to one. Applied to $(1+z)^B$ this
+gives a power of $\rho$ using at most
+$2^{L(P-1)}=2^{O_{p,\ell,K}(\sqrt{n\lambda})}$ terms, correct
+whenever $|B|\le A$.
+
+\Needspace{5\baselineskip}\subsection{Rows, columns and eigenvalues}
+
+\begin{lemma}\label{walsh:partition}
+Suppose a random matrix of rank at most $D_0\ge1$ agrees with a given
+matrix of order $N\ge2$ at each entry with probability at least
+$1-\delta/2$, where $0<\delta\le1$. There is a matrix of rank at most
+$O(D_0(\log N/\delta)^2)$, using entries of the approximants, with at
+most $\delta N$ errors in each row and column.
+\end{lemma}
+\begin{proof}
+Put $t=\lceil 100\log N/\delta\rceil$. If $t>N$, use the given matrix.
+Otherwise partition each side into $t$ nearly equal parts and draw
+independent approximants in the $t^2$ rectangles. This costs rank
+at most $t^2D_0$. In a fixed line the $t$ error counts are independent,
+each at most $2N/t$, and their total mean is at most $\delta N/2$.
+After division by $2N/t$ the exponential moment at $\ln2$ of their
+sum is at most $\exp(\delta t/4)$, since $2^x\le1+x$ on $[0,1]$.
+The probability of more than $\delta N$ errors is at most
+$\exp(-\delta t(2\ln2-1)/4)<1/(2N)$. Sum over the lines.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{walsh:both}]
+Write the group as a product of cyclic factors of orders between
+$2$ and $\ell$. Pair the rows and columns using the usual symmetric
+nondegenerate bicharacter $[x,y]$ on this product. Apply
+Lemma~\ref{walsh:lift} with one set $X_i$ per factor, consisting of
+the corresponding pair of coordinates of $x,y$. Take all characters
+on $X_i$ as the local functions and write each local pairing as a
+power of a fixed root of order the group exponent. For this application
+one may replace $\ell$ by that exponent. Hence $[x,y]$ has a random
+approximation by $2^{O_{p,\ell}(\sqrt{m\lambda})}$ characters of
+the product, with pointwise error at most $2^{-\lambda-1}$. If
+$\lambda+1$ exceeds the number of factors use the exact expansion,
+since then $m=O_\ell(\lambda)$. Each character separates $x,y$.
+Lemma~\ref{walsh:partition} gives the first assertion, since
+$\lambda+\log m=O(\sqrt{m\lambda})$.
+
+For the second assertion, pair isomorphic cyclic factors. This
+writes the group as $H\times H\times J$ with $|J|=O_\ell(1)$.
+It suffices to handle $H\times H$ and tensor with the exact table
+of $J$. If $H$ is trivial one can change the whole table. Otherwise
+on $H\times H$ set $f(x,y)=[x,y]$ and $T_{uv}=f(u-v)$.
+The identity
+\[
+ f(u-v)=f(u)f(v)[u_1,-v_2][u_2,-v_1]
+\]
+identifies $T$ with the table up to scalings and permutations.
+Its eigenvalue at the character $[a,x][b,y]$ is $|H|[a,-b]$,
+by summing first over $y$. Take the short character expansion
+approximating $[a,-b]$ on $H\times H$ as above, before partitioning
+into rectangles. By averaging we can fix an outcome with at most
+$2^{-\lambda}|H|^2$ errors. Each character of $(a,b)$ is the
+eigenvalue function of a translation matrix. Subtract from $T$ the
+corresponding linear combination of translations multiplied by $|H|$.
+The characters form a basis, so the rank left is at most
+$2^{-\lambda}|H|^2$. Each translation costs one entry per line.
+The factor $|J|$ is absorbed by the constant in $D$.
+\end{proof}
+
+\subsection{A deterministic choice for the Walsh matrix}
+
+When $\ell=2$ one can omit the random choices and the partition.
+At a leaf take two coordinates at once. The pairs
+$x,y\in\F_2^2$ with $x\cdot y=1$ form a six-cycle between the
+nonzero row and column labels. Put $+1,-1$ alternately around
+the cycle and zero elsewhere. For each fixed row over uniform
+columns, and conversely, the lift is symmetric about zero. A lone
+remaining coordinate uses $x_i y_i$.
+
+Here are the details of the deterministic replacement for
+Lemma~\ref{walsh:lift}. At level $j$ keep an integer $B$ congruent
+to the local pairing exponent modulo two. Join $k=4p^2$ blocks,
+padding by zeroes to a power of $k$. Write
+$U=\sum B_i=pV+u$ with $0\le u<p$ and set $B'=V+(u\bmod 2)$.
+This preserves parity and is odd in $U$ since $p$ is odd.
+
+Use the binomial-coefficient bound $L$ of Lemma~\ref{digit}
+with terms in place of monomials, allowing negative integers
+by taking the coefficients of $(1+z)^B$ as a formal series.
+The leaf bound is constant. At each join
+$L'=p(L+\log(k+1))$ still suffices. Indeed
+$\binom{B'}s=\binom Vs+(u\bmod 2)\binom V{s-1}$ for $s>0$.
+Expand $u\bmod2$ in the basis $\binom ui$, $0\le i<p$, and use
+$\binom Vh\binom ui=\binom U{ph+i}$ modulo $p$.
+
+In a fixed line the blocks are independent and at most one has
+nonsymmetric distribution. Hence
+$\mathbb E\cosh(tU/p)=\prod_i\mathbb E\cosh(tB_i/p)$.
+Starting with $v=1$, the bound
+$\mathbb E\cosh(tB)\le\exp(v^2t^2/2)$ holds with $v'=2v+1$
+at a join. For $E=B'-U/p$ we have $|E|\le1$. With a fresh
+uniform sign $\tau$, apply H\"older to
+$\mathbb E\exp(t\tau U/p+t\tau E)$ with conjugate exponents
+$(2v+1)/(2v)$ and $2v+1$.
+
+At the root, $Lv=O_p(\sqrt m)$ since $p\cdot2=\sqrt k$.
+Except on a fraction $2^{-\lambda}$ of each line,
+$|B|\le A=\lceil v\sqrt{2(\lambda+1)\ln2}\rceil$ by the
+exponential moment bound. Read the residue modulo the least
+power $P$ of $p$ above $2A$ by binomial interpolation as in
+\cite[Appendix~A]{kt}. Return the parity sign of the unique
+representative in $[-A,A]$, or one if absent. This takes at most
+$2^{L(P-1)}$ characters, as required.
+
+The field matters. Over the reals a sign function agreeing with
+$(-1)^{x\cdot y}$ on $99$ per cent of $\F_2^{2m}$ must use at least
+$(0.98)^2\,2^{2m}$ characters. Indeed all normalized Fourier
+coefficients of the target have modulus $2^{-m}$. Apply Parseval
+and Cauchy--Schwarz to the correlation.
+
+% kron22
+\Needspace{5\baselineskip}\section{Which Kronecker powers require large rank?}\label{kron:sec}
+
+An error budget for the whole matrix can give very little information
+about a power. If $A$ has even one zero, the proportion of nonzero
+entries of $A^{\otimes m}$ tends to zero. Suppose instead that at most
+a fraction $\delta$ of each row and each column may be changed. Write
+$r_\delta(M)$ for the least rank obtainable in this way. Alman and Kivva
+\cite{ka,kivva} study Kronecker products at small numbers of changes per
+row and column. We shall be interested also in fixed error fractions.
+
+\begin{theorem}\label{kron:upper}
+Fix a finite field $\F_q$ and an integer $d\ge2$. For arbitrary square
+matrices $A_i$ over $\F_q$ of orders between $2$ and $d$, and
+$1\le\lambda\le m$,
+\[
+  r_{2^{-\lambda}}(A_1\otimes\cdots\otimes A_m)
+       \le 2^{O_{q,d}(\sqrt{m\lambda})}.
+\]
+The same bound holds for any function of the counts of the
+local entries, even over an infinite field of fixed positive
+characteristic if the local alphabet has bounded size. For
+integral $\lambda$ the approximating table can be constructed
+deterministically in time polynomial in its order, given the
+values of the function on the possible count tuples.
+\end{theorem}
+
+\begin{proof}
+The rows and columns index words of length $m$. The entry of
+the product is a function of the counts of the $q$ symbols seen
+in the corresponding local positions. Use Lemma~\ref{walsh:lift}
+with point indicators and one as local functions, and error
+$\delta/2$, where $\delta=2^{-\lambda}$. Each term is a matrix
+of rank at most one. If $\lambda+1>m$, use the exact expansion.
+Lemma~\ref{walsh:partition} now gives the estimate since the
+order $N$ satisfies $2^m\le N\le d^m$.
+
+For the algorithm use $t=100\lceil\log N\rceil/\delta$ pieces
+on each side, taking the exact table if $t>N$. At each position
+upper bound its error indicator by the number of failed sample
+estimates across all recursive calls in \S\ref{sp:recover} for
+all symbols. Each failure is a deviation of a sample sum at one
+node. For line $a$ and piece $j$ let $x_{aj}$ be the sum of
+these counts divided by $2N/t$. Using the failure allocations
+in that proof, the expected count per position is at most
+$\delta/2$. Independence between pieces gives
+\[
+          \mathbb E\sum_a\prod_{j=1}^t(1+x_{aj})
+               \le 2N\exp(\delta t/4)<2^{\delta t/2}.
+\]
+A line with more than $\delta N$ errors violates the last
+bound. Indeed the actual error counts divided by $2N/t$ lie
+in $[0,1]$, are at most $x_{aj}$, and $1+x\ge2^x$ on $[0,1]$.
+
+Fix the samples within each rectangle from the root downwards.
+In the display use the allocated failure bound for every node
+not yet started. When starting a node its input list is fixed
+at each position, so replacing the bound by the true failure
+probability cannot increase the estimate. Choose each successive
+sample index without increasing it, by averaging. The necessary
+probabilities come from convolution of the remaining bounded
+independent draws. The squared deviation threshold is rational
+after rounding the requested precisions up to integers.
+
+There are polynomially many calls. Indeed with the fixed branching
+parameter $k$ of \S\ref{sp:recover}, a list of length $k^j$
+calls one sample of length $k^{j-1}$ and one remainder problem
+at each length $k^i$, $0\le i<j$. This gives $O(3^j)$ calls.
+All probabilities have polynomial bit length. No arithmetic on
+the output alphabet is needed to choose the samples.
+\end{proof}
+
+\smallskip\noindent\emph{Testing zeroes separately.}
+For products over $\F_q$ one can use the single-residue construction
+of \eqref{walsh:step}. Replace zeroes by ones and take exponents
+modulo $q-1$ relative to a generator, with error at most $\delta/4$.
+To restore the zeroes let $z_i$ indicate a zero local entry.
+For $p=\operatorname{char}\F_q$ and $s=\lceil\lambda\rceil+2$
+multiply the guess by
+$\prod_{j=1}^s(1-l_j(z)^{p-1})$ for independent uniform linear
+forms on $\F_p^m$. This equals one at zero and survives elsewhere
+with probability $p^{-s}\le\delta/4$. Each squarefree monomial of
+degree $j$ in the indicators has rank at most $d^j$. Hence the
+multiplier has rank at most
+\[
+ \sum_{j\le \min(m,(p-1)s)}\binom mj d^j
+ \le 2^{O_{q,d}(\lambda\log(\mathrm e m/\lambda))}
+ \le 2^{O_{q,d}(\sqrt{m\lambda})}.
+\]
+Entrywise multiplication multiplies the rank bounds. Apply
+Lemma~\ref{walsh:partition} and the same conditional expectation
+argument, now counting actual errors. At each position a linear
+check is determined or uniform. Compute the signed representative
+law by convolution up the tree, rounding at each node. Its integers
+are $O_{p,q}(m)$ since rounding adds bounded errors. The independent
+choices have bounded denominators, giving polynomial bit length.
+
+Call a row or column \emph{full} if none of its entries vanishes.
+Let $A_R$ be the submatrix made up of the full rows of $A$ and $A_C$
+that made up of its full columns. The empty matrix has rank zero.
+
+\begin{theorem}\label{kron:power}
+Fix a square matrix $A$ of order $d\ge2$ over a finite field.
+Uniformly for $6\le\lambda\le m$, as $m$ tends to infinity,
+\begin{align*}
+ \max(\rk A_R,\rk A_C)\ge2
+    &\quad\Longrightarrow\quad
+    r_{2^{-\lambda}}(A^{\otimes m})=2^{\Theta(\sqrt{m\lambda})},\\
+ \max(\rk A_R,\rk A_C)\le1
+    &\quad\Longrightarrow\quad
+    r_{2^{-\lambda}}(A^{\otimes m})
+           \le 2^{O(\lambda\log(\mathrm e m/\lambda))}.
+\end{align*}
+The constants may depend on $A$ and the field.
+\end{theorem}
+
+\begin{proof}
+Suppose $\rk A_R\ge2$. Restrict to the rows of $A_R^{\otimes m}$
+and keep all columns. The fraction of errors on this rectangle is at
+most $2^{-\lambda}$. Choose a nonsingular two by two submatrix $B$ of
+$A_R$. Independently at each position, keep $B$ with probability
+$4/|A_R|$, where $|A_R|$ counts entries. Otherwise keep a uniformly
+chosen single entry outside $B$. A uniform entry of the resulting
+product, averaged over the choices, is uniform in the original
+rectangle. Thus the expected error fraction is at most $2^{-\lambda}$.
+
+With probability tending to one at least $c_A m$ copies of $B$
+survive for some $c_A>0$. With probability at least one half the
+fraction of errors is at most $2^{1-\lambda}$. We have therefore
+found a nonzero scalar multiple of $B^{\otimes k}$ with $k\ge c_A m$
+and at most this error fraction. Restriction and division by the
+scalar do not increase rank.
+
+Over the algebraic closure, Tomar \cite[Theorem~4.2]{tom} gives
+\[
+             P_{B^{\otimes k}}(w,h)
+                      =k(h+\sqrt{w^2+h^2}).
+\]
+Here $B$ has nonzero determinant and all four entries are nonzero.
+The cited theorem uses the planar hypothesis of \cite{tom}, supplied
+by \cite[Theorem~1.2]{plane}. The proof of \eqref{mid} uses only
+this price equality and the general price bounds. Thus
+\eqref{arc} applies with $m$ replaced by $k$. Taking
+$b=1-\min(\lambda-1,k)/k$, we get
+\[
+       \log r\ge \sqrt{k\min(\lambda-1,k)}-O(\sqrt k)
+\]
+for the rank $r$ after the changes. This suffices for all sufficiently
+large $\lambda$. For bounded $\lambda\ge6$ use \eqref{RC:ends} with
+$A=5$. The leading constant $\sqrt{10}-2\sqrt2$ is positive.
+Transposition handles $A_C$, and Theorem~\ref{kron:upper} supplies
+the upper bound.
+
+Now suppose both ranks are at most one. Put
+$u=\min(m,\lceil d\lambda\rceil)$. Retain every row with at most
+$u$ coordinates outside the full rows of $A$. Retain columns by the
+same rule, and put zero in positions in neither a retained row nor
+a retained column. Each omitted row with $j>u$ exceptional coordinates
+has nonzero fraction at most $(1-1/d)^j\le2^{-\lambda}$, and likewise
+for the columns. For each fixed set of $j$ exceptional positions,
+the retained rows of that type span a space of dimension at most
+$d^j$, since the other factors have row rank at most one. Summing
+and then adding the retained columns off these rows bounds the rank by
+$2\sum_{j\le u}\binom mj d^j$. The binomial estimate above finishes
+the proof.
+\end{proof}
+
+For fixed sufficiently small $\delta>0$ the second case needs only
+polynomial rank in $m$. If $A$ has no full row or column then rank
+zero eventually suffices. If it has a full row or column and
+$\rk A\ge2$, one needs rank at least of order $m$. To see this, take
+a full row $a$ and another row $b$ not proportional to it, transposing
+if necessary. Take the $m$ rows with $b$ in one place and $a$ elsewhere.
+Divide each column by its entry in $a^{\otimes m}$. At a uniform
+column we now see $m$ independent samples of $b_i/a_i$ for uniform
+$i$. Every word has probability at most $(1-1/d)^m$.
+
+An approximation of rank $r$ supplies at most $q^r$ possible words
+over $\F_q$. With probability at least one half one of them has
+Hamming distance at most $2\delta m$ from the sampled word, by the
+row error bound. Consequently
+\[
+       \tfrac12\le q^r(1-1/d)^m
+                \sum_{j\le 2\delta m}\binom mj(q-1)^j.
+\]
+The logarithm of the sum is $O_q(\delta\log(1/\delta)m)$ for
+$0<\delta<1/4$, proving the claim. For example, the disjointness
+matrix, the power of $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$,
+lies in this polynomial range over every fixed finite field.

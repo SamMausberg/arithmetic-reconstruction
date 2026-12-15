@@ -1,0 +1,344 @@
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\unit}{R^\times}
+\newcommand{\plusu}{\mathbin{\oplus_u}}
+\newcommand{\boxu}{\mathbin{\boxplus_u}}
+\newcommand{\PP}{\mathcal{P}}
+
+\noindent
+For every $n$, the same bijection on scalars, applied coordinate by coordinate, matches the pair orbits on ${(\Z/4)}^n$ with those on ${(\F_2[t]/t^2)}^n$. At rank two a different relabelling even matches all the permutations induced by invertible matrices. At rank three the partition of triples distinguishes the two rings.
+Thus the answer depends both on the number of vectors compared
+at a time and on the rank of the ambient module. One may discard all vectors that never occur in a basis.
+
+The data consist only of the equivalence relation on triples.
+A relabelling of points must carry each orbit onto an orbit.
+No basis, group elements or orbit names are specified.
+
+\section{Orbit partitions on triples}\label{loc:changes14-1}
+
+Let $R$ be a nonzero finite associative ring with identity and $n\ge2$. Use rows $V=R^n$, with $\GL_n(R)$ acting on the right. A \emph{primitive} row occurs in a basis of the free left module. Let $P$ be the set of such rows. A \emph{basis pair} is an ordered pair that can begin a basis. Define
+\[
+ T(R)=\{u\in\rad R: u(v-1)=0\text{ for every }v\in\unit\}.
+\]
+For central $u\in T(R)$ let $R_u$ have the original multiplication and the sum
+\begin{equation}\label{R:scalar}
+                         a\plusu b=a+b+uab .
+\end{equation}
+We will verify that this is a ring.
+
+\begin{theorem}\label{R:main}
+For rings $R,S$ and ranks $n,m\ge2$, each of the following three comparisons up to relabelling gives the same equivalence relation.
+\begin{enumerate}
+\item The partitions of $P^3$ into orbits.
+\item The partitions of $V^3$ into orbits.
+\item The images of the general linear groups in $\Sym(V)$, compared by conjugation.
+\end{enumerate}
+Equivalence holds exactly when $m=n$ and the following condition holds. For $n\ge3$ we require $S\simeq R$. For $n=2$ we require $S\simeq R_u$ for some $u\in T(R)\cap Z(R)$.
+
+Given just the partition in (1) or (2), we can compute $n$ and a list of ring tables representing exactly the possibilities, allowing repetitions, in deterministic time polynomial in the number of points.
+\end{theorem}
+
+For a finite commutative local ring with residue field $\F_2$, $T(R)$ consists of the elements of the maximal ideal killed by that ideal. For any other residue field it is zero, by choosing $v$ with residue different from zero and one. For instance, with $R=\F_2[t]/t^d$, $d\ge2$, the two possibilities at rank two are
+\[
+                   R,\qquad (\Z/4)[t]/(2t,t^{d-1}-2).
+\]
+Indeed $u=t^{d-1}$ gives $1\plusu1=u$. Adding a multiple of $t$ makes no correction. Hence the displayed presentation maps onto $R_u$, and reducing the coefficients and the degree gives at most $2^d$ elements.
+
+\subsection{The linear group action}
+For the finite flat diagram of $R^3$ over a finite $\F_p$-algebra, with prescribed generic type, the automorphisms on the first coordinate point of the frame act by exactly these changes of basis~(Theorem~\ref{blockequivalence} and \S\ref{sec:natural}). Comparing triples in this one diagram thus recovers the algebra up to isomorphism. Naturality over \emph{all} diagrams and morphisms there singles out addition on labelled points. Section~\ref{labels} counts the remaining choices here for chain rings.
+
+Over fields in dimension at least two, de Seguins Pazzis~\cite{pazzis-linear} recovers addition from the linear permutations by using affine geometry. For abstract group isomorphisms with $n\ge4$, $m\ge2$ one
+obtains isomorphisms and anti-isomorphisms on complementary
+central factors of the matrix rings \cite[Theorem~1]{mikhalev}.
+
+The permutation action carries different information. For example, $R$ and its opposite always give isomorphic abstract groups by inverse transpose. Theorem~\ref{R:main} distinguishes them in rank three whenever the rings are nonisomorphic.
+
+\section{A presentation on the primitive rows}\label{present}
+
+It suffices to specify addition on basis pairs. Even a map to a nonabelian group respecting these particular sums must come from an additive map on the whole space.
+
+\subsection{Matrix factors of the semisimple quotient}
+Write $J=\rad R$. As the annihilator of the simple right modules, $J$ lowers a composition series of $R_R$ and is nilpotent. The quotient embeds in a finite sum of simples by intersecting maximal right ideals, so is semisimple. Indeed a submodule has a complement by adjoining simple summands maximally, and projecting expresses it as a sum of simples. Grouping isomorphic summands in the endomorphism ring of the quotient gives
+\[
+                R/J\simeq\prod_i\Mat_{d_i}(D_i)
+\]
+with division rings $D_i$, since nonzero maps between simples are isomorphisms and endomorphisms of the regular module are left multiplications.
+
+Stack $k$ rows in a matrix $X$. For $k\le n$ they begin a basis precisely when each reduced block has full row rank $kd_i$. Complete the blocks and lift. A lifted inverse works up to a nilpotent error.
+
+\subsection{Interpretation of a single orbit}
+For \emph{any} $k$ the orbit records exactly the right submodule $M_X\subseteq R^k$ generated by the columns. Moreover all equivariant maps from this orbit to rows are given by applying a right module map $M_X\to R$ to each column.
+
+Indeed two generating lists agree up to a basis change modulo $M_XJ$, by splitting the surjections from $(R/J)^n$ and matching kernels by simple type. Lift the change. Errors in $M_XJ$ use coefficients in $J$, so a further change congruent to the identity corrects them.
+
+If $X$ maps equivariantly to $z$, take any column $v$ with $Xv=0$. Choose a primitive row $w$ with $wv\in J$. In each reduced block the left nullspace of $v$ has dimension at least $(n-1)d_i$, enough to choose $d_i$ independent rows. Then $1+vw$ is invertible since $(vw)^2$ vanishes modulo $J$. It fixes $X$, so $zvw=0$ and $zv=0$ since $w$ has a right inverse. Thus $z$ factors through the surjection $X:R^n\to M_X$ on columns. Conversely every such map works.
+
+Write $q_i=|D_i|$. If $M_X/M_XJ$ has simple multiplicities $t_i$, the orbit has size
+\begin{equation}\label{orbit}
+               |M_X|^n\prod_i\prod_{j=0}^{t_i-1}(1-q_i^{j-nd_i}).
+\end{equation}
+Indeed generation can be checked modulo $M_XJ$ by nilpotence. In each block choose $t_i$ independent rows of length $nd_i$.
+
+For $k\le n$ the full module gives the unique largest orbit. If the image modulo $R^kJ$ has multiplicities $kd_i-c_i$, then $t_i\ge kd_i-c_i$ and $|R^k|/|M_X|\ge\prod_i q_i^{d_i c_i}$. In block $i$ one saves at most $c_i$ factors, each at least $1/2$, at a cost of at least $q_i^{nd_i c_i}$ in the first term. For proper $M_X$ some $c_i>0$ by nilpotence.
+
+\subsection{Reconstruction from an orbit}
+\begin{theorem}[Extension from basis pairs]\label{extension}
+Let $A$ be an abelian group with a surjection of additive groups
+\[
+              \rho:A\longrightarrow \prod_i \Mat_{d_i\times nd_i}(D_i)
+\]
+for a nonempty finite list of division rings and positive integers $d_i$, with $n\ge2$. Define $P$ and basis pairs by the preceding rank tests. If $H$ is a group and $f:P\to H$ satisfies
+\begin{equation}\label{R:partial}
+                  f(x+y)=f(x)f(y) \quad\text{on basis pairs},
+\end{equation}
+then $f$ extends uniquely to a homomorphism $A\to H$. If $f$ is injective, so is its extension.
+\end{theorem}
+
+\begin{proof}
+Every $h\in A$ is a difference of primitive points. In each factor take the rows of $\rho(y)$ independent with span disjoint from the row space of $\rho(h)$. Then $y$ and $y+h$ are both primitive. This proves uniqueness and the assertion on injectivity once existence is known.
+
+\emph{Independence of the starting point.}
+For each individual matrix row in one factor let $L$ denote the subgroup of elements supported after reduction on just that row. All these subgroups contain $\ker\rho$. For $h\in L$ consider
+\[
+                 D_h(y)=f(y+h){f(y)}^{-1},\qquad y,y+h\in P .
+\]
+Join two eligible points $y,z$ when both $(y,z)$ and $(y+h,z+h)$ are basis pairs. Then $(y,z-y)$ and $(y+h,z-y)$ are basis pairs as well. Equation~\eqref{R:partial} makes $D_h$ equal at the two ends of this edge.
+
+We prove that the graph is connected. First work in one factor, with $d=d_i$ and reduced shift $b$. If $b=0$, adjacency means that the two row spaces of dimension $d$ meet trivially. Any two $d$-spaces have a common neighbour. If their intersection has dimension $k$, extend its basis on each side and pair the $d-k$ extra basis elements. Take the span of the sums in these pairs and of $k$ further vectors independent modulo the sum of the spaces. This space meets both trivially. The graph also has a triangle, using two coordinate spaces and their diagonal.
+
+If $b\ne0$, its row space is a line $\ell$. Suppose $d>1$. Any $d$-space containing $\ell$ admits a basis $y$ with $y+b$ still a basis of the same space. Put a generator of $\ell$ in a row different from the single row being changed. For $d=1$ this choice is possible too if $|D_i|>2$, by avoiding zero and $-b$. Every eligible $y$ whose space contains $\ell$ has the same span as $y+b$. Any two such vertices have a common neighbour by the preceding construction, since the new space avoids $\ell$ and adding $b$ preserves disjointness from both original spaces. A vertex whose space misses $\ell$ has a neighbour containing $\ell$, by extending that line disjointly from its space. Finally, if $d=1$ and $D_i=\F_2$, the eligible vertices are the vectors other than $0,b$. Any two distinct ones are adjacent.
+
+Edges in the product require simultaneous edges in every factor. At most one factor has a nonzero shift. This restriction matters. Two binary planes with nonzero shifts would give two disjoint edges. In each unshifted factor, connectedness and a triangle allow walks of either parity between any two vertices. Make all the walk lengths agree by inserting steps out and back. Every vertex has a neighbour, so lifting from the product to $A$ also preserves connectedness, even between distinct lifts of the same vertex. Write $D(h)$ for the common value.
+
+\emph{Putting the rows together.}
+For $h,k$ in the same $L$ choose $y$ so that $y,y+k,y+k+h$ are primitive. In the affected factor choose a $d$-space disjoint from the span of both changed rows, possible if $nd\ge d+2$. In the remaining case $d=1,n=2$ at most three points are excluded from a space of size at least four. Telescoping now gives
+\[
+                           D(h+k)=D(h)D(k).
+\]
+For different row subgroups the same choice can keep all four points $y,y+h,y+k,y+h+k$ primitive. In a shared factor $d\ge2$, and in separate factors only one row per factor changes. Taking the two paths across the square proves that $D(h)$ and $D(k)$ commute.
+
+These homomorphisms agree on $\ker\rho$ and extend together to $A$. Express any element as a sum of row lifts, absorbing any error in $\ker\rho$ into the first lift, and multiply their images. In a relation with one term per row, every term lies in $\ker\rho$, where the product is already well defined.
+
+For $x\in P$ choose $z$ with $(z,x)$ a basis pair. Add the row lifts of $x$ to $z$ one by one. Every intermediate point is primitive, by independence of the two stacked matrices. The product telescopes to $f(z+x){f(z)}^{-1}=f(x)$, as required.
+\end{proof}
+
+\section{All group laws preserved by the action}\label{labels}
+
+For $u\in T(R)$ we first describe the part of the ring that can contribute to $u$. We have $uJ=0$ since $1+J$ consists of units. The right action on $uR$ therefore factors through $R/J$. Only factors equal to $\F_2$ can contribute. Indeed in a matrix factor of size greater than one the differences of units include the off-diagonal matrix units, which generate the whole factor as a right ideal. In a division ring with more than two elements some difference of units is a unit. These tests can be made separately in each factor and lifted. Thus
+\begin{equation}\label{R:support}
+                u=\sum_i u_i,\qquad u_i r=\pi_i(r)u_i ,
+\end{equation}
+where $\pi_i:R\to\F_2$ ranges over the binary factors and $u_i$ is $u$ times any lift of the corresponding central idempotent. In particular $2u=0$ and $u^2=0$. If $u$ is central, so is each $u_i$, since left and right multiplication by $u$ agree and the idempotents are central modulo $J$.
+
+In rank two use the symmetric bilinear map $B$ on $\F_2^2$ given by
+\[
+       B(v,v)=v,\qquad B(v,w)=v+w\ \text{for distinct nonzero }v,w,
+       \qquad B(v,0)=0 .
+\]
+Indeed the bilinear extension from the two basis vectors has this table, and the table is invariant under every change of basis. Set
+\begin{equation}\label{R:law}
+         x\boxu y=x+y+\sum_i u_i B(\pi_i x,\pi_i y).
+\end{equation}
+The correction is biadditive and vanishes if either input lies in $J\times J$. Its own values lie there. Hence this is an abelian group law by expansion, with inverse $-x+\sum_i u_i\pi_i x$. Equation~\eqref{R:support} gives invariance under all right basis changes. On a basis pair the answer is $(1+u)(x+y)$.
+
+For two equal cyclic factors of order $2^k>4$, Caranti and Dalla Volta~\cite[Proposition~4.6]{caranti} give the same binary table. In their notation $t_i=2^{k-1}x_i$ and the new group is isomorphic to the old one. We allow arbitrary group laws preserved by the linear permutations, including changes of exponent.
+
+\begin{theorem}\label{laws}
+Every group law on $V$ preserved by $\GL_n(R)$ is abelian. It is the transport by a unique equivariant permutation fixing $P$ pointwise of a law from the following list. Its parameter is unique.
+\begin{itemize}
+\item ordinary addition for $n\ge3$,
+\item the law~\eqref{R:law} for $n=2$ and $u\in T(R)$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Write $\star$ for the law. The column description on the orbit of basis pairs gives
+\[
+                          x\star y=ax+by
+\]
+for fixed $a,b\in R$. If $ar=0$, replacing $e_1$ by $e_1+r e_2$ does not change the product. Cancellation forces $r=0$. Thus $a$ is a unit by finiteness, and likewise $b$.
+
+In rank at least three compare the two bracketings of $e_1,e_2,e_3$. The outer coordinates give $a^2=a$ and $b^2=b$, so $a=b=1$. At rank two use $e_1,e_2,v e_1$ for any unit $v$. The intermediate pairs are basis pairs because $a,b,v$ are units. The first coordinate gives
+\[
+                       a^2-a=(b^2-b)v .
+\]
+Writing $u$ for the common difference at $v=1$, we have $u(v-1)=0$ for all units. Taking $v=a,b$ gives ${(a-1)}^2={(b-1)}^2=0$, so $a=b=1+u$. The argument preceding~\eqref{R:support} shows $u$ annihilates $J$ and has support only on binary factors on the right. Modulo $J$ its component at each binary factor is zero since $a$ is a unit. Thus $u\in T(R)$.
+
+The specified law and $\star$ agree on basis pairs. Apply Theorem~\ref{extension} to the identity on $P$, using the specified law in the domain. Reduction is still additive. The extension is injective and therefore bijective. Conjugating the extension by any change of basis leaves it unchanged by uniqueness. This proves equivariance and uniqueness of the transport. Since the product of a basis pair is primitive, its value survives this transport and determines $u$ at rank two.
+\end{proof}
+
+\begin{example}
+For a finite commutative chain ring of length $d$ with residue field of size $q$, the number of equivariant permutations fixing $P$ pointwise is
+\[
+                 \prod_{j=1}^{d-1}(q-1)q^{j-1}.
+\]
+Indeed each nonzero orbit corresponds to an ideal $(\pi^i)$, $0\le i<d$, where $\pi$ generates the maximal ideal. The sizes decrease strictly. The column description gives an independent choice of unit modulo $\pi^{d-i}$ on each, except the primitive orbit, fixed by assumption. This also counts the labelled laws by Theorem~\ref{laws}, except that the number doubles for $n=2,q=2,d\ge2$.
+\end{example}
+
+\section{Recovering the scalars}\label{R:recover}
+
+For any preserved group law the additive endomorphisms commuting with every change of basis form a ring, with composition $fg=f\circ g$ as product. This ring has at most $|R|$ elements. Equality is the test that recovers the scalars.
+
+\begin{proposition}\label{commutant}
+For ordinary addition the ring is $R$. At rank two, for~\eqref{R:law}, it consists of the maps $x\mapsto rx$ with $ru=ur$. Its operations on these coefficients are $r\plusu s=r+s+urs$ and the original product $rs$.
+\end{proposition}
+\begin{proof}
+On primitive rows the column description forces $x\mapsto rx$. On a basis pair the image of the sum in~\eqref{R:law} is $r(1+u)(x+y)$ since the sum is primitive. The sum of the images is $(r+ur)(x+y)$ since the residue of $r$ on each binary factor squares to itself. Thus $ru=ur$. Conversely this equality gives $r u_i=u_i r$ by~\eqref{R:support} and the definition of $u_i$, so left multiplication by $r$ is additive everywhere. Direct substitution gives the formula for the sum, using $B(v,v)=v$. The argument with ordinary addition has no correction. In both cases the primitive rows generate the group by Theorem~\ref{extension}.
+\end{proof}
+
+For central $u$ this proves in particular that $R_u$ is a ring. A choice of basis identifies its free module with the group in~\eqref{R:law}. Explicitly the map
+\begin{equation}\label{coordinate}
+              R_u^2\longrightarrow (R^2,\boxplus_u),\qquad
+              (a,b)\longmapsto (a,0)\boxu(0,b)
+                          =(a+uab,b+uab)
+\end{equation}
+is $R_u$-linear by Proposition~\ref{commutant} and is a bijection since the formula is an involution on the underlying set. The changes in $\GL_2(R)$ are linear for these scalars. In fact they exhaust $\GL_2(R_u)$ under this identification. The ideal $J$ is still nilpotent, with the same quotient and unchanged products, in $R_u$. Counting invertible matrices by reduction and arbitrary lifts gives the same number for both rings. The bijection preserves primitivity by reduction.
+
+\begin{example}
+In the upper triangular two by two matrices over $\F_2$, $u=E_{12}$ belongs to $T(R)$. The group in~\eqref{R:law} has exponent four since $e_1\boxu e_1=u e_1\ne0$. Its ring of commuting endomorphisms has just four elements, the matrices with equal diagonal entries. This group law is preserved by all the given permutations but cannot present another free module of rank two over an eight-element ring.
+\end{example}
+
+\subsection{Realizable discrepancies}
+For commutative $R$ the alternatives have an exact description among additions with the same product. In~(Theorem~\ref{defecttwosums}) a biadditive difference generates a square-zero ideal killed by two. Write $B(a,b)=(a\oplus b)-a-b$ for the scalar difference. The possibilities in~\eqref{R:scalar} are exactly those for which $B$ is $R$-bilinear. Indeed bilinearity gives $B(a,b)=uab$ with $u=B(1,1)$. Distributing $v$ over the new sum forces $u(v^2-v)=0$ and hence $u(v-1)=0$ for units. The cited theorem gives $u^2=0$, so $u\in J$. Conversely every such parameter works by Proposition~\ref{commutant}.
+
+A triple product for $B(a,b)=uab$ vanishes, since $u^2=0$. The example in~(Example~\ref{defectfoursums}) has a nonzero triple product, so its labelled difference is excluded. Its new ring does occur after relabelling. In that example $R=\F_2[s,t]/{(s,t)}^2$ and the new sum has $1\oplus1=s$. The isomorphism from $R_s$ fixes the radical and takes $1+x$ to $1\oplus x$ for $x$ in the radical.
+
+In fact, whenever $R$ is local with $J^2=0$ and residue field $\F_2$, \emph{every} ring addition with the same multiplication occurs up to relabelling at rank two. Indeed every element is in $J$ or $1+J$, so multiplication is commutative. The nilpotents $J$ still form an ideal for the new addition, and the quotient still has two elements. Hence $J$ is a binary vector space for either addition, since $2$ belongs to $J$ in both rings. Addition and multiplication in the two cosets are determined by this vector space and the distinguished vector $1+1$. Twisting by $u\in J=T(R)$ changes that vector to $2+u$, without altering addition on $J$. Any linear bijection of the radicals matching the distinguished vectors extends to a ring isomorphism by matching the two expressions for $1+x$.
+
+\section{Computing with the partition}\label{algorithm}
+
+The triple partition gives the point and pair partitions by repeating entries. By \eqref{orbit} we can recognize $P$ on the full set and the basis pairs $E$ even on $P$ alone. Both are the unique largest parts in their respective partitions. Also $|V|\le|P|^2$ since every point is a difference of primitive points.
+
+\subsection{Testing a candidate for addition}
+Take each part $C$ of the triple partition on $P$ that is the graph of a function on $E$. Form the abelian group on generators $[x]$ for $x\in P$ with relations
+\begin{equation}\label{relations}
+                [x]+[y]=[z]\qquad ((x,y,z)\in C).
+\end{equation}
+Keep the candidate only if the generators remain distinct. In fact the surviving groups are exactly ordinary addition for $n\ge3$ and the laws~\eqref{R:law} for $n=2$, with their primitive generators.
+
+Indeed the column formula gives $ax+by$ on $E$. The coefficient argument in Theorem~\ref{laws} used only cancellation and associativity on basis pairs with primitive outputs, so still applies to distinct generator labels. Conversely for each listed law the universal property in Theorem~\ref{extension} identifies the presented group with that law, fixing the generators. Thus any survivor gives $|V|$.
+
+Test the presentations modulo each perfect power $M$ between $|P|+1$ and $|P|^2$. Distinctness in a quotient implies distinctness upstairs and thus injectivity, since in a surviving group every element is a difference of generators. The true order $|R|^n$ occurs and works for every survivor. Factor by trial division. Over each prime power pivot on an entry of least valuation, which divides all others. Clear its row and column by invertible operations, retaining the changes to read generator labels. Recombine by the Chinese remainder theorem. All modular arithmetic uses moduli at most $|P|^2$. Discard larger group orders before listing elements.
+
+\subsection{Computing the endomorphisms without the permutations}
+Fix $p\in P$. Try every image $[y]-[z]$ of $[p]$ in a surviving group. In the part containing $(p,y,z)$ require $[y']-[z']$ to be single-valued for each $p'$ in the first position. This is exactly equivariance on generators, since the part lists all simultaneous translates and the relations are invariant. Keep assignments respecting~\eqref{relations}. These are precisely the equivariant endomorphisms. Add pointwise and compose by evaluating on differences of generators.
+
+By Proposition~\ref{commutant} the largest order of these rings is $|R|$, determining $n$ from $|V|$. Keep all maximal-order tables. They give $R$ in higher ranks and exactly the central twists in rank two. Each is realized by~\eqref{coordinate} through conjugacy respecting $P$, proving Theorem~\ref{R:main}. The running time is polynomial in the number of points for explicit triple lists, possibly exponential in one row's bit length.
+
+\subsection{Isomorphisms of orbit partitions}
+
+Write $c_u:S_u^2\to S^2$ for~\eqref{coordinate} over $S$. In higher ranks use only $u=0$ and put $c_0=\id$.
+
+\begin{corollary}\label{normalizer}
+Every relabelling of the primitive triple partitions has the form
+\[
+               f=(c_u\circ L)|_{P(R)},\qquad
+               L:R^n\longrightarrow S_u^n ,
+\]
+where $u\in T(S)\cap Z(S)$ and $L$ is a semilinear bijection for a ring isomorphism $\alpha:R\to S_u$. The data $u,\alpha,L$ are unique. All extensions to relabellings of the full triple partitions are obtained by following $c_u\circ L$ with an equivariant permutation of $S^n$ fixing $P(S)$ pointwise. Each extension conjugates the linear groups.
+\end{corollary}
+
+\begin{proof}
+On $P$ a relabelling takes the presentation for ordinary addition to a surviving one over $S$, giving an additive isomorphism $F$ on the whole space. The endomorphism test above uses only triple parts and the presentation. Thus $F$ conjugates the recovered rings. They have maximal order, so the target parameter $u$ is central. For the induced ring isomorphism $\alpha$ we have $F(rx)=\alpha(r)F(x)$, so $L=c_u^{-1}\circ F$ is semilinear. The image of the sum on basis pairs fixes $u$, the generators fix $F$ and the faithful scalar action fixes $\alpha$.
+
+In particular permutations preserving each primitive triple orbit individually have $u=0$ and fix every scalar, since the orbit of $(p,y,z)$ coding its value stays fixed. They are exactly the changes of basis. On the full space the same follows because addition and each scalar graph are unions of triple orbits, using a repeated entry for scalars. Thus even relabellings permuting the parts conjugate the groups.
+
+Conversely $c_u\circ L$ conjugates the groups and respects the primitive sets. Any other extension differs by a permutation normalizing the target group and fixing $P(S)$ pointwise. It centralizes that group because the action on $P(S)$ is faithful. Every such permutation works.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Counting the extensions}
+
+For a single row $x$ the column module $M_x$ is a right ideal.
+
+\begin{proposition}\label{extensionscount}
+Equivariant maps from the orbit of $x$ to the orbit of $y$ are precisely the coordinatewise applications of surjective right module maps $M_x\to M_y$. In particular, let $a_M$ count the right ideals isomorphic to $M$ among proper right ideals generated by at most $n$ elements. The number of extensions in Corollary~\ref{normalizer}, counted in the source, is
+\[
+           \prod_{[M]} a_M!\,|\operatorname{Aut}_R(M)|^{a_M},
+\]
+over the isomorphism classes of these ideals.
+\end{proposition}
+\begin{proof}
+The image ideal in the column description is generated by the output entries. An equivariant bijection gives a module isomorphism by applying the description also to its inverse. Permute the orbits in each isomorphism class freely and choose an isomorphism independently on each. The full ideal gives the primitive orbit, fixed pointwise.
+\end{proof}
+
+For instance in the upper triangular ring over $\F_2$ there are three isomorphic one-dimensional right ideals, the lines in $W=\langle E_{12},E_{22}\rangle$. Their sum $W$ has all six linear automorphisms. The only other nonzero proper right ideal is $E_{11}R$, with trivial automorphism group. Indeed a right ideal containing a matrix with first diagonal entry one contains $E_{11}$ by right multiplication, hence also $E_{12}$. The count is $3!\cdot6=36$ extensions for each primitive relabelling.
+
+\section{Pair orbits}\label{pairs}
+
+Pair orbits can fail to distinguish the same two rings in every rank, even when each rank comes with the entire set of vectors. For instance, the following criterion applies to $\Z/p^2$ and $\F_p[t]/t^2$ for every prime $p$.
+
+\begin{theorem}\label{R:chain}
+Let $R,S$ be finite commutative chain rings. In ranks at least two the partitions of ordered pairs on the primitive sets are isomorphic if and only if the ranks and lengths agree and the unit groups are isomorphic by a map carrying each $1+\m_R^j$ onto $1+\m_S^j$ for $j\ge1$. The same criterion holds on the full sets of vectors.
+\end{theorem}
+\begin{proof}
+Write $\m$ for the maximal ideal, $q$ for the residue field size and $d$ for the length. On the full set the largest diagonal part identifies $P$, so we can work entirely with primitive pairs. The parts that are graphs of functions $P\to P$ are precisely $x\mapsto ax$ for $a\in U=R^\times$, by the stabilizer of $e_1$. Composition recovers $U$.
+
+Here is one normal form for all pairs. Put $v(0)=d$ and let $\pi$ generate $\m$. Excluding the zero pair, interchange the rows if needed so some $x_j$ has minimum valuation $i$ among both rows. Write $y_j=ax_j$ and set $b=\min_k v(y_k-ax_k)$. The column module is
+\[
+              \{(z,w):z\in\m^i,\ w\equiv az\pmod{\m^b}\}.
+\]
+Indeed column $j$ gives its graph part and subtraction gives the vertical ideal. Thus a representative is $(\pi^i e_1,a\pi^i e_1+\pi^b e_2)$ and the invariants are $i,b$ and $a$ modulo $\m^{b-i}$. Equivalently $b$ is the largest precision at which $y$ is a multiple of $x$.
+
+For primitive pairs outside $E$ we have $i=0$, $a\in U$ and $1\le b\le d$. Scaling only the first row stabilizes the part exactly for $1+\m^b$. All these subgroups occur, with distinct orders $q^{d-b}$, recovering the filtration and $d$. Then $|U|=(q-1)q^{d-1}$ and $|P|=(q^n-1)q^{n(d-1)}$ give $q,n$.
+
+Conversely extend a filtered isomorphism $\phi$ by $\pi^i a\mapsto(\pi')^i\phi(a)$ for units $a$, and zero to zero. This multiplicative bijection preserves every congruence, since at valuation $i$ equality modulo $\m^j$ for $j>i$ uses the unit congruence at $j-i$. It therefore preserves all the displayed tests coordinatewise in both directions. In rank one it already conjugates the unit actions.
+\end{proof}
+
+Over a discrete valuation ring with finite residue field, Anilkumar and Prasad~\cite[Theorem~37]{anilkumar} count the pair orbits for fixed elementary divisors by a polynomial in the residue field size. Theorem~\ref{R:chain} distinguishes partitions even when these counts agree. We give examples below.
+
+\subsection{Invariance of pair orbits under the binary correction}
+There is a second proof for $R$ and $R_u$, valid without commutativity. The same subsets of $R^2$ are right submodules for the two additions. Indeed if columns $(a,b)$ and $(c,d)$ lie in a submodule, the correction to their sum is $(uac,ubd)$. In each binary factor every subspace of $\F_2^2$ is closed under coordinatewise products. Thus the reduced product lies in the span of the two reduced columns. Lift this combination and multiply on the right by the central $u_i$ of~\eqref{R:support}. Summing over $i$ gives exactly the correction in the submodule. This works in reverse too, since on the radical the sums agree and the correction has order dividing two. The column description in Section~\ref{present} now gives identical pair partitions for every rank. In three coordinates the binary plane spanned by $110$ and $011$ misses their product $010$.
+
+\subsection{Pair orbits, permutation groups and triple orbits}
+
+Naik~\cite{naik} asked when the abstract general linear groups over $\Z/p^d$ and $\F_p[t]/t^d$ are isomorphic, and raised the same question over larger residue fields. For $d=2$ over the prime field, Singla~\cite[p.~3]{singla} records the exceptional ranks and primes. We compare the abstract groups with both orbit tests.
+
+\begin{proposition}\label{layers}
+Let $k$ be a field of order $q$ and characteristic $p$. Let $R$ be a finite commutative chain ring of length $d\ge2$ with residue field $k$ and maximal ideal $pR$. Put $S=k[t]/t^d$. For a common rank $n\ge2$ the exact conditions for agreement are
+\[
+\begin{array}{ll}
+ \text{pair partitions on primitive or all vectors} & d=2,\\
+ \text{abstract general linear groups} & d=2,\quad(n,q)\in\{(2,2),(2,3),(3,2)\},\\
+ \text{triple partitions on primitive or all vectors} & d=2,\quad(n,q)=(2,2).
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+At length two the unit groups on both sides split over $k^\times$ by lifting each nonzero residue to the unique root of $X^{q-1}=1$ above it. Indeed the derivative is a unit, so a correction in the square-zero maximal ideal exists and is unique. In each case the kernel is the additive group of $k$. At greater lengths a filtered isomorphism would induce one at length three by dividing out $1+\m^3$. For odd $p$, the element $1+p$ then has order $p^2$, whereas every principal unit on the other side has order dividing $p$. For $p=2$ the square of $1+2a$ is $1+4(a+a^2)$, and that of $1+ta$ is $1+t^2a^2$. Thus the respective numbers of principal units squaring to one are $2q$ and $q$. This settles pairs by Theorem~\ref{R:chain}. At length two Theorem~\ref{R:main} allows a change of characteristic only at $n=q=2$, when the example in Section~\ref{loc:changes14-1} applies. At greater lengths pair equivalence already fails.
+
+In either group the kernel of reduction to $\GL_n(k)$ is the largest normal $p$-subgroup. Its successive congruence quotients are additive matrix groups. Any normal $p$-subgroup of $\GL_n(k)$ has a nonzero fixed vector by orbit counting, and the fixed space is invariant under all changes of basis. Hence that subgroup is trivial.
+
+At length two the kernels identify with $\Mat_n(k)$ by $X\mapsto 1+p\widetilde X$ and $X\mapsto 1+tX$, with $\widetilde X$ any lift of $X$. Both actions are ordinary conjugation. The second extension splits by constants. The groups are therefore isomorphic exactly when the first extension splits. For this we use Merkurjev and Scavia~\cite[Theorem~7.1]{merkurjev}, which gives precisely the displayed list for reduction from the length-two Witt ring $W_2(k)$.
+
+To see that this applies, $W_2(k)$ has order $q^2$ and maximal ideal generated by $p$. Indeed adding $p$ copies of $(a,b)$ by~\cite[\S2.2]{merkurjev} telescopes the second-coordinate correction to $(1-p^{p-1})a^p=a^p$ in $k$, and Frobenius is onto. Choose a generator of $k$ over $\F_p$ and lift its minimal polynomial to a monic $f\in(\Z/p^2)[X]$. In $R$ and in $W_2(k)$ the generator lifts to a root since finite fields are perfect. The map from $(\Z/p^2)[X]/(f)$ is onto modulo $p$, hence onto by correcting once in the ideal generated by $p$. Equal orders give the isomorphisms.
+
+For $d\ge3$, $1+pE_{12}$ in the first kernel has order $p^{d-1}$. In the second kernel ${(1+tX)}^{p^j}=1$ as soon as $p^j\ge d$. Since $p^{d-2}\ge d$ except at $(p,d)=(2,3)$, only that case remains. There the same squaring formulas as for units apply to matrices. The number of elements squaring to one in each kernel is $q^{n^2}$ times the number of idempotent or square-zero matrices over $k$, respectively. For fixed image $W\subseteq k^n$, idempotents correspond to arbitrary extensions of $\id_W$ to maps $k^n\to W$, while square-zero maps correspond to surjections $k^n/W\to W$. The former count is $|\operatorname{Hom}(k^n/W,W)|$ and the latter is strictly smaller whenever $W\ne0$.
+\end{proof}
+
+For completeness, at rank one the abstract unit groups agree exactly for $d=2$ or $q=2$ and $d\in\{4,5\}$. Indeed for odd $p$ the order of $1+p$ is $p^{d-1}$ by binomial expansion. For $p=2$ and $q>2$ the same order is attained by $1+2a$ with residue of $a$ outside $\F_2$, since the first squaring gives valuation two for the difference from one and each further squaring raises it by one up to $d$. The preceding bounds and length-three count apply. For $q=2$ we have $R=\Z/2^d$ by its characteristic and order. At $d\ge3$ the units are generated by $-1$ and $5$ of orders $2$ and $2^{d-2}$, independently by reduction modulo four and successive squaring. For $d\ge6$ we have $2^{d-3}\ge d$. At $d=4,5$ the matching generators are $1+t^3$ and $1+t$, since the first nonconstant term of a nontrivial power of $1+t$ has degree a power of two.
+
+In the exceptional rank-three case one can check the splitting directly. Over $\Z/4$ take
+\[
+                 \begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},
+       \qquad    \begin{pmatrix}1&1&0\\0&3&0\\0&2&3\end{pmatrix}.
+\]
+Starting with the identity and closing under right multiplication by these two matrices gives $168$ distinct matrices with $168$ distinct reductions~\cite{calc}. This exhausts $\GL_3(\F_2)$ since $7\cdot6\cdot4=168$. The resulting section gives the abstract isomorphism, although the primitive triples distinguish the actions.
+
+\Needspace{11\baselineskip}
+\section{A single noninvertible map}
+
+On the sixteen points of ${(\Z/4)}^2$, one projection distinguishes the two sums even without assuming associativity or cancellation.
+
+\begin{proposition}\label{R:projection}
+Every operation $V^k\to V$ preserving the linear symmetries and commuting with projection onto the first coordinate has the form $\sum_i a_i x_i$, $a_i\in R$. In particular a binary operation with two-sided identity is addition. Its table can be computed in polynomial time in $|V|$ and the number of permutation generators supplied with the projection.
+\end{proposition}
+
+\begin{proof}
+Projection and coordinate permutations force the operation to use the same function on each column. By Section~\ref{present} it is right linear on every submodule generated by at most $n$ columns. Any two columns generate such a module. This proves additivity and right linearity everywhere, hence the formula. A two-sided identity forces both coefficients to be one.
+
+To compute addition, find zero as the unique common fixed point. Generate all conjugates of the projection, at most $|V|^2$ choices of a linear form and an output vector. Whenever $px=0$ require $p(x+y)=py$, and likewise after swapping. This determines sums supported on separate axes of any basis, using its projections.
+
+Now for each projection $p$ every pair $px,py$ lifts to a pair on separate axes. With $p$ keeping the first slot, use $x_1e_1,y_1(e_1+e_2)$. Search for any lift with known sum and project that sum. The projections separate points, so this determines all sums in polynomial time.
+\end{proof}

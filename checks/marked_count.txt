@@ -1,0 +1,4 @@
+768 complete checks on parts of size two
+120 checks against subset enumeration on parts of size three
+Complete inputs through side seven agree with both endpoint formulas
+Side 60 with 59 marks: one quotient state per step, exact count has 4179 bits

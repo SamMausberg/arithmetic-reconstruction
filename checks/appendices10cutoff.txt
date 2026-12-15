@@ -1,0 +1,1 @@
+1224 field and cutoff pairs, 724 distinct orders

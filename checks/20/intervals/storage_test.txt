@@ -1,0 +1,2 @@
+All 50116 binary triples in dimension three by number of stored bits {0: 3906, 1: 16492, 2: 21406, 3: 8060, 4: 252}
+The subspace minimum, pencil rank, and actual fixed-address scheme agree. Path inequalities checked for 1, 2 and 4 periods.

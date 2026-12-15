@@ -1,0 +1,7 @@
+Signed products, 25 assignments on the same graph.
+Order, budget, double blocks, maximum degree: 4470 3342 3 20
+Comparison 4095/8192 largest diagonal 8192
+Comparison 1/2 largest diagonal 4096
+Comparison 3/4 largest diagonal 4096
+Rational coordinate chart verified on six inputs.
+Repeated and unused variables verified.

@@ -1,0 +1,24 @@
+One observed entry can determine an entire missing block. In
+Lemma~\ref{gh:bridge} deleting either endpoint leaves only
+finitely many candidates for the block. Its entries stay
+algebraic when we vary the two endpoints freely. Equality at
+the observed entry now identifies the coefficients of a bilinear
+form.
+
+Why does the same argument for tensors need an integer lattice?
+Consider the symmetric array $X_{ijk}=x_ix_jx_k$ over $\mathbb C$.
+Partition the indices into two sets $A,B$ of size at least thirty.
+Observe triples of distinct indices meeting $A$ in an even number
+of places. Changing the sign of all $x_i$ with $i\in A$ preserves
+these observations.
+
+Yet even after deleting one index there is no infinitesimal
+ambiguity. Write $u_i=dx_i/x_i$. Each observed triple gives
+\[
+                         u_i+u_j+u_k=0 .
+\]
+Comparing triples in $B$ makes the $u_i$ equal there, hence zero.
+The sum on each pair in $A$ is then zero, so the remaining $u_i$
+vanish too. Yet every vector in the integer span of the observed
+incidence vectors has even coordinate sum on $A$. Theorem~\ref{gt:deterministic}
+explains exactly when such ambiguities survive.

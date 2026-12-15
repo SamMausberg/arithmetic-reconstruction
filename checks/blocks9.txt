@@ -1,0 +1,4 @@
+blocks 2 256 ordered pairs OK
+blocks 3 6561 ordered pairs OK
+obs 3 2 3 445 10744 10749 158 OK
+obs 2 3 3 802 53618 77271 402 OK

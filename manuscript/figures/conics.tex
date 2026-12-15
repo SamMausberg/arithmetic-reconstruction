@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=.87cm,
+    pointlabel/.style={fill=white,inner xsep=4pt,inner ysep=1pt}]
+\node[markpoint,label=left:$ke$] (e) at (0,0) {};
+\node[markpoint,label=right:$kf$] (f) at (11,0) {};
+\foreach \h/\n/\a/\b in {1.8/1/1/{-1},.6/1/i/{-i},
+                          -.6/{-1}/{1+i}/{-1-i},-1.8/{-1}/{1-i}/{-1+i}}{
+ \draw (e) .. controls (1,\h) and (1.45,\h) .. (2.4,\h)
+    -- (8.6,\h) .. controls (9.55,\h) and (10,\h) .. (f);
+ \node[markpoint] at (2.4,\h) {};
+ \node[markpoint] at (8.6,\h) {};
+ \node[pointlabel,right=1.6pt] at (2.4,\h) {$[1:\n:\a]$};
+ \node[pointlabel,left=1.6pt] at (8.6,\h) {$[1:\n:\b]$};
+}
+\end{tikzpicture}

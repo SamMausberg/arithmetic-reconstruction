@@ -1,0 +1,380 @@
+\newcommand{\al}{\alpha}
+\newcommand{\miss}{\mathsf M}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\lin}[1]{\langle #1\rangle}
+
+\noindent
+We measure the relative position of two subfamilies by the rank
+of the difference between two identifications. Let $K,K'$ be
+two lists in spaces $M,M'$ of the
+same finite dimension over a field. Label them by the same set
+$P\sqcup Q$ with $|P|=a$, $|Q|=b$, $k=a+b$. Write
+\[
+ \dd_{P,Q}(K,K')=\min_{A,B}\rk(A-B),
+\]
+where $A,B:M\to M'$ are isomorphisms carrying corresponding
+members to one another on $P,Q$ respectively. Use infinity
+when either isomorphism is unavailable. Once $A$ identifies
+the spaces, only $A^{-1}B$ acts, and only on the second list.
+The rank counts the codimension of its fixed space. Composition
+gives the triangle inequality. This is a distance on isomorphism
+classes whenever each of the two parts has fixed type.
+
+We call a list coordinate if some basis contains a basis of each
+member. Through Section~\ref{swaps:minimum} every deletion from each list
+is coordinate. The \emph{sum table} consists of all labelled
+dimensions of sums, with the ambient dimension. For equal tables
+the two parts are separately isomorphic, since the table determines
+every coordinate sublist by inclusion and exclusion.
+
+\section{Recovering exterior multiplicities from one flag}\label{loc:swaps16-1}
+
+For $k\ge3$ use the exterior lists $E_t$ of \S\ref{repair:exterior},
+indexed by wedge degree, and let $W$ be the sum-zero space
+on the $k$ labels. Include the two extreme degrees as
+in Theorem~\ref{mul18}. Thus $E_0$ is a line present everywhere
+and $E_{k-1}$ a line present nowhere. A coordinate line of type $T$ is absent just
+at the labels in $T$. Write $C_s$ for one line of every type of
+cardinality $s$.
+
+We use the classification of Klyachko \cite[Theorem~6.4.1]{kly},
+also proved by the complex construction in Chapter~\unitref{flags16}.
+Each list is a direct sum of coordinate lines and $\lambda_t$
+copies of $E_t$ for $1\le t\le k-2$. Set
+\[
+ g_{k-1}=0,\qquad g_t=\lambda_t-g_{t+1}\quad
+             (t=k-2,\ldots,1),\qquad g_0=-g_1 .
+\]
+If $b_T$ are the formal coordinate multiplicities
+found by inclusion and exclusion on the sum table, the actual
+number of coordinate lines of type $T$ is $b_T-g_{|T|}$, with
+$g_k=0$. Indeed $E_{s-1}\oplus E_s$ and $C_s$ have the same
+sum table for $1\le s\le k-2$. Delete a label $e$. The vectors
+$e_i-e_e$ for $i\ne e$ give a wedge basis in which the two
+summands supply the types containing and avoiding $e$ respectively,
+with $e$ erased. The whole list spans on each side, since $t+1$ members span in $E_t$ for $t\le k-2$, by omitting a label outside those members in the wedge basis.
+Now expand the exterior multiplicities using $g_t+g_{t+1}=\lambda_t$.
+In particular for two lists with the same sum table their formal
+difference is
+\begin{equation}\label{virtual}
+       K-K'=\sum_{s=1}^{k-2}(g_s-g'_s)(E_{s-1}+E_s-C_s),
+\end{equation}
+where the calculation is on direct-sum multiplicities and negative
+coefficients are allowed. The $g_s$ can have either sign.
+
+Form a flag on the first side by
+\[
+ L_i=\sum_{\substack{S\subseteq P\\|S|=i}}\ \
+                   \bigcap_{h\in P\setminus S} K_h .
+\]
+In a coordinate basis for this side, these are the spans of the
+vectors missing at most $i$ of its members. The flag on the second
+side is $R_j$, and $u_{ij}(K)=\dim(L_i\cap R_j)$. One can obtain
+each flag in quadratically many sums and intersections by updating
+$L_i\gets (L_i\cap K_h)+L_{i-1}$ simultaneously from the initial
+full space at nonnegative indices and zero below.
+
+\begin{theorem}\label{cuts}
+For equal sum tables, $0\le i<a$, $0\le j<b$,
+\[
+      u_{ij}(K)-u_{ij}(K')
+        =\binom{a-1}i\binom{b-1}j (g_{i+j+1}-g'_{i+j+1}).
+\]
+Consequently, in addition to the table, it suffices to know one flag
+of intersections along any path from $(0,0)$ to $(a-1,b-1)$
+incrementing one index at a time. The greatest absolute difference
+in this display over the whole rectangle is a lower bound for
+$\dd_{P,Q}$.
+\end{theorem}
+\begin{proof}
+Decompose $W=W_P\oplus W_Q\oplus Fz$, using the sum-zero spaces
+on the parts and a difference of two vectors from opposite parts.
+In $E_t$ the space $L_i$ consists of wedges with at most $i$
+factors outside $W_Q$. To see this omit a label of $Q$ in
+the wedge basis above. The other $Q$ vectors span $W_Q$ and
+the condition is independent of the chosen complement. Likewise
+$R_j$ allows at most $j$ factors outside $W_P$.
+In a wedge basis of the displayed decomposition, write $x,y$ for
+the two entering indices and $z_0$ for exterior degree. The
+enumerator, over all $E_t$, is
+\[
+       (1+xz_0)^{a-1}(1+yz_0)^{b-1}(1+xyz_0).
+\]
+For the pairs $E_{s-1}+E_s$ multiply by $1+z_0$ and take degree $s$.
+Subtract the enumerator for $C_s$, given by degree $s$ in
+$(1+xz_0)^a(1+yz_0)^b$. The difference before extraction is
+\[
+     z_0(1-x)(1-y)(1+xz_0)^{a-1}(1+yz_0)^{b-1}.
+\]
+Cumulative summation in both indices removes $(1-x)(1-y)$.
+Now use \eqref{virtual}. In particular the path reads all the
+$g_s$ relative to the formal coordinate list. Finally $A$ agrees
+with $B$ on a space of codimension $\rk(A-B)$. The part of
+$L_i\cap R_j$ there maps into the corresponding intersection for
+$K'$. Interchange the lists for the opposite inequality.
+\end{proof}
+
+\section{The possible distances when one member moves}
+
+\begin{theorem}\label{D:one}
+For equal sum tables and $|Q|=1$,
+\[
+              \dd_{P,Q}(K,K')=
+           \sum_{s=1}^{k-2}\binom{k-2}{s-1}|g_s-g'_s|.
+\]
+This many disjoint transpositions of one basis suffice.
+\end{theorem}
+
+\begin{proof}
+Use $A$ to identify the deletions. Call the last members $U,U'$.
+They have equal dimension. For fixed $A$ the minimum rank is
+$\dim U-\dim(U\cap U')$. Indeed it is at least this by the fixed
+space bound, and swapping complementary bases over the intersection
+attains it.
+
+Use the filtration $L_t$ for the deletion. Its graded piece at $t$
+is canonically a direct sum of slots indexed by $t$-subsets $T$
+of $P$. A slot is the image of $\bigcap_{h\in P\setminus T}K_h$
+in $L_t/L_{t-1}$. Thus a change of deletion isomorphism preserves
+the slots. The associated graded of an intersection lies in the
+intersection of the associated gradeds. We give a sharp estimate
+in each degree.
+
+Write $m_t=\binom{k-1}t$, $r_t=\binom{k-2}t$, $s_t=m_t-r_t$.
+In degree $1\le t\le k-2$ slot $T$ has $b_T-g_t$ ordinary
+directions in $U$, $b_{T\cup Q}-g_{t+1}$ ordinary directions
+outside, and $\lambda_t$ further directions. Across the slots the
+last directions support $\lambda_t$ copies of the subspace
+\[
+        D_t=\bigwedge^t\ker\big(F^{P}\xrightarrow{\sum} F\big)
+                         \ \subseteq\ F^{m_t}.
+\]
+This is the omitted member of $E_t$ in the deletion basis.
+Projection to the $r_t$ slots avoiding any one fixed index is
+an isomorphism on $D_t$, by taking the exterior power of the
+corresponding projection on the hyperplane.
+
+Let $x=g_t-g'_t$, $y=g_{t+1}-g'_{t+1}$. On projecting the
+graded member to those $r_t$ slots, the difference of image
+dimensions is $r_t y$ and the difference of kernel dimensions
+is $-s_t x$. In either image or kernel the intersection has at
+most the smaller dimension. Thus the loss from $U$ is at least
+\begin{equation}\label{grade}
+                      r_t(y)_++s_t(-x)_+ .
+\end{equation}
+Here $(v)_+=\max(v,0)$. At $t=0$ the loss is at least
+$(g_1-g'_1)_+$ by the common lines. At $t=k-1$ the bound is zero.
+
+For equality align all common copies of $D_t$ and all common
+ordinary directions of each kind. By symmetry suppose first
+$x+y\ge0$. If $x,y\ge0$, the remaining $x+y$ copies on the first
+side face $x$ full and $y$ empty coordinate directions per slot
+on the second. Align $x$ copies with the full directions and
+$y$ with the empty ones. The loss is $r_t y$.
+If $y<0$, all remaining directions of the second side are full,
+and there is no loss. If $x<0$, they are all empty and the entire
+remaining first member is lost, of dimension
+$r_t(x+y)+m_t(-x)=r_t y-s_t x$. Interchanging sides when
+$x+y<0$ gives the same sharp bound, since the difference of the
+two directed losses is the difference of dimensions.
+Degree zero and the last degree use nested ordinary subspaces.
+The exterior descriptions split the filtration, so all these
+alignments can be made simultaneously by a deletion isomorphism.
+Adding \eqref{grade} with the endpoint contributions gives the
+formula.
+\end{proof}
+
+For one moving member we can now sharpen the triangle bound
+on repair prices. Let $R,R'$ be the respective minimum costs
+at positive removal and addition prices $c,d$. Write
+\[
+   w_t=\min\left\{c\binom{k-2}t,d\binom{k-2}{t-1}\right\},
+   \qquad
+   L_s=\frac{w_{s-1}+w_s}{\binom{k-2}{s-1}} .
+\]
+By (\S\ref{repair:exterior}) an $E_t$ costs $w_t$, including $w_0=0$.
+Hence \eqref{virtual} and Theorem~\ref{D:one} give
+\[
+ \frac{|R-R'|}{\dd_{P,Q}(K,K')}
+   \le\max_{1\le s\le k-2}L_s
+   \le \frac{k-2}{k-1}(c+d)
+\]
+for distinct types. Equality on the left holds just when the
+nonzero differences $g_s-g'_s$ have one sign and their indices
+maximize $L_s$. Each index occurs alone on $E_{s-1}\oplus E_s$
+versus $C_s$. At fixed $c+d$, $L_s$ is piecewise linear with
+breaks at $(k-1)c/(c+d)=s-1,s$. Its ratios to $c+d$ there
+are $(s-1)/s$ and $(k-s-1)/(k-s)$, and it vanishes at the
+endpoints. This proves sharpness of both bounds. With equal
+intersection tables as well, omit $s=1$ and the last factor
+improves to $(k-3)/(k-2)$ for $k\ge4$.
+
+\section{Minimum rank of an undetectable change}\label{swaps:minimum}
+
+Here is the smallest case, $|P|=|Q|=2$. For this example alone
+use $a,b,c,d,e,f$ for the six edges $12,13,14,23,24,34$ of a
+tetrahedron, as a basis over $\F_2$. At each vertex take the span of the three
+opposite edges. Leave the first two spaces alone and apply to the
+last two
+\[
+ T(x)=x+(x_a+x_b+x_e+x_f)u,\qquad u=a+c+d+f .
+\]
+This is one swap. In the kernel of the displayed form take a basis
+starting with $u$ and replace $u$ by $a,a+u$. The new basis of the
+whole space has just these two vectors interchanged by $T$.
+
+With $H=\langle c,d,f\rangle$ and $U=\langle a,b,e\rangle$, each
+new space is a plane in $H$ plus a line in $U$. In vertex order
+the plane normals and line generators are
+\[
+ (c^*,d^*,d^*+f^*,c^*+f^*),\qquad (e,b,a+e,a+b).
+\]
+Any three in either list form a basis. After a deletion take the
+remaining generators and the basis dual to the remaining normals.
+As before, each pair shares one axis and each member has one private
+axis. The full sum and intersection are unchanged. Yet the sum of
+the six pair intersections has fallen from the whole space to $H$,
+from dimension six to three.
+
+\begin{theorem}\label{two}
+Let $k\ge4$. Among nonisomorphic pairs satisfying the deletion
+hypothesis with the same sum table and the same labelled dimensions
+of intersections, the minimum of $\dd_{P,Q}$ is
+\[
+                             \max(a,b)-1 .
+\]
+One list can be coordinate, the dimension can be $\binom k2$,
+and that many rank units can be realized by disjoint transpositions.
+\end{theorem}
+
+\begin{proof}
+Assume $a\le b$. Equality at $(0,0)$ in Theorem~\ref{cuts}
+gives $g_1=g'_1$. Some $g_s$ differs for $2\le s\le k-2$.
+If $b\ge3$, write $s-1=i+j$ with $0\le i<a$, $1\le j\le b-2$,
+possible since $1\le s-1\le a+b-3$. Thus the corresponding
+difference has absolute value at least $b-1$. For $b=2$ use
+nonisomorphism.
+
+We attain the bound for $C_2$ and $E_1\oplus E_2$. They have the
+same sum table and all corresponding deletions are isomorphic.
+Their full intersections are zero, and Theorem~\ref{cuts} separates
+them. It is convenient to construct the two isomorphisms on the
+dual lists of annihilators. Dualizing the inverse maps preserves
+the rank of the difference.
+
+Give $V$ the basis $p_1,\ldots,p_a,q_1,\ldots,q_b$. Put
+\[
+  r=\sum_i p_i-\sum_j q_j,\qquad W=V/Fr,\qquad Z=W\oplus Fz .
+\]
+We use the same letters for the images in $W$. The first dual
+list in $\bigwedge^2 V$ consists of the stars $v\wedge V$, one
+per basis vector $v$. The second list in $\bigwedge^2 Z$ consists
+of $v\wedge Z$ for their images. Indeed the images have just one
+relation with full support. Changing signs if necessary identifies
+them with the coordinate functionals restricted to the sum-zero
+space. The two summands of a star are $v\wedge W$ and $F(v\wedge z)$,
+the annihilators in the second and first exterior powers.
+
+Both maps $A,B$ start with the exterior square of the quotient
+$V\to W$. To its values on basis wedges add the entries of the
+following table wedged on the right with $z$. Put
+\[
+        h_j=p_j-q_j\quad(2\le j\le a),\qquad
+        h_j=q_j\quad(a<j\le b).
+\]
+\[
+\begin{array}{ccll}
+\toprule
+ \text{wedge}&\text{range}& A\text{ adds}& B\text{ adds}\\
+\midrule
+ p_i\wedge q_i &1\le i\le a&p_i&q_i\\
+ q_1\wedge q_j &2\le j\le b&h_j&0\\
+ p_1\wedge p_i &2\le i\le a&0&-h_i\\
+ p_1\wedge q_j &a<j\le b&0&q_j\\
+\bottomrule
+\end{array}
+\]
+All unlisted corrections vanish. Thus $A$ respects the stars
+on the $p$ side and $B$ those on the $q$ side. The differences
+lie in $H\wedge z$, where $H$ has basis $h_2,\ldots,h_b$.
+Indeed $p_1-q_1$ is a combination of these, and modulo $H$ the
+$p_i$ form a basis.
+
+It remains to check invertibility. The kernel before correction is
+$r\wedge V$. Write an element as
+\[
+          r\wedge\Big(\sum x_i p_i-\sum y_j q_j\Big)
+\]
+with parameters defined up to adding a common constant.
+Modulo $H$, the two corrections there both read
+$\sum (x_i-y_i)p_i$. On the remaining space $D$ defined by
+$x_i=y_i$ for $1\le i\le a$, the correction of $A$ reads
+$\sum_{j=2}^b(y_j-y_1)h_j$ and that of $B$ is its negative.
+Thus each maps $D$ isomorphically onto $H\wedge z$.
+This proves invertibility. The differences on the wedges
+$q_1\wedge q_j$ already span $H\wedge z$, also in characteristic
+two. This proves the rank claim.
+
+Finally $T=A^{-1}B$ has $(T-1)M=D$ for $M=\bigwedge^2V$
+and acts by $-1$ on $D$. Hence $T^2=1$. In characteristic two,
+take vectors $v_i$ whose differences $Tv_i-v_i$ form a basis of
+$D$. The pairs $v_i,Tv_i$ are independent together and can be
+completed with fixed vectors. In other characteristics pair each
+negative eigenvector with a different positive eigenvector, using
+their sum and difference as the swapped pair. There are enough
+since $\binom k2\ge2(b-1)$. These swaps pass to the dual basis.
+\end{proof}
+
+Thus a \emph{single} transposition can first hide a failure from
+both tables only for four labels split two and two. Moving one
+label alone there needs two transpositions. More generally the
+minimum over all splits is $\lceil(k-2)/2\rceil$. This concerns
+the first failure. Without the condition on deletions the cost of
+a common basis can already contain a whole verifier
+(Theorem~\ref{F:main}).
+
+\section{Prescribing which sublists admit common coordinates}
+
+Let $\mathcal H$ be any family of subsets of $P\sqcup Q$, each
+meeting both parts and of size at least four. Repetitions are
+allowed. We ask to switch these prohibitions on and off
+independently. Across all settings we require both labelled tables
+to stay fixed. For $S\subseteq P\sqcup Q$ write $K|S$ for the
+sublist on $S$, retaining the ambient space.
+
+\begin{corollary}\label{hyper}
+There are two fixed coordinate lists with a block of disjoint
+swaps per $H\in\mathcal H$. For a subfamily $\mathcal A$ of
+active blocks, the unit repair cost of $K|S$ is exactly
+\[
+ \sum_{\substack{H\in\mathcal A\\ H\subseteq S}}
+                         \left(1+\min\left\{|H|-2,\binom{|H|-2}{2}\right\}\right).
+\]
+In particular compatibility is exactly the absence of an active
+prohibition. Only the active blocks contained in $S$ can affect
+the isomorphism type of $K|S$.
+\end{corollary}
+\begin{proof}
+Take the direct sum of the constructions of Theorem~\ref{two}
+on the indicated label sets, with a zero member at each other
+label. A partial block is coordinate in either setting, with
+unchanged isomorphism type. In a complete active block of size
+$k'$ the two exterior summands have unit costs
+$\min(1,k'-2)$ and $\min\{k'-2,\binom{k'-2}{2}\}$ by \S\ref{repair:exterior}. Add the
+individual repairs for the upper bound. For equality use the
+rounding lower bound of \S\ref{loc:repair16-1}. The slopes on direct
+sums concatenate, as the flag instructions commute with direct
+sums. The extra zero members shift slopes by integers, leaving
+the bound unchanged. Each exterior summand attains its bound.
+\end{proof}
+
+In this representation the costs on all sublists recover the active
+multiplicities by subtracting contributions of smaller subsets.
+Knowing only which costs vanish recovers just the minimal active
+prohibitions. For instance take a fixed set of size four meeting
+both parts, and any collection of its strict supersets. Once the
+first set is active none of the others changes compatibility.
+Yet each multiplicity remains detectable by costs. These are
+different amounts of information even when both rank tables are
+given.

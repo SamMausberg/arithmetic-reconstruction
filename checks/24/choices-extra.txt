@@ -1,0 +1,6 @@
+B. All 5-bit counts and parity tests, the 27- and 149-fold fibres, and mixed products through 100 blocks pass.
+§43. All eight graphs on three vertices give the asserted conflict paths and independence numbers.
+O. Critical labelled tournaments through six vertices by (n, k): {(3, 1): 2, (5, 2): 184, (6, 2): 320}
+J. Both loss estimates pass through width 4096.
+RW. All 64 subsets of C2 × C3 attain the least one-sided excess on their coordinate hull.
+RU. Exact reciprocal bound and reading deficit on 6876 ordered block partitions.

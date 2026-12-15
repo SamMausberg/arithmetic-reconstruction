@@ -1,0 +1,968 @@
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Endo}{\operatorname{End}}
+
+\noindent
+The two Smith forms
+\[
+    \operatorname{diag}(1,1,1,1,1,z^2)
+    \qquad\text{and}\qquad
+    \operatorname{diag}(1,1,1,1,1,0)
+\]
+agree modulo $z^2$. Both arise from three pairs of subspaces in dimension
+five. The first requires six coordinates and the second only five.
+The first difference appears modulo $z^3$. The orders also govern
+what happens under direct sums. In \S\ref{sec:orders21} adding one fixed example
+of dimension four removes the extra coordinate at order three.
+At order two the excess stays at one. Section~\ref{sec:profiles24}
+shows that such experiments recover all the orders under the two
+hypotheses below.
+
+Return to the three pairs of \eqref{CF:matrix}. Until \S\ref{sec:orders21} we assume
+\[
+      \sum_i L_i=V,\qquad \bigcap_i U_i=0,\qquad n=\dim V .
+\]
+Write $C_i=L_i$, $H_i=V/U_i$ and $P(z)=M(1+z)$. Then $P(0)$
+has rank $n$. In the Smith polynomial $n+\sum_{\nu=1}^b T^{a_\nu}$
+of $P(z)$ over $k[[z]]$, put $m_a=\#\{\nu:a_\nu=a\}$ for $a>0$.
+Zero entries have infinite order and contribute no terms. By Theorems~\ref{tripleidentity}
+and~\ref{spectrum}, the cost $c$ of \eqref{CF:blocks} satisfies
+\begin{equation}\label{budget}
+  \sum_{\nu=1}^b(3a_\nu-1)\le n,\qquad
+  c=\begin{cases}n+b&m_1=0,\\ \infty&m_1>0.\end{cases}
+\end{equation}
+The transcript storage cost over a finite field is $n+b$ in
+both cases (\S\ref{storage}). Every list within budget occurs.
+We first recover $b$ without finding the list.
+
+\section{One rank at a prescribed precision}\label{ed:single}
+
+Write $R_j$ for the rank over $k$ of the map induced by $P(z)$
+modulo $z^j$, and $R_0=0$. Equivalently, substitute the nilpotent
+Jordan block $N_j$ for $z$, with $N_je_i=e_{i-1}$ and $e_0=0$.
+The Smith form gives
+\begin{equation}\label{ramps}
+  F_j:=R_j-jn=\sum_{\nu}(j-a_\nu)_+,\qquad
+  m_j=R_{j+1}-2R_j+R_{j-1}\quad(j\ge1).
+\end{equation}
+Over the complex numbers this second difference is the block Toeplitz
+rank formula recalled by Noferini and Van Dooren
+\cite[Theorem~3.1]{noferini14}, with $r_i=R_{i+1}$ in their indexing.
+The ranks $R_j$ are the diagonal $s=t=j$ of the state count in
+\S\ref{states:smith}, since an entry $z^a$ contributes $(j-a)_+$.
+In particular $R_2-2n=m_1$ decides finiteness. The dimension bound in \eqref{budget} lets us recover the
+generic rank from a single value.
+
+\begin{theorem}\label{ED:one}\label{orderprecision20}
+Let $D\ge2$. If $3D>n+1$, then
+\[
+         \rk_{k(z)}P(z)=n+\left\lceil\frac{R_D-Dn}{D-1}\right\rceil .
+\]
+For $n\ge3D-1$ there are two finite-cost examples in dimension $n$
+with the same six dimensions $\dim L_i,\dim U_i$ and equivalent
+matrices modulo $z^D$, of costs $n$ and $n+1$.
+\end{theorem}
+\begin{proof}
+Every $a_\nu$ is less than $D$. If $b>0$, then
+\[
+   0\le b(D-1)-F_D=\sum_\nu(a_\nu-1)
+       \le (n-2b)/3 < D-1.
+\]
+For $b=0$ the formula is immediate.
+
+For sharpness use $B_D$ of \eqref{jordan}.
+It has $n=3D-1$ and all six block sizes $\dim C_i,\dim H_i$ equal
+to $D$. For comparison, take a coordinate basis. Put one axis in
+$L_1,L_2$ and outside $U_3$, another in $L_3$ and outside $U_1,U_2$.
+Add $D-1$ triples of axes, each with its $i$th axis in $L_i$ and
+outside $U_{i+1}$, cyclically. In this description an axis belongs
+only to the lower spaces specified and to every upper space except
+those excluded. The sizes agree. The coordinate example has no positive
+order. The two reduced Smith forms coincide, since $z^D$ has become
+zero. Extra axes of the same type in both examples give every larger $n$.
+\end{proof}
+
+Thus one rank gives storage. If finiteness is unknown the additional
+rank $R_2$ decides it, since $m_1=R_2-2n$. For example the lists
+$(1,3)$ and $(2,2)$ have the same generic rank and the same $R_D$
+for $D\ge4$ in dimension ten. Only the second has finite cost.
+
+\subsection{Which multiplicities determine the cost?}
+For comparison suppose that the cost is known to be finite, and that
+only the multiplicities through order $s\ge1$ are supplied along
+with $n$. The corrected note \cite[p.~5]{corrected} gives the exact interval
+\begin{equation}\label{ED:count}
+ 0\le b-\sum_{a\le s}m_a\le
+ \left\lfloor\frac{n-\sum_{a\le s}(3a-1)m_a}{3s+2}\right\rfloor .
+\end{equation}
+Every missing order costs at least $3s+2$ dimensions, and copies
+of order $s+1$ realize each possibility.
+
+More generally a set of individual multiplicity queries determines $b$
+at a particular list if and only if it contains every index with positive multiplicity
+and every index $a\ge2$ with
+\[
+        3a-1\le n-\sum_\nu(3a_\nu-1).
+\]
+Otherwise one can delete an unseen entry or append an affordable one.
+Conversely the remaining budget then excludes every change at an
+unqueried index. In particular the empty list forces every deterministic
+adaptive algorithm to ask for all orders from $2$ to $\lfloor(n+1)/3\rfloor$.
+
+Even on lists with short certificates this search may be long.
+In dimension $6r+7$ consider the $r$ pairs
+$\{j+2,2r+1-j\}$, $0\le j<r$. Each pair exhausts the budget.
+Knowing that both multiplicities are one certifies the cost.
+The pairs are disjoint, so along
+the all-zero branch the last pair reached requires at least $r$ queries
+on its own input. Under the uniform distribution the mean is at least
+$(r+1)/2$, also for a randomized algorithm correct on every run.
+
+\section{Splitting off the Jordan summands}\label{ed:split}
+
+The examples $B_a$ of \eqref{jordan} have a second use. Given the
+orders of an arbitrary triple, we can find the examples themselves
+as direct summands. Two triples of pairs are isomorphic if one linear isomorphism of
+ambient spaces carries each named subspace to its counterpart.
+
+\begin{theorem}\label{split}
+Every triple of pairs under the standing hypotheses has a decomposition
+\[
+          X\simeq X_0\oplus\bigoplus_{a\ge1} B_a^{\oplus m_a}
+\]
+in which $X_0$ admits an intermediate triple with a common basis.
+Each $B_a$ is indecomposable. The multiplicities $m_a$ and the
+isomorphism class of $X_0$ are unique, although $X_0$ may decompose. In particular, $5(c-n)=n$ at
+finite cost precisely for direct sums of $B_2$.
+\end{theorem}
+
+\begin{proof}
+Retain the six spaces $C_i,H_j$ and the maps $M_{ji}$ for $j\ne i$.
+They form a representation of a cycle with six vertices and alternating
+orientations. Each whole block column is injective and each block row
+surjective. Conversely any representation with these properties gives
+a triple by taking the image of its block matrix, as in \eqref{jordan}.
+The two constructions are inverse up to isomorphism. Indeed summation
+is onto and the quotient maps are jointly injective. Maps commuting
+with the six arrows induce maps of the images respecting the lower
+spaces and upper kernels, and conversely. Both properties of rows and
+columns pass to direct summands.
+
+We use the classification of cycle representations over an arbitrary
+field, in the form of Sergeichuk \cite[Theorem~3.2 and Lemma~3.1]{cycle}.
+There are finite walks around the cycle and summands in which all arrows
+are invertible, with one indecomposable invertible operator remaining
+after the others have been identified with identities. On a walk the
+multiplier $1+z$ can be removed by rescaling the successive basis vectors
+along the walk. The scalars used are units in $k[[z]]$, even if a vertex
+is visited repeatedly. This part contributes no positive order.
+
+In the invertible case, choose bases along five arrows, with signs as
+in \eqref{jordan}, leaving $-J$ on the sixth. Moving the multiplier around
+the cycle by row and column scalings can replace $t$ by $t^{-1}$. This
+preserves orders at one. The first two equations eliminate two variables,
+leaving $tI-J$. An indecomposable operator with eigenvalue one is a single
+Jordan block $J_a$ over $k$. It contributes exactly one positive order $a$
+and gives ambient dimension $3a-1$. All other operators contribute none.
+Uniqueness follows from uniqueness of the indecomposable summands.
+By \eqref{budget} the remaining part has cost equal to its dimension,
+and equality in $5(c-n)\le n$ requires every summand to be $B_2$.
+\end{proof}
+
+\subsection{Which orders fit the six prescribed dimensions?}
+Put $p_i=\dim L_i$, $q_i=\codim U_i$ and $A=\sum a_\nu$.
+For given $n,p_i,q_i$, the list occurs if and only if the residual data
+\begin{equation}\label{residual}
+      N=n-3A+b,\qquad P_i=p_i-A,\qquad Q_i=q_i-A
+\end{equation}
+are nonnegative and satisfy
+\begin{equation}\label{matching}
+ P_i+Q_i\le N,\qquad \sum P_i\ge N,\qquad \sum Q_i\ge N .
+\end{equation}
+Necessity follows by removing the summands in Theorem~\ref{split}.
+To construct the complement, trim the two lists $P$ and $Q$ to total
+$N$ each. Pair the lower and excluded upper labels on $N$ axes with
+as few coincidences as possible. If both labels are $i$ on one axis,
+there is an axis avoiding $i$ on both sides since $P_i+Q_i\le N$.
+Swapping the upper labels removes the coincidence. Now add the missing
+incidences, separately for each label, on axes still free at that label.
+The result is coordinate. This proves sufficiency over the original field.
+
+\section{Matrix substitutions at finite precision}
+
+Fix $d,h\ge1$ and put $D=dh$. In place of $z$ allow any endomorphism
+$T$ of a free module of rank at most $d$ over $A_h=k[\epsilon]/(\epsilon^h)$
+whose reduction modulo $\epsilon$ is nilpotent. Replace each entry of
+$P(z)$ by its value at $T$. The observation is the Smith form over $A_h$,
+including the matrix dimensions. Thus changes of bases on each side are
+allowed after evaluation. We do not retain the six labelled blocks.
+Keeping those blocks at $z=0$ would already recover the whole arrangement.
+
+\begin{theorem}\label{precision}
+All such observations together are equivalent to the ranks $R_\ell$ for
+\begin{equation}\label{lengths}
+  \ell\in\mathcal S_{d,h}
+       =\{m+(s-1)j:1\le j\le m\le d,\ 1\le s\le h\},
+\end{equation}
+together with the source and target dimensions.
+They determine every positive order whenever $3D>n+1$. For $D\ge2$
+this uniform bound is sharp even for recovering the finite cost alone.
+\end{theorem}
+
+\begin{proof}
+The Smith form of the response is equivalent to its dimensions and its
+$k$-ranks after reduction modulo $\epsilon^s$, $1\le s\le h$, by the
+same first differences as in \eqref{ramps}. Each rank is a sum of
+$R_\ell$ over the lengths of the Jordan blocks of $T$ on the underlying
+$k$-space at that precision. Indeed $T^d$ is divisible by $\epsilon$,
+so the operator is nilpotent. We determine its possible block lengths below.
+
+To recover the ranks from the observations, take a free module of rank
+$m$ and let $Te_i=e_{i-1}$ for $i>1$, $Te_1=\epsilon e_j$.
+At precision $s$ the chain starting at $e_m$ has length $m+(s-1)j$.
+There are $s-1$ other chains of length $m-j$, starting at
+$\epsilon^u e_m-\epsilon^{u-1}e_{m-j}$ for $1\le u<s$, omitted when
+$j=m$. Their leading terms fill the missing positions in successive
+layers, so these vectors and their iterates form a basis.
+The rank therefore gives $R_{m+(s-1)j}+(s-1)R_{m-j}$.
+The second term is known from ordinary blocks. In particular $j=m=d$
+gives $R_D$ in a single experiment.
+
+\begin{figure}[htb]\centering
+\input{figures/chains20}
+\caption{Two substitutions of width three at precision three. Each row is
+one power of $\epsilon$. The left chain has length nine. On the right the
+chain from $e_3$ has length seven. The two remaining Jordan blocks have
+length one. No substitution of this size has a block of length eight.}
+\label{fig:chains}
+\end{figure}
+
+\Needspace{5\baselineskip}
+It remains to bound the lengths of the blocks of an arbitrary $T$.
+Pad smaller matrices by zero blocks to width $d$, which adds only
+chains of length one. Fix a precision $s\le h$.
+The set in \eqref{lengths} contains every integer through
+$C=d+(s-1)\lceil d/2\rceil$. Indeed fix $j=\lceil d/2\rceil$ and
+vary $m$ from $j$ to $d$ at each precision, also using the smaller
+ordinary blocks. Since $C>sd/2$, only the longest block can exceed $C$.
+
+Put the reduction of $T$ in Jordan form. A nonzero term in a power of $T$
+is a path through the basis positions, each transition costing the power
+of $\epsilon$ used in that entry. The total cost is at most $s-1$.
+Between transitions of positive cost the path follows a single Jordan
+chain. If every chain of the reduction has length at most $d/2$, the
+path visits at most $sd/2$ positions, counted with repetitions.
+
+Otherwise let $m>d/2$ be the length of the unique large chain. Work in
+the corresponding diagonal block, using a cyclic basis formed by the
+iterates of $e_m$ under this block alone. This basis change is the identity
+modulo $\epsilon$. Within the block the only possible transitions of
+cost one start at $e_1$. Write $j$ for the largest index reached at
+cost one, or zero if there is no such transition.
+
+A path meeting the large block has at most $m$ positions on its first
+visit. Each subsequent transition within it of cost one contributes at
+most $j$ more positions. A transition of cost at least two contributes
+at most $m$ positions, hence at most $d/2$ per unit of cost. An excursion
+through $u\ge1$ runs in the other blocks and back costs at least $u+1$
+and contributes at most
+\[
+                 u(d-m)+m\le (u+1)d/2
+\]
+positions, including the return run. Initial and terminal runs outside
+the large block cost at least one unit each, counting the transition
+into or out of it. They contribute at most $d-m$ each.
+If $j\le d/2$ the length is thus at most $C$. If $j>d/2$, the longest
+path has exactly $m+(s-1)j$ positions. It starts at $e_m$ and always
+returns from $e_1$ to $e_j$. Its coefficient is a nonzero product and
+no other path of this length can cancel it. This proves \eqref{lengths}.
+
+Finally use $C$ at $s=h$. The ranks through $C$ recover all orders below
+$C$ by \eqref{ramps}. If $n<3D-1$, every order is below $D$, and at most
+one can be at least $C$ since $2(3C-1)>n$. After removing the known
+terms from $F_D$, a positive remainder is exactly $D-a$ for that last
+order. For sharpness apply Theorem~\ref{ED:one}. Equivalence modulo $z^D$
+survives every substitution since $T^D=0$.
+\end{proof}
+
+\subsection{Gaps in the observed ranks}
+
+At a fixed height $h$ the operator commutes with multiplication by
+$\epsilon$, whose Jordan form has $d$ equal blocks. For two equal blocks
+Bogdani\'c, \DJ uri\'c, Koljan\v{c}i\'c, Oblak and \v{S}ivic
+\cite[Theorem~3]{centralizer} describe possible whole partitions,
+including dependence on the field. Our calculation asks for individual
+lengths over all reductions. It applies to any power series matrix.
+For instance, $\mathcal S_{d,2}=\{1,\ldots,2d\}$, whereas
+$\mathcal S_{3,3}=\{1,\ldots,7,9\}$.
+
+For a missing $\ell$ between $2$ and $D$, the lists
+$(\ell-1,\ell+1)$ and $(\ell,\ell)$ give the same $R_j$ for every
+$j\ne\ell$. Direct sums of the indicated $B_a$ realize both lists
+in dimension $6\ell-2$, with $p_i=q_i=2\ell$. Thus the missing
+rank really can be lost. If one retains the action of $T$ on the
+response as well, the single substitution $Te_1=\epsilon e_d$,
+$Te_i=e_{i-1}$ for $i>1$, gives a module over $k[z]/(z^D)$ with
+$z$ acting as $T$. It is free of rank one on each original coordinate.
+Keeping this action recovers the full truncated Smith form.
+
+\subsection{Possible costs at a fixed precision}
+Suppose the coordinate cost is finite. Given $n$, we then know
+$R_0=0$, $R_1=n$ and $R_2=2n$. Take any finite set of sampled ranks
+including these three. Write $E<D$ for the two largest sampled indices.
+The observations of Theorem~\ref{precision} with $dh\ge2$ also give
+the total numbers of columns and rows, $p=\sum_i p_i$ and $q=\sum_i q_i$.
+We distinguish this information from the six labelled block sizes.
+
+\Needspace{15\baselineskip}
+\begin{proposition}\label{range}
+For consistent rank data in dimension $n$ the possible excesses $b=c-n$
+are all the integers in
+\[
+  \left\lceil\frac{F_D-F_E}{D-E}\right\rceil
+      \le b\le
+  \left\lfloor\frac{n+3F_D}{3D-1}\right\rfloor .
+\]
+For each such $b$ put $A=Db-F_D$ and $N=n-3A+b$.
+If only the two totals $p,q$ are specified in addition to the ranks,
+keep precisely those $b$ for which
+\begin{equation}\label{totals}
+    P=p-3A\ge N,\qquad Q=q-3A\ge N,\qquad P+Q\le 3N.
+\end{equation}
+If all six block sizes are specified, use
+\eqref{residual}--\eqref{matching} instead.
+\end{proposition}
+\begin{proof}
+The integer slopes $F_{j+1}-F_j$ count orders at most $j$.
+They are nondecreasing and bounded by $b$, giving the lower bound.
+The true sum of orders is at least $Db-F_D$, since $Db-F_D$ counts
+each order truncated at $D$. This proves the upper bound.
+Decreasing $A$ at fixed $b$ preserves the size inequalities whenever
+they hold. In particular $N-P_i-Q_i=n-p_i-q_i-A+b$ increases,
+and the two inequalities on sums do not change.
+
+On every gap between samples replace its sequence of slopes by the
+floor and ceiling of its mean, in increasing order and with the same
+total. The new slopes lie between the old extremes in that gap.
+They therefore remain nondecreasing across gaps. The last slope
+is the stated lower bound. Continue the slopes from index $D$ onward
+at any allowed value $b$. Taking the jumps as multiplicities gives no
+order one and no order greater than $D$. It realizes $A=Db-F_D$.
+Apply \eqref{budget} or the prescribed-size construction.
+
+When only the totals are given, summing \eqref{matching} yields
+\eqref{totals}. Conversely, on each of the $N$ residual axes assign one
+lower label and exclude a different upper label. This leaves a third
+label free on every axis. Use it as a second lower label on $P-N$ axes
+and as a second excluded upper label on $Q-N$ other axes.
+There are enough axes by \eqref{totals}. This realizes exactly the
+two totals and completes the proof.
+\end{proof}
+
+For example, if $n=5$, $D=2$ and $F_2=0$, the ranks alone allow
+$b=0$ or $1$. If $p=q=5$, the second possibility would require
+$A=2$ and negative residual totals. Hence five coordinates suffice.
+
+\section{Changing the pencil by a Jordan block}\label{ed:change}
+
+The ranks can also be measured by ordinary reconstruction problems.
+For $d\ge1$ substitute $tJ_d$ for the multiplier $1+z$, tensoring
+every other block with $I_d$. At $t=1$ form the triple $X[d]$ of
+column images and row kernels in the image of this new matrix.
+The total columns are still injective and the rows surjective, since
+the change on the altered edge preserves its kernel and image.
+Hence the resulting pencil is the one just described. Write
+$r=\rk_{k(z)}P$ and $u_d=\sum_\nu\min(a_\nu,d)$.
+
+\begin{theorem}\label{newtest}
+The ambient dimension of $X[d]$ is $R_d=dr-u_d$. Its generic rank is
+$dr$, hence its storage per input over a finite field is $dr$.
+The rank of its induced map on relations modulo pairwise relations is
+\[
+  \begin{cases}
+        m_d & d\ne0\text{ in }k,\\
+        0   & d=0\text{ in }k.
+  \end{cases}
+\]
+In particular, in characteristic $p>0$ the operation $X\mapsto X[p]$
+always produces a triple of finite cost.
+\end{theorem}
+\begin{proof}
+Substitute $C=tJ_d-I$ for $z$ in a Smith equivalence over $k[[z]]$.
+This is legitimate over $k[[t-1]]$, since $C^d$ vanishes at one.
+The entries commute after substitution and the two basis changes
+stay invertible. A positive entry of order $a$ gives $C^a$. Its
+determinant is $(t-1)^{da}$ and its nullity at one is $\min(a,d)$.
+Units give $d$ units. This proves both rank assertions.
+
+By Theorem~\ref{spectrum}, it remains to count orders one. The derivative
+of $C^a$ at one induces
+\[
+  aJ_dN_d^{a-1}:\ker N_d^a\longrightarrow k^d/\im N_d^a.
+\]
+For $a<d$ its image before passing to the quotient is contained in
+$ke_1\subseteq\im N_d^a$. For $a>d$ the derivative is zero.
+For $a=d$ it has rank one precisely when $d\ne0$ in $k$.
+\end{proof}
+
+For example, three distinct lines in the plane, with equal lower and
+upper bounds, give $B_1$. Their coordinate cost is infinite.
+The construction produces $B_d$ up to isomorphism, since the invertible
+cycle has a single unipotent block of size $d$ (its inverse is similar).
+For $d>1$ the new triple has dimension $3d-1$ and costs $3d$.
+The upper and lower spaces have changed. Simply adjoining unused
+coordinates would leave the original obstruction in place.
+
+When $d$ is a power of the characteristic one obtains the entire new
+list. Write $a=qd+s$ with $0\le s<d$. The contribution of $a$ consists
+of $d-s$ copies of $qd$ and $s$ copies of $(q+1)d$, omitting zeros.
+Indeed $C^d=(t-1)^d I$. Thus $C^s$ has $s$ positive orders of sum
+$sd$, each at most $d$ by multiplying by $C^{d-s}$. Each equals $d$.
+The calculation is related to the divisibility of parts in modular
+tensor products of Jordan blocks \cite[Theorem~2]{glasby}.
+For every characteristic the generic rank excesses recover the original
+orders by $m_d=2u_d-u_{d-1}-u_{d+1}$, with $u_0=0$.
+
+% pairs21
+\section{When two orders cancel}\label{sec:orders21}
+
+Drop both standing hypotheses. Two triples of
+pairs can be cheaper together than separately, even when neither
+has a common upper direction outside its lower span.
+
+For example, compare $B_a$ of \eqref{jordan} with a second triple
+$F_b$ built from the same display. Write $C=(k^b)^3$ and take
+$V=C\oplus k$. Use the three summands of $C$ as lower spaces.
+For the upper spaces take the kernels of the three components of
+\[
+       (x,s)\longmapsto B_b(1)x+sw,
+       \qquad w\notin\im B_b(1).
+\]
+The column and row maps give the same pencil as for $B_b$, but the
+columns are now independent in $V$ and the displayed map is onto.
+We will prove, for $a\ge2$ and $b\ge1$, that
+\begin{equation}\label{eq:cancellation21}
+  c(B_a\oplus F_b)-\dim(B_a\oplus F_b)=
+  \begin{cases}0 & a\ge b+2,\\ 1 & a\le b+1.\end{cases}
+\end{equation}
+The two excesses separately are one and zero.
+In particular the extra coordinate for $B_3$ disappears on adding
+$F_1$, whereas the one for $B_2$ survives.
+
+\subsection{A map subject to a cycle of restrictions}
+
+Let $f:D\to E$ be linear and prescribe $m$ subspaces $L_i\le D$
+and $m$ subspaces $U_j\le E$. Draw a bipartite cycle of length
+$2m\ge6$ on the columns $i$ and rows $j$. Require
+\[
+          f(L_i)\subseteq U_j\qquad\text{whenever $i,j$ are not adjacent}.
+\]
+Write $c(f)$ for the least number of rank-one summands of $f$
+satisfying the same restrictions, or infinity if none suffice.
+The original question takes $D=E$, $f=\id$, $m=3$ and the six
+off-diagonal positions. More generally one can take the columns
+and rows of an ordinary block matrix supported on a cycle.
+Then $L_i$ are the input blocks and $U_j$ the kernels of the
+output projections.
+
+Use summation $\sigma$ and simultaneous reduction $\pi$ in
+\[
+ C=\bigoplus_iL_i\xrightarrow{\ \sigma\ }D
+  \xrightarrow{\ f\ }E\xrightarrow{\ \pi\ }H=\bigoplus_j E/U_j.
+\]
+Put $M=\pi f\sigma$. Multiply one edge block of $M$ by $1+z$
+to obtain $P(z)$. Record two pairs of relation spaces,
+\[
+  J=\ker\sigma\ \subseteq\ A=\ker(f\sigma),\qquad
+  J'=\ker\pi^*\ \subseteq\ A'=\ker(f^*\pi^*).
+\]
+Set $I=\im f$, $S=f\sigma C$, $T=I\cap\ker\pi$ and
+$\delta=\dim\big(T/(T\cap S)\big)$.
+
+For $a\ge1$ let $K_a$ consist of the constant terms of
+$x(z)\in C[[z]]$ with $P(z)x(z)=0\pmod{z^a}$.
+Define $K'_a$ by transposition. On
+$G_a=K_a/K_{a+1}$ and $G'_a=K'_a/K'_{a+1}$ use the pairing
+\[
+ \langle y_0,x_0\rangle_a=[z^a]\,y(z)P(z)x(z).
+\]
+In Smith coordinates it pairs precisely the entries of order $a$,
+each by multiplication. This proves independence of the lifts and
+perfectness. In particular $\dim G_a=\dim G'_a=m_a$.
+Write $p_a,q_a$ for the dimensions of the images of
+$A\cap K_a,A'\cap K'_a$ in these two spaces. Put
+\[
+ t_a=\text{rank of their restricted pairing},\qquad
+ u_a=m_a-p_a-q_a+t_a.
+\]
+For example, in a basis of $G_a$ adapted both to the first image
+and to the annihilator of the second, $t_a$ counts basis vectors
+in the first space alone and $u_a$ those in the annihilator alone.
+Changing the twisted edge rescales the pairing by a nonzero scalar,
+by the path rescaling in \S\ref{ed:split}.
+
+\begin{theorem}\label{thm:cycle21}
+For any cycle of restrictions put
+\begin{equation}\label{eq:cost21}
+  e=\max\left\{t_1,\
+       \max_{h\ge2}\left(\sum_{a\le h}t_a-\sum_{a\le h-2}u_a-\delta\right)
+          \right\}.
+\end{equation}
+Then $c(f)=\rk f+e$ if $J'$ annihilates $P'(0)J$, and
+$c(f)=\infty$ otherwise. For three pairs with $f=\id$ the minimum of
+$\dim D(Y)$ over the intermediate triples always equals $e$.
+The calculation uses only linear systems over the original field.
+\end{theorem}
+
+For an ordinary block matrix as above, $J=J'=0$, $A=K_1$ and $A'=K'_1$.
+Hence $t_a=m_a$, $u_a=0$ and $c(f)=\rk_{k(z)}P(z)$.
+For the identity on $B_a$ the sole order contributes to $t_a$.
+On $F_b$ it contributes to $u_b$. This gives \eqref{eq:cancellation21}.
+Direct sums add the numbers $t_a,u_a,\delta$ at each order.
+In particular taking $N$ copies multiplies every finite cost by $N$.
+
+The minor argument of Theorem~\ref{spectrum} gives
+$\sum_a(ma-1)m_a\le\rk M$. Indeed the differences of two block
+counts alternate on all $2m$ edges, so the spread of exponents of
+$1+z$ in a maximal minor is at most its size divided by $m$.
+Thus computing $K_a$ and its transpose
+through $1+\lfloor(\rk M+1)/m\rfloor$ suffices.
+At finite cost,
+\[
+ c(f)\le\frac{m}{m-1}\rk f,\qquad
+ c(\id)\le\frac{2m}{2m-1}\dim D ,
+\]
+since $t_1=0$ for the identity. Both are sharp. Use the cycle
+of equations $x_i-x_{i+1}$ for $i<m$ and
+$(1+z)x_m-J_ax_1$ in the last row. At $a=1$ take the ordinary
+matrix at zero for $f$. At $a=2$ use its column images and row
+kernels in its image, with $f$ the identity. Elimination leaves
+$(1+z)I-J_a$ in each case.
+
+\subsection{Separating rank-one terms by their supports}
+
+Every allowed rank-one term $v\phi$ satisfies one of two conditions.
+Either $\phi$ vanishes on all but at most one $L_i$, or $\pi v$
+is supported on at most one row. Indeed the product of the two
+supports lies on a cycle without a four-cycle. Call these column
+and row terms, respectively. In the twisted block the derivative
+of a column term kills $J$ and that of a row term is killed by $J'$.
+This proves necessity of the first-order condition.
+
+For $W\le I$ put
+\[
+ C_W=\bigoplus_i\{x\in L_i:f(x)\in W\},\qquad
+ H_W=\bigoplus_j\pi_jW.
+\]
+Write
+\begin{align*}
+ r(W)&=\dim A-\dim C_W+\dim(W\cap S),&
+ s(W)&=\dim H_W-\dim\pi W .
+\end{align*}
+Here $r(W)$ is the nullity of summation on
+$\bigoplus_i(fL_i+W)/W$ and $s(W)$ is the codimension of the
+simultaneous image of $W$ in $H_W$. For three pairs and the identity
+these are exactly the kernel and cokernel in Proposition~\ref{cf:interval},
+since $\pi_jW\simeq W/(W\cap U_j)$. That proposition identifies
+the minimum of $r+s$ with the least intermediate defect for arbitrary
+bounds.
+
+In any decomposition write $f=g+h$ for the sums of the column and
+row terms, assigning ties arbitrarily. Take $W=f(\ker g)\subseteq\im h$.
+The column terms number at least
+\[
+ \sum_i\dim gL_i+\dim(gD/g(\textstyle\sum L_i))
+ \ \ge\ \dim C-\dim C_W+\dim(I/(S+W)).
+\]
+Indeed their coefficient vectors on different $L_i$ have disjoint
+supports. Modulo their span, the coefficient space still maps onto
+$gD/g(\sum L_i)$, which in turn maps onto $I/(S+W)$ via $gx\mapsto fx$.
+The row terms number at least $\dim H_W+\dim(W\cap T)$, since their
+decoding vectors span a space containing $W$ whose simultaneous
+image splits by rows. Adding gives $\rk f+r(W)+s(W)$.
+
+Conversely this many terms suffice for any $W$ such that
+\begin{equation}\label{eq:cutreq21}
+                  J\subseteq C_W,\qquad H_W\subseteq\im\pi.
+\end{equation}
+Choose complements to $L_i\cap f^{-1}W$ in the $L_i$.
+These are independent modulo the sum of the intersections, by the
+first inclusion. Take a basis of the sum of the
+intersections and of each complement. Adjoin a basis of a complement
+of $f^{-1}W\cap\sum L_i$ in $f^{-1}W$, then complete to a basis of $D$. Use $f$ on the individual
+complements and the final added vectors for the column terms.
+The remaining map $h$ takes values in $W$ and still respects the
+restrictions. Choose a section $H_W\to E$ of $\pi$ taking
+$\pi W$ into $W$, first lifting there and then extending by the
+second inclusion. Lift $\pi h$ row by row, one term per row basis
+vector. The remaining map has image in $W\cap T$.
+This uses at most the stated number.
+
+\Needspace{10\baselineskip}
+\subsection{A lower bound from leading coefficients}
+
+We show $r(W)+s(W)\ge e$ for every $W$.
+Fix $W$ and put $l=\dim\big(A/(A\cap C_W)\big)$. Then
+\begin{equation}\label{eq:account21}
+ r(W)=l+\dim\big((W\cap S)/f\sigma C_W\big).
+\end{equation}
+Since $P'(0)(A\cap C_W)\subseteq H_W$ and $A'$ annihilates
+$\pi W$, we get $t_1\le l+s(W)$.
+
+Fix $h\ge2$. In $A$ choose a subspace $R$ by lifting a basis of
+the image at each order $a\le h-2$ and, at $a=h-1,h$, a basis
+of a complement to the kernel on the $A$ side of the
+restricted pairing. Take the lifts at $a$ in $A\cap K_a$. Thus
+\[
+ \dim R=\sum_{a\le h-2}p_a+t_{h-1}+t_h,\qquad R\cap K_{h+1}=0.
+\]
+Choose a complement $Q$ of $MC_W$ in $H_W$. Lift each vector of
+a basis of $R\cap C_W$ to a series in $C_W[[z]]$ with
+$P(z)x(z)\in Q[[z]]$. At each step cancel the $MC_W$ component
+of the next coefficient. This is possible since the entire pencil
+takes $C_W$ into $H_W$.
+
+The images of these series are independent over $k((z))$. Otherwise
+clear powers of $z$ in a relation to obtain a kernel vector with
+nonzero constant term in $R$. The leading coefficients of their
+$k[[z]]$-linear combinations therefore span a space
+$B\subseteq Q$ of dimension $\dim(R\cap C_W)$ by Smith reduction.
+Each nonzero $y\in B$ is the leading coefficient of $P(z)x(z)$
+for some such combination with $0\ne x(0)\in R$. Indeed one can
+align orders by multiplying series by powers of $z$, then remove a
+common power from the input coefficients. Write $b$ for the resulting
+order of $P(z)x(z)$. Necessarily $1\le b\le h$.
+
+If $y\in\pi W$ then $y$ annihilates $A'$. At $b=h$ or $h-1$,
+the choice of $R$ forces $x(0)\in K_{b+1}$, since the pairing at
+$b$ against $A'\cap K'_b$ is evaluation on $y$. Thus $b=h$ is
+impossible. At $b=h-1$ the entire pairing at $b$ now vanishes on
+$x(0)$, so $y$ annihilates $K'_{h-1}$. For $b<h-1$ this last
+conclusion follows immediately by lifting a vector in $K'_{h-1}$.
+
+Consequently $B\cap\pi W$ has image modulo $\im M$ of dimension
+at most $\sum_{a\le h-2}(m_a-q_a)$, the codimension of
+$A'+K'_{h-1}$ in $K'_1$. Its kernel has dimension at most
+\[
+ \dim\frac{\pi W\cap\im M}{MC_W}
+ \le \dim\frac{W\cap S}{f\sigma C_W}+\delta.
+\]
+Indeed $Q\cap MC_W=0$ and $\pi W\cap\im M=\pi(W\cap(S+T))$.
+Passing from $W\cap S$ to $W\cap(S+T)$ adds at most $\delta$ dimensions.
+At most $s(W)$ dimensions of $B$ are lost on intersecting with
+$\pi W$, and at most $l$ dimensions of $R$ on intersecting with
+$C_W$. By \eqref{eq:account21},
+\[
+ \dim R\le r(W)+s(W)+\delta+\sum_{a\le h-2}(m_a-q_a).
+\]
+Substitution gives the required inequality at every $h$.
+
+\subsection{Matching two Jordan chains}
+
+Use the cycle decomposition of \S\ref{ed:split}, now on $2m$ vertices.
+On a walk, the matrix at zero has full rank in its smaller
+dimension, by elimination along the path. Only a walk beginning
+and ending at columns can contribute to the kernel. Dually only
+walks with row endpoints can contribute to the left kernel.
+This includes one-vertex walks. On the invertible-arrow part use the cycle equations following
+Theorem~\ref{thm:cycle21}. Keep just the blocks $J_a$ at eigenvalue
+one. Write $N$ for the direct sum of their nilpotent parts.
+The right and left kernels on these blocks are
+$\ker N$ and $(V_N/NV_N)^*$, where $V_N$ is the space of $N$.
+Thus the right kernel uses the bottoms of the chains and the left
+kernel uses forms on their tops. At each order the pairing identifies
+these two lists in duality by elimination to $zI-N$.
+
+Project the two flags $J\subseteq A$, $J'\subseteq A'$ to these
+kernels. Choose Jordan chains so that both projected flags are
+coordinate. To justify this, a map commuting with $N$ from a shorter
+chain to a longer one can send the bottom to the longer bottom,
+with zero map on tops. In reverse it can send the top to the shorter
+top and kill the bottom. Adding such maps to the identity makes
+arbitrary shears from shorter to longer grades independently on
+the two kernels. Use them to remove higher-grade components of
+lifts of adapted bases in each flag. Within one grade the same
+change acts on the bottoms and the tops. Take a basis adapted to
+the bottom flag and the annihilator flag on the tops, by taking
+successive complements in the intersections of the two flags.
+
+Mark a chain on the left if its bottom belongs to the projected
+$A$, and on the right if its top is killed by the projected $A'$.
+Thus $t_a$ counts chains of length $a$ marked only on the left and
+$u_a$ those marked only on the right. Match each left-only chain
+in order of increasing length $a$ to any unused right-only chain
+of length $b\le a-2$, when possible. The number left unmatched is
+\[
+ D_0=\max_{h\ge1}\left(\sum_{a\le h}t_a-\sum_{a\le h-2}u_a\right).
+\]
+Indeed, at each length the eligible sets are nested. The cumulative
+number unmatched increases only when every eligible chain has
+been used, in which case it equals the displayed difference.
+
+Build an $N$-invariant subspace $Z$. Include all doubly marked
+chains. For a matched pair with top vectors $v_a,v_b$, include the
+cyclic subspace generated by
+\begin{equation}\label{eq:bridge21}
+              v_b+N^{a-b-1}v_a .
+\end{equation}
+Its top projects to that of the shorter chain, but its last nonzero
+iterate is the longer bottom. This requires $a-b-1\ge1$.
+For each unmatched left-only chain of length at least two include
+just its bottom. The indicated cyclic spaces sum directly since
+their bottoms are independent. Any nonzero kernel of the sum map
+would meet $\ker N$.
+
+\begin{figure}[htb]\centering
+\input{figures/pairs21}
+\caption{The case $a=3,b=1$. The two black points span an invariant plane.
+Its image modulo $NV_N$ is generated by the shorter top, and
+its intersection with $\ker N$ by the longer bottom.}
+\label{fig:pairs21}
+\end{figure}
+
+Assume the first-order condition. Of the $t_1$ unmatched chains of
+length one include precisely those whose bottom belongs to the
+projected $J$. Write $v$ for their number. Their tops are killed
+by the projected $J'$. For the unconstrained minimum of $r+s$ omit
+all these chains and take $v=0$, whether or not the first-order
+condition holds.
+
+Use $Z$ at each vertex on the selected Jordan blocks. Include in
+full all walks with column endpoints and take zero on the remaining
+summands. This gives spaces $C_0\subseteq C$, $H_0\subseteq H$,
+split by vertices, with $MC_0\subseteq H_0$.
+In the constrained construction
+$J\subseteq C_0$ and $H_0\subseteq\im\pi$. Indeed all required
+bottom directions occur in $Z$ and the selected tops are killed
+by $J'$. In either construction
+\[
+ \dim\frac{A}{A\cap C_0}=t_1-v,\qquad
+ \dim\frac{H_0}{H_0\cap\pi I}=v,\qquad
+ g:=\dim\frac{H_0\cap\im M}{MC_0}=D_0-t_1 .
+\]
+Every included walk maps onto its entire row space, so contributes
+nothing to $g$. On the Jordan part the kernel in $C_0$ is the bottom space
+of $Z$, and the image of $H_0$ modulo $\im M$ is the projection of
+$Z$ to the tops. Since the same $Z$ occurs on both sides, their
+dimension difference gives $g$. Exactly the single bottoms from
+chains of length at least two contribute to this difference.
+
+Start $W$ with $f\sigma C_0$. Adjoin lifts in $I$ of a basis of
+$(H_0\cap\pi I)/(H_0\cap\im M)$. Finally choose $\min(g,\delta)$
+independent classes in $(H_0\cap\im M)/MC_0$. Lift them to $S$
+and add to these lifts vectors in $T$ independent modulo $S$.
+Adjoin the resulting sums to $W$. The first lifts are independent
+modulo $S+T$, and the last sums are independent modulo $S$. Hence
+$W\cap S=f\sigma C_0$. Also $C_0\subseteq C_W$ and $H_W\subseteq H_0$.
+Consequently
+\[
+ r(W)\le t_1-v,\qquad s(W)\le v+(g-\delta)_+.
+\]
+Their sum is at most $\max(t_1,D_0-\delta)=e$. In the constrained case
+\eqref{eq:cutreq21} holds as well. This proves Theorem~\ref{thm:cycle21}.
+\hfill$\square$
+
+\section{What can be recovered by adding another triple?}\label{sec:profiles24}
+
+For triples of finite cost, suppose we may add any second triple
+and ask just whether a common basis exists between the new bounds.
+This is the comparison in \eqref{residual18} with direct sum as attachment.
+For example, $B_3$ and $B_2$ both need one extra coordinate.
+Adding $F_1$ distinguishes them. Yet $B_3\oplus F_1$ and the zero
+triple give the same answer after \emph{every} addition.
+
+Write $E(X)=c(X)-\dim V$. For $h\ge2$ retain the integers
+\[
+  \lambda_h(X)=\sum_{a\le h}t_a-\sum_{a\le h-2}u_a-\delta,
+  \qquad \lambda_1(X)=0 .
+\]
+They are eventually constant. Put $F_0$ equal to a single axis with
+all lower spaces zero and all upper spaces full.
+
+\begin{theorem}\label{recover24}
+Two triples of finite cost give the same yes or no answers precisely
+when their sequences $\lambda$ agree. More precisely,
+\[
+ \max_Z\big(E(X\oplus Z)-E(Y\oplus Z)\big)
+   =\max_{h\ge1}\big(\lambda_h(X)-\lambda_h(Y)\big),
+\]
+where $Z$ ranges over triples of finite cost.
+For any eventually constant integer sequence starting with $\lambda_1=0$,
+the unique representative of least dimension, up to isomorphism,
+is obtained as follows. For each jump $j=\lambda_h-\lambda_{h-1}$
+use $j$ copies of $B_h$ if $j>0$, or $-j$ copies of $F_{h-2}$ if $j<0$.
+\end{theorem}
+
+\begin{proof}
+For the identity, $A=J$, $A'=J'$ and finiteness says $t_1=0$.
+Thus $E=\max_h\lambda_h$ by Theorem~\ref{thm:cycle21}.
+The sequences add. The jumps of $B_h$ and $F_{h-2}$ are respectively
+$+1$ and $-1$ at $h$, with no others. This proves realization.
+The bound on the difference of maxima is attained by any $Z$ realizing
+$-\lambda(Y)$. Then $E(Y\oplus Z)=0$, so even the yes or no test
+detects any strict inequality in that direction.
+
+For minimality we show that $t_a$ copies of $B_a$, $u_a$ of $F_a$
+and $\delta$ of $F_0$ actually split off. A decomposition of the
+cycle respecting $J,J'$ lifts to the triple. Indeed for $H^0=(J')^\perp$
+choose $H^0=\im M\oplus H^1$. In suitable coordinates
+\[
+ V=(C/J)\oplus H^1\oplus k^\delta,\qquad
+ \sigma x=([x],0,0),\qquad \pi([x],y,v)=Mx+y.
+\]
+To obtain these coordinates lift $H^1$ and complete $\ker\pi\cap\im\sigma$
+to $\ker\pi$. The lower spaces are column images, the upper spaces
+row kernels.
+
+It remains to separate the walk components of $J,J'$ from their
+projections onto the Jordan chains used in \S\ref{sec:orders21}.
+A walk with column endpoints has a one-dimensional kernel.
+Any functional on the kernel of the invertible-arrow part is induced
+by a map from that part to this walk. Extend the functional at one
+endpoint, where a kernel vector projects injectively, then propagate
+the forms along the walk by the invertible arrows. There is one form
+per visit, even on repeated vertices. The missing arrows at the two
+column endpoints impose no equation. This walk has zero cokernel.
+Thus adding these maps to the identity removes the walk components
+of chosen lifts of the projected $J$ without changing $J'$.
+The transposed argument handles the walks with row endpoints and $J'$.
+Now use the simultaneous choice of chains in \S\ref{sec:orders21}.
+On a chain counted by $t_a$ both kernel lines are included in
+$J,J'$, giving $B_a$ in the display. On a chain counted by $u_a$
+both are omitted, giving $F_a$. The last summand gives $F_0$.
+
+Consequently each jump $t_h-u_{h-2}$, with $u_0=\delta$,
+forces at least the indicated copies as direct summands.
+Any further nonzero summand increases dimension.
+\end{proof}
+
+Under the standing hypotheses of \S\ref{ed:single} the jumps are the positive
+order multiplicities. Thus the yes or no tests recover the entire
+list, even though the original cost sees only its size.
+For arbitrary finite-cost triples let $b=t_2$. Removing the $b$ copies
+of $B_2$ leaves dimension $N=n-5b$. Each remaining positive contribution
+to $E$ needs at least eight dimensions. Hence
+\[
+             E\le b+N/8,\qquad N\le\tfrac83(n-5E).
+\]
+Equality holds precisely for sums of $B_2$ and $B_3$.
+This gives the sharp stability bound for Theorem~\ref{cf:main}
+without assumptions on the lower span or upper intersection.
+
+% pricequestions24
+\section{The number of adaptive direct-sum tests}\label{sec:questions24}
+
+Bisection in \eqref{eq:cancellation21} locates a single unknown $B_a$.
+For any triple of finite cost in dimension at most $n$, how many
+common-basis tests recover $\lambda$? Each test adds an arbitrary
+triple to the original. We charge nothing for its dimension.
+
+\begin{theorem}\label{questions24}
+Put
+\[
+ P_n=\#\{(h,t): h\ge2,\ t\ge0,\ 3h-1+5t\le n\},\qquad
+ Q_n=\#\{(h,t): h\ge2,\ t\ge0,\ 3h-5+t\le n\},
+\]
+counting integer pairs. The deterministic worst-case costs are
+\[
+\begin{array}{lcc}
+ &\text{fixed}&\text{adaptive}\\ \midrule
+ \sum L_i=V,\ \bigcap U_i=0 &P_n&\Theta(\sqrt n)\\
+ \text{unrestricted}&P_n+Q_n& n/6+O(1).
+\end{array}
+\]
+The two fixed costs are respectively $n^2/30+O(n)$ and
+$n^2/5+O(n)$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{recover24} a question is exactly a comparison
+$\lambda\le v$ with any eventually constant integer sequence
+$v$ starting at zero. We may test just one position, using $n$
+elsewhere from position two onwards. Each upward unit at $h$
+costs $3h-1$ dimensions and each downward unit costs $3h-5$.
+Only upward jumps occur in the first row.
+
+\emph{Fixed questions.}
+A jump at $h$ costs $3(h-2)$ over and above the price of all
+units at position two. Hence for \emph{every} $j$,
+\[
+                 3(h-2)+\max(5\lambda_j,-\lambda_j)\le n.
+\]
+If $\lambda\le t$ changes truth value at $h$, some value is
+at least $t+1$. If $\lambda\le-t-1$ changes, some value is
+at most $-t-1$. For $t\ge0$ these give precisely the restrictions
+in $P_n,Q_n$. Test each threshold through its last possible
+change, starting at zero. Summing the two arithmetic progressions
+up to rounding gives the stated asymptotics.
+
+To see necessity, for each $t$ start with $t$ copies of $B_2$
+and add a single $B_h$, moving $h$ through all affordable
+positions and finally omitting this last block. Every two
+consecutive profiles must be separated. A question can separate
+only one consecutive pair on this chain, since the profiles
+are ordered. For the negative thresholds use $t$ copies of $F_0$
+and move one $F_{h-2}$ in the same way. Every separating
+question has $\min_{i\ge2}v_i=t$ on the first chain or $-t-1$
+on the second. The counts therefore add.
+
+\emph{Adaptive questions with only upward jumps.}
+Choosing any subfamily of $B_2,\ldots,B_m$ gives $2^{m-1}$
+possibilities for $m$ a small constant times $\sqrt n$.
+For the upper bound take the positions $H\le h<2H$ in turn,
+$H=2,4,8,\ldots$ up to $n$. They contain at most $k=\lfloor n/H\rfloor$
+units. From the known preceding value find each jump size by
+doubling and bisection. For $H\le\sqrt n$ this costs
+$O(H\log(2+k/H))$ by concavity of the logarithm. For larger $H$
+search instead for the positions of successive units, counting
+repetitions. Compare the cumulative count with the next desired
+value, doubling the distance from the previous position and then
+bisecting. The gaps sum to at most $H$, so this costs
+$O(1+k\log(2+H/k))$. Both sums are $O(\sqrt n)$, by summing
+$(1+j)2^{-j}$ at dyadic distance $j$ from $\sqrt n$.
+
+\emph{Adaptive questions with both signs.}
+The zero profile and
+$F_{h-2}\oplus B_{h+1}$ differ only at $h$, where the latter
+has value $-1$. Its dimension is $6h-3$. A question on the
+zero profile can distinguish at most one of these alternatives.
+This proves the lower bound.
+
+Subtract discovered jumps, translating thresholds and deducting
+dimensions as we go. Write $b$ for the remaining budget. Keep a
+certified zero prefix, initially just position one. Two comparisons
+at $n+2$ test whether the eventual value is zero.
+
+If it is nonzero, sample at distances $1,2,4,\ldots$ from the
+prefix until a nonzero value appears. Bisect the last zero--nonzero
+bracket to adjacent positions, retaining unequal statuses. This needs
+no monotonicity. If the tail is zero but some value is positive,
+find the first positive by doubling and bisection on whether the
+whole prefix is nonpositive. Again bisect between the certified
+zero and this positive value, since its predecessor could be negative.
+
+Otherwise scan forward for a value at most $-1$, stopping at
+$\lfloor(b+3)/6\rfloor$. A first negative at $h$ requires a later
+return, costing at least $6h-3$. Thus an unsuccessful scan ends
+the algorithm. In every successful search we know a whole jump
+after reading its magnitude by doubling and bisection. Subtract it
+and repeat, extending the certified prefix whenever possible.
+
+Apart from scan probes, a jump of magnitude $m$ at $j$ costs
+$O(1+\log j+\log m)$ questions. For any subset of jumps this sums
+to at most one sixth of their dimension cost plus $O(1)$.
+Indeed $m(3j-5)$ dominates six times the bound outside a fixed
+finite set and positions are distinct.
+
+Write $h$ for the last successful scan position and $H$ for the
+final unsuccessful cutoff, taking absent values as zero. Scans
+never repeat a position, so cost at most $\max(h,H)$. For $H\ge h$
+the unused budget pays up to rounding. Otherwise reserve the jump
+at $h$ and the next one found at $j>h$. The latter exists since
+subtraction made the tail nonzero. Starting the next search at $h$
+costs only $O(1+\log(j-h))$ to locate $j$, since the last sampled
+distance is at most $2(j-h)$. Including both magnitudes adds
+$O(1+\log m+\log m')$. Even two negative jumps cost at least
+$6h-7+3(j-h-1)+(m-1)+(m'-1)$ dimensions. One sixth pays for the
+scans and both searches up to an absolute constant.
+\end{proof}

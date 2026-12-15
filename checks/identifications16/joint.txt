@@ -1,0 +1,5 @@
+Toeplitz 2 4 systems 96 divisions 1536 minimal entries 328 antichain matrices 12
+Toeplitz 2 7 systems 768 divisions 98304 minimal entries 4948 antichain matrices 188
+Toeplitz 3 5 systems 896 divisions 28672 minimal entries 4046 antichain matrices 0
+Erased word lists 2688 nonempty 2356
+Exterior flag intersections 5148

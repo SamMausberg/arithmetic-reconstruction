@@ -1,0 +1,455 @@
+\newcommand\RR{\mathbb R}
+\newcommand\QQ{\mathbb Q}
+\newcommand\ETR{\exists\RR}
+
+\noindent
+Which values can a missing variance take? In a positive semidefinite
+matrix one can always increase it. If we insist on using as few
+factors as possible, the freedom to do this disappears. A different
+distinction then matters. A closed interval can occur as the entire
+space of solutions when the variances are bounded above. With the
+bounds removed it cannot occur, even up to homeomorphism.
+
+Write $A$ for the adjacency matrix of a simple graph on $n$ vertices.
+A completion is a matrix
+\[
+                   X=A+\diag x,\qquad X\succeq0 .
+\]
+With the extra restriction $x_i\le C$ this asks for a decomposition
+$CI+A=X+\Delta$ with nonnegative diagonal noise $\Delta$.
+Strictly positive noise means $x_i<C$. We count common factors by
+$\rk X$, so that changes of orthonormal frame play no role.
+Throughout the constructions below the degree is at most $16$.
+We can take $C=4096$, or any larger power of two.
+
+\begin{theorem}\label{thm:complex}
+Deciding whether some completion has $\rk X\le r$ is
+$\ETR$-complete, whether the variances are unrestricted,
+bounded by $C$, or strictly less than $C$. Moreover, for each such fixed $C$
+there is an $\epsilon>0$ for which it is NP-hard to distinguish the
+following two cases.
+\begin{enumerate}
+\item $CI+A=X+\Delta$ with $\rk X=r$, $X\succeq0$ and $\Delta\ge I$
+diagonal. No completion has rank less than $r$.
+\item Every completion has rank greater than $r+\epsilon n$.
+Even allowing errors, for all $Y\succeq0$ of rank at most
+$r+\epsilon n$ and all nonnegative diagonal $\Delta$,
+\[
+                \|CI+A-Y-\Delta\|_F\ \ge\ \epsilon\sqrt n .
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular the errors allowed are a constant fraction of the norm
+of the data. Dividing by $C$ gives correlation matrices with condition
+number at most $(C+16)/(C-16)$. It can be as close to one as desired,
+with the gap depending on this choice.
+
+Call a set \emph{primary} if it is given by a conjunction of polynomial
+equations and strict inequalities. A rational homeomorphism here uses
+rational functions over $\QQ$ in both directions, with denominators
+nowhere zero on their respective domains.
+
+\begin{theorem}\label{thm:spaces}
+Let $S$ be primary over $\QQ$. One can construct $A,r$ such that
+the space of completions of rank at most $r$ is rationally homeomorphic
+to $S$. Every such completion has rank $r$. Conversely every nonempty
+minimum rank solution space with rational data and unrestricted
+diagonal is primary, even if further symmetric entries are free.
+
+With $x_i\le C$, the same realization holds for any bounded set
+given by equations and weak inequalities over $\QQ$ in a specified
+rational box. Consequently every nonempty compact semialgebraic set
+occurs as a minimum rank solution space up to semialgebraic homeomorphism.
+\end{theorem}
+
+These results address the questions of Tun\c{c}el, Vavasis and Xu
+\cite[\S5]{tvx}. They proved $\ETR$-completeness for the unrestricted
+diagonal (P2) and for additional holes (P3), and NP-hardness with
+nonnegative noise (P1). The very large diagonal entries in their
+reduction obstruct its use for (P1) \cite[Remark~4.7]{tvx}.
+There is a small ambiguity about binary data. If even the diagonal
+of the \emph{given covariance matrix} in (P1) must be binary, the
+problem is elementary. A Gram vector is zero or a unit vector,
+and two unit vectors coincide or are orthogonal. Each all-ones block
+of order at least two costs one factor, and the singletons cost none.
+
+The proofs use three entries of the inverse of a two by two matrix.
+Section~\ref{sec:graph} explains how to read them individually, although
+every off-diagonal entry of the completed matrix is prescribed.
+Section~\ref{sec:arith} gives the arithmetic and \S\ref{sec:gap}
+estimates the price of failed equations.
+
+\section{Encoding sums and squares in an inverse matrix}\label{sec:graph}
+
+Use variables strictly between zero and one. Allow two operations,
+\begin{equation}\label{eq:language}
+                 \sum_{i=1}^k x_i=1\quad(k=2,3),
+           \qquad a=2(b+b^2).
+\end{equation}
+Repetitions are allowed. The first operation gives complements,
+equality, halving and $x+y=z$ whenever the sum is less than one.
+All added variables are determined.
+
+\begin{lemma}\label{lem:graph}
+A system \eqref{eq:language} with $s$ variables and occurrences
+has a graph on $O(s)$ vertices as in the first assertion of
+Theorem~\ref{thm:spaces}. The construction works over any ordered field.
+\end{lemma}
+\begin{proof}
+Write
+\begin{equation}\label{eq:schur}
+           X=\begin{pmatrix} B&W\\ W^\top&D\end{pmatrix}.
+\end{equation}
+Only the diagonal is free. We prescribe $B$ by blocks and set
+$r$ equal to its order. Each test uses its own pair of columns
+$u,v$ of $W$. The equation to be imposed is
+$u^\top B^{-1}v=D_{uv}$.
+
+For every occurrence of a scalar $x$ use a separate singleton block
+$[1/x]$ in $B$, with $x$ to be read from the inverse. For a sum
+test put ones in both columns at the indicated singletons and set
+$D_{uv}=1$. Link all occurrences
+of a variable as leaves of a tree whose internal vertices are
+new singleton blocks of degree three. On every edge $x,x'$ use
+a fresh singleton $y$ and the tests $x+y=x'+y=1$. A lone
+occurrence, or an unused variable with its own singleton, gets
+one complement test. Thus all the original scalars lie strictly between
+zero and one.
+
+For the second operation add a block with off-diagonal one.
+Write its inverse as
+\[
+                     \begin{pmatrix}a&-b\\-b&c\end{pmatrix}.
+\]
+Use three tests as in Figure~\ref{fig:inverse}. In the first two,
+the scalar singletons represent $1-a$ and $1-c$. Impose the
+complement relations by sum tests and set $c=1/2$ by $c+c=1$.
+The third reads $b$ directly. Each reading uses a fresh occurrence
+in the corresponding tree. The inverse formula gives
+\begin{equation}\label{eq:nonlinear}
+                        ac-b^2=b .
+\end{equation}
+Conversely these values give a positive definite block with diagonal
+$c/b,a/b$. All prescribed nonzero entries, including those in $W$,
+are ones.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.71cm,y=.51cm]
+\fill[black!7] (0,0) rectangle (2,-2);
+\draw (0,-2)--(0,0)--(2,0)--(2,-2)--cycle;
+\node at (.5,-.5) {$a$};\node at (1.5,-.5) {$-b$};
+\node at (.5,-1.5) {$-b$};\node at (1.5,-1.5) {$c$};
+\node at (1,.65) {$B^{-1}$};
+\foreach \x/\s in {2.6/{1-a},4.7/{1-c},6.8/{b}} {
+\draw[fill=black!7] (\x,-1.5) rectangle ++(1.65,1);
+\node at (\x+.825,-1) {$\s$};}
+\begin{scope}[shift={(9.4,.45)}]
+\node at (1.4,0) {on the block};
+\node at (4.5,0) {singleton};
+\node at (7.1,0) {target};
+\draw[gray] (-.05,-.5)--(7.95,-.5);
+\foreach \y/\a/\b/\x/\t in {1.15/1/1/{1-a}/1,2.25/2/2/{1-c}/1,3.35/1/2/b/0}{
+\node at (1.4,-\y) {$(e_{\a},e_{\b})$};
+\node at (4.5,-\y) {$\x$};
+\node at (7.1,-\y) {$\t$};}
+\end{scope}
+\end{tikzpicture}
+\caption{Each row specifies two columns. Both use a one at the
+listed singleton. The last test adds $b$ to the off-diagonal
+entry of the inverse, giving zero.}\label{fig:inverse}
+\end{figure}
+
+It remains to fill every position of $D$ between different pairs.
+Two such columns have at most one block in common. Indeed different
+sum tests can share only one singleton, by the use of separate
+occurrences and fresh edge variables. The three tests of a block
+have distinct singletons. If there is no common block prescribe zero.
+Otherwise the contribution $w$ is a scalar in $(0,1)$ or one of
+$a,c,-b$. Add a private singleton meeting just these two columns
+and prescribe one. Its inverse entry is forced to be $1-w>0$.
+No new overlap is introduced.
+
+In any positive semidefinite completion $B$ is positive definite.
+A kernel vector supported on a singular block would be killed by
+$W^\top$, whereas each singleton is seen and each double block
+is seen on both coordinate axes. Thus rank at most $r$ forces
+$D=W^\top B^{-1}W$, including its diagonal. This proves all the
+equations used above. Conversely this formula completes every
+solution uniquely and positively semidefinitely. The maps are rational.
+
+Count neighbours of a test through its original blocks.
+A sum of three leaves sees one other test per leaf.
+An edge test sees at most two others at its endpoint and one at
+the fresh singleton. A double-block test sees two others there
+and one at its scalar. Thus every test meets at most three others.
+Each column uses at most three original blocks, with at most six
+private singletons and six corresponding neighbours besides its partner.
+Its degree is at most $3+1+2\cdot6=16$. Rows of $B$ have smaller
+degree. This proves the size bound too.
+\end{proof}
+
+\section{Arithmetic on an interval}\label{sec:arith}
+
+Put $F(t)=2(t+t^2)$. To impose $xy=z$ in the open unit interval use
+\begin{equation}\label{eq:product}
+ F(x/16)+F(y/16)+z/64=F(x/16+y/16).
+\end{equation}
+Every partial sum is less than one on a solution. The factor $1/64$
+comes from the mixed term $4(x/16)(y/16)$.
+
+\subsection{Representing an arbitrary scalar on the open unit interval}
+Represent an arbitrary field element $t$ by
+\[
+       p=\frac12+\frac{t}{2(1+t^2)},\qquad q=\frac1{2(1+t^2)}.
+\]
+These are in the open unit interval. The equation
+$(p-1/2)^2+q^2=q/2$ there recovers exactly these pairs, with
+$t=(p-1/2)/q$. Replace an arithmetic circuit by one such pair for
+each wire. For each gate clear the positive denominators, expanding
+only that gate. Move negative terms to the other side, add one to
+both sides, and divide by a power of two exceeding the sums of the
+coefficients. This leaves two positive sums of products, each less
+than one. Constants can be built by halving and addition. Equality
+is a sum test with a common complement, and strict inequality
+specifies the positive difference uniquely. Equivalently, first
+build all integral constants in the original circuit from $0,1$
+by doubling, addition and subtraction. This keeps the number of
+tests linear in circuit size. Lemma~\ref{lem:graph} proves the first
+construction.
+
+For the converse, at the minimum $r$ require the minors of order
+$r+1$ to vanish. In $\det(tI+X)$ require strict positivity of the
+coefficients of $t^{n-1},\ldots,t^{n-r}$. These tests suffice.
+The remaining lower coefficients vanish, so there is no positive
+root and hence no negative eigenvalue. The converse follows by
+multiplying the factors for the eigenvalues. This works over an
+ordered field by passage to its real closure.
+
+In particular the germ at each solution is real algebraic over
+$\RR$, since the strict inequalities persist nearby. By Sullivan's
+theorem \cite[Theorem~1.1]{mp} every link has even Euler characteristic.
+The local Euler characteristic, one minus that of the link by
+local conic structure, is therefore odd. At an endpoint of a
+closed interval it is zero. Nor does allowing rank \emph{below}
+a given cutoff help here. If some completion has rank below the
+cutoff, increasing one diagonal gives an unbounded ray.
+
+\subsection{A fixed upper bound}\label{sec:bounded}
+Represent $t\in[-1,1]$ by $u=1/2+t/4$. For three such numbers
+with codes $u,v,w$ the rules for addition and multiplication become
+\begin{equation}\label{eq:signed}
+             u+v=w+1/2,\qquad
+             4uv+3/2=2u+2v+w ,
+\end{equation}
+respectively. Use \eqref{eq:product} for $uv$, and divide each
+side of \eqref{eq:signed} by eight before addition, using three
+copies of $1/2$ for $3/2$. The constants $0,\pm1$ have codes
+$1/2,3/4,1/4$.
+
+Here are explicit bounds. For codes between $1/4$ and $3/4$ the
+smallest product $uv$ is $1/16$. In \eqref{eq:product} the smallest
+possible $uv/64$ is $1/1024$, and the arguments of $F$ are at
+least $1/64$. The sums after division by eight in
+\eqref{eq:signed} are at most $15/32$. Thus every scalar and
+complement in these rules is at least $1/1024$. This bounds the
+singleton diagonal entries by $1024$, including the private ones.
+The double blocks have entries $c/b,a/b\le64$ on their diagonal.
+A column contributes at most three original terms of size at most
+one and six private terms of size at most two to its own
+diagonal, hence at most $15$.
+
+Set $\eta=1/C$ by successive halving. A scalar singleton now
+requires $x\ge\eta$. For a comparison $u\ge h$ with $h=1/4$
+or $1/2$ use
+\begin{equation}\label{eq:switch}
+                       u+\eta=h+v .
+\end{equation}
+The cap on the singleton for $v$ enforces the comparison. For
+valid codes satisfying it, $v\ge\eta$, and both the sum and $v$
+are at most $3/4+\eta$. Every auxiliary scalar and complement
+is at least $\eta$, so all the bounds, including those on the
+private singletons, hold. Applying this test to $u,1-u$ with
+$h=1/4$ imposes the coding interval itself.
+
+Rescale the given box into $[-1,1]^d$. After clearing denominators
+divide each polynomial by a power of two larger than the sum of
+the absolute coefficients. Its monomials, scaled terms and partial
+sums stay in $[-1,1]$. Dyadic coefficients are made by halving
+and addition within this interval. Test equality or nonnegativity
+against the code $1/2$. This proves the bounded construction.
+By triangulation \cite[Theorem~3.12]{sf:c} any compact semialgebraic
+set is semialgebraically homeomorphic to a finite complex. Realize
+it in a standard simplex by setting the products on nonfaces to
+zero. This proves Theorem~\ref{thm:spaces}.
+
+\subsection{The complexity of the exact rank test}
+For hardness use the $\ETR$-complete problem ETR-INV
+\cite[Definition~5 and Theorem~7]{aam}. Its variables $x$ are in
+$[1/2,2]$, with constraints $x=1$, $x+y=z$ and $xy=1$.
+Use $t=x/4$, so that products are tested against $1/16$.
+Impose $t=1/8+s^2$ and $t+v^2=1/2$ with fresh signed numbers.
+Every valid assignment extends with all signed numbers in
+$[-1,1]$. In the reverse direction the equations alone give
+the interval bounds, even if a purported code decodes outside
+$[-1,1]$. Thus the comparison \eqref{eq:switch} is unnecessary
+and every yes instance permits diagonal entries at most $1024$.
+All three rank tests belong to $\ETR$ by writing $X=LL^\top$
+with $r$ columns. This proves the decision assertion of
+Theorem~\ref{thm:complex}.
+
+\section{Errors in the data and the rank}\label{sec:gap}
+
+Take the bounded occurrence gap version of 3-SAT
+\cite[p.~10]{gjwx}. Each variable occurs a bounded number of
+times. Either the $m$ clauses are satisfiable or every assignment
+misses at least $\gamma m$ of them for an absolute $\gamma>0$.
+Use a signed number $t$ with $t^2=1$ for each variable. Form the
+false indicator $(1\mp t)/2$ of each literal, requiring the product
+of the three indicators to vanish. In forming a half-sum use
+halves of the summands, so no value exceeds one in absolute value.
+Build the graph by \eqref{eq:signed}, using fresh constants locally.
+Thus $n=O(m)$ after dropping unused variables. The satisfiable
+case has the advertised margin.
+
+Refer to the designated column pairs of Lemma~\ref{lem:graph} as
+tests, including the equality and complement tests. For each
+variable fix one occurrence of its code for rounding, at $1/2$.
+Each clause needs only a bounded number of tests to certify that
+the three rounded values satisfy it. Include the clause computation,
+the three Boolean checks, all their auxiliary equations and the
+paths identifying the occurrences with the chosen ones. Each test
+is used by a bounded number of clauses. In particular any values of
+the positive definite blocks giving exact readings on these tests
+make the clause true after rounding. This assertion uses only the
+displayed gate equations and the prescribed entry one in a double
+block.
+
+\begin{lemma}\label{lem:residual}
+Suppose the pivot blocks in \eqref{eq:schur} are positive definite.
+One may discard some whole blocks and all columns meeting them,
+and may discard further columns. In the remaining matrix put
+$H=D-W^\top B^{-1}W$. If $k$ surviving tests have residual
+$|H_{uv}|\ge\tau>0$, then $H$ has a diagonal submatrix of order
+at least $k/4$ with diagonal moduli at least $\tau$, using
+possibly different row and column sets.
+\end{lemma}
+\begin{proof}
+Choose a test and delete it and the at most three others
+sharing an original block. Private singletons connect only
+these neighbours.
+Use the first columns of the chosen tests as rows and the second
+as columns.
+\end{proof}
+
+For an exact completion in the no case at least a constant times
+$m$ tests must fail. Apply the lemma to all nonzero residuals
+with $\tau$ their least modulus. Block elimination gives
+$\rk X=r+\rk H$, proving the first gap with no upper bound on
+the diagonal.
+
+Now let $Y\succeq0$, $\Delta\ge0$ diagonal, and write
+\[
+       E=Y+\Delta-(CI+A),\qquad \|E\|_F<\epsilon\sqrt n .
+\]
+Fix a small constant $\rho>0$ independently of $\epsilon$.
+Mark rows of $E$ of Euclidean norm exceeding $\rho$. There are
+at most $\epsilon^2 n/\rho^2$ of them. For each singleton choose
+one column seeing it, and for each double block two seeing the
+two different axes. Drop a block if one of its indices or chosen
+columns is marked. Drop all marked columns and all columns incident
+with dropped blocks. By the degree bound this costs $O(\epsilon^2 n)$
+indices, with constants allowed to depend on $\rho$.
+
+On the surviving indices let $X_0$ have the diagonal of $Y$ and
+the prescribed off-diagonal data. Its distance from the corresponding
+principal submatrix of $Y$ is at most $\|E\|_F$. Its blocks $B$
+have all eigenvalues in a fixed interval $[\lambda,L]$ with
+$\lambda>0$ when $\rho$ is small enough. Indeed examine a single
+block of $Y$ with its one or two chosen columns, before dropping
+columns. The diagonal is between zero and $C+\rho$. In a limit
+as $\rho\to0$ we obtain a positive semidefinite matrix with identity
+coupling between the block and those columns. Its pivot block is
+nonsingular. Compactness in order at most four gives the uniform
+bounds.
+
+There is consequently a fixed $\tau>0$ such that a clause retaining
+all its tests with residuals less than $\tau$ in modulus is true
+after rounding. Otherwise on one of the finitely many local patterns
+take a converging sequence of blocks with residuals tending to zero.
+The inverse is continuous on $[\lambda,L]$ in the spectral sense.
+At the limit the Boolean codes are $1/4$ or $3/4$, so the rounded
+values eventually agree with the exact ones. Round missing codes
+arbitrarily. Discarded tests account for only $O(\epsilon^2 n)$
+clauses. Thus in the no case, for sufficiently small $\epsilon$,
+at least $c n$ surviving tests have residual at least $\tau$ for
+some $c>0$ independent of $\epsilon$.
+
+The congruence eliminating $W$ in $X_0$ has bounded operator norm,
+since $\|B^{-1}\|\le1/\lambda$ and $W$ has bounded row and column
+sums. It puts $X_0$ into $B\oplus H$. By Lemma~\ref{lem:residual}
+this has a square submatrix of order at least
+\[
+             r-O(\epsilon^2 n)+cn/4
+\]
+with least singular value at least $\min(\lambda,\tau)$. The
+corresponding transformed submatrix from $Y$ lies within
+$O(\epsilon\sqrt n)$ in Frobenius norm. If $\rk Y\le r+\epsilon n$
+its kernel on these columns has dimension at least $cn/8$ for
+small enough $\epsilon$. Evaluating the difference on an orthonormal
+basis of this kernel contradicts the distance bound. This proves
+Theorem~\ref{thm:complex}.\hfill$\square$
+
+\section{Rational factors}\label{sec:rational}
+
+A rational $X$ need not have a rational Gram factor with $\rk X$
+columns. Already $[2]$ fails. Four copies suffice. Diagonalize $X$
+by rational congruence. Each positive rational $a$ is a sum of four
+rational squares by the four-square theorem. Left multiplication
+by the corresponding quaternion has Gram matrix $aI_4$.
+
+\begin{theorem}\label{thm:rational}
+For the graphs above the following problems are each polynomial-time
+equivalent to rational solvability of integral polynomial equations,
+even on inputs promised to admit a real rank $r$ solution with noise
+at least $I$ and no real completion of smaller rank.
+\begin{enumerate}
+\item Is there a rational completion of rank at most $r$?
+\item Is there one of the form $LL^\top$ with $L\in\QQ^{n\times r}$?
+\end{enumerate}
+Each assertion holds for unrestricted diagonal, nonnegative noise
+or strictly positive noise.
+\end{theorem}
+\begin{proof}
+For an integral polynomial $f$ homogenize it to $F(u,h)$ of positive
+degree, so $F(u,h)=h^d f(u/h)$ when $h\ne0$. Impose
+\[
+  F(u,h)=0,\qquad \sum u_i^2+h^2=h,\qquad
+  \frac12-y^2=\frac{h^2}{4}\sum_{j=1}^4 v_j^2 .
+\]
+The choice $u=h=0$, $y=1/\sqrt2$, $v=0$ always works over $\RR$.
+Over $\QQ$ the last equation excludes $h=0$. Conversely for a
+rational zero $x$ take $h=1/(1+\sum x_i^2)$, $u=hx$. Choose
+rational $y$ just below $1/\sqrt2$ so
+$0<4(1/2-y^2)/h^2<1$, then use four squares. All these coordinates
+are in $[-1,1]$. Encode the equations as in \S\ref{sec:bounded}
+without the comparison tests. Polynomial size follows by repeated
+squaring of monomials and binary evaluation of dyadic coefficients,
+with $f$ given as a list of terms. This proves the first reduction
+with room to spare in the noise. For the second take four disjoint
+copies and budget $4r$. Each copy already needs rank $r$, and the
+four-square argument supplies rational factors in the yes case.
+
+In reverse, rational positive semidefiniteness of rank at most $r$
+is expressed by a rational congruence from a nonnegative diagonal
+of length $r$, allowing a rectangular matrix. Express nonnegativity
+by four squares and strict positivity by also requiring an inverse.
+For rational loadings use their defining equations directly.
+Auxiliary variables keep the system polynomial in size.
+\end{proof}
+
+Thus either claim of undecidability for rational zeros in
+\cite[main theorem]{oai} or \cite[Corollary~1.2(3)]{bb} implies
+undecidability in Theorem~\ref{thm:rational}. The equivalences
+themselves use neither result.

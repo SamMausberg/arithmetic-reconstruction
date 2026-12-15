@@ -1,0 +1,1051 @@
+\begingroup
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\kk}{\overline{k}}
+
+\section{The local algebra of a supersingular square}\label{app15}
+\subsection{Thirty-six kernels with one specialization}\label{p15-sec1}
+Over a field of characteristic zero a principally polarized abelian surface has forty geometric Lagrangian subgroups in its $3$-torsion. Each gives an isogeny of degree nine. Fix $E:y^2=x^3-x$ over $W(\F_9)$. Give $E^2$ its product polarization and reduce the kernels at $3$. Four stay separate. The other thirty-six have the same reduction.
+
+The local ring at their common specialization retains all thirty-six choices as a multiplicity. Put $k=\F_9$. In the special fibre of the flat closure the ring has the presentation
+\begin{equation}\label{p15-eq:three}
+ \frac{k[u,v,w]}{(uvw,\ u^3v-uv^3,\ u^3w-uw^3,\ v^3w-vw^3,\ u^4+v^4+w^4)} .
+\end{equation}
+The cubic has a simple explanation. A point of $\PP^2(\F_3)$ is off the conic $u^2+v^2+w^2=0$ precisely when at least one coordinate is zero. The fourth powers record a common ramification index.
+
+Keeping the equation $E:y^2=x^3-x$, let $p\equiv3\bmod4$ be prime, $k=\F_{p^2}$, $R=W(k)$ and $G=E[p]$. Put $S=\Lag(G^2)$, the scheme of isotropic subgroups of order $p^2$, and let $Z$ be the schematic closure of its generic fibre. Write $K_0=\ker(F_{E_k})^2$, where $F$ is relative Frobenius. Set
+\[
+ U=\{[u:v:w]\in\PP^2(\F_p):u^2+v^2+w^2\ne0\},\qquad
+ g=u^{p+1}+v^{p+1}+w^{p+1}.
+\]
+Let $I(U)$ be the homogeneous ideal of these $p^2$ points over $k$.
+
+\begin{theorem}\label{p15-1}\label{p15-main}
+The special fibre $Z_k$ consists of $p+1$ reduced $k$-points and a local scheme at $K_0$ of length $p^2(p+1)$. For the local algebra $A=\OO_{Z_k,K_0}$ with maximal ideal $\m$, there are isomorphisms
+\begin{equation}\label{p15-eq:main}
+ A\ \simeq\ \gr_{\m} A\ \simeq\ k[u,v,w]/(I(U),g).
+\end{equation}
+At $p=3$ the algebra $A$ itself is given by \eqref{p15-eq:three}.
+\end{theorem}
+
+\illustration{conic}{At $p=3$ the nine points off the conic are on the three coordinate lines. Each represents four generic kernels. The four scalar graphs have distinct specializations elsewhere.}
+
+The proof separates two issues. Interpolation modulo $p$ determines the products of leading forms in $\gr_{\m} A$. To obtain the same equations in $A$ one must also control terms of higher order. At $3$ the nilpotence of $\m$ suffices. For all odd primes we give the additional argument in Corollary~\ref{p16-7}, using the matrix inverse modulo $p^2$ of Lemma~\ref{p18-inverse}. That argument works over $W(\F_{p^2})$ and requires no enumeration. By Theorem~\ref{p17-class}, when $p\ge5$ no such identification over the algebraic closure can respect the full unitary action.
+
+\subsubsection{The integral model}
+Section~\ref{app12} constructs a lattice in a Heisenberg representation that separates all the generic systems of lines. Here the integral model is prescribed by the elliptic curve. By Section~\ref{app13} one may also use the corresponding integral theta action and its commuting contraction equations. One must then take the flat closure. The full special fibre of $S$ has infinitely many geometric points, as we will see. Theorem~\ref{p15-main} concerns the closure for this fixed lift of the source abelian surface.
+
+\subsection{The scalar graphs}\label{p15-sec2}
+Write $q=p^2$, $h=p+1$ and choose $i\in R$ with $i^2=-1$. The automorphism $(x,y)\mapsto(-x,iy)$ supplies an action of $\Z[i]$ with Rosati involution complex conjugation. On $G$ this gives the field $k$, with involution $z\mapsto\bar z=z^p$. We choose the identification with the residue field by the action on the tangent line. The trace of Frobenius over $\F_p$ is zero, by pairing $x$ with $-x$ in the character sum. Thus $E_k$ is supersingular, including at $3$. We use the usual height and formal group criteria for supersingularity \cite[Chs.~IV, V]{15-silverman}.
+
+\begin{lemma}\label{p15-2}\label{p15-coord}
+There is an augmented coordinate $t$ such that
+\[
+ \OO(G)=R[t]/(t^q-c t),\qquad v_p(c)=1,\qquad
+ [z]^*t=[z]_{\rm T}t\quad(z\in k^\times),
+\]
+where the subscript denotes the Teichm\"uller representative. If $\lambda^{q-1}=c$, then $t(P)=\lambda[z]_{\rm T}$ identifies the geometric generic points additively with $k$.
+\end{lemma}
+\begin{proof}
+Apply the averaging argument of Lemma~\ref{coord} with the integral scalar action just constructed. All its operations are over $R$ since the Teichm\"uller roots already lie there. Equivalently one may check the parameter valuation $1/(q-1)$ after unramified extension to $W(\kk)$, where Lemma~\ref{unram} applies.
+\end{proof}
+
+\begin{proposition}\label{p15-3}\label{p15-endo}
+For every finite extension of the fraction field of $R$ with ring of integers $R'$ and every $n\ge1$,
+\[
+                 \End_{R'}(E[p^n])=(\Z/p^n\Z)[i].
+\]
+In particular a generic graph in $G^2$ extending as a graph after any finite extension is scalar. The scalar Lagrangian graphs are exactly those with $z^{p+1}=-1$.
+\end{proposition}
+\begin{proof}
+An endomorphism of $G$ over $R'$ pulls $t$ back to an integral polynomial with zero constant term. Dividing its values by $\lambda$ and reducing leaves only the linear term. By Lemma~\ref{p15-coord} its effect on the labels is therefore multiplication by a scalar in $k$. Equality on the generic fibre implies equality integrally by flatness.
+
+At the next levels subtract a Gaussian integer lifting the scalar on $G$. The difference kills $G$ and hence factors through $[p]:E[p^n]\to E[p^{n-1}]$. Its image lands in $E[p^{n-1}]$ since the source of the induced map is killed by $p^{n-1}$. Induction gives surjectivity of the asserted action. It is faithful since a Gaussian integer prime to $p$ acts invertibly and $[p^{n-1}]$ is nonzero. Finally the pullback of the product pairing to a scalar graph has multiplier $1+z\bar z$.
+\end{proof}
+
+Over $\kk$ the only subgroup of order $p$ in $G_k$ is $\alpha_p=\ker F$. Indeed its algebra must be the unique length-$p$ quotient of $\kk[t]/t^q$. Any Lagrangian with one projection an isomorphism is the graph of an anti-isometry by perfectness of the pairing. Otherwise both projections have nontrivial kernels. Their product has order at least $p^2$, forcing the subgroup to equal $K_0$. A graph in the special fibre can be the reduction of an integral subgroup only if the latter is itself a graph, by the determinant test. Proposition~\ref{p15-endo} now shows that precisely the $p+1$ scalar graphs occur. They remain distinct on tangent lines.
+
+For comparison, over $\kk$ there is a family of additional graphs through each scalar graph. Let $\rho:G_k\to\alpha_p$ be the quotient and $\iota:\alpha_p\to G_k$ the inclusion. For $b\in\kk$, put $N_b=\iota[b]\rho$ using the additive coordinate of $\alpha_p$. The adjoint of $N_b$ is $-N_b$. Indeed identify the quotient with the Cartier dual of the kernel by the alternating pairing. A map from $\alpha_p^D$ to $\alpha_p$ is symmetric under the standard self-duality of $\alpha_p$ (the truncated exponential pairing), and interchanging the arguments of the alternating pairing gives the sign. Since $N_b^2=0$, $1+N_b$ is an isometry. Composing with a scalar anti-isometry gives the asserted distinct graphs. The parameter $b\ne0$ is invisible on tangent lines but changes the homomorphism.
+
+The number of geometric generic Lagrangians is $(p+1)(p^2+1)$, by counting pairs of a line and a Lagrangian containing it. The closure is finite flat by the argument in Section~\ref{app14}. After a splitting extension it is the schematic union of the sections. Henselian decomposition therefore gives one reduced special point for each scalar graph and length $p^2(p+1)$ at $K_0$.
+
+There is a further distinction here. Over any finite unramified extension the polynomial $T^{q-1}-c$ is Eisenstein. Inertia acts by the full group $k^\times$ on the labels, simultaneously in both factors. Only the $k$-lines can be invariant. Thus the scalar graphs are all the integral Lagrangians over such an extension. Section~\ref{app14} implies that they already exhaust the image of reduction from level $p^2$ to level $p$ over that base.
+
+\subsection{A projective plane in the generic fibre}\label{p15-sec3}
+Identify the geometric points of $G^2$ with $k^2$ as in Lemma~\ref{p15-coord}. Up to a nonzero scalar the alternating form is
+\[
+             (x,y)\longmapsto\bar x^{\,t}y-x^t\bar y ,
+             \qquad x,y\in k^2 ,
+\]
+since each factor has dimension two over $\F_p$ and the pairings agree. The nonscalar Lagrangians are $\F_p$-planes spanning $k^2$ over $k$. For such a plane choose a matrix $B$ with columns an $\F_p$-basis. Set $M=\bar B B^{-1}$. Equivalently the plane is cut out by
+\[
+                        \bar x=Mx .
+\]
+Thus $M$ determines the plane. Isotropy says precisely $M^t=M$, and $\bar M M=1$. Here bars act entrywise.
+
+\begin{lemma}\label{p15-4}\label{p15-conic}
+In suitable linear coordinates the matrices $M$ are the points
+\[
+ \mathcal P=\{\eta r:\ [r]\in U,\ r\in\F_p^3\setminus\{0\},\
+                  \eta^{h} Q(r)=1\},\qquad Q(r)=r_1^2+r_2^2+r_3^2 .
+\]
+Inertia acts by the $h$ scalars of norm one on each projective class.
+\end{lemma}
+\begin{proof}
+The adjugate is linear on two by two matrices. The fixed vectors of the semilinear involution $M\mapsto\adj(\bar M)$ on symmetric matrices have the form
+\[
+     J(u,v,w)=
+     \begin{pmatrix}u+iv&iw\\ iw&u-iv\end{pmatrix},
+                 \quad u,v,w\in\F_p.
+\]
+Its determinant is $Q$. For a symmetric unitary $M$, $\adj(\bar M)$ is proportional to $M$, so in the $J$-coordinates the projective point is rational over $\F_p$ (take ratios). Unitarity now reads $\eta^h Q(r)=1$. The smooth conic has $p+1$ points, for instance by the norm map in the chart $w=1$, with none at infinity. Each remaining point has $h$ representatives satisfying this norm equation. Their number equals the number of nonscalar planes, proving surjectivity. Scaling the plane by $z\in k^\times$ multiplies $M$ by $z^{p-1}$.
+\end{proof}
+
+\subsection{Three functions on the closure}\label{p15-sec4}
+Let $C$ be the finite free local $R$-algebra of the factor of $Z$ at $K_0$, so $A=C/pC$. Write $x,y$ for the two copies of $t$. On the universal subgroup over $C$ the monomials $x^a y^b$ with $0\le a,b<p$ form a basis by reduction. Expand $x^p,y^p$ in this basis. Let $D$ be the matrix of their linear coefficients, so that the linear part of the column of powers is $D(x,y)^t$.
+
+\begin{lemma}\label{p15-5}\label{p15-generators}
+The three entries $D_{11},D_{12},D_{22}$ generate $C$ as an $R$-algebra.
+\end{lemma}
+\begin{proof}
+We give the argument for any number of factors, for use in Section~\ref{app16}. In the special Hopf algebra the nonlinear terms of $\Delta t$ have degree $q$ by scalar weights. Thus $t^p$ is primitive, as is $t$ modulo $t^p$. On a first-order deformation of $(\ker F)^d$ the powers $t_i^p$ are $\epsilon$ times primitives on $(\ker F)^d$, hence linear there by comparison in degree one of the second tensor factor. The equations
+\[
+                    r_i=t_i^p-\epsilon\sum_j a_{ij}t_j
+\]
+generate the ideal $I$, since the bounded monomials span their quotient and form a basis on the deformation.
+
+The product Weil pairing identifies functions with their dual. In one factor $t^j$ pairs with $t^l$ only if $j\equiv pl\bmod(q-1)$ by scalar adjunction. Thus $t^p$ pairs only with $t$ and conversely. The values are nonzero and opposite since transposition composes self-duality with inversion. Pairing with $1$ is the counit. It follows that the rows with $a$ replaced by $a^t$ annihilate $I$. Indeed the two contributions on $r_j$ cancel, and a positive-degree multiple has no linear term, nor any pure $p$th power modulo $\epsilon$.
+
+For a Lagrangian, $I^\perp$ consists of functions from the quotient by its annihilator, by Cartier duality. Its augmentation-zero part therefore lies in $I$. Subtracting the transposed rows gives $a=a^t$ by independence. Thus the upper entries detect every tangent vector, so span $\m/\m^2$ on the closure. Their products span successive powers modulo the next, and Nakayama lifts generation to $C$.
+\end{proof}
+
+\begin{lemma}\label{p15-6}\label{p15-leading}
+Write $\theta=\lambda^{p-1}$, so $\theta^h=c$ with $v_p(c)=1$. On a nonscalar section indexed by $M$ all four entries of $D$ are $\theta$ times elements of $R$. The matrix of these elements reduces to $M$. Simultaneously scaling the plane by $z$ multiplies $D$ by $[z]_{\rm T}^{p-1}$.
+\end{lemma}
+\begin{proof}
+Again in any dimension, divide each coordinate by $\lambda$ to obtain the Teichm\"uller representatives of its labels. The evaluation matrix of the bounded basis monomials in these rescaled coordinates is invertible over $R$. Indeed modulo $p$ they are a basis of functions on the plane. In the $\F_p$-parameters the associated graded for total degree is the polynomial ring modulo the individual $p$th powers. Linear substitution by $B$ acts invertibly on that ring.
+
+Interpolate the $p$-th powers of the rescaled coordinates in this basis. The coefficients are in $R$. Their linear part reduces to $M$ by $\bar x=Mx$ on the labels. Undoing the rescaling multiplies the linear coefficients by $\lambda^{p-1}$. The last assertion follows by the same rescaling calculation.
+\end{proof}
+
+\subsection{From interpolation to the local algebra}\label{p15-sec5}
+Make the invertible change of the three generators in Lemma~\ref{p15-generators} prescribed by $J^{-1}$ in Lemma~\ref{p15-conic}, lifting $i$ to $R$. Denote the resulting triple by $X$. On one section over each point $P\in U$ we now have
+\[
+             X(P)=\theta\,b_P,\qquad b_P\in R^3,\qquad
+             b_P\bmod p=\eta_P r_P .
+\]
+On the other sections in its orbit the triple differs by a Teichm\"uller $h$-th root of unity. Equality of elements of $C$ can be checked on these sections and their orbits, since $C$ is flat with reduced generic fibre.
+
+Put $H=k[u,v,w]/I(U)$ and $r_d=\dim_k H_d$, with $r_d=0$ in negative degrees. Evaluation of homogeneous forms of degree $d$ at the vectors $\eta_P r_P$ has rank $r_d$ since the rescalings are nonzero.
+
+\begin{lemma}\label{p15-7}\label{p15-interp}
+We have $I(U)_d=0$ for $0\le d<p$ and $r_d=p^2$ for $d\ge 2p-1$.
+\end{lemma}
+\begin{proof}
+A nonzero homogeneous form of positive degree $d<p$ vanishes at most at $dp+1$ rational points. If it has a rational line factor, use that line at infinity and the affine polynomial bound on the remaining factor. Otherwise count along the $p+1$ lines through one zero, obtaining at most $1+(p+1)(d-1)$. Both bounds are below $p^2$. For the other assertion move any rational point to $[1:0:0]$. The form
+\[
+      u^{d-2p+2}(u^{p-1}-v^{p-1})(u^{p-1}-w^{p-1})
+\]
+isolates it when $d\ge2p-1$.
+\end{proof}
+
+\begin{proof}[Proof of the graded assertion of Theorem~\ref{p15-main}]
+Apply the general interpolation criterion of \S\ref{p18-sec2}, proved independently of the surface calculation. On the residue points $\eta_P r_P$ and their scalar translates, $g=1$. Thus degree $d$ evaluations already contain degrees $d-h,d-2h,\ldots$ of the same character. Passing to highest parts gives $H/(g)$ as the graded algebra of this set. Indeed there is a surjection, and $g$ is regular on $H$ since it misses every projective point. The dimensions $r_d-r_{d-h}$ sum to $hp^2$ by Lemma~\ref{p15-interp}, exactly the number of points.
+
+The first relation has degree at least $p$ by the same lemma and character separation. The last nonzero degree is at most $2p-2+h<p+2h$. Proposition~\ref{p18-criterion} therefore gives the graded assertion. In particular each homogeneous relation of degree $d$ evaluates into $\m^{d+h}$, since all generators have weight one modulo $h$ under scalar multiplication.
+\end{proof}
+
+\subsection{Specialization at three}\label{p15-sec6}
+The ranks $r_d$ are dimensions of projective Reed--Muller codes punctured on a conic. We give an elementary computation to make the formula explicit. For background on the full plane see \cite{15-code}.
+
+\begin{proposition}\label{p15-8}\label{p15-hilbert}
+For $d\ge0$ one has
+\[
+ r_d=
+ \begin{cases}
+ \binom{d+2}{2},&0\le d<p,\\
+ p^2-\binom{l+2}{2}+\min(p+1,2l+1),&
+        p\le d\le 2p-2,\quad l=2p-2-d,\\
+ p^2,&d\ge 2p-1 .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Only the middle range remains. On the full plane choose one rational representative of each point. The spaces of evaluations of degrees $d$ and $l$ are orthogonal. Their products have degree $2(p-1)$, so summing over all nonzero vectors gives $p-1$ times the projective sum. The vector sum is zero on each monomial, since some exponent is either zero or not a positive multiple of $p-1$.
+
+These two spaces are exact orthogonal complements. Here are details of the dimension count. Polynomial functions on $\F_p^3$ have the basis of monomials with exponents from $0$ to $p-1$. The degree $d>0$ evaluations span exactly the positive total degrees at most $d$ congruent to $d$ modulo $p-1$ in this basis. Indeed any such monomial can be raised to degree $d$ by adding multiples of $p-1$ to a positive exponent. With the upper cutoff removed this character space on nonzero vectors has dimension $p^2+p+1$, one value per line. The excluded monomials have degree $d+p-1$ in the middle range. Complementing the three exponents in $p-1$ identifies them with monomials of degree $l$. There are $\binom{l+2}{2}$ of these, the full dimension at degree $l$.
+
+The orthogonal complement after puncturing consists of the degree $l$ evaluations that vanish on the conic, restricted to $U$. Restriction to the conic has rank $\min(p+1,2l+1)$. Indeed the quadratic parametrization by $\PP^1$ gives all binary forms of degree $2l$, and evaluation at $p+1$ distinct points has the claimed rank by interpolation. Subtracting the dimension of the complement proves the result.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{p15-eq:three}]
+When $p=3$ the Hilbert function $r_d-r_{d-4}$ is
+\[
+                 1,\ 3,\ 6,\ 9,\ 8,\ 6,\ 3,\ 0,\ldots .
+\]
+Thus $\m^7=0$ by Nakayama's lemma. In the proof of the graded assertion every relation from $I(U)$ of degree $d$ actually evaluates into $\m^{d+4}$, and $g$ evaluates into $\m^8$. Since $d\ge3$ these relations vanish in $A$ itself. The surjection $H/(g)\to A$ is an isomorphism by length.
+
+At three the conic has complement the union of the three rational coordinate lines. Thus $uvw$ vanishes there and is nonzero on the conic. The generator argument in Theorem~\ref{p15-soc} below gives precisely the remaining three binomials. It uses only Proposition~\ref{p15-hilbert} and is independent of this presentation.
+\end{proof}
+
+\subsection{The integral index}\label{p15-sec7}
+One can also measure the failure of the generic branches to separate before reduction. Let $\widetilde C$ denote the normalization of $C$ in $C[1/p]$.
+
+\begin{corollary}\label{p15-9}\label{p15-smith}
+For $h=p+1$ and $m_d=r_d-r_{d-h}$ the elementary divisors of $C\subset\widetilde C$ are
+\[
+           p^{\lfloor d/h\rfloor}\quad
+                 \text{with multiplicity }m_d\quad(d\ge0).
+\]
+Consequently
+\[
+ v_p(\operatorname{disc} C)=p^2(h-1)
+                           +2\sum_{d\ge0}m_d\lfloor d/h\rfloor .
+\]
+\end{corollary}
+\begin{proof}
+The field of each orbit is the extension generated by $\theta$. Indeed the labels are split by $\lambda$, and the stabilizer of a nonscalar plane consists of the $p-1$ scalars fixing $\theta$. Hence $\widetilde C=\prod_{P\in U}R[\theta]$, by the Eisenstein equation for $\theta$.
+
+The graded assertion gives equality in Theorem~\ref{branchdefect15}, with evaluation dimensions $r_d$. This gives the stated divisors. Each polynomial $T^h-c$ contributes $h-1$ to the discriminant valuation, and the index enters squared.
+\end{proof}
+
+At $p=3$ the list consists of nineteen units and seventeen entries of valuation one. Thus $3\widetilde C\subset C$ and the discriminant exponent is $61$. The last graded piece at $3$ contains three independent elements killed by $\m$. At larger primes it has dimension one, and two further socle classes occur in lower degrees.
+
+\subsection{Three socle classes}\label{p15-sec8}
+The socle of a local algebra $A$ is the subspace annihilated by its maximal ideal. Give it the filtration induced by $\m^j\subset A$.
+
+\begin{theorem}\label{p15-10}\label{p15-soc}
+The socle of $A$ has dimension three. Its filtration degrees, with multiplicity, are
+\[
+                    2p,\qquad (5p-3)/2,\qquad 3p-3 .
+\]
+The leading forms give an isomorphism
+$\gr(\operatorname{soc} A)\simeq\operatorname{soc}(\gr_{\m} A)$.
+\end{theorem}
+
+\begin{proof}
+\emph{One equation for the deleted conic.}
+Set $S=k[u,v,w]$, $D=3(p-1)/2$. The ideal of the full rational plane is generated by the three binomials $x^py-xy^p$ for distinct pairs of coordinates \cite{15-plane}. We claim that $I(U)$ needs just one further generator, of degree $D$.
+
+Modulo the full plane ideal, a form vanishing on $U$ is a function supported on the conic. For $p\le d\le2p-2$ the orthogonality calculation in Proposition~\ref{p15-hilbert} gives this space dimension
+\[
+                \max(0,p-2l)=\max(0,2(d-D)+1),
+                \qquad l=2p-2-d.
+\]
+At $d=D$ a nonzero such function is nonzero at every point of the conic. Otherwise it would give a dependence on at most $p$ columns of the evaluation matrix of binary forms of degree $p-1$, contrary to interpolation. Choose a form $F$ representing it. The multiples of $F$ in degree $D+j$ span dimension $\min(p+1,2j+1)$ on the conic by the same parametrization. This is the required dimension through $2p-2$ and fills all $p+1$ positions thereafter. No lower degree was missed by Lemma~\ref{p15-interp}. The four generators are minimal. For $p\ge5$ this follows from $D\ge p+1$ and independence in the first degree. For $p=3$ take $F=uvw$ and observe that no term of a binomial contains all three variables.
+
+\emph{The graded calculation.}
+Use Koszul homology $K_i$ on $u,v,w$ with each exterior generator in degree one. Write $P_M(z)$ for the Hilbert series of a graded vector space $M$. For $H=S/I(U)$ we have
+\[
+ K_0(H)=k,\quad K_1(H)=I(U)/(u,v,w)I(U),\quad K_3(H)=0.
+\]
+The middle identity follows by applying the Koszul complex to $0\to I(U)\to S\to H\to0$, since the variables form a regular sequence on $S$. The last follows because $g$ acts injectively on $H$. Taking the alternating sum of the four terms of the complex gives
+\[
+\begin{aligned}
+ P_{K_2(H)}(z)
+   &=(1-z)^3\sum_{d\ge0} r_d z^d-1+3z^{p+1}+z^D\\
+   &=z^{p+2}+z^{D+2}+z^{2p-1}.
+\end{aligned}
+\]
+The last equality is the third finite difference of Proposition~\ref{p15-hilbert}. Multiplication by each variable is null-homotopic on the Koszul complex by exterior multiplication. Thus $g$ kills homology. The exact sequence for $H\xrightarrow{g}H\to H/gH$ now identifies $K_3(H/gH)$ with $K_2(H)$ shifted up by $p+1$. Top Koszul homology is the socle shifted up by three. This proves the three degrees for $\gr_{\m} A$.
+
+\emph{Returning to the local algebra.} We check the lifting of the socle directly, independently of the presentation in Corollary~\ref{p16-7}.
+A leading form of a socle element lies in the graded socle. For the converse represent a homogeneous graded socle element of degree $d$ by a form $f$. For each coordinate $x$, the form $xf$ belongs to $(I(U),g)$. The evaluation argument in the proof of Theorem~\ref{p15-main} sends every homogeneous relation of degree $e$ into $\m^{e+h}$, including multiples of $g$. Hence
+\[
+             x(X)f(X)\in\m^{d+1+h}=0,
+\]
+since $d\ge2p$ and the last degree is $3p-3$. The three coordinates generate $\m$. Thus $f(X)$ itself supplies the required lift.
+\end{proof}
+
+\illustration{tails}{At $p=7$ the last graded piece has dimension one. Comparing the first and last three pieces rules out a perfect pairing. The three socle classes occur in degrees $14,16,18$.}
+
+\subsubsection{The integral ring}
+For any such finite flat local $R$-algebra $C$ with special fibre $A$ and residue field $k$, let $C^*=\operatorname{Hom}_R(C,R)$. Reduction gives $C^*/pC^*=\operatorname{Hom}_k(A,k)$. Under evaluation the annihilator of $\m\operatorname{Hom}_k(A,k)$ in $A$ is precisely $\operatorname{soc} A$. Nakayama's lemma therefore gives
+\[
+ \text{minimum number of generators of $C^*$ over $C$}
+                      =\dim_k\operatorname{soc} A .
+\]
+Here the answer is three. In particular $A$ is neither Gorenstein nor a local complete intersection. Section~\ref{app16} gives the same result at every odd prime for the surface factors there.
+
+\subsubsection{A calculation in characteristic three}
+The linearization in Lemma~\ref{p15-coord} permits a direct calculation over Gaussian integers modulo $81$. Here one can choose $c=3$. Indeed for the parameter $t_0=-x/y$ the division equation is $3x^4-6x^2-1=0$. Hence $x^{-4}/3=1-2x^{-2}$ reduces to $1$ at every nonzero torsion point, as does $t_0^8 x^4=(1-x^{-2})^{-4}$. The averaged parameter with the same leading term has $c/3\equiv1\bmod3$. Rescale it using Hensel's lemma for eighth powers.
+
+The calculation interpolates both cubes on each plane. In each of the four powers of $\theta$ it selects a basis by elimination on the rescaled evaluations. Dividing out the single possible factor of $3$ in Corollary~\ref{p15-smith} leaves enough precision to compute products modulo $3C$. The observed basis degrees are
+\[
+\begin{array}{c|c|c}
+ \text{power of }\theta &\text{degrees and multiplicities}&
+                  \text{nonunit elementary divisors}\\ \hline
+ 0&0\ (1),\ 4\ (8)&8\\
+ 1&1\ (3),\ 5\ (6)&6\\
+ 2&2\ (6),\ 6\ (3)&3\\
+ 3&3\ (9)&0
+\end{array}
+\]
+All $108$ products of a generator with a basis element belong to the lattice. All five expressions in \eqref{p15-eq:three} vanish after quotienting it by $3$. This checks the multiplication separately from the count of planes.
+
+\subsubsection{Checking the socle by evaluation}
+The scripts in \texttt{checks/15} enumerate the planes and compute ranks at $3,7,11$, then check the coordinates at three. The file \texttt{socle.py} independently computes the graded socle at $3,5,7,11$ by multiplying evaluation spaces by the coordinates modulo $g$. Section~\ref{app16} extends the geometric argument to unramified superspecial lifts with algebraically closed residue field.
+
+% branches
+\subsection{Restriction to a set of branches}
+One can observe the normalization in Corollary~\ref{p15-smith} one branch at a time. A branch gives all $h$ coefficients in the power basis of $R[\theta]$. At $p=5$ use the surface of Corollary~\ref{p16-7} below.
+
+\begin{proposition}\label{branchprecision}
+In the image of $C$ in $\widetilde C/p^s\widetilde C$, a set of branches determines every element if and only if restriction to those points is injective on the degree $hs-1$ evaluation space on $U$. The minimum number of chosen branches is $r_{hs-1}$, equal to $r_p$ at $s=1$ and $p^2$ thereafter.
+
+At $s=1$ the smallest number of branch erasures that can prevent recovery is $p-2$. Every set of $p-2$ off-conic points on a secant fails. These are all minimum failures except at $p=5$, when there are also four triples on each external line.
+\end{proposition}
+\begin{proof}
+The proof of Corollary~\ref{p15-smith} identifies $V_{s-1}$, in the notation of Proposition~\ref{coordinatecount}, with the direct sum over $0\le j<h$ of the evaluation spaces of degrees $j+(s-1)h$ on the vectors $\eta_P r_P$. A nonzero word of any of these degrees supported on erased points gives one in the top degree. Multiply by a power of a linear form nonzero at some point of its support. Thus the top degree alone tests injectivity. Take independent rows there and use Proposition~\ref{p15-hilbert}.
+
+For $s=1$ the top degree is $p$. Pointwise rescaling leaves supports unchanged, so use rational representatives. The product of the equations of all but one of the $p+1$ lines through a point $Q$ off the conic is supported on the omitted line away from $Q$. Taking that line to be a secant gives $p-2$ points of $U$. For $p=3$ this suffices, since every off-conic point lies on a secant. Indeed at most two tangents pass through it and one may join it to any remaining conic point.
+
+Suppose $p\ge5$. The dual space computed in Proposition~\ref{p15-hilbert} includes the conic equation times all forms of degree $p-4$. On at most $p-3$ points of $U$ these interpolate arbitrary values. To isolate a point, take one line through each other point avoiding it, and complete the degree by further lines avoiding it. On $p-2$ noncollinear points the same argument works, since for each chosen point two others lie on a line avoiding it. This is the elementary dependence criterion of Couvreur \cite[Props.~6.1--6.2]{couv}. Thus a minimum support lies on a line $L$.
+
+For $p\ge7$ we show that on a nonsecant the restrictions of the dual forms include \emph{all} forms of degree $p-2$ on $L$ vanishing at its rational points on the conic. Write $Z$ for the intersection of $L$ with the conic, a scheme of length two. Modulo multiples of the conic equation it suffices to prescribe the restriction to $Z$. On the parametrized conic the forms of degree $p-2$ give all binary forms of degree $2p-4$. Those vanishing on its rational points are
+\[
+                        (X^pY-XY^p)H,\qquad \deg H=p-5 .
+\]
+Here $H$ can take arbitrary values on the length-two scheme, since $p-5\ge1$. The first factor is a unit on a conjugate pair and has a simple zero at a rational point of tangency. The products thus give exactly the required restrictions on $Z$. Lifting to the plane and correcting by multiples of the conic equation proves the assertion. On either nonsecant these restrictions interpolate arbitrary values at $p-2$ off-conic points, by interpolation on a line. This rules out such a support. On a secant the construction through $Q$ gives every indicated set, including at $p=5$.
+
+At $p=5$ the tangent argument still works, since a constant $H$ suffices for the one value at the point of tangency. For an external line take the conic $XZ=Y^2$ and the line $X=2Z$. This loses no generality. The two intersections form a conjugate pair, and affine changes of the parameter on the conic carry any nonrational quadratic point to any other. These changes act on the plane by the symmetric square.
+
+The cubics vanishing on the rational conic are its equation times the linear forms, together with the span of $Y(X^2-Z^2)$, which restricts to the binary sextic above. On the external line, divide the evaluations by the conic equation and rescale the last column. The dual rows in coordinates $t=Y/Z$ become
+\[
+              (1,t,t/(2-t^2))\quad(t\in\F_5),\qquad(0,1,0)\quad(t=\infty).
+\]
+The last coordinates at $0,1,2,3,4$ are $0,1,-1,1,-1$. Two equal heights give a dependence with infinity. Among the finite rows the only collinear triples pass through the origin. Hence the four triples are
+\[
+     \{0,1,4\},\quad \{0,2,3\},\quad \{1,3,\infty\},\quad \{2,4,\infty\}.
+\]
+\end{proof}
+
+In Section~\ref{app20} the same test on a full affine grid determines even the cyclic summands of the ambiguity for a worst placement of prescribed precisions.
+
+\subsection{The least rank for recovering the closure}
+Proposition~\ref{branchprecision} concerns restriction of the image in the normalization. The tests of Theorem~\ref{p14-thm:closure} instead have to recover $C/p^s C$. These two questions have different answers even at $s=1$.
+
+\begin{theorem}\label{p15-testrank}
+Keep the unramified base $R=W(\F_{p^2})$ and $p\equiv3\pmod4$. At any positive precision the smallest bound on the rank of each test algebra in Theorem~\ref{p14-thm:closure}, allowing arbitrarily many tests, is
+\[
+       \begin{cases}
+       16,& p=3,\\
+       p^2(p+1),&p\ge7.
+       \end{cases}
+\]
+For $p\ge7$, one algebra must see all the branches above $K_0$ together.
+For the local factor at $K_0$ when $p=3$, exactly three evaluations
+of rank at most $16$ are needed. They may be taken on the four
+points of each coordinate line.
+\end{theorem}
+\begin{proof}
+The other local factors have rank one. For $C$ each branch has degree $h=p+1$ by Corollary~\ref{p15-smith}. By the criterion following Theorem~\ref{p14-thm:closure} we need only test the socle of $C/pC$ by projections onto subsets $I\subset U$.
+
+Put $d=3p-3$. Consider a homogeneous polynomial of degree $d$ in the three generators, evaluated on the branches as $\theta^d v$ with $v\in R^U$. If the evaluations in degree $d-h$ span $k^I$, after removing their common factor $\theta^{d-h}$ and reducing, then $\theta^{d-h}R^I\subset C_I$ by Nakayama's lemma. Since $\theta^h$ generates $pR$, the class of our polynomial vanishes in $C_I/pC_I$.
+
+For $p\ge7$ one has $d-h=2p-4$. The sole dependence among evaluations at this degree has every coefficient nonzero. Indeed in the proof of Proposition~\ref{p15-hilbert} its dual is the conic equation on $U$, up to rescaling the positions. Every proper subset therefore satisfies the spanning condition. Yet degree $d$ contributes a nonzero socle class by Theorem~\ref{p15-soc}. This proves necessity. Taking $C$ proves sufficiency.
+
+At $p=3$ the whole socle is in degree six. Write $E_2\subset k^U$ for the quadratic evaluations on the scaled representatives. The socle identifies with $k^U/E_2$ by the degree-six calculation, since $g$ evaluates to one. The class represented by $v$ survives on $I$ precisely when $v\bmod p$ restricts outside $E_2|_I$. Indeed, after dividing by $p$ the test for vanishing is membership of a unit multiple of $\theta^2 v|_I$ in $C_I$. As $p\widetilde C\subset C$, this membership can be tested modulo $p$ in the normalization, where the coefficient of $\theta^2$ ranges exactly over $E_2$ by Corollary~\ref{p15-smith}.
+
+Any three distinct projective points impose independent conditions on quadratics, by multiplying two separating linear forms. Each of the three coordinate lines contains four points of $U$ and gives one dependence, nonzero at all four. These dependences are independent since each line has a point on neither other line. They span the dual of $k^U/E_2$, of dimension three. Thus the three projections onto coordinate lines suffice, and every
+projection onto fewer than four points kills the socle. Each required
+rank is $4h=16$. On four points the quadratic evaluations have rank
+at least three, so each such test detects at most one independent
+socle direction. This gives the lower bound of three evaluations
+on the local factor. To include the four reduced points, use their
+product of rank four as a separate test.
+\end{proof}
+\par\endgroup
+
+\begingroup
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\kk}{\kappa}
+\newcommand{\St}{\mathcal T}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\NN}{\operatorname{N}}
+
+\section{Specialization and simultaneous lifting}\label{app16}
+\subsection{The specialization rule}\label{p16-sec1}
+At $p=3$ the forty generic Lagrangians of a lifted superspecial surface specialize to five points. One point has thirty-six lifts and the others have one apiece. Each of the four simple points meets the large one in a subgroup of order three. One can lift any one of these intersections without changing its order. A single choice among the thirty-six lifts can do this for at most two of the four. Theorems~\ref{p16-range} and~\ref{p16-joint} explain this difference.
+
+Let $p$ be odd, $\kk$ an algebraically closed field of characteristic $p$, $R=W(\kk)$, and $K=R[1/p]$. Set $k=\F_{p^2}\subset\kk$ and write $\bar z=z^p$ for $z\in k$. Let $A/R$ be a principally polarized abelian scheme whose special fibre, as an abelian variety, is a product of supersingular elliptic curves. No product structure on the lift or on the polarization is assumed. Working over $R$ amounts to allowing an algebraically closed residue field without ramifying the base.
+
+Let $\ZZ_g$ be the schematic closure of the generic fibre in $\Lag(A[p])$. The latter parametrizes finite locally free isotropic subgroups of order $p^g$. As in Section~\ref{app14}, $\ZZ_g$ is finite flat. All special points in this section refer to this closure unless otherwise specified.
+
+Put $V=k^g$ and let $h(x,y)=\bar x^t y$. Choose $\tau\in k^\times$ with $\bar\tau=-\tau$. The alternating form
+\[
+                 b(x,y)=\tr_{k/\F_p}\big(\tau h(x,y)\big)
+\]
+is nondegenerate on the underlying $\F_p$-space. A subspace over $k$ is called isotropic if $h$ is identically zero on it. We write $W^\perp$ for Hermitian orthogonality.
+
+\begin{theorem}\label{p16-1}\label{p16-special}
+One can identify $A[p](\overline K)$, with its Weil pairing written additively, with $(V,b)$ so that the following assertions hold.
+\begin{enumerate}
+\item For a generic Lagrangian $L$ put
+\[
+       W(L)=\{v\in L:kv\subset L\}.
+\]
+This is an isotropic $k$-subspace. The specialization of $L$ depends exactly on $W(L)$. Every isotropic $k$-subspace occurs.
+\item Write $H(W)$ for the corresponding special subgroup, $r=\dim_k W$ and $d=g-2r$. The local factor of $\ZZ_g$ at $H(W)$ is isomorphic over $R$ to the local factor of $\ZZ_d$ at $H(0)$. Here $\ZZ_d$ may be formed using any unramified superspecial lift of dimension $d$. We set $\ZZ_0=\Spec R$.
+\item If $r'=\dim_k W'$ and $u=\dim_k(W\cap W')$, then
+\[
+          |H(W)\cap H(W')|=p^{g-r-r'+2u}.
+\]
+The order is the length of the scheme-theoretic intersection. Also $\dim_{\kk}\Lie H(W)=g-r$.
+\end{enumerate}
+\end{theorem}
+
+Pairwise intersection orders alone determine the inclusion order on the indexing spaces. Neither the Lie dimensions nor a marked point are necessary. To see this set
+\[
+   d(W,W')=g-\log_p|H(W)\cap H(W')|=r+r'-2u,\qquad m=\lfloor g/2\rfloor .
+\]
+The largest distance from $W$ is $m+r$. The upper bound is immediate. For equality extend $W$ to an isotropic $m$-space and take an isotropic $m$-space disjoint from that extension. Here is a direct construction. For a nonzero isotropic $x$, choose $y$ with $h(x,y)=1$ and replace $y$ by $y-h(y,y)x/2$. This gives an isotropic partner. Split off the resulting plane, projecting the rest of $W$ into its orthogonal complement, and repeat. Once $W$ is exhausted, use that every nondegenerate Hermitian space of dimension at least two contains an isotropic line, by surjectivity of the norm. The partners span the required disjoint space.
+
+Consequently $H(0)$ is the unique point whose largest distance is smallest. Its distances to the other points recover all ranks $r$. Now $W\subseteq W'$ exactly when $d(W,W')=r'-r$. When a theta representation is given, Section~\ref{app13} reads these orders from intersections of contraction algebras. Over the splitting ring of Lemma~\ref{coord}, a single integral tensor suffices for the rank. If the valuation of its partial trace is $\tau$ with $v(p)=p^2-1$, Section~\ref{theta} gives
+\[
+                      r=\frac{gp(p-1)-\tau}{(p-1)^2}.
+\]
+Use a primitive representative of the tensor line. The formula distinguishes the isomorphism types of the local factors without choosing a reference point.
+
+\illustration{hermitian}{For $p=3$ and $g=4$ each column represents one possible dimension of $W$. All points in a column have isomorphic local factors. A line is incident with four maximal planes and a plane contains ten lines.}
+
+\subsection{The integral group}\label{p16-unramified}\label{p16-sec2}
+Apply Lemmas~\ref{unram} and~\ref{coord}. Thus $G=E[p]$ for a lift of a supersingular elliptic curve and $A[p]\simeq G^g$ with the product pairing. In this section $R$ denotes the original unramified ring and $K$ its fraction field. The equations for the flat closures may be checked on the splitting ring. The action on the tangent line of $G$ is the residue character of $k^\times$.
+
+\subsection{From the generic subspace to a special subgroup}\label{p16-sec3}
+For a $k$-subspace $D\subset V$ let $G(D)\subset G^g$ be the copy of $G^{\dim_k D}$ given by a basis matrix for $D$. This is a split inclusion, independent of the basis, since all $k$-matrices act integrally. In the special fibre put $P=\ker(F_{G_\kk})=\alpha_p$ and let $P(D)$ be defined in the same way. On $P$ the scalar action is the ordinary one since an endomorphism of $\alpha_p$ is linear.
+
+\begin{lemma}\label{p16-3}\label{p16-span}
+For a Lagrangian $L$ we have $kL=W(L)^\perp$. In the nondegenerate Hermitian space $W(L)^\perp/W(L)$ its image is an $\F_p$-subspace with a basis that is also a $k$-basis of the quotient.
+\end{lemma}
+\begin{proof}
+For $x\in V$, orthogonality under $h$ to $L$ means $b(zx,L)=0$ for all $z\in k$, by nondegeneracy of the trace pairing. Since $L=L^{\perp_b}$ this means precisely $kx\subset L$. Hence $(kL)^\perp=W(L)$. Taking orthogonals proves the equality and in particular isotropy of $W(L)$. In the quotient the image spans over $k$ and has $\F_p$-dimension $g-2r$, equal to the $k$-dimension of the quotient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p16-special}, parts 1 and 3]
+Write $W=W(L)$ and $D=W^\perp$. Choose a complement $T$ to $W$ in $D$. It is nondegenerate and realizes the Hermitian quotient. Then $L=W\oplus L_T$ as additive groups. By Lemma~\ref{p16-span}, after a change of $k$-basis of $T$ the subspace $L_T$ becomes $\F_p^d\subset k^d$. This change need not be an isometry. It acts on the integral group, which is all that is required for specialization.
+
+A single $\F_p$-line in the generic points of $G$ specializes to the unique subgroup of order $p$ in $G_\kk$, namely $P$. This follows from $\OO(G_\kk)\simeq\kk[t]/t^{p^2}$. Products of the closures are flat with the prescribed generic fibre. Consequently
+\begin{equation}\label{p16-H}
+             H(W)=G(W)_\kk+P(D)\subset G_\kk^g .
+\end{equation}
+In the chosen decomposition it is $G(W)_\kk\times P(T)$. In particular its Lie space is $D\otimes_k\kk$, which determines $W$. Every isotropic $W$ occurs by taking the $\F_p$-span of an orthonormal basis of $T$ and adjoining $W$. Its image has no nonzero $k$-line.
+
+For the intersection use the quotient map $\rho:G^g_\kk\to (G_\kk/P)^g$. Formula~\eqref{p16-H} describes $H(W)$ inside $G(D)_\kk$ by the condition $\rho(x)\in(G_\kk/P)(W)$. Here the subspace notation on the quotient uses the induced scalar action, which may be Frobenius twisted. Intersections commute with this notation since any two subspaces can be made coordinate subspaces in one basis. Thus the intersection lies in $G(D\cap D')_\kk$ and is the inverse image there of $(G_\kk/P)(W\cap W')$. Its order is
+\[
+     p^{\dim_k(D\cap D')+u}=p^{g-r-r'+2u}.
+\]
+This proves both assertions.
+\end{proof}
+
+\subsubsection{Comparing the two formulas for the rank drop}
+For generic Lagrangians $L,L'$ put $i=\dim_{\F_p}(L\cap L')$. Orthogonality for the trace form gives $W(L+L')=(k(L\cap L'))^\perp$. The basis argument of Section~\ref{model} gives $\dim_k k(L\cap L')=i-u$. Hence the exponent $b$ in Theorem~\ref{smith} is
+\[
+ b=(g-i+u)-(r+r'-u)=g-r-r'+2u-i .
+\]
+Thus the same integer counts new $k$-directions in the sum and the jump in the logarithm of the intersection order.
+
+\subsection{Pairwise and simultaneous lifting}\label{p16-sec4}
+A lift here means a geometric generic Lagrangian with the specified specialization. We may pass to a common finite extension to define the lifts. This differs from lifting over $R$ itself.
+
+\begin{theorem}\label{p16-4}\label{p16-range}
+For fixed $W,W'$ use the dimensions $r,r',u$ of Theorem~\ref{p16-special}. As $L,L'$ range independently over their lifts, the possible values of $\dim_{\F_p}(L\cap L')$ are exactly the integers in
+\[
+                    [\,2u,\ g-r-r'+2u\,].
+\]
+The intersection of the closures is flat precisely at the upper endpoint.
+
+If $L$ is chosen first, put $t=\dim_{\F_p}(L\cap W')$. In
+$W'^\perp/W'$ let $P$ be the image of $L\cap W'^\perp$ and put
+$d=\dim_k W(P)$. As $L'$ varies the interval becomes
+\[
+                    [\,t,\ t+g-2r'-d\,].
+\]
+\end{theorem}
+\begin{proof}
+The common part $C=W\cap W'$ gives the first lower bound.
+The upper bound and flatness follow by comparing lengths on the
+two fibres using Theorem~\ref{p16-special}. Pass to $C^\perp/C$,
+subtracting $2u$ from the dimension of intersection. Largest
+$k$-subspaces commute with this pullback, so assume $C=0$.
+
+If the pairing of $W,W'$ has rank $a$, dual bases modulo its
+kernels split off $a$ hyperbolic planes with opposite axes prescribed.
+The kernels span a totally isotropic space orthogonal to them.
+Complete its basis to $r+r'-2a$ more hyperbolic pairs as in
+\S\ref{p16-sec1}. Split the rest into orthogonal lines.
+
+On a doubly prescribed plane take both axes. With just $ke$
+prescribed and $f$ its isotropic partner, $h(e,f)=1$, take
+$\F_p f+\F_p(e+cf)$ opposite $ke$. Its Gram matrix is over
+$\F_p$ and it has no $k$-line. It meets $ke$ in dimension one
+for $c=0$, zero for $c\notin\F_p$. On each remaining line take
+equal or distinct $\F_p$-lines. Projection detects the largest
+$k$-subspace of each sum. The $g-r-r'$ independent choices suffice.
+
+Now fix $L$. Symplectic reduction gives a Lagrangian $P$, since
+$W'^\perp=W'^{\perp_b}$ and
+$\dim_{\F_p}(L\cap W'^\perp)=g-2r'+t$.
+As $L'$ varies, its image runs through all lifts of zero there.
+Intersecting this image with $P$ counts the original intersection
+less $t$. The first construction still works with $P$ fixed.
+Split off one hyperbolic pair per axis of $W(P)$. In the remaining
+space $P$ gives an $\F_p$-form with nonsingular symmetric Gram
+matrix by Lemma~\ref{p16-span}. Diagonalize it over $\F_p$.
+Thus each remaining $\F_p$-line on that side is already prescribed.
+The other side still has every binary choice.
+\end{proof}
+
+For example, take $g=4$ and a split central lift $L_0$. Choose
+independent orthogonal isotropic $x,y\in L_0$ and
+$W'=k(x+\tau y)$. Then $t=0$ but $P$ is a $k$-line,
+since $L_0\cap W'^\perp=\F_p x+\F_p y$. The largest intersection
+has dimension one. Choosing both lifts together gives three.
+
+\begin{theorem}\label{p16-5}\label{p16-joint}
+Fix a lift $L_0$ of $H(0)$. Call $W$ defined over $L_0$ if $W=k(W\cap L_0)$. For a family of special points containing $H(0)$, one can lift all members with this prescribed $L_0$ and preserve every pairwise intersection order exactly when every $W$ in the family is defined over $L_0$. The lifts, when possible, are unique. In fact it is enough to preserve the intersection orders with $H(0)$ alone. The resulting lifts preserve orders and commute with specialization for every expression in sums, intersections and orthogonal complements. If $g\ge2$, no choice works on the entire set of special points.
+\end{theorem}
+
+\begin{proof}
+The Gram matrix of $L_0$ in an $\F_p$-basis is nonsingular
+symmetric over $\F_p$ by Lemma~\ref{p16-span}.
+Put $U=W\cap L_0$. Since the basis is $k$-independent,
+$\dim_{\F_p} U\le r$. The fixed interval in Theorem~\ref{p16-range}
+shows that attaining $g-r$ forces equality and hence $W=kU$.
+Moreover $L$ must contain all of $L_0\cap W^\perp$,
+so adjoining $W$ determines it.
+
+Conversely let $W=kU$. In $V=L_0\oplus\tau L_0$ the forced choice is
+\[
+                   L(W)=U^{\perp_0}\oplus\tau U,
+\]
+where $\perp_0$ uses the symmetric form on $L_0$. It is isotropic for $b$ and has dimension $g$ over $\F_p$. A vector $x+\tau y$ in it generates a $k$-line in it precisely when $x,y\in U$, by multiplication by $\tau$. Thus $W(L(W))=W$. For a second such $U'$ the intersection has dimension
+\[
+            \dim (U+U')^{\perp_0}+\dim(U\cap U')=g-r-r'+2u,
+\]
+since extension of scalars preserves intersections. This gives all the equalities simultaneously.
+
+For the assertion about arbitrary expressions, consider subspaces $B\subseteq A\subseteq L_0$ over $\F_p$. The space $A\oplus\tau B$ specializes to
+\[
+             G(kB)_\kk+P(kA).
+\]
+Indeed choose an $\F_p$-basis adapted to $B\subseteq A$ and extend it to $L_0$. The first $\dim B$ axes contribute $G$, the next $\dim A-\dim B$ contribute $P$. Both fibres have order $p^{\dim A+\dim B}$. The lifts just constructed correspond to $A=U^{\perp_0}$ and $B=U$.
+
+Sums and intersections on the generic side act separately on $A$ and $B$. On the special side the same holds for sums by additivity. For intersections the predicted subgroup is contained in the intersection, and the orders agree by the formula for the order of a sum and the dimension formula for vector spaces. Here $kA\cap kA'=k(A\cap A')$ by extension of scalars. Orthogonality sends $(A,B)$ to $(B^{\perp_0},A^{\perp_0})$ since $b$ pairs the two summands of $L_0\oplus\tau L_0$ perfectly and vanishes on each. Cartier duality commutes with specialization of the flat closures.
+
+These rules apply at each step. Schematic intersections over the splitting ring are flat by equality of the two orders. For every sum the two ranks of pullback agree, so each nonzero Smith entry is a unit and the image on functions is a direct summand. In particular the scheme image specializes to the sum of the special subgroups. With a theta representation, Proposition~\ref{Mb:product} gives the same saturation for the products of operator spaces.
+
+Finally take any two orthogonal basis vectors of nonzero norm in $L_0$. Their $k$-plane has $p+1$ isotropic $k$-lines by the norm map. At most two are defined over $L_0$, since the corresponding binary quadratic equation has at most two projective roots over $\F_p$. This proves the impossibility for every $L_0$.
+\end{proof}
+
+\illustration{joint}{For $g=2$ and $p=3$ take the split form on $L_0$ with equation $x^2-y^2=0$. Of the four isotropic lines over $\F_9$, exactly the slopes $1,-1$ are defined over this $L_0$. The other two can each be accommodated by changing the central lift.}
+
+By Section~\ref{app13}, the dimension of the space of common contractions equals the intersection order. Thus the same criterion decides when all those dimensions can be preserved.
+
+\subsubsection{A test on triples in dimension three}\label{p16-conics}
+Suppose $g=3$. Apart from $H(0)$, the special points are indexed by isotropic lines $kx_i$. Call a set of these lines compatible if, together with $H(0)$, it admits lifts preserving all intersection orders. Fix one line $kx_1$ in the set. Then compatibility is equivalent to
+\begin{equation}\label{p16-three}
+        h(x_1,x_i)h(x_i,x_j)h(x_j,x_1)\in\F_p
+                \qquad(1<i<j).
+\end{equation}
+Every compatible triple lies in a unique maximal compatible set. Each such set consists of the $p+1$ points of a nonsingular conic over $\F_p$ in the projective plane of a form $L_0$.
+
+\begin{proof}
+Changing generators multiplies the product by norms. Thus necessity follows from Theorem~\ref{p16-joint}. Distinct isotropic lines pair nontrivially, since a totally isotropic plane would lie in its one-dimensional orthogonal complement. Scale so that $h(x_1,x_i)=1$ for $i>1$. Now \eqref{p16-three} says that the whole Gram matrix has entries in $\F_p$. The Gram determinant of the first three vectors is $2h(x_2,x_3)\ne0$. They form a $k$-basis. Inverting their Gram matrix expresses every other $x_i$ in this basis over $\F_p$. Their $\F_p$-span is therefore a suitable $L_0$.
+
+Any other such form can be scaled to contain $x_1$. It must then contain each normalized $x_i$, since the pairing with $x_1$ is $\F_p$-valued there. Thus a triple determines $L_0$ up to scalars. For just two lines, complete the normalized hyperbolic pair by any $\F_p$-line in its Hermitian orthogonal complement. These $p+1$ choices exhaust the forms up to scalars. On each form the isotropic lines satisfy $2xy+az^2=0$ with $a\ne0$, giving $p$ points with $x=1$ and one with $x=0$. This also proves maximality and covers smaller sets by extension.
+\end{proof}
+
+\paragraph{Previous results}
+These conics form exactly the design $S^*$ of H\"olz \cite{16-holz,16-dw}. Its points are the $p^3+1$ isotropic lines of the Hermitian plane. A projective $\F_p$-subplane is called a Baer subplane. The relevant ones meet the Hermitian curve in a conic and contain the tangent at each point of that conic as a line of the subplane. For the subplane of $L_0$ the tangent at $kx$ is $h(x,-)=0$, defined over $\F_p$ in its basis. Hence every conic above belongs to $S^*$. Conversely $S^*$ has exactly $p+1$ blocks through a pair \cite[\S1]{16-dw}. We have already constructed that many distinct conics through each pair, proving equality.
+
+The lifting interpretation adds information to the pairwise intersection orders. For any two distinct lines these orders are all $p$. Yet among the $p^3-1$ possible third lines, exactly $(p+1)(p-1)=p^2-1$ work with the pair and $H(0)$. The compatible triples recover the blocks by completing each pair with a chosen compatible third line using \eqref{p16-three}. Thus no function of the three pairwise orders alone decides compatibility.
+
+Counting pairs gives $p^2(p^3+1)$ blocks. The proof above identifies each with a scalar orbit of lifts $L_0$, hence by Theorem~\ref{p16-algebra} with one factor of the normalization at $H(0)$. At $p=3$ these are the $252$ factors in Section~\ref{app18}. The classical secant blocks of the full H\"olz design are excluded.
+
+\illustration{conics}{The four conics through a fixed pair in dimension three at $p=3$. Each path lists four lines. In a hyperbolic basis $e,f$ with unit complement, choosing $a=1,i,1+i,1-i$ gives the middle two lines $[1:a\bar a:\pm a]$, where $i^2=-1$.}
+
+\subsection{The local factor at a subspace}\label{p16-sec5}
+\begin{proof}[Proof of Theorem~\ref{p16-special}, part 2]
+Fix $W$, $D$, $T$ as above and use an isometry $T\simeq k^d$. The radical of the pairing on $G(D)$ is $G(W)$. Indeed the claim holds on geometric generic points by the scalar adjoint rule, and in a basis adapted to $W\oplus T$ the pairing is trivial on the first factor and perfect on the second. These identities hold over $R$ by flatness. Consequently
+\[
+ \Lag(G(T))\longrightarrow\Lag(G^g),\qquad
+                           J\longmapsto G(W)\times J
+\]
+is a closed immersion. Its image is defined by the closed conditions $G(W)\subset H\subset G(D)$. The inverse takes the quotient by $G(W)$, or equivalently projects along the displayed decomposition. The fixed factor already lies in $H$, so this description works over every test algebra.
+
+The generic points mapping to $H(W)$ under specialization are precisely the images of those in dimension $d$ with no nonzero $k$-line. Their schematic closure on the source is the local factor at $H(0)$, since the finite algebra splits over the henselian base according to its special points. The closed immersion identifies this closure with the local factor at $H(W)$ on the target. Indeed both are flat and have the same generic fibre inside the target. The independence of the lift follows from Lemma~\ref{unram}.
+\end{proof}
+
+\subsubsection{Counting the branches}
+Write $T_d$ for the rank of the factor at $H(0)$ in dimension $d$, with $T_0=1$. The number of isotropic $r$-spaces in a nondegenerate Hermitian $g$-space is
+\[
+ N_{g,r}=\frac{\displaystyle\prod_{j=0}^{r-1}
+ (p^{g-2j}-(-1)^{g-2j})(p^{g-2j-1}-(-1)^{g-2j-1})}
+ {\displaystyle\prod_{i=1}^{r}(p^{2i}-1)} .
+\]
+Indeed the number $a_s$ of norm-zero vectors satisfies $a_0=1$ and
+$a_{s+1}=a_s+(p+1)(p^{2s}-a_s)$ by counting the last coordinate. Thus $a_s-1=(p^s-(-1)^s)(p^{s-1}-(-1)^{s-1})$ for $s\ge1$. At each step of an isotropic flag choose a line in the Hermitian quotient, with $(a_s-1)/(p^2-1)$ choices. Divide by the full flag count of $k^r$.
+
+Counting all symplectic Lagrangians by choosing a line and passing to its symplectic quotient gives $\prod_{j=1}^g(p^j+1)$. Thus Theorem~\ref{p16-special} yields
+\begin{equation}\label{p16-rec}
+             T_g=\prod_{j=1}^g(p^j+1)-
+                   \sum_{r=1}^{\lfloor g/2\rfloor}N_{g,r} T_{g-2r}.
+\end{equation}
+The recurrence has a product form. With $m=\lfloor d/2\rfloor$ one has
+\begin{equation}\label{p16-product}
+             T_d=p^{m(m+1)}\prod_{\substack{1\le i\le d\\ i\ {\rm odd}}}(p^i+1).
+\end{equation}
+Here is a second count. The columns of $B\in\GL_d(k)$ span over $\F_p$ a Lagrangian with $W=0$ precisely when the Gram matrix $\bar B^t B$ has entries in $\F_p$. Indeed the kernel of $z\mapsto\tr_{k/\F_p}(\tau z)$ is $\F_p$. These Gram matrices are the nonsingular symmetric matrices over $\F_p$. Each occurs because every nondegenerate Hermitian form has an orthonormal basis, and its fibre has size $|\mathrm U_d(p)|$. If $S_d$ counts these symmetric matrices, then
+\[
+ T_d=\frac{|\mathrm U_d(p)| S_d}{|\GL_d(\F_p)|},\qquad
+ |\mathrm U_d(p)|=\prod_{i=1}^d p^{i-1}(p^i-(-1)^i).
+\]
+The group order follows by choosing successive norm-one columns, using $(p^{2i}-a_i)/(p-1)$ choices in dimension $i$.
+
+Border a symmetric $(d-1)$-square matrix by one row and column. For a nonsingular block the column is arbitrary and the last entry must avoid one value. For a block of corank one, choose its radical line and a nonsingular form on the quotient. The new column must be nonzero on that line and the last entry is arbitrary. Larger coranks give nothing. Thus $S_0=1$, $S_1=p-1$, and
+\[
+ S_d=(p-1)p^{d-1}S_{d-1}+(p^{d-1}-1)p^{d-1}S_{d-2}.
+\]
+Substitution gives $S_d=p^{d(d+1)/2}\prod_{1\le i\le d,\ i\ {\rm odd}}(1-p^{-i})$. Cancelling against $|\GL_d(\F_p)|=\prod_{i=1}^d p^{i-1}(p^i-1)$ proves \eqref{p16-product}.
+
+The length of the special fibre of each local factor is its rank. For example at $p=3$ the full distribution is as follows. Each entry gives the number of special points times the length at each.
+\[
+\begin{array}{c|rrr|r}
+ g&r=0&r=1&r=2&\text{generic total}\\ \hline
+ 1&1\cdot4&&&4\\
+ 2&1\cdot36&4\cdot1&&40\\
+ 3&1\cdot1008&28\cdot4&&1120\\
+ 4&1\cdot81648&280\cdot36&112\cdot1&91840
+\end{array}
+\]
+In particular the length-$36$ algebra of Section~\ref{app15} occurs at $280$ different points of a fourfold. The rank calculation alone would not identify these algebras.
+
+\subsubsection{Unramified lifts}
+A generic Lagrangian is defined over $K$ exactly when it is stable under all $k^\times$, by Lemma~\ref{unram}. Equivalently $g=2r$ and $L=W(L)$. These points extend by properness. Thus for odd $g$ there are no integral Lagrangians over $R$ even though the closure has nonempty special fibre. By Section~\ref{app14} the same failure is already visible over $R/p^2$.
+
+\subsection{Equations for the remaining factor}\label{p16-sec6}
+We give a finite construction of the integral algebra at $H(0)$. It uses ordinary polynomial interpolation on finite sets. In particular it need not construct the other factors first.
+
+Choose the scalar eigenparameter of Lemma~\ref{coord} on $G$. Its proof needs only height two and the integral scalar action with the indicated character on the tangent line, which Lemma~\ref{unram} provides. Thus
+\[
+           t^q=c t,\quad v_p(c)=1,\quad
+           t(P)=\lambda[z]_{\rm T},\quad \lambda^{q-1}=c
+\]
+with $z\in k$ labelling $P$, choosing $\lambda$ compatibly with the labels. Here $[\,]_{\rm T}$ is the Teichm\"uller lift. Put $\theta=\lambda^{p-1}$.
+
+In dimension $d\ge1$ let $\mathcal B_d$ be the set of Lagrangians $L$ with $W(L)=0$. Its cardinality is $T_d$. For each $L$ set
+\[
+  \mathcal E_L=\big\{([z_1]_{\rm T},\ldots,[z_d]_{\rm T}):z\in L\big\}.
+\]
+For $1\le i\le d$ interpolate $X_i^p$ on $\mathcal E_L$ as a linear combination of $X^\nu$ with $0\le\nu_j<p$ for every $j$. Write $B_{ij}(L)$ for the coefficient of $X_j$.
+
+\begin{theorem}\label{p16-6}\label{p16-algebra}
+The local $R$-algebra of $\ZZ_d$ at $H(0)$ is isomorphic to the subalgebra of $\prod_{L\in\mathcal B_d}R[\theta]$ generated by the tuples
+\[
+              \big(\theta B_{ij}(L)\big)_{L\in\mathcal B_d},
+                    \qquad 1\le i\le j\le d .
+\]
+One representative per orbit of simultaneous scalar multiplication suffices. In the product over representatives the ambient ring is the normalization.
+\end{theorem}
+\begin{proof}
+Apply the proofs of Lemmas~\ref{p15-generators} and~\ref{p15-leading} in dimension $d$. They use only the scalar coordinate, the product pairing and the basis condition of Lemma~\ref{p16-span}. Thus the upper coefficients generate, the interpolation matrix is invertible, and the values of these coefficients are $\theta B_{ij}(L)$. Evaluations on the generic points are jointly injective by flatness.
+
+Finally the stabilizer of $L$ in $k^\times$ is $\F_p^\times$, since stability under one scalar outside $\F_p$ would imply $kL=L$. The field of the orbit is $K(\theta)$ and its integers are $R[\theta]$ by the Eisenstein equation $\theta^{p+1}=c$. This proves the normalization assertion.
+\end{proof}
+
+\subsection{The surface calculation at every odd prime}\label{p16-sec7}
+For $d=2$ the description becomes a projective plane calculation. Choose any nonsquare $\delta\in\F_p^\times$ and $i^2=\delta$ in $k$. Define
+\[
+ Q_\delta=u^2-\delta(v^2+w^2),\qquad
+ g_\delta=u^{p+1}-\delta(v^{p+1}+w^{p+1})
+\]
+and let $U_\delta$ consist of the points of $\mathbb P^2(\F_p)$ off $Q_\delta=0$.
+
+\begin{corollary}\label{p16-7}
+For every odd $p$, put $A_2=C_2/pC_2$ and write $\m$ for its maximal ideal. There are isomorphisms
+\[
+       A_2\simeq\operatorname{gr}_{\m} A_2\simeq \kk[u,v,w]/(I(U_\delta),g_\delta).
+\]
+The second isomorphism uses the initial forms of the three coordinates of Theorem~\ref{p16-algebra} after the linear change below. The first identifies the coordinates themselves with these initial forms. The Hilbert function and the elementary divisors of $C_2$ in its normalization are as in Section~\ref{app15}. Its socle has dimension three, in filtration degrees $2p,(5p-3)/2,3p-3$. At $p=3$ the full algebra is given by \eqref{p15-eq:three}, after extending the residue field to $\kk$.
+\end{corollary}
+\begin{proof}
+For an $\F_p$-basis matrix $B$ of $L\in\mathcal B_2$, the matrix of the rescaled linear coefficients modulo $p$ is $M=\bar B B^{-1}$. Isotropy makes $M$ symmetric and $\bar M M=1$. In the argument of Lemma~\ref{p15-4}, replace the fixed matrix by
+\[
+                  \begin{pmatrix}u+iv&iw\\iw&u-iv\end{pmatrix}.
+\]
+Its determinant is now $Q_\delta$. The norm equation for its scalar multiples becomes $\eta^{p+1}Q_\delta=1$. The conic has $p+1$ points by the norm map, and there are $p^2(p+1)=T_2$ normalized matrices. At the normalized points $g_\delta=1$. The interpolation, graded surjection and length comparison of Section~\ref{app15} therefore apply unchanged, as does the basis argument for elementary divisors. The proof of the socle formula there uses only the rational conic parametrization, the regular form $g_\delta$ and the increase in order by $p+1$ when a homogeneous relation is evaluated. These hold here for the same reasons. At $3$ one can take $\delta=-1$.
+
+\emph{Equations in the local algebra.}
+We now show that the homogeneous defining equations hold on the generators themselves. This argument also applies over the finite residue field of Theorem~\ref{p15-main} with $\delta=-1$. We use Lemma~\ref{p18-inverse}, whose proof is an interpolation identity independent of this corollary.
+
+Put $h=p+1$, $n=(p-1)/2$ and $D=3n$. Use linear coordinates
+\[
+      x=u+iv,\qquad y=u-iv,\qquad z=w .
+\]
+Thus an $\F_p$-rational projective point in the original coordinates has a representative $(a,a^p,b)$ with $a\in k$, $b\in\F_p$. It belongs to the conic exactly when $a^{p+1}=\delta b^2$. In the new coordinates the full plane ideal is generated by the minors of
+\[
+          \begin{pmatrix}x^p&y^p&z^p\\ y&x&z\end{pmatrix}.
+\]
+Indeed this is the usual matrix of the variables and their $p$th powers after an invertible change of columns, since $i^p=-i$. Also $g_\delta=(x^h+y^h)/2-\delta z^h$.
+
+We need one further form, of degree $D$. The generator argument in Theorem~\ref{p15-soc} shows that any such form vanishing off the conic and nonzero on it suffices. Homogenize the following polynomial to degree $D$ using $z$:
+\begin{equation}\label{p16-conic-form}
+ \sum_{t=0}^{n-1}\delta^{-t}x^{t+n+1}y^t+
+ \sum_{t=n}^{2n-1}\delta^{-t}x^{t-n}y^{t+1}.
+\end{equation}
+Call the result $F$. All terms before homogenization have degree at most $D-1$, so $F$ vanishes at infinity. At $(a,a^p,1)$ its value is
+\[
+                   a^{n+1}\sum_{t=0}^{p-2}(a^{p+1}/\delta)^t .
+\]
+Here the second sum of \eqref{p16-conic-form} uses $x^p=y$. The value is zero at $a=0$, and for $a\ne0$ it is nonzero exactly on the conic. The same geometric sum vanishes \emph{integrally} off the conic when we replace the coordinates and $\delta$ by their Teichm\"uller representatives. Indeed a nonidentity $(p-1)$st root of unity differs from $1$ by a unit. This includes all affine representatives by homogeneous rescaling.
+
+Write brackets for Teichm\"uller lifts. On a branch let the normalized matrix be
+\[
+ M=\eta\begin{pmatrix}a&ib\\ ib&a^p\end{pmatrix},
+ \qquad \eta^h(a^h-\delta b^2)=1 .
+\]
+Put $T=[M]$ entrywise and $\bar T=[\bar M]$. Then
+\[
+          T\bar T=dI,\qquad
+ d=[\eta]^h\big([a]^h-[\delta][b]^2\big)\equiv1\pmod p.
+\]
+Let $X=(X_1,X_2,X_3)$ be the three upper coefficients from Theorem~\ref{p16-algebra} ordered as the two diagonal entries followed by the off-diagonal entry divided by $[i]$. Thus $X=\theta B$ on the branch. Lemma~\ref{p18-inverse} gives
+\[
+                   B\equiv d^{-1}[\eta]([a],[a^p],[b])\pmod {p^2}.
+\]
+The three minors and $F$, lifted by the formulas above with $[\delta]$, therefore vanish on $B$ modulo $p^2$. The corresponding lift of $g_\delta$ has value $d^{-h}d=d^{-p}\equiv1\bmod p^2$.
+
+These are lifts modulo $p^2$ of the plane relations, $F$ and $g_\delta-1$. Their highest parts generate the graded ideal by the calculation above. The same degree bounds as in the proof of Theorem~\ref{p15-main} apply, so Proposition~\ref{p18-criterion} gives the equations on $X$ itself.
+\end{proof}
+
+\subsubsection{The surface in residue characteristic two}
+For this paragraph alone take $p=g=2$, $k=\F_4$. We give a direct argument using Lemmas~\ref{unram} and~\ref{coord}. The odd-prime conic calculation does not apply. Write $C$ for the integral local factor at $P^2$ and put $\theta=\lambda$, so $\theta^3=c$. Then
+\begin{equation}\label{p16-two}
+             C\simeq R[x,y,z]/(xy,yz,x^3+y^3-c,y^3+z^3-c).
+\end{equation}
+
+There are fifteen generic Lagrangians, since each of the fifteen nonzero vectors lies in three Lagrangians and each Lagrangian contains three such vectors. Three are isotropic $k$-lines, with distinct reductions $G(W)_\kk$ distinguished by their tangent lines. The other twelve have an $\F_2$-basis which is a $k$-basis. A change of basis on $G^2$ shows that they all reduce to $P^2$. As in Section~\ref{app14}, the corresponding local factor is finite flat of rank twelve.
+
+For each of these twelve planes with basis matrix $B$, write $M=\bar B B^{-1}$, with $\bar a=a^2$. Its entries satisfy $M^t=M$ by isotropy and $\bar M M=I$. Conversely the equation $\bar v=Mv$ determines the plane, since in the basis $B$ it says that both coordinates belong to $\F_2$. In each column of $M$ exactly one entry is nonzero, since every nonzero scalar has norm one. Thus the possibilities are the nine invertible diagonal matrices and the three symmetric invertible antidiagonal matrices. All occur by the count.
+
+On the universal subgroup over $C$, the functions $1,t_1,t_2,t_1t_2$ form a basis by reduction. On each generic branch the equation $\bar v=Mv$ lifts term by term to
+\[
+ \binom{t_1^2}{t_2^2}=
+          \theta[M]\binom{t_1}{t_2},
+\]
+since there is only one nonzero term in each row. Hence the coefficient matrix over $C$ is symmetric, with entries $x,y,z$ in the upper triangle and no other terms in the two expansions. These three entries generate $C$. Indeed the chosen basis gives an affine chart of the Grassmannian of rank-four quotients of $\OO(G^2)$ containing this entire local factor. Its coordinates are the coefficients of the remaining monomials in that basis. Replacing either square by the displayed linear combination decreases total degree, so all these coordinates are polynomials in $x,y,z$.
+
+The four relations in \eqref{p16-two} hold on every generic branch, hence over $C$. The ring on the right is spanned by the nine $x^a z^b$ with $0\le a,b<3$ and by $y,y^2,y^3$, since $y^4=cy$. The surjection onto the free algebra of rank twelve is therefore an isomorphism. After reduction the relations are homogeneous. Multiplication by the three generators in the displayed basis gives socle basis $y^3,x^2z^2$. Every element of $\mathrm U_2(2)$ is monomial by the same norm argument. It permutes and rescales the parameters $t_1,t_2$ by Lemma~\ref{coord}, so the induced action on $x,y,z$ is linear. The grading is equivariant.
+
+This surface also explains the odd-prime hypothesis in the last assertion of Theorem~\ref{p16-joint}. Take $e=(1,1)$ and $f=(a,a^2)$ with $a\in\F_4\setminus\F_2$. Both are isotropic and $h(e,f)=1$. The plane $\F_2 e+\F_2 f$ lifts $P^2$ and meets all three isotropic $k$-lines $ke,kf,k(e+f)$ in order two. Their reductions meet $P^2$ in order two as well, since any one of the three axes can be taken as a coordinate axis. Any two distinct $k$-lines are complementary on both fibres. Thus all four special points admit simultaneous lifts preserving every pairwise order.
+
+\subsubsection{Test algebras for surfaces}
+The test ranks of Theorem~\ref{p15-testrank} extend to the surfaces of this section. For every odd prime use the same proof with $Q_\delta$ in place of $Q$. In particular at $5$ the least rank bound is $5^2\cdot6=150$.
+
+At two the least bound is nine. The four branches of degree three in \eqref{p16-two} have coordinates
+\[
+      (x,y,z)=(\theta,0,t\theta)\quad(t^3=1),
+                  \qquad (x,y,z)=(0,\theta,0).
+\]
+A projection using at most two diagonal branches kills $x^2z^2$ in the special fibre. Indeed interpolate $t^2=a+bt$ on those branches over $R$, possible since the differences of distinct cube roots are units. Then $x^2z^2=c(ax+bz)$, also valid on the antidiagonal branch. All three diagonal branches together give the quotient $R[x,z]/(x^3-c,z^3-c)$ by comparison of ranks, so $x^2z^2$ survives there. The antidiagonal branch and any one diagonal branch give $R[x,y]/(xy,x^3+y^3-c)$, again by the spanning monomials $1,x,x^2,y,y^2,y^3$ and equality of ranks. Here $y^3$ survives. The two projections thus separate the socle, and the rank criterion following Theorem~\ref{p14-thm:closure} gives the claim.
+
+\subsubsection{How many lifts can a ternary form realize at once?}
+At $g=3$, $p=3$ the product formula gives $1008$ lifts at $H(0)$. The six generators above are the coordinates used in Sections~\ref{app17} and~\ref{app18}. The other $28$ special points each have four lifts. For a fixed central lift the compatible isotropic lines form the conic of its ternary symmetric form over $\F_3$, with four points. Thus one can attain four of the $28$ maxima at once. For the conic count, a nonsingular ternary form over a finite field of odd order has an isotropic vector. After diagonalizing, this follows by intersecting two translates of scaled sets of squares, each of size $(p+1)/2$, with the last coordinate fixed to one. Projection from the resulting rational point parametrizes the conic by the projective line.
+
+\subsubsection{Interpolation on representatives of the scalar orbits}
+For $p=3,5,7,11,13,17$, the script \texttt{checks/16/surface.py} interpolates the two $p$th powers modulo $p^2$ on one plane per scalar orbit. Scaling by $\F_p^\times$ leaves only monomials of degrees one and $p$, so one evaluation on each of the $p+1$ lines suffices. The script checks the three minors, the norm equation and the homogenization of \eqref{p16-conic-form} without using the inverse formula.
+
+The program \texttt{checks/16/intersections.py} computes the intersections of the actual $\F_p$-subspaces for $(p,g)=(3,2),(5,2),(7,2),(3,3)$. For each pair of special points it compares the set of observed dimensions with Theorem~\ref{p16-range}. For every choice of $L_0$ it checks existence, uniqueness and mutual compatibility in Theorem~\ref{p16-joint}. At $(3,2)$ twelve choices preserve none of the four intersections with the centre and the other twenty-four preserve two.
+
+The file \texttt{checks/16/strata.py} enumerates Lagrangians by their projection onto one half of a symplectic splitting and a symmetric form on that projection. It groups them by $kL$ and compares every group size with \eqref{p16-rec} for $p=3$ in dimensions two through four, $p=5$ in dimensions two and three, and $p=7$ in dimension two.
+
+\needspace{6\baselineskip}
+\small
+\par\endgroup
+
+\begingroup
+
+\section{Intersections determined by a family}\label{appcentral}
+\subsection{The possible lifts of one point}\label{centralgeom}
+Keep the point $H(0)$ of Section~\ref{app16}. Its lift $L$ may vary.
+For a family $\mathcal F$ of totally isotropic subspaces $W$, let
+$\mathcal L(\mathcal F)$ consist of the lifts $L$ that extend to lifts of
+all the $H(W)$ preserving every pairwise intersection order. We call
+$\mathcal F$ compatible if this set is nonempty. We characterize the $H(W)$ whose addition leaves this set of lifts unchanged.
+
+Let $p$ be odd, $k=\F_{p^2}$, $V=k^g$ and $h(x,y)=\bar x^t y$,
+where $\bar a=a^p$. In the symmetric square of $V$ put
+\[
+ R(W)=W\cdot W^\perp,\qquad
+ R(\mathcal F)=\sum_{W\in\mathcal F}R(W).
+\]
+Here $W^\perp$ uses $h$ and the product denotes the span of the products
+$xy$ with $x\in W$, $y\in W^\perp$. Write $R^\circ$ for the annihilator
+under the pairing of $xy$ with a symmetric matrix $M$ by $x^tMy$.
+For a basis matrix $B$ of $L$ over $\F_p$, use the matrix
+$M(L)=\bar B B^{-1}$ of Lemma~\ref{p17-cot}.
+
+\begin{theorem}\label{centralspan}
+Let $g\ge1$. The family is compatible exactly when $R(\mathcal F)^\circ$ contains an
+invertible matrix. Assume for the remaining assertions that the family is compatible. Then
+\[
+ \operatorname{span}_k\{M(L):L\in\mathcal L(\mathcal F)\}
+       =R(\mathcal F)^\circ .
+\]
+In particular,
+\[
+ \mathcal L(\mathcal F\cup\{W\})=\mathcal L(\mathcal F)
+      \quad\Longleftrightarrow\quad R(W)\subseteq R(\mathcal F).
+\]
+There is exactly one scalar orbit of possible $L$ if and only if
+$R(\mathcal F)$ has codimension one.
+\end{theorem}
+
+Theorem~\ref{p16-joint} requires $W$ to be defined over $L$.
+Equivalently the involution $x\mapsto\overline{M(L)}\,\bar x$ preserves
+$W$, or $M(L)W=\bar W$. Indeed the fixed vectors of this involution
+form $L$, and in a stable space they span over $k$ by the two projections
+onto the plus and minus parts. Multiplication by a nonzero scalar of
+trace zero interchanges the two parts. Conversely every symmetric $M$
+with $\bar M M=1$ gives such a lift. Its involution has a fixed space
+spanning $V$ by the same argument and $h$ is $\F_p$-valued there.
+The matrix condition $MW\subseteq\bar W$ means exactly
+$M\in R(W)^\circ$, since the ordinary bilinear annihilator of
+$W^\perp$ is $\bar W$.
+
+Thus it remains to show that requiring $\bar M M=1$ leaves the full
+linear span whenever an invertible solution exists. We prove this below
+at arbitrary precision. The last two assertions then follow by taking
+annihilators and observing that projectively equal matrices correspond
+to scalar multiples of $L$. Indeed the proportionality factor has norm
+one and so equals $\bar a/a$ for some $a\in k^\times$, by counting
+the image of this map. Such orbits index the factors of the normalization
+in Theorem~\ref{p16-algebra}.
+
+\subsubsection{Four lines with zero pairings}
+Take a totally isotropic plane with basis $e,f$ and mark the lines through
+\[
+                 e,\quad f,\quad e+f,\quad e+af
+                 \qquad(a\in k\setminus\F_p).
+\]
+Every three work. Rescale representatives of the first two chosen lines
+so their sum spans the third. Complete these two vectors to hyperbolic
+pairs and take an orthonormal basis of the remaining complement. The
+$\F_p$-span of the resulting basis gives $L$. Yet all four cannot work.
+Preserving the first three requires $Me=b\bar e$, $Mf=b\bar f$ with
+the same $b$. The fourth requires $b(a-\bar a)=0$. Thus all matrices
+in the annihilator are singular. The pairings alone see none of these
+dependencies.
+
+\subsection{Symmetric matrices at several precisions}\label{centralprec}
+We now work only with matrices. For this part $p$ may be any prime. The preceding geometric application uses $n=1$ and $p$ odd. Let $D$ be the unramified extension of $\Z/p^n\Z$ with residue field $\F_q$ (originally $q=p$), and $O$ be its unramified quadratic extension, with conjugation denoted by a bar. Choose $\theta\in O$ with $\theta+\bar\theta=1$. Indeed the trace is onto modulo $p$, so one can normalize a lift by its trace.
+For $1\le j_i\le n$ prescribe direct summands
+$W_i\subseteq (O/p^{j_i}O)^g$. Isotropy is unnecessary. Set
+\[
+ \begin{aligned}
+ S&=\{M\in M_g(O): M^t=M,\quad MW_i\subseteq\bar W_i
+                                    \pmod{p^{j_i}}\ \text{for all }i\},\\
+ Y&=\{M\in S:\bar M M=1\}.
+ \end{aligned}
+\]
+Write $S_m,Y_m$ for their images modulo $p^m$. They record the
+solutions at depth $m$ that come from depth $n$.
+
+\begin{theorem}\label{centralunitary}
+The set $Y$ is nonempty exactly when $S$ contains an invertible matrix.
+At each $1\le m\le n$ one has
+\[
+             Y_m=\{M\in S_m:\bar M M=1\}.
+\]
+If $Y$ is nonempty then
+\[
+     p S\subseteq\operatorname{span}_O Y\subseteq S.
+\]
+The second inclusion is equality for $q>2$. In particular even at two, unramified extension of the base of degree three restores the full span.
+\end{theorem}
+
+\begin{proof}
+First let $M\in S$ be invertible. Put $c=M\bar M$.
+It preserves each $\bar W_i$ at its prescribed precision and satisfies
+$cM=Mc^t$ since $c^t=\bar c$. We claim that there is a polynomial
+$Q$ over $O$ with
+\[
+                       Q(c)\bar Q(c)=c^{-1},
+\]
+where the bar on $Q$ conjugates only its coefficients.
+
+Indeed for any finite commutative $D$-algebra $A$ the norm on units
+from $A\otimes_D O$ to $A$ is onto. Modulo the radical of $A$ each
+residue field gives a quadratic extension or a split pair. Both norms
+are onto, by cyclicity in the field case and multiplication in the
+split case. Lift the resulting unit. If the required norm divided by
+the current norm is $1+z$ with $z$ in the radical, multiply by
+$1+\theta z$. Its norm is
+\[
+           1+z+\theta\bar\theta z^2.
+\]
+The new error belongs to $(z^2)$, so nilpotence gives an exact lift.
+Apply this argument with $A=D[c]$, then evaluate in $M_g(O)$.
+
+Now $Q(c)M$ is symmetric by $cM=Mc^t$, still satisfies all the incidence
+conditions and has product with its conjugate equal to
+$Q(c)\bar Q(c)c=1$. If $M$ is already unitary modulo $p^m$, start with
+$Q=1$. The initial error $c^{-1}-1$ is nilpotent and divisible as a
+matrix by $p^m$. All the corrections therefore leave $M$ unchanged
+at that depth. Every lift in $S$ of a unitary element of $S_m$ is
+invertible, proving the image assertion.
+
+Fix $M_0\in Y$. Right translation identifies $S$ with $P=S M_0^{-1}$.
+Its elements preserve the $\bar W_i$ and satisfy $XM_0=M_0X^t$.
+Consequently each $O[X]$ lies in $P$. The semilinear involution
+\[
+             J(X)=M_0\bar X M_0^{-1}
+\]
+preserves $P$, since $M_0$ carries $W_i$ onto $\bar W_i$ at each depth.
+Choose $\alpha\in O$ with $\alpha-\bar\alpha$ a unit. Fixed elements
+span, since $X+J(X)$ and $\alpha X+\bar\alpha J(X)$ recover $X$.
+
+For fixed $x$ it now suffices to work in $D[x]\otimes_D O$. Norm-one
+units map into $Y M_0^{-1}$ since conjugation evaluates to $J$.
+Their $O$-span is a subalgebra. For any $z\in D[x]$ and $\lambda\in D$
+with $z+\lambda-\alpha$ invertible, this span contains
+\[
+     u=\frac{z+\lambda-\bar\alpha}{z+\lambda-\alpha},
+       \qquad z+\lambda=\alpha+\frac{\alpha-\bar\alpha}{u-1}.
+\]
+Indeed the inverse of the unit $u-1$ is a power of it by finiteness.
+Take $z=px$, $\lambda=0$ for the first assertion.
+For $z=x$ choose $\lambda$ separately on each local factor of $D[x]$,
+using a scalar on each. This is legitimate since all idempotents $e$
+belong to the span via $1+(\alpha/\bar\alpha-1)e$.
+Each factor has at most two residue fields after extension, each
+forbidding at most one scalar residue. Thus $q>2$ suffices.
+Under the indicated cubic extension the quadratic extension stays
+unramified quadratic, the linear conditions commute with flat base
+change and $M_0$ remains a solution.
+\end{proof}
+
+This finishes the proof of Theorem~\ref{centralspan}. For $q>2$ and several
+precisions the same implication criterion holds with row module
+generated by $p^{n-j_i}$ times lifts of $W_i\cdot W_i^\perp$.
+Indeed these products annihilate exactly $S$ by the direct summand
+hypothesis. Double annihilators recover the row module by Smith
+reduction, as in Proposition~\ref{p7-detect}.
+
+\subsubsection{Failure of spanning at two}
+Over $\F_4$ mark the two summands of $\F_4^2\oplus\F_4^2$, the diagonal
+and the graph of $A=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$.
+All four are defined over $\F_2$. The first three conditions give
+$M=\diag(X,X)$, and the fourth gives $XA=AX$. Since $A$ has distinct
+eigenvalues $\omega,\omega^2$, the solutions are $X=aI+bA$, all symmetric.
+If $X$ has eigenvalues $u,v$ on these spaces, $\bar X$ has eigenvalues
+$v^2,u^2$ there. Hence $uv^2=vu^2=1$ forces $u=v\ne0$. The three
+scalar solutions span only one dimension of the two-dimensional $S$. Proposition~\ref{centralbinary} computes the span for every family over the binary residue field.
+
+\subsection{Reading the elementary divisors from counts}\label{centralcounts}
+For the simultaneous lifts, Theorem~\ref{centralspan} tests
+implication by linear span. We can also recover the elementary
+divisors of the linear test from the numbers of nonlinear solutions.
+The first differences below have the same meaning as the lifting
+dimensions in \eqref{depthdictionary}.
+Assume $Y\ne\varnothing$. In Smith coordinates write $S$ as a sum of
+ideals $p^{a_i}O$ in the space of symmetric matrices, with $a_i=n$
+for a zero coordinate. Use all $g(g+1)/2$ coordinates.
+
+\begin{corollary}\label{centralfibres}
+For $2\le m\le n$ every fibre of $Y_m\to Y_{m-1}$ has size
+\[
+       \sqrt{|\ker(S_m\longrightarrow S_{m-1})|}
+               =q^{\#\{i:a_i<m\}}.
+\]
+For $q>2$ the dimension of the $\F_{q^2}$-span of $Y_1$ and the successive ratios determine all $a_i$. At every prime the counts alone suffice after the single change of rings $D'=D[t]/(t^2-p)$, $O'=O\otimes_D D'$, with each precision $j_i$ replaced by $2j_i$ in the parameter $t$.
+\end{corollary}
+\begin{proof}
+Choose $M_0\in Y$ over the prescribed point of $Y_{m-1}$, and write
+$K=\ker(S_m\to S_{m-1})$. Write $Z=XM_0$ in $K$. Since $\bar Z Z=0$ modulo $p^m$,
+the unitary equation for $M_0+Z$ is $X=-J(X)$ with the involution
+above. It acts on $K M_0^{-1}$ since it preserves every precision.
+All solutions lift by Theorem~\ref{centralunitary}. As before, the fixed
+vectors of $-J$ span. An $\F_{q^2}$-basis of fixed vectors is an
+$\F_q$-basis of the fixed space. Each coordinate with $a_i<m$
+contributes $q^2$ to $|K|$, giving the formula. For $q>2$ the span
+at depth one has dimension $\#\{i:a_i=0\}$.
+
+For the last assertion note that $D'$ and $O'$ are truncated discrete
+valuation rings of length $2n$ with uniformizer $t$. They arise by
+adjoining a root of the Eisenstein polynomial $T^2-p$ before truncating.
+The extension $D\to D'$ is free. Tensoring the linear conditions therefore
+gives precisely $S'=S\otimes_D D'$, with exponents $2a_i$. A point of
+$Y$ still gives a unitary solution over $O'$. The norm correction and
+the involution argument work verbatim with $t$ in place of $p$ since
+the residue fields and the trace-one element are unchanged. Thus
+\[
+            \frac{|Y'_{2j}|}{|Y'_{2j-1}|}
+                   =q^{\#\{i:a_i<j\}}\qquad(1\le j\le n).
+\]
+Taking differences and using the known ambient dimension gives every
+multiplicity, including the zero coordinates.
+\end{proof}
+
+\subsubsection{Reducing the tests first}
+Take $O=(\Z/27\Z)[i]$, $i^2=-1$. At depth two prescribe the lines
+through $e_1$ and $e_1+3e_2$. On a symmetric matrix with upper entries
+$a,b,d$ the conditions modulo nine are
+\[
+          b=0,\qquad b+3d=3(a+3b).
+\]
+Thus $9\mid b$ and $3\mid(d-a)$. The second line can equivalently
+be replaced by the line through $e_1+e_2$ at depth one. The Smith
+exponents are $0,1,2$. The image $Y_1$ consists of the four scalar
+matrices of norm one, so the three counts are $4,36,972$.
+Reducing the two original lines first leaves only $ke_1$, allowing
+all sixteen diagonal matrices of norm one. The missing condition came
+from subtracting the two rows before dividing by three.
+\Needspace{26\baselineskip}
+
+% binary21
+\subsection{The missing directions at two}
+
+At $q=2$ the example above loses one dimension. There is a linear
+test for every family, including those with several precisions.
+Keep $M_0,P,J$ from the proof of Theorem~\ref{centralunitary},
+and let $P_1$ be the image of $P$ modulo two.
+
+\begin{proposition}\label{centralbinary}
+The span of $YM_0^{-1}$ over $O$ contains the whole kernel of
+$P\to P_1$. Its image in $P_1$ is the $\F_4$-span of
+\[
+                          x^3,\qquad x\in P_1,\quad J(x)=x .
+\]
+It suffices to take sums $x$ of at most three distinct vectors
+from any binary basis of the fixed space.
+\end{proposition}
+
+\begin{proof}
+For a fixed element $z$ of the kernel, use $\lambda=0$ in the
+proof of Theorem~\ref{centralunitary}. Nilpotence of $z$ makes
+$z-\alpha$ a unit. Such elements span the kernel by the two
+trace expressions in that proof. Apply the norm equation
+of \emph{Sums of self-adjoint cubes in finite rings}, \S\ref{loc:cubes21-8}, to the
+algebra of operators preserving all the $\bar W_i$ and whose
+adjoints $X\mapsto M_0X^tM_0^{-1}$ also preserve them. Its
+self-adjoint part is $P$. Reducing the span modulo two gives the formula.
+In expanding a cube each word uses at most three letters.
+Inclusion--exclusion over their supports gives the last assertion.
+\end{proof}
+
+Thus for $r=\dim_{\F_4}P_1$ at most
+$r+\binom r2+\binom r3$ matrix cubes suffice. In the example of
+the four marked planes the fixed algebra is the field of four
+elements. Cubing sends it to its prime field, exactly accounting
+for the missing dimension.
+
+\par\endgroup

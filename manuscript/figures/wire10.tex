@@ -1,0 +1,25 @@
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}
+\draw[thick](-.24,.13)--(2.74,1.68)node[right]{$U$};
+\draw[thick](-.24,1.68)--(2.74,.13)node[right]{$V$};
+\node[markpoint,label={[yshift=-.11cm]below:{$P=P'$}}] at (1.25,.905){};
+\node[markpoint,label=above:{$Q$}] at (2.25,1.425){};
+\end{scope}
+\begin{scope}[xshift=4.55cm]
+\foreach \x/\s in {0/P_z,1.2/P_1,4.8/P_{L-1},6/I}{
+  \node[markpoint] at (\x,.91){};
+  \node[below] at (\x,.46){$\s$};}
+\foreach \x in {0,1.2,3.6,4.8}{
+  \draw[semithick] (\x,.91)--++(.6,.39)--++(.6,-.39);
+  \draw[semithick] (\x,.91)--++(.6,-.39)--++(.6,.39);
+  \foreach \y in {.52,1.30}{\draw[fill=white] (\x+.54,\y-.06) rectangle ++(.12,.12);}}
+\draw[fill=white] (2.4,.91) circle (.055);
+\draw[fill=white] (3.6,.91) circle (.055);
+\node at (3,.91){$\cdots$};
+\node[above] at (3,1.48){$L$ equalities};
+\end{scope}
+\end{tikzpicture}
+\caption{On the left, $Q$ distinguishes the two lines, so their common points coincide. On the right each diamond repeats this comparison. Squares denote lines and the distinguishing points are suppressed. Removing one internal point lets $P_z$ take the value zero while $I$ represents one.}\label{fig:wire10}
+\end{figure}

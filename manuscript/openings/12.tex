@@ -1,0 +1,37 @@
+Suppose a blank has two possible values, zero and one.
+Can we tell how many completions give it the value one? Here
+are the answers for two choices of a gate on two unknown bits.
+Each dot on the left stands for a possible witness.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\b/\g/\formula in {0/3/{\mathrm{OR}}/{z(z-t)^3},6.65/1/{\mathrm{AND}}/{z^3(z-t)}}{
+\begin{scope}[xshift=\a cm]
+\node[anchor=west,text=black] at (0,1.98) {$\g$};
+\foreach \j/\bits in {0/00,1/01,2/10,3/11}{
+ \pgfmathtruncatemacro{\out}{\j >= (4-\b) ? 1 : 0}
+ \pgfmathsetmacro{\yy}{.03+.47*(3-\j)}
+ \draw[black!70] (1,\yy)--(2.42,{1.32-.94*\out});
+ \node[left] at (.94,\yy) {$\bits$};
+ \fill[black] (1,\yy) circle(1.65pt);}
+\foreach \j/\y in {0/1.32,1/.38}{
+ \fill[black] (2.42,\y) circle(2.2pt);
+ \node[right] at (2.47,\y) {$\j$};}
+\node[text=black] at (4.36,.85) {$\formula$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+Each polynomial has a factor $z-ta$ for each
+witness giving the answer $a$. At $z=1$ the coefficient of
+$t$, with its sign reversed, is the number we want, read in the ground field.
+In characteristic two the two counts agree as field elements.
+The root multiplicities still distinguish them.
+
+Theorem~\ref{cr:norm} explains how a single irreducible equation
+of a completion problem can specialize to these products, with
+the correct multiplicities. In the circuit questions that follow we must specify
+what is computed. Equality of formal polynomials is stronger
+than agreement on Boolean inputs. Even $t$ and $t^2$ agree on
+those inputs. We shall keep track of the distinction for tours,
+for ideal proofs and for weighted counts of satisfying assignments.

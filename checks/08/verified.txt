@@ -1,0 +1,11 @@
+dimension 0 normalized triples 4
+dimension 1 normalized triples 4
+  (1, 0, 0, 85) subgroups, rejected (2, 1) factor pairs 1024
+  (1, 0, 85, 85) subgroups, rejected (2, 1) factor pairs 1024
+dimension 2 normalized triples 8
+  (2, 0, 51, 0) subgroups, rejected (2, 1) factor pairs 256
+dimension 3 normalized triples 8
+dimension 4 normalized triples 8
+  (4, 1, 14, 10) subgroups, rejected (3, 2) factor pairs 64
+8T23 split case, subgroups, rejected (2, 1)
+All 27 collisions, five positive cases, four cocycles and the example at 5 verified.

@@ -1,0 +1,309 @@
+\section{Two girth conditions}\label{fw:sec:constants}
+If two rows contain the same point, the two occurrences form
+a circuit of size two in the matroid on labels. In the union
+of the rows there is just one point. We distinguish the two
+girth assumptions throughout this chapter. Let $d$ be a
+nonnegative integer.
+
+\begin{theorem}[Labelled occurrences]\label{fw:thm:shorter}
+Suppose the $n$ input bases partition the labelled ground set
+and every set of at most $n-d$ labels is independent. In arbitrary
+matroids $64d\le n$ suffices for the square rearrangement. For
+vector bases over any division ring $24d\le n$ suffices.
+\end{theorem}
+
+\begin{theorem}[Distinct points in the union]\label{fw:thm:fullg}
+Put $L=10^{150}$ and $K=2L^{301}$. Suppose $K^{100}d\le n$ and
+every set of at most $n-d$ \emph{distinct points} of $\bigcup_i B_i$
+is independent. The square rearrangement exists without any restriction
+on multiplicity.
+\end{theorem}
+
+Only the restriction to the input union matters.
+For $d=0$ give the incidence graph of rows and points a
+proper $n$-edge-colouring. Every colour meets every row
+and gives $n$ distinct points, hence a basis. Assume $d>0$
+from now on.
+
+\subsection{Three exchange counts}
+First use the hypothesis on labelled occurrences with
+$n\ge24d$. Write $H_C$ for the closure of a column $C$,
+and $H_{C,i}$ for the closure after deleting its entry in
+row $i$. Fix at most $f\le2d$ positions per column and
+maximize the sum of column ranks. Define $I(A,C)$ to
+consist of rows where $a_i$ is active, both positions are
+free and $c_i\notin H_A$.
+
+Swapping such a pair raises the rank of $A$ by one. Thus
+$C$ must lose one. In particular $c_i$ is inactive,
+$a_i\in H_{C,i}$ and the new span of $C$ is $H_{C,i}$.
+Call this a transfer of the deficiency from $A$ to $C$.
+A deficient column has fewer than $d$ inactive entries, and
+a label outside a basis column lies in at most $d$ of its
+deletion flats by \eqref{fw:eq:omitted}.
+
+\begin{enumerate}
+\item For distinct $A,B,C$,
+$|I(A,B)\cap I(A,C)|\le4d$. If there are at least $d$ common rows,
+$B,C$ must be bases. Transfer to $B$ in one such row $i$. Exclude
+$\ell=i$, fixed positions of $B,C$, inactive positions of the
+new $B$ and positions with $b_i\in H_{C,\ell}$. For every remaining
+$\ell$ in the original notation,
+\[
+ c_\ell\in H_{B,i}\quad\text{or}\quad b_\ell\in H_{C,i}.
+\]
+Otherwise transfer from $B$ to $C$ at $\ell$.
+By \eqref{fw:eq:face-retain} the entry $c_i$ becomes active.
+Returning it to $A$ improves the new $C$ since
+$b_i\notin H_{C,\ell}$, and keeps the improvement at
+$A$ since $c_i\notin H_A$ originally. This contradicts
+maximality. For fixed $\ell$ at most $2d$ choices of $i$
+satisfy either alternative. For fixed $i$ we excluded at
+most $1+2f+(d-1)+d=2d+2f$ rows $\ell$.
+\item For distinct $A,B$, $|I(A,B)|\le4d$. Again assume
+$B$ a basis and fix two further columns $C,D$.
+Transfer to $B$ at $i$. In the resulting optimum exclude
+the inactive entries there, the fixed positions of $B,C,D$
+and the common transfer rows from the changed $B$ to $C,D$.
+By the first count these exclude at most $5d+3f$ rows.
+For any remaining $\ell$ one of $c_\ell,d_\ell$ lies in
+$H_{B,i}$. Thus in both counts the number $s$ of rows in
+question satisfies $s(n-5d-3f)\le2dn$, which gives $s\le4d$.
+\item In one reference optimum mark at most $2d+1$ columns. Allow
+any optimum unchanged off the marks, with a marked deficient column
+$A$. For an unmarked $C$ the union $J_C$ of the sets $I(A,C)$
+over all these witnesses has size at most $2d$. Indeed its members
+are inactive in the original $C$. Assume again that $C$ is a basis,
+and choose another unmarked $D$. For each $i\in J_C$ transfer
+from its witness to $C$. By the second count, except for $5d+2f$
+rows we have $d_\ell\in H_{C,i}$. Since $C,D$ were common to all
+witnesses, $|J_C|(n-5d-2f)\le dn$.
+\end{enumerate}
+
+\subsection{Nested quotients for vectors}
+We prove the vector assertion of Theorem~\ref{fw:thm:shorter}.
+Keep a subspace $T$ of codimension $k$, initially the whole
+space, and in every row choose a basis modulo $T$. While
+$k\le2d$, use Corollary~\ref{fw:thm:width} on these quotient
+bases to put one basis modulo $T$ in each column. Freeze
+these positions and maximize total rank. Stop if all columns
+are bases. Otherwise a deficient column $A$ cannot contain
+$T$ in its span. Mark $A$, put $W=T$, and cut $W$ by
+replacing it with a hyperplane of $W$ containing $W\cap H_A$.
+
+Continue in this batch while fewer than $2d+1$ cuts have been
+made in all. If some unmarked $C$ and $i\in J_C$ satisfy $W\not\subseteq H_{C,i}$,
+transfer at its witness, mark $C$ and cut using the resulting
+deficient span $H_{C,i}$. Otherwise close the batch. In a closed
+batch of $b$ cuts, $|J_C|\le b$ for every unmarked $C$. Indeed
+$W$ and the fixed entries there span a space of codimension $b$.
+Every $H_{C,i}$ for $i\in J_C$ contains that space and all the
+other indicated $c_j$ but misses $c_i$. Those entries are therefore
+independent modulo the space. Set $T=W$, extend each row's old
+selections to a basis modulo $T$, and start the next batch. Positions
+may change. Selected labels are nested.
+
+If $B=2d+1$ cuts are reached, charge all selected labels, all
+labels of marked columns at each stage in its reference optimum,
+and the reference entries indexed by the final $J_C$ in the unmarked
+columns. These costs are at most $2dn$, $Bn$ and $4dn$ respectively,
+by nesting and the closed and final batch bounds. In a cut call
+a row exceptional if fixed or inactive in the witness column.
+Every uncharged label of a nonexceptional row belongs to the witness
+span, since otherwise it would have been counted in $J_C$. With
+$q_i,e_i$ the counts of charges and exceptions in row $i$,
+\[
+ \sum q_i\le (8d+1)n,\qquad
+ \sum e_i\le B(d-1)+\binom B2=4d^2-1.
+\]
+For any two rows the span of their uncharged labels has
+dimension at most $e_i+e_j$ modulo the final $W$. A cut
+raises this dimension by at most one. If neither row is
+exceptional, the intersection of this span with the old $W$
+lies in the cutting hyperplane and the dimension does not
+increase. Put $w_i=(d+1)q_i+ne_i$. We have
+\[
+ \sum_i w_i\le (12d^2+9d)n,\qquad
+       (n-1)(d+1)>24d^2+18d .
+\]
+There must be two distinct rows with $2w_i<n(d+1)$,
+since otherwise the first inequality would fail. Together
+they have fewer than $n$ charges and at most $d$ exceptions.
+They supply more than $n$ uncharged labels in dimension at
+most $n-(2d+1)+d<n-d$, contradicting the girth hypothesis.
+Thus the procedure stops with a solution.
+
+\subsection{Sharper allocation for arbitrary matroids}
+For arbitrary matroids with $n\ge64d$ we modify
+\S\S\ref{fw:sec:tree} and~\ref{fw:sec:girth}. Call a flat thin if it
+has size less than $3n^2/5$, but keep the flexibility threshold
+at $n^2/8$. Freeze at most $d$ entries per column.
+By counting incidences with external labels, a basis has at
+most $2d$ nonthin deletion flats and at most $10d$ inflexible
+positions.
+
+Protect at most $n/6$ columns. A deficient column of thin
+span can be improved with the other protected columns fixed.
+Otherwise the current arrangement already maximizes total rank
+under this restriction. The second
+exchange count, using only available columns, leaves at most
+$7d$ exterior labels per available donor. At most $4d$ give a
+transfer and the inactive and fixed rows cost at most $3d$.
+This contradicts $n/6+7d<2n/5$. For a thin deletion flat
+in a deficient column one can find a free active row and an
+exterior free flexible donor since $n/6+1+13d\le2n/5$.
+If the donor loses rank its new span is thin. These are the
+two operations at a leaf in \S\ref{fw:subsec:execution}.
+
+Use blocks of size between $4d$ and $8d-1$ and the flat descent
+of Lemma~\ref{fw:lem:reserve} at price $28n$, selecting only contraction
+bases, with no initial prescribed sets. Corollary~\ref{fw:thm:width}
+arranges the selected bases within each block. The available mass
+is at least
+$n^2-28nd-nd-(8d-1)n\ge(27d+1)n$.
+For $s$ enabled requests at one column let $H$ be the
+intersection of their flats. We have $r(H)\le n-s$ by
+Lemma~\ref{fw:lem:simultaneous}, with $s\le2d$. If $s>d$,
+girth leaves fewer than $n-d$ labels in $H$. Discard those
+labels, the column itself, all frozen labels and all rows
+frozen at the column. At least $n^2-2n-2dn\ge27ns$ offers
+remain. Otherwise the fixed entries in $H$ span modulo the
+block flat $F$, so $r(F)-r(F\cap H)\ge s$. When
+$r(F\cap H)\ge n-d$ use \eqref{fw:eq:spread}. When it is
+smaller, use the mass bound and $|F\cap H|<n-d$. At most
+$s$ exterior offers remain to be discarded from the source
+column. Hall gives disjoint lists of length $27n$.
+
+For these shorter lists, in the notation of expected reservation
+costs $c_{jk}(w)$ and inclusion probabilities $p_{jk}(q)$, maintain
+\[
+ \sum_k c_{jk}(w)^2\le(4/19)\|w\|_2^2,\qquad
+ \sum_k p_{jk}(q)^2\le1/90 .
+\]
+Start with empty reservations. Choose $(i,\ell)$ uniformly from
+the list and draw its two children independently given this pair.
+Condition the entire draw, including $(i,\ell)$, on disjointness
+and avoidance of the distinguished columns. As before, the chance of an
+intersection is at most $4/19$. For the event that the first
+child uses $\ell$, sum $p_{ji}(\ell)$ over the list. Extending
+to all pairs gives at most $\sum_i c_{ji}(\mathbf1)$,
+which is at most $n(4/19+1/4)$ by $x\le x^2+1/4$.
+For the event that the second uses $j$ apply Cauchy--Schwarz
+to $p_{\ell i}(j)$ over the list. The two probabilities are
+therefore at most
+\[
+        (4/19+1/4)/27\le1/58,\qquad
+        (27\cdot90)^{-1/2}<1/48 .
+\]
+Acceptance has probability at least $3/4$. Put
+$f=c_{ji}(w)^2+c_{\ell i}(w)^2$. Jensen's inequality gives
+\[
+ 9(c'_{jk})^2\le64\,\mathbb E f+
+ \min\{24\,\mathbb E w_\ell^2,32(\mathbb E w_\ell)^2\},
+\]
+using $(x+y+z)^2\le 2x^2+4y^2+4z^2$ and conditioning the first
+or second moment of the direct cost. Summing over disjoint lists
+gives the constants $(24+128\cdot4/19)/243\le4/19$ and $(32/27^2+128/(27\cdot90))/9\le1/90$
+respectively. The sum of invalid probabilities contracts by $(4/3)(2/27)<1/10$.
+Eventually a specified root has valid probability greater than
+$1/2$ and expected footprint size at most $\sqrt{4n/19}\le n/16$.
+A valid plan with at most $n/8$ donors exists. Protect it and
+the root, then execute as in Section~\ref{fw:subsec:execution}.
+This proves the other part of Theorem~\ref{fw:thm:shorter}.
+
+\subsection{Girth in the union of the rows}
+We describe the proof of Theorem~\ref{fw:thm:fullg}. Its
+large constant comes from localizing the exchanges to
+blocks of columns, so that a repeated point occupies only
+a small proportion of a block's free positions. The proof
+below gives the main estimates. The full argument, including
+the integer choices, is in the accompanying Lean proof of
+\file{Rota.Girth.unrestricted_girth}.
+
+Measure concentration by
+\[
+ \Delta=n^{-2}\min_{|S|\le n}\sum_i |B_i\setminus S|.
+\]
+When $\Delta\le10^{-120}$, take from a minimizing set those points
+$U$ with at least $(1-10^{-50})n$ occurrences. All but at most
+$10^{-70}n$ of $n$ possible points qualify. Put $t=\lfloor10^{-20}n\rfloor$.
+Separate rows with more than $t$ points outside $U$. Their number
+$e$ satisfies $e(t+1)\le(10^{-70}+10^{-50})n^2$. The partial packing
+argument fixes these rows and the occurrences outside $U$ in all
+remaining rows. The prerequisite is a rank test for completing
+the exceptional prefixes, proved by pricing their losses on flats
+and retaining a reserve of ordinary rows. The remaining three
+parts are ordinary rows, columns and $U$. Edges encode empty cells,
+unplaced row occurrences and required column occurrences.
+The graph is balanced. Its part sizes lie in $[n-t,n]$ and its
+minimum cross-degree is at least $n-5t$. Indeed each ordinary
+row has at most $t$ fixed entries, each column at most
+$e+(2t+e+1)$, and each point of $U$ has lost at most $e$
+of its occurrences. Apply the removal argument of
+Section~\ref{fw:sec:dense} with $m=2\lfloor(n-t)/2\rfloor$,
+$k$ the sum of the three sizes minus $3m$, and $D=10t$.
+Here $m+k\le n+2t+2$, so $m+k-D\le n-5t$, and
+$150\,000\,000D\le m$. The even case completes the packing.
+
+Otherwise divide the columns into $K$ blocks of widths
+$B$ within one of $n/K$, arranged in $L$ regions of two
+halves each. Give each row one block for adjustments and
+select small disjoint sets of active rows for the regions.
+The lower bound on $\Delta$ ensures a supply of labels on
+the active rows even after discarding any $n$ points.
+
+Treat points of multiplicity at least $n/K^2$ separately.
+Descend through flats as in Lemma~\ref{fw:lem:reserve}, setting
+aside contraction bases, removing some active rows and marking
+frequent points outside the chosen flats. Minimize the loss of
+usable labels plus a multiple of the remaining rank. Further
+rank drops must then cost at least this multiple in usable
+labels.
+
+For a point of multiplicity above $(1-1/(8L))n$ that survives
+marking, concentrate its missing occurrences in a single half-region.
+To prevent that choice from exhausting a quotient, use two disjoint
+spanning sets on layers where these points carry the rank and
+give the two sets opposite halves. Elsewhere the ordinary supply
+pays for rank loss. After sampling and correcting quotas, each
+block has a flat $F$ and a set $A$ of free labels in $F$.
+Let $V^*$ consist of the points of $F$ in the fixed part of
+every column of the block. The key
+simultaneous estimate, with multiplicity on the left, is
+\[
+ |A\setminus G|\ge10^8 B\min\{10d,r(F)-r(G)\}
+ \quad(V^*\subseteq G\subseteq F,\ G\text{ a flat}).
+\]
+To count the tests before sampling, take all flats $G\subseteq F$
+containing the unmarked points required in every column of the
+block. Put $r=r(F)-r(G)$ and $w=\lfloor n/K^8\rfloor$. The number
+$z$ of eligible occurrences outside $G$ in the active rows satisfies
+\[
+              z\ge wr,\qquad z\ge4K\cdot10^8 B\min\{10d,r\}
+\]
+by the descent. For each $z>0$ there are at most
+$n^{20\lfloor z/w\rfloor}$ such tests. The exponential sampling
+bound dominates this count, and it suffices to retain $z/(4K)$
+exterior occurrences. The required points lie in $V^*$, so every
+flat in the displayed estimate has been tested.
+
+The quota and flow conditions give integral row allocations.
+Their simultaneous requirements include spanning modulo $F$, distinct
+names in the fixed part and at most $B/200$ points of any free
+row in a fixed column.
+
+There remain $a$ active rows, $10^9d\le a\le B/10^5$. Each of
+their points occurs at most $10^{-6}B$ times in the block. Maximize
+rank over completions with distinct names. Such completions exist
+by swapping away duplicates, since the two name exclusions together
+cost at most $10^{-6}B+B/100$ choices. A nonthin test flat now
+contains at least $aB/4$ free labels. At most $6d$ requests per
+column require reservations. For $k$ requests intersect their
+test flats with $F$. This contains $V^*$ and costs at least $k$
+units of rank in $F$, since the fixed part spans modulo $F$. The
+displayed estimate supplies the lists for the routing argument
+of Section~\ref{fw:sec:route}. A three-cycle in a single row suffices
+here, with more than $B/4$ choices of the extra column by the
+name exclusions. Repairing each donor by its disjoint subtree
+contradicts any deficiency. The blocks have disjoint sets of columns,
+so their completions together give the required permutations.

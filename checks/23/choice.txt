@@ -1,0 +1,3 @@
+Hilbert 4x4, order two: 120 pairs resisted over Qbar, one triple kills
+Cofactors: 64 possible specializations all reduce to the identity
+Taylor maps: 448 stacked ranks and all stable single ranks agree

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=.85cm]
+\node (a) at (0,0){$L_0$};
+\foreach \t/\dir/\s/\m in {1/above/1/3,2/below/{-1}/3,3/above/i/1,4/below/{-i}/1}{
+\pgfmathsetmacro{\x}{ifthenelse(\t<3,-3.4,3.4)}
+\pgfmathsetmacro{\y}{ifthenelse(mod(\t,2)>0,1.22,-1.22)}
+\node[markpoint] (b\t) at (\x,\y){};
+\ifnum\t<3 \node[left=3pt] at (\x,\y){$\s$}; \else \node[right=3pt] at (\x,\y){$\s$};\fi
+\ifnum\t<3
+\draw[thick] (a)--node[midway,fill=white,inner sep=2pt]{$\m$}(b\t);
+\else
+\draw[densely dashed] (a)--node[midway,fill=white,inner sep=2pt]{$\m$}(b\t);
+\fi}
+\node at (0,-2.12){Intersection orders for a fixed lift, with $i^2=-1$.};
+\end{tikzpicture}

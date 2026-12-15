@@ -1,0 +1,1 @@
+KP q=5, m=2, n=5: 121836 incidences and 3 points with two vanishing free labels

@@ -1,0 +1,3 @@
+dimension 2: 16 soluble systems with at most two marked lines
+dimension 3: 232 soluble systems with at most two marked lines
+dimension 4: 3 unitary solutions, cube and unitary spans of dimension 1 in dimension 2

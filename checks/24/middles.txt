@@ -1,0 +1,4 @@
+p=2 n=2 depth=3 nested pairs=286 sharp positive=18
+p=3 n=2 depth=2 nested pairs=114 sharp positive=12
+p=2 n=3 depth=2 nested pairs=1602 sharp positive=378
+p=2 n=3 depth=3 nested pairs=24979 sharp positive=2373

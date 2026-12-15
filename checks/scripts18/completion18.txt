@@ -1,0 +1,5 @@
+Closed sets on 26 words including the empty word 61
+Tables with entries in {0, 1, infinity} 733
+Entries checked 19058
+Finite nonempty entries checked 6733
+Largest excess divided by epsilon 4

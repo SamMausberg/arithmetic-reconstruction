@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.1cm,y=.73cm]
+\foreach \t/\q in {0/4,5/5}{
+\begin{scope}[shift={(\t,0)}]
+\node (b) at (0,0){$\bot$};
+\node (s) at (-1,1){$S_2$};
+\node (m) at (1,1){$M_2$};
+\node (x) at (-1.5,2.08){$S_3$};
+\node (y) at (1.5,3.16){$M_3$};
+\node (a) at (.45,2.08){$M_2\vee S_2$};
+\node (f) at (0,4.24){$\top$};
+\draw (b)--(s)--(x) (b)--(m)--(a)--(s) (a)--(y)--(f);
+\ifnum\q=4
+\node (j) at (-.84,3.16){$M_2\vee S_3$};
+\draw[densely dashed] (x)--(j)--(a);
+\draw (j)--(f);
+\else
+\draw[densely dashed] (x)--(f);
+\fi
+\node at (0,-.70){$k=\F_{\q}$};
+\end{scope}}
+\end{tikzpicture}

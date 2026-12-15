@@ -1,0 +1,4 @@
+p=2, h=23, A1, 16 combinations, weights [17, 17, 18, 18], sum 70, error at least 24
+p=2, h=23, A2, 16 combinations, weights [17, 17, 17, 19], sum 70, error at least 24
+p=3, h=57, A1, 81 combinations, weights [49, 49, 51, 51], sum 200, error at least 58
+p=3, h=57, A2, 81 combinations, weights [49, 49, 49, 53], sum 200, error at least 58

@@ -1,0 +1,4 @@
+Jordan blocks (3, 3) square-zero partners 112 free 48
+Jordan blocks (4, 4) square-zero partners 640 free 192
+Doubled exponents [0, 0, 2] unitary counts [3, 12]
+Doubled exponents [0, 2, 4] unitary counts [3, 6, 24, 96]

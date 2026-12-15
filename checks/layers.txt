@@ -1,0 +1,4 @@
+Z/8 plane: 37 images, 592 choices of image and precisions
+Cyclic assignments checked: 377
+F27 (1, 2, 3) graded cotangent degrees by layer [[1, 2, 3]]
+F27 (1, 3, 2) graded cotangent degrees by layer [[1, 2], [3]]

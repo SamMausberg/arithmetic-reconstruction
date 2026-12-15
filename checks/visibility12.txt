@@ -1,0 +1,3 @@
+Layer addresses decoded: 3504
+Shifted clique tables, with missing entries: 648
+Supports and sample sizes: 192

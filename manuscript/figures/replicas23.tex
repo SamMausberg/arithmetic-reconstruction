@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{signal/.style={fill=white,rectangle,inner sep=0pt,minimum size=4.6pt,draw}}
+\begin{scope}
+\node at (1.43,1.46) {Rank};
+\draw[line width=.88pt] (0,0)--(2.86,0);
+\node[signal,label=above:{$i,u$}] at (0,0) {};
+\node[signal,label=above:{$j,v$}] at (2.86,0) {};
+\node at (1.43,-1.49) {$h=0$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\node at (1.82,1.46) {General block};
+\fill[black!9] (0,-.84)--(1.82,0)--(0,.84)--cycle (3.64,.84)--(1.82,0)--(3.64,-.84)--cycle;
+\draw (0,-.84)--(0,.84)--(3.64,-.84)--(3.64,.84)--cycle;
+\draw[black!45,dashed] (0,.84)--(3.64,.84) (0,-.84)--(3.64,-.84);
+\draw[line width=.88pt] (0,0)--(3.64,0);
+\node[markpoint,label=left:{$i$}] at (0,.84) {};
+\node[markpoint,label=left:{$i$}] at (0,-.84) {};
+\node[markpoint,label=right:{$j$}] at (3.64,.84) {};
+\node[markpoint,label=right:{$j$}] at (3.64,-.84) {};
+\node[signal,label=left:{$u$}] at (0,0) {};
+\node[signal,label=right:{$v$}] at (3.64,0) {};
+\node[markpoint] at (1.82,0) {};
+\node at (1.82,-1.49) {$w,h>0$};
+\end{scope}
+\begin{scope}[xshift=11.25cm]
+\node at (0,1.46) {Block support};
+\draw (0,-.84)--(0,.84);
+\node[markpoint,label=right:{$i,j$}] at (0,.84) {};
+\node[markpoint,label=right:{$i,j$}] at (0,-.84) {};
+\node[signal,label=right:{$u,v$}] at (0,0) {};
+\node at (0,-1.49) {$w=0$};
+\end{scope}
+\end{tikzpicture}

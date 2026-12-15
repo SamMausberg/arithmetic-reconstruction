@@ -1,0 +1,2 @@
+Corollary 10 Let F be a fixed finite field GF(q).
+the decision problems MAXRANK, NONSING, MINRANK and SING are all NP-complete.

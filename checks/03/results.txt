@@ -1,0 +1,30 @@
+F2[t]/t^2: tested all 4 normalized rules on all inputs.
+F2[t]/t^3: tested all 16 normalized rules on all inputs.
+F2[t]/t^4: tested all 64 normalized rules on all inputs.
+F2[t]/t^5: tested all 256 normalized rules on all inputs.
+F2[t]/t^6: tested all 1024 normalized rules on all inputs.
+208 polynomial witnesses evaluated on 10 rings for all three laws.
+q= 2  R= 3  irreducibles= 20  decoded=(2, 2)
+q= 3  R= 4  irreducibles= 26  decoded=(3, 3)
+q= 4  R= 5  irreducibles= 32  decoded=(2, 4)
+q= 5  R= 6  irreducibles= 38  decoded=(5, 5)
+q= 7  R= 8  irreducibles= 50  decoded=(7, 7)
+q= 8  R= 9  irreducibles= 56  decoded=(2, 8)
+q= 9  R=10  irreducibles= 62  decoded=(3, 9)
+q=11  R=12  irreducibles= 74  decoded=(11, 11)
+q=13  R=14  irreducibles= 86  decoded=(13, 13)
+q=16  R=17  irreducibles=104  decoded=(2, 16)
+q=17  R=18  irreducibles=110  decoded=(17, 17)
+q=19  R=20  irreducibles=122  decoded=(19, 19)
+q=23  R=24  irreducibles=146  decoded=(23, 23)
+q=25  R=26  irreducibles=158  decoded=(5, 25)
+q=27  R=28  irreducibles=170  decoded=(3, 27)
+q=29  R=30  irreducibles=182  decoded=(29, 29)
+q=31  R=32  irreducibles=194  decoded=(31, 31)
+q=32  R=33  irreducibles=200  decoded=(2, 32)
+q=49  R=50  irreducibles=302  decoded=(7, 49)
+q=64  R=65  irreducibles=392  decoded=(2, 64)
+All anonymous finite reconstructions passed, including one-step-short checks.
+F_4 and F_8 agree through R=4 and separate at R=5.
+F_9 and F_27 agree through R=9 and separate at R=10.
+F_25 and F_125 agree through R=25 and separate at R=26.

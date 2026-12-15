@@ -1,0 +1,6 @@
+k=2, 25 transcripts, 1 discrepancy at 2 deadlines
+k=3, 1081 transcripts, 1 discrepancy at 3 deadlines
+m=1, 4 entries, all crossed gaps verified
+m=2, 16 entries, all crossed gaps verified
+m=3, 64 entries, all crossed gaps verified
+m=4, 256 entries, all crossed gaps verified

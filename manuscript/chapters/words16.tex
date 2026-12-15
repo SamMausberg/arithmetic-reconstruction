@@ -1,0 +1,379 @@
+\section{Negations sensitive to a prescribed set of inputs}
+Take $E$ to be any set of input positions. All input bits are
+available positively. In addition allow arbitrary functions of
+the bits outside $E$ as free inputs. Count the NOT gates whose
+arguments can change when only bits in $E$ vary. Write $q_E$
+for this number and $q$ for the total number. The other gates
+are binary AND and OR. All logarithms have base two.
+
+\begin{theorem}\label{neg}
+Fix a polynomial size bound and $\xi,\gamma>0$. The following
+inequalities hold for sufficiently large $n$.
+
+\smallskip\noindent
+\emph{Perfect matching.} On three parts of size $n$, for
+$|E|\ge n^2(\log n)^{1+\xi}$,
+\[
+                   q_E\ge\log|E|-2\log\log n-O(1).
+\]
+
+\noindent
+\emph{Clique.} Let $k\to\infty$. In ordinary circuits with $n-k\ge n^\gamma$,
+\[
+       q\ge 2\log(n-k)-2\log\log n-O_\gamma(1+(\log n)/k).
+\]
+If $n-k=\Omega(n)$ then, with the free inputs allowed,
+\[
+       q_E\ge\log|E|-2\log\log n-O(1+(\log n)/k)
+\]
+whenever $|E|\ge(\log n)^9\,2^{C(\log n)/k}$, for a sufficiently large
+constant $C$. In particular $|E|\ge(\log n)^9$ suffices for $k=\Omega(\log n)$.
+\end{theorem}
+
+In particular, write $N=n^3$ for three-dimensional matching and
+$N=\binom n2$ for clique with $k=\lfloor n/2\rfloor$. For any fixed
+positive fraction of these inputs the bound in both cases is
+$q_E\ge\log N-2\log\log N-O(1)$.
+
+Here and below constants can depend on the size bound and on fixed
+constants in the hypotheses. We use the placements of Theorems~\ref{clique12} and \ref{erased12}. Their polynomial words
+need order $\log n\log\log n$ positions. A parity check needs
+only order $\log n$ and still permits erasures. We show how to
+verify it by pairwise comparisons. For the general negation problem see
+\cite[Theorems 1.2 and 1.3]{kardesnot}.
+
+\section{Amplification at fixed support}
+Let $t,a$ be positive integers, with $t$ sufficiently large.
+The alphabet size can grow very rapidly with $a$. The number of
+rows will depend only on $t$. Put
+\[
+ A=2^{18},\quad L=16At,\quad \ell=2L,\quad
+ Q=2^{55+\lceil\log t\rceil+4a},\quad b=\ell Q,\quad
+ r=At\lceil\log b\rceil .
+\]
+A bit table has $\ell$ rows of $Q$ letters each. Give each cell a
+column of $M\in\F_2^{r\times b}$. The test asks whether one can choose $L$
+one-cells in distinct rows whose columns sum to $v\in\F_2^r$.
+Additional ones are allowed. Unavailable cells are fixed to zero.
+A list of availability patterns
+can have repetitions.
+
+\begin{lemma}\label{table}
+For any finite list of patterns, each with at least $3b/4$ cells
+available, there is one choice of $M,v$, with $M$ Toeplitz,
+for which a fraction $1-o(1)$ of the patterns require more than
+$2^{at}$ monotone gates each. The error is uniform in $a$ and
+the list as $t\to\infty$.
+\end{lemma}
+
+\begin{proof}
+We need a slight variant of the spread estimate in \S\S\ref{loc:spread16-4}--\ref{loc:spread16-10}. Set
+\[
+ R=2^{45}t\,2^{2a},\qquad \beta=2^{-2a-3},\qquad
+ K=40000t,\qquad D=256at .
+\]
+If $Y$ has $K$-wise independent fair bits, it misses all witnesses
+of an $R$-spread law of width at most $2t$ with probability at
+most $4^{-D}$. Indeed take $p=2^{-a-2}$ in the change of marginal
+and weight lemmas there. Then
+\[
+ pR\ge 2^{29}(D+1+\lceil\log(2t)\rceil),\qquad
+ \eta=\frac{p}{1-p}\left(1+\frac1{pR}\right)\le 2^{-a}.
+\]
+With $h=K/2$ the square root of the miss probability is bounded by
+\[
+   2^{-D-1}+
+   \left(2^{2t-a(h-2t+1)+24(2t+D+1)}\right)^{1/2}\le 2^{-D}.
+\]
+This use of a smaller marginal is why the independence order need
+not grow with $a$.
+
+Choose the diagonals of $M$ and the coordinates of $v$ independently
+and uniformly. For $z\ne0$ the first nonzero position in $z$ gives
+a triangular system in the diagonals, so $Mz$ is uniform. Except
+with probability
+at most $(b+2)^{K+1}2^{-r}=o(1)$, every set of at most $K+1$
+columns of $[M\mid v]$ is independent. Fix one pattern. Choose
+$L$ rows having at least $Q/2$ available letters each, possible by
+the bound on erasures. For each request $J$ of $j\le2t$ available
+letters in distinct chosen rows let $Z_J$ count words on those $L$
+rows extending $J$, using available letters and summing to $v$.
+Then
+\[
+ \mathbb E Z_J\ge (Q/2)^{L-2t}2^{-r}>b^{4t},\qquad
+ \operatorname{Var}Z_J\le\mathbb E Z_J .
+\]
+For the strict inequality use $\log b\le3\log(Q/2)$.
+For two distinct words, $M$ kills their difference with
+probability $2^{-r}$. The independent $v$ must still hit the common
+value, so their success events are pairwise independent. A union bound
+over at most $(b+1)^{2t}$ requests, including the empty one,
+shows that all counts are within half their means except with
+probability $o(1)$, uniformly in the pattern and $a$. Averaging the
+fraction of good patterns gives the required simultaneous choice.
+
+In a good pattern let $X$ be a uniform successful word on the
+chosen rows. For $1\le j=|J|\le2t$,
+\[
+       \Pr(J\subseteq X)\le3(2/Q)^j\le(\beta/R)^j .
+\]
+Impossible requests have probability zero. On the available cells
+let $Y$ select the columns killed by a uniform linear functional
+$\lambda$ subject to $\lambda(v)=1$. This input fails the test.
+Its bits are affine functions of a uniform binary seed, with the
+required $K$-wise independence by the augmented column condition.
+
+Run the replacements in Lemma~\ref{transfer16}, using the
+miss estimate just proved at each width $j\le2t$. At each gate,
+discarding the remaining terms of size $j>t$ costs at most $\beta^j$
+on $X$. We bound the cost on $Y$ by restricting its seed.
+
+A gain on $Y$ at a given gate and size requires a new core to be
+present and all old terms at that size absent. Label these seeds
+by the first present new core in a fixed order. Each label has
+unconditional mass at most $4^{-D}$ by the miss bound. Indicators
+of cores have degree at most $2t$ in the seed. Put $d=128at$.
+The affine restriction estimate of \S\ref{loc:spread16-10}, valid also
+when only some seeds receive labels, bounds their total mass by
+\[
+     2^{1-d}\binom{d+2t}{2t}\le 2^{-32at}.
+\]
+Indeed the label masses $p_i$ satisfy
+$\sum_i 2^dp_i/(1+2^dp_i)\le\binom{d+2t}{2t}$ and $2^dp_i\le1$.
+Use $\log\binom{d+2t}{2t}\le2t\log(e(64a+1))$.
+
+For a circuit of size at most $2^{at}$ the sum of the gain bounds
+over gates and sizes is less than one. Hence the final family cannot
+contain the empty term. But then
+\[
+                1\le\sum_{j=1}^t\beta^j+
+                        2^{at}\sum_{j=t+1}^{2t}\beta^j<1 .
+\]
+Both one-sided comparisons propagate by monotonicity outside the
+union of the corresponding errors. This argument counts each gate
+only once even when its answer is reused.
+\end{proof}
+
+\section{Placing independent tests on the available inputs}\label{placing}
+After fixing all inputs outside $E$ the free inputs become constants.
+Replace every negation whose argument is constant by its value.
+The disjunction argument of Cruz \cite{cruznot}, in the form for unequal
+tests (Lemma~\ref{freeze12}), now gives $2^{q_E}>P$ whenever
+a restriction gives an OR of $P$ independent tests vanishing at
+zero, each harder for monotone circuits than the total size budget.
+Indeed along a chain of rejections the word of inputs to the
+remaining negations must increase at least once per test.
+
+For an assumed size at most $n^{H-1}$ take a fixed integer $H\ge2$.
+Use $t=\lceil\log n\rceil$ for triples and
+$t=\lfloor c\min(k,\log n)\rfloor$ for clique, with $c$ an absolute
+positive constant small enough that $6\ell+10\le k$ for the latter.
+Take $a=\lceil H\log n/t\rceil$. The budget is then beaten by
+Lemma~\ref{table}. In both cases $b=n^{o(1)}$. For triples
+$b=O((\log n)^2)$, and for clique
+\[
+                \log b\le 2\log\log n+O(1+(\log n)/k).
+\]
+We first choose the lists of available cells, then $M,v$, then
+keep only hard lists and set the other variable entries to zero.
+The fixed verification rules can be chosen after the placement.
+Only parameter bounds, not the values of the checks, are used
+to reserve space.
+
+\subsection{Packing tests for three-dimensional matching}
+We give the parameters for the construction in
+Lemmas~\ref{inducedpacking} and~\ref{inducedtransfer} and in the proof
+of Theorem~\ref{erased12}.
+Put $\delta=|E|/n^3$. Use the least power of two $J\ge128/\delta$
+as the number of alternatives per cell, $T=\max(J,Q)$ layers, and
+$B=\lceil(\log n)^{1+\xi/2}\rceil$ local vertices in each part.
+Then $TB\log^3B=o(n)$ and $\ell\le B^{1-C_0/\log\log B}$ for any
+fixed $C_0$ eventually. Thus we have $P_0=\Omega(B^3/\ell)$
+local induced matchings of length $\ell$, with a marking circuit
+of size $O(B\log^3 B)$. The other circuit merely guesses the
+requests, checks their count and the sum, and uses
+$(\log n)^{O(1)}$ gates, including all its inputs. It can be
+laid out with fixed positions independently of $M,v$ by taking
+those bits as extra constant inputs.
+
+As in the proof of Theorem~\ref{erased12}, the construction gives
+\[
+        \Omega\!\left((n/(TB))^3 P_0 (T^2/Q)(T/J)\right)
+              =\Omega(|E|/b)
+\]
+disjoint lists. Independent permutations of the three parts miss
+a given cell with probability at most $1/(J\delta)+O(1/n)$, since
+its $J$ alternatives have disjoint endpoints. Retain one available
+alternative per cell and set the others to zero. Averaging gives
+the required number of lists with at least $3b/4$ cells available.
+
+\subsection{Word tests for clique}
+Use mutually nonadjacent vertices for each class of choices.
+Edges across classes enforce agreement on shared data. Each row
+announces either a letter or a skip. We describe how to check these
+announcements with $o(t)$ further classes and $o(n^\gamma)$ vertices.
+We can assume $0<\gamma\le1$.
+
+Set $u=\lfloor\gamma\log n/16\rfloor$.
+Partition the rows into consecutive groups each described by at most
+$u$ bits, using $\lceil\log(Q+1)\rceil=o(\log n)$ bits per row.
+Split the $r$-bit target into blocks of at most $u$ bits. Both the
+number of groups and the number of blocks are
+\[
+  O_\gamma\bigl(1+t(\log t+a)/\log n\bigr)=O_\gamma(1+\log t).
+\]
+For each group and block use a class recording the group's
+announcements and the incoming and outgoing partial sums in this
+block. Locally require the change to equal the sum of the requested
+columns there. Enforce agreement with row announcements and with the
+previous and next groups on shared sums. Start at zero and end at
+the corresponding block of $v$. One extra block counts requests
+in the same way, ending at $L$. The counts fit in $u$ bits.
+Each class has at most $2^{3u}$ vertices and the number of classes
+is $O_\gamma((1+\log t)^2)=o(t)$. The start and end restrictions
+are imposed by omitting choices.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.75cm,y=.93cm,inner sep=2pt]
+\foreach \x/\i in {1/1,3/2,5/3}{
+  \node at (\x,.81) {group $\i$};
+  \draw[black!53,densely dashed] (\x,.45)--(\x,-2.39);}
+\foreach \y/\r/\target in {0/1/v_1,1/2/v_2,2/3/L}{
+  \node (p\y0) at (0,-\y) {$0$};
+  \node (p\y1) at (2,-\y) {$s_{\r,1}$};
+  \node (p\y2) at (4,-\y) {$s_{\r,2}$};
+  \node (p\y3) at (6,-\y) {$\target$};
+  \foreach \i/\j in {0/1,1/2,2/3}{
+    \draw[->] (p\y\i) --node[fill=white] {$+\Delta_{\r,\j}$} (p\y\j);}}
+\node[left] at (-.33,0) {first block};
+\node[left] at (-.33,-1) {second block};
+\node[left] at (-.33,-2) {requests};
+\end{tikzpicture}
+\caption{Three groups and two blocks. Group $j$ makes one choice of
+letters and skips. It determines all three increments $\Delta_{r,j}$.
+Each arrow represents a local choice of vertex. Consecutive vertices
+must agree on the partial sum $s_{r,j}$ between them. The bottom row
+counts requests in $\Z$.}
+\end{figure}
+
+\subsection{Choosing the edges of the clique tests}
+Write $U=n-k$. The ordinary bound needs just one class of
+$\lfloor U/4\rfloor$ centres and $\lfloor U/(4b)\rfloor$ blocks
+of $b$ leaves. Use one class per row, with one leaf per letter
+per block and a shared skip vertex for that row. Real leaves in
+different rows must be in the same block. Only centre to real leaf
+edges are variable. With the preceding verifier, this gives
+$\Omega(U^2/b)$ disjoint tests. If there are $h$ classes,
+add $k-h$ mutually adjacent vertices joined to all the classes.
+The construction uses at most $U$ vertices before this addition.
+Leave all spare vertices isolated. A clique of size $k$ must
+take every added vertex and one vertex in each class.
+
+For prescribed $E$ and $U=\Omega(n)$ use the two placements in the proof of Theorem~\ref{erased12}. We check what changes.
+There $b=\ell Q$ as here. The star construction with dyadic intervals
+uses only that $b=n^{o(1)}$. The construction for small degrees
+partitions the bipartite subgraph into $O(b^2)$ induced matchings
+and discards those smaller than $128b^2$. This costs
+$O(b^4)=o(|E|)$ by our bound on $\log b$ and the choice of $C$.
+For $k=\Omega(\log n)$ we have $b=O((\log n)^2)$, so
+$|E|\ge(\log n)^9$ alone makes the discarded fraction tend to zero.
+Labelling by $\Z/\ell\Z\times\Z/Q\Z$ and distributing edges by shifts
+depends only on these sizes. Either way we obtain
+$\Omega(|E|/b)$ disjoint lists with at least $3b/4$ available cells.
+
+In both constructions remove the old symbol and counting tests.
+A real leaf announces its letter and a dummy announces a skip.
+In the small-degree construction the row class already records
+exactly this announcement together with the shift. Use those
+announcements in the partial sums above. With list, shift, endpoint
+and announcement classes the total is at most $3\ell+o(t)+O(1)$,
+within the reserved $6\ell+10$. Pad as before.
+Lemma~\ref{table} and the disjunction argument finish the proof
+of Theorem~\ref{neg}.
+
+\begin{corollary}
+The first two bounds of Theorem~\ref{rowneg12} for
+projections with exceptional rows also follow using the present test.
+\end{corollary}
+\begin{proof}
+There one needs $b=O((\log n)^2)$, no erasures and a verifier
+of size polynomial in $\log n$. Take the triple parameters and
+use the all-ones request on an invalid guess. Hardness guarantees
+that some word succeeds.
+\end{proof}
+
+\Needspace{5\baselineskip}\section{A limit of the approximation argument}\label{barrier}
+
+ The following bound uses only
+the singleton families among the spread tests. Even their miss
+probabilities need only be controlled on average.
+
+\begin{proposition}\label{ceiling}
+Let $X,Y$ be laws of positive and negative inputs of a monotone
+function on $b$ bits. Suppose $Y$ has $2t$-wise independent bits
+of marginal $0<q<1$, with $t\ge1$ an integer. Let $R\ge1$, $0<\beta<1$ and
+$s>0$. Assume
+\begin{enumerate}
+\item $\Pr(i\in X)\le\beta/R$ for each $i$,
+\item for a uniform $\lceil R\rceil$-subset $J$, independent of $Y$,
+$\Pr(J\cap Y=\varnothing)\le 2^{-s}$,
+\item $2^s\beta^{t+1}\le1$.
+\end{enumerate}
+Then $b\ge c_0s^2$ for an absolute constant $c_0>0$.
+\end{proposition}
+
+\begin{proof}
+Write $z=1-q$ and $h=2t$. Each support point of $X$, of size
+$m$ say, must contain a zero of $Y$ almost surely. Hence $m>h$ by
+independence. In fact $mz\ge h/8$. Otherwise $z<1/2$. Let $D$ count
+zeros there. Since $D\ge1$, the sum
+$\sum_{j=0}^{h-1}(-1)^j\binom Dj=-\binom{D-1}{h-1}$ is nonpositive.
+Its expectation is unchanged under full independence. Adding the
+next term then bounds the independent probability of no zeros by
+the expectation of that term. Thus
+\[
+       e^{-h/4} <(1-z)^m\le\binom mh z^h<(e/8)^h ,
+\]
+a contradiction. Taking expectations gives
+\[
+                     bz\ge Rh/(8\beta).
+\]
+
+Put $u=\lceil R\rceil\le2R$. If $h/\beta\ge32$ then $bz\ge2u$.
+The probability of missing a random $u$-set is at least
+$(z/2)^u$. Indeed the function $x\mapsto\binom xu$ on nonnegative
+integers has nonnegative second differences. Interpolate linearly,
+apply Jensen to the number of zeros, and use
+$\binom{\lfloor bz\rfloor}u/\binom bu\ge(z/2)^u$.
+Consequently $s\le2R\log(2/z)$ and
+\[
+       b\ge\frac{s h}{16\beta z\log(2/z)}
+       \ \ge\ \frac{s^2}{16\beta\log(1/\beta)\,z\log(2/z)}.
+\]
+Both factors in the denominator after $16$ are bounded.
+If $h/\beta<32$, then $t$ and $1/\beta$ are bounded, so the
+third hypothesis already bounds $s$.
+\end{proof}
+
+In the proof of Lemma~\ref{table}, the uniform law on singleton
+witnesses indexed by $J$ is $R$-spread. Its miss event is precisely
+the event in the second hypothesis. The third hypothesis is the
+first term of the positive discard estimate at a budget of $2^s$
+gates. Thus a proof paying these two error bounds needs
+$\Omega((\log n)^2)$ bits per independent test to beat a polynomial
+budget, even allowing the marginal to approach one. This explains
+the coefficient two in Theorem~\ref{neg} for this method. It gives
+no upper bound on the true monotone complexity. For instance a
+method that charges only the particular cores a circuit creates
+need not satisfy the second hypothesis.
+
+There is a separate difficulty even if one avoids this estimate.
+To obtain a lower bound within a constant of $\log N$ solely by
+counting independent hard blocks would require a positive fraction
+of $N$ blocks. Some then have bounded size. In fact even blocks
+of $O(\log N)$ bits have polynomial monotone size by enumeration.
+By \cite[Theorem 1.3]{kardesnot}, a superpolynomial lower bound for
+a monotone family in $\mathrm{NP}$ at any fixed distance below
+$\lceil\log N\rceil$ would imply $\mathrm{NP}\not\subseteq
+\mathrm P/\mathrm{poly}$. Neither argument reaches that conclusion.

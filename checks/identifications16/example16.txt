@@ -1,0 +1,3 @@
+All 16 sum and intersection ranks agree, all eight triples are coordinate.
+Pair lines span dimensions 6 and 3. The second list is not coordinate.
+All 56 cost-one changes fail. Replacing the last member by H costs two and works.

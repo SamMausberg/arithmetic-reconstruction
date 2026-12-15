@@ -1,0 +1,8 @@
+Prime 5 with matrices in product order
+[[1, 0], [1, 5]]
+[[5, 0], [1, 5]]
+[[5, 0], [1, 5]]
+Four-point test fails at (0, 1, 2, 3) with sums (2, 4, 2)
+Triangular chains at 3: 5832
+Additive profiles tested: 862
+Profiles realized by each method: 132

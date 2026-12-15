@@ -1,0 +1,320 @@
+\section{The threshold at two}\label{fw:sec:kneser}
+Which rational numbers can be fractional Haemers bounds
+without being attained? The smallest such integer is three,
+but the infimum of all such numbers is two.
+
+It is convenient to specify the forbidden pairs. Write
+$H=\overline G$. By the idempotent description in
+\S\ref{fw:sec:frame}, $r_N(G;k)\le r$ precisely when there are
+rank-$N$ idempotents $P_v$ on $k^r$ with
+\[
+           P_uP_v=P_vP_u=0\qquad(uv\in E(H)).
+\]
+Write $P_u\perp P_v$ for these two equalities. We use no
+inner product.
+
+\begin{theorem}\label{fw:thm:rational}
+If $\hf(G;k)\le 2$, it is attained with scalar entries. For every
+pair of positive integers $t,m$ with $t/m>2$ and every additive
+submonoid $S\subseteq\N$, there is a single graph, valid over
+all fields, for which
+\[
+ \hf(G;k)=\frac{t}{m},\qquad
+ r_{md}(G;k)=td+\mathbf 1_{\{d\notin S\}}\quad(d\ge 1).
+\]
+Every attaining size is divisible by $m$. Thus the set of
+attaining sizes, with zero adjoined, is exactly $mS$, whether
+or not $t/m$ is in lowest terms. For a reduced fraction these
+are all the possibilities.
+\end{theorem}
+
+\subsection{An odd walk}
+On an edge $uv$ the sum $P_u+P_v$ is an idempotent of rank $2N$. Hence
+\[
+ \rk\big(P_u-(I-P_v)\big)=r-2N.
+\]
+Follow a closed odd walk of length $\ell$ in $H$, alternating
+between a projection and its complement. The triangle inequality
+gives
+\[
+ r=\rk\big(P_u-(I-P_u)\big)\le\ell(r-2N)
+\]
+since $(2P_u-I)^2=I$ in every characteristic. Hence
+$r/N\ge 2+2/(\ell-1)$. In the absence of odd walks of this kind,
+$H$ is bipartite. Its two colours can be represented by the
+coordinate projections on $k^2$. If $H$ has an edge this gives
+the optimum. If it has vertices but no edges one coordinate
+suffices, and the graph on no vertices has rank zero.
+
+\subsection{Rigidity from cyclic intervals}
+
+Let $\operatorname{KG}(t,m)$ have the $m$-subsets of a
+$t$-set as vertices and disjointness as adjacency. This is the
+fractionalization of a clique in the terminology of Fritz
+\cite[Definition~3.4]{Fritz}. Use it as the forbidden graph.
+For real orthogonal subspaces the dimension bound below follows
+from Bukh and Cox \cite[Proposition~23]{bc}, applied to the
+complement, as observed by Golovnev and Haviv \cite{GH}.
+For rigidity of optimal packings by complex orthogonal
+projections see Ciardo, Hebbeker, Joubert, Krei\ss{} and
+Mottet \cite[Theorem~2.7, Lemma~2.14 and Proposition~6.3]{CHJKM}.
+Here we need the equality case for arbitrary idempotents and
+an estimate when the ambient space is a little too large.
+
+\begin{lemma}[Splitting the coordinates]\label{fw:lem:kneser}
+Let $t>2m>0$. Suppose there is a rank-$N$ idempotent $P_A$ on
+$k^r$ for each $m$-subset $A$ of a $t$-element set, with $P_A\perp P_B$
+for disjoint $A,B$. Then $mr\ge tN$. Suppose equality holds. There
+are pairwise orthogonal idempotents $p_i$ of a common rank $d$,
+indexed by the underlying elements, with
+\[
+ N=md,\qquad r=td,\qquad \sum_i p_i=I,\qquad P_A=\sum_{i\in A}p_i.
+\]
+\end{lemma}
+\begin{proof}
+Write $t=qm+s$, with $q\ge 2$ and $1\le s\le m$. The choice $s=m$
+includes the divisible case. Write $U_A=\im P_A$.
+
+Keep $2m$ elements, place them in any cyclic order, and let $A_i$
+consist of $m$ consecutive elements starting at $i$. Subscripts
+are cyclic modulo $2m$. For $0\le j\le m$ put
+\[
+ h_{i,j}=\dim(U_{A_i}+\cdots+U_{A_{i+j}}),\qquad
+ h_j=\frac1{2m}\sum_i h_{i,j}.
+\]
+Apply submodularity to two strings of $j+1$ windows which
+differ by a shift of one place. For $1\le j<m$ this gives
+\[
+ h_{i,j+1}+h_{i+1,j-1}\le h_{i,j}+h_{i+1,j}.
+\]
+Thus $h_j$ is concave in $j$. We have $h_0=N$ and $h_{i,m}\ge 2N$
+because opposite windows are disjoint. The windows contributing
+to $h_{i,s}$ use at most $m+s$ elements. Outside them choose $q-1$
+disjoint $m$-sets. Their projections sum to rank $(q-1)N$ and
+kill the entire string. Consequently
+\begin{equation}\label{fw:eq:cyclic}
+ r-(q-1)N\ge h_s\ge (1-s/m)h_0+(s/m)h_m\ge N+(s/m)N .
+\end{equation}
+This proves the lower bound.
+
+At equality $h_m=2N$, so $h_{i,m}=2N$ for every starting point
+and every order. If $A,B$ are disjoint and $C$ is any $m$-subset
+of $A\cup B$, one can start with $A$, end with $B$ and pass through
+$C$. Put $A\setminus C$ first in the order on $A$ and $B\cap C$
+first in the order on $B$. Therefore $U_C\subseteq U_A+U_B$. The
+same argument on the dual space gives the identity on the other
+side as well. In particular
+\begin{equation}\label{fw:eq:contain}
+ (P_A+P_B)P_C=P_C=P_C(P_A+P_B).
+\end{equation}
+
+We next show that $P_A P_B$ depends only on $S=A\cap B$. Hold
+$A$ fixed and replace $B$ by $B'$ with the same intersection,
+changing just one element. There is an $m$-set $D$ disjoint from
+$B\cup B'$ and containing $A\setminus S$, since $t\ge 2m+1$. Equation
+\eqref{fw:eq:contain} gives
+\[
+ P_A P_B=P_A-P_A P_D=P_A P_{B'}.
+\]
+A sequence of such changes gives independence of $B$ with $A$
+fixed. The same holds on the other side. To change $A$ by one
+element while keeping $S$, choose the intermediate second set
+to contain $S$ and to avoid the union of the two first sets outside
+$S$. There is room because that union together with $S$ has size
+at most $m+1$. This proves the assertion, including $P_A P_B=P_B P_A$.
+
+Write $p_i=P_A P_B$ for $A\cap B=\{i\}$. Each $P_C$ fixes $\im p_i$
+when $i\in C$, by choosing $A=C$. It kills that image when $i\notin C$,
+by choosing $A$ disjoint from $C$. Thus $p_i$ is an idempotent
+and the different $p_i$ annihilate one another.
+
+Suppose $A\setminus B=\{i\}$ and $B\setminus A=\{j\}$. Take an
+$m$-set $D$ disjoint from $B$ and containing $i$. Equation \eqref{fw:eq:contain}
+gives
+\[
+ P_A=P_AP_B+p_i,\qquad P_B=P_BP_A+p_j.
+\]
+It follows that $P_A-\sum_{i\in A}p_i$ is constant over the connected
+exchange graph of $m$-sets. Its image lies in every $\im P_A$
+and hence is zero. Comparing the ranks of two $m$-sets differing
+by one element now gives a common rank $d$. The full sum of the
+$p_i$ has rank $td=r$, so it is the identity. The calculation
+uses no division in the field.
+\end{proof}
+
+\subsection{Changing the denominator}
+
+\begin{lemma}[Changing the block size]\label{fw:lem:denom}
+Let $H_0$ be a nonempty finite forbidden graph. For every fraction
+$t/m>2$ there is a finite forbidden graph $H$ such that $r_N(\overline H;k)\ge tN/m$
+over every field. For any $d\ge1$, equality at $N=md$ holds precisely
+when $H_0$ has a rank-$d$ representation in dimension at most
+$3d$. If it has one in dimension at most $3d+e$, then $r_{md}(\overline H;k)\le td+e$.
+\end{lemma}
+\begin{proof}
+Complete each edge of $H_0$ to a triple with a private new symbol.
+For each vertex also take a triple containing it and two private
+symbols. Introduce a common set $F$ of $t-3$ new symbols. For
+every triple $T$ use a copy of $\operatorname{KG}(t,m)$ on $F\cup T$.
+Identify identical $m$-sets in all copies, and take the union
+of the edge sets. Each copy gives the lower bound by Lemma \ref{fw:lem:kneser}.
+
+For the upper bound work in a space of dimension $3d+e$ carrying
+the original projections, enlarging the ambient space if necessary.
+Complete each triple by choosing the missing rank-$d$ projections
+inside the complementary summand. Add $t-3$ independent coordinate
+spaces of dimension $d$, one per symbol of $F$. For each $m$-set
+use the sum of the projections for its symbols. These assignments
+agree wherever copies intersect and satisfy all the required zero
+products.
+
+Conversely, at exact dimension $td$ every copy splits by Lemma
+\ref{fw:lem:kneser}. The atom of an original vertex $v$ is independent
+of the copy. In fact, choose disjoint $(m-1)$-subsets $A,B$ of
+$F$, possible since $t-3\ge 2(m-1)$. Its atom is
+\[
+ P_{A\cup\{v\}}P_{B\cup\{v\}} .
+\]
+The common kernel of the projections indexed by $m$-subsets of
+$F$ has dimension $3d$. Indeed these subsets cover $F$ if it is
+nonempty, and inside any one copy their common kernel is the sum
+of the three remaining summands. Every original atom has its image
+there. Restrict the atoms to this common kernel. They keep their
+ranks and the original forbidden edges give zero products, as
+required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{fw:thm:rational}]
+Apply Lemma \ref{fw:lem:denom} to the forbidden graph of Corollary~\ref{fw:cor:sets}.
+At every $d$ the upper bound costs at most one unit above $td$,
+and equality holds precisely when $d\in S$. Integrality proves
+the asserted formula. Division by $md$ and passage to the infimum
+give the value. At any attaining size $N$, Lemma \ref{fw:lem:kneser}
+requires $m\mid N$. For an arbitrary graph whose value is the
+reduced fraction $t/m$, the same divisibility follows from integrality.
+The set of attaining sizes with zero adjoined is closed under
+addition by direct sum, which proves necessity.
+\end{proof}
+
+More generally, start with the graph in Theorem~\ref{fw:thm:switch}.
+For any finite system of noncommutative polynomial equations over
+$\mathbb Z$, we obtain a graph of value $t/m$ whose attaining
+sizes are $m$ times the positive solution sizes over the field
+in question. The graph is independent of that field.
+
+\subsection{The cost of a near equality}\label{fw:sec:stability}
+
+When we change the denominator, how much of the original excess
+can disappear? The answer below applies also to unbounded
+sublinear excesses.
+
+\begin{theorem}[Stability at the prescribed slope]\label{fw:thm:stability}
+Let $G_0=\overline H_0$ and $G=\overline H$ be as in Lemma \ref{fw:lem:denom}.
+Assume $r_n(G_0;k)\ge 3n$ at every size. Put
+\[
+ a_n=r_n(G_0;k)-3n,\qquad b_n=r_{mn}(G;k)-tn .
+\]
+For a computable positive integer $C$ independent of $k,n$,
+\[
+ 0\le b_n\le a_n\le C b_n .
+\]
+The same inequalities hold for $a=\hf(G_0;k)-3$ and $b=m\hf(G;k)-t$.
+\end{theorem}
+\begin{proof}
+The upper construction gives $b_n\le a_n$. Consider an arbitrary
+fit of $G$ of rank $r$ at size $N$, and put $L=mr-tN$.
+In each copy of the Kneser graph,
+\eqref{fw:eq:cyclic} gives $h_m-2N\le L/s$. Each of the $2m$
+terms in the average is at least $2N$. Hence
+$h_{i,m}\le 2N+2mL/s$ at every position. For $A,B,C$ as in
+\eqref{fw:eq:contain} choose the order used in the proof of
+Lemma~\ref{fw:lem:kneser}. On the corresponding string $I-P_A-P_B$
+kills the $2N$-space $\im(P_A+P_B)$. Applying this argument also
+to the dual shows that each of
+\[
+ (P_A+P_B)P_C-P_C,\qquad P_C(P_A+P_B)-P_C
+\]
+has rank at most $2mL/s$. If $H_0$ has $h$ vertices and
+$e$ edges, the total number of maps in this test is at most
+\[
+ J=(h+e)\binom{t}{m}\binom{t-m}{m}\binom{2m}{m}.
+\]
+Indeed the two orders of $A,B$ account for the two sides of
+the identity. Let $X$ be a projection onto the intersection of
+the kernels of these maps. Thus
+\[
+           |I-X|\le c=\lfloor 2mLJ/s\rfloor.
+\]
+The two containment identities now hold after multiplication
+on the right by $X$. No invariance of its image is needed.
+
+The intersection argument in Lemma \ref{fw:lem:kneser} uses only
+addition and cancellation of products of length two. Thus $P_AP_BX$
+still depends only on $A\cap B$ in a fixed copy. Write $Z_i=P_AP_BX$
+for the singleton intersections. As before, $P_C$ fixes $\im Z_i$
+if $i\in C$ and kills it otherwise. The same difference argument
+for adjacent sets gives
+\[
+ P_A X=\sum_{i\in A}Z_i.
+\]
+The images of the $Z_i$ in a copy sum directly. Indeed $P_AP_B$
+with $A\cap B=\{i\}$ is identity on the $i$th image and zero on
+the others. We obtain
+\begin{equation}\label{fw:eq:ranged}
+ N-c\le\sum_{i\in A}|Z_i|\le N
+\end{equation}
+because the sum of the images contains $\im P_AX$ and lies in
+$\im P_A$. All singleton ranks differ by at most $c$, by comparing
+sets with $m-1$ common terms.
+
+Take $N=mn$ and $r=tn+b_n$. For each $i$ choose a set $A$
+containing it. Then
+\[
+ mn-c\le\sum_{j\in A}|Z_j|\le m|Z_i|+(m-1)c.
+\]
+Thus every singleton has rank at least $d=\max(0,n-c)$.
+
+For each original vertex $i$ choose $A,B$ inside $F\cup\{i\}$
+with $A\cap B=\{i\}$, as in Lemma~\ref{fw:lem:denom}. This gives
+the same $Z_i$ in every copy containing $i$. Choose a column
+map onto a $d$-dimensional subspace of $\im Z_i$, and for the
+row map compose $P_AP_B$ with a left inverse of this column
+map. The product fixes these columns and kills those of every
+forbidden neighbour.
+
+All the columns lie in the common kernel of the $P_U$ for
+$m$-sets $U\subseteq F$. Write $f=|F|=t-3$. On the direct sum
+of the $f$ singleton spaces from one copy these projections
+select the indicated summands. Their common kernel meets this
+sum trivially, since the $U$ cover $F$. Its codimension is
+therefore at least $fd$. Restricting to this kernel gives
+$r_d(G_0;k)\le r-fd$.
+
+Use the identity on $h(n-d)$ coordinates for the remaining
+$n-d$ copies. Since $n-d\le c\le 2m^2J b_n/s$,
+\[
+ \begin{aligned}
+ r_n(G_0;k)&\le r-fd+h(n-d)\\
+           &\le 3n+\bigl(1+2(f+h)m^2J/s\bigr)b_n .
+ \end{aligned}
+\]
+This includes $d=0$ with the zero space. We may round the
+coefficient up. Direct sums show that restricting the block
+size to multiples of $m$ preserves the infimum. Divide by $n$
+and take infima.
+\end{proof}
+
+\begin{corollary}\label{fw:cor:twotests}
+For every $t/m>2$ and polynomial matrix $F$ as in Corollary \ref{fw:cor:raw}
+one can construct a graph $G$ and constant $C_F>0$ with
+\[
+ r_{mn}(G;k)=tn+d_n,\qquad d_n\le m_n(F;k)\le C_Fd_n .
+\]
+Thus $r_{mn}=tn$ detects a common zero at size $n$, while $\hf(G;k)=t/m$
+detects arbitrarily accurate solutions in normalized rank.
+\end{corollary}
+\begin{proof}
+Apply Theorem \ref{fw:thm:stability} to $B_F$ and use $C_F=C L_F$.
+The normalized inequalities give both directions of the test for
+the limiting value.
+\end{proof}

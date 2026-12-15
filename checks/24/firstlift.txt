@@ -1,0 +1,4 @@
+p=3 g=2 first lifts=40 strata=5 tests=200 d histogram=[(0, 196), (1, 4)]
+p=5 g=2 first lifts=156 strata=7 tests=1092 d histogram=[(0, 1086), (1, 6)]
+p=3 g=3 first lifts=1120 strata=29 tests=32480 d histogram=[(0, 32368), (1, 112)]
+p=3 g=4 first lifts=1 strata=280 tests=280 d histogram=[(0, 232), (1, 48)]

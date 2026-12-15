@@ -1,0 +1,551 @@
+\newcommand{\E}{\mathbb E}
+\newcommand{\bit}{\mathbb F_2}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sizeop}{\operatorname{size}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sgnbit}[1]{(-1)^{#1}}
+
+\noindent
+The uniform law on binary words of even parity has uniform projections
+on all proper coordinate subsets. A single Fourier coefficient
+distinguishes it from the uniform law on the cube. For a local Boolean
+map we show how cancellations among the output functions restrict
+the possible nonzero coefficients. Access only to the output law can
+require exponentially many tests.
+
+\section{Independence and the first biased parity}
+
+Let $F:\bit^N\to\bit^N$ and draw $X$ uniformly. For $S\subseteq[N]$ put
+\[
+ \chi_S(y)=\sgnbit{\sum_{i\in S}y_i},\qquad
+ b_S=\E\chi_S(F(X)),\qquad d(y)=|F^{-1}(y)|-1.
+\]
+Here $[N]=\{1,\ldots,N\}$. A character has mean zero under the uniform law unless its index is empty, by flipping a single bit. Since characters multiply by symmetric difference, they form an orthonormal basis. Thus
+\[
+ d(y)=\sum_{S\ne\varnothing} b_S\chi_S(y).
+\]
+We say a parity is biased if $S\ne\varnothing$ and $b_S\ne0$. The map is a permutation precisely when there are no biased parities. A projection to coordinates $I$ is uniform precisely when $I$ contains no biased parity.
+
+Throughout the first three sections take an integer $0\le c<N$. The hypothesis on the output law is
+\begin{equation}\label{promise14}
+            b_S=0\quad\text{for}\quad 0<|S|<N-c.
+\end{equation}
+An example is a uniform word subject to one parity check of weight $N-c$. For a different size of multiset, compare the orthogonal arrays in \cite[\S\S1 and 6]{krotov14}.
+
+\begin{theorem}\label{structure14}
+Under \eqref{promise14}, each $b_S$ is an integer multiple of $2^{-c}$. If $3c<N$, every fibre has size zero, one or two. In this range the possible fibre functions are precisely
+\[
+                  1+\chi_{[N]}g,
+\]
+where $g$ is a real multilinear polynomial of degree at most $c$ taking values in $\{-1,0,1\}$ on the cube. There are at most $4^c$ biased parities when $3c<N$.
+\end{theorem}
+
+\begin{proof}
+Multiplication by full parity replaces each index by its complement. Thus $g=\chi_{[N]}d$ has degree at most $c$. Its values are integers, so the coefficients of its multilinear expansion in the bits $y_i$ are integers, by successive finite differences at zero. Substituting $y_i=(1-\chi_{\{i\}})/2$ proves the divisibility assertion.
+
+More generally, let $H$ be the set of nonempty indices allowed to have bias. Identify them with binary vectors and put $m=1+d$. Then
+\[
+ \E_y\binom{m(y)}3=\tfrac16\E_y(d^3-d)
+        =\sum_{\substack{\{a,b,c'\}\subseteq H\\a+b+c'=0}} b_a b_b b_{c'} .
+\]
+Each unordered triple with zero sum contributes six times by orthogonality. Under \eqref{promise14} its three complements must cover all positions, impossible if $3c<N$. Hence no fibre has size three or more. Conversely the proposed sizes are nonnegative integers summing to $2^N$ by $\deg g<N$. Allocate the inputs accordingly. Complementing the frequencies gives \eqref{promise14}, and $\sum_{S\ne\varnothing} b_S^2=\E_y d^2\le1$ gives the count.
+\end{proof}
+
+\subsection{Linear examples with extremal fibres}
+
+Thus a fibre of size at least three is possible precisely when $H$ contains such a triple. A linear map onto the common kernel of $a,b$ already has fibres of size four there. At $N=3c$, the three complements must partition the positions into equal blocks. Requiring their three block parities to agree realizes the example.
+
+Excluding a fibre of size five by linear tests can leave an exponential gap.
+
+\begin{proposition}\label{five14}
+Partition $5l$ bits, $l\ge 1$, into $l$ blocks of five. Require every parity having weight one or two on \emph{some} block to be fair. Linear maps have fibre size at most $4^l$. A quadratic map attains $5^l$. At $l=1$ these are the two respective maxima.
+For arbitrary maps the maximum $M_l$ satisfies
+\[
+             M_2=27,\qquad M_3=149,\qquad M_l=(16/3)^l-O(2^l).
+\]
+\end{proposition}
+\begin{proof}
+For a linear map its biased indices together with zero form the kernel of the transposed matrix. On any one block the projection of this space has dimension at most two. Otherwise a three-dimensional subspace has seven nonzero words, with total weight at least $21$, whereas each position contributes at most four. Thus the full kernel has dimension at most $2l$. On one block the span of the indices $123,145$ attains dimension two, where we write sets by concatenating their elements.
+
+On independent bits $a,b,c,d,e$ take the five outputs
+\[
+ \begin{array}{ll}
+ ac+d,                      & ac+bd+e+de,\\
+ bc+d+bd+e+ae,              & bc+ad+bd+ae+de,\\
+ d+ad+bd+e+de. &
+ \end{array}
+\]
+Substitution gives the following multiplicities, with $i<j\le4$ and $P=\{12,34\}$.
+\[
+\begin{array}{c|ccccc}
+\text{support}&\varnothing&12,34&1234&\text{triples within }1234&ij5\\ \hline
+\text{each multiplicity}&5&1&1&2&3-\mathbf1_{\{ij\in P\}}
+\end{array}
+\]
+All other counts are zero. Each position occurs $16$ times, each pair eight times. Independent copies multiply biases and fibre sizes, giving the stated construction.
+
+The upper bound for one block is an instance of the repeated-row bound for orthogonal arrays \cite[Theorem~2.2]{stinson14}. Indeed, translate the target word to zero. Pairwise independence gives $\sum_x(\wt(F(x))-3)^2=48$, and each preimage costs nine.
+
+In fact the table is forced up to relabelling in case of equality. After five zeros, the remaining deviations from weight three sum to $-1$ and their squares sum to three. There are two pairs, a four-set and $24$ triples. For each position $i$, pairwise independence gives $\sum_x F_i(x)(\wt(F(x))-3)=0$. Hence the pairs partition the four-set. Relabel them $12,34$. Eight triples avoid position five. Each of the first four positions lies in six of these, since it occurs eight times with position five and twice outside the triples. This determines all eight internal triples. The pair counts determine the rest.
+
+The parity condition means exactly that every block remains
+pairwise uniform after fixing all others, by Fourier inversion.
+Thus at most $1/6$ of the mass can lie at any one block value,
+by the same squared deviation. Conditioning successively gives
+$M_l\le(32/6)^l$.
+
+To approach equality use two arrays. One is the eight words of
+the linear example. The other has two zeros and each triple once.
+Both are pairwise uniform. Take a disjoint union of products, with
+$a_j$ copies using the second array on $j$ blocks and the first on
+the rest. The required total size after division by $4^l$ is
+\[
+             8^l=\sum_{j=0}^l a_j 3^j2^{l-j}.
+\]
+For $j<l$ choose $a_j\in\{0,1,2\}$ successively modulo three,
+subtracting the corresponding term and dividing through by three
+at each step. These terms together contribute less than $4\cdot3^l$.
+Thus $a_l>(8/3)^l-4$, nonnegative also at $l=1$ directly.
+Allocate the $32^l$ inputs to these rows. The last products alone
+give $2^l a_l$ zeros.
+
+At $l=2,3$ the lists $(1,1,6)$ and $(1,0,1,18)$ give
+$27$ and $149$ zeros. Suppose there are $z$ zeros, with
+$z\ge28$ or $z\ge150$, respectively. Let $m$ count zeros in
+one block and $m_j$ words of weight $j$ there. Then
+$m\ge6^{l-1}z$ by conditioning. Every multiplicity in this
+marginal is divisible by $4^{l-1}$, by projecting the remaining
+blocks onto two bits each. Thus $m\ge168$ or $m\ge5408$.
+
+Every occupied value occurs at least eight or $56$ times,
+respectively. Indeed any nonempty conditional block array has
+size divisible by four and at least seven distinct rows. The
+constant and the five sign columns are orthogonal. With just
+six distinct rows the resulting square orthogonal matrix after
+normalization would force equal multiplicities by its row norms,
+impossible since four does not divide six. For two remaining
+blocks use seven choices in the first and eight rows for each.
+
+For block weight $w$, sum $(w-3)(w-2)/2$ to get
+\[
+              m_1+m_4+3m_5=32^l/2-3m\le 8\text{ or }160.
+\]
+Each specified singleton occurs at most $(m_4+2m_5)/2$ times,
+by summing $F_i(w-3)$ for its bit. Thus each singleton count
+and $m_5$ are at most a third of the displayed bound, hence
+zero. This holds in every block.
+
+Now each block has some value of weight two or four, since
+$6$ does not divide $32^l$. Fix that value. We can fix every
+other block successively to zero with positive probability.
+Indeed $\E(w-3)^2=3/2$ still holds in each, and without zero
+the square is at most one. So each line through the all-zero
+word has total strictly above $6z$, hence at least $6z+4$
+by divisibility. Multiply $2(w-3)^2/3$ across
+blocks. On each line this product sums to $6^{l-1}$ times
+the line total.
+Conditional uniformity of pairs gives
+\[
+                  32^l\ge 6^l z+4l6^{l-1},
+\]
+impossible in both cases.
+\end{proof}
+
+\section{Enumeration of biased parities}\label{loc:frontier14-5}
+
+Suppose each output is given by a truth table on at most $D$ input positions, and each input appears in at most $D$ tables. Both bounds are independent of $N$. We count elementary bit operations, including those used to write the answer.
+
+\begin{theorem}\label{search14}
+Under \eqref{promise14} one can list every biased parity and its exact bias in deterministic time $2^{O_D(c)}\operatorname{poly}(N)$. In the same time one can count the preimages of any affine subspace of the output and evaluate $\E t^{\wt(F(X))}$ at any fixed rational $t$, where $\wt$ denotes Hamming weight.
+\end{theorem}
+
+The proof uses the disjoint neighbourhood argument for bias of bounded-read polynomials, as in \cite[\S5, p.~20]{bias14}. We include the short form needed here.
+
+\begin{lemma}\label{local14}
+If the sum modulo two of some output bits depends essentially on $m$ input bits and has absolute bias at least $2^{-c}$, then $m=O_D(c)$.
+\end{lemma}
+\begin{proof}
+Join two input positions whenever they occur in one table. The maximum degree is at most $\Delta=D(D-1)$. Among the $m$ essential positions, greedily keep at least $m/(1+\Delta^2)$ at pairwise distance greater than two, discarding a ball of radius two at each step.
+
+Given all other bits, the sum is affine in the kept bits. The coefficient of each is a nonzero Boolean function of its neighbours, since the bit was essential. Its probability of being one is at least $2^{-\Delta}$. These coefficients are independent because their sets of variables are disjoint. Averaging over the kept bits gives zero unless all coefficients vanish. Hence the absolute bias is at most $\exp(-2^{-\Delta}m/(1+\Delta^2))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{search14}]
+For $2c\ge N$ use exhaustive search. Otherwise form the full output parity $P=\sum_i F_i$ over $\bit$. Find its essential variables $R$ by expanding each table into multilinear monomials over $\bit$ and cancelling repeated terms.
+
+A candidate index omits a set $T$ of at most $c$ positions. Its parity is
+\[
+                             P+\sum_{i\in T} F_i.
+\]
+If this has nonzero bias, Theorem~\ref{structure14} and Lemma~\ref{local14} bound its number of essential variables by $2^\Delta(1+\Delta^2)c$, using $\log_e 2<1$. Restoring the deleted terms adds at most $Dc$. If $|R|$ exceeds the resulting bound the list is empty.
+
+Join two outputs if their tables share an input. Mark all outputs using any bit of $R$. There are $O_D(c)$ marks. \emph{Every connected component of the graph induced by $T$ must meet a mark.} Indeed, for an unmarked component $U$, its sum of outputs is independent of $P+\sum_{i\in T\setminus U}F_i$. Its own bias is zero by $0<|U|\le c<N-c$. This forces zero bias for the candidate.
+
+Start a queue with all marks. At each new position branch on inclusion in $T$, adding the neighbours to the queue only on inclusion. Process no position twice, and stop a branch once more than $c$ positions are included. The component condition guarantees that all required sets occur, with the empty set included. Queue entries number at most the marks plus $cD(D-1)$ on a continuing branch. Each final sum uses only the bits of $R$ and of the chosen tables. Evaluate its bias by enumeration.
+
+To count preimages, sum the resulting expansion of $1+d$ on the affine subspace. A character sums to zero unless constant there, which elimination decides. The weight polynomial follows by summing separately over each coordinate in
+\[
+  \E t^{\wt(F(X))}
+       =2^{-N}\sum_{S} b_S(1-t)^{|S|}(1+t)^{N-|S|}.
+\]
+\end{proof}
+
+In particular, if $3c<N$, the relative change from $(3/4)^N$ in the mean of $2^{-\wt(F(X))}$ is at most $2^c 3^{-(N-c)}$, by Cauchy--Schwarz and Theorem~\ref{structure14}. Exact evaluation can remain hard when even the relative change is exponentially small.
+
+This is a promise algorithm. Failure to find a parity in the search says nothing about a shorter biased parity when \eqref{promise14} is absent.
+
+\subsection{Computing the parity biases from a table of masses}
+
+Suppose the input is a table of $L=2^m$ arbitrary masses on subsets of $[m]$. Passing to all intersection masses uses the tensor power of $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, passing to all parity sums uses $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, and reversing each bit independently with probability $1/3$ uses $\frac13\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$. Over the rationals these calculations and their inverses have the same logarithmic exponent.
+
+Count acyclic gates $au+bv$, with arbitrary field scalars and free selection and scaling of outputs. A monomial matrix permutes and scales coordinates. For low depth see \cite{alman15}. For unrestricted depth see Zhao on subset sums \cite[Proposition~5.2]{zhao15} and Tomar on invertible factors of common order \cite[Theorem~5.21 and Corollary~5.22]{tom}. The same subset sums by cardinality implement the squarefree filters in \emph{Repeated variables in arithmetic circuits}. We treat rectangular and singular tables together, using the batched Fourier theorem of OpenAI \cite[Theorem~1.1]{ff}.
+
+\begin{theorem}\label{product15}
+Let $M=\bigotimes_i M_i$ over any field, with each factor nonzero and both dimensions at most $D$. Delete zero columns and keep one row per nonzero row direction in each factor. Write $a_i,b_i,r_i$ for the remaining numbers of rows, columns and the rank, with products $A,B,R$ respectively. Count as $k$ the reduced factors with $a_i=b_i=r_i$ that are nonmonomial.
+
+If every remaining row in every factor has a single entry in its support, no gates are needed. Otherwise for every $\epsilon>0$,
+\[
+ c_D(A+B+R\sqrt k)\le\sizeop(M)
+      \le C_{D,\epsilon}\big(A+B+R k^{1/2+\epsilon}\big).
+\]
+The lower bound holds also for binary $+,-,\times$ circuits computing the formal linear forms. Moreover there is $\beta_D>0$ such that for $k\ge2$, if $M$ lies in the Zariski closure of sums of a size-$s$ linear circuit and a matrix of rank at most $\beta_D R$ over the algebraic closure, then $s=\Omega_D(R\sqrt k)$.
+\end{theorem}
+
+In particular an invertible product of order $L$ costs between $c_D L\sqrt k$ and $C_{D,\epsilon} Lk^{1/2+\epsilon}$ for $k>0$. For a fixed reduced rectangular factor with unequal dimensions, its $m$th power instead costs $\Theta_D(\max(a,b)^m)$ unless free. A zero factor always gives the zero map.
+
+\begin{proof}[Reduction to invertible products]
+Zero columns and proportional rows are free to remove or restore. The $A$ surviving tensor rows are pairwise nonproportional, since fixing all but one index at a common nonzero entry recovers each factor direction. If any local row mixes inputs, at least $A/D$ outputs need gates. Every surviving input feeds a gate or supplies an output, so $B\le2\sizeop(M)+A$. Selecting nonsingular minors of orders $r_i$ gives an invertible product of order $R$ with at least $k$ nonmonomial factors.
+
+Conversely factor each remaining nonsquare or rank-deficient map through its rank. Use identity on the input side if $b_i=r_i$, on the output side if $a_i=r_i$. First perform all strict contractions one axis at a time. Each costs $O_D(1)$ gates per current entry and shrinks the table by a factor at most $1-1/D$, for total $O_D(B)$. Last perform the strict expansions at total cost $O_D(A)$ by the reverse estimate. Between these steps lies an invertible product on $R$ entries with exactly $k$ nonmonomial factors.
+\end{proof}
+
+For the invertible upper bound use \cite[Lemma~6.1 and the paragraph following its proof]{ff}. Gaussian elimination takes $O_D(1)$ permutations, scalings and additions of one coordinate to another per factor. Perform corresponding steps on all axes simultaneously, using identities where needed. After rearrangement each addition layer is a direct sum of tensor powers of the triangular matrix above of exponents at most $k$. Sum the cited shear bound over the blocks.
+
+\begin{lemma}\label{words15}
+Over an algebraically closed field take a nonmonomial $A\in\GL_d$. Every invertible matrix of order $d$ is a product of exactly $2n$ copies of $A$ interspersed with arbitrary monomial matrices, including at both ends, for every $n\ge d^2-d$.
+\end{lemma}
+\begin{proof}
+Here is a differential proof of Tomar's density lemma \cite[Lemma~5.18]{tom}. Write $D_0$ for the diagonal subspace. Starting with a variable diagonal matrix, let $V$ be the space of first variations $\delta W\,W^{-1}$ of a word at an invertible value $W$. Appending $PAT$ with fixed monomial $P$ and variable diagonal $T$ at identity enlarges $V$ to
+\[
+                V+WPAD_0(WPA)^{-1}.
+\]
+The old space contains $WD_0W^{-1}$ by varying the last diagonal. Some $AD_0A^{-1}$ element has an off-diagonal entry since otherwise $A$ would permute the coordinate lines. Conjugating that element by diagonals isolates each off-diagonal entry in the linear span, since the ratios of distinct diagonal variables are distinct Laurent monomials. Permutations move it anywhere. Thus some $P$ raises the dimension whenever it is below $d^2$.
+
+After $n$ steps the differential is onto. Hence the words are dense even in positive characteristic, since the lowest nonzero term of a polynomial relation expanded at the image point would still be nonzero after the surjective linear substitution. By Chevalley's theorem \cite{chev15} the image contains a nonempty open $U\subseteq\GL_d$. Irreducibility gives $U\cap BU^{-1}\ne\varnothing$ for every $B\in\GL_d$, so $B\in UU$.
+\end{proof}
+
+\begin{proof}[Invertible lower bound in Theorem~\ref{product15}]
+Extend scalars to the algebraic closure. The row count covers $k=1$ in the exact case. For $k\ge2$ group the $k$ nonmonomial factors of an invertible product of order $L$ into pairs and at most one triple. Each group is nonmonomial, of order between four and $D^3$.
+
+Take $q=2$ except in characteristic two, where $q=3$. By Lemma~\ref{words15}, $2D^6$ calls to $M$ with free monomial operations implement the tensor product in which each group acts by the order-$q$ Fourier matrix on its first $q$ letters and fixes the rest. Monomial factors can be undone freely. This splits into blocks by specifying which groups use the Fourier letters and fixing all other letters. A block with $j$ such groups carries a $j$-fold Fourier tensor power.
+
+For a uniform coordinate the mean $\mu$ of $j$ is at least $qk/(3D^3)$. Since $j\le k$, a fraction at least $\mu/(2k)$ of the coordinates lie in blocks with $j\ge h=\lceil\mu/2\rceil$. On these blocks apply Lemma~\ref{words15} again, now to the order-$q$ Fourier matrix. In $2q^2$ calls retain that matrix on exactly $h$ axes of each block and implement identity on the rest. The intervening permutations and scalings can be chosen separately in each block.
+
+Fix unused inputs to zero. This gives Fourier transforms on $(\Z/q)^h$ of common invertible order $q^h$ on $H=\Omega_D(L)$ coordinates, with all roots present. Fix all choices at the target, including the minor selection with $L=R$. The reduction is polynomial in the entries. A rank-$r$ change alters the result by rank $O_D(r)$, replacing one call at a time between fixed matrices. Thus it preserves limits and takes corrections of rank at most $\beta_D R$ into the rank budget $\beta H$ of \cite[Theorem~1.2]{ff} for small enough $\beta_D$. With zero sparse correction the batch costs $\Omega(H\sqrt h)$ gates even with sharing. Each call costs at most $s$ gates. Formal arithmetic circuits linearize at the same cost by the product rule.
+\end{proof}
+
+\begin{corollary}\label{singleton15}
+Suppose a binary arithmetic circuit with output polynomials $g$ agrees with a nonfree product $M$ at zero and every unit input. Then either it still costs $\Omega_D(A+B+R\sqrt k)$ or
+\[
+                   \operatorname{rank}(M-g'(0))=\Omega_D(R).
+\]
+In the latter case $\Omega_D(R)$ distinct variables occur as pure powers of degree at least two among the output monomials. Each gives a different singleton set of marks in the sense of \emph{Repeated variables in arithmetic circuits}.
+\end{corollary}
+\begin{proof}
+The count for $A+B$ uses only these values and covers $k\le1$. Otherwise apply Theorem~\ref{product15} to the Jacobian with correction $M-g'(0)$. Column $i$ of the correction sums exactly the coefficients of $X_i^j$ for $j\ge2$. A nonzero minor even pairs distinct such columns with distinct outputs.
+\end{proof}
+
+These bounds for independent entries do not apply directly to the succinct inputs of Theorem~\ref{search14}.
+
+\section{Encoding a verifier by local constraints}\label{loc:frontier14-12}
+
+Buss, Frandsen and Shallit \cite[Lemma~9 and Corollary~10]{buss14} encoded satisfiability by singular specialization of a $\{0,1,x_1,\ldots,x_n\}$ matrix over a fixed finite field. Rudoy \cite{rudoy14} proved $\mathrm{coNP}$-completeness of permutation testing with three inputs per output. We also control outputs per input, kernel vectors, weights and multiplicities.
+
+\begin{theorem}\label{compile14}
+Given a bounded fan-in Boolean circuit $C$ of size $L$, counting the inputs, construct in polynomial time a square map
+\[
+     F(u,v)=(u,B(u)^{\mathsf T}v),\qquad u\in\bit^n,\quad v\in\bit^m,
+      \quad N=n+m,
+\]
+with $B$ affine over $\bit$. Each output reads at most three inputs and each input occurs in at most three outputs. There are computable integers $j,D_0,W$ with the following properties.
+\begin{enumerate}
+\item Exactly $2^j\#C$ words $u$ give a singular matrix, where $\#C$ counts accepting inputs. Each such $u$ has weight $D_0$ and determines an accepting input.
+\item Each singular $B(u)$ has a unique nonzero kernel vector $\lambda(u)$. Its weight is $W$. From $\lambda(u)$ one can recover $u$ in polynomial time.
+\item $N=O(L)$ and $N-W=O(L)$. One can increase $N$ and $W$ by any common nonnegative integer, adding one local table per unit of increase.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Multiply a bit successively by the test results. Closing the chain into a cycle leaves a choice of initial bit exactly when all tests pass.
+
+\subsection{Control of multiplicities and weights}
+Write the circuit with AND and negation, carrying negations as signs on literals. Retain all inputs, even unused ones. Give each constant a variable fixed by a unit clause. Require exactly one true literal in each of a list of clauses. An AND gate $z=x\land y$ uses the three clauses
+\[
+             (\neg x,z,p),\qquad(\neg y,z,q),\qquad(p,q,r)
+\]
+with private $p,q,r$. Indeed $x=z+p$ and $y=z+q$ over the integers, and $p+q\le1$. These conditions force $z=xy$ and determine the three private bits. A unit clause requires the output. Add a fresh complement to each variable so far and a two-literal exactly-one clause on the pair. Thus every solution has the same weight on these variables, called selectors.
+
+Express each exactly-one clause by its ordinary disjunction and $(\neg a\lor\neg b)$ for each pair of positions. Flag an odd number of true positions in each ordinary clause, with one flag bit per occurrence. This enforces satisfaction. Conversely every satisfied system has one true position per ordinary clause except for the $j$ pairs of false literals in the $j$ ternary exactly-one clauses, whose negations are both true. Exactly one flag is set per clause, with $2^j$ choices overall. The selectors and flags form $u$, of weight $D_0$ equal to the number of selector pairs plus the number of ordinary clauses.
+
+\subsection{Two occurrences per input}
+The tests for the flags within a clause have the value $\sum b$ over its flags $b$. To test that false literals have no flags, take one test per selector $x$. Its value is
+\begin{equation}\label{selector14}
+ (1+x)\prod_{b\text{ on }x}(1+b)
+             + x\prod_{b\text{ on }\neg x}(1+b).
+\end{equation}
+All operations are in $\bit$. Each flag is used once in a sum and once in a product. Each selector occurs twice in \eqref{selector14}.
+
+Start with a copy of a formal bit $h$. Multiply it successively by each test, branching at sums, multiplying by one literal at a time along each branch, then recombining by binary XOR. In \eqref{selector14} use $1+x$ and $x$ first. Thus when $h=1$ and all tests pass, each test receives a one and its wires record every flag and selector, even with empty products. Binary copy trees ensure a wire feeds at most two ordinary uses or just one multiplication. End on a fresh wire.
+
+\subsection{Weight of a kernel vector}
+Suppose the computation just described has $l$ wires other than $h$. Make a chain $c_1=h$, $c_{i+1}=c_i$ of $l$ copies. Each original wire $x_i$ now has three extra wires
+\[
+             x'_i=x_i,\qquad q_i=c_i+x_i,\qquad q'_i=q_i .
+\]
+Use $x'_i$ for all former uses of $x_i$. Whenever $h=1$, exactly two of these four entries $x_i,x'_i,q_i,q'_i$ are one.
+
+Close the system by equating $h$ to the final copied result. Let $B(u)\lambda=0$ be these equations, one per wire including $h$. The equations are linear in the wires and their coefficients are affine in $u$. With $h=0$ only the zero vector works. With $h=1$ the values are forced in order, and the last equation holds precisely when all tests pass. Thus $m=1+5l$ and $W=1+3l$. Subdividing the final return by any number of copy equations adds the same number to both quantities.
+
+Each row has its own wire and at most two predecessors. A column has its defining entry, then at most two unweighted uses or one weighted use. In particular $h$ feeds the initial copy and the chain. Consequently a coordinate of $B(u)^{\mathsf T}v$ reads at most three bits, including the bit of $u$ in any weighted use. Each bit of $v$ affects at most three coordinates by the row bound. A bit of $u$ affects its own copy and at most two products. All the constructions before subdivision have linear size.
+\end{proof}
+
+\begin{corollary}\label{white14}
+For this map the complete list of biased parities, written in the two output blocks, is
+\[
+       (\eta,\lambda(u)),\qquad
+       b_{(\eta,\lambda(u))}=2^{-n}\sgnbit{\eta\cdot u},
+       \qquad \eta\in\bit^n,\quad B(u)\text{ singular}.
+\]
+In particular \eqref{promise14} holds with $c=N-W$. Every individual fibre can be counted by elimination. Nevertheless
+\begin{equation}\label{noise14}
+       \E\,2^{-\wt(F(X))}
+       =(3/4)^N\left(1+2^j\#C\,(2/3)^n 2^{-D_0}3^{-W}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+At fixed $u$ the second block is uniform on the whole cube or on the hyperplane perpendicular to $\lambda(u)$. A nonzero frequency in this block can survive for at most one $u$ by recovery. A frequency on the first block alone is unbiased unless zero. This gives the list.
+
+More generally put $a=(1+t)/2$ and $b=(1-t)/2$. For a uniform $m$-bit word the mean of $t^{\wt}$ is $a^m$. Conditioning on the hyperplane adds $a^{m-W}b^W$ by the character expansion of its indicator. The exceptional first blocks have weight $D_0$, so
+\[
+       \E t^{\wt(F(X))}=a^N+2^{j-n}\#C\,t^{D_0}a^{m-W}b^W.
+\]
+Putting $t=1/2$ gives \eqref{noise14}.
+\end{proof}
+
+A biased parity supplies an accepting input. Existence is $\mathrm{NP}$-complete even here, since for any explicit quadratic map a specified bias is computable by eliminating quadratic pairs (Proposition~\ref{maskcost13}). For square maps one can also guess a collision.
+
+Unrolling any polynomial-time verifier gives a polynomial-size circuit with one run per witness. Thus exact evaluation at fixed rational $t\notin\{-1,0,1\}$ is $\#\mathrm P$-hard by one call, since $\#C$ has nonzero multiplier and polynomial-bit arithmetic suffices. At $-1,0,1$ we get the full parity bias, the zero mass and one, all easy here. The correction in \eqref{noise14} can be exponentially small, giving no constant-error hardness.
+
+For each fixed $0<\alpha\le1$, subdivision makes $c\le N^\alpha$ with polynomial overhead. The reduction still gives $\mathrm{NP}$-completeness on that promise. It preserves a linear upper bound on $c$ for sparse three-literal satisfiability. One must take care interpreting this last fact. We use the subexponential counting bounds of Anthropic \cite{cr:ethc} and OpenAI \cite{cr:eth} as external inputs. Under either bound the exponential time hypothesis fails. The block reductions of Proposition~\ref{ethpower} and Section~\ref{sec:pair12}, and the residual reduction in Section~\ref{sec:tests13}, should likewise be read as reductions.
+
+There is a precise boundary at output locality two. If one output is unbalanced, the map fails the permutation test. Each balanced Boolean function on at most two bits is affine, since its two ones on a two-bit table form a line. Thus the remaining case is rank. On the other side of this boundary, Theorem~\ref{compile14} allows the matrix to lose only one rank, and only one equation closes the cycle.
+
+\subsection{Search for a single parity}
+
+We use the clause-count bound in \cite[Theorem~1]{cr:ethc}. After deleting duplicate clauses, factoring out isolated variables and handling bounded sizes directly, a formula of width three and $m$ clauses admits deterministic exact counting in $2^{O(m/\sqrt{\log(m+2)})}$ time up to polynomial factors. We use the external statements without rebuilding either formal project.
+
+Both algorithms below use the same test. Given a partial specification of the frequency, describe the admissible candidates by bits $y$ satisfying $A(y)=1$. Suppose their biases are nonzero multiples of
+\[
+                     B(y)=\sum_x (-1)^{P(x,y)} .
+\]
+Here the multipliers may vary but are known for a fully specified frequency. If $A,P$ have $O(k)$ inputs and binary gates, extension to a biased index costs two counts of $O(k)$ clauses each. Indeed
+\[
+    \sum_y A(y)B(y)^2
+          =\sum_{x,x',y} A(y)(-1)^{P(x,y)+P(x',y)} .
+\]
+Count the two signs separately with $A=1$, forbidding inconsistent gate rows by clauses. Gate values are unique. Repeated descriptions do not affect positivity. Exclude zero, if necessary, by prescribing a one in turn. Search successive prefixes depth first, pruning zero sums. Only polynomially many tests separate answers, including the initial and final searches. A signed count on one copy gives the bias at a leaf.
+
+\begin{theorem}\label{th:fast14}
+Assume \eqref{promise14}, output locality at most fixed $D$ and input locality at most three. Let $l$ count the input positions in nonlinear monomials of at least one output after cancellation within that output. Put $k=c+l+1$. One can find a biased parity with its exact signed bias, or certify that none exists, in deterministic time
+\[
+              2^{O_D(k/\sqrt{\log(k+2)})}\operatorname{poly}(N).
+\]
+The same bound holds for the delay in listing the parities, including initial and final delays, and for counting ordered pairs of inputs with equal images. On the maps of Theorem~\ref{compile14}, $k$ can be replaced by $c+1$ given $c$ and the local tables, without the block decomposition or the verifier.
+\end{theorem}
+\begin{proof}
+Apply the full parity test of Theorem~\ref{search14}, increasing $D$ to at least three. Its bound on $|R|$ is trivial when $2c\ge N$. If it rules out every bias there are exactly $2^N$ ordered collisions, the diagonal.
+
+Keep the $r=O_D(k)$ inputs of $R$ and the nonlinear monomials. Every other input occurs additively twice or never, by evenness. Join the corresponding outputs by an edge in the former case. Given the kept inputs $x$, the output is uniform on a coset of the words even on each component, since edges along a path generate any pair. Thus only unions of components can be biased. Their biases are those of
+\[
+                  H_j(x)=\bigoplus_{i\in C_j}F_i(x,0)
+\]
+on the $t$ components $C_j$, including singletons. The support has size between $2^{N-c-1}$ by projection and $2^{N-t+r}$ by conditioning. Hence $t\le r+c+1$. Combining constant contributions leaves $O_D(k)$ gates since the retained bits have at most $3r$ occurrences.
+
+Use the preceding test with component choices $y$, $P(x,y)=y\cdot H(x)$ and multiplier $2^{-r}$. For example, fixing the choices on $I$ to select $A\subseteq I$, summing over the other choices gives the exact prefix energy
+\[
+ \sum_{U\cap I=A}b_{\cup_{j\in U}C_j}^2=
+ 2^{t-|I|-2r}
+ \sum_{\substack{x,x'\\ H_{[t]\setminus I}(x)=H_{[t]\setminus I}(x')}}
+              (-1)^{\sum_{j\in A}(H_j(x)+H_j(x'))}.
+\]
+At the empty prefix this times $2^N$ counts ordered collisions by orthogonality. Subtract one from the energy when $A=\varnothing$ to exclude zero.
+
+For the special form $(u,B(u)^{\mathsf T}v)$, each singular specialization supplies a nonzero $\lambda$ with bias $\Pr_u[B(u)\lambda=0]>0$ at $(0,\lambda)$. Hence $n\le c$ unless the map is a permutation. Every nonlinear term includes a bit of $u$, occurring in at most two tables besides its own output. Thus $l\le(2D-1)c$ or we can certify a permutation from $l$ alone.
+\end{proof}
+
+In particular the search on this family takes polynomial time through $c=O(\log N\sqrt{\log\log N})$. The unrestricted estimate in Theorem~\ref{search14} covers all bounded localities through $c=O(\log N)$. The number of answers in Corollary~\ref{white14} can itself be exponential in $c$, so a delay bound and a bound on the time for the full list are different.
+
+\subsection{Nonlinear terms of bounded treewidth}
+
+Take a quadratic map with the localities of Theorem~\ref{th:fast14}. Mark the inputs in $R$, the essential variables of the full parity, and also every input $j$ for which
+\[
+                    F(x+e_j)=F(x)\quad\text{for some }x .
+\]
+The second test uses only the tables containing $j$. Join two inputs when their product occurs in at least one output. Call a component of this graph marked if it contains a marked input.
+
+\begin{lemma}\label{lem:marked14}
+Under \eqref{promise14}, unless the full parity test of Theorem~\ref{search14} already rules out every biased parity, the marked components together have $O_D(c+1)$ inputs. Each unmarked component has at most $D$ inputs.
+\end{lemma}
+\begin{proof}
+We already have $|R|=O_D(c+1)$. Among inputs passing the second test greedily choose $a$ with disjoint closed neighbourhoods in the table-sharing graph of Lemma~\ref{local14}. Each excludes only $O_D(1)$ candidates. Realize their equalities simultaneously on these disjoint neighbourhoods. Flipping any subset leaves the output fixed, so $2^a\le2^{c+1}$ by uniformity on $N-c-1$ outputs. Thus there are $O_D(c+1)$ marks.
+
+For an unmarked input $j$ the derivative $F(x+e_j)+F(x)$ is affine in $x$. Its values have even weight since $j\notin R$, are supported on at most three positions and never vanish. Its image is an affine subspace missing zero in a space of dimension at most two. Hence the linear part has rank at most one. Every nonzero column of that linear part is therefore the same vector of weight two. In other words, all products involving $j$ occur in the same pair of output tables.
+
+Temporarily delete the marked inputs. Along any surviving edge the pairs at its endpoints coincide, since both describe the tables containing the product on that edge. Thus each nonsingleton component that remains lies entirely in one table and has at most $D$ vertices. When the marked inputs are restored, every such component or singleton that joins a marked component must have a direct edge to a marked input. Each marked input has at most $3(D-1)$ neighbours. This proves both bounds.
+\end{proof}
+
+Let $J_U$ list the outputs using inputs from component $U$. On the outputs form $G$ by making each unmarked component's $J_U$ a clique. A width-$w$ tree decomposition has bags of at most $w+1$ vertices. Each edge lies in some bag and each vertex's bags form a nonempty connected subtree.
+
+\begin{theorem}\label{th:width14}
+Assume \eqref{promise14} and the quadratic and locality hypotheses above. Suppose we are given $s$ vertices of $G$ and a polynomial-size tree decomposition of fixed width $w$ of the graph left after their deletion. Put $k=c+s+1$. One can find a biased parity with its exact signed bias or certify that none exists in deterministic time
+\[
+                2^{O_{D,w}(k/\sqrt{\log(k+2)})}\operatorname{poly}(N).
+\]
+The same bound holds for the delay in listing all biased parities, including initial and final delays.
+\end{theorem}
+\begin{proof}
+Group all nonconstant monomials by input component. Independence factors the bias at $z$, up to the constant sign, into the corresponding biases. For each unmarked component $U$ tabulate the constraint on $z_{J_U}$ that its bias be nonzero, using $|U|\le D$, $|J_U|\le3D$. Write $H(x)$ for all marked contributions, supported on $T$, with $r=O_D(c+1)$ inputs and $|T|\le3r$ by Lemma~\ref{lem:marked14}. Use the preceding signed count with $P=z\cdot H(x)$ and multiplier $2^{-r}$ times the sign and tabulated factors. We need only compress the constraints and read $z$ on $T$.
+
+Set aside constraints touching deleted vertices. The surviving vertices in them or in $T$ are terminals. Both lists have length $O_D(k)$ since each vertex belongs to at most $D$ constraints. Prescribed bits give unary constraints.
+
+Root the decomposition, using an empty bag if necessary. Give each bag at most $2^{w+1}$ states, its assignments satisfying constraints assigned there. Any remaining scope lies in a bag since pairwise intersecting subtrees share the deepest of their top vertices. Require adjacent states to agree on overlaps. Connectivity of each vertex's bags makes this exact.
+
+Retain the root, a bag for each terminal and the branching points of the subtree joining them, $O_D(k)$ bags altogether. Prune other branches from the leaves up, deleting states with no compatible child state on a pruned branch. Along each remaining chain compose its compatibility relations to a single binary table. These operations preserve extendibility because branches are independent given their common bag. Thus $y$ consists of retained states and deleted bits. Their tables, prescribed deleted bits and set-aside constraints give $A$ in $O_{D,w}(k)$ gates. The terminal states supply the needed bits of $z$.
+\end{proof}
+
+For three neighbours on both sides, quadraticity follows from the promise when $c\le N-2$. Indeed each output is balanced, and on three bits the cubic coefficient is the parity of the eight table entries. For $c=N-1$ Theorem~\ref{th:fast14} already gives the displayed bound since $N=c+1$.
+
+\section{Samples and marginal queries}
+
+Kearns \cite[\S7, Theorem~5]{kearns14} studies learning parity from statistical queries. We ask for one bit with exact joint laws and ordinary samples, unlimited computation and no description of the map.
+
+Fix integers $a,b,p\ge1$, $d_0\ge0$ and a known $e\in\bit^p\setminus\{0\}$. Choose independent uniform $u,z,h,V$ of dimensions $a,b,d_0,p\times a$. Observe
+\begin{equation}\label{family14}
+           (u,z,h,w),\qquad w=Az+Vu+te,
+\end{equation}
+with $A\in\bit^{p\times b}$ and bit $t$ unknown. Recover $t$. Each sample gives this output on fresh seeds. A query gives the entire joint law of at most $r$ linear forms on a fresh output, even allowing entries of $V$ in the forms. Ordinary samples omit $V$. A known injective linear encoding changes nothing since it has a linear left inverse.
+
+\begin{theorem}\label{trade14}
+Allow $s$ ordinary samples and $q$ such queries in any adaptive order. From the $s$ samples keep the rows $z^{\mathsf T}$ for which $u=0$ and call the resulting matrix $Z$. Write $k=\rk Z$, $K_0=0$ and $K_r=2^{r-1}$ for $r>0$. The largest worst-case probability of recovering $t$, allowing randomization, is
+\[
+ \frac{1+\E \delta(Z)}2,\qquad
+ \delta(Z)=
+ \begin{cases}
+       1,&\mathbf{1}\notin\im Z,\\
+       \min\{1,q K_r/2^{b-k}\},&\mathbf{1}\in\im Z .
+ \end{cases}
+\]
+The empty matrix gives the second case with $k=0$. The expectation uses only the random $u,z$ in the samples.
+\end{theorem}
+\begin{proof}
+Revealing the samples first simulates any interleaving. For $u\ne0$, $Vu$ is uniform and hides the offset. Choose $\lambda\cdot e=1$. On the retained rows $\lambda\cdot w$ gives
+\[
+                        y=Zx+t\mathbf{1},\qquad x=A^{\mathsf T}\lambda.
+\]
+If $\mathbf1\notin\im Z$ this determines $t$. Otherwise each tentative bit leaves an affine space of $M=2^{b-k}$ candidates for $x$.
+
+\emph{Upper bound.} Restrict to $A=e x^{\mathsf T}$ with $x,t$ independently uniform. The retained $w$'s then reveal only $y$, leaving $2M$ equiprobable pairs $(x,t)$. Replace $x\cdot z+t$ by a fresh fair bit in query replies. By character inversion a reply can change only if some combination of the queried forms changes bias. Its coefficient on $w$ must pair to one with $e$, leaving at most $K_r$ combinations. Its coefficient on $z$ must equal $x$, since otherwise averaging over $z$ kills both biases, even with linear terms in $V$.
+
+Fix the coins and follow the replacement replies. Of the $M$ candidates with bit opposite to the final answer, at most $qK_r$ can escape this path. This bounds average success and hence worst-case success.
+
+\emph{Attainment for every $A,t$.} Choose a fair tentative bit $t'$. For $r>0$ partition its candidate space into parallel flats of dimension $\min\{r-1,b-k\}$. Test up to $q$ parts uniformly without replacement. For a part with representative $\beta$ and direction basis $\gamma_i$, query jointly
+\[
+             \lambda\cdot w+\beta\cdot z,\qquad
+                     \gamma_i\cdot z\quad\text{for all }i .
+\]
+For every $\beta'$ in the part, $\lambda\cdot w+\beta'\cdot z$ has bias $2^{-a}(-1)^t$ if $\beta'=x$ and zero otherwise. Return the revealed bit on a hit and $1-t'$ on a miss. This always succeeds when $t'\ne t$ and succeeds with probability $\delta(Z)$ when $t'=t$, including $r=0$ with no tests.
+\end{proof}
+
+With no samples, exact recovery for $r>0$ takes $\lceil2^b/K_r\rceil$ queries. With no queries, success $2/3$ takes $\Theta(b2^a)$ samples as $b$ grows. Indeed the expected number retained is $s2^{-a}$. With fewer than $b/2$ rows, dependence has probability at most $2^{-b/2}$ by a union bound over row sums. Independent rows give $\mathbf 1\in\im Z$. Conversely, after retaining at least $b+3$ rows, a union bound over $x$ gives probability at most $1/8$ that $Zx=\mathbf 1$ is soluble. A sufficiently large constant times $b2^a$ draws supplies this many rows with high probability by the variance bound.
+
+\section{What noisy likelihood queries can distinguish}
+
+For an $M$-bit quadratic output $Y$ on independent fair bits consider the normalized noisy likelihood in Theorem~\ref{noisecost13},
+\[
+                       J=-\frac1M\log_2\E 2^{-\wt(Y)}.
+\]
+It is the negative logarithm per bit of the probability of hearing only zeros after independent reversals of probability $1/3$, with the known factor $(2/3)^M$ removed. When each output bit is fair, Jensen's inequality gives $0\le J\le1/2$. Returning $1/4$ always works at error $1/4$.
+
+\begin{corollary}\label{limit14}
+For every $0<\rho<1/4$ there exist $\delta,\gamma>0$ such that for all sufficiently large $M$ some public linear encoding of \eqref{family14} has the following properties.
+Every set of at most $\delta M$ output coordinates is independent and fair. Even $2^{\gamma M}$ samples and $2^{\gamma M}$ exact queries, each of rank at most $\gamma M$, are insufficient for worst-case success $2/3$ in estimating $J$ within $\rho$.
+\end{corollary}
+\begin{proof}
+Put $p=1$, $e=1$ and $a=b=d_0=\lfloor\theta M\rfloor$. Choose $\epsilon,\theta>0$ small enough that $1/2-\epsilon-3\theta>2\rho$. We need a binary matrix $E$ with $M$ rows, acting on the output in \eqref{family14}, satisfying two conditions.
+\begin{enumerate}
+\item Each nonzero word maps to weight at least $(1/2-\epsilon)M$.
+\item Any at most $\delta M$ rows restricted to the $h$ columns are independent.
+\end{enumerate}
+Choose all entries independently and fairly. For a fixed nonzero word the probability of violating the first condition is at most $\exp(-2\epsilon^2 M)$, by applying the exponential moment bound $\cosh x\le\exp(x^2/2)$ to the sum of independent signs. A union bound works after decreasing $\theta$, since there are at most $2^{3\theta M+1}$ words. For the second condition a specified nonempty sum of rows vanishes on the $h$ columns with probability $2^{-d_0}$. There are at most $(M+1)(\exp(1)/\delta)^{\delta M}$ sums for $0<\delta<1/2$, by the binomial bound. Choose $\delta$ suitably small. Both conditions now hold with positive probability.
+
+The second condition makes the indicated bits fair and independent even given the other seeds. If $t=0$, setting $u,z,h$ to zero gives $J\le3\theta$. If $t=1$ the word before encoding is always nonzero, so $J\ge1/2-\epsilon$. Success would distinguish the two cases. For $0<\gamma<\theta/3$ the probability of retaining even one sample tends to zero and $qK_r2^{-b}$ tends to zero. Apply Theorem~\ref{trade14}.
+\end{proof}
+
+\subsection{An explicit evaluation algorithm}
+Polynomially many samples and exact parity probabilities cannot improve the constant error above, even with unlimited computation. Yet on the hard family, evaluating at the zero seed and applying a left inverse reveals $t$. In general, evaluations at weights zero, one and two recover the entire quadratic map by finite differences. Thus the proposed conversion to observations fails already in $\mathrm P$. With explicit maps the same threshold has a computational meaning.
+
+\begin{theorem}\label{explicit14}
+Fix $0<\rho<1/4$. For some $\kappa>0$, a deterministic polynomial-time estimate of $J$ to error $\rho$ on explicit quadratic maps would imply $\mathrm P=\mathrm{NP}$ even under the promise that every set of at most $\kappa\sqrt M$ outputs is independent and fair.
+\end{theorem}
+\begin{proof}
+This is (Theorem~\ref{noisecost13}). Reserve
+$k=\lfloor\eta\sqrt Q\rfloor$ odd powers for free coefficients,
+then one per gate residual $f_i(X)$ including the output check.
+Take their number $p$ and $|X|$ at most $k$, and $M=Q-1$.
+The cited argument gives independence through $k$, accepting cost
+$o(1)$ and rejecting cost at least $1/2-2\eta$ by the trace
+bound \cite[Theorem~1.1]{weil14}. Take $1/2-2\eta>2\rho$
+and $\kappa=\eta/2$.
+\end{proof}
+
+For independence through $\delta M$ positions use the random matrix of Corollary~\ref{limit14} on the residuals and $\lfloor\theta M\rfloor$ fresh fair bits, taking $p,|X|\le\theta M$. With probability tending to one both matrix conditions hold, giving $J\le2\theta$ on acceptance and $J\ge1/2-\epsilon$ otherwise. A polynomial-time estimator, clocked even on bad draws, would imply $\mathrm{RP}=\mathrm{NP}$. Indeed, amplify the resulting satisfiability decision and fix the inputs successively, with error below one third divided by the number of inputs per decision. Verify the final assignment. A union bound gives the one-sided guarantee. The deterministic question for the full range of errors remains.
+
+\subsection{Linear independence order}
+
+There is a deterministic construction for smaller errors. It uses the following elementary property of a nonconstant function on a curve. If its pole divisor has degree at most $d$, no field element can occur more than $d$ times among its evaluations at distinct rational points away from the poles. Indeed the zeros of the function minus a constant have total degree at most $d$.
+
+Write $H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$.
+
+\begin{theorem}\label{linearAG14}
+Fix $0<\rho<1/4$ with $H_2(2\rho)<1/2$. There is a constant $\delta>0$ such that estimating $J$ on explicit quadratic maps within $\rho$ implies $\mathrm P=\mathrm{NP}$ if the algorithm is deterministic and runs in polynomial time, even when every set of at most $\delta M$ outputs is independent and fair. In particular this holds for $\rho=1/20$.
+\end{theorem}
+\begin{proof}
+For the example, $H_2(1/10)<1/2$ since $10^{10}<2^5\cdot9^9$. Choose $2\rho<\alpha<1/2$ rational with $H_2(\alpha)<1/2$. Fix a sufficiently large even $m$ and put $Q=2^m=q^2$. Use the Garcia--Stichtenoth tower over $\F_Q$ with $N=(q-1)q^j$ evaluation places, $j\ge2$, genus $g<N/(q-1)$ and a further rational place $P_\infty$. Guruswami and Xing \cite[\S6.1]{gx14} recall these formulas, using $r,e$ for our $q,j$. We use the full one-point spaces and the polynomial-time basis and evaluation algorithm of Shum and coauthors described there and in \cite[\S I.E]{nw14}. The latter account starts the tower at index zero, so its index is $j-1$.
+
+Put $u=N/(q-1)$, $D=3u$, $d=4u$. Use the two spaces of functions
+\[
+       A=L(DP_\infty)\ \subset\ B=L(dP_\infty).
+\]
+By Riemann--Roch, $\dim L(G)=\deg G+1-g$ for $\deg G>2g-2$. Thus $\dim B-\dim A=u$. Choose the first level with $u\ge\max(p,|X|)$, using the gate residuals of Theorem~\ref{explicit14}. Choose $p$ elements $b_i$ independent modulo $A$. Draw $h$ uniformly from $A$, independently of $X$. Evaluate
+\[
+                       h+\sum_{i=0}^{p-1} f_i(X)b_i
+\]
+at the $N$ places and expand each value in a fixed binary basis of $\F_Q$. This gives $M=mN$ quadratic outputs. Bases and complements can be computed directly on evaluation vectors since $d<N$. The length is polynomial in the circuit size since $q$ is fixed.
+
+On any $t\le u$ distinct places, evaluation of $A$ is onto. Its kernel is the space obtained by subtracting those places from $DP_\infty$, of degree $D-t\ge 2u>2g-2$, so its dimension drops by $t$. Consequently any $u$ output bits are independent and fair even given $X$. Take $\delta=1/(m(q-1))$.
+
+An accepting computation with $h=0$ shows that
+\[
+           J\le (|X|+m\dim A)/(mN)\le 5/(q-1).
+\]
+Otherwise the function evaluated always lies outside $A$, so is nonconstant. At most $2^{mH_2(\alpha)}$ field elements have binary weight below $\alpha m$, by the binomial bound. Each occurs at most $d$ times. Thus every output has relative weight, and $J$ has value, at least
+\[
+              \alpha\left(1-\frac{4Q^{H_2(\alpha)}}{q-1}\right).
+\]
+As $m$ increases the two bounds tend to zero and $\alpha$ respectively. Choose $m$ once so that their difference exceeds $2\rho$ and use a fixed rational separating threshold.
+\end{proof}
+
+The argument also gives a family of binary linear codes. Outside a specified subcode, every word has relative weight between $\alpha-o_m(1)$ and $1-\alpha+o_m(1)$, by counting heavy symbols as well. The subcode itself projects onto every set of $\delta M$ positions. The distinction matters since the constant functions lie in that subcode.
+
+\subsection{Open problem on the delay in finding a biased parity}
+For quadratic square maps with three neighbours per side, find a biased parity or certify none exists. Section~\ref{loc:frontier14-5} solves this in polynomial time through $c=O(\log N)$. Through $c\le N^\alpha$ for any fixed $\alpha>0$ polynomial time is equivalent to $\mathrm P=\mathrm{NP}$ by Section~\ref{loc:frontier14-12} and prefix search with the polynomial-time verifier. Theorem~\ref{th:fast14} already gives subexponential delay in $N$. Can one obtain subexponential delay in $c$, times a polynomial in $N$, for the whole class?

@@ -1,0 +1,2 @@
+All binary pairs up to 3 dimensions: 262405
+All profiles with 1-9 entries between 0 and 8: 48619

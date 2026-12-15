@@ -1,0 +1,236 @@
+\section{Disjoint trees of exchanges}\label{fw:sec:tree}
+Suppose we want to increase the rank of column $j$ by
+bringing in the entry in row $i$ of column $l$.
+We may first have to make the old entry at $(i,j)$ redundant.
+After the exchange we may have to restore a lost rank in $l$.
+We choose the columns for both operations before making any
+exchange, and require the two sets of columns to be disjoint.
+
+\subsection{A finite allocation theorem}
+Fix a set $I$ of $n$ columns, also used for the rows, and put
+$I_* = I\sqcup\{*\}$. Call $(j,k)\in I\times I_*$ a request. Some
+requests are enabled. Each enabled request has a list
+\[
+ L_{jk}\subseteq\{(i,l)\in I^2:l\ne j\}.
+\]
+Lists for distinct $k$ at the \emph{same} $j$ are disjoint. No
+disjointness is required across different $j$.
+
+A disabled request is a leaf and reserves no columns.
+At an enabled request choose $(i,l)\in L_{jk}$. Reserve $l$
+and attach plans for $(j,i)$ and $(l,i)$. Their sets of
+reservations $A,B$ must make $\{l\},A,B$ pairwise disjoint
+and avoid $j$. The union of the three sets is the set of
+reservations at this node. A plan is a finite tree built by
+these rules.
+
+\illustration{exchange-plan}{At $(j,k)$ choose $(i,l)$.
+The first subtree frees $x$ in column $j$, the second
+repairs a possible loss in column $l$. Neither uses a column
+reserved by the other.}
+
+\begin{theorem}[Allocation]\label{fw:thm:allocation}
+Suppose $n\ge100000$ and every enabled list has size $1000n$.
+Every request admits a plan reserving at most $n/1000$ columns.
+\end{theorem}
+
+\begin{proof}
+For each request put a probability distribution on sets of
+columns. At first concentrate all mass at the empty set.
+Call an outcome bad if it is not the set of reservations of
+any plan for the request. We shall drive the total probability
+of bad outcomes to zero while keeping the expected sizes small.
+
+For weights $w_q\ge0$ put
+\[
+ g_{jk}(w)=\mathbb E_{jk}\sum_{q\in A}w_q.
+\]
+Our invariant controls all the requests at column $j$ at once,
+\begin{equation}\label{fw:eq:tree-norm}
+ 64\sum_{k\in I_*}g_{jk}(w)^2\le \sum_{q\in I}w_q^2
+ \qquad(j\in I,\ w\ge0).
+\end{equation}
+It holds initially. For the inclusion probabilities $u_q=\Pr_{jk}(q\in A)$
+at a single request, set $w=u$. This gives $64(\sum_q u_q^2)^2\le\sum_q u_q^2$.
+Thus $\lVert u\rVert_2\le1/8$.
+
+Leave a disabled request at the empty set. For an enabled one
+choose a pair $(i,l)$ uniformly from its list. With this pair
+fixed, independently sample $A,B$ from the current distributions
+at $(j,i),(l,i)$ and condition their joint law on
+\[
+ l\notin A,\qquad j\notin B,\qquad A\cap B=\varnothing.
+\]
+The event has probability at least $1-1/8-1/8-1/64>1/2$. The last
+loss is bounded by the inner product of the two inclusion vectors,
+by independence and Cauchy--Schwarz. Output $\{l\}\cup A\cup B$.
+If both outcomes support plans then $j\notin A$, $l\notin B$ as
+well, and this output supports a plan.
+
+Denote updated expectations by $g'$. Since costs are nonnegative,
+conditioning increases an expectation by at most a factor of two.
+Jensen's inequality for the uniform choice and $(x+y+z)^2\le3(x^2+y^2+z^2)$
+give
+\[
+ 1000n\,g'_{jk}(w)^2\le
+ 12\sum_{(i,l)\in L_{jk}}\big(w_l^2+g_{ji}(w)^2+g_{li}(w)^2\big).
+\]
+Use empty lists for disabled requests. Sum over $k$ at fixed $j$.
+Each pair $(i,l)$ is counted at most once. The first sum is at
+most $n\|w\|_2^2$, the second and third at most $n\|w\|_2^2/64$
+each by \eqref{fw:eq:tree-norm}. As $64\cdot12(1+2/64)<1000$,
+the invariant is preserved.
+
+For bad probabilities $b_{jk}$ the same update gives
+\[
+ 1000n\,b'_{jk}\le2\sum_{(i,l)\in L_{jk}}(b_{ji}+b_{li}).
+\]
+Summed over all requests, each term occurs at most $n$
+times in each of the two sums. The total bad probability
+shrinks by a factor of at least $250$ in one round, so
+eventually it is below $1/2$. For $w=\mathbf1$ the invariant
+bounds the expected size at each request by $\sqrt n/8$.
+By Markov's inequality the chance of more than $n/1000$
+reservations is at most $125/\sqrt n<1/2$. This gives a
+valid plan of the required size.
+\end{proof}
+
+Independence was used before conditioning. There is no
+need for the two subtrees to be independent afterwards.
+
+\subsection{Interpreting the requests in a matroid}\label{fw:subsec:execution}
+To state the application, let $X=(x_{ij})$ be a reference layout
+of $n^2$ distinct labels in a rank-$n$ matroid $M$. Every move
+permutes labels within their rows. Some positions are frozen.
+Write
+\[
+ C=(x_i)_{i\in I},\quad H(C)=\operatorname{cl}(C),\quad
+ C^{[k]}=\operatorname{cl}(C-\{x_k\})
+\]
+for a column, its span and the flat obtained by deleting
+row $k$. Say $k$ is \emph{active} in $C$ if $x_k\in C^{[k]}$,
+so removing it preserves rank. An inactive element is a
+coloop of the restriction. A deficient column is one that
+is not a basis. The score is the sum of the column ranks.
+
+A flat is \emph{sparse} when its cardinality is strictly less
+than $n^2/8$. A position is \emph{flexible} if it is active or
+its coordinate flat is sparse. Assume the following two local
+properties throughout all layouts respecting the frozen positions.
+In both, a set $S$ of at most $n/100$ columns may be protected,
+except for the column $j$ receiving assistance.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the column at $j$ is deficient with sparse span, the
+score can be increased while fixing every column in $S\setminus\{j\}$.
+\item If the column $C$ at $j$ is deficient with an inactive $k$
+and sparse $C^{[k]}$, there are a column $l\notin S\cup\{j\}$
+and a row $i$ active in $C$ such that both positions in row $i$
+are unfrozen and the entry at $(i,l)$ is flexible in its column
+and outside $C^{[k]}$.
+\end{enumerate}
+
+For the original column $D_j$ in $X$ consider the following requests,
+each with an associated fixed flat $Q$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Request & Condition in the reference layout & $Q$\\
+\midrule
+$(j,*)$ & $D_j$ deficient & $H(D_j)$\\
+$(j,k)$ & $k$ inactive in $D_j$ and unfrozen at $j$ & $D_j^{[k]}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Enable a request when the condition holds and $Q$ is not sparse.
+Assume it has a list as in Theorem~\ref{fw:thm:allocation}, with
+$x_{il}\notin Q$ and both $(i,j),(i,l)$ unfrozen for each listed
+$(i,l)$.
+
+\begin{proposition}[Executing a plan]\label{fw:prop:execute}
+Under these assumptions, if $n\ge100000$ and $X$ has a deficient
+column, there is a layout of strictly higher score respecting
+the frozen positions.
+\end{proposition}
+
+\begin{proof}
+Take a plan for $(j,*)$ at a deficient column $j$ and let $S$
+consist of its reservations together with $j$. Then $|S|\le1+n/1000\le n/100$.
+Use this \emph{same} protected set in every call.
+
+\emph{What survives a swap.}
+Suppose $C'$ is $C$ with $x_i$ replaced by $y\in C^{[i]}$. For
+any $k$ inactive in $C'$ one has
+\begin{equation}\label{fw:eq:face-retain}
+ y\in C^{[k]},\qquad (C')^{[k]}\subseteq C^{[k]} .
+\end{equation}
+Indeed $k\ne i$. For $U=C-\{x_i,x_k\}$ one has $y\in\operatorname{cl}(U+x_k)$.
+If $y\notin\operatorname{cl}(U)$, exchange gives $x_k\in\operatorname{cl}(U+y)$,
+contrary to inactivity. This proves both assertions. Also, if
+the replacement lost rank, $i$ was inactive before it, the loss
+is one and $H(C')=C^{[i]}$. Any $k$ inactive afterwards was inactive
+before, because $x_i$ was a coloop of $C$ and $x_k\notin\operatorname{cl}(U)$.
+
+\emph{Induction on the plan.}
+At the current node the column $C$ at $j$ is deficient.
+Assume every inactive position $k$ was inactive in $D_j$
+and satisfies $C^{[k]}\subseteq D_j^{[k]}$. Columns reserved
+by this subtree still have their original entries. Fix a
+set $T$ of currently inactive rows. We assume the table
+condition holds and its flat $Q$ contains $H(C)$ or contains
+$C^{[k]}$ for some $k\in T$.
+
+The call may use its own column and its reservations, together
+with arbitrary columns outside $S$. It must produce one of the
+following outcomes.
+\begin{enumerate}[label=\roman*.]
+\item The total score increases.
+\item The score and the span at $j$ are unchanged, some row in
+$T$ is now active, and the coordinate flat of each still inactive
+row of $T$ is contained in its flat at the start of the call.
+\end{enumerate}
+Only the first outcome is available when $T=\varnothing$.
+
+\emph{An internal node.}
+Use its chosen pair $(i,l)$. If $i$ is inactive in $C$, call the
+first subtree $(j,i)$ with target set $T\cup\{i\}$. The new fixed
+flat contains $C^{[i]}$ by the induction hypotheses. Return at
+once if the score rises or an earlier target is active. Otherwise
+$i$ is now active, the span is unchanged and every earlier target
+is still inactive with a possibly smaller flat. In particular
+the condition involving $Q$ persists. Column $l$ and every reservation
+of the second subtree are untouched.
+
+Interchange the two entries of row $i$ in columns $j,l$.
+The incoming $y=x_{il}$ lies outside $Q$. If it lies outside
+the current span at $j$, the column gains one rank.
+Otherwise the span stays fixed and $Q$ contains a target's
+deletion flat. By \eqref{fw:eq:face-retain} this target becomes
+active. The same formula gives the required inclusions for
+all targets still inactive.
+
+If column $l$ loses no rank, this suffices. If it loses one, its
+new span is $D_l^{[i]}$. The second exchange fact verifies the
+entry conditions at $l$, including the coordinate flat inclusions.
+Call the second subtree $(l,i)$ there with empty target set. It
+has to increase the score by at least one, so it pays the loss.
+It cannot touch $j$. This proves the induction step, including
+the case in which the two rank changes of the swap alone would
+have lowered the score.
+
+\emph{A leaf.}
+The condition in the table holds, so $Q$ is sparse. If it contains
+the current span, use (a). Otherwise take the target whose coordinate
+flat is contained in $Q$ and use (b). The resulting exchange has
+the same effect at $j$ as at a branch. A loss in the flexible
+position forces its old coordinate flat to be sparse, since the
+position was indispensable. That flat is the new span of the donor
+column, so (a) repairs the loss with $j$ protected.
+
+At the root take $C=D_j$ and $T=\varnothing$. The first outcome
+is forced, proving the proposition.
+\end{proof}
+
+Thus the lists need only be computed in the original
+layout. A reserved column still contains its original entries
+when first used. At the receiving column earlier replacements
+are accounted for by \eqref{fw:eq:face-retain}.

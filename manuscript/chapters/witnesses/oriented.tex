@@ -1,0 +1,281 @@
+\section{A graph that records the rank exactly}\label{fw:sec:oriented}
+
+We prove Theorem~\ref{fw:thm:trans}(ii). Up to the known rank of an
+identity block, the graph must charge one dimension for each unit
+of $\rk F$. As in \eqref{fw:eq:strip}, we repeat the equations and
+pay for the answer only once.
+
+Start with a graph $H$ containing $h$ independent anchors.
+Adjoin $t$ mutually forbidden vertices, each forbidden to the same
+set of vertices of $H$. We call them the \emph{objective vertices}
+and denote the enlarged graph by $H^+$. We call $H$ the private
+part. At size $N$ fix an integer $0\le m\le tN$.
+
+\begin{lemma}[Sharing the extra space]\label{fw:lem:share}
+Suppose that in a minimal factorization of every fit of $H$ of
+rank $r=hN+d$, the rows forbidden to the objective vertices have
+common kernel of dimension at most
+\[
+                        tN-m+Cd .
+\]
+Suppose also that some fit of rank $hN$ on $H$ has $tN-m$
+columns in this kernel and as many rows killing the forbidden
+columns, pairing to the identity. Take $K\ge1$ copies of $H^+$.
+Between copies forbid every pair except pairs of objective vertices.
+If $K\ge C$, the resulting graph has minimum rank $KhN+m$.
+\end{lemma}
+
+\begin{proof}
+First take one copy of $H^+$, with a fit of rank $R$. In its
+factor space let $B$ be the span of the private columns and $J$
+the common kernel of the private rows in $B$. The quotient $B/J$
+is a minimal factor space for the private matrix, of dimension $r$.
+The objective columns span a $tN$-space. Intersect it with $B$,
+then project to $B/J$. The image still satisfies the row
+restrictions and has dimension at least
+\[
+       tN-(R-\dim B)-\dim J=tN+r-R .
+\]
+Thus $R\ge r+m-Cd$.
+
+In a fit of all $K$ copies choose $j$ with least private excess
+$d_j$. Keep that copy in full and the private parts of the others.
+The retained matrix is block diagonal, so its rank is at least
+\[
+           KhN+m+\sum_{i=1}^K d_i-Cd_j\ge KhN+m .
+\]
+Conversely give each copy its own $hN$-space with the stated
+paired families. Adjoin the same $m$-space to each family,
+using a basis and its dual. The resulting $tN$ pairs split
+into $t$ groups of $N$. Cross products involving a private vertex
+vanish by construction.
+\end{proof}
+
+Write $X\simeq Y$ if $\rk(X-Y)\le Cd$ for a computable constant
+independent of the field and the size. We will only use finitely
+many such comparisons in any one construction. Add the constants
+at each sum or product, keep them on taking a submatrix, a
+transpose or an inverse of an invertible map, and charge one for
+a term factoring through the spare $d$-space. At $d=0$ all these
+comparisons become identities.
+
+\subsection{The two orientations of a frame}
+Use one auxiliary axis $0$ and at least two data axes, all of
+dimension $N$. Their anchors are mutually forbidden. For every
+pair of data axes $i,j$ use \eqref{fw:eq:labels} in the order
+$(i,j,0)$, identifying $R_{ab},C_{ab}$ wherever their indices
+coincide. Forbid a label to every anchor outside the union of
+its row and column supports. The integer model respects these
+identifications and zero products.
+
+\begin{lemma}[Orientation]\label{fw:lem:orientation}
+In suitable coordinates all data axes are copies of $V=k^N$, with
+one common splitting $V=V_+\oplus V_-$. Write $p,q$ for the complementary
+projections. Up to $\simeq$, for $i\ne j$ among the data axes,
+\[
+\begin{aligned}
+ p(R_{ij})&\simeq e_{ii}\otimes I+e_{ij}\otimes p+e_{ji}\otimes q,\\
+ p(C_{ij})&\simeq e_{ii}\otimes I-e_{ji}\otimes p-e_{ij}\otimes q .
+\end{aligned}
+\]
+Here $p(X)$ denotes the idempotent at a graph vertex, in distinction
+to the projection $p$ on $V$. The spare components are counted
+as errors. The model with $p=I$ works over every field.
+\end{lemma}
+\begin{proof}
+On one triple use the identifications $\widetilde L_a$ of Lemma
+\ref{fw:lem:frameapprox}. Write $s_i=s_j=1$ and $s_0=-1$. Relative
+to these identifications the $ab$ block of $p(U)$ equals $s_aI$
+up to $\simeq$, since $Q_aL_a\simeq s_aI$ and all $L_b\simeq I$.
+
+Write $D_{ab}=p(R_{ab})-p(P_a)$. Only its blocks $ab$ and $ba$
+remain up to $\simeq$, by the diagonal calculation in the frame
+proof. Call these $X_{ab}$ and $Y_{ab}$, respectively. The formula
+for $p(U)$ gives
+\begin{equation}\label{fw:eq:or1}
+ X_{ab}+s_as_bY_{ba}\simeq I .
+\end{equation}
+The products $D_{ab}^2\simeq0$ and $D_{ab}D_{cb}\simeq0$ give
+\[
+ X_{ab}Y_{ab}\simeq Y_{ab}X_{ab}\simeq0,\qquad X_{ab}Y_{cb}\simeq0
+\]
+for distinct $a,b,c$. The $bc$ block of the idempotence of
+$p(B_a)\simeq p(P_a)+D_{ab}+D_{ac}$ gives $Y_{ab}X_{ac}\simeq0$.
+
+Substituting \eqref{fw:eq:or1} in the first two products yields
+$X_{ab}X_{ba}\simeq X_{ab}$ and $X_{ba}X_{ab}\simeq X_{ab}$. Reverse
+$a,b$ to get $X_{ab}\simeq X_{ba}\simeq X_{ab}^2$. Next $X_{ab}X_{bc}\simeq X_{ab}$,
+while the identity with $Y_{ba}X_{bc}$ gives $X_{ab}X_{bc}\simeq X_{bc}$.
+Thus all six $X$ agree up to rank error.
+
+To make the coordinates simultaneous, leave the auxiliary axis
+in fixed coordinates. The map from a data axis $i$ to that axis
+obtained from a triple is $\widetilde L_0^{-1}\widetilde L_i$.
+In the original coordinates it is within $O(d)$ of the $0i$ block
+of $D_{0i}-D_{i0}$ by \eqref{fw:eq:or1}. Those two matrices are
+shared wherever $i$ occurs. Choose one such isomorphism per data
+axis. Changing to these choices costs $O(d)$ on each block. The
+common $X$ of a triple can be read from either of its edges incident
+with $0$, so one common matrix works for all triples. A matrix
+$X$ with $|X^2-X|\le t$ can be changed to an idempotent within
+rank $t$ by retaining it on $\ker(X^2-X)$ and extending by zero
+on a complement. This gives $p$. Equation \eqref{fw:eq:or1} on
+data axes gives $q=I-p$ for the other direction. The formula for
+$C$ follows from the first triple in \eqref{fw:eq:contexts}.
+\end{proof}
+
+There must be room for transposition. Transposing all the labels
+preserves every forbidden pair. We will read products in their
+given order on $V_+$ and in the reverse order on $V_-$. A final
+transpose on $V_-$ gives the same multiplication law on both.
+
+\subsection{Prescribing bilinear equations}
+A bipartite graph has row vertices $u$ and column vertices $v$.
+At each row vertex there is a local list of variables $Y_{u,a}$
+with a named identity, and at each column vertex a list $X_{v,b}$
+with a named identity. An edge $uv$ prescribes one equation
+\begin{equation}\label{fw:eq:bip}
+ \sum_{\ell}\epsilon_\ell Y_{u,a_\ell}X_{v,b_\ell}=0,\qquad
+ \epsilon_\ell\in\{1,-1\}.
+\end{equation}
+Variables can be repeated. Allocate one distinct data axis per
+term, shared only by the two endpoints. Also give each vertex
+a distinct base axis. Extra private axes in the following rules
+occur at only one vertex. At a vertex forbid all anchors except
+the base axis and the axes it uses. In particular the auxiliary
+anchor is forbidden.
+
+Write $Q_a,P_a$ for the column and row components of a new vertex
+on axis $a$. For a column vertex forbid the pair of labels $R_{ab},R_{ba}$
+to relate two nonbase axes. In the positive summand this imposes
+\[
+ P_ap\simeq0,\qquad P_bp\simeq0,\qquad pQ_a\simeq-pQ_b.
+\]
+On the other summand we get
+$qQ_a\simeq qQ_b\simeq0$ and $P_aq\simeq-P_bq$.
+To see this, multiply each idempotent of Lemma~\ref{fw:lem:orientation}
+against the vertex factors in both orders. For a row vertex
+use $C_{ab},C_{ba}$ instead. The conditions are
+\[
+ pQ_a\simeq pQ_b\simeq0,\quad P_ap\simeq P_bp,\qquad
+ P_aq\simeq P_bq\simeq0,\quad qQ_a\simeq qQ_b .
+\]
+
+For each variable use a private representative axis. Join it to
+its occurrences by these rules. On the column side use one link
+for a minus sign and two links through a fresh axis for a plus
+sign. On the row side one link suffices. To fix a representative
+at the identity, let $h$ be the base. On the row side forbid $C_{ah}$
+at the representative $a$ so that $P_ap\simeq P_hp$ and $qQ_a\simeq qQ_h$.
+On the column side forbid $R_{ah}$ to obtain a negative identity,
+then use one more link to negate it. In both rules only the nonbase
+axis has the unwanted components set to zero. Every variable occurrence
+participates in a link. A private copy can be added if needed.
+
+The diagonal equation now gives $P_hQ_h\simeq I$, since
+$P_aQ_a\simeq0$ away from the base. Indeed on every such axis
+one of the two factors kills the positive summand and the other
+kills the negative summand, up to the indicated errors. Correct
+$Q_h$ to an isomorphism at cost at most $\rk(P_hQ_h-I)$ and
+replace $P_h$ by the inverse at cost at most twice this rank.
+In the resulting coordinates $P_h\simeq Q_h\simeq I$. Read
+the representatives as follows.
+\[
+\begin{array}{c|cc}
+&V_+&V_-\ \text{after transposition}\\ \hline
+\text{row vertex}&pP_ap &(qQ_aq)^{\mathsf T}\\
+\text{column vertex}&pQ_ap &(qP_aq)^{\mathsf T}
+\end{array}
+\]
+Take restrictions to the indicated summands in this table
+and use the exact identities for the constants. Forbid the
+endpoints of each edge to one another. On $V_+$ compress the
+product of the row against the column. On $V_-$ compress the
+reverse product and transpose. Only shared axes contribute,
+up to $O(d)$. On each shared axis the unwanted component of
+the intervening identity $p+q$ contributes $O(d)$ by the link
+conditions. Thus both products give \eqref{fw:eq:bip} in their
+respective sizes, with rank error $O(d)$.
+
+Conversely, given an exact solution take $p=I$. Put the identity
+in both base factors, the prescribed values on the variable
+axes and zeros in the opposite factors. All reverse products
+between row and column vertices vanish. The forward products
+are the equations.
+
+\subsubsection{From ring equations to bilinear equations}
+Use a master row and a master column per variable. An edge between
+them with the two terms $YI-IX$ identifies their values. For each
+equation written as a signed sum of products introduce its own
+row and column vertices. Connect each variable used on either
+side once to the opposite master by a two-term equality. Put the
+equation on the edge between the new vertices. Distinct equations
+have different pairs. Thus addition, multiplication, negation
+and constants in any finite computation are allowed. There is
+no cycle of definitions in evaluating a given polynomial. The
+error in each of its outputs is bounded by adding the errors at
+the gates, counting repeated inputs with multiplicity.
+
+\subsection{The minimum rank as an objective}\label{fw:subsec:orientcharge}
+Let $F$ have $s$ rows and $t$ columns. Add matrix variables $A,B$
+of block shapes $s\times s,s\times t$ and $s$ further variables
+$E_i$. Use the equations
+\begin{equation}\label{fw:eq:directfactor}
+ E_i^2=E_i,\qquad F=A\diag(E_1,\ldots,E_s)B.
+\end{equation}
+They expand into the gates above. Any substitution can be extended
+to a solution with $E_i$ coordinate projections and $\sum_i|E_i|=|F|$.
+Take a rank factorization of $F$, pad the middle dimension to
+$sN$ and retain the used coordinates. In any extracted solution
+up to $\simeq$, combine the two summands by direct sum. Evaluating
+$F$ at the recovered inputs shows that
+\begin{equation}\label{fw:eq:directlower}
+ m_N(F;k)\le\sum_i(|E_i^+|+|E_i^-|)+O(d),
+\end{equation}
+since the rank of a block error is at most the sum of the ranks of its blocks.
+
+Give $E_i$ one more data axis $a_i$. Make it a positive occurrence
+at its two masters, with the links already described. Use a separate
+pair of copies of the masters if necessary, linked to the originals
+by equality, so the two vertices using $a_i$ have \emph{no} equation
+edge between them. No other variable vertex uses $a_i$. This completes
+the private graph $H$, say with $h$ anchors including the auxiliary
+one. Now add $s$ mutually forbidden objective vertices. Forbid
+all of them to every anchor except the $a_i$ and to all the row
+and column vertices selected at the $a_i$. Call the enlarged graph
+$H^+$.
+
+\begin{lemma}[The objective space]\label{fw:lem:chargeone}
+In a fitting of the private graph of rank $r=hN+d$, in its minimal
+factor space, the common kernel of the rows forbidden to the objective
+vertices has dimension at most
+\[
+ sN-m_N(F;k)+Cd
+\]
+for a computable constant $C$. At $d=0$ some private fitting has
+$sN-m_N(F;k)$ independent columns in this kernel and equally many
+dual rows satisfying the reverse requirements, pairing by the
+identity.
+\end{lemma}
+\begin{proof}
+The anchor restrictions leave only the $a_i$ and the spare space.
+For each $i$, on $a_i$ the two selected rows, compressed to the
+two base summands at their output, give $E_i^+$ and $(E_i^-)^{\mathsf T}$
+on the respective input summands, up to $\simeq$. Indeed the row
+master is zero on the negative input and the column master on
+the positive input. All other $a_j$ are killed. The combined rank
+is at least $\sum_i(|E_i^+|+|E_i^-|)-O(d)$. Apply \eqref{fw:eq:directlower}
+and rank-nullity. For equality use the coordinate projection assignment
+from \eqref{fw:eq:directfactor} with $p=I$. Use the unused coordinates
+of the $a_i$ and the corresponding coordinate rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:trans}\textup{(ii)}]
+Use Lemma~\ref{fw:lem:share} with $t=s$ and $m=m_N(F;k)$.
+Lemma~\ref{fw:lem:chargeone} gives both hypotheses. We may take
+one $K$ for every $k$ and $N$. Indeed the frame bounds in
+Lemma~\ref{fw:lem:frameapprox}, the correction to the projection
+$p$ and the two base corrections above give integer bounds
+by addition along the finite list of links, gates and compressions.
+Thus $b=Kh$ is computable from the polynomial matrix alone.
+\end{proof}

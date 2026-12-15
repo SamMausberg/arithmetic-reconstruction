@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can the implications tell us?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#252525;font:16px/1.52 system-ui,sans-serif}main{max-width:840px;margin:0 auto;padding:32px 22px 50px}
+header, .label{color:#494949;font:700 12px/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.115em}
+h1,h2{font:normal 38px/1.09 Georgia,serif;margin:10px 0 14px;letter-spacing:-.018em}h2{font-size:25px}
+p{margin:8px 0 12px}button,select{color:inherit;background:white;font:inherit;border:1px solid #c4c4c4;border-radius:6px;padding:8px 10px;cursor:pointer}
+select{width:100%}button:hover{border-color:#4e4e4e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9c9c9c}
+fieldset{margin:20px 0 14px;padding:0;border:none;display:flex;gap:18px;align-items:end}fieldset label{width:48%;font-weight:600;font-size:14px}select{margin-top:6px}
+input{accent-color:#494949}input[type=range]{width:100%;height:28px;margin:5px 0;cursor:pointer}input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin:0 5px 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0;font-size:14px}
+section{background:white;border:1px solid #d7d7d7;border-radius:10px;overflow:hidden}
+.summary{padding:18px 20px;background:#ededed;border-bottom:1px solid #d6d6d6}
+#answer{font:normal 28px/1.2 Georgia,serif;margin:6px 0}
+.small,details{color:#525252;font-size:14px}.inside{padding:14px 20px}
+table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid #e9e9e9}th{font-size:13px;color:#515151}
+td:first-child,th:first-child{padding-left:0}tr.found td{color:#474747;font-weight:700}summary{cursor:pointer;color:#494949;font-weight:600}details{margin-top:16px}
+#stats{margin:14px 0 4px}a{color:#494949}output{font-size:18px;color:#494949}
+@media(max-width:520px){main{padding:20px 14px}h1{font-size:32px}fieldset{gap:12px}label{font-size:15px}.summary,.inside{padding:15px}td,th{font-size:13px}#answer{font-size:23px}}
+</style></head>
+<body><main>
+<header>Mathematical discovery &nbsp; / &nbsp; 03</header>
+<h1>What can the implications tell us?</h1>
+<p>Choose a finite field. The experiment builds its implication order and erases the labels. A decoder tries to recover the field from the remaining comparisons.</p>
+<noscript><p>This preview shows the example with four elements. Open the file in a JavaScript-enabled browser to change the settings.</p></noscript><fieldset>
+<label>Field size <i>q</i><select id="q" aria-label="Field size"><option selected value="4">4 elements</option></select></label>
+<label>Test cutoff <i>R</i> &nbsp;<output id="rv" for="r">5</output><input type="range" id="r" min="2" max="18" value="5"></label>
+</fieldset>
+<label><input type="checkbox" id="c" checked>Include the law for scaling nilpotent elements</label>
+<div class="actions"><button id="pair">Switch between 4 and 8</button><button id="mix">Reshuffle labels</button></div>
+<section>
+<div class="summary" aria-live="polite"><div class="label">Decoded from the order</div>
+<div id="answer">Characteristic 2 · 4 elements</div><div id="why" class="small">The first gap is at 4. The number of elements determines the finite field up to isomorphism.</div></div>
+<div class="inside">
+<h2>Where the field size appears</h2>
+<p class="small">Each row records the predecessors of one node above both minimal core nodes. The first core count <i>d</i> gives the characteristic. With scaling enabled, the first row with <i>c</i> smaller than <i>d</i> − 1 identifies the field size.</p>
+<table><thead><tr><th>Core count <i>d</i></th><th>Expected <i>d</i> − 1</th><th>Scalar count <i>c</i></th><th>Gap</th></tr></thead><tbody id="rows"><tr><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr class="found"><td>4</td><td>3</td><td>2</td><td>1</td></tr></tbody></table>
+<div id="stats" class="small"></div>
+</div></section>
+<details><summary>How does the decoder work?</summary>
+<p>Products and sums are tested when the second input squares to zero. The third test asks if scaling a nilpotent input by any base-field scalar scales the output by the same amount. The functions commute with algebra maps and fix the generator of the dual numbers.</p>
+<p>The program uses the coefficient formula in the accompanying proof to generate the finite experiment with extension degrees 1, 2, 3, 5 and 7. It keeps the join-irreducible nodes, which cannot be obtained by combining two weaker nodes. It shuffles them and sends only their order to the decoder. The decoder finds the nodes with at least four immediate successors, called the core here. All remaining nodes count toward the scalar column.</p>
+<p>The display uses the chosen test family and cutoff to explain what remains unknown. This simulation illustrates the proof. It does not independently verify the formula used to generate the order.</p>
+</details>
+<details><summary>Why do 4 and 8 separate at cutoff 5?</summary><p>In both fields adding 1 to itself gives 0. At cutoff 5 a new distinction appears. For the rule <i>T</i>(<i>x</i>) = <i>x</i> + <i>x</i>⁴ on polynomials modulo <i>t</i>⁵, the scaling error at <i>t</i> equals (<i>a</i>⁴ − <i>a</i>)<i>t</i>⁴. Every scalar in the four-element field makes this zero. Some scalars in the eight-element field do not. Lower the cutoff to 4 and the fourth power of <i>t</i> vanishes.</p></details>
+</main><script>
+const el=id=>document.getElementById(id);
+const sizes=[2,3,4,5,7,8,9,11,13,16,17];
+el('q').innerHTML="";for(const q of sizes) el('q').add(new Option(q+' elements',q));el('q').value=4;
+function relation(q,R,C){
+ const p=sizes.find(i=>q%i===0),m=new Set();
+ const tag=(f,n)=> f===0 && n<2 ? 0n : 1n<<BigInt(f*(R+2)+n);
+ for(const g of [1,2,3,5,7]){
+   let M=0n,S=0n;
+   for(let r=1;r<=R;r++){
+     const deg=g===1?[0,1]:[0,1,g];
+     for(const f of deg){M|=tag(f,r-1);if(r%p) S|=tag(f,r)}
+     m.add(M);m.add(S)
+   }
+ }
+ if(C){let A=0n;for(let j=2;j<R;j++){if((j-1)%(q-1)) A|=tag(0,j);m.add(A)}}
+ m.delete(0n);
+ const J=[...m].filter(a=>{let u=0n;for(const b of m)if(a!==b&&(a&b)===b)u|=b;return u!==a});
+ for(let i=J.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[J[i],J[j]]=[J[j],J[i]]}
+ return J.map(a=>new Set(J.flatMap((b,j)=>(b!==a&&(a&b)===b)?[j]:[])))
+}
+function decode(L){
+ const count=L.map(()=>0);
+ for(const row of L)for(const i of row)if(![...row].some(j=>L[j].has(i)))count[i]++;
+ const K=L.map((_,i)=>i).filter(i=>count[i]>=4);
+ const atoms=K.filter(i=>!K.some(j=>L[i].has(j)));
+ if(atoms.length!==2)throw Error('Unexpected order');
+ const data=K.filter(i=>atoms.every(j=>L[i].has(j))).map(i=>{const d=K.filter(j=>L[i].has(j)).length;return {d,c:L[i].size-d}}).sort((a,b)=>a.d-b.d);
+ return {data,core:K.length}
+}
+function draw(){
+ const R=+el('r').value,q=+el('q').value,C=el('c').checked;
+ el('rv').textContent=R;
+ const order=relation(q,R,C),{data,core}=decode(order);
+ const p=data[0]?.d, size=C?data.find(x=>x.c<x.d-1)?.d:null;
+ el('answer').textContent=!p?'The characteristic is still hidden':size?'Characteristic '+p+' · '+size+' elements':'Characteristic '+p+' · size undetermined';
+ el('why').textContent=!p?'Increase the cutoff to reveal the first shared consequence.':size?'The first gap is at '+size+'. The number of elements determines the finite field up to isomorphism.':C?'All powers of '+p+' at least '+R+' still agree in this experiment. Increase the cutoff to look for the first gap.':'Without scaling, every field of characteristic '+p+' gives the same order at this cutoff and at every larger one.';
+ el('rows').innerHTML=data.map(({d,c})=>'<tr class="'+(size===d?'found':'')+'"><td>'+d+'</td><td>'+(d-1)+'</td><td>'+(C?c:'off')+'</td><td>'+(C?d-1-c:'off')+'</td></tr>').join('')||'<tr><td colspan="4">No shared row yet.</td></tr>';
+ el('stats').textContent=order.length+' anonymous nodes · '+core+' core nodes · '+(order.length-core)+' scalar nodes';
+}
+for(const id of ['q','r','c'])el(id).oninput=draw;
+el('pair').onclick=()=>{el('q').value=el('q').value==='4'?8:4;draw()};
+el('mix').onclick=draw;draw();
+</script></body></html>

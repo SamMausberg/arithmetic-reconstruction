@@ -1,0 +1,10 @@
+p=2 n=1, 16 ordered pairs, 5 distinct submodules
+p=2 n=2, 256 ordered pairs, 15 distinct submodules
+p=2 n=3, 4096 ordered pairs, 37 distinct submodules
+p=2 n=4, 65536 ordered pairs, 83 distinct submodules
+p=2 n=5, 1048576 ordered pairs
+p=3 n=1, 81 ordered pairs, 6 distinct submodules
+p=3 n=2, 6561 ordered pairs, 23 distinct submodules
+p=3 n=3, 531441 ordered pairs
+p=5 n=1, 625 ordered pairs, 8 distinct submodules
+p=5 n=2, 390625 ordered pairs

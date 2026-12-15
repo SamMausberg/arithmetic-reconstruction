@@ -1,0 +1,785 @@
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+
+\noindent
+Four lines in three dimensions can require five coordinates if each line
+must stay in a prescribed plane. To state the problem, let $V$ be an
+$n$-dimensional vector space over a field $k$. For each of $m$ labels
+fix $L_i\subseteq U_i\subseteq V$. We seek linear maps $P,Q$ with
+\[
+ V\xrightarrow{\ P\ } k^c\xrightarrow{\ Q\ } V,\qquad QP=\id_V.
+\]
+For each $i$ choose a set $S_i$ of coordinates. We require
+$P(L_i)\subseteq k^{S_i}$ and $Q(k^{S_i})\subseteq U_i$.
+Thus a vector in $L_i$ uses only coordinates whose decoding vectors lie in $U_i$.
+Write $c(L,U)$ for the least possible $c$, or $\infty$ if there is no such pair of maps.
+
+At $c=n$ the decoding vectors are a basis, so the spaces $Q(k^{S_i})$
+give a coordinate arrangement between the bounds. Conversely any such
+basis supplies the two maps. In general $k^c=P(V)\oplus\ker Q$.
+The extra $c-n$ dimensions are the relations among the decoding vectors.
+They allow different expressions for a vector, of which $P$ chooses one.
+
+\begin{theorem}\label{CF:main}\label{cf:main}
+Let $n\ge1$ and suppose $c(L,U)<\infty$. Over any field,
+\[
+ \begin{array}{rll}
+ c(L,U)&\le\lfloor 6n/5\rfloor &\text{if }m=3,\\
+ c(L,U)&\le\lfloor 5n/3\rfloor &\text{if }m=4,\\
+ c(L,U)&\le (n-1)^2+1 &\text{for all }m.
+ \end{array}
+\]
+For three labels equality is possible in every dimension over every field. Over every infinite field the four-label bound is attained in dimensions divisible by three, and the last bound is attained for every $n\ge2$ with $2n-2$ line--hyperplane pairs.
+\end{theorem}
+
+The first triple with $n<c<\infty$ occurs in dimension five (\S\ref{five20}),
+contradicting the proposed interpolation formula in \cite[p.~1]{note}.
+Discarding at most $\tfrac83(6n-5c)$ dimensions leaves a sum of such
+examples (Theorem~\ref{recover24} and its consequence). For four pairs in dimension $3r$ varying six
+scalars raises the cost $4r$ of \cite[p.~3]{note} to $5r$ (\S\ref{CF:four}).
+Li calls the corresponding properties for all finite-rank members of
+an operator space decomposability and strong decomposability \cite[\S1]{li2001}.
+
+\section{Decomposition into rank-one maps}
+Put $A_i=L_i^\perp\subseteq V^*$ and $B_i=U_i\subseteq V$. Use subscripts $S$ for intersections, with the empty intersection equal to the ambient space. We regard $a\otimes b$ as the map $x\mapsto a(x)b$. For a nonzero term to respect all the bounds, at each label $i$ either $a\in A_i$ or $b\in B_i$. Expanding $QP$ along the coordinates gives
+\begin{equation}\label{CF:blocks}
+ c(L,U)=\min\left\{\sum_{S\subseteq[m]}\rk X_S:
+ \ \id_V=\sum_S X_S,\quad X_S\in A_S\otimes B_{S^c}\right\}.
+\end{equation}
+Indeed, each block splits into as many allowed terms as its rank. Conversely the rows of $P$ and columns of $Q$ group into such blocks. Replacing the identity by an arbitrary map between two spaces gives the same formula for its factorization cost.
+
+\Needspace{5\baselineskip}
+Finiteness in \eqref{CF:blocks} is a linear system. A certificate of infeasibility is a map $T:V\to V$ with $\tr T\ne0$ such that
+\begin{equation}\label{dual}
+ T\Big(\bigcap_{i\in J}U_i\Big)\subseteq\sum_{i\notin J}L_i \qquad(J\subseteq[m]).
+\end{equation}
+Indeed $\tr(T(b a))=a(Tb)$. Linear separation of the identity from the sum of the block spaces proves the assertion, including when the characteristic divides $n$. For fixed $m$ the system has polynomial size.
+
+\subsection{Adding free coordinates and taking tensor squares}\label{cf:squares}
+The excess $c-n$ has an exact interpretation inside the interval problem. It is the least $s$ for which the bounds
+\[
+ L_i\oplus0\ \subseteq\ Y_i\ \subseteq\ U_i\oplus k^s
+ \quad\text{in }V\oplus k^s
+\]
+admit a common coordinate basis. Indeed identify $k^c$ with $V\oplus\ker Q$ using $P$ and $Q$. In the other direction restrict the coordinate forms to $V$ and project the basis vectors to $V$. This proves both implications, including impossibility for every finite $s$.
+
+The four-label example of \cite[p.~2]{note} behaves differently under tensor products. In $\F_3^3$ fix the three coordinate planes and let the fourth space vary between $k\one$ and $H=\{x:\sum x_i=0\}$. Here $\one$ denotes the all-ones vector. An allowed map is diagonal and a nonzero rank-one diagonal map sends $\one$ outside $H$. Thus $c=\infty$. Both possible fourth spaces also fail directly, since the three fixed planes force the three axes.
+
+Nevertheless, replace each bound $X$ by $X\otimes X$. A common basis between the new bounds consists of
+\[
+ e_i\otimes e_i\ (1\le i\le3),\qquad
+ e_i\otimes e_j,\quad (e_i-e_j)\otimes(e_i-e_j)\quad(i<j).
+\]
+The reversed off-diagonal entries give independence. Each squared plane uses four of the basis vectors. The last three difference squares lie in $H\otimes H$ and sum to $-\one\otimes\one$, so their span works at the fourth label. Tensoring changes the prescribed spaces and can remove an obstruction that survives every enlargement above.
+
+\section{Relations among three submodules}\label{triples}
+Keep the notation $K(X)=\ker(\bigoplus X_i\to\sum X_i)$ and
+$D(X)$ for its quotient by pairwise relations. We now need the
+map $D(L)\to D(U)$ induced by inclusion. It asks whether every
+relation downstairs can be split in the upper spaces. One might
+expect that if it can, there is a single intermediate triple
+where all relations split. The catch is that enlarging the
+spaces can create new relations.
+
+\subsection{Six coordinates in dimension five}\label{five20}
+Work over any field with basis $a,b,c,h,g$. Define
+\[
+\begin{array}{c@{\quad}ccc}
+ i&1&2&3\\\midrule
+ x_i&a-c&b-a&c-b\\
+ y_i&a+h&g&-h-g\\
+ U_i&\langle a,c,h\rangle&\langle a,b,g\rangle&\langle b,c,h+g\rangle
+\end{array}
+\qquad L_i=\langle x_i,y_i\rangle .
+\]
+In any relation the $h,g$ coordinates force equal coefficients on the $y_i$. Summing the $a,b,c$ coordinates gives that common coefficient zero. The only relation up to scalars is $\sum x_i=0$. It splits into pairwise relations in $U$, so $D(L)\to D(U)$ is zero.
+
+Suppose $L\le Y\le U$ and $D(Y)=0$. Splitting the $x_i$ relation requires
+\[
+ x_1=u_{12}-u_{31},\qquad x_2=u_{23}-u_{12},\qquad x_3=u_{31}-u_{23},
+ \qquad u_{ij}\in Y_i\cap Y_j .
+\]
+The upper intersections force $(u_{12},u_{23},u_{31})=(a,b,c)$. Thus $Y=U$, where the three lines in $\langle h,g\rangle$ have a nonzero defect. In fact the minimum defect is one. The six vectors $a,b,c,y_1,y_2,y_3$ give a factorization. Encode $x_i$ by the displayed differences and $y_i$ by its own coordinate. The unique relation is respected, so this defines a linear encoder. Five coordinates would give a coordinate intermediate triple. Hence $c=6$.
+
+The example also explains why the following identity used in \cite[p.~1]{note} fails.
+\[
+ (L_1+B)\cap(L_2+L_3+B)=(L_1\cap(L_2+L_3))+B.
+\]
+Here $B=(U_1\cap U_2)+(U_1\cap U_3)=\langle a,c\rangle$. The left side contains $y_1=a-y_2-y_3$, whereas the right side is $B$. Quotienting by $B$ has created a relation.
+
+\subsection{An interval formula by reduction modulo a submodule}
+Fix a submodule $W$ of the ambient module $M$. Outside $W$ we ask whether the lower spaces are independent. Inside $W$ we ask whether observations in the upper quotients can be prescribed independently. The two maps are summation and simultaneous reduction,
+\[
+ \alpha_L:\bigoplus_i (L_i+W)/W\longrightarrow M/W,
+ \qquad
+ \beta_U:W\longrightarrow\bigoplus_i W/(W\cap U_i).
+\]
+
+\begin{proposition}\label{CF:interval}\label{cf:interval}
+For finite length modules,
+\begin{equation}\label{choices}
+ \min_{L\le Y\le U}\ell D(Y)=
+ \min_{W\le M}\big(\ell\ker\alpha_L+\ell\operatorname{coker}\beta_U\big).
+\end{equation}
+A minimizing $W$ gives a minimizing $Y_i=L_i+(W\cap U_i)$ and an exact sequence
+\[
+ 0\longrightarrow\operatorname{coker}\beta_U\longrightarrow D(Y)
+ \longrightarrow\ker\alpha_L\longrightarrow0 .
+\]
+Conversely, for any minimizing $Y$ and any submodule $E\subseteq D(Y)$, some minimizing $W$ realizes $E$ as the cokernel and $D(Y)/E$ as the kernel.
+\end{proposition}
+\begin{proof}
+For any triple $A$ in $W$, there is an injection
+\[
+ D(A)\longrightarrow\operatorname{coker}\beta_A,\qquad
+ [x_1,x_2,x_3]\longmapsto [(x_2+A_1,0,0)].
+\]
+Indeed the image vanishes just when $x_2\in A_1+(A_2\cap A_3)$, equivalently $x_2\in(A_1\cap A_2)+(A_2\cap A_3)$. The injection is onto if $A_i+A_j=W$ for every $i\ne j$. Subtract a diagonal element to clear the last two entries, then represent the first by an element of $A_2$, which belongs to $A_1+A_3$.
+
+Now put $A_i=W\cap U_i$ and $Y_i=L_i+A_i$. Reduction modulo $W$ gives
+$K(A)\to K(Y)\to\ker\alpha_L$ exact at the middle, since $Y_i\cap W=A_i$. Write $P(X)$ for the pairwise relation submodule. Thus
+\[
+ \ell D(Y)=\ell D(A)+\ell\im(K(Y)\to\ker\alpha_L)-\ell(P(Y)/P(A)).
+\]
+This is at most $\ell\operatorname{coker}\beta_U+\ell\ker\alpha_L$. Equality forces $P(Y)=P(A)$ and surjectivity of both maps to the cokernel and the kernel, giving the exact sequence.
+
+Conversely let $R$ be the preimage of $E$ in $K(Y)$, put $A_i=\operatorname{pr}_i R$ and take $W=\sum A_i$. Any two $A_i$ sum to $W$ by the relation equation. Each $A_i$ contains both incident pair intersections of $Y$. Thus $W\cap Y_i=A_i$, by writing $W=A_i+A_j$. Also $K(A)=R$. Indeed a relation in $A$ agrees in its first component with one in $R$, and their difference is pairwise. Hence $D(A)=E$ under the natural inclusion and $\operatorname{coker}\beta_Y\simeq E$.
+
+Reduction sends $K(Y)$ onto $\ker\alpha_Y$, since a discrepancy in $W$ can be cancelled with the $A_i$. Its kernel is $R$. Consequently
+\[
+ \ker\alpha_L\ \subseteq\ \ker\alpha_Y\simeq D(Y)/E,\qquad
+ E\simeq\operatorname{coker}\beta_Y\twoheadrightarrow\operatorname{coker}\beta_U .
+\]
+For minimizing $Y$ equality of lengths is forced in both comparisons by the first half of the proof.
+\end{proof}
+
+\subsection{Testing separate budgets at each label}
+Suppose we may remove at most $r_i$ factors and add at most $s_i$ at each label of a triple $X$. Thus $\ell(X_i/(X_i\cap Y_i))\le r_i$ and $\ell((X_i+Y_i)/X_i)\le s_i$. The proposed criterion in \cite[p.~1]{note} asks for bounds $L\le X\le U$ within budget such that $D(L)\to D(U)$ vanishes. The five-dimensional example alone does not refute this test, since it allows the bounds to vary. The following example rules out all alternative choices of bounds. Take $r_i=0$, $s_i=1$. Use the table of \S\ref{five20} over $R=\mathbb Z/p^2\mathbb Z$ in $R^5$. Define $X_i$ by adjoining to $Rx_i+Ry_i$ the generators in the corresponding column.
+\[
+ \begin{array}{c@{\quad}ccc}
+ i&1&2&3\\\midrule
+ \text{extra generators}&pa,pc&pa,pb,ph&pb,pc .
+ \end{array}
+\]
+Take $L=X$ and $U_i^+=X_i+\langle u,v\rangle_R$, where $u,v$ are the two letters from $a,b,c$ in column $i$ of the original $U$ row. The enlargement has length one in each column. In any relation of $X$ the first component modulo $p$ is a multiple of $x_1$. Hence that component belongs to $\langle a,c,ph\rangle_R$, contained in $(U_1^+\cap U_2^+)+(U_1^+\cap U_3^+)$. The induced map is zero.
+
+Suppose a distributive enlargement $Y$ costs at most one in each column. Splitting the $x_i$ relation requires $(u_{12},u_{23},u_{31})=(a+t,b+t,c+t)$ for a common $t$. Since $pY_i\subseteq X_i$, we have $pt\in\bigcap X_i=0$. To see the last equality, identify $pR^5$ with $\F_p^5$. Its intersections with $X_1,X_2,X_3$ correspond respectively to
+\[
+ \langle a,c,h\rangle,\qquad\langle a,b,h,g\rangle,\qquad\langle b,c,h+g\rangle .
+\]
+Their common intersection is zero. Every nonzero submodule contains an element of order $p$. Hence $t\in pR^5$. The reductions of $Y_i$ in $\F_p^5$ must be exactly the original three upper spaces, since each can gain at most one dimension. Every relation of those reductions lifts to $Y$, because $\sum X_i=R^5$ and consequently $\sum pY_i=pR^5$. Pairwise generation would descend, a contradiction.
+
+The corrected criterion retains $\ell(X_i/L_i)\le r_i$, $\ell(U_i/X_i)\le s_i$ and requires the minimum in \eqref{choices} to vanish for some permitted $L,U$. Necessity uses $L_i=X_i\cap Y_i$ and $U_i=X_i+Y_i$. Sufficiency follows since every intermediate triple respects the budgets.
+\subsection{Factorizations of a morphism}\label{morph20}
+For a morphism $f:X\to X'$ of triples, the least $\ell D(Z)$ in a factorization through $Z$ is $\ell\im D(f)$, as asserted in \cite[p.~1]{note}. We give a proof for finite length modules which avoids the interval assertion.
+
+Write $M$ for the source ambient module. Start with
+$M\oplus\bigoplus_{i<j} (X'_i\cap X'_j)$, mapping to the target by $f$ on $M$ and inclusion on each extra summand. For every $x\in K(X)$ whose image is pairwise generated, and every expression
+\[
+ f(x_1)=u_{12}-u_{31},\quad f(x_2)=u_{23}-u_{12},\quad f(x_3)=u_{31}-u_{23},
+\]
+impose these three equations in the direct sum, with $x_i$ on the left and the $u$'s in their designated summands on the right. The target map descends. In the quotient take $Z_i$ generated by $X_i$ and the two incident summands. In $D(Z)$ the specified relations vanish. Every relation in $Z$ lifts to a sum of the imposed equations in the direct sum. Subtract those equations component by component. The $M$-parts now form a relation in $X$ and the remaining parts cancel in pairs. Thus $D(X)\to D(Z)$ is onto and kills $\ker D(f)$. Functoriality gives the reverse inclusion of kernels.
+
+In particular, over a field a triple has finite cost exactly when the induced map on defects vanishes. The intermediate object in this construction has a coordinate basis when its defect vanishes, and a factorization through any such object kills the defect. This implication requires no assumption on spans or common intersections.
+
+\Needspace{8\baselineskip}
+\subsection{The excess cost of an intermediate triple}
+\begin{theorem}\label{tripleidentity}
+Over any field, if $c(L,U)$ is finite for a triple, then
+\begin{equation}\label{exact}
+ c(L,U)-n=\min_{L\le Y\le U}\dim D(Y).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Given a factorization through $k^c$, put $Y_i=Q(k^{S_i})$. A relation among the $Y_i$ lifts to three coordinate vectors whose sum lies in $\ker Q$. If the sum is zero, the relation upstairs is generated by pairwise ones, so the same holds downstairs. More precisely, the sum map from the space of lifted relations to $\ker Q$ has kernel mapping to zero in $D(Y)$, and all classes are represented. Thus $\dim D(Y)\le c-n$.
+
+For the reverse inequality choose a minimizing $Y$ and, among such triples, maximize $\sum_i\dim Y_i$. We claim that $D(L)\to D(Y)$ vanishes. Otherwise choose a relation $x$ in $L$ surviving in $D(Y)$. Since it dies in $D(U)$, write it as the three differences of $u_{12},u_{23},u_{31}$ as in \S\ref{five20}. Enlarge each $Y_i$ by its two incident vectors, obtaining $Y_i'$. The two agree modulo $Y_i$, so each label grows by at most one dimension.
+
+The map $D(Y)\to D(Y')$ kills the class of $x$. Its cokernel has dimension at most one. Indeed, in $\bigoplus Y_i'/Y_i$ the three new pairwise relations identify the three added generators, and a relation with zero image there already belongs to $K(Y)$. Hence the defect cannot increase. Some label grows because $x$ survived in $Y$. This contradicts our choice of $Y$.
+
+Now take the direct sum of the $Y_i$ modulo the pairwise relations. Its dimension is $\dim\sum Y_i+\dim D(Y)$ by the sum map. The three images have the basis used for the storage count in
+Proposition~\ref{storage19}: extend first in the pair intersections
+and then in each $Y_i$. The quotient identifies precisely the
+copies of the shared vectors. The natural maps from $L_i$ into this quotient glue to a map on $\sum L_i$ because $D(L)\to D(Y)$ vanishes. Its composite with summation is the inclusion. Add a complement to $\sum Y_i$ in $V$ as unused axes and extend the map on $\sum L_i$ to a section of the resulting surjection onto $V$. This gives $n+\dim D(Y)$ coordinates.
+\end{proof}
+
+\section{A matrix pencil for three pairs}\label{pencil}
+Put $C_i=L_i$ and $H_j=V/U_j$. Let $M$ be the composite of summation $\sigma:C=\bigoplus C_i\to V$ and the quotient maps $\pi:V\to H=\bigoplus H_j$. Its blocks $M_{ji}:C_i\to H_j$ send $x$ to $x+U_j$. The diagonal blocks vanish. The other six positions form a cycle.
+\begin{equation}\label{CF:matrix}
+ M(t)=\begin{pmatrix}
+ 0&M_{12}&M_{13}\\ t M_{21}&0&M_{23}\\ M_{31}&M_{32}&0
+ \end{pmatrix}
+ \qquad\qquad
+ \input{figures/cycle20}
+\end{equation}
+The solid and dashed edges are the two perfect matchings. Multiply any one block by an indeterminate $t$, as shown for $M_{21}$. We take the rank of $M(t)$ over $k(t)$.
+\begin{theorem}\label{pencilthm}
+For any three pairs of subspaces,
+\[
+ \rk M(t)=\min_{L\le Y\le U}\left(
+ \dim\frac{\sum Y_i}{\bigcap Y_i}+\dim D(Y)\right).
+\]
+If $\sum L_i=V$ and $\bigcap U_i=0$, this is $n+\min_Y\dim D(Y)$. In this case the rank equals $c$ whenever $c$ is finite, and a common basis is possible between the bounds exactly when the rank stays at $n$.
+\end{theorem}
+
+\begin{proof}
+Ivanyos, Qiao and Subrahmanyam \cite[\S2.2]{iqs} recall that ordinary and noncommutative rank coincide for two-dimensional matrix spaces over sufficiently large fields. The second Wong sequence recalled there gives a version respecting the six blocks, including over small fields. We prove it for arbitrary maps with the zero diagonal pattern of \eqref{CF:matrix}. Set
+\begin{equation}\label{CF:cut}
+ R=\min\left\{\sum_i\codim_{C_i} C'_i+\sum_j\dim H'_j:
+             M_{ji}C'_i\subseteq H'_j\text{ for all }i,j\right\}.
+\end{equation}
+Clearly $\rk M(t)\le R$. The six off-diagonal positions split into two perfect matchings, with block matrices $D,E$. The pencil $D+zE$ has the same generic rank. Indeed one can scale the rows and columns along a spanning path of the cycle to make five multipliers one. The sixth multiplier becomes $z^3$ or $z^{-3}$, an indeterminate over $k$ even in characteristic three.
+
+Starting at $N_0=0$, iterate
+\[
+ N_{j+1}=D^{-1}(E N_j).
+\]
+These subspaces increase and stabilize at $N$ in at most $\dim C$ strict steps. Both $N$ and $EN$ split by blocks since $D,E$ are matchings. On $N$ the pencil maps onto $EN$ over $k(z)$, since the leading coefficient already does. On $C/N\to H/EN$ it is injective, since the constant coefficient is injective by stabilization. Hence its rank is $\dim EN+\codim N$, attaining \eqref{CF:cut}. In the notation of \cite[\S2.2]{iqs}, the subspaces $E N_j$ form the second Wong sequence of $(D,\langle E\rangle)$.
+
+For the matrix in \eqref{CF:matrix} this minimum also equals
+\begin{equation}\label{oneW}
+ \min_{W\le V}\left(\sum_i\dim\frac{L_i}{L_i\cap W}+\sum_i\dim\frac{W}{W\cap U_i}\right).
+\end{equation}
+Indeed take $W=\sum C'_i$ in one direction and $C'_i=W\cap L_i$, $H'_j=\pi_j W$ in the other.
+
+The kernel and cokernel of Proposition~\ref{cf:interval} now
+explain this optimum. Put $S=\sum L_i$ and $T=\bigcap U_i$.
+By rank-nullity the expression in \eqref{oneW} is
+\[
+ \dim\ker\alpha_L+\dim\operatorname{coker}\beta_U
+       +\dim(S+W)-\dim(T\cap W).
+\]
+For each $W$ the proof of the proposition gives
+$Y_i=L_i+(W\cap U_i)$ with defect bounded by the first two
+terms. Also $\sum Y_i\subseteq S+W$ and $\bigcap Y_i\supseteq T\cap W$.
+Conversely, given $Y$, use the reverse construction there with
+$E=0$, so $W=\sum_{i<j}(Y_i\cap Y_j)$. It gives all three
+inequalities reversed, even before minimizing.
+
+One may also check the two comparisons directly. By \eqref{inc19}
+the price of $Y$ is $\sum\dim Y_i-\sum_{i<j}\dim(Y_i\cap Y_j)$.
+For the first use $\dim(Y_i\cap Y_j)\ge
+\dim(W\cap U_i)+\dim(W\cap U_j)-\dim W$.
+For the second, the three pair intersections are independent
+modulo $\bigcap Y_i$ of dimension $a$, so their dimensions
+sum to $\dim W+2a$ and $\sum_i\dim(Y_i\cap W)=2\dim W+a$.
+Since $L_i\subseteq Y_i\subseteq U_i$,
+\[
+ \sum_i\dim\frac{L_i}{L_i\cap W}\le\sum_i\dim Y_i-2\dim W-a,
+ \qquad
+ \sum_i\dim\frac{W}{W\cap U_i}\le\dim W-a .
+\]
+Adding gives precisely the second comparison.
+
+Suppose $\sum L_i=V$, $\bigcap U_i=0$. The last assertions follow
+from Theorem~\ref{tripleidentity} and \S\ref{morph20}. We give the construction
+also for a rectangular map $f$ between these two arrangements.
+Replace $M$ by $\pi f\sigma$. Put $K_i=\operatorname{pr}_i\ker\sigma$
+and $F_j=H_j\cap\im\pi$. Then
+\begin{equation}\label{forced}
+ M_{ji}K_i\subseteq F_j\quad(i\ne j)
+ \quad\Longleftrightarrow\quad D(f):D(L)\to D(U)\text{ vanishes}.
+\end{equation}
+Indeed $K_i=L_i\cap(L_j+L_k)$ and $F_j=\pi_j(U_i\cap U_k)$, so
+the inclusion says $f(K_i)\subseteq (U_i\cap U_k)+(U_i\cap U_j)$.
+
+Assume \eqref{forced}. Enlarge minimizing $C'_i$ by $K_i$ and
+$H'_j$ by their images. The two images entering row $j$ coincide
+by the kernel equation. Along either matching the row increase is
+at most the matched column increase. Thus the cost cannot rise.
+Repeat on the transpose with annihilators. Since
+$\operatorname{pr}_j\ker\pi^*=F_j^\perp$, this intersects the $H'_j$
+with $F_j$ and restricts the $C'_i$ to their inverse images.
+Condition \eqref{forced} retains every $K_i$.
+
+Choose complements to $C'_i$ in $L_i$. Their coordinate forms extend by
+zero on $C'_i$ and the other labels since $K_i\subseteq C'_i$.
+Decode the basis vectors by $f$. The remaining map followed by $\pi$
+lands in $\bigoplus H'_j$ since the $L_i$ span. Each component kills
+$L_j$ and lifts uniquely into the other two upper spaces, giving
+at most $\sum_j\dim H'_j$ further terms.
+
+Conversely a rank-one term has disjoint row and column supports among
+three labels. It uses at most one block row or at most one block column,
+so twisting preserves rank at most one. Hence the cost is at least
+$\rk M(t)$, and a coordinate factorization kills $D(f)$.
+\end{proof}
+
+One can implement the iteration using only the original subspaces. With indices modulo three, start with $N_i^{(0)}=0$ and set
+\[
+ N_i^{(j+1)}= L_i\cap (U_{i+1}+N_{i+2}^{(j)}).
+\]
+Indeed the two columns $i,i+2$ meet in row $i+1$. At stabilization take $W=\sum N_i^{(j)}$ and $Y_i=L_i+(W\cap U_i)$. This minimizes the expression in Theorem~\ref{pencilthm} in $O(n^4)$ field operations by ordinary elimination.
+
+\subsection{The first derivative and the map on relations}
+Continue to assume $\sum L_i=V$ and $\bigcap U_i=0$. For this pencil, \eqref{forced} says precisely that the derivative $M'(1)$ maps $\ker M$ into $\im M$. To see why a single block suffices, fix distinct $i,j,k$. For every $x\in K_i$ the condition $\pi_j x\in F_j$ says that its class in the $i$th presentation of $D(U)$ vanishes. Each of the six positions therefore tests the entire map on defects. It is a first-order test. The rank over $k(t)$ detects obstructions of higher order.
+
+For instance, in \S\ref{five20} use the two listed lower generators in each column and the quotient forms $(x_b,x_g)$, $(x_c,x_h)$ and $(x_a,x_h-x_g)$ in the three rows. Multiplying the block in position $(2,1)$ by $t$ gives
+\[
+ \begin{pmatrix}
+ 0&0&1&0&-1&0\\0&0&0&1&0&-1\\
+ -t&0&0&0&1&0\\0&t&0&0&0&-1\\
+ 1&1&-1&0&0&0\\0&1&0&-1&0&0
+ \end{pmatrix}.
+\]
+The determinant is $-(t-1)^2$. The rank at one is five, its first-order test is zero, and its generic rank is six.
+
+\subsection{The orders of the elementary divisors}
+Write $z=t-1$. For $j\ge1$ let $N_j$ consist of the $v_0\in\ker M$ which extend to a solution
+\[
+ M(1+z)(v_0+zv_1+\cdots+z^{j-1}v_{j-1})=0\pmod {z^j}.
+\]
+Twisting a different block gives the same filtration. Indeed rescaling along a path as above moves the multiplier to any other edge, up to replacing $t$ by $t^{-1}$. The rescalings specialize to the identity, and the substitution preserves each power of $z$.
+
+\begin{theorem}\label{spectrum}
+Assume $\sum L_i=V$ and $\bigcap U_i=0$. Form a list of positive integers by taking $j$ with multiplicity $\dim N_j/N_{j+1}$. Write the list as $a_1,\ldots,a_h$. Then
+\begin{align*}
+ h&=\min_{L\le Y\le U}\dim D(Y),\\
+ \#\{\nu:a_\nu=1\}&=\rk(D(L)\to D(U)),\\
+ \sum_{\nu=1}^h(3a_\nu-1)&\le n .
+\end{align*}
+Every list satisfying this inequality occurs over every field.
+\end{theorem}
+\begin{proof}
+Over $k[[z]]$ use invertible row and column operations to diagonalize the pencil. One can successively pivot on an entry of least order, which divides every remaining entry. There are $n$ unit entries. Each positive diagonal order $a$ contributes one dimension to $N_j$ exactly for $j\le a$. A zero column contributes at every order. Thus $h=\rk M(t)-n$, proving the first assertion.
+
+The quotient $N_1/N_2$ measures the rank of $M'(1):\ker M\to H/\im M$.
+By \eqref{forced}, applied to each relation, the kernel of this
+derivative is exactly the preimage of $\ker(D(L)\to D(U))$ in $K(L)$.
+
+Write $r=\rk M(t)$. In any nonzero minor of order $r$, the six block counts in a determinant term have prescribed row and column sums. The differences between the counts of two terms alternate around the cycle. If the extreme powers of $t$ differ by $d$, three blocks in one term contain at least $d$ entries each. Thus $3d\le r$. On the other hand every such minor vanishes to order at least $\sum a_\nu$ at one by the diagonal form. Removing a power of $t$ gives $3\sum a_\nu\le3d\le r=n+h$.
+
+To realize order $a$, let $N_a e_i=e_{i-1}$ with $e_0=0$, set
+$J_a=I+N_a$ and use
+\begin{equation}\label{jordan}
+ B_a(t)=\begin{pmatrix}0&I&-I\\-I&0&I\\ tI&-J_a&0\end{pmatrix}.
+\end{equation}
+Eliminating the first two equations leaves $tI-J_a$, with determinant
+$(t-1)^a$ and nullity one at $t=1$. Write $B_a$ for the triple on
+$V=\operatorname{im}B_a(1)$ with lower spaces the column images
+and upper spaces the kernels of the row projections. The zero
+diagonal gives containment. The block columns are injective and the
+block rows surjective, giving \eqref{CF:matrix} with the twist at
+$(3,1)$. This uses $3a-1$ dimensions. Take direct sums and fill any
+remaining dimensions by axes with identical lower and upper bounds,
+supported only at label one.
+\end{proof}
+
+Finite cost is equivalent to the absence of ones in the list. Each surviving order then costs at least five ambient dimensions, proving $5(c-n)\le n$. Copies of $a=2$ give equality in the floor bound. In particular one can pass all tests up to any specified finite order and still need one extra coordinate. In fixed dimension Theorem~\ref{orderprecision20} locates the last possible failure.
+
+% storage20
+\subsection{An entropy formula for the rank}\label{storage}
+Let $k=\F_q$ and choose $x\in V^*$ uniformly. Write $D_i=x|_{L_i}$ for the answer required by reader $i$ and $A_i=x|_{U_i}$ for the information it is allowed to obtain. We use logarithms to base $q$.
+
+\begin{theorem}\label{CF:adaptive}\label{entropy20}
+For any three pairs of subspaces, in either cyclic order,
+\begin{equation}\label{variational}
+ \rk_{k(t)} M(t)=
+ \min_{Z_1,Z_2,Z_3}\sum_i\left(
+ H(Z_i\mid Z_{i+1})+H(D_i\mid Z_i)+I(A_{i+1};Z_i\mid A_i)
+ \right).
+\end{equation}
+The minimum ranges over all triples of finite random variables jointly distributed with $x$. Linear observations attain it.
+\end{theorem}
+The first term measures uncertainty left after seeing the next observation. The second charges for a missing answer, the third for information about the next reader beyond the permitted observation.
+
+\begin{proof}
+For a minimizing $Y$ in Theorem~\ref{pencilthm}, take $Z_i=x|_{Y_i}$. The last two terms vanish. The first terms sum to $\sum_i\dim Y_i-\sum_{i<j}\dim(Y_i\cap Y_j)=\rk M(t)$.
+
+For the converse, repeat $1,2,3$ on a path for $r$ periods. Place the pairs $(A_i,Z_i)$ along the path by a Markov chain, starting with their given law at type one and using each consecutive conditional law. Every adjacent pair of vertices has its original joint law. Denote the lists of variables along the path by $\mathbf A,\mathbf Z,\mathbf D$, obtaining $D_i$ at each vertex by restricting $A_i$. The chain rule from right to left gives
+\[
+ H(\mathbf D)\le H(\mathbf Z)+H(\mathbf D\mid\mathbf Z)
+ \le H(Z_3)+r\sum_i\big(H(Z_i\mid Z_{i+1})+H(D_i\mid Z_i)\big).
+\]
+
+Let $P$ be the space of tuples of functionals on the upper spaces agreeing on consecutive intersections. Its uniform distribution has entropy $\dim P$. This distribution starts uniformly on $U_1^*$ and at each step chooses a uniform extension from the preceding intersection. The corresponding increment is $H(A_{i+1}\mid A_i)$, since any agreeing pair extends to a functional on $V$. Our chain is supported in $P$. Each increment of $H(\mathbf A)$ is at least $H(A_{i+1}\mid A_i,Z_i)$ by conditioning on the whole past of the pairs. Thus
+\[
+ H(\mathbf A)\ge\dim P-r\sum_i I(A_{i+1};Z_i\mid A_i).
+\]
+Projection from $P$ to the lower observations loses at most the dimension of its kernel in entropy, since every fibre has that size in logarithmic units.
+
+We claim this projection has rank at least $r\rk M(t)$. A relation on its image consists of vectors $x_{ij}\in L_i$, for $0\le j<r$, annihilating $P$. It is a sum of the defining edge equations, since these span the annihilator. Thus for vectors $a_j,b_j,c_j$ in $U_1\cap U_2,U_2\cap U_3,U_3\cap U_1$, respectively,
+\[
+ x_{1j}=a_j-c_{j-1},\qquad x_{2j}=b_j-a_j,\qquad x_{3j}=c_j-b_j,
+ \qquad c_{-1}=c_{r-1}=0 .
+\]
+Read each sequence as a polynomial in reverse order, $x_i(t)=\sum_j x_{ij}t^{r-1-j}$, and likewise for the edges. Then
+\[
+ x_2+x_3=c-a\in U_1[t],\quad
+ t x_1+x_3=t a-b\in U_2[t],\quad
+ x_1+x_2=b-t^{-1}c\in U_3[t].
+\]
+These are the equations $M(t)x(t)=0$. Projection to the nonpivot columns is injective on the rational kernel. Each such coordinate has degree less than $r$, so the relation space has dimension at most $r(\sum_i\dim L_i-\rk M(t))$. This proves the claim. Combining the entropy bounds, dividing by $r$ and letting $r$ tend to infinity gives \eqref{variational}. Reversing the order merely moves the twist to another block.
+\end{proof}
+
+\subsection{Adaptive storage with a bound on each transcript}
+In Proposition~\ref{storage19} the probe cap forced the transcript
+to depend only on the answer. Here we impose the information
+restriction directly, with no cap on probes.
+
+Supply the common observation on $T=\bigcap U_i$ to all readers for free. Store $N$ inputs in $b$ cells of one field element each. Only the requested observations need be recoverable. Write $Z_i$ for the complete transcript of addresses and replies, including the free observation, and use $A_i,D_i$ for the lists on all $N$ inputs.
+
+\begin{corollary*}
+If each reader recovers $D_i$ exactly and its transcript is a function of $A_i$, then the least possible storage is $N\rk M(t)$. The encoder may be nonlinear. Readers may be adaptive, with no bound on their number of probes or on deterministic computation. Linear storage with fixed addresses attains the minimum.
+\end{corollary*}
+\begin{proof}
+Given the next transcript in cyclic order, simulate reader $i$ and skip every known reply, including repetitions. The remaining replies form a prefix code conditional on the given transcript, since the simulation knows when to stop. Their expected number is at least $H(Z_i\mid Z_{i+1})$. An address used by one or two readers is counted once around the cycle, and an address used by all three is skipped throughout. Thus $b\ge\sum_i H(Z_i\mid Z_{i+1})$. The pencil on $N$ copies is a direct sum of $N$ pencils. Under independent uniform inputs, even allowing errors and extra information, Theorem~\ref{CF:adaptive} gives
+\[
+ b+\sum_i H(D_i\mid Z_i)+\min_{\pm}\sum_i I(A_{i\pm1};Z_i\mid A_i)
+ \ \ge\ N\rk M(t).
+\]
+Both penalties vanish under the stated conditions.
+
+For attainment subtract a linear extension of the common observation. This reduces the problem to $V/T$, with bounds $(L_i+T)/T$ and $U_i/T$. It preserves the pencil rank since the column maps factor through the indicated quotients. Choose a minimizing $Y$ there. Apply the linear construction of
+Proposition~\ref{storage19} to $Y$. Since its triple intersection
+is zero, \eqref{inc19} gives exactly $\rk M(t)$ cells per input.
+\end{proof}
+
+In \S\ref{five20} the joint answer has dimension five and the storage cost is six. Saving one cell per input forces at least one unit of missing or excess information per input in the displayed inequality. Without a transcript constraint one can store a basis of the joint requested information and let every reader inspect it all.
+
+\subsection{One rule for all three readers}
+Suppose the $L_i$ span $V$ and $\bigcap U_i=0$. Store $x(b_j)$ for
+a list $b_1,\ldots,b_c$ in $V$. Reader $i$ can recover $x|_{L_i}$
+if $L_i\subseteq\langle b_j:b_j\in U_i\rangle$.
+Two readers might use different expressions for the same vector.
+A common rule is a linear map $P:V\to k^c$ with
+\[
+       v=\sum_j(Pv)_jb_j,\qquad
+       (Pv)_j=0\quad\text{if }v\in L_i,\ b_j\notin U_i.
+\]
+
+\begin{proposition}\label{shared20}
+Put $d_*=\min_{L\le Y\le U}\dim D(Y)$. The least storage for $N$
+inputs with the transcript restrictions above, allowing arbitrary
+encoding and adaptive reading, is $N(n+d_*)$ field elements.
+A common rule exists for some list if and only if $D(L)\to D(U)$
+is zero. When it exists the least length of such a list is $n+d_*$.
+\end{proposition}
+\begin{proof}
+The storage formula follows from the preceding corollary and
+Theorem~\ref{pencilthm}. Setting $Qe_j=b_j$ identifies a common
+rule with a coordinate factorization. Apply \S\ref{morph20} and
+Theorem~\ref{tripleidentity}.
+\end{proof}
+
+For three distinct lines in a plane take $L=U$. Three cells suffice,
+but the map on defects is the identity of a line. No common rule
+exists. In \S\ref{five20} the map is zero and $d_*=1$, so six cells
+suffice for both requirements in dimension five.
+
+\section{Removing unrestricted coordinates}\label{free}
+Let $S=\sum L_i$ and $T=\bigcap U_i$. Two vectors give identical observations in all the quotients $V/U_i$ precisely when their difference lies in $T$. The data on $S$ therefore determine the quotient map $h:S\to V/T$ up to identification of the joint image. Its rank $s=\dim S/(S\cap T)$ is the least dimension of an unrestricted linear factorization of these observations. The number of directions in $T$ available outside $S$ is
+\[
+ \delta=\dim\big(T/(S\cap T)\big).
+\]
+For a factorization $h=QP$ through coordinates, with bounds $L_i$ in $S$ and $U_i/T$ in $V/T$, define
+\[
+ e(P,Q)=\dim\big(\ker Q/P(\ker h)\big).
+\]
+This counts decoding relations left after the inputs killed by $h$ have been accounted for.
+
+\Needspace{7\baselineskip}
+\begin{theorem}\label{lifting}
+For any number of labels,
+\[
+ c(L,U)=n+\left(\min_{h=QP} e(P,Q)-\delta\right)_+ ,
+ \qquad x_+=\max(x,0).
+\]
+An empty minimum is infinity. In a factorization of length $m$, put $\alpha=\rk P$, $\beta=\rk Q$ and $s=\rk h$. Then $e=m-\alpha-\beta+s$.
+\end{theorem}
+\begin{proof}
+In a shortest factorization of the identity, restrict the encoder to $S$ and compose the decoder with the quotient by $T$. The resulting $e$ is $c-n+\delta$. The rank formula follows from $\dim P(\ker h)=\alpha-s$.
+
+Conversely, in a factorization of $h$ add as many independent rows as needed to make $P$ injective, with zero decoding vectors. Do the dual operation to make $Q$ onto. Neither change affects $e$. The resulting dimension is
+\[
+ \dim S+\dim(V/T)-s+e=n-\delta+e .
+\]
+Pad by zero terms if necessary to reach $n$. The kernel of $Q$ now has dimension at least $\dim T$. Extend $P|_{S\cap T}$ to an injection of $T$ into this kernel. The images of $S$ and $T$ meet in $P(S\cap T)$, so we have embedded $S+T$. Lift a basis of a complement through $Q$ using the quotient images of its vectors. This extends the encoder to an injection $P'$ of $V$ with $QP'$ the quotient. Lift $Q$ to $V$ by taking the inverse of $P'$ on its image and arbitrary lifts on a complement. Since the inverse image of $U_i/T$ is $U_i$, every coordinate restriction is preserved.
+\end{proof}
+
+To apply this result, regard a tensor $f\in A\otimes B$ as a map $A^*\to B$. With labelled subspaces $A_i,B_i$ a term $a\otimes b$ is allowed when $a\in A_i$ or $b\in B_i$ for each $i$. Start with $f=h$, $A=S^*$, $A_i=L_i^\perp$, $B=V/T$, $B_i=U_i/T$. Both common intersections are zero. Choose a shortest decomposition. We may restrict $A,B$ to the spans of its first and second factors, intersecting the labelled spaces with those spans. The cost stays the same since the chosen decomposition still works and every decomposition in the spans works in the larger spaces. These new dimensions are $\alpha,\beta$. The map still has rank $s$. Write $m(f)$ for the minimum number of allowed terms.
+
+\subsection{The sharp dimension bound for three pairs}
+In these spans the lower spaces $L_i=A_i^\perp$ span the domain
+and the upper spaces $U_j=B_j$ meet in zero. Thus $M=\pi f\sigma$ has
+rank $s$ and $m(f)=\rk M(t)$ by the rectangular case of \eqref{forced}.
+
+Write $m=m(f)$ and factor $M=QP$ along the $m$ terms, with $\rk P=\alpha$, $\rk Q=\beta$. Each term is supported on one block row or one block column. The twist can therefore be made on one of its two factors, giving $M(t)=Q(t)P(t)$. Modulo $\im M$, the map $M'(1)$ on $\ker M$ has rank at most
+\[
+ (\beta-s)+(\alpha-s).
+\]
+Indeed $QP'(1)$ takes values in $\im Q$, and $\dim P(\ker M)=\alpha-s$. The derivative rank counts the orders one, by the Smith calculation in Theorem~\ref{spectrum}. There are $m-s$ positive orders. Thus the six-cycle bound on their sum gives
+\[
+ 2(m-s)-(\alpha+\beta-2s)\le \sum_\nu a_\nu\le m/3,
+ \qquad 5m\le3(\alpha+\beta).
+\]
+It follows that $e\le s-\frac25(\alpha+\beta)\le s/5$, since $\alpha,\beta\ge s$. Here is a direct check of the lower bound on the order, without
+computing the Smith form. Choose bases adapted to $M(1)$. In
+the bottom right block $M(t)$ has the form $(t-1)D$, with
+$\rk D\le\alpha+\beta-2s$. Diagonalize $D$. In a maximal minor
+at least $m-s$ bottom rows and $m-s$ right columns each require a
+factor $t-1$. At most $\rk D$ entries serve both requirements.
+Multilinearity carries the bound back to the original bases.
+
+Theorem~\ref{lifting} gives the refined bound
+\[
+ c-n\le(\lfloor s/5\rfloor-\delta)_+ .
+\]
+
+\section{Four pairs of subspaces}\label{CF:four}
+For four labels, a term can use two labels on each side. The six possible pairs are the edges of a tetrahedron. The relation between opposite edges both limits the number of terms and supplies the examples of equality.
+
+\subsection{Six coefficients and one relation}\label{sixedges20}
+Let $D=k^4/k\one$ and $H=\{y\in k^4:\sum y_i=0\}$. Take the four lines $k[e_i]$ in $D$, and the four planes $y_i=0$ in $H$. Write $d_{ij}=e_i-e_j$, identifying $D^*$ with $H$. For $i<j$ and complementary $k<l$ put
+\[
+ R_{ij}=\eps_{ijkl}\ d_{ij}\otimes d_{kl},\qquad
+ \eps_{ijkl}=\operatorname{sgn}(i,j,k,l).
+\]
+These six maps give all the allowed rank-one directions. A functional must be nonzero on at least two lines, and the image can lie in at most two planes. The sole relation, up to scalars, is
+\begin{equation}\label{opp}
+ \sum_{i<j}R_{ij}=0.
+\end{equation}
+In any off-diagonal entry exactly two terms occur with opposite signs. In a relation this equates the coefficients on every pair of incident edges.
+
+For an invertible $f=\sum w_{ij}R_{ij}$ use $f$ to identify the two spaces, pulling the upper planes back to $D$. Then $c$ equals six minus the largest multiplicity among the six scalars $w_{ij}$. For example in the order $12,13,14,23,24,34$ take
+\[
+ (0,1,2,3,5,4),\qquad
+ f=\begin{pmatrix}
+ 0&-2&1&1\\1&0&-3&2\\-2&5&0&-3\\1&-3&2&0
+ \end{pmatrix}.
+\]
+The leading minor of order three is $-7$. Over $\Q$ we get $c=5$. Over any infinite field we can choose six distinct scalars with $f$ invertible. The determinant polynomial in bases of $D,H$ is nonzero, since the three edges of a path through all vertices and their opposite edges each give a basis.
+
+More generally tensor all the spaces with $k^r$ and use $f\otimes I_r$. Each allowed term still belongs to a single edge block. Applying \eqref{opp} entrywise, all block decompositions have coefficients $w_{ij}I_r-Z$ for one arbitrary matrix $Z$. Thus
+\begin{equation}\label{median}
+ c=\min_Z\sum_{i<j}\rk(w_{ij}I_r-Z)
+   =r\big(6-\max_w\#\{ij:w_{ij}=w\}\big).
+\end{equation}
+The eigenspaces for distinct scalars are independent, and a scalar $Z$ attains the bound. In particular all mixing between copies is allowed.
+
+The example of \cite[p.~3]{note} corresponds to three scalars of multiplicity two. Order its labels $1+,1-,2+,2-$. Rescale the four line generators by $1,1,-1,-1$ and the four forms $x_i-sx_3$ by $1,-1,-1,1$. Both lists sum to zero and each has rank three in characteristic different from two. The matrix of evaluations is $\sum w_{ij}R_{ij}$ for $(0,1,-1,-1,1,0)$. Formula \eqref{median} gives $4r$. Chapter~\unitref{simplex20} uses six distinct coefficients to separate dimension, storage and coordinate cost already in dimension three.
+\subsection{Relations between opposite edges}
+We prove a rectangular estimate. Suppose first that any three labelled spaces on either side intersect in zero. Write $p=\dim A$, $q=\dim B$. Every allowed nonzero term belongs to $A_e\otimes B_{\bar e}$ for a unique pair $e$, where $\bar e$ is the complementary pair. Take a decomposition
+\[
+ f=\sum_{|e|=2} X_e,\qquad X_e\in A_e\otimes B_{\bar e},
+ \qquad m=\sum_e\rk X_e .
+\]
+Write $E^A_e\subseteq A_e$ and $E^B_{\bar e}\subseteq B_{\bar e}$ for the two factor spans in a rank decomposition of $X_e$. On each side record the dimensions still missing at individual labels, for example
+\begin{equation}\label{unused}
+ w_B=\sum_i\dim\left(B_i\Big/\sum_{e\ni i} E^B_e\right).
+\end{equation}
+\begin{lemma}\label{pairbound}
+If the sum of ranks is minimal, then
+\[
+ 3m+w_A+w_B+\rk f\ \le\ 3(p+q).
+\]
+The same estimate holds if no single change of the form \eqref{opp}, with vector coefficients as in the proof, decreases $m$.
+\end{lemma}
+
+\begin{proof}
+We first count the dependencies on the $B$ side. The map $B\to\bigoplus_i B/B_i$ is injective. Let $R$ be its cokernel, of dimension $u$, and $R_i$ the image of $B/B_i$ in $R$. Each quotient embeds in $R$, since an element of $B$ vanishing in three components is zero. Thus
+\[
+ B=\{(v_i)\in\bigoplus R_i:\sum v_i=0\},\qquad
+ B_i=\{v:v_i=0\},\qquad \sum_i\dim B_i=3q-u .
+\]
+For $e=\{i,j\}$, $\bar e=\{k,l\}$, $k<l$, the vectors of $B_e$ have the form $d_{kl}\otimes v$ for $v\in R_k\cap R_l$. Write $P_e\le R_k\cap R_l$ for the coefficients giving $E^B_e$. Define
+\[
+ H=\bigcap_i R_i,\qquad T_i=\bigcap_{e\ni i}P_e,\qquad
+ Z=\bigcap_e P_e,\qquad z_B=\dim Z,\qquad
+ t_i=\dim(T_i\cap H).
+\]
+The three edges through $i$ give a triangle on the other three indices. A relation among their images has the same coefficient, up to sign, on all three sides of this triangle. Its space has dimension $\dim T_i$. Consequently
+\begin{equation}\label{star}
+ w_B=3q-u-2m+\sum_i\dim T_i .
+\end{equation}
+
+The images of the $T_i$ in $R/H$ are independent. Indeed $T_i\subseteq R_j$ for $j\ne i$, so a sum in $H$ puts each summand in the remaining $R_i$. Also
+\begin{equation}\label{double}
+ \sum_i t_i\le 2\dim H+2z_B.
+\end{equation}
+To see this, in $H^*$ take a basis of the annihilator of $Z$ from the union of the annihilators of $P_e\cap H$. Each chosen vector belongs to the annihilators of $T_i\cap H$ at both endpoints of its edge. Counting these independent vectors at each endpoint proves \eqref{double}.
+
+Set $k_B=\sum_i t_i-z_B$. There are at least $k_B$ independent relations between the six spaces $E^B_e$ using coefficients in $H$. Indeed for $v_i\in T_i\cap H$ use the coefficient $\eps_{ijkl}(v_i-v_j)$ on edge $ij$. Their sum is zero by the triangle relations, and the kernel of this prescription consists of constant tuples in $Z$. From \eqref{star} and \eqref{double},
+\begin{equation}\label{wbound}
+ 2w_B\le6q-4m+k_B+3z_B .
+\end{equation}
+The same argument gives $k_A,z_A$ and the analogous estimate on $A$.
+
+It remains to count the relations on the two sides without counting the same loss twice. Factor the six blocks through their rank spaces,
+\[
+ A^*\xrightarrow{\ P\ } W=\bigoplus_e W_e
+       \xrightarrow{\ Q\ }B,\qquad \dim W_e=\rk X_e.
+\]
+On each $W_e^*$ the map $P^*$ identifies it with $E^A_e$, and $Q$ identifies $W_e$ with $E^B_{\bar e}$. In each $W_e^*$ mark the forms corresponding to $Z_A$ in the construction above. Together they span a space $J$ of dimension $6z_A$. Their images under $P^*$ have dimension $3z_A$, since the six differences $d_{ij}$ span a three-dimensional space.
+
+Every marked form kills the vectors of its block whose $B$ coefficient lies in $H_B$. Here and below we distinguish $H_A$ and $H_B$ by the side used to define $H$. Otherwise take such a form $\phi$ and vector $v$ with $\phi(v)\ne0$. Use \eqref{opp} with the same two coefficients in $Z_A$ and $H_B$ on all six edges. Choose its scalar so that in the chosen block the identity of $W_e$ is replaced by
+\[
+ I_{W_e}-v\phi/\phi(v).
+\]
+Its rank drops by one. In every other block the first factor is already in the first factor span, so no rank increases. This contradicts minimality. The argument also applies after interchanging $A$ and $B$.
+
+The image of $P$ therefore lies in a subspace of $W$ of codimension $3z_A$, the annihilator of $\ker(P^*|_J)$. This same subspace contains the $k_B$ relations constructed in $\ker Q$, since they use only coefficients in $H_B$. Restricting $Q$ to that subspace gives
+\[
+ \rk f\le m-3z_A-k_B,\qquad
+ \rk f\le m-3z_B-k_A .
+\]
+Add these inequalities and the two versions of \eqref{wbound} to obtain the result.
+\end{proof}
+
+\subsection{Restoring the triple intersections}
+Suppose only that the intersection of all four spaces on each side is zero. Split off the four triple intersections in $A$. The one missing label $i$ admits a projection killing $A_i$, hence killing the other triple intersections. The four projections give a simultaneous direct sum decomposition. Do the same in $B$. Write $a,b$ for the total dimensions split off, and $p,q$ for the dimensions left. Denote the projection of $f$ onto the remaining tensor product by $f_0$. It has rank at least $\rk f-a-b$.
+
+Apply Lemma~\ref{pairbound} to $f_0$. To restore the part on the split summands of $A$ and the remaining part of $B$, a vector from the summand missing $i$ has to be paired with a vector of $B_i$. The part in $\sum_{e\ni i} E^B_e$ can be absorbed by adding vectors of this summand to first factors of the existing terms. These terms use $B$ at both labels of $e$, so every such change is allowed. The remainder costs at most $\min(a,w_B)$ terms. Restore all the split summands of $B$ at a cost of at most $b$, one term per basis vector, since its partner lies in the required $A_i$. Reversing the order gives
+\[
+ m(f)\le m+\min\{b+\min(a,w_B),\ a+\min(b,w_A)\}.
+\]
+Three times the minimum on the right is at most $2(a+b)+w_A+w_B$, by averaging and using $\min(u,v)\le(u+2v)/3$. Thus
+\begin{equation}\label{rect}
+ 3m(f)+\rk f\le3(p+q+a+b).
+\end{equation}
+
+In the two factor spans of Theorem~\ref{lifting}, inequality \eqref{rect} gives $3m(f)+s\le3(\alpha+\beta)$. Hence $3e\le2s$ and
+\[
+ c-n\le(\lfloor 2s/3\rfloor-\delta)_+ .
+\]
+This proves the four-label bound. The proof supplies an algorithm. Solve \eqref{CF:blocks} for the projected map with no triple intersections. The local improvements in Lemma~\ref{pairbound} can be found by testing the indicated bilinear pairings on bases. Recompute after each strict decrease, at most the initial sum of ranks times. All lifting steps are linear algebra. This uses polynomially many field operations and gives a polynomial-time algorithm over any fixed finite field. No bound on coefficient growth over $\Q$ is needed for this assertion.
+For the constructive use of Theorem~\ref{lifting}, start in $S^*$ and $V/T$. If the decomposition from \eqref{rect} uses smaller spans, repeat the construction in those spans. The chosen terms still give a decomposition. The sum of the ambient dimensions strictly decreases at each repetition until both spans are full. Apply the lifting estimate to the resulting decomposition.
+
+\section{A quadratic bound for arbitrary families}\label{CF:many}
+The quadratic bound follows by varying two terms of a shortest decomposition. Expand all the restrictions into scalar equations
+\[
+ q_i(Tp_i)=0,\qquad p_i\in V,\quad q_i\in V^* .
+\]
+Keep a basis of these equations, of size $r$. Their common solution space $\mathcal W$ has dimension $n^2-r$. Write a shortest decomposition of the identity as $\sum_{j=1}^c a_j\otimes b_j$. These tensors are independent. Subtracting a multiple of a dependence would eliminate a term. Denote their span by $S$.
+
+For every term set $I_j=\{i:q_i(b_j)=0\}$. If all $I_j$ coincide, every $q_i$ in the common set vanishes on a spanning set and every other $p_i$ is killed by a spanning set of forms. There are then no nonzero restrictions, and $c=n$. Otherwise choose distinct sets $I_j,I_k$ of smallest and largest size. Inside $\mathcal W$ we have the two spaces
+\[
+ E=a_j\otimes\bigcap_{i\in I_j}\ker q_i,\qquad
+ F=\left(\sum_{i\notin I_k} kp_i\right)^\perp\otimes b_k .
+\]
+Their dimensions sum to at least $2n-r+|I_k|-|I_j|$. Their intersection has dimension at most one. In the equal-size case it is zero, since $I_j\not\subseteq I_k$. Hence $\dim(E+F)\ge2n-r$.
+
+The intersection $(E+F)\cap S$ is exactly the span of terms $j,k$. Indeed, if a vector in the intersection has a nonzero coefficient elsewhere, subtract a multiple of its expansion in $S$ to cancel that coefficient, and add the same multiple back in $E+F$. The additions can be absorbed into terms $j,k$, contradicting minimality. It follows that
+\[
+ c+2n-r-2\le\dim\mathcal W=n^2-r .
+\]
+
+\subsection{Attaining the quadratic bound by interpolation}\label{interpolate20}
+In the complex case, Parthasarathy \cite[\S2]{partha} takes the orthogonal complement of $2n-1$ Vandermonde product vectors to exclude all nonzero products. With one fewer condition the surviving products give the extremal example here.
+
+Use two copies of the polynomials of degree at most $n-1$, one as the first tensor factor and the other as the second. At $2n-2$ distinct scalars $t_i$ require $F(t_i,t_i)=0$ for the bivariate polynomial representing a tensor. A nonzero allowed product is proportional to
+\[
+ \prod_{i\in J}(x-t_i)\prod_{i\notin J}(y-t_i),
+ \qquad |J|=n-1 .
+\]
+The products span the whole solution space, of dimension $n^2-2n+2$. To prove this, allow bidegree at most $(a,b)$ and use $a+b$ points. Diagonal evaluation has rank $a+b$ by univariate interpolation. The assertion is immediate when either degree is zero. Otherwise, on each of the two branches obtained by assigning the last point to $x$ or to $y$, divide out the corresponding factor and use induction. Their intersection is divisible by both factors. After division it has bidegree at most $(a-1,b-1)$ with $a+b-1$ diagonal zeros, hence dimension $ab-(a+b-1)$. The dimension of the sum is therefore $ab+1$, as required.
+
+There is an invertible tensor in this span. Order the points cyclically, take the $n$ consecutive starting positions $1,\ldots,n$ and use intervals of length $n-1$ for $J$. The first factors form a basis. Evaluation at positions $n-1,n-2,\ldots,1$ successively eliminates the last, penultimate and remaining coefficients down to the second, leaving the first alone. The complementary intervals are a cyclic translate, so the second factors also form a basis. The sum of the corresponding products is invertible.
+
+Over an infinite field one can now choose an invertible tensor outside the finitely many proper spans of subsets of the allowed products. It needs $ab+1$ terms with $a=b=n-1$. Identify the domain and range by this isomorphism. Each condition says that the line generated by evaluation at $t_i$ maps into the hyperplane of polynomials vanishing there. Pulling the hyperplanes back gives the claimed intervals.
+
+% relations20
+\section{Simultaneous lifting of relations}\label{coherent}
+
+For a family $X$ and a set $J$ of labels, let $K_J(X)$ be the kernel of summation on $\bigoplus_{i\in J}X_i$. A pairwise relation has at most two nonzero coordinates. Write $H_1(X|J)$ for $K_J(X)$ modulo the subspace generated by pairwise relations. For three labels this is $D$. Introduce the coordinate family
+\[
+ E=\bigoplus_{T\subseteq[m]} U_T,\qquad E_i=\bigoplus_{T\ni i} U_T,\qquad
+ q:E\longrightarrow V,\quad (v_T)\longmapsto\sum_T v_T .
+\]
+A lifting on $J$ is a linear map $b_J:K_J(L)\to K_J(E)$ whose composite with $q$ in each coordinate is the original relation. For $J\subseteq J'$ we regard the two relation spaces on $J$ as subspaces of those on $J'$ by inserting zeros. Liftings agree if $b_{J'}$ restricts to $b_J$ under these inclusions.
+
+\begin{theorem}\label{liftrelations}
+A lifting on $J$ exists if and only if the map $H_1(L|J)\to H_1(U|J)$ vanishes. The cost $c(L,U)$ is finite if and only if one can choose liftings on all $J$ which agree.
+\end{theorem}
+\begin{proof}
+Since $E$ is coordinate, all its relations are generated by pairwise ones. Every pairwise relation in $U_i,U_j$ lifts in the summand $U_{\{i,j\}}$. This gives the first assertion by choosing lifts of a basis.
+
+A factorization through coordinates gives an encoder into $E$ by grouping decoding vectors according to their label sets. Applying it componentwise gives compatible liftings. Conversely, the $i$th component of $b_{[m]}(x)$ is zero if $x_i=0$, by agreement with the lifting omitting $i$. By linearity it depends only on $x_i$. Extend this dependence to a linear map $L_i\to E_i$ lifting inclusion, using the singleton summand on a complement. The maps respect all relations by construction. They therefore give a map on $\sum L_i$, which extends to a section of $q$ using the empty summand. This is a coordinate factorization.
+\end{proof}
+
+It thus suffices to check that a single lifting preserves the $m$ subspaces of relations obtained by deleting one label. For a triple these subspaces contain only pairwise relations. For larger families a lifting can already be constrained in several different subfamilies. Theorem~\ref{np} shows that deciding agreement is NP-complete over every fixed finite field even when every individual lifting exists.
+
+\subsection{Higher relations in tensor powers}\label{cf:higher}
+We use the augmented intersection complex, with the ambient space in degree zero. The unaugmented complex is described in \cite[\S2.1]{maszczyk}. The terms and differentials are
+\[
+ C_p(X)=\bigoplus_{|S|=p}X_S,\qquad
+ \partial|_{X_S}=\sum_{a=1}^p(-1)^{a-1}
+ (X_S\hookrightarrow X_{S\setminus\{i_a\}}),\quad S=\{i_1<\cdots<i_p\}.
+\]
+Its first homology is the quotient just used. Coordinate families have zero positive homology. Indeed each axis gives the augmented simplex on its labels, contracted by adjoining any one of them if the set is nonempty.
+
+Conversely, vanishing in all positive degrees on all subfamilies implies a common basis. To see this, delete a label $i$. The subcomplex omitting $i$ is the deletion. Its quotient is the complex on the spaces $X_i\cap X_j$ inside $X_i$, shifted by one, called the link at $i$. The long exact sequence propagates the vanishing to all links and their subfamilies. In the iterated link at $T$, the degree-zero homology has dimension
+\[
+ \dim\left(X_T\Big/\sum_{i\notin T}X_{T\cup\{i\}}\right)
+ =\sum_{S\supseteq T}(-1)^{|S|-|T|}\dim X_S .
+\]
+Taking complements in these quotients gives a spanning family by descending induction. The displayed dimensions sum to $\dim V$, proving independence.
+
+\emph{Storage.} For the tight probe budget of Theorem~\ref{adaptive18} over a finite
+field, $\dim H_1(X)$ is the lower bound $n_2-n$ on redundancy
+per input. Equality holds precisely when the following two tests pass
+on all subfamilies:
+\begin{enumerate}\compactrefs
+\item $H_p=0$ for every $p\ge2$;
+\item every deletion induces an injection on $H_1$ from the smaller
+list to the larger.
+\end{enumerate}
+Indeed Theorem~\ref{adaptive18} requires common bases in all links.
+The deletion sequence gives both conditions by induction, and conversely
+they force vanishing of all positive homology in the links and their
+sublists. Neither condition suffices alone. Adjoin the whole plane
+to three distinct lines. The resulting complex is a cone, but the
+three-line class dies on adjoining the plane. In the opposite direction,
+four hyperplanes in dimension three with any three normals independent
+have just one class in degree two and none in degree one, as computed below.
+
+\medskip\noindent
+To see why $m-1$ tensor factors can suffice for a common basis
+(Theorem~\ref{tensor18-main}), consider a single homology group. All tensor products match labels. For $X=A^{(1)}\otimes\cdots\otimes A^{(d)}\otimes B$, put
+\[
+ z(J)=\#\{a:A^{(a)}_J=0\}.
+\]
+Intersections in $X$ are the corresponding tensor products of intersections, by taking each factor's constraints separately.
+
+\begin{theorem}\label{CF:mixed}\label{cf:mixed}
+Fix $1\le p<m$. Suppose that whenever $z(J)<m-p$, the subfamily $B|J$ is coordinate and, if $B_J\ne0$, so is every $A^{(a)}|J$. Then $H_p(X)=0$.
+\end{theorem}
+
+\begin{proof}
+Induct on $m$. Degrees at least $m$ are automatic because the top differential is injective. Write $t=m-p$. If $z([m])<t$, take a coordinate basis for $B$. On an axis with label set $J$ we have $z(J)<t$ and $B_J\ne0$. The other factors therefore admit coordinate bases on $J$. Tensoring them proves the assertion.
+
+Otherwise choose $t$ factors with zero total intersection and number them first. Regard the intersections of a chosen factor $F$ as a diagram $F_S$ with maps to smaller sets. If its ambient space is $V_F$, simultaneous reduction gives a short exact sequence of diagrams
+\[
+ 0\longrightarrow F\longrightarrow I\longrightarrow G\longrightarrow0,\qquad
+ I_S=\bigoplus_{i\notin S}V_F/F_i .
+\]
+Indeed the kernel at $S$ is the total intersection. Use inclusions for the maps of $I$ and define $G$ by the cokernels. Both $I$ and $G$ are zero at $[m]$. Taking the complex of a diagram preserves exact sequences degree by degree, as does tensoring diagrams pointwise.
+
+Replace the chosen factors successively by their $G$'s. After $j$ replacements we work in degree $p+j$. The connecting map from degree $p+j+1$ after the next replacement to degree $p+j$ before it is surjective if the middle term, using $I$ in that position, has zero homology in degree $p+j$.
+
+To verify this, eliminate the previous $j$ factors $G$ one by one. For $H_q(Z\otimes G)$ it suffices to kill $H_q(Z\otimes I)$ and $H_{q-1}(Z\otimes F)$. If $h$ original factors are restored, the resulting term has $j+1-h$ factors $I$ and degree $q=p+j-h$. Expanding those direct sums restricts the remaining word to proper subfamilies $J'$ omitting the selected indices, with constant vector space coefficients. The new threshold is
+\[
+ |J'|-q\le t-(j+1-h).
+\]
+Only $j+1-h$ original factors have been removed. Thus any subfamily below the new threshold was below the original one. Induction proves the required vanishing. At the last step the degree is $m$ and the top term is zero. The successive surjections give the assertion.
+\end{proof}
+
+Take $B$ to be the unit, with each label equal to the field. Suppose that on every set $J$ where some factor fails to have a common basis, at least $m-1$ factors have zero intersection. The theorem applies on every subfamily in every positive degree. The product therefore has a common basis, even if different sets $J$ use different groups of $m-1$ factors.
+
+In particular, repeat a single arrangement $A$ whose subfamilies with nonzero intersection are coordinate. Then $H_p(A^{\otimes d})=0$ for $p>0$ and $p+d\ge m$.
+
+This degree bound is sharp. Take $m$ hyperplanes in dimension $m-1$ whose normals are independent in every set of $m-1$. For $1\le d\le m-2$ there is just one nonzero homology group, of dimension one in degree $m-1-d$. Indeed deleting one hyperplane gives a coordinate family with zero degree-zero homology as well. Every basis word misses one of the $m-1$ letters. Thus taking the link lowers the homology degree by one. The restricted normals still have a unique relation with all coefficients nonzero. Iterate to $d+1$ hyperplanes, where the theorem kills all positive homology. The remaining dimension is
+\[
+ \sum_{s=0}^d(-1)^s\binom{d+1}{s}(d-s)^d=1
+\]
+by the finite difference of order $d+1$. For the four upper planes in \cite[p.~2]{note}, the single class is in degree two, then degree one in the square, and disappears in the cube. The square of the interval already admits a common basis by \S\ref{cf:squares}.
+
+In Chapter~\unitref{w-holes} we use the four-pair relation
+\eqref{opp} once for each unspecified entry of a partial
+matrix. Replacing the scalar entries by blocks of size $N$
+then expresses the minimum completion rank, up to a known
+multiple of $N$, as one of the coordinate costs studied here.

@@ -1,0 +1,352 @@
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Mat}{\operatorname{Mat}}
+
+\section{Where cubes fail to span}
+
+The field of four elements has only two cubes, $0$ and $1$. Yet
+every symmetric matrix of order at least two over this field is a
+sum of cubes of symmetric matrices. One can see the difference already in
+\[
+ \begin{pmatrix}a&1\\1&b\end{pmatrix}^{\!3}
+ +\begin{pmatrix}a&0\\0&b\end{pmatrix}^{\!3}
+ =
+ \begin{pmatrix}b&c\\c&a\end{pmatrix},
+ \qquad c=1+a^2+ab+b^2 .
+\]
+The two diagonal entries on the right may be prescribed independently.
+The remaining off-diagonal part is also a cube sum. Indeed
+$J=E_{12}+E_{21}$
+satisfies $J^3=J$. Taking $b=0$ above gives the diagonal term $a$ in just
+one position. To obtain a scalar multiple of $J$, add the formula
+for $(a,b)$ to those for $(a,0)$ and $(0,b)$, then add $J$.
+The result is $abJ$. This proves the claim by using pairs of
+coordinates and gives the identity we shall use on blocks.
+
+For unrestricted cubes, Demiro\u glu Karabulut \cite[Theorem~5.2]{demiroglu}
+obtained a bound of three in finite rings whose orders are divisible
+by neither three nor four. Luo, Yang and Cao \cite[Theorem~1.1]{lyc}
+represent every nonzero $r$ by $r$ matrix over $\F_q$ by two cubes of
+invertible matrices if $q^r>16$. Here we require each summand to come
+from a self-adjoint element.
+
+Let $A$ be a finite associative ring with identity of characteristic
+$2^n$, $n\ge1$, with an involution $*$, an additive anti-automorphism
+whose square is the identity. Write
+\[
+                 H=\{x\in A:x^*=x\},\qquad R=\rad A
+\]
+for the self-adjoint elements and the Jacobson radical. Factor $A/R$
+into simple rings and group these factors into orbits under $*$.
+For each orbit $i$ let $H_i$ be the image of $H$ in the corresponding
+factor $S_i$ of $A/R$. In particular we use only self-adjoint elements
+that lift. Call $i$ exceptional if $H_i$ is a field of order four
+under the inherited operations.
+
+\begin{theorem}\label{SC:main}
+An element of $H$ is a sum of cubes of elements of $H$ exactly when
+its image in every exceptional $H_i$ lies in $\F_2$. Six
+cubes suffice whenever a sum exists. The quotient of $H$ by the additive group of sums of
+these cubes has one independent binary coordinate per exceptional orbit.
+\end{theorem}
+
+The bound extends to every finite ring of characteristic prime to
+three. Split off the component of odd characteristic by the Chinese
+remainder theorem. There use
+$6z=(z+1)^3+(z-1)^3+(-z)^3+(-z)^3$ with $z=x/6$. At three even
+the dual numbers over $\F_3$ with trivial involution give another
+obstruction, since their cubes are constant.
+
+The image condition matters even for a single simple factor. Over
+$D_0=(\Z/4\Z)[\omega]$, with $\omega^2+\omega+1=0$, take the involution
+\[
+                 \begin{pmatrix}a&b\\c&d\end{pmatrix}^{*}
+                   =\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\]
+Reduction of the fixed elements gives only scalar matrices over $\F_4$.
+The involution on the quotient fixes all matrices with equal diagonal
+entries. We shall see that those matrices are all sums of self-adjoint
+cubes in the quotient itself.
+
+\section{The semisimple quotient}\label{loc:cubes21-3}
+
+By the Artin--Wedderburn theorem and Wedderburn's little theorem the
+simple factors of $A/R$ are matrix algebras over finite fields of
+characteristic two. The radical is nilpotent and preserved by $*$.
+In $A/R$ the image of $H$ contains
+\begin{equation}\label{properties}
+      1,\quad v+v^*,\quad v x v^*
+      \qquad (v\in A/R,\ x\text{ in the image of }H),
+\end{equation}
+by taking lifts. Taking $v$ to be the central idempotent of each orbit
+shows that this image equals $\prod_i H_i$.
+
+We construct six cubes on each orbit, choosing the last four roots
+to have the form
+\begin{equation}\label{polar}
+          z,\quad z+p,\quad z+q,\quad z+p+q,\qquad pq=qp .
+\end{equation}
+This choice will let us lift the sum, one radical layer at a time,
+without adding any cubes.
+
+\subsection{Block forms for the involution}
+
+In one orbit write $S=S_i$ and $K=H_i$. We record the coordinates
+for the involution. In an exchanged pair identify the second factor with the first by
+$*$ followed by transpose. Then $(u,v)^*=(v^t,u^t)$ and $K$ consists
+of all $(u,u^t)$ by \eqref{properties}. Take one block per coordinate,
+in both factors.
+
+Otherwise $S=\Mat_r(E)$ over a finite field $E$. Write $\sigma$ for
+the action on its centre. There is a nonsingular $B$ with
+\[
+                   v^*=B^{-1}(v^\sigma)^t B,\qquad
+                   (B^\sigma)^t=B .
+\]
+Indeed composing $*$ with conjugate transpose gives an $E$-linear
+automorphism. It is inner, as is seen by applying the images of the
+matrix units $e_{i1}$ to a nonzero vector in the image of the first
+diagonal idempotent. Since $*^2=1$, initially $(B^\sigma)^t=cB$
+with $cc^\sigma=1$. For trivial $\sigma$ we have $c=1$. Otherwise
+rescale $B$ using surjectivity of $a\mapsto a/a^\sigma$ onto the
+norm-one subgroup.
+
+Use orthogonal unit lines for a Hermitian form, or for a nonalternating
+symmetric form. For a Hermitian form, some vector has nonzero norm by
+nondegeneracy of the field trace, and norms of scalars give every nonzero
+value in the fixed field. Split off unit lines successively. For symmetric
+forms split off nonzero norms using square roots until the complement is
+alternating. To absorb a hyperbolic pair $e,f$ into a unit line $u$, use
+the three orthogonal unit vectors $u+e,u+f,u+e+f$. For an alternating
+form throughout, take hyperbolic planes as blocks.
+
+In all cases the projections onto the blocks are self-adjoint, and
+belong to $K$ by $v v^*$ in \eqref{properties}. Between two equal
+groups of blocks the map interchanging them, zero elsewhere, belongs
+to $K$ by $v+v^*$ applied to the map in one direction.
+
+\subsection{Pairing the blocks}
+
+Divide the blocks into two equal groups and, if needed, one remaining
+block. Give the groups the respective labels
+\[
+                         (1,0),\qquad (0,1),\qquad (1,1).
+\]
+Use $p,q$ in \eqref{polar} for the diagonal operators given by the two
+bits. We shall prescribe the three diagonal parts of the target by two
+cubes, leaving any off-diagonal error.
+
+Use the following matrices, omitting the third row and column when the
+number of blocks is even. Let $X$ include the last block into the first
+group as one of its blocks. Put
+\[
+    a=\begin{pmatrix}A_1&0&X\\0&A_2&0\\X^*&0&0\end{pmatrix},
+       \qquad
+    s=\begin{pmatrix}D&I&0\\I&0&0\\0&0&0\end{pmatrix}.
+\]
+Here $A_1,A_2,D$ range over the corresponding diagonal parts of $K$.
+Such parts lie separately in $K$ by \eqref{properties}, and one may
+transfer them between equal blocks by the same formula. Thus $a,s\in K$.
+In $(a+s)^3+a^3$ the last diagonal part is $X^*DX$, so choose $D$
+to prescribe it. Take $D=0$ in the even case. The second part is
+$A_1+D$, determining $A_1$. The first is $A_2$ plus terms independent
+of $A_2$, since the only surviving path through $A_2$ goes from the first
+group to the second, stays there, and returns. This determines $A_2$.
+
+For the remaining off-diagonal part $z\in K$, the four cubes in
+\eqref{polar} sum to
+\[
+                      pzq+qzp=z.
+\]
+Indeed expansion keeps only words containing both $p$ and $q$. Terms
+with a repeated letter cancel since $p,q$ are commuting idempotents.
+On a pair of distinct groups the coefficient is the determinant of
+their two labels, always one.
+
+\subsection{Lines and hyperbolic planes}
+
+A single unit line or an exchanged pair of fields gives a field $K$.
+For a Hermitian line the scalar norms in \eqref{properties} give the
+fixed field, and for a symmetric line the squares give the whole field.
+In any finite field of characteristic two, the sums of two cubes give
+the whole field except at order four. Indeed if the nonzero cubes form
+a proper subgroup it has index three. The set of sums is stable under
+scaling by cubes and under squaring, which interchanges the other two
+cosets. If the set contains no noncube then the cubes form a subfield.
+For a field of order $Q>4$ this is impossible since $(Q-1)/3>\sqrt Q-1$.
+At order four use the hypothesis on the target.
+
+\Needspace{8\baselineskip}
+For a single hyperbolic plane we have
+\[
+                 K\subseteq
+     \left\{\begin{pmatrix}a&b\\c&a\end{pmatrix}:a,b,c\in E\right\}.
+\]
+Here $v+v^*$ gives all scalars. If one off-diagonal entry occurs,
+congruence $x\mapsto v x v^*$ by scalar multiples of a coordinate
+projection isolates that entry with arbitrary coefficient, since
+squaring is onto. Interchanging the two coordinates gives the other
+entry. Thus $K$ is either the field of scalars or the displayed space.
+
+For a nonscalar target $x$ in the displayed space choose $u,v\in E$
+with $bv+cu=a^2+bc$, and choose $h$ with $h^2=1+uv$. Then
+\[
+               y=\begin{pmatrix}h&u\\v&h\end{pmatrix}
+              \quad\text{satisfies}\quad y^2=(x+y)^2=1 .
+\]
+Hence $x=y^3+(x+y)^3$. For scalars use the field argument whenever
+it applies. In all these two-cube cases take $z=0,p=1,q=0$ for the
+last four roots, contributing zero. Give the whole orbit label $(1,0)$.
+
+\subsubsection{A scalar in the full hyperbolic plane over the field of four elements}
+It remains to represent $\lambda I$ when $\lambda\in\F_4\setminus\F_2$
+and $K$ is the full displayed space. Such an orbit is not exceptional.
+Two cubes cannot suffice. Every nonzero cube in this space
+squares to $I$, since the square of each root is scalar and the only
+nonzero scalar cube is $1$. Two such cubes differing by $\lambda I$
+would have different squares. Three do suffice here. Take matrices with
+off-diagonal pairs $(1,0),(0,c),(1,c)$, where $c=1+\lambda^2$.
+Give each equal diagonal entries chosen to make its square $I$. These
+entries sum to $\lambda$, so the three matrices are their own cubes and
+add to the target.
+
+For the lifting argument we need six roots in a particular arrangement.
+Put $N=e_{12}$,
+$\omega^2+\omega+1=0$ in $\F_4$ and take
+\[
+        p=I,\qquad q=\omega I+N,\qquad z=(\lambda+1)e_{21}.
+\]
+The cubes in \eqref{polar} sum to
+$zq+qz+q^2+q=\lambda I+N$. Use $I$ and $I+N$ as the first
+two roots, contributing $N$. For later use note that $p,q,p+q$
+are invertible here.
+
+\section{Lifting the six cubes}
+
+Combine the six roots across all orbits. They belong to the image of
+$H$ by \eqref{properties}. Lift them arbitrarily to $H$. Suppose we
+have corrected their sum of cubes modulo $R^j$ for some $j\ge1$.
+The next error belongs to the image $L$ of $H\cap R^j$ in $R^j/R^{j+1}$.
+The bimodule $R^j/R^{j+1}$ over $A/R$ has characteristic two. Changing a
+root with residue $r$ by a lift of $\delta\in L$ changes its cube
+in the layer by
+\[
+                  D_r(\delta)=r^2\delta+r\delta r+\delta r^2 .
+\]
+In particular $D_r$ maps $L$ to itself. We show that the six images
+span $L$.
+
+Gather the groups with each of the three labels across all orbits.
+Use a fourth group for all the scalar targets treated in the last
+paragraph of \S\ref{loc:cubes21-3}. The four projections are self-adjoint in $A/R$.
+The space $L$ splits into its diagonal parts and its paired off-diagonal
+parts for these projections. Indeed $v\delta v^*$ belongs to $L$ for
+any $v\in A/R$, by lifting. Apply this to individual projections and
+their pairwise sums.
+
+The sum of the four derivatives from \eqref{polar} sends
+\[
+                       \delta\longmapsto p\delta q+q\delta p .
+\]
+On each paired off-diagonal part between labels this is the identity.
+Between a label and the fourth group it is also invertible on that
+part. On the fourth side it multiplies by one of $p,q,p+q$, all units
+there. Hence the restriction is injective and therefore surjective
+by finiteness.
+
+For a diagonal part with label $(1,0)$ or $(1,1)$ use $D_z+D_{z+p}$.
+It induces the identity there modulo off-diagonal parts, since $p$
+acts as one and $z$ has zero diagonal part on that group. For $(0,1)$
+use $D_z+D_{z+q}$. Finally on the fourth diagonal part the first
+root acts as the identity, so its derivative is the identity. This
+proves the spanning assertion. Each correction uses self-adjoint
+lifts by the definition of $L$. Nilpotence finishes the lifting.
+
+The construction also lists the exceptions. With two or more blocks
+$K$ contains a proper nonzero idempotent. The full hyperbolic plane
+case contains a nonzero nilpotent. In the remaining cases the only
+restriction comes from the field of four elements. Since the image
+of $H$ is the full product, the binary restrictions are independent.
+This proves Theorem~\ref{SC:main}.\hfill$\square$
+
+\section{A linear span defined by a norm equation}\label{loc:cubes21-8}
+
+Put $D=\Z/2^n\Z$ and $O=D[\omega]$ with $\omega^2+\omega+1=0$.
+Extend the conjugation $\bar\omega=\omega^2$ to $A\otimes_D O$ by
+fixing $A$. Extend $*$ by fixing $O$. Put
+$Y=\{y\in H\otimes_D O:y\bar y=1\}$.
+For matrix transposition these are the symmetric unitary matrices over $O$.
+
+\begin{theorem}\label{unitary}
+One has $\Span_O Y=\Span_O\{x^3:x\in H\}$.
+The quotient of $H\otimes_D O$ by this span has dimension over
+$\F_4$ equal to the number of exceptional orbits in Theorem~\ref{SC:main}.
+\end{theorem}
+\begin{proof}
+Write $y=a+\omega b$ with $y\in Y$ and $a,b\in H$. Since
+$\bar y=y^{-1}$, the two elements $a,b$ commute and
+$a^2-ab+b^2=1$. In any exceptional factor, if $a\notin\F_2$ then
+$(b/a)^2+b/a=1+a^{-2}\notin\F_2$,
+an impossibility in $\F_4$. The same holds for $b$. By
+Theorem~\ref{SC:main}, both are sums of self-adjoint cubes.
+
+Conversely fix $x\in H$ and work in the finite commutative ring
+$B=D[x]\subset H$. Write $x^3$ as a sum of two elements $z$ for
+which $z^2+z+1$ is a unit of $B$. In residue fields of order two
+or four take $0,x^3$. In each larger residue field choose the first
+summand avoiding the at most four values for which one summand is
+a root of $X^2+X+1$. Lift the first summand by the Chinese remainder
+theorem and obtain the second by subtraction.
+
+For either summand $z$, put $u=(z-\bar\omega)/(z-\omega)$ in
+$B\otimes_D O$. Its powers all belong to $Y$. Since $u-1$ is a unit
+its inverse is a power of it by finiteness. Hence
+$z=\omega+(\omega-\bar\omega)/(u-1)$ lies in the $O$-span of these powers. This proves the equality.
+Tensor the additive quotient in Theorem~\ref{SC:main} with $O$ to obtain
+the dimension.
+\end{proof}
+
+\subsection{Symmetric matrices preserving prescribed subspaces}
+
+For $1\le j_i\le n$ let $W_i$ be direct summands of $(O/2^{j_i}O)^g$.
+In $\Mat_g(O)$ put
+\[
+    S=\{M:M^t=M,\quad MW_i\subseteq\bar W_i\pmod{2^{j_i}}\},\qquad
+    U=\{M\in S:M\bar M=1\}.
+\]
+Suppose $M_0\in U$. Write $P=SM_0^{-1}$ and
+$J(X)=M_0\bar X M_0^{-1}$. 
+
+\begin{corollary}\label{SC:binary}
+Let $P_1$ be the image of $P$ modulo two. Form an $\F_2$-basis of
+the fixed space of $J$ in $P_1$ and take the cubes of all sums of at
+most three distinct basis elements. Then $\Span_O U$ consists exactly
+of those $M\in S$ for which $MM_0^{-1}$ modulo two lies in the
+$\F_4$-span of these cubes.
+\end{corollary}
+\begin{proof}
+Write $\sigma(X)=M_0X^tM_0^{-1}$. Let $C$ be the algebra of
+matrices preserving each $\bar W_i$ at its given precision. The map
+$M_0$ takes $W_i$ onto $\bar W_i$ by equality of orders. Hence $J$
+preserves $C$. Since $M_0$ is symmetric unitary, $J$ and $\sigma$
+are commuting involutions. Set
+$B=C\cap\sigma(C)$ and $A=B^J$.
+Thus $A$ has involution $\sigma$, and $P$ is precisely the fixed
+space of $\sigma$ in $B$. We have $B=A\oplus\omega A$. Indeed the
+two fixed elements $X+J(X)$ and $\omega X+\bar\omega J(X)$ recover
+$X$ since $\omega-\bar\omega$ is a unit. Independence follows by
+applying $J$. The same argument gives $P=H\oplus\omega H$ with
+$H=A^\sigma$. Now $U M_0^{-1}$ corresponds to $Y$ in
+Theorem~\ref{unitary}, since $(MM_0^{-1})J(MM_0^{-1})=M\bar M$.
+
+The kernel of $A\to\Mat_g(\F_4)$ is nilpotent and lies in $\rad A$.
+Thus the two fixed expressions show that the kernel of $P\to P_1$
+lies in the span in Theorem~\ref{unitary}. Every fixed element of
+$P_1$ lifts to a fixed element of $P$, by applying
+$X\mapsto-\omega X-\bar\omega J(X)$ to any lift. Finally, in expanding
+a cube every word uses at most three letters. Inclusion--exclusion on
+the letters in its support expresses each group of words of a given
+support as a sum of cubes of subsums of size at most three. This proves
+the test.
+\end{proof}

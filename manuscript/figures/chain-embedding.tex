@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.47cm,y=.44cm,inner sep=2pt]
+% Each row is a Jordan chain. The leftmost vector is killed by T.
+\foreach \shiftx/\lens/\lab in {0/{5,3,2,1,1}/{X},8/{4,3,2,1,1}/{T(X\oplus Y)},16/{4,2,1}/{Y\simeq TX}}{
+ \begin{scope}[shift={(\shiftx,0)}]
+ \node at (2,1.15) {$\lab$};
+ \foreach \n [count=\r from 0] in \lens{
+   \ifnum\n>1
+    \draw[black!80] (0,-\r)--(\n-1,-\r);
+   \fi
+   \pgfmathtruncatemacro{\last}{\n-1}
+   \foreach \i in {0,...,\last}{\fill (\i,-\r) circle (2pt);}}
+ \end{scope}}
+\draw[densely dashed] (11,0)--(12,0);
+\draw[fill=white] (12,0) circle (2pt);
+\draw[<-] (5.1,-2)--node[above] {$i$} (6.9,-2);
+\end{tikzpicture}

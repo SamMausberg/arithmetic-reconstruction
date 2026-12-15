@@ -1,0 +1,3 @@
+92 formulas on x,y (1 to 3 distinct nontautological clauses), 16 true and 76 false quantified sentences.
+Three private libraries and one visible catalogue per formula, 1082 words each including empty. All static, comparison, elimination and bad-input checks passed.
+Tree prices checked on 7452 pairs of formula and sign-price vector.

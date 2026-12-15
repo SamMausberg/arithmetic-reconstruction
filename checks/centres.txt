@@ -1,0 +1,3 @@
+Joint rank and first positive weight, matrix witnesses checked by minors: 2724
+Prescribed number of equations, balanced lower and sharp upper sums: 4032
+Lists in prescribed-equation intervals checked at every move: 113323

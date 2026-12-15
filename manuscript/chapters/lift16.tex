@@ -1,0 +1,284 @@
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\Pr}
+\newcommand{\rect}{\mathcal M}
+\newcommand{\cost}{\operatorname{cost}}
+
+\section{Independence of the entries in a lifting theorem}
+
+Write $[m]=\{1,\ldots,m\}$ and let $\Sigma$ be a finite alphabet. Alice has $x\in[m]^n$. Bob has a table $y\in\Sigma^{n\times m}$ from a promised set $\mathcal Y$. They see their own inputs and exchange bits according to a deterministic protocol. Their common output must be correct for
+\[
+                     z=(y_{i,x_i})_{i=1}^n .
+\]
+A search problem specifies a nonempty set of valid outputs for each $z$. We restrict to finite output sets. Write $d$ for the minimum worst-case query depth. A query gives one entry of $z$. All logarithms have base two.
+
+For a partial assignment $\rho$ admitting some completion on which output $o$ is invalid, ask how many more entries must be fixed to make $o$ invalid on \emph{every} completion. Minimize over such extensions, then take the maximum $h$ over $\rho,o$ with $|\rho|<d$. For functions $h\le d$, by following an optimal decision tree on one invalid completion.
+
+\begin{theorem}\label{index}
+Fix $0<\xi<1$. Suppose $d\ge1$ and $\mathcal Y$ contains the support of a law on tables with $k$-wise independent entries, every symbol having marginal probability at least $q>0$ at every cell. If
+\[
+      L=\frac{qm}{\max\{d,\log(h+1)\}}\ge C_\xi,
+      \qquad k\ge C_\xi\max\{d,h\},
+\]
+then the worst-case communication cost lies between
+\[
+          (1-\xi)d\log L
+          \qquad\text{and}\qquad
+          d(\lceil\log m\rceil+\lceil\log|\Sigma|\rceil).
+\]
+\end{theorem}
+
+For functions $L=qm/d$. For fair bits this gives $\Omega_\epsilon(d\log m)$ when $m\ge d^{1+\epsilon}$ is sufficiently large and $\Omega(d)$ when $m$ is a sufficiently large constant times $d$. At the latter scale it leaves a logarithmic gap. The protocol must work on the whole promised set. The upper bound follows by exchanging one address and one symbol per query.
+
+\subsection{Lifting results for unrestricted tables}
+
+For unrestricted binary tables Lovett, Meka, Mertz, Pitassi and Zhang \cite[\S6.2, Theorems~19 and 20]{lmmpz} give $\Omega_\epsilon(d\log m)$ at $m\ge\max(d,\log n)^{1+\epsilon}$ and at $m\ge d^{1+\epsilon}$ for their class of nice search problems. Their use of short extensions at leaves motivates $h$. Growing alphabets appear in Roughgarden and Weinstein \cite[Theorem~5.5]{rwlift} and Song \cite[Theorem~4.1]{songlift}. For instance, Song treats Boolean-valued functions for $n,|\Sigma|\le m^{1/1000}$.
+
+Theorem~\ref{index} allows a single promise coupling all rows. Independence is imposed only on the initial table law.
+Even the first bit sent by Bob can destroy it. We keep track instead
+of the mass of the surviving tables under the original law. This is an application of limited-independence sunflowers in the direction of \cite[\S1.3, Question~2]{cfmsylift}.
+
+\subsection{The cost of generating an independent sample}
+
+A table with $k$-wise independent fair entries can be generated from $k\lceil\log(nm)\rceil$ bits when $nm\ge2$. Evaluate a uniform polynomial of degree below $k$ at distinct elements of the binary extension field of degree $\lceil\log(nm)\rceil$ and keep one binary coordinate of each value. Interpolation gives the required independence.
+
+Taking $n=d$, $m=d^2$ and parity as the function shows that no $k=o(d)$ can suffice uniformly for the same order of lower bound. Parity requires all $d$ queries. On the support just constructed Bob can send a seed generating his table, after which Alice returns the answer. This costs $o(d\log m)$ bits. At $k$ a sufficiently large constant times $d$, the lower bound holds for \emph{every} support as in the theorem, including this construction.
+
+\subsection{A search relation with a smaller query bound}
+
+The distinction between $h$ and $d$ matters. Let output $a$ be valid exactly when $z\ne0$ and $b$ exactly when $z_1=0$. Then $d=1$ and $h=n$. For every $m\ge2$ and $k\ge1$ there is a $k$-wise independent fair table law on sufficiently many rows for which $a$ is always valid, so no communication is needed.
+
+Use the generator above separately for a single row. Designate one seed producing the all-ones row. Its probability is $p=2^{-k\lceil\log m\rceil}$. We construct $k$-wise independent flags of marginal $p$ with at least one flag set. Take $n=2(k+1)/p$ and alter the binomial mass $b_j=\binom njp^j(1-p)^{n-j}$ at $0\le j\le k+1$ to
+\[
+                     b_j-b_0(-1)^j\binom{k+1}{j}.
+\]
+These masses are nonnegative since $b_j/b_0\ge\binom{k+1}{j}$, by comparing the factors in the binomial coefficients. The mass at zero vanishes. The total and the first $k$ moments are unchanged by finite differences. Draw the number of flags from this law, placing them uniformly. Each prescribed pattern on at most $k$ rows has probability conditional on the count given by a polynomial of degree at most $k$ in that count, by sampling without replacement. Hence the flags have the required law.
+
+Conditional on the flags, draw the seeds independently, using the designated seed exactly on flagged rows and a uniform other seed elsewhere. Any $k$ rows have independent uniform seeds. Thus any $k$ cells have independent fair bits, and at least one row forces a one.
+
+\subsection{Linear dependence on certificate length}
+
+For growing alphabets even the order of the dependence on $h$ is necessary. Let $n\ge8$ be a power of two. Take $m=n^2$, $|\Sigma|=n$ and allow every word $o\in\Sigma^n$ as an output except $z$ itself. Then $d=1$, since we can choose the first symbol differently, while $h=n$. Take uniform symbols, giving $L=n/\log(n+1)$.
+
+For $k\le n/6$ generate the table from a random polynomial of degree below $k$ over $\mathbb F_{n^3}$, projecting onto one coordinate over $\mathbb F_n$. The $nm$ evaluation points can all be distinct. For each fixed $x$, the whole support allows at most $n^{3k}\le n^{n/2}$ possible words. A list of five independent uniform outputs consists only of possible words for some $x$ with probability at most
+\[
+                    m^n\bigl(n^{-n/2}\bigr)^5<1 .
+\]
+Fix a list for which this never happens. Alice knows $x$, so she can send the index of an impossible word in three bits. This contradicts the logarithmic conclusion if the independence requirement is weakened to $o(h)$.
+
+The same argument for binary tables gives a counterexample when $m=n$ and $k\le n/(4\log n)$. Take a list of $2\log n+1$ outputs, giving communication $O(\log\log n)$.
+
+Even $k=h-1$ can fail if the alphabet grows faster. Keep the same search problem and take $|\Sigma|=2^{n^3}$, $m=2^{n^3+n}$. Then $\log L=n-\log\log(n+1)$. For $k=n-1$ project the polynomial values from a binary extension of degree $n^3+n+\log n$ onto $n^3$ bits. The seed length is
+\[
+               (n-1)(n^3+n+\log n)\le n^4-n^3/2
+\]
+for large $n$. At a fixed $x$ the realizable fraction of words is at most $2^{-n^3/2}$. A list of $3n$ words works by the same argument, since $m^n2^{-3n^4/2}<1$. The cost is $O(\log n)$ against a claimed lower bound of order $n$ if $k=h-1$ sufficed.
+
+\section{Products of local tests}\label{loc:lift16-7}
+
+Take finitely many coordinates with respective finite alphabets $\Sigma_i$ and marginal laws $\pi_i$, deleting symbols of zero probability. A test $M$ has a support $S_M$ of at most $w$ coordinates. It succeeds if each coordinate $i\in S_M$ lies in a specified set $B_{M,i}$ of probability $\pi_i(B_{M,i})\ge q$. Different tests can use different sets at the same coordinate. A subprobability $\mu$ on tests is $R$-spread if
+\[
+                     \sum_{M:\,U\subseteq S_M}\mu(M)\le R^{-|U|}
+                              \qquad\text{for every } U .
+\]
+Let $Y$ have the given marginals and $2\ell$-wise independence. Put
+\[
+              W_Y=\sum_M\mu(M)\frac{\mathbf1_{M\text{ succeeds on }Y}}
+                                {\prod_{i\in S_M}\pi_i(B_{M,i})}.
+\]
+Independently for each coordinate of a fresh sample $Z$, leave it blank with probability $1-r$ and otherwise draw its symbol from $\pi_i$, where $0<r<1$. A blank fails every local test. Define $W_Z$ in the same way, replacing each denominator factor by $r\pi_i(B_{M,i})$. Put $p=rq$.
+
+\begin{lemma}\label{erasure}
+Suppose $\ell\ge w$, $\mu$ is $R$-spread and $\eta=r(1+1/(pR))\le1$. For $b\ge0$ and $a>0$,
+\[
+ \sqrt{\Pr(W_Y\le b)}\le
+      \sqrt{\Pr(W_Z<a)}+
+         \sqrt{\frac{b+2^w\eta^{\ell-w+1}}{a}}.
+\]
+\end{lemma}
+\begin{proof}
+Take an orthonormal basis of real functions at each coordinate, starting with $1$. Extend only the nonconstant basis vectors by zero at a blank. Denote the products by $\phi_j$, with $A_j$ the set of coordinates using a nonconstant vector. Write $T=\{W_Y\le b\}$ and $\alpha=\Pr(T)$. Set
+\[
+         c_j=\EE[\mathbf1_T\phi_j(Y)],\qquad
+         G(Z)=\sum_{|A_j|\le\ell} c_j\phi_j(Z).
+\]
+The indicated products are orthonormal on $Y$. Bessel gives $\sum_{|A_j|\le\ell}c_j^2\le\alpha$. On $Z$ the products are orthogonal of squared norm $r^{|A_j|}$. Hence $\EE G=\alpha$ and $\EE G^2\le\alpha$.
+
+Fix a test with support $S$ and fix nonblank symbols $v$ on $S$ satisfying it. After restricting $G$ to $v$, consider a product $\phi_j$ entirely outside $S$ with $|A_j|\le\ell-w$. Its coefficient is
+\[
+       \EE\!\left[\mathbf1_T\phi_j(Y)
+            \prod_{i\in S}\frac{\mathbf1_{Y_i=v_i}}{\pi_i(v_i)}\right]
+          =\EE[\mathbf1_T\phi_j(Y)\mid Y_S=v].
+\]
+Indeed all basis products on $S$ are available in the sum for this coefficient, and the expansion of the normalized point indicator has the basis values at $v$ as coefficients. Conditional on $Y_S=v$ the remaining coordinates are $(2\ell-|S|)$-wise independent. Bessel again bounds the sum of squares of these low outside coefficients by $\Pr(T\mid Y_S=v)$. Their squared norms on the remaining $Z$ coordinates are at most one.
+
+For the high outside coefficients group terms by $C=A_j\cap S$. There are at most $2^w$ groups. For fixed outside product and fixed $C$, before restriction the inside sum is an orthogonal expansion on $Z_C$. Its squared norm is $r^{|C|}$ times the sum of the corresponding $c_j^2$. Conditioning on success at the coordinates in $C$ increases this bound by at most $p^{-|C|}$. Apply Cauchy--Schwarz over the groups, multiply by the squared norm of each outside product, and sum. Thus, averaging over $v$ under the conditional law on success, the high part costs at most
+\[
+        2^w\!\!\sum_{\ell-w<|A_j|\le\ell} r^{|A_j|}c_j^2p^{-|A_j\cap S|}.
+\]
+Averaging over $M$ costs at most $(1+1/(pR))^{|A_j|}$ for the last factor, by expanding over subsets of $A_j$. The low part contributes at most $\EE[\mathbf1_T W_Y]\le b\alpha$. We obtain
+\[
+              \EE[W_ZG^2]\le (b+2^w\eta^{\ell-w+1})\alpha .
+\]
+Split $\EE G$ at $W_Z=a$ and use Cauchy--Schwarz on both parts, as in Lemma~\ref{change16}.
+\end{proof}
+
+\begin{lemma}\label{L:align}
+Assume $\mu$ is a probability law. For any convex $\psi$, the expectation of $\psi(W_Z)$ can only increase if all tests on each coordinate are replaced by the same independent event of probability $p$ on that coordinate, with the denominators changed accordingly.
+\end{lemma}
+\begin{proof}
+Change one coordinate at a time. Conditional on all others, write the weight as $C+V$, separating the tests omitting this coordinate. If $\EE V=A$, then $0\le V\le A/p$ since every local success probability is at least $p$. The proposed replacement puts $V$ at the endpoints with the same mean. Apply convexity.
+\end{proof}
+
+For the aligned weight $W$, take $\psi(x)=(a-x)_+$. It follows that $\Pr(W_Z<a/2)\le2\Pr(W<a)$. This comparison allows all conflicts between tests at a common address.
+
+\begin{theorem}\label{hit}
+Let $w,D,z\ge1$ be integers. Let $\mu$ be an $R$-spread probability on tests. If
+\[
+ \ell\ge w,\qquad z(\ell-w+1)\ge25w+26(D+2),\qquad
+ qR\ge2^{30+z}(D+2+\lceil\log w\rceil),
+\]
+then $\Pr(W_Y=0)\le4^{-D}$.
+\end{theorem}
+\begin{proof}
+Set $r=2^{-z-1}$ and $a=2^{-24(w+D+2)}$. Then $\eta\le2^{-z}$. The aligned weight satisfies $\Pr(W<a)\le4^{-D-2}$ by Lemma~\ref{weighted16} with $D+2$ in place of $D$. Use Lemma~\ref{erasure} at thresholds $0$ and $a/2$. Each square root on the right is at most $\sqrt2\,2^{-D-2}$.
+\end{proof}
+
+\section{Restriction along a protocol}
+
+The following form of the weight estimate is proved in Theorem~\ref{mixed16} using Lemmas~\ref{erasure} and~\ref{L:align} above. For positive integers $j,w,D$, let $\mu$ be an $R_0$-spread probability on tests of width at most $w$. Suppose
+\[
+       qR_0\ge 2^{39+j}(D+\lceil\log w\rceil)
+\]
+and the entries of $B$ have $192(w+\lceil D/j\rceil)$-wise independence. Then
+\begin{equation}\label{mixed-use}
+ \Pr\left(\sum_M\mu(M)2^{100j|S_M|}
+       \frac{\mathbf1_{M\text{ succeeds on } B}}{\prod_{i\in S_M}\pi_i(B_{M,i})}
+           <1/8\right)\le4^{-D}.
+\end{equation}
+Each test pays for its own length. This matters when a protocol step could lead to one new query or to many.
+
+\begin{proof}[Proof of Theorem~\ref{index}]
+Put $\tau=\xi/4$, $R=m/L^{1-\tau}$ and $w=\max(d,h)$. Choose
+\[
+      D=128d\lceil\log L\rceil,\qquad
+      j=\lfloor(\tau/2)\log L\rfloor,\qquad
+      H=100j+5 .
+\]
+Use \eqref{mixed-use} with $R_0=\tau R/2$. Indeed
+\[
+ qR_0=(\tau/2)\max\{d,\log(h+1)\}L^\tau,\qquad 2^j\le L^{\tau/2}.
+\]
+Thus the spread requirement holds for sufficiently large $C_\xi$. Also $j\ge(\tau/4)\log L$, so $k-d\ge192(w+\lceil D/j\rceil)$ after increasing $C_\xi$.
+
+Suppose a protocol has cost $c<(1-\xi)d\log L$. We simulate it by queries to the target word $z$. Write $\nu$ for the original table law. Maintain a nonempty rectangle $X\times Y$ inside the current node. On the queried rows $J$ all addresses in $X$ agree and every table in $Y$ gives the observed answers there. On the remaining rows any prescription of $s$ addresses has probability at most $R^{-s}$ for uniform $x\in X$.
+
+Let $\nu_J$ be $\nu$ conditioned \emph{only} on the answers in the $|J|$ specified cells. Off those cells it has the original marginals and $(k-|J|)$-wise independence whenever $|J|<k$. Use the deficiency
+\[
+                  \Delta=(n-|J|)\log m-\log|X|\ge0.
+\]
+At depth $a$ maintain
+\begin{equation}\label{resources}
+ \Delta+|J|\log(m/R)\le a\bigl(1+\log(1/(1-\tau))\bigr),
+ \qquad \nu_J(Y)\ge2^{-a-H|J|}.
+\end{equation}
+Initially take all addresses and the support of $\nu$. The first inequality implies $|J|<d$, since $\log(m/R)=(1-\tau)\log L$, $\log(1/(1-\tau))\le2\tau$ and $(1-\xi)(1+2\tau)<1-\tau$. Thus the second implies $\nu_J(Y)>2^{-D}$.
+
+Follow the child keeping at least half the speaking party's mass, using counting measure on Alice's side and $\nu_J$ on Bob's. If Bob speaks, the step is finished. If Alice speaks, call the surviving address set $X_0$. Its spread might have fallen. Use the following variant of the density-restoring partition of \cite[Algorithm~1 and Lemma~17]{lmmpz}.
+
+\subsubsection{Restricting rows with a frequent prescription}
+Starting with $X_0$, take a largest set $I$ of unqueried rows with a prescription occurring with probability at least $R^{-|I|}$ in the current remainder. The empty set is allowed. Remove the entire corresponding fibre as one part. Repeat until the removed parts cover at least $\tau|X_0|$ addresses. In each part the required spread holds off its prescribed rows by maximality.
+
+For a part prescribing $s$ rows, its size is at least $(1-\tau)|X|R^{-s}/2$. Consequently the new deficiency is at most
+\[
+              \Delta+1+\log(1/(1-\tau))-s\log(m/R).
+\]
+Thus \eqref{resources} holds on Alice's side if we move to this part and query those $s$ rows. In particular $|J|+s<d$ for every candidate.
+
+\subsubsection{Choosing the restriction before learning the answer}
+For a prescription of $s$ cells let $M$ specify an answer string on them and let $p_M$ be its probability under $\nu_J$, the product of the symbol probabilities. Some part satisfies
+\[
+               \nu_J(Y\cap M)\ge 2^{-Hs}p_M\nu_J(Y)
+                   \qquad\text{for every answer string }M .
+\]
+This is automatic for $s=0$. Otherwise suppose each part has a bad string. Choose a uniform address vector in the union of the parts. Use its part's bad string as a test on the corresponding table cells. A set of $u\ge1$ specified cells lies in the test only if the address vector agrees on those rows. The union has size at least $\tau|X|/2$, so the probability is at most $(2/\tau)R^{-u}\le R_0^{-u}$. Distinct cells from one row cannot both occur.
+
+For this law of tests the sum in \eqref{mixed-use} has expectation at most $2^{-5}$ on a table drawn from $\nu_J$ conditional on $Y$, by the bad string inequalities. Yet \eqref{mixed-use} for $\nu_J$ gives conditional probability at least $1-4^{-D}/\nu_J(Y)\ge1/2$ of a sum at least $1/8$, a contradiction.
+
+Choose the part, query its rows and retain $Y\cap M$ for the actual answers. Under $\nu_{J\cup I}$ this set has mass $\nu_J(Y\cap M)/p_M$, so both inequalities in \eqref{resources} hold again. The change of reference law absorbs even a very small $p_M$.
+
+\subsubsection{Extending a leaf to a certificate of failure}
+If the output were invalid for the target word, extend the answers on $J$ by at most $h$ symbols so that every completion invalidates the output. The extension may differ from the target on unqueried rows. For a uniform $x\in X$ form a test asking for these additional symbols at the corresponding addresses. The tests have spread $R$. Since $4^{-D}<\nu_J(Y)$, \eqref{mixed-use} gives a successful pair in $X\times Y$, contradicting correctness on promised inputs. Thus we solved the search problem with fewer than $d$ queries.
+\end{proof}
+
+\section{Weight of satisfied tests}
+
+The same estimate controls the total weight without the extra factor per coordinate.
+
+\begin{theorem}\label{L:many}
+Let $\mu$ be an $R$-spread probability on the tests of Section~\ref{loc:lift16-7}. For positive integers $w,D$, if
+\[
+           qR\ge 2^{40}(D+\lceil\log w\rceil)
+      \quad\text{and}\quad Y\text{ has }192(w+D)\text{-wise independence},
+\]
+then
+\[
+                  \Pr(W_Y\le 2^{-104w})\le4^{-D}.
+\]
+\end{theorem}
+
+\begin{proof}
+Take $j=1$ in \eqref{mixed-use}. If $W_Y\le2^{-104w}$, even
+multiplication by $2^{100}$ per prescribed coordinate leaves
+total weight at most $2^{-4w}<1/8$.
+\end{proof}
+
+\subsection{A second bound using disjoint tests}
+
+If we do not use the length weights in \eqref{mixed-use}, we can
+still get a threshold independent of $D$. Keep the same spread
+bound, assume $1028(w+D)$-wise independence and replace
+$2^{-104w}$ by $2^{-256w}$. Here is a direct proof.
+
+If $D\le w$, use the proof of Theorem~\ref{hit} with $z=1$, $\ell=257(w+D)$ and $b=2^{-256w}$ in place of zero. The extra term under the second square root is
+\[
+            2b/a=2^{1-256w+24(w+D+2)}\le 2^{1-160w}.
+\]
+Its square root is at most $2^{-D-2}$, so the bound still holds.
+
+Suppose $D>w$. Write $h=\lceil(D+w)/w\rceil$ and $W=hw$, so $D+w\le W\le D+2w$. Take $h$ independent tests from $\mu$, discard tuples whose supports intersect, and use the conjunction of the remaining tests. This gives a subprobability $\lambda$ with width at most $W$ and spread $R/h$. Indeed assign each of $j$ specified coordinates to one of $h$ tests and sum the $h^j$ bounds of $R^{-j}$. Denote the normalized weight for this new law by $W_Y(\lambda)$. At every input
+\[
+                W_Y(\lambda)\le W_Y^h,
+\]
+since the denominators multiply on disjoint supports.
+
+\subsubsection{Separating tests by random colours}
+Take $r=1/4$ in the erased sample $Z$. Give each retained coordinate one of $2h$ colours, independently and uniformly. Each colour by itself is a product sample with retention $1/(8h)$. Let $V_j$ be the normalized weight for the original $\mu$ in colour $j$, including this retention in its denominators. Call a colour poor if
+\[
+                      V_j<2^{-120w-1}.
+\]
+Since $qR/(8h)\ge2^{29}(4w+\lceil\log w\rceil)$, Lemma~\ref{L:align} and Lemma~\ref{weighted16} with error parameter $4w$ give probability at most $2^{1-8w}$ for each colour to be poor.
+
+For any fixed set of colours the probability that all are poor is at most the product of their individual probabilities. To see this, condition on the set of coordinates receiving the first colour. This set is a product sample. Its probability of giving a poor first colour decreases with inclusion, while the conditional probability that all other specified colours are poor increases. Indeed the latter colours are sampled only from the remaining coordinates, with unchanged conditional probabilities there. The two events are conditionally independent since the symbols on the first set are independent of the rest. Oppositely monotone functions on a product of bits have nonpositive covariance, by conditioning on one bit at a time. Repeat with the remaining colours. Thus the probability of at least $h$ poor colours is at most
+\[
+                   2^{2h}(2^{1-8w})^h\le 2^{-5W}.
+\]
+
+\subsubsection{Projection onto uncoloured tests}
+Let $U$ be the average of $\prod_{j\in J}V_j$ over the $h$-subsets $J$ of colours. Conditional on $Z$,
+\[
+                         \EE[U\mid Z]=W_Z(\lambda).
+\]
+Indeed a tuple requiring a shared coordinate in two colours cannot contribute. With disjoint supports the probabilities of the prescribed colours cancel the extra factors in the denominators. Whenever at least $h$ colours are good, $U\ge2^{-2h}(2^{-120w-1})^h\ge2^{-123W}$. Consequently
+\[
+                 \Pr\bigl(W_Z(\lambda)<2^{-124W}\bigr)\le 2^{1-5W}.
+\]
+For on that event Markov's inequality gives conditional probability at least half that $U<2^{-123W}$.
+
+\subsubsection{From the weight estimate to the lifting bound}
+Apply Lemma~\ref{erasure} to $\lambda$ with $\ell=257W$, $a=2^{-124W}$ and $b=2^{-256W}$. The independence assumption covers $2\ell$. Since $qR/(4h)\ge1$ we have $\eta\le1/2$. We obtain
+\[
+ \sqrt{\Pr(W_Y\le2^{-256w})}
+ \le 2^{(1-5W)/2}
+      +\sqrt{2^{124W}(2^{-256W}+2^W2^{-256W-1})}
+ \le 2^{-D}.
+\]

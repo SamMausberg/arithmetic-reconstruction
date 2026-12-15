@@ -1,0 +1,14 @@
+k=1, d=2, rank=4, groups=4, boundary groups=0
+k=2, d=3, rank=12, groups=6, boundary groups=0
+k=3, d=6, rank=112, groups=38, boundary groups=2
+k=4, d=7, rank=240, groups=60, boundary groups=0
+k=5, d=12, rank=7936, groups=1588, boundary groups=25
+k=6, d=13, rank=16128, groups=2688, boundary groups=0
+k=7, d=14, rank=32512, groups=4645, boundary groups=27
+k=8, d=15, rank=65280, groups=8160, boundary groups=0
+k=1, d=4, rank=16, groups=16, boundary groups=0
+k=2, d=4, rank=24, groups=12, boundary groups=0
+k=3, d=7, rank=224, groups=75, boundary groups=5
+Exact localizing matrices verified for at most 5 bits.
+All cut polynomials and zero sets verified for at most 8 bits.
+All listed partitions, affine selectors and rank minors verified.

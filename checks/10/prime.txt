@@ -1,0 +1,3 @@
+p = 3  generator triples per tensor = 64  distinct reductions = 4
+p = 5  generator triples per tensor = 216  distinct reductions = 6
+p = 7  generator triples per tensor = 512  distinct reductions = 8

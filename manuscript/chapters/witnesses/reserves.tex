@@ -1,0 +1,117 @@
+\section{Reserving exchanges}\label{fw:sec:reserves}
+Return to the multiplicity problem in Theorem~\ref{fw:thm:rotaencoding}.
+Let the ground set $E$ be partitioned into $n$ labelled bases
+$B_i$ of a rank-$n$ matroid. Write
+\[
+ h_R(U)=r(U)-|R\cap U|,\quad d_i(U)=h_{B_i}(U),\quad
+ d(U)=\sum_i d_i(U)=n r(U)-|U|.
+\]
+When $R$ is independent, $h_R(U)$ counts the dimensions
+in $U$ left unused by $R\cap U$. If we select a few
+rainbow bases in advance, how much of this loss can the
+remaining columns absorb?
+
+\begin{proposition}[The residual problem]\label{fw:prop:residual}
+Fix $t<kn$ rainbow bases $R_a$, repetitions allowed. They extend
+fractionally to a balanced $k$-fold arrangement if and only if
+\begin{equation}\label{fw:eq:residual}
+              \sum_a h_{R_a}(U)\le k d(U)
+\end{equation}
+for every flat and every single deletion $U=E-\{e\}$. Fractional
+extension means nonnegative weights on further rainbow bases of
+total mass $kn-t$ making the final multiplicity of each label
+exactly $k$.
+\end{proposition}
+\begin{proof}
+Put $x=k\mathbf1-\sum_a\mathbf1_{R_a}$. Inequality
+\eqref{fw:eq:residual} is precisely $x(U)\le(kn-t)r(U)$.
+Necessity follows by adding the rank bounds for the further
+bases. Since $x(E)=(kn-t)n$, the single deletions give
+$x_e\ge0$. Taking closures now gives the rank bounds for all
+subsets. Also $x(B_i)=kn-t$ for every $i$. Thus $x/(kn-t)$
+belongs to the common base polytope of the given matroid
+and the row partition matroid. By matroid intersection
+\cite[Theorem~(35)]{EdmondsPoly}, it is a convex combination
+of indicators of rainbow bases.
+\end{proof}
+
+A correction of the label in row $i$ can be made to affect just
+one additional row $j$ if we have the right pair of columns available.
+The next estimate chooses pairs economically across all the tests
+\eqref{fw:eq:residual} at once.
+
+\begin{theorem}[Two-row exchanges with simultaneous loss bounds]\label{fw:thm:pairloss}
+Suppose $n\ge3$, $i\ne j$ and $u,v$ are distinct labels of $B_i$.
+There is a single distribution on pairs of rainbow bases of the
+form
+\[
+            A=Q\cup\{u,p\},\qquad B=Q\cup\{v,q\},\qquad p,q\in B_j
+\]
+such that for every subset $U\subseteq E$,
+\[
+ (n-2)\mathbb E\big[h_A(U)+h_B(U)\big]\le
+ 2\big[(n-3)(d_i(U)+d_j(U))+d(U)\big].
+\]
+\end{theorem}
+\begin{proof}
+First handle all upper levels $U$ of one weight function simultaneously.
+Contract $\{u,v\}$, and take the other $m=n-2$ rows besides $i,j$
+in a uniformly random cyclic shift of a fixed order. In each take
+a heaviest label preserving independence in the contraction. This
+fills $Q$. In the original matroid take heaviest completions $p,q$
+from row $j$. These choices exist because every row spans.
+
+Fix an upper level and put $T=r(U\cup\{u,v\})-2$. In the contraction
+the rank of $B_l\cap U$ is at least $T-d_l(U)$ by submodularity.
+Thus row $l$ must contribute to $U$ if its position $a$, starting
+at zero, satisfies $a+d_l(U)<T$. Since each position occurs exactly
+once among the shifts and $T\le m$,
+\[
+       m\,\mathbb E[T-|Q\cap U|]\le \sum_{l\ne i,j}d_l(U).
+\]
+Independence within row $i$ gives $r(U)\le T+d_i(U)+|\{u,v\}\cap U|$.
+Also $\mathbf1_{\{v\in U\}}\le d_j(U)+\mathbf1_{\{p\in U\}}$.
+Indeed if $v\in U$ and $d_j(U)=0$, then $B_j\cap U$ spans $v$
+and $v$ is outside the span of $Q+u$. The heaviest completion
+lies in $U$. Interchange $u,v$ for the other endpoint. Consequently
+the larger of the two losses is at most $T-|Q\cap U|+d_i(U)+d_j(U)$.
+Averaging proves the asserted bound on every level of this one
+weight function.
+
+For completeness let the payoff on a pair and a set be the right
+side of the claimed inequality minus $(n-2)(h_A+h_B)$. As a function
+of $U$ it is $4(n-2)r(U)$ plus a modular function, hence submodular.
+In the finite minimax problem choose a distribution on sets minimizing
+the maximum expected payoff against a pure pair. Break ties by
+maximizing the mean of $|U|^2$. If two incomparable sets have
+positive mass, move equal positive mass from each to their intersection
+and union. No payoff increases and the secondary objective strictly
+increases. The support is therefore a chain. Every such chain
+consists of upper levels of some weight function. The first part
+gives a distribution on pairs of nonnegative expected payoff on
+that chain, so the game value is nonnegative. Reversing the minimax
+order gives the required law.
+\end{proof}
+
+\paragraph{The remaining integral question.}
+At multiplicity one, two columns cannot share a label.
+Even a distribution satisfying the theorem need not supply
+a pair which we can put into an integral arrangement.
+Can we reserve enough exchanges to correct the errors in
+rounding a fractional completion and still satisfy
+\eqref{fw:eq:residual} for every flat?
+
+For higher multiplicities Lin \cite[Theorem~1.2 and \S4]{LinLattice}
+proves $D_k=0$ for every $k\ge2n^5$, reserving exchanges and
+correcting the errors along trees. In characteristic zero
+Ercan \cite[Theorem~A]{ErcanS} gives an online construction
+for $k\ge\lceil n/2\rceil$. For arbitrary matroids one may
+ask whether there is an absolute $A$ for which
+\[
+                     D_k=0\quad(k\ge An^2\log(2n)).
+\]
+One possible approach is to order the rows in groups, use
+pairs as above to transfer errors to earlier groups, and
+make the last corrections along a tree in the first row.
+The missing estimate is on the cost of reserving the pairs
+simultaneously. The general case $k=1$ remains open here.

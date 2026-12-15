@@ -1,0 +1,10 @@
+distributive / all families of proper nontrivial subspaces of F2^3
+  k=1: 14 / 14
+  k=2: 91 / 91
+  k=3: 266 / 364
+  k=4: 336 / 1001
+checked triple formula against all scalar linear storage sets
+adaptive opening, number readable -> three-bit encodings [(0, 28608), (1, 9792), (2, 1728), (3, 192)]
+canonical path realization: 68 rectangular relations / 256
+Smith mixed differences and state counts: 250 precision pairs
+cycle construction: 162 edge-disjoint triangles, no extras

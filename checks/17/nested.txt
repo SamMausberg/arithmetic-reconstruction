@@ -1,0 +1,12 @@
+r=2 m=4 d=1/3 rounds=1 max=0.333333 total=0.666667
+r=3 m=6 d=1/3 rounds=4 max=0.666667 total=2
+r=4 m=8 d=1/3 rounds=9 max=1 total=4
+r=5 m=10 d=1/3 rounds=16 max=1.33333 total=6.66667
+r=6 m=12 d=1/3 rounds=25 max=1.66667 total=10
+r=8 m=16 d=1/3 rounds=49 max=2.33333 total=18.6667
+r=16 m=32 d=1/3 rounds=225 max=5 total=80
+r=24 m=48 d=1/3 rounds=529 max=7.66667 total=184
+r=32 m=64 d=1/3 rounds=961 max=10.3333 total=330.667
+r=6 m=12 d=49/100 rounds=25 max=2.45 total=14.7
+r=16 m=32 d=49/100 rounds=225 max=7.35 total=117.6
+r=32 m=64 d=49/100 rounds=961 max=15.19 total=486.08

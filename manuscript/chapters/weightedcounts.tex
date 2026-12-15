@@ -1,0 +1,732 @@
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\wmc}{\mathop{\rm W}\nolimits}
+\newcommand{\Mod}{\mathrm{MOD}}
+\newcommand{\Q}{\mathbb Q}
+
+\noindent
+For a formula $F$ on $n$ bits put
+\[
+             \wmc_F(w)=\sum_{x:\,F(x)=1}\prod_{i=1}^n w_{i,x_i}.
+\]
+Szeider \cite[Proposition 1 and \S7(5)]{wm:s} gives circuits of size
+$2^{o(n)}$ for this polynomial when $F$ is a $3$-CNF. He asks
+whether we can do without the constant $\tfrac12$. One reason to
+ask is that we would then have the polynomial in characteristic two.
+
+Here is a small instance of the difficulty. Two clauses have failure
+bits $b,c$. We want to keep just the assignment $b=c=0$. The
+linear test $1-b-c$ kills either single failure. At $(1,1)$ it
+returns $-1$. This is harmless if we can arrange for another test
+to vanish there. Indeed
+\[
+\begin{array}{c@{\quad}c|rr|r}
+ b&c&1-b-c&1-b&(1-b-c)(1-b)\\ \hline
+ 0&0&1&1&1\\
+ 0&1&0&1&0\\
+ 1&0&0&0&0\\
+ 1&1&-1&0&0
+\end{array}
+\]
+With many clauses we let the intermediate answers be integers
+of either sign. Their \emph{squares} tell us how to choose the next
+test. To exploit the low degree of the product, we give each of
+several possible partitions its own indeterminate. A term of small
+total degree must have small degree somewhere. We can choose the
+partition separately for each term, with no interpolation denominators.
+
+Put $\lambda=\lceil\log_2 n\rceil$, $\nu=\lceil\log_2\lambda\rceil$
+and $\rho(n)=n\nu^2/\sqrt\lambda$. We state asymptotic bounds
+for large $n$ throughout. Size counts wires, including repetitions.
+\begin{theorem}
+For every fixed $k$, $\wmc_F$ for a $k$-CNF has a
+$\sum\prod\sum\prod$ formula of size $2^{O_k(\nu\rho(n))}$
+over $\Z$ with leaves $w_{i,b},0,1,-1$. If $F$ has $O(n)$
+clauses the bound is $2^{O_k(\rho(n))}$.
+Each sum joins expressions on the same set of indices $i$, and
+each product joins expressions on disjoint sets of indices.
+\end{theorem}
+
+Thus the answer to Szeider's question is yes. Reducing this one
+integer formula modulo any prime computes all the coefficients in
+that characteristic. No division is left to perform. The two
+conditions on the index sets say that the formula is smooth and
+decomposable. We may
+replace its gates by binary trees at linear cost in size.
+The time bounds allow an additional polynomial in the input length
+for normalization. Chukhin's question on fixed depth for unrestricted
+Boolean circuits \cite[\S6]{wm:c} will follow from the sparse case.
+We explain what can already be deduced from Uezato and Sonoda
+\cite{wm:us} in \S\ref{wm:earlier}.
+
+\section{Grouping variables in the weighted count}\label{loc:weightedcounts-1}
+
+Consider a product of $a$ factors $P_e(x)$. Each factor is an
+integer linear combination of products of at most $k$ literals
+$x_i,1-x_i$. The coefficients have polynomial magnitude.
+There are at most $(\log n)^{O(1)}$ terms per factor. We use
+a second kind of expression only for numerical calculations,
+\begin{equation}\label{wm:sum}
+ \sum_{x\in\bits^n}\left(\prod_i w_{i,x_i}\right)
+          \left(\prod_e P_e(x)\right) Q(T(x)).
+\end{equation}
+Here $T$ is a sum of $n(\log n)^{O(1)}$ products of at most
+$k$ literals, and $Q\in\Q[t]$ has degree $O(n)$ and coefficients
+of polynomial bit length.
+
+\begin{proposition}\label{wm:product}
+For $a=O(nu)$, where $1\le u\le\nu$, the following tasks take
+$2^{O(u\rho(n))}$ deterministic bit operations.
+\begin{enumerate}
+\item For $Q=1$, write the formula of the opening theorem for
+\eqref{wm:sum}.
+\item For $w_{i,b}=1$, evaluate \eqref{wm:sum} exactly.
+\end{enumerate}
+Implicit constants can depend on the fixed exponents in the bounds
+and on $k$.
+\end{proposition}
+
+We first describe the arrangement of the occurrences. Give a separate
+place to each occurrence of a literal in a product, including repeated
+occurrences. A vertex on the right stands for a factor $P_e$ or for
+one summand of $T$. On the left are the $n$ variables. Draw an
+edge for each occurrence. Give each right vertex one extra edge
+carrying zero, whose value it ignores. These edges let us count the
+vertices by counting edges, even for constant factors.
+
+Choose an integer $c\ge1$ so that there are at most $n\lambda^c$
+edges and the right degrees are at most $\lambda^c$. Fix by
+enumeration the values of all variables of degree greater than
+$\Delta=\lambda^{c+3}$. There are at most $n/\lambda^3$ of them.
+Keep their weights outside the sum and remove their edges by
+substituting the chosen constants.
+
+Choose integers
+\[
+ B=10c+30,\quad r=\lambda^B,\quad
+ d=\left\lfloor\frac{\lambda}{50(k+3)B\nu}\right\rfloor,\quad
+ K=r^d,\quad D=K^2,\quad h=\left\lceil\frac{n\lambda^{2c+6}}D\right\rceil .
+\]
+An edge is to carry a pair of words $(a,b)\in[r]^d\times[r]^d$,
+one word at each end. The $D$ pairs are the positions in an array.
+We shall use $h$ copies of the array. In direction $t$ the groups
+on the left are given by the letter $a_t$ and on the right by $b_t$.
+
+\begin{lemma}\label{wm:pack}
+The words can be chosen deterministically in polynomial time
+so that no pair occurs more than $h$ times. In every direction
+each group on the left has at most $2n/r$ variables.
+\end{lemma}
+\begin{proof}
+Give variables their words cyclically in index order, before removing
+the fixed variables. Give the extra edges their left words cyclically
+as well. At most $4\Delta n/K$ edges now have any one left word.
+Process right vertices in order. For a given left word fewer than
+$K/\lambda^c$ right words have already received $h/2$ edges or
+more with that left word, since $8\Delta n/(Kh)<K/\lambda^c$.
+Avoid these words for every incident left word. There is a choice,
+and adding $\lambda^c$ edges to a load below $h/2$ is safe.
+\end{proof}
+
+Use one position for each edge, filling unused positions with zero.
+Write $X$ for the column of bits on the left of one array. It contains
+copies of some variables and zeros elsewhere. The right end of
+edge $v$ is to receive $X_v$. In a fixed direction this is easy
+if both letters agree. In general the permutation interchanging
+the two words would be easy to perform, since it sends every bit to
+a position in its own group. Unfortunately we want the identity.
+
+\section{An integral sum of partial swaps}
+
+In direction $i$ let $\Pi_i$ interchange the $i$th letters in the two
+words. Put $V=\prod_i\Pi_i$. For positions $p=(a,b)$ and $v=(a',b')$
+write $E(p,v)=\{i:b_i\ne a'_i\}$. OpenAI's swap construction
+\cite[Lemmas 4.1--4.3]{cr:eth} seeks a matrix close to the identity
+in rank and close to $V$ in this measure of disagreement. We need
+integral entries. We use the coefficient argument of \S\ref{sp:divide}, here with the generating series centred
+at the left endpoint of an interval.
+
+\begin{lemma}\label{wm:swap}
+For any fixed positive integer $H$ there is an integer $D$ by $D$ matrix $M$
+and a list of at most $D\lambda^{-H}$ rows with entries $0,1,-1$
+such that
+\begin{enumerate}
+\item $(I-M)X$ is determined by the scalar products of $X$ with
+the listed rows,
+\item $M_{pv}\ne0$ implies $|E(p,v)|<R$, for some
+$R=O_H(\sqrt{d\nu})$.
+\end{enumerate}
+The entries of $M$ have polynomial magnitude. The construction
+and recovery take polynomial time.
+\end{lemma}
+\begin{proof}
+On one pair of letters take the orthogonal basis
+$e_{aa},e_{ab}+e_{ba},e_{ab}-e_{ba}$, using $a<b$ for the last two.
+In the product basis, the number $j$ of negative eigenvalues of
+the individual swaps has the binomial distribution with parameters
+$d,(r-1)/(2r)$ under uniform choice of a basis vector. Choose an
+interval of integers $[l,l+R)$ about the mean missing at most a
+fraction $\lambda^{-H}$. The binomial tail bound
+$2\exp(-2s^2/d)$ outside distance $s$ gives the stated length.
+One can use $s=\lceil\sqrt{(H+2)d\nu}\rceil$ and round outwards.
+
+Set
+\begin{equation}\label{wm:identity}
+ M=(-1)^l V\sum_{j'=0}^{R-1}[z^{j'}]\,
+ (1-2z)^{-l}\prod_{i=1}^d\bigl(I+z(\Pi_i-I)\bigr).
+\end{equation}
+The coefficients are integers by the geometric series. On a
+basis vector with $j$ negative signs the series becomes
+$(1-2z)^{j-l}$. Its coefficient of degree $j'$ is
+$(-2)^{j'}\binom{j-l}{j'}$ even for $j<l$. Thus this is
+the very matrix of \cite[(4.7)]{cr:eth}. The series exhibits its
+integrality before change of basis.
+Inside the interval its degree is less than $R$.
+Summing its coefficients gives $(-1)^{j-l}$, which cancels
+$(-1)^l(-1)^j$. Thus $M$ fixes this vector. List all the
+remaining basis vectors as rows. Their scalar products determine
+the orthogonal projection onto their span and hence $(I-M)X$.
+For a genuine column of bits even the divisions in this way of
+recovering the projection give an integral final answer. Equivalently
+one can use any representative column with the given scalar products.
+
+Each term of index $j'$ can undo at most $j'$ of the swaps in $V$.
+The absolute row sums in \eqref{wm:identity} are bounded by
+$2^{O(d+R)}$ by the binomial expansion. Truncated series multiplication
+therefore gives the claimed bounds.
+\end{proof}
+
+Give each direction a variable $z_i$. Write $z^E=\prod_{i\in E}z_i$.
+In each array put $C=(I-M)X$ and replace the bit received at $p$ by
+\begin{equation}\label{wm:move}
+              L_p=C_p+\sum_v M_{pv}z^{E(p,v)}X_v.
+\end{equation}
+At $z_1=\cdots=z_d=1$ this is precisely $X_p$.
+For a negative literal use $1-L_p$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[anchor=east] at (-.12,.46) {left word of $v$};
+ \node[anchor=east] at (-.12,-.46) {right word of $p$};
+ \foreach \x/\a/\b in {0/2/2,1/3/1,2/1/1,3/2/2,4/1/3}{
+    \node (top\x) at (.52+.73*\x,.46) {$\a$};
+    \node (bot\x) at (.52+.73*\x,-.46) {$\b$};
+ }
+ \foreach \x in {0,2,3} \draw[gray] (top\x)--(bot\x);
+ \foreach \x in {1,4} {
+    \draw[->] (top\x)--(bot\x);
+    \draw[rounded corners=3pt] (.24+.73*\x,-.71) rectangle (.8+.73*\x,.71);
+ }
+ \draw[->] (3.94,0)--(4.7,0);
+ \node[anchor=west] at (4.8,0) {$M_{pv}\, z_2 z_5 X_v$};
+\end{tikzpicture}
+\end{center}
+The pictured summand needs a bit from another group only in
+directions $2$ and $5$. Each such use has been charged one degree
+in exactly the direction where we must pay for it.
+
+\section{One inexpensive direction per coefficient}\label{loc:weightedcounts-6}
+
+\begin{proof}[Proof of Proposition~\ref{wm:product}]
+The total degree in $z$ of the integrand after \eqref{wm:move} is
+at most
+\[
+          A=k(a+\deg Q)R.
+\]
+We can take $Q$ nonzero. To evaluate at the all-ones vector we sum
+the coefficients $[z^\alpha]$ for $|\alpha|\le A$. For each $\alpha$
+take the first direction $t$ for which
+\[
+      b=\alpha_t\le A/d=O(nu\nu/\sqrt\lambda).
+\]
+We now keep this direction fixed. The following information suffices
+to separate the $r$ groups.
+
+\subsubsection{Correcting the partial swaps}
+Take $H=2B+2c+14$ in Lemma~\ref{wm:swap}.
+Specify, for each array, each of its listed rows and each left
+group, that group's contribution to the scalar product. These
+are integers in $[-D,D]$. Summing them over the groups determines
+$C$ in every array. The number of bits used is at most
+\[
+     O\bigl(rhD\lambda^{-H}\log(D+1)\bigr)=O(n/\lambda^2).
+\]
+A group can check its own contributions directly. We may discard
+a specification if recovery gives a nonintegral correction or one
+outside the absolute row sum bound for $I-M$. Every assignment has
+exactly one valid specification.
+
+\subsubsection{Encoding the bits outside one group}
+Index the $hD$ positions across the arrays by a single set $J$.
+In \eqref{wm:move} replace $X_v$ by a fresh $Y_v$ whenever
+$t\in E(p,v)$. The corrections stay fixed. For any assignment
+of the left bits, let $g(Y)$ be the coefficient of $z^\alpha$
+in the resulting product of the $P_e$ and $Q(T)$.
+Then $\deg g\le b$, since every use of a $Y_v$ costs a factor $z_t$.
+For the column $X$ assembled from all the arrays we have
+\begin{equation}\label{wm:diff}
+ g(X)=
+ \sum_{\substack{S\subseteq J,\ |S|\le b\\ X|_S=1}}
+      \sum_{U\subseteq S}(-1)^{|S|-|U|}g(\ind_U).
+\end{equation}
+Indeed on a monomial the inner sum is one if its support is
+exactly $S$ and zero otherwise. This uses just the distinct
+positions of the monomial. Repeated bits, even repeated positions,
+cause no difficulty.
+
+The choice of $S,U$ costs
+\[
+ \log_2\!\left(\sum_{j\le b}2^j\binom{hD}j\right)
+                 =O(u\rho(n))
+\]
+bits, using $hD\le 2n\lambda^{2c+6}$ and the bound on $b$.
+For this estimate insert the upper bound on $b$ in the sum
+before applying the binomial estimate. Each group checks
+$X|_S=1$ on its own positions. The entries of $\ind_U$ are known
+everywhere. The surviving $X_v$ on the right of \eqref{wm:move}
+belong to the receiving group since $t\notin E(p,v)$.
+
+\subsubsection{Multiplying local weighted counts}
+First suppose $Q=1$. For each distribution
+$\alpha=\sum_{j=1}^r\alpha^{(j)}$, multiply the $r$ expressions
+\begin{equation}\label{wm:table}
+   \sum_{\text{allowed }x\text{ in group }j}
+       \left([z^{\alpha^{(j)}}]\prod_{e\text{ in group }j}P_e(L)\right)
+       \prod_{i\text{ in group }j}w_{i,x_i}.
+\end{equation}
+Here the allowed assignments are precisely those passing the two
+local checks. We use $Y=\ind_U$ throughout. Multiply also by the
+weights of fixed variables and the sign in \eqref{wm:diff}.
+Sum over all these choices, including the choices of fixed bits.
+Expansion proves the identity as a formal polynomial.
+
+The exponent for the choices of $\alpha$ and its distributions is at
+most $(r+1)d\log_2(A+2)=(\log n)^{O(1)}$. Within a group we use at
+most $2^{2n/r}$ assignments. At most $hD/r$ right vertices lie
+there, by the extra edges. The sum of absolute coefficients of each
+$L_p$ is polynomial in $n$, as is that of each substituted factor.
+Thus the integer in parentheses in \eqref{wm:table} has absolute
+value at most $2^{O((hD/r)\lambda)}$. Compute it by ordinary
+polynomial multiplication in the $d$ variables, truncating at degree
+$A$. This uses $(A+2)^{O(d)}$ operations on integers of polynomial
+bit length. Write that many copies of the monomial in absolute
+value, with its sign as one more leaf. Since
+$(hD/r)\lambda=O(n/\lambda^2)$, even this repetition fits the bound.
+The copies are made \emph{within} a sum in \eqref{wm:table}.
+No product of their multiplicities enters the formula size.
+For an empty table one can use zero times a monomial on its full
+set of variables. This gives the four levels and the stated index
+conditions.
+
+Finally let $Q$ be arbitrary and set the weights to one. Following
+the substitutions, $T=\sum_j T_j$ is a sum of local expressions.
+For each term $q_i T^i$ use the multinomial expansion, distributing
+$i$ among the $r$ groups and including $T_j^{i_j}$ in the local
+product. This costs $(\deg Q+1)^{O(r)}$ choices for positive degree.
+There is no need to print copies in this calculation. All intermediate
+integers have polynomial bit length by the same coefficient bound
+with $O(n)$ extra factors, and we can clear the denominators of
+$Q$ at the start. This proves the second assertion as well.
+\end{proof}
+
+\section{Choosing tests without dividing their answers}
+
+For a sparse formula take one factor $1-b_i$ per clause, where
+$b_i$ is the product of its failure literals. This proves the
+sparse case of the opening theorem. For arbitrary density take
+$k\ge2$, increasing it to two if necessary. We start
+with disjoint sparsification \cite[Lemma 6.3 and Appendix A]{cr:eth},
+using $\sigma=1/\lambda$. In time $2^{O_k(n/\lambda)}$ after
+normalization it gives at most this many formulas on the original
+variables, each with $m\le n\lambda^{O_k(1)}$ clauses. The satisfying
+sets partition the original satisfying set, so their weighted
+polynomials add. An empty clause is dealt with directly.
+
+For one such formula put $T=\sum_{i=1}^m b_i$ and
+$B_0=\lfloor n/\lambda\rfloor$. We need a product $P$ which is one
+at $T=0$ and zero at $T>B_0$. We impose no condition in between.
+For then the indicator of satisfaction is
+\begin{equation}\label{wm:final}
+ P(x)\sum_{\substack{I\subseteq[m]\\ |I|\le B_0}}
+                   (-1)^{|I|}\prod_{i\in I} b_i(x).
+\end{equation}
+When $T\le B_0$ all the nonzero terms of inclusion and exclusion
+are present. The number of terms is $2^{O_k(n\nu/\lambda)}$.
+OpenAI \cite[\S6]{cr:eth} chooses parity tests by counting surviving
+assignments. We choose integer linear factors by a weighted sum
+of squares. The weights let us deal with one range of $T$ at a time.
+
+\begin{lemma}\label{wm:tests}
+We can construct $P$ in time $2^{O_k(\nu\rho(n))}$ as a product
+of $O_k(n\nu)$ factors $1-\sum_{i\in I} b_i$, each with a list $I$
+of polylogarithmic length, allowing repetitions.
+\end{lemma}
+\begin{proof}
+Start with $P=1$. At stage $j=0,1,\ldots$ put $L=2^j$, $H=m/L$.
+Maintain
+\[
+ P(x)=0\ \text{for }T(x)>H,\qquad
+                 \sum_xP(x)^2\le2^{n+j}.
+\]
+Stop as soon as $H\le B_0$. There are $O_k(\nu)$ stages, with
+$L<m/B_0$ at each nontrivial stage.
+
+To make one random row, draw $L$ independent uniform clause
+indices with replacement and keep each with probability $1/2$
+independently. At an assignment not yet killed, the sum $S$ of
+the selected failure bits has binomial parameters $L$ and
+$p=T/(2m)$. Write $\mu=Lp=T/(2H)\le1/2$. Then
+\[
+ f(T)=\mathbb E(1-S)^2=1-\mu+L(L-1)p^2
+         \le1-\mu/2\le1 .
+\]
+If $T\ge H/8$, this is at most $31/32$.
+Use $1024n$ independent rows to form $P'$ by multiplying $P$
+by all the factors $1-S$. Consider
+\begin{equation}\label{wm:pot}
+             \sum_x P'(x)^2\left(1+(4T(x)/H)^{8n}\right).
+\end{equation}
+For $T<H/8$ the parenthesis is at most two. For $H/8\le T\le H$,
+\[
+          (31/32)^{1024n}(1+4^{8n})<1 .
+\]
+Thus the expectation is at most $2^{n+j+1}$.
+
+Fix the draws and their coins one at a time, always choosing a
+continuation whose conditional expectation does not increase.
+Here is the cost of finding one. Completed rows contribute their
+squared factors. Each untouched row contributes $f(T)$. In a partly
+fixed row let $A$ be the sum already kept and $z$ the number of
+draws left. Its conditional mean square is
+\[
+       (1-A)^2+(2A-1)zp+z(z-1)p^2 .
+\]
+Expand these three terms. Each calculation is now the numerical
+case of Proposition~\ref{wm:product}. The powers of $T$, the
+weight in \eqref{wm:pot} and all the copies of $f(T)$ go into a
+single $Q$ of degree $O(n)$ and polynomial coefficient bit length.
+The factors involving $A$ and all completed rows use
+$O_k(n\nu)$ ordinary factors. There are only polynomially many
+choices to compare over the entire construction.
+
+The final value of \eqref{wm:pot} is at most $2^{n+j+1}$.
+A nonzero integral $P'(x)$ at $T\ge H/2$ would contribute at
+least $2^{8n}$ all by itself. This proves both invariants for the
+next stage. All the tests take value one when $T=0$.
+\end{proof}
+
+Apply Proposition~\ref{wm:product} to each term of
+\eqref{wm:final} with $u=\nu$. The outer sums may be combined
+into one. This proves the opening theorem. The divisions in
+\eqref{wm:pot} help us decide which formula to write.
+They do not occur in the formula.
+
+\section{One modular gate above CNFs}\label{wm:bool}
+
+A $\Mod_q$ gate returns one when the number of true inputs is
+zero modulo $q$. Literals and constants may occur at the leaves.
+We first fix the wiring of the given circuit.
+
+\begin{theorem}\label{wm:chukh}
+For each fixed $q\ge2$, a Boolean circuit of $s$ fan-in-two gates,
+of any depth, has a $\Mod_q$ of CNFs of total size
+$2^{O_q(\rho(s))}$. The bound includes deterministic construction
+after reading the circuit. More generally, for a circuit $C(x,y)$
+we can test any one residue of $\#\{y:C(x,y)=1\}$ in this form,
+with the number of variables included in $s$.
+\end{theorem}
+\begin{proof}
+Use a bit for every gate. Forbid each inconsistent triple by one
+clause and require the output bit to be one. Every accepting input
+has one extension, and every other input has none. Only $2s$
+input bits can be read by $s$ binary gates in the first assertion.
+An output which is an input is immediate.
+
+Give each external bit $i$ the weights $[x_i=0],[x_i=1]$ and all
+other bits the weights $1,1$. The sparse formula computes the desired
+count. For each summand, the middle product has $r$ local sums
+\eqref{wm:table}, a sign and possibly some required literals for
+fixed external bits. Each local sum now depends on at most $2n/r$
+external bits, with $n$ the number of bits of the constructed CNF.
+Any test of its residue is a CNF, by forbidding the input strings
+giving other residues.
+
+Enumerate the $q^r$ tuples of residues. Take the conjunction of
+their tests and the required literals, and use as many copies as
+the signed product of the residues reduced to $[0,q-1]$.
+Exactly the right contribution is made modulo $q$. At the top
+add a constant offset to test the desired residue. All bounds
+follow since $r$ is polylogarithmic. In particular $q=2$ gives
+a parity of CNFs, adjusting the constant input as necessary.
+\end{proof}
+
+Thus a linear-size circuit on $N$ variables admits one fixed depth,
+three, and size $2^{o(N)}$. This answers the question at the end
+of \cite[\S6]{wm:c}. We next allow the constraints themselves to
+be supplied at the inputs. A choice of partitions made separately
+for each instance would not suffice here.
+
+\section{When the list of constraints is the input}\label{wm:vary}
+
+A record contains at most $k$ indices in $[n]$ and a Boolean table
+on these positions. Fix the encoding length $O_k(\log n)$ per
+record, allowing padding. In particular one record may describe a
+clause. For any fixed $c_0$ use a list of at most $c_0 n$ records,
+padded by vacuous constraints.
+
+\begin{theorem}\label{wm:list}
+Given $n$, any fixed $k,c_0,q\ge2$ and a residue, we can write
+in time $2^{O_{k,c_0,q}(\rho(n))}$ a $\Mod_q$ of CNFs which tests
+whether the number of solutions of the input list has that residue.
+There is also a nonuniform depth-four $\mathrm{AC}^0[q]$ formula
+of the same size bound for existence of a solution.
+\end{theorem}
+\begin{proof}
+Write each table as a sum of products of its matching literals,
+one product per accepted string. Equivalently use all $2^k$
+products with coefficients in $\bits$, so the positions of
+occurrences within a record are fixed. Shorter records can ignore
+trailing arguments. Use the parameters of \S\ref{loc:weightedcounts-1} with $u=1$.
+We describe a short list of counts, called a profile. Each input
+has exactly one valid profile. We can conjoin the test for a profile
+to each CNF under the modular gate.
+
+\subsubsection{Separating the high-degree variables}
+Specify the set of variables of degree above $\Delta$, using at most
+$O(n\lambda^{-3}\log n)$ bits. Divide the records into
+$\lceil\lambda^2\rceil$ consecutive parts of nearly equal size.
+Specify the degree of each frequent variable in each part.
+For the length of this specification use the sharper bound
+$O_k(n/\Delta)$ on their number here, since the total number of
+occurrences is $O_k(n)$. Thus all these counts fit in $O(n/\lambda)$
+bits. Check the totals. Each part's counts can be checked by a CNF
+forbidding bad strings on its $O_k(n/\lambda)$ bits. For each
+remaining variable forbid every choice of $\Delta+1$ occurrences
+all carrying that index. This uses $2^{(\log n)^{O(1)}}$ wires.
+Fixed values for frequent variables are still summed over as in
+\S\ref{loc:weightedcounts-1}. The profile is independent of their values.
+
+\subsubsection{Placing records by their argument types}
+For each record take as its type the ordered $k$ left words of
+its arguments, using a special mark for a frequent variable,
+together with the left word of its extra edge. The latter depends
+only on the record number. Now divide the list into $K^{k+4}$
+consecutive parts of nearly equal size. Specify counts of every
+type in every part. These take
+$O_k(K^{2k+5}\log n)=o(n/\lambda)$ bits since
+$K\le 2^{\lambda/(50(k+3))}$.
+They can again be checked by forbidding bad strings separately
+within each part. We may discard profiles violating the totals
+or the left load bounds in Lemma~\ref{wm:pack}.
+
+Assign a single right word to all records of a given type in
+a given part. Process the pairs of part and type in a fixed order,
+always taking the first permissible word in the proof of
+Lemma~\ref{wm:pack}. A batch adds only $O_k(n/K^{k+4}+1)<h/2$
+edges to any load. Thus the same proof works. For each word pair
+use the array copies in order of record number and occurrence
+within the record. All these conventions are deterministic.
+
+\subsubsection{Which records affect a fixed letter?}
+Fix a profile, a direction and a letter. A record is relevant
+if it has a left or right endpoint in this group, including the
+extra edge. Relevance is determined by the record and its position.
+The profile gives the \emph{number} of relevant records, at most
+$2hD/r$. List their positions and full contents. This takes
+$O_k((hD/r)\lambda)$ bits. From this list one knows all source
+positions belonging to the group and all receiving positions of
+its factors. Indeed a pair of words with either endpoint in the
+group has \emph{all} its occurrences on the list, so their ranks
+in the arrays are known.
+
+The corrections are specified globally as in \S\ref{loc:weightedcounts-6}. A use from
+another group in \eqref{wm:move} has been replaced by the indicator
+of a set of \emph{positions}, fixed in \eqref{wm:diff}. We need no
+variable names from those records. Hence \eqref{wm:table} with
+weights one, including both local checks, can be computed from this
+list alone. This is why \eqref{wm:diff} used positions even for
+repeated variables.
+
+To require a residue, enumerate all lists of the prescribed length
+with distinct increasing positions and relevant contents. For each
+one giving a wrong residue, forbid that simultaneous specification
+of bits by a single clause. Impossible or malformed lists can be
+ignored. Under the profile these clauses are exact. Every actual
+list has been examined, and any list matching the input contains
+all the relevant records by the count. Notice that the lists were
+enumerated separately \emph{inside} each CNF. Guessing one list
+for every group at once could lose the saving.
+
+Conjoin the profile checks and the residue tests and combine the
+residues as in Theorem~\ref{wm:chukh}. Sum over profiles under the
+same modular gate. There are $2^{O(n/\lambda)}$ profiles and the
+construction of each local predicate, including its evaluations,
+fits the claimed bound. Invalid record encodings can be excluded by
+local clauses and the result is required only on valid encodings.
+
+\subsubsection{Isolating a solution by random weights}
+For a fixed nonempty family of solutions, assign each index an
+independent uniform integer weight in $[2n]$. A minimum-weight
+solution, using the sum of weights on its ones, is unique with
+probability at least $1/2$. Indeed a tie across the two choices
+of any one bit has conditional probability at most $1/(2n)$ on
+fixing all other weights. Take a union bound over the bits.
+By a second union bound $O_k(n\log n)$ weight vectors suffice
+to isolate a solution for every nonempty input family represented
+by these lists. This last choice is nonuniform.
+
+For each vector and each total in $[0,2n^2]$ test for one solution
+modulo $q$ of that weight. This is done by distributing the total
+among the $r$ groups, taking account also of the fixed variables,
+and checking the partial totals in \eqref{wm:table}. The number
+of distributions is at most $(2n^2+1)^r$. An OR of the tests
+answers the question. This is the isolation argument used in
+\cite[Corollary 2(iii)]{wm:c}.
+\end{proof}
+
+\subsection{A deterministic threshold for existence}
+
+There are two ways of deciding existence uniformly if we allow
+a different top gate. Both work with the input list above.
+
+\begin{corollary}\label{wm:threshold}
+Within the same bound $2^{O_{k,c_0}(\rho(n))}$ on construction
+time and size, a single integer-weighted threshold gate above
+CNFs can compare the exact number of solutions with any threshold
+in $[0,2^n]$. Alternatively, existence has a depth-four formula
+using AND, OR and modular gates of moduli at most $2n$.
+\end{corollary}
+
+\begin{proof}
+Every local sum in \eqref{wm:table} is a signed integer of
+polynomial bit length. As in the proof of Theorem~\ref{wm:list},
+the list of relevant records suffices to test any specified
+digit of its absolute value, together with the sign.
+Expand each of the $r$ local integers as a sum of signed powers
+of two by these digits. For each choice of one digit and sign
+per group, take the conjunction of their tests, including the
+profile checks. Weight it by the signed product of powers of
+two, including the outer sign. There are $n^{O(r)}$ choices
+for each summand. The resulting weighted sum is the true count,
+so the requested comparison is a threshold gate.
+
+For the second construction test each nonzero residue modulo
+each $q$ from two through $2n$, and take an OR.
+The preceding proof allows these moduli, since $q^r$ and the
+multiplicities of the residues still fit the bound. A positive
+count is at most $2^n$, whereas $\operatorname{lcm}(1,\ldots,2n)$
+is larger for $n\ge2$. Indeed it is divisible by $\binom{2n}n$.
+For any prime $p$ the valuation of the binomial coefficient is
+the sum of $\lfloor2n/p^j\rfloor-2\lfloor n/p^j\rfloor$ over
+$j\ge1$, with at most $\lfloor\log_p(2n)\rfloor$ nonzero terms,
+all one. Finally $\binom{2n}n=\prod_{j=1}^n(1+n/j)>2^n$.
+Handle $n=1$ directly.
+\end{proof}
+
+\section{Clauses as polynomial equations}
+
+For a clause $C_j$ let $b_j(X)$ be the product of its failure
+literals in the polynomial ring $\Z[X_1,\ldots,X_n]$. Delete
+tautologies and repetitions within a clause.
+
+\begin{corollary}\label{wm:ips}
+An unsatisfiable $k$-CNF with $n\ge1$ has an identity
+\[
+                   \sum_j b_j(X) Q_j(X)=1
+\]
+over $\Z$. A formula for $\sum_j Y_j Q_j(X)$ has depth at most
+four, formal degree at most $n$, and size $2^{O_k(\nu\rho(n))}$,
+or $2^{O_k(\rho(n))}$ for $O(n)$ clauses. Its only constants are
+$0,1,-1$. It requires no Boolean axioms.
+\end{corollary}
+\begin{proof}
+If an empty clause occurs, use its placeholder alone. Otherwise
+order the clauses. Use the construction of Grochow and Pitassi
+\cite[proof of Lemma 4.2]{rt:gp} in Szeider's form
+\cite[\S3]{wm:s}. Take the weighted polynomial of the prefix
+before $j$. At each index of $C_j$ use weight one for the bit
+that fails its literal and zero for the other bit. Elsewhere
+use $1-X_i,X_i$. This gives $Q_j$.
+
+After multiplication by $b_j$, each assignment failing first
+at $j$ contributes the product of its $n$ choices of $1-X_i,X_i$.
+The assignments partition the cube, so their sum is
+$\prod_i((1-X_i)+X_i)=1$ in the polynomial ring. In the formula,
+combine $Y_j$ with the middle product and merge the outer sums.
+At most $n-1$ indices still have indeterminates in each $Q_j$.
+Within each local monomial expand the choices of $1$ or $-X_i$
+directly. A local monomial uses at most $2n/r$ variables.
+For the separately fixed bits expand their product as well,
+using at most $2^{n/\lambda^3}$ terms. These costs fit the bounds.
+\end{proof}
+
+This is a Hilbert-like Ideal Proof System certificate over every
+field, including characteristic two. Signs are leaves of product
+gates. Formal degree here gives constants degree zero, inputs degree one,
+addition the maximum and multiplication the sum.
+
+\section{Division in earlier counting identities}\label{wm:earlier}
+
+The factor two in the eight-square identity \cite[\S2.4, (12)]{cr:ethc}
+and the rational scalars in \cite[Proposition 3.4]{cr:eth} matter
+when the weights are indeterminates. An exact integer answer on
+unweighted instances alone gives no formula over $\Z$ for the
+weighted polynomial. Chukhin \cite[Theorems 1 and 4]{wm:c} obtains
+depth reduction for moduli with an odd factor. His subexponential
+bound has depth $O(\log\log s)$ and the constant-depth bound
+allows the depth to depend on the desired exponential rate.
+
+There is a short alternative deduction of the two qualitative
+answers from the subsequent work of Uezato and Sonoda
+\cite[\S10]{wm:us}. We give it to separate the questions of
+existence, construction cost and dependence on the input list.
+Their Lemmas 10.4 and 10.6 give a pointwise integer identity for
+wire equality, followed by a separation into blocks.
+In their Theorem 10.8 one can therefore multiply each variable
+predicate by $w_{i,b}$ for its common bit $b$, using zero on
+disagreement. For unused variables supply the factor $w_{i,0}+w_{i,1}$.
+All these insertions stay in their own block. The proof gives the
+weighted polynomial by distributivity.
+
+For fixed maximum occurrence and $M$ wires, Corollary 10.10 there
+allows $O(2^{\epsilon M})$ products with at most $\epsilon M+O(1)$
+endpoint bits in each block, for any fixed $\epsilon>0$.
+The integer weights have $O_\epsilon(M+1)$ bits for the fixed
+parameters, by the determinant bound on p.~70. Build constants
+from $0,1,-1$ by doubling and addition. For an arbitrary $k$-CNF
+first use disjoint sparsification with a fixed small parameter,
+then choose $\epsilon$ small enough for the resulting linear
+occurrence count. This proves Szeider's size assertion.
+For a fixed fan-in-two circuit, make a separate bit for each use
+of a wire and chain its copies by equalities. The graph has bounded
+degree and linear size. Use external input weights as in
+Theorem~\ref{wm:chukh} and combine block residues by the same
+truth-table argument. This also gives Chukhin's fixed-depth
+assertion. These are deductions from their identity. Their
+discussion of IPS in \S17.2 uses the Boolean axioms.
+The proof in \S\S\ref{loc:weightedcounts-1}--\ref{wm:vary} above gives explicit rates and a construction
+which also handles variable lists of constraints.
+
+\Needspace{20\baselineskip}
+\subsection{Checking an assignment, deciding existence and counting}
+Check a given assignment by reading the clauses. For
+satisfiability set all weights equal to one and test the
+integer count for zero. Construction and evaluation take
+subexponential time, since the intermediate integers have
+polynomial bit length by \S\ref{loc:weightedcounts-6}.
+A decision procedure for restrictions finds a witness in
+at most $n$ further calls, fixing one bit at a time.
+A single residue may lose the answer. For instance zero
+and two solutions have the same parity.
+
+The uniform threshold in Corollary~\ref{wm:threshold} still
+has subexponential size. A decision algorithm need not
+construct it. For example, the cut equations of
+\S\ref{loc:cutcounts-10} admit component propagation under
+every coordinate restriction. The deterministic polynomial-time
+question \cite[\S1]{wm:cook} remains open.
+
+Sum-check \cite[\S7]{wm:gj} uses non-Boolean challenges.
+Repeating a clause may square its factor there while leaving
+the weighted count of Boolean models unchanged. Thus $\wmc_F$
+cannot simply replace the polynomial in the dense sum-check
+prover.

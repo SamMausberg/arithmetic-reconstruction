@@ -1,0 +1,5 @@
+budget 0, n=3: 2 labeled minimal obstructions, ranks [2].
+budget 0, n=4: 0 labeled minimal obstructions, ranks [].
+budget 1, n=4: 0 labeled minimal obstructions, ranks [].
+budget 1, n=5: 184 labeled minimal obstructions, ranks [3].
+budget 1, n=6: 320 labeled minimal obstructions, ranks [3].

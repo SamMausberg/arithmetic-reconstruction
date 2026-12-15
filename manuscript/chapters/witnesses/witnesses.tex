@@ -1,0 +1,102 @@
+\section{Fitting a graph}\label{fw:sec:intro}
+
+Replace each specified entry $a$ of a partial matrix $M$ by $aI_N$.
+Leave an arbitrary $N\times N$ matrix at every unspecified entry.
+Different entries can be filled independently. Write $m_N(M;k)$ for
+the least rank of a completion over $k$. In particular, if two
+completions are put side by side by taking direct sums within each
+block, their ranks add. Hence
+\[
+ m_{N+L}(M;k)\le m_N(M;k)+m_L(M;k),\qquad
+ \fmr(M;k)=\lim_{N\to\infty}\frac{m_N(M;k)}N
+          =\inf_{N\ge1}\frac{m_N(M;k)}N .
+\]
+We use the convention of Grossmann and Woerdeman \cite{GW}.
+
+For a finite simple graph $G$, specify ones on the diagonal and zeros
+at both positions of each nonedge. The two entries at an edge are
+unrelated. Write $r_N(G;k)$ for the resulting minimum and
+$\hf(G;k)$ for the fractional Haemers bound, its limiting ratio
+\cite{bc}. We call the sequence of undivided costs the \emph{profile}.
+An independent set of size $a$ gives the lower bound $aN$ at every
+size. Even when $\hf(G;k)=a$, the corresponding identity submatrix
+need never account for the entire rank.
+
+\begin{theorem}\label{fw:thm:main}
+There is a graph $G_\star$ on $922$ vertices such that
+\[
+                 r_N(G_\star;k)=8N+1
+             \qquad(N\ge1)
+\]
+over every field $k$. Its partial matrix has
+$\tmr=\fmr=8$ and $\mr=9$.
+\end{theorem}
+
+Here $\mr=m_1$, and $\tmr$ is the largest minimum rank obtained by
+retaining a triangular subpattern of the specified entries.
+Shitov \cite[Examples~6.11 and~6.13]{ShitovFraction} exhibited a
+partial matrix over $\mathbb Q$ with $\tmr=\fmr=3<\mr$ and no
+attaining size. This disproves the proposed dichotomy and answers
+the attainment question of Grossmann and Woerdeman
+\cite[\S5.2, (3)--(4)]{GW}.
+The restriction to graph patterns gives the attainment question of
+Bukh and Cox \cite[\S6]{bc}. Here a single pattern works in all
+characteristics and we can compute the cost at every size.
+Theorem~\ref{fw:thm:94} gives a graph on $94$ vertices with cost $3N+1$.
+
+The larger graph has a useful feature. A fit of rank $8N$ would give
+invertible matrices $A,C$ with $A$ similar to $A^2$, where $C$
+commutes with $A^2$ but fails to commute with $A$. This is impossible
+in finite dimension. For the upper bound we use permutations for
+which the equations fail only at a pair of transpositions. One
+additional coordinate corrects both errors.
+
+\subsection{Changing the representation}
+Let $F$ be a matrix of noncommutative polynomials, with at least
+one row and one column. Define $m_N(F;k)$ by substituting arbitrary
+$N\times N$ matrices over $k$ for the variables and minimizing the
+rank. Constants act as scalar matrices. For a system of bounds
+$L_i\subseteq U_i\subseteq V$ let $c_N$ be the least number of
+rank-one summands of the identity on $V\otimes k^N$ which carry
+each $L_i\otimes k^N$ into $U_i\otimes k^N$. This is the coordinate
+cost of \ARref{CF:blocks} after taking $N$ copies.
+
+\begin{theorem}\label{fw:thm:trans}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Over a fixed field there are a scalar partial matrix $M$ and
+an integer $a\ge0$ with $m_N(M;k)=aN+m_N(F;k)$ for every $N$.
+In turn, any $p\times q$ partial matrix $M$ with $u$ holes gives
+line--hyperplane pairs in dimension $n=p+q+9u+2$ with
+\[
+                 c_N=(n+5u)N+m_N(M;k).
+\]
+Both constructions are uniform over all fields for integer input.
+\item If the coefficients of $F$ are integers, one can construct a
+graph $G_F$ and an integer $b\ge0$ such that
+\[
+              r_N(G_F;k)=bN+m_N(F;k)
+                \qquad\text{for every field $k$ and every $N\ge1$}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The restriction on coefficients in (ii) is important. Graphs carry
+no arbitrary parameters from $k$. In the reverse direction, a graph
+gives a partial matrix, and a partial matrix gives a polynomial
+matrix with one variable for each hole. For coordinate costs the
+reverse construction uses a block diagonal matrix on an affine
+space (\S\ref{fw:sec:marker}).
+
+\begin{theorem}\label{fw:thm:conseq}
+For every real algebraic number $0<\alpha<1$ there are a graph
+and an integer $b$ with $\hf(G;k)=b+\alpha$ over every field.
+There is also a graph with transcendental value over every field.
+For each fixed field the questions of rationality, algebraicity
+and finite attainment are undecidable. Attainment is undecidable
+even under the promise that $\hf=3$ and
+$r_N\in\{3N,3N+1\}$ for all $N\ge1$.
+\end{theorem}
+
+The proofs use the integer costs before passage to the limit.
+We first give the elementary reason for keeping them.

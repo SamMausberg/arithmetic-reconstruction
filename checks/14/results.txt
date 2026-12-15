@@ -1,0 +1,8 @@
+prime 2 passed thresholds n=1,2,3 and four precisions each
+prime 3 passed thresholds n=1,2,3 and four precisions each
+prime 5 passed thresholds n=1,2,3 and four precisions each
+prime 7 passed thresholds n=1,2,3 and four precisions each
+prime 3 Vandermonde valuation 3
+prime 5 Vandermonde valuation 10
+prime 7 Vandermonde valuation 21
+prime 11 Vandermonde valuation 55

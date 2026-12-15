@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.74cm,y=.74cm]
+\foreach \a/\b/\lab/\l in {0/2/x/0,1/0/y/1,1/1/{y-x}/2,1/2/{y+x}/3}{
+\begin{scope}[shift={(4.1*\l,0)}]
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+\pgfmathtruncatemacro\k{mod(6+\a*\j-\b*\i,3)}
+\ifcase\k\fill (\i,\j) circle (2.2pt);
+\or\draw (\i,\j) circle (2.2pt);
+\or\draw (\i-.105,\j-.105) rectangle (\i+.105,\j+.105);\fi
+}}
+\node at (1,-.79) {$\lab=c$};
+\end{scope}}
+\end{tikzpicture}

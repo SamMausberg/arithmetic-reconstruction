@@ -1,0 +1,5 @@
+211 CNFs with one variable of each kind
+10032 phase choices compared with direct truth tables
+6 expanded wheels checked for planarity, degree, two-colouring and pathwidth
+33294 spanning trees checked including all possible legal bypasses
+19 odd denominators checked for cycle substitution and its weighted support

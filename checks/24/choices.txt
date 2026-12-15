@@ -1,0 +1,5 @@
+Fano witness passed. Leading minor = 1 and D has weight 9.
+FB: both projection specializations, the transformed D and the rank-one completion passed.
+LF: all 16 inputs of the two-basis counterexample passed.
+Q: all windows at 5 <= k <= 11, all boundary bits and 512 three-square binary minors passed.
+Mo: all 1820 four-point deletions for d=3 agreed by numerical ranks, 100 gave two relations.

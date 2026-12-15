@@ -1,0 +1,3 @@
+1 bits, 5 normalized price tables, 15 nonempty question families
+2 bits, 85 normalized price tables, 1275 nonempty question families
+3 bits, 15329 normalized price tables, 3908895 nonempty question families

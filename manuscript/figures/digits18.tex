@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.30cm,y=.60cm]
+ \foreach \y/\name/\num/\description in {4/{(u^9)}/27/Uniform bound,3/{I_3}/21/Layerwise bound,2/{J_3}/18/Eisenstein factor,1/{C_3}/17/Correction,0/{C_0}/15/Isomorphism}{
+   \node[anchor=east] at (-3.6,\y) {\description};
+   \node[anchor=east] at (-.6,\y) {$\name$};
+   \draw[black!70,line width=.75pt] (0,\y)--(\num,\y);
+   \fill (\num,\y) circle(1.9pt) node[right=2pt] {$\num$};}
+ \draw (0,-.46)--(0,4.33);
+ \draw[black!48,densely dotted] (15,0)--(15,4.35) (17,1)--(17,4.35);
+\end{tikzpicture}

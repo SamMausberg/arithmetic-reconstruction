@@ -1,0 +1,11 @@
+KP q,d,m = 2 3 2 projective incidences 105
+KP q,d,m = 3 3 2 projective incidences 520
+KP q,d,m = 5 3 2 projective incidences 4836
+KP q,d,m = 2 6 4 projective incidences 8001
+KP q,d,m = 3 6 4 projective incidences 397852
+IA three two-dimensional blocks, subspaces and split choices 2825 125
+IA same projection ranks, distances 3 and 2 over F 2
+IA same projection ranks, distances 3 and 2 over F 3
+IA same projection ranks, distances 3 and 2 over F 5
+IA same projection ranks, distances 3 and 2 over F 7
+IA best single cut verified for every binary subspace on six scalar blocks.

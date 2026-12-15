@@ -1,0 +1,5 @@
+20 CSV tables parsed with the expected number of fields in every row.
+1307 local links in 21 Markdown files checked.
+127 proof index entries agree with their sources and guide.
+20 highlights, 32 printed page citations and README theorem links checked.
+118 diagram sources checked.

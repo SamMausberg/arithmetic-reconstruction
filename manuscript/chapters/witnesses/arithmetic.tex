@@ -1,0 +1,203 @@
+\section{Division at fixed valuation}\label{fw:sec:arith}
+A subalgebra containing $\pi^s x$ contains $\pi^{ps}x^p$.
+An ideal containing $\pi^s x$ already contains $\pi^s x^p$,
+by multiplication by $x^{p-1}$. For the comparison between
+the image of a pullback and the ideal of a kernel, the
+difference between $ps$ and $s$ matters. We first isolate
+the module calculation.
+
+\subsection{A semilinear closure}
+Let $R$ be a commutative ring, $\sigma$ an endomorphism, $M$ an
+$R$-module, $F$ a $\sigma$-semilinear endomorphism of $M$ and
+$u\in R$ with $u\mid\sigma(u)$. Write $(A:u)=\{x:ux\in A\}$. Start
+from an $F$-stable submodule $A_0=A$. Let $A_{i+1}$ be the smallest
+$F$-stable submodule containing $(A_i:u)$. Write $T$ for the least
+submodule containing $A$ and satisfying
+\[
+        u^j x\in T\quad\Longrightarrow\quad u^j F(x)\in T
+        \qquad (j\ge0).
+\]
+
+\begin{theorem}\label{fw:thm:arith}
+For every $j\ge0$ one has
+\[
+       (T:u^j)=\sum_{i\ge0}u^i A_{i+j}.
+\]
+In particular its image modulo $uM$ is the image of $A_j$.
+\end{theorem}
+\begin{proof}
+Let $S_j$ be the right side. It is $F$-stable since $u\mid\sigma(u)$.
+From $S_j=A_j+uS_{j+1}$ we obtain $(S_j:u)=S_{j+1}$.
+Indeed if $ux=a+uy$ with $a\in A_j$ and $y\in S_{j+1}$,
+then $x-y\in(A_j:u)\subseteq A_{j+1}$. This argument allows
+$u$ to be a zero divisor.
+
+Thus all $(S_0:u^j)$ are stable and $T\subseteq S_0$.
+Conversely each $(T:u^j)$ is stable. Induction on $j$ and
+minimality of $A_j$ give $A_j\subseteq(T:u^j)$, whence
+$S_0\subseteq T$. Reduction modulo $u$ leaves just $A_j$.
+\end{proof}
+
+Multiplication by $u^j$ therefore induces an isomorphism
+\[
+      M/(uM+A_j)\ \simeq\
+      u^jM/(u^{j+1}M+T\cap u^jM).
+\]
+Only after reduction modulo $u$ can we discard the terms
+$u^i A_{i+j}$ with $i>0$.
+
+\subsection{A conditional determinant estimate}
+In the proposed application we have to perturb several
+columns at once. The next estimate bounds the sum of the
+losses. Index the columns by $0,\ldots,n-1$. Let $p\ge2$
+be an integer and $\tau,d$ nondecreasing lists of nonnegative
+integers with $\tau_i\le d_i$. Take $c_{ij},b_j\ge0$ integral.
+Put
+\[
+ e_0=0,\qquad e_{i+1}=p e_i+(p-1)\tau_i,\qquad v_i=e_i+\tau_i.
+\]
+Call $j$ isolated if $\tau_j\le\tau_i+c_{ij}$ for every $i$. Assume the following.
+\begin{enumerate}
+\item For each $i,j$ one of the following holds. In the
+last two alternatives one must find $k<i$, and in the last
+also an index $l$.
+\[
+\begin{aligned}
+ d_j &\le \tau_i+c_{ij},\\
+ \tau_k+c_{kj} &\le \tau_i+c_{ij},\\
+ \tau_k+p c_{kl}+(d_j-pd_l)_+ &\le \tau_i+c_{ij}.
+\end{aligned}
+\]
+\item For each $i$ some $k\le i\le j$ has $c_{kj}=0$.
+\item Always $b_j\le d_j$. If all indices strictly above $j$ are isolated then $b_j\le\tau_j$.
+\end{enumerate}
+\begin{theorem}\label{fw:thm:budget}
+With $a_j=\max_i(b_j-\tau_i-p c_{ij})_+$ and $C_s=\sum_{j<s}a_j$, one has
+\[
+       C_n\le e_n,\qquad C_n+p d_j\le e_n+\tau_i+p c_{ij}
+                  \quad\text{for every }i,j.
+\]
+\end{theorem}
+
+\begin{proof}
+First $d_j\le v_i+c_{ij}$ by induction on $i$. In the
+second alternative use $e_k\le e_i$. In the last substitute
+$d_l\le v_k+c_{kl}$ and use $p v_k=e_{k+1}+\tau_k$. A zero
+across the $i$th cut now gives $d_i\le v_i$. Thus
+$a_j\le e_j$. Indeed for $i\le j$ use
+$b_j\le d_j\le v_i+c_{ij}$, and for $i>j$ use
+$d_j\le v_j$ and $\tau_i\ge\tau_j$. Since $e_{i+1}\ge2e_i$,
+induction gives $C_s\le e_s$.
+
+Put $h_i=v_i-d_i$. We claim that $h_i$ is nondecreasing. Indeed
+either $d_{i+1}\le \tau_{i+1}+e_i$, or
+\[
+                  d_{i+1}\le \tau_{i+1}+p d_i-\tau_i .
+\]
+To see this, take a zero entry across cut $i+1$. If the row is
+at most $i$ the first bound holds. Otherwise apply the first hypothesis
+at that entry. An earlier row in the second alternative, or a
+row $k<i$ in the third, gives the first bound. For $k=i$ in the
+third, $l\le i$ gives the second bound. If $l>i$, then $p c_{il}\le\tau_{i+1}-\tau_i$
+and $d_{i+1}\le d_l\le v_i+c_{il}$, giving the first bound again.
+In the first case $h_{i+1}\ge (p-1)v_i$ and in the second $h_{i+1}\ge p h_i$.
+
+We claim that if every index above $r$ is isolated then
+$C_{r+1}\le p h_r$. In fact $C_{r+1}\le h_r$ if $p\ge3$.
+Both estimates hold at $r=0$. If $r$ is isolated then $a_r=0$
+and we can use induction and monotonicity of $h$. Otherwise
+some $i<r$ has $\tau_i+c_{ir}<\tau_r$, whence
+$d_r<\tau_r+e_{r-1}$. For all $i<r$ use
+$d_r\le\tau_i+c_{ir}+e_{r-1}$, and for $i\ge r$ use the order
+of $\tau$. Since $b_r\le\tau_r$ this gives
+\[
+ a_r\le \tau_r+e_{r-1}-d_r,\qquad
+ C_{r+1}\le 2e_{r-1}+\tau_r+e_{r-1}-d_r\le p h_r.
+\]
+For the last step use $C_r\le e_{r-1}+a_{r-1}\le2e_{r-1}$,
+$e_r\ge2e_{r-1}$ and $\tau_r+e_{r-1}-d_r>0$.
+For $p\ge3$ the stronger claim follows from
+$e_r\ge3e_{r-1}$.
+
+If $n>0$ take $r=n-1$. The estimate for $i=r$ follows from
+$C_n\le p h_r$, $d_j\le d_r$ and $p v_r=e_n+\tau_r$.
+For $i<r$ we have $C_n\le e_r+\tau_r=v_r$, since
+$b_r\le\tau_r$. Now use
+$p d_j\le e_{i+1}+\tau_i+p c_{ij}$ and
+$e_{i+1}+v_r\le e_r+v_r\le e_n$. The empty case is immediate.
+\end{proof}
+
+\subsection{Two questions on weights and kernel thresholds}
+The preceding estimates are statements about modules and
+integers. The geometric implications below remain open.
+
+For a homomorphism $f$ of finite flat group schemes over a
+discrete valuation ring $R$, let $\pi$ be a uniformizer and
+$k$ the residue field of characteristic $p>0$. By
+Theorems~\ARthm{weights} and~\ARthm{blowupranks}, the positive
+Smith weights $d_i$ and the kernel thresholds $\tau_i$ satisfy
+\[
+ \frac{P_{f^*}(z)}{P_{f^*}(0)}
+ =\prod_i\sum_{h=0}^{p-1} z^{h d_i},\qquad
+ \dim_k(\pi^jM_f/\pi^{j+1}M_f)
+ =\rk_R M_f\cdot p^{\#\{i:\tau_i>j\}},\qquad M_f=\mathcal O(\ker f).
+\]
+Here the Smith polynomial counts nonzero Smith entries by
+valuation. Sort both lists in increasing order, with ties.
+We now index from one.
+
+\paragraph{Four terms.}
+Write $(\alpha,\beta,\gamma,\delta)$ for the first thresholds
+and $(a,b,c,D)$ for the first weights. Put
+$M=(p-1)a+\beta$ and $\rho=\max(0,\gamma-b,c-M)$.
+Must every such prefix satisfy
+\[
+ \begin{aligned}
+ a&=\alpha,& \beta&\le b\le M,&
+ \gamma&\le c\le pb+\gamma-\beta,\\
+ &&\delta&\le D\le pc+\delta-\min(\gamma,\beta+p\rho).
+ \end{aligned}\,?
+\]
+For lists of length four, are these inequalities also
+sufficient if the groups and base are allowed to vary?
+The maximum in $\rho$ allows one linear combination to account
+for two deficits.
+
+\paragraph{Five terms.}
+Suppose that the groups are commutative and killed by $p$,
+the base is complete and $k$ perfect. Write $(\epsilon,E)$
+for the next threshold and weight. Put $g=\gamma-\beta$,
+$s=\max((\gamma-b)_++(\delta-c)_+,D-M)$. Let $t$ be the
+least integer at least $(\delta-c)_+$ for which, with
+$r=\max(\rho,\delta-b-t)$,
+\[
+ D\le pb+g+t\qquad\text{or}\qquad
+ \big(pr\le g\ \text{ and }\ D\le p(c-r)+g+t\big).
+\]
+Is the exact interval for the fifth weight
+\[
+             \epsilon\le E\le pD+\epsilon-\min(\delta,\beta+ps,\gamma+pt)\,?
+\]
+The auxiliary minimum has a closed form. Set $u=(\delta-c)_+$
+and $t_1=\max(u,D-pb-g)$. If $p\rho>g$, then $t=t_1$.
+Otherwise $t=\min(t_1,t_2)$, where
+\[
+ t_2=\max\left\{u,\ \delta-b-\lfloor g/p\rfloor,\
+       D-pc-g+p\rho,\
+       \left\lceil\frac{D-pc-g+p(\delta-b)}{p+1}\right\rceil\right\}.
+\]
+Indeed replacing $r$ by each of the two entries in its maximum
+gives precisely the lower bounds in $t_2$.
+
+\paragraph{Lifting.}
+In arbitrary length, can every feasible pair of lists be
+realized over a given mixed-characteristic base with
+\[
+        v(p)\ge e_n=(p-1)\sum_{i=1}^n p^{n-i}\tau_i
+\]
+after a finite unramified extension, allowing the integral
+source to vary? One approach would identify both filtrations
+on a common Breuil module, compare the image and its closure
+by Theorem~\ref{fw:thm:arith}, and use Theorem~\ref{fw:thm:budget}
+on a generating basis. This still requires the identification,
+the three hypotheses of the estimate and a lift to group schemes.

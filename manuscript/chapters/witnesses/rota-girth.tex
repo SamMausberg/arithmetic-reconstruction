@@ -1,0 +1,240 @@
+\section{Short circuits in a few entries of each row}\label{fw:sec:girth}
+Let $E$ be the disjoint union of $n$ labelled bases $B_i$ of a
+rank-$n$ matroid. Restrict the matroid to $E$ and write $N=n^2$.
+A \emph{short circuit} for the parameter $d$ is one of size at
+most $n-d$.
+
+\begin{theorem}\label{fw:thm:short}
+Let $d\ge0$ be an integer and $100000d\le n$. Suppose that, in
+each row, at most $d$ labels belong to any short circuit, counting
+the union over all such circuits. Then the rows admit permutations
+for which all $n$ columns are bases.
+\end{theorem}
+
+\begin{corollary}[Linear girth deficit]\label{fw:thm:girth}
+If $100000d\le n$ and every set of at most $n-d$ labels is independent,
+Rota's basis conjecture holds for the array.
+\end{corollary}
+\begin{proof}
+There are no short circuits.
+\end{proof}
+
+We shall improve the constant in the corollary in
+\S\ref{fw:sec:constants}. The advantage of
+Theorem~\ref{fw:thm:short} is that it permits short circuits,
+provided their union is sparse in every row.
+
+Write $W$ for that union. If $d=0$ it is empty, and
+every column of size $n$ is independent. Assume $d\ge1$.
+We choose the positions to freeze so that each further
+rank drop in certain flats excludes many labels still
+available for exchange. This gives the lists needed in
+\S\ref{fw:sec:tree}.
+
+\subsection{Choosing the flats and the frozen positions}
+Use the same index set for rows and columns and partition it into
+blocks $J$ of sizes between $8d$ and $n/4$. For example, form
+groups of size $8d$ and merge the remainder into the last one.
+Set $p=1001n$. Before choosing the flats, take sets $R_i\subseteq B_i$
+of size $2d$ containing $W\cap B_i$.
+
+\begin{lemma}[Reserves in a quotient]\label{fw:lem:reserve}
+For each block $J$ there are a flat $F_J$ of corank at most $d$
+and a set $Z_J$ with the following properties.
+\begin{align}
+ |F_J\setminus Z_J|&\ge N/4,\label{fw:eq:mass}\\
+ |(F_J\setminus G)\setminus Z_J|&\ge p\big(r(F_J)-r(G)\big)
+ \quad\text{for every flat $G\subseteq F_J$ with $r(G)\ge n-d$.}\label{fw:eq:spread}
+\end{align}
+There is a layout with $2d$ frozen entries per column in which
+all of $W$ is frozen. For a column $j\in J$ the frozen part is
+independent and spans together with $F_J$. The set $Z_J$ contains
+all frozen labels in the entire array and every label of each
+row frozen at $j$.
+\end{lemma}
+
+\begin{proof}
+Maintain a flat $F_J$ of corank $\ell_J\le d$ and, for each $i\in J$,
+a basis $D_i\subseteq B_i$ of the contraction $M/F_J$. Define
+\[
+ Z_J=\bigcup_i(R_i\cup D_i)\ \cup\ \bigcup_{i\in J}B_i .
+\]
+Impose the condition $|(E\setminus F_J)\setminus Z_J|\le p\ell_J$
+in every block. Initially all $F_J=E$ and all $D_i$ are empty.
+Among feasible choices minimize $\sum_J r(F_J)$.
+
+If \eqref{fw:eq:spread} failed, replace $F_J$ by the offending
+$G$. Every old $D_i$ in that block is still independent modulo
+$G$. Indeed contracting the additional elements of $F_J$ yields
+the old contraction, in which $D_i$ was independent. Extend $D_i$
+within $B_i$ to a basis modulo $G$, possible since $B_i$ spans.
+The sets $Z_J$ in all blocks can only grow. In the changed block
+the extra loss is bounded by $p(r(F_J)-r(G))$, exactly the increase
+in the allowance. This contradicts minimality. Furthermore
+\[
+ |F_J\setminus Z_J|
+ \ \ge\ N-pd-3nd-|J|n\ \ge\ N/4 .
+\]
+
+For each $i\in J$ enlarge $D_i\cup(W\cap B_i)$ to a $2d$-set $A_i\subseteq D_i\cup R_i$.
+Such a set exists because the required subset has size at most
+$2d$ and $|R_i|=2d$. It is independent in $M$ and spans together
+with $F_J$. The sets of size $2d$ satisfying these two properties
+are the bases of a matroid, a Higgs lift of the quotient. To check
+exchange directly, remove $x\in A\setminus A'$ from such a set
+$A$ and call the remainder $U$. If $F_J\cup U$ still spans, choose
+an element of $A'$ outside $\operatorname{cl}(U)$. Otherwise choose
+an element of $A'$ outside $\operatorname{cl}(F_J\cup U)$, possible
+since $F_J\cup A'$ spans. In the second case the lost rank is
+one. In either case adding the chosen element restores both properties.
+
+Apply Corollary~\ref{fw:thm:width} inside the block to these $|J|$
+bases of rank $2d$. Freeze the resulting rainbow bases, one in
+each column of $J$, and complete the rows arbitrarily. Every prescribed
+label lies in $\bigcup_i(R_i\cup D_i)$, and the frozen cells of
+a column in $J$ use only rows in $J$. This proves the last assertion.
+\end{proof}
+
+\subsection{Exchanges that respect the frozen entries}
+Every subsequent layout respects the frozen positions. A circuit
+in a column must have more than $n-d$ members, since a short one
+would lie in the independent frozen part. Hence a deficient column
+has fewer than $d$ inactive positions. For a basis column $D$
+and an unfrozen label $x$ outside $D$,
+\begin{equation}\label{fw:eq:omitted}
+ \big|\{i:x\in D^{[i]}\}\big|\le d .
+\end{equation}
+Indeed the fundamental circuit of $x$ on $D$ is long because it
+contains $x\notin W$. Its members in $D$ correspond exactly to
+the indices for which $x\notin D^{[i]}$.
+
+Every column has at most $9d$ nonflexible positions. For a deficient
+column use the inactive bound. In a basis column each nonsparse
+coordinate flat contains at least
+\[
+ N/8-n-2dn\ge N/9
+\]
+unfrozen labels outside the column. Sum \eqref{fw:eq:omitted}
+over these external labels. This gives at most $dN$ incidences
+and the claim follows.
+
+\begin{lemma}[Sparse repairs]\label{fw:lem:sparse}
+The local properties \textup{(a)} and \textup{(b)} of Section~\ref{fw:subsec:execution}
+hold at every layout respecting the frozen entries.
+\end{lemma}
+
+\begin{proof}
+For (b) let $C$ be the deficient column at $j$ and let $C^{[k]}$
+be sparse. Discard the columns in $S\cup\{j\}$. In each remaining
+column discard rows frozen there or in $C$, inactive in $C$, or
+nonflexible in that column. This costs at most $2d+2d+d+9d=14d$
+cells per column. The total discarded is at most $(n/100+1+14d)n\le N/2$.
+A remaining label outside $C^{[k]}$ exists and has all the required
+properties.
+
+For (a) suppose $H(C)$ is sparse and no improvement is possible
+fixing $S\setminus\{j\}$. Thus the current score is maximal subject
+to these extra restrictions, and the same holds after any score-preserving
+swaps. More than half the columns have at most $n/4$ labels in
+$H(C)$. Choose two distinct ones $D=(d_i)$ and $L=(l_i)$ outside
+$S\cup\{j\}$. Let $U$ be the set of rows $i$ active in $C$ with
+all three positions unfrozen and both $d_i,l_i$ outside $H(C)$.
+Write $u=|U|$. We have
+\[
+ u\ge n/2-7d>3d .
+\]
+For any $i\in U$, swapping $C,D$ or $C,L$ there gains one rank
+at $C$, so the other column loses one and the score is unchanged.
+Thus $D,L$ each have at least $u$ inactive positions and are bases.
+
+Fix $i\in U$ and swap $C,D$ at $i$, leaving the new deficient
+column $D'$ with span $D^{[i]}$. Seek a second row $h\ne i$, unfrozen
+in $D,L$, active in $D'$, with
+\begin{equation}\label{fw:eq:triangle}
+ l_h\notin D^{[i]},\qquad d_i\notin L^{[h]},\qquad d_h\notin L^{[i]} .
+\end{equation}
+Swapping $D',L$ at $h$ gains one at $D'$ and must lose one at
+$L$, whose new span is $L^{[h]}$. Row $i$ in that changed column
+is active by the last condition and \eqref{fw:eq:face-retain}.
+Now swap this row with $C$. The second condition gains one at
+the changed $L$. Column $C$ ends with $l_i$ in place of its original
+redundant entry, so retains the gain it had with $d_i$. This is
+a strict score increase.
+
+It remains to find the pair $(i,h)$. For fixed $i$,
+exclude $i$ itself, frozen positions in $D,L$, inactive
+positions in $D'$ and failures of the middle condition in
+\eqref{fw:eq:triangle}. These cost at most
+$1+4d+(d-1)+d\le10d$ choices of $h$. For fixed $h$ with
+both positions free the first and last conditions together
+fail for at most $2d$ choices of $i$, by \eqref{fw:eq:omitted}.
+If there were no pair, $un\le10du+2dn$ would give
+$u\le3d$, a contradiction.
+\end{proof}
+
+\subsection{One list for each rank condition}
+Choose a layout $X$ maximizing the score subject to the freezes.
+Fix a column $j\in J$, abbreviate $F=F_J$, $Z=Z_J$, and consider
+any $s\ge1$ enabled requests at $j$. Write $Y$ for the intersection
+of their fixed flats. There are at most $9d+1\le13d$ requests,
+by the nonflexible count.
+
+\begin{lemma}[Simultaneous rank loss]\label{fw:lem:simultaneous}
+The flat $Y$ satisfies $r(Y)\le n-s$ and $r(F\cap Y)\le r(F)-s$.
+\end{lemma}
+\begin{proof}
+If the request $(j,*)$ is present begin with the deficient span,
+which loses at least one rank. Otherwise begin with $E$. Intersect
+the coordinate flats one at a time. The original label in position
+$k$ belongs to all earlier flats and is outside its own flat $D_j^{[k]}$,
+by inactivity. Thus every intersection strictly reduces rank.
+Since every coordinate used is unfrozen, $Y$ contains the frozen
+entries in the column. Hence $F\cup Y$ spans by Lemma~\ref{fw:lem:reserve}.
+Submodularity gives the second inequality.
+\end{proof}
+
+If $|(F\cap Y)\setminus Z|\ge n$, then $r(F\cap Y)\ge n-d$. Indeed
+any $n-d$ of those labels are independent since $W\subseteq Z$.
+Apply \eqref{fw:eq:spread} to $G=F\cap Y$ and use Lemma~\ref{fw:lem:simultaneous}.
+If fewer labels remain, use \eqref{fw:eq:mass} and $N/4-n\ge1001n\cdot13d$.
+In both cases
+\[
+ |(F\setminus Y)\setminus Z|\ \ge\ 1001ns .
+\]
+Each counted label is outside the fixed flat of some request among
+the $s$, and is movable to column $j$ because $Z$ contains all
+frozen labels and all labels of rows frozen at $j$. Delete column
+$j$ itself at a cost of at most $n$. This leaves at least $1000ns$
+cells. Hall's theorem, applied to $1000n$ copies of every enabled
+request in this column, gives the required disjoint lists. Repeat
+this independently for every $j$.
+
+By Lemma~\ref{fw:lem:sparse} and Proposition~\ref{fw:prop:execute},
+a deficient column in $X$ would permit a strict improvement. Thus
+$X$ solves the square. This proves Theorem~\ref{fw:thm:short}.
+\hfill$\square$
+
+\begin{corollary}[Repeats and short circuits]\label{fw:cor:repeated}
+Let $B_1,\ldots,B_n$ be bases in an arbitrary rank-$n$ matroid.
+In the union of the inputs let $W$ consist of points occurring
+in two or more rows together with points on circuits of size at
+most $n-d$ in the union. If $|B_i\cap W|\le d$ for every $i$ and
+$100000d\le n$, the square admits a solution. The multiplicity
+of an individual repeated point is unrestricted.
+\end{corollary}
+\begin{proof}
+Replace distinct occurrences by distinct parallel labels. A circuit
+with two copies of one point is that pair, and a circuit without
+repeated points projects to a circuit of the same size. Thus every
+short circuit lies over $W$. The bound in a single row is unchanged.
+Apply Theorem~\ref{fw:thm:short} and project back. An independent
+column cannot use two copies of the same point.
+\end{proof}
+
+The rank estimate in Lemma~\ref{fw:lem:simultaneous} uses
+deletion flats of one original column. It requires no
+modularity of the lattice of flats. With unrestricted short
+circuits almost every position can be indispensable.
+For such a layout, can one always reach a strict improvement
+by a sequence of score-preserving swaps followed by a
+single improving swap?

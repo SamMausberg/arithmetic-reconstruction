@@ -1,0 +1,5 @@
+projective words 597871 minimum 189 multiplicity 252
+indices starting at zero [0, 1, 2, 3, 5, 14, 44]
+degree 10 lower rank 21 projection ranks [1, 2, 3, 4, 5, 6, 7]
+degree 9 lower rank 6 projection ranks [18, 34, 47, 53, 60, 61, 63]
+degree 8 lower rank 1 projection ranks [74, 123, 133, 133, 135, 136, 137]

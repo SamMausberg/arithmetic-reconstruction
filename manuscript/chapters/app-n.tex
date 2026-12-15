@@ -1,0 +1,1259 @@
+\begingroup
+\newcommand{\im}{\operatorname{im}}
+
+\section{Linear tests and the precision needed for recovery}\label{app7}
+For a homomorphism of finite flat group schemes, suppose we know the two ranks of pullback on functions and the length of the torsion in its cokernel.  The successive losses in lifting give the Smith coefficients
+by \eqref{depthdictionary}. When can we stop? Proposition~\ref{p19-depth}
+gives a sharp uniform bound. The partition count following it tells us when the observations already made determine a unique answer.
+
+\subsection{Linear tests at every precision}\label{p7-sec3}
+Let $F$ be finite free over a discrete valuation ring $R$, with uniformizer $\pi$. A test is a finite list of rows in $F^\vee$. An input $x\in F/\pi^j F$ passes if every row vanishes on $x$. Write $M$ for the span of the rows, $R_j=R/\pi^j$, and $Z_j(M)$ for the passing inputs.
+
+\begin{proposition}[Implication at finite precision]\label{p19-1}\label{p7-detect}
+The tests $M$ imply the tests $N$ at depth $j$ exactly when
+\[
+                     N\subseteq M+\pi^j F^\vee .
+\]
+They imply them at every depth exactly when $N\subseteq M$. If $F^\vee/M$ has free rank $f$ and positive torsion exponents $c_\nu$, then
+\[
+     \dim_{R_1}\im(Z_{1+t}(M)\to Z_1(M))
+                           =f+\#\{\nu:c_\nu>t\}.
+\]
+\end{proposition}
+\begin{proof}
+A passing input is a homomorphism $F^\vee/M\to R_j$. In a cyclic summand of exponent $c$, the generator may go to any multiple of $\pi^{\max(j-c,0)}$. The intersection of the kernels is therefore exactly $\pi^j(F^\vee/M)$, also on free summands. These submodules intersect in zero as $j$ increases. This proves both implication criteria.
+
+For the dimension formula let $u:F\to R^a$ be the map given by the $a$ test rows. Its transpose has cokernel $F^\vee/M$, so the positive Smith exponents of $u$ are the $c_\nu$, and its nullity on the generic fibre is $f$. By \eqref{depthdictionary}, subtracting $\dim V_t(u)$ from $\operatorname{rank} F$ counts the free summands and the exponents greater than $t$.
+\end{proof}
+
+For a matrix with row depths $q_i\le s$, passing is membership in the preimage of $K(q)$ under the surjection onto $C_s$. Thus Theorem~\ref{erasureequivalence} recovers all labelled implications from the lengths for ordinary erasures, and conversely.
+
+\subsection{Precision for the Smith polynomial}
+Let $f:X\to Z$ be as in Theorem~\ref{weights}. Apply the row test to $u=f^*:\OO(Z)\to\OO(X)$. In the notation of \eqref{depthdictionary}, $z_t$ is the dimension of the space of special-fibre functions that lift to functions killed by pullback modulo $\pi^{t+1}$. These are functions on the target. The flatness test in \S\ref{symm} instead uses the coordinate ring of the group scheme $\ker f$.
+
+\begin{proposition}[Sharp precision bound]\label{p19-depth}
+Suppose the residue characteristic $p$, the generic and special ranks $m,r$ of $f^*$ and the degree $D$ of $P_{f^*}$ are known. Put
+\[
+                 b=\log_p(m/r),\qquad S=D/(p-1).
+\]
+For $b\le1$ these data determine $P_{f^*}$. For $b\ge2$, put $e=\lfloor(S-b)/2\rfloor$. Knowing $z_0,\ldots,z_e$ suffices, and for $e>0$ the last observation cannot in general be omitted.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{weights} gives $P_{f^*}/r=\prod_{i=1}^b F_{d_i}$ with $d_i>0$ and $\sum d_i=S$. This settles $b\le1$. By \eqref{depthdictionary},
+\[
+               P_{f^*}(T)\equiv r+\sum_{t=1}^{e}(z_{t-1}-z_t)T^t
+                         \pmod{T^{e+1}} .
+\]
+Divide by $r$. For $t=1,\ldots,e$ in turn, the coefficient of $T^t$ in the remaining product counts the factors of weight $t$. Divide out those factors before proceeding to $t+1$. Each division is valid modulo $T^{e+1}$ because $F_t(0)=1$.
+
+If one weight remains, its value follows by subtraction. If $c\ge2$ weights remain, each is at least $e+1$. Their total excess above this minimum is at most
+\[
+                  S-(b-c)-c(e+1)=S-b-ce\le1.
+\]
+Hence their multiset is forced, including when $e=0$.
+
+For sharpness assume $e>0$ and put $\delta=S-b-2e\in\{0,1\}$. Take $b-2$ copies of $1$ in each list and complete the two lists by
+\[
+                 (e,e+2+\delta),\qquad(e+1,e+1+\delta).
+\]
+The products agree below degree $e$ and differ at degree $e$. Realize each list by the product of the maps $C_0\to C_{d_i}$ from the proof of Theorem~\ref{realization}, which also treats $p=2$. Include the identity on a constant cyclic group of order $r$. Both targets have order $m$, so $z_0=m-r$ in each case. Equation~\eqref{depthdictionary} now gives equality through $z_{e-1}$.
+\end{proof}
+
+One may replace $D$ by the length $L$ of the torsion in the cokernel, since the symmetry of the product gives $2L=mD$. The saving comes from counting the $b$ weights before attempting to recover the $m$ individual Smith entries. Section~\ref{app14} uses a related inversion after putting the lifting problem into linear coordinates.
+
+\subsubsection{The partition count and an exact stopping rule}
+Suppose we have observed only $z_0,\ldots,z_t$. Remove the weights through $t$ as above. Subtract their number from $b$ and their sum from $S$ to obtain the number $c$ and sum $S'$ of the remaining weights. Among maps with these data, allowing the base and groups to vary, the number of possible Smith polynomials is exactly the number of partitions of
+\[
+                      S'-c(t+1)
+\]
+into at most $c$ parts. Indeed subtract $t+1$ from each remaining weight and discard zeros. Conversely pad any such partition with zeros to length $c$ and add $t+1$ to each part. The resulting factors change no coefficient through degree $t$, and distinct lists give distinct products by Theorem~\ref{weights}.
+
+All completions occur over a single sufficiently ramified discrete valuation ring of mixed characteristic. Use the cyclic products in the proof, including the identity factor of order $r$. Append to the target a constant cyclic group of order $(r+z_0)/m$ and take zero in that coordinate. This order is integral since $r+z_0=|Z|$ and the generic image has order $m$. Indeed the quotient by its translation action is covered by the generic target with degree $m$ as in \S\ref{symm}, even if the image is not normal. The enlarged target gives the prescribed $z_0$, and equality of the coefficients through $t$ gives the other $z_j$. Thus recovery is complete precisely when $c\le1$ or $S'-c(t+1)\le1$. Otherwise the one-part partition and the partition obtained by splitting off a unit give different answers.
+
+The count is unchanged if we require a sum of $l$ subgroups and $b\le(l-1)v_p(r)$. The construction in Theorem~\ref{realization} gives each completion with ambient order $m$. Appending the same extra target factor restores $z_0$. If the inequality fails, no such sum exists.
+
+\subsubsection{The least precision for an individual map}\label{p19-individual}
+In the same class of maps, the least positive precision at which the data determine the polynomial depends only on the two largest weights. For $b\ge2$, write $d_1\le\cdots\le d_b$ and $a=d_{b-1}$. Given $p,m,r,D$, the least $j\ge1$ for which $z_0,\ldots,z_{j-1}$ determine $P_{f^*}$ is
+\[
+                \begin{cases}
+                   a, & d_b-a\le1,\\
+                   a+1,& d_b-a\ge2.
+                \end{cases}
+\]
+Indeed at precision $j<a$ the last two weights each exceed $j$, so the excess in the partition count is at least two. At $j=a$ the remaining weights all equal $a$ except possibly the largest, giving excess $d_b-a$. At $j=a+1$ at most one weight remains. The partition count proves each assertion of minimality. The stopping rule above uses only the observations, so one can apply it before knowing either of the two largest weights.
+
+For instance, the odd-prime examples in Proposition~\ref{threeweights} have weights $(1,1,3)$ and $(1,2,2)$. Both require precision two. The single difference $z_0-z_1$ distinguishes them, since the coefficient of $T$ is respectively $2p^3$ and $p^3$.
+
+\Needspace{30\baselineskip}
+\subsection{The direct product obstruction}\label{p7-sec1}
+Consider a natural rule that squares scalars fourteen times on $\F_{32}$ and squares $t$ twice in $\F_2[t]/(t^5)$. On the direct product the two projections prescribe the answer independently. In the tensor product $\F_{32}[t]/(t^5)$ we can compare the two prescriptions on $zt$. Multiplicativity gives $z^{16}t^4$, whereas substituting $zt$ for $t$ gives $z^4t^4$. They disagree for every $z$ outside $\F_2$.
+
+Both factors have dimension five over $\F_2$, and their tensor product has dimension twenty-five. Theorem~\ref{p1-1} shows that this cost is unavoidable. The two prescriptions extend to a natural rule on all commutative
+algebras through dimension twenty-four. Thus each field test and each
+nilpotent test can succeed on its own. The obstruction needs an
+algebra on which the two inputs can be multiplied.
+
+\subsection{Dependence on the choice of test}\label{p7-sec4}
+Three distinctions recur. In Section~\ref{app5} an unmarked comparison isomorphism determines the ring, although the zero map preserves every true comparison. In Section~\ref{app6} the orders on all powers can miss a square ideal class that points detect. In Section~\ref{app20} two integral reductions preserve the common scalars but give generated algebras of dimensions seven and nine. The maps allowed, the labels retained and the products tested each affect what can be recovered.
+
+\subsection{Scope of the implication results}\label{p7-sec2}
+Sections~\ref{app3} and~\ref{app4} decide implication for specified families of laws by finite linear calculations. The restriction on the laws matters. Perkins exhibited seven laws in two variables for one binary operation whose consequences admit no decision algorithm \cite{7-b4}. Nor does the ability to enumerate proofs decide truth in standard arithmetic. A decision procedure would enumerate a consistent complete theory extending elementary arithmetic, contrary to incompleteness \cite{7-b3}.
+
+Proof length is a separate question. Under the hypotheses of the Ehrenfeucht--Mycielski theorem \cite{7-b5}, adding one axiom can shorten proofs of common theorems by more than any computable bound in terms of the new proof length. The costs below count dimensions of test algebras. They give no bounds on shortest formal proofs.
+
+\par\endgroup
+
+\begingroup
+
+\section{Finite tests for powers of Frobenius}\label{app1}
+\subsection{Operations determined by maps}\label{p1-sec1}
+On a finite field every endomorphism over the base field is a power of Frobenius. A nilpotent element introduces a second choice. Theorem~\ref{p1-1} determines the least dimension at which a single exponent is forced on a prescribed range. Theorem~\ref{p1-2} gives the threshold for forcing the identity by adding one triangular algebra. If one pays for each test separately, Theorem~\ref{p1-cost} computes the minimum total dimension under a condition on the possible exponents.
+
+\subsection{Natural endomorphisms on all commutative algebras}\label{p1-sec2}
+First let $T$ be a natural family of $\F_q$-algebra endomorphisms on all commutative $\F_q$-algebras. Compatibility with evaluation at $a$ forces $T_A(a)=P(a)$ for $P=T_{\F_q[X]}(X)$. In $P(XY)=P(X)P(Y)$ the mixed coefficients vanish, so $P(1)=1$ and $P(0)=0$ give $P=X^m$ for $m>0$. Write $m=p^a b$ with $p\nmid b$. For $b>1$ the intermediate term $bX^{p^a}$ in $(1+X)^m$ contradicts additivity. Finally $x^{p^a}$ fixes $\F_q$ precisely when $p^a$ is a power of $q$. These powers all work \cite{1-b5}. The proof uses polynomial rings of infinite dimension. 
+
+\subsection{A sharp dimension bound}\label{p1-sec3}
+Fix $k=\F_q$ for a prime power $q$. All algebras are nonzero, associative, unital and finite-dimensional over $k$. All maps are unital $k$-algebra homomorphisms unless stated otherwise. Write $\C_D$ for the commutative algebras of dimension at most $D$, with \emph{all} maps between them. A rule is an endomorphism $T_A$ of each object with
+\[
+                       gT_A=T_Bg\qquad(g:A\longrightarrow B).
+\]
+This is a natural endomorphism of the identity functor. A profile records the whole rule restricted to $\C_d$, where $2\le d\le D$. We ask how many profiles extend to $\C_D$. On commutative algebras $F(x)=x^q$ is a rule, as is every iterate $F^j$ with $j\ge0$.
+
+The example over $\F_2$ has $d=5$. The field and the truncated polynomial algebra both belong to $\C_5$. Their tensor product first belongs to $\C_{25}$.
+
+\illustration{scalar}{Two evaluations of $T(zt)$ in $\F_{32}[t]/(t^5)$. Since the fourteenth iterate on $\F_{32}$ equals the fourth, the lower path gives $z^{16}t^4$. The paths agree precisely for $z\in\F_2$.}
+
+\begin{theorem}[Commutative tests]\label{p1-1}
+Put
+\[
+ h=\lceil\log_q d\rceil,\quad s=q^{h-1},\quad
+ Q=\max\{\ell^a\le d:\ell\text{ prime},\ a\ge1\},\quad
+ L_m=\operatorname{lcm}(1,\ldots,m).
+\]
+In particular $s<d\le qs$. The least $D$ for which every rule on $\C_D$ agrees on $\C_d$ with a single power $F^j$ is
+\[
+                       {D_{\rm c}=(s+1)Q.}
+\]
+\end{theorem}
+The exponent may depend on the rule, and agreement is required only on $\C_d$. The factors $s+1$ and $Q$ have separate origins. The first is the least length at which the last visible nilpotent power survives. The second is the largest prime power needed to determine the field exponent modulo $L_d$.
+
+\subsubsection{Field elements} Write $k_f=\F_{q^f}$. On $k_f$ the rule is $F^{a_f}$ for a unique residue $a_f\bmod f$ \cite{1-b1}. Inclusions of subfields give agreement modulo $\gcd(f,g)$ for $a_f,a_g$. The Chinese remainder theorem therefore supplies one exponent $a\bmod L_D$ on all fields in range.
+
+\subsubsection{Nilpotent elements} Let $R_b=k[t]/(t^b)$. Write $T_{R_d}(t)=P(t)=\sum_{i=1}^{d-1}c_it^i$. Evaluation at $x$ forces $T_A(x)=P(x)$ whenever $x^d=0$, even on larger tested objects.
+
+Every commutative algebra in the test is a product of local rings \cite{1-b2}. In a local factor $A$ with residue field $k_f$, the roots of $X^{q^f}=X$ form a canonical copy of $k_f$. Indeed, iterating the $q^f$-power on a lift stabilizes since the error is nilpotent. Two fixed lifts coincide by raising their nilpotent difference to high powers. Thus $x=u+n$ uniquely, with $u\in k_f$ and $n$ nilpotent. This splitting respects local maps. Consequently $T_A(u+n)=F^a(u)+P(n)$ on each local factor of each algebra in $\C_d$. The exponent $a$ and the polynomial $P$ determine the entire restriction. The remaining issue is their compatibility.
+
+\subsection{Compatibility of the two exponents}\label{p1-sec4}
+\begin{proof}[Proof of Theorem~\ref{p1-1}] \emph{The nilpotent polynomial.} Assume $D\ge H=\max(hd,2s+1)$. In $k_h[t]/(t^d)$ compute the image of $ut$ first by evaluation, then by multiplicativity. For every $u\in k_h$,
+\[
+                \sum_i c_i u^i t^i = u^{q^{a_h}}\sum_i c_i t^i,
+                   \qquad 0\le a_h<h.
+\]
+Each surviving $i$ equals $q^{a_h}$ modulo $q^h-1$ because $k_h^\times$ is cyclic. Both lie between $1$ and $q^h-1$. Therefore $P=0$ or $P=ct^r$ with $r=q^j<d$. In the latter case use $R_{2r+1}$. Its image of $t$ agrees with $P$ in degrees below $\min(d,2r+1)$ by reduction. Comparing $t^{2r}$ in $T(t^2)=T(t)^2$ gives $c=c^2$, so $c=1$.
+
+\emph{Matching the exponents.} For $P=t^r$, repeat the scalar test on $k_f[t]/(t^{r+1})$. It forces $a_f\equiv j\pmod f$ whenever $f(r+1)\le D$. At $D=(s+1)Q$ this includes all prime powers at most $d$, so $a\equiv j\pmod{L_d}$. Hence $T=F^j$ on $\C_d$. If $P=0$, choose an exponent at least $h$ in the field residue class modulo $L_d$. It kills all nilpotents on $\C_d$.
+
+\emph{Range of the parameters.} $Q>d/2$ by powers of two. Also $s+1\ge2h$ except for $q=2$ and $h=2,3$, where direct substitution for $3\le d\le8$ gives $hd\le(s+1)Q$. Finally $Q\ge2$ gives $2s+1\le(s+1)Q$.
+
+\emph{Sharpness.} For any $r=q^j<d$ and $a\ge0$ agreeing with $j$ modulo $L_{\lfloor D/(r+1)\rfloor}$, set on each local factor
+\begin{equation}\label{ring:frobeniuspower}
+                        T(u+n)=u^{q^a}+n^r.
+\end{equation}
+If some $n^r\ne0$, then $1,n,\ldots,n^r$ are independent over $k_f$ and $f(r+1)\le D$. The exponents agree on $k_f$, so \eqref{ring:frobeniuspower} is $F^j$ there. Otherwise it is the residue projection followed by $F^a$ and the coefficient inclusion. The formula commutes with every map by the canonical splitting and product projections. Take $r=s$, $j=h-1$, $a=j+L_{Q-1}$ at $D=(s+1)Q-1$. The test $R_{s+1}$ forces exponent $j$, while $k_Q$ disagrees since $Q\nmid L_{Q-1}$. Restriction gives the same counterexample at every smaller admissible bound.
+\end{proof}
+
+\subsubsection{Counting restrictions} For $D\ge H$, the number of profiles is exactly
+\[
+                 L_d+\sum_{j=0}^{h-1}\frac{L_d}{L_{\min(d,\lfloor D/(q^j+1)\rfloor)}}.
+\]
+The term $L_d$ counts the rules killing nilpotents. For $P=t^{q^j}$ the possible differences $a-j$ are exactly the kernel of the reduction
+\[
+ \Z/L_d\Z\longrightarrow\Z/L_{\min(d,\lfloor D/(q^j+1)\rfloor)}\Z
+\]
+by the scalar test and \eqref{ring:frobeniuspower}. Thus the count and the sharp cutoff follow from the same calculation. More generally, once $j$ is fixed, comparing on a list of permitted residue degrees $f\le d$ divides the number $L_d$ of initial choices by their least common multiple. If the previous least common multiple was $l$, adding degree $f$ divides the number of choices by $f/\gcd(f,l)$.
+
+\subsubsection{All finite algebras at once}
+On all commutative $\F_q$-algebras, \S\ref{p1-sec2} gives only ordinary Frobenius powers. On the finite ones the natural endomorphisms form the free profinite monoid on one generator, with agreement on finite lists as its topology \cite{1-pin}.
+
+Indeed Theorem~\ref{p1-1} says that ordinary powers are dense. The monoid is compact, being cut out by closed equations in a product of finite sets, taking one algebra per isomorphism class. Two distinct exponents $a,b$ agree through dimension $d$ exactly when
+\[
+               a,b\ge h,\qquad a\equiv b\pmod{L_d}.
+\]
+Test $t$ in $R_d$ and then the fields, and use the local splitting for sufficiency. These quotients are cofinal among all finite monogenic quotients, since a power sequence in a finite monoid is eventually periodic. This proves the assertion. Concretely the additional maps kill nilpotents and act on all residue fields by a compatible system of exponents in $\widehat{\Z}$. Even exponent zero in this last group gives a projection, distinct from the identity on the dual numbers.
+
+\subsection{Two ways to force the identity}\label{p1-sec5}
+Let $U=\uT$ be the algebra of upper triangular $2\times2$ matrices over $k$. Adjoin $U$ to $\C_D$ with all maps to, from and within it. Its dimension is three. The cutoff $D$ bounds the commutative objects, and the extra object is always present.
+
+\begin{theorem}[A triangular algebra]\label{p1-2}
+The least $D\ge d$ forcing the restriction of every such rule to $\C_d$ to be the identity is $2Q$. The same cutoff holds if one tests \emph{all} associative $k$-algebras through dimension $D$. In this second version identity holds even on all associative algebras through dimension $d$.
+\end{theorem}
+
+\begin{proof}
+The projections fix $k\times k$ pointwise. Mapping $(1,0)$ to an arbitrary idempotent shows that all idempotents are fixed. In $U$ the product $E_{11}(E_{22}+E_{12})=E_{12}$ shows that $E_{12}$ is fixed as well. Embed $R_2$ by $t\mapsto E_{12}$ and then evaluate $t$ on any square-zero element. All such elements are fixed.
+
+Thus the square-zero product law and normalization hold on the commutative tests. At $D=2Q$, Proposition~\ref{p2-onepower} below gives identity on $\C_d$: its affine and power identities hold for algebra endomorphisms. Only its sharpness argument uses the construction below.
+
+For an associative algebra of dimension at most $d$, every element lies in a commutative subalgebra $k[x]$ of dimension at most $d$. It remains to prove sharpness.
+
+\smallskip\noindent\emph{Sharpness for associative algebras.}
+Write $E=k_Q$. Below dimension $2Q$, a copy of $E$ inside an associative algebra $A$, even with its own identity $e$, splits as a direct factor. Indeed, $eA$ and $Ae$ are respectively a left and a right vector space over $E$. Each contains $E$ and has dimension less than $2Q$ over $k$. Both must equal $E$. Consequently $ea=eae=ae$ for all $a$ and $A=E\times(1-e)A$, allowing a zero complement.
+
+The same splitting occurs for any surjection $A\to E$. Lift a field generator to $x\in A$. Its minimal polynomial is divisible by the degree-$Q$ irreducible polynomial of the generator, exactly once by the dimension bound. The Chinese remainder theorem in $k[x]$ supplies the copy of $E$ above, mapping onto the quotient.
+
+On every such algebra, act by $F^{L_{Q-1}}$ on its $E$ factor if present and by the identity elsewhere. The factor is unique when present, since two distinct central field factors would already cost $2Q$. This twist is nontrivial on $E$ and trivial on every proper subfield. A homomorphism out of the factor either kills it or embeds it as the target's $E$ factor. A map into an $E$ factor has image in a proper subfield or is the surjection just handled. These observations prove naturality, including for noncommutative algebras. The twist survives through $2Q-1$ and changes $E$ in the target range. This proves both lower bounds.
+\end{proof}
+
+\subsubsection{A test in mixed characteristic}
+Take $q=p$ prime. Keep commutative tests and adjoin the single ring
+\[
+              B=(\Z/p^2\Z)[z]/(pz,z^2)
+\]
+using unital ring maps. It has $p^3$ elements. The two endomorphisms $z\mapsto0$ and $z\mapsto p$ force $T_B(z)=z$. Indeed, if $T_B(z)=a+bz$, commuting with the first gives $a=0$, and commuting with the second gives $bp=p$ modulo $p^2$. Reduction to $R_2$ now forces identity there, so the upper bound $2Q$ follows as before.
+
+The twist used above extends by identity on $B$. Every map from $B$ to characteristic $p$ factors through $R_2$, and no unital map goes back. This proves the same sharp cutoff. A smaller finite ring of characteristic $p^2$ has to be $\Z/p^2\Z$, whose maps to characteristic $p$ see only prime scalars. It cannot even exclude ordinary Frobenius.
+
+The common condition is that every admissible rule must fix the dual numbers $k[t]/(t^2)$. Either extra object forces it. Proposition~\ref{p2-onepower} recovers the same sharp cutoff for set maps satisfying much weaker identities and describes exactly when the last power test is redundant.
+
+\subsection{Choosing a few commutative tests}\label{p1-sec6}
+The upper triangular algebra discards nonidentity Frobenius powers. To preserve the whole family, start with $\C_d$ and add any finite collection of commutative test algebras, with all maps among the old and new objects. Charge the sum of the dimensions of the added algebras. We compute the least cost forcing agreement on $\C_d$ with a single Frobenius power.
+
+\begin{theorem}[Total dimension]\label{p1-3}\label{p1-cost}
+For each prime $\ell\le d$ let $b_\ell$ be its largest power at most $d$. Put $B=\{b_\ell:b_\ell>d/(s+1)\}$ and $b_*=\min B$. Assume that
+\[
+ \text{every } n\in(s,d)\text{ with } n\equiv1\bmod(q-1)
+       \text{ satisfies }\quad p^{v_p(n)}<\min(q,d-n) .
+\]
+Then the minimum total added dimension is
+\[
+      (s+1)\sum_{b\in B}b+
+         \begin{cases}
+           \min(2s+1,sb_*),&q>2,\ d\le 2s,\\
+           0,&\text{otherwise}.
+         \end{cases}
+\]
+The hypothesis is automatic for $d\le s+q-1$, including all $d\le q$. It also holds for $s+q<d\le s+2q-2$, since the only possible $n$ is $s+q-1$ and $p\nmid n$ when $s>1$.
+\end{theorem}
+
+The two costs have different origins. One forces agreement of exponents. The other rules out multiplication by an unwanted scalar on nilpotents.
+
+\begin{proof}
+Call a local factor of residue degree $f$ relevant if some nilpotent $n$ has $n^s\ne0$. It costs at least $(s+1)f$. The original algebras supply exactly $f\le d/(s+1)$, via $k_f[t]/(t^{s+1})$. 
+
+Let $M$ be the least common multiple of all relevant residue degrees in the original and added tests. Write $s=q^j$. If some $b_\ell\nmid M$, use \eqref{ring:frobeniuspower} with $r=s$ and $a=j+M$. Where the nilpotent term survives this is $F^j$, and elsewhere it is the field rule followed by the coefficient inclusion. It commutes with all maps, yet the choices on $R_{s+1}$ and $k_{b_\ell}$ disagree. Hence every $b_\ell$ must divide a relevant degree. Assign each $b\in B$ to an added factor covering it. Distinct assigned powers are coprime, so the product of the powers assigned to one factor divides $f$ and is at least their sum. Summing gives the first term.
+
+Suppose $q>2$ and $d\le2s$. At least one local factor must have dimension at least $2s+1$ over its residue field. Otherwise choose $c\in k\setminus\{0,1\}$ and use the rule
+\[
+                         u+n\longmapsto u^s+c n^s.
+\]
+It is additive. In every factor $\m^{2s}=0$, so the products of two $s$th powers of nilpotents vanish and the rule is multiplicative. The canonical splitting makes it natural. Its value at $t$ in $R_{s+1}$ rules out every Frobenius power. A factor of the required size must be added, since $d\le2s$. If it has no assigned power its extra cost is at least $2s+1$. Otherwise its cost exceeds the amount charged above by at least $sf\ge sb_*$.
+
+For each $b\in B$ add $k_b[t]/(t^{s+1})$. We may use $t^2$ instead of $t$ if the length is increased to $2s+1$ below. Since $Q\in B$ and $q^Q>s$, the scalar test at degree $Q$ leaves at most one term $ct^{q^i}$ through degree $s$.
+
+Every exponent in $P$ is $1$ modulo $q-1$ by scaling over $k$. For any further exponent $n>s$, put $v=p^{v_p(n)}$. In the identity
+\[
+             P(t+ut^2)-P(t)-P(ut^2)=0\qquad(u\in k)
+\]
+its first possible contribution is $(n/v)c_n u^v t^{n+v}$. Indeed $n$ is not a power of $p$, since a power of $p$ congruent to $1$ modulo $q-1$ is a power of $q$. Since $v\le q-1$, higher admissible exponents cannot contribute at this degree, as they start at least $q-1$ later. Thus the first surviving extra exponent is impossible. The terms through degree $s$ give no contribution by additivity. This leaves $P=0$ or $P=ct^{q^i}$. In the latter case comparison on each required field factor forces $a_{b_\ell}\equiv i\bmod b_\ell$.
+
+For $q=2$ we already have $c=1$. If $d>2s$, $R_{2s+1}$ is already present. In the remaining case either add $R_{2s+1}$ or increase the length of the factor of degree $b_*$ to $2s+1$, whichever costs less. In a factor of length $2s+1$ write $T(t)=W(t)$. The endomorphism $t\mapsto t^2$, evaluation from $R_{s+1}$, and multiplicativity give
+\[
+                    W(t^2)=T(t^2)=P(t^2)=W(t)^2 .
+\]
+Thus $W$ agrees with $P$ through degree $s$. For $r=q^i$, comparing degree $2r$ gives $c=c^2$. In the lengthened field factor evaluation on $ut^2$ gives the same scalar comparison as above, since $(t^2)^s\ne0$. If $P=0$, choose a sufficiently large exponent as in Theorem~\ref{p1-1}.
+\end{proof}
+
+For $q=2,d=5$ the degrees $3,4,5$ cost $15+20+25=60$. For $q=3,d=4$ the degrees $3,4$ cost $28$, and a separate factor of dimension seven is cheaper than lengthening either one. Both examples charge only added dimensions.
+
+The first term is a lower bound without the hypothesis on $n$. The substitution proof is what allows the short field tests to control all degrees below $d$. For example it applies at $q=5,d=11$, where the only extra exponent to eliminate is $9$.
+
+\subsection{Inverting Frobenius}\label{p1-sec7}
+We now leave the bounded-dimensional problem. Let $R$ be a commutative ring of characteristic $p$. To receive maps from perfect rings (rings on which Frobenius is invertible), form
+\[
+ B(R)=\{(x_0,x_1,\ldots):x_i\in R,\ x_{i+1}^p=x_i\}.
+\]
+It is a ring with coordinatewise operations. The shift inverts Frobenius. Every map $g:S\to R$ from a perfect ring factors uniquely through $B(R)\to R$, the projection to coordinate zero. Its $i$th coordinate must be $g(x^{1/p^i})$ on $x\in S$. This requirement determines $B(R)$ up to unique compatible isomorphism.
+
+\subsubsection{The approximation condition for perfectoid fields}
+Let $K$ be a complete rank-one nonarchimedean field of mixed characteristic $(0,p)$, valuation $v(p)=1$, and valuation ring $\OO$. Ask for a uniform positive gain in relative accuracy,
+\begin{equation}\label{ring:perfectoidtest}
+  \exists c>0\quad\forall a\in\OO\setminus\{0\}\quad
+  \exists b\in\OO\qquad v(a-b^p)\ge v(a)+c.
+\end{equation}
+This is equivalent to Scholze's perfectoid field condition \cite{1-b4}. Indeed \eqref{ring:perfectoidtest} forces $v(a)=pv(b)$, so the value group is $p$-divisible and nondiscrete. Apply \eqref{ring:perfectoidtest} successively to the errors. After at most $\lceil1/c\rceil$ steps any integral element is a sum of $p$th powers modulo $p$, hence a single $p$th power there.
+
+Conversely assume nondiscreteness and surjectivity of Frobenius on $\OO/p$. Every value in $[0,1)$ is divisible by $p$ in the value group by lifting modulo $p$. Such values generate the group by division with remainder by any fixed value in $(0,1)$. Choose $z$ with $pv(z)=v(a)$. Approximate the unit $a/z^p$ modulo $p$ by a $p$th power and rescale to get \eqref{ring:perfectoidtest} with $c=1$. \qed
+
+For $R=\OO/p$ the ring $B(R)$ is the integral tilt \cite{1-b4}. The choice of valued fields, relative accuracy and the direction of the universal property are extra inputs. The equivalence above concerns the field criterion alone.
+
+\subsection{Enumerating compatible Frobenius exponents}\label{p1-sec8}
+For prime $q$, \texttt{exhaust.py} enumerates the field exponent modulo $L_D$ and the nilpotent polynomial modulo $t^D$. Scalar compatibility requires $i\equiv q^a\bmod(q^f-1)$ for each nonzero $c_i$ with $f(i+1)\le D$. This suffices since $n^i\ne0$ costs at least $f(i+1)$ dimensions.
+
+For the two remaining defects $P(X+Y)-P(X)-P(Y)$ and $P(XY)-P(X)P(Y)$ work in $S=k[X,Y]/(X,Y)^D$. A defect $g$ survives in dimension at most $D$ exactly when some linear form $w$ satisfies
+\[
+       w(g)\ne0,\qquad \rk\big(w(uv)\big)_{u,v\ {\rm monomials\ in}\ S}\le D.
+\]
+Indeed a witness gives $w$ by evaluation followed by a linear form, since $\m^D=0$. Conversely the radical of the pairing is an ideal. Its quotient is a local witness of dimension equal to the rank. Together the three tests suffice by expanding sums and products using the field splitting of \S\ref{p1-sec3}.
+\needspace{12\baselineskip}\subsubsection{Selected exact counts}
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+$q$ & $D$ & All rules & Profiles at $d=2$ & Profiles at $d=3$ \\ \midrule
+2 & 3 & 24 & 4 & 24 \\
+2 & 4 & 72 & 3 & 18 \\
+2 & 5 & 300 & 3 & 15 \\
+2 & 6 & 400 & 3 & 10 \\
+3 & 4 & 54 & 3 & 9 \\ \bottomrule
+\end{tabular}
+\end{center}
+For $q=2,d=5$, the formula gives 72 profiles for $15\le D\le19$, then 67 for $20\le D\le24$, then 63 from 25 onward. In $\F_{32}=\F_2[z]/(z^5+z^2+1)$, the failing product $zt$ at 25 asks for $z^4t^4=z^{16}t^4$. The coefficients differ for 30 of the 32 scalars. \texttt{audit.py} verifies this failure directly and checks the count against 188 scalar enumerations. The exhaustive search went only through $D=6$ for $q=2$.
+
+\par\endgroup
+
+\begingroup
+
+\section{Multiplication by square-zero elements}\label{app2}
+We restrict multiplication tests to pairs $(x,y)$ with $y^2=0$. If the operation distinguishes one nonzero infinitesimal from zero, Theorem~\ref{p2-1} gives the identity through half the tested dimension. Theorem~\ref{p2-3} computes the cost of selecting individual algebras, and Proposition~\ref{p2-onepower} explains how to recover the sharper cutoff of Theorem~\ref{p1-2}.
+
+\subsection{The arity of subtraction}\label{p2-sec1}
+First consider a different restriction on the inputs. Three variables suffice to axiomatize abelian subtraction. With only two, even the full set of valid identities admits a nonassociative example.
+
+\subsubsection{One operation, one equation, three variables}
+Take a nonempty set and an arbitrary binary operation $*$. Tarski's 1938 characterization of abelian groups \cite{2-b1} says that one equation suffices,
+\[
+                        x*(y*(z*(x*y)))=z. \tag{T}
+\]
+Then $0=x*x$ is independent of $x$, $-y=0*y$ and $x+y=x*(0*y)$ give an abelian group with subtraction $*$. Conversely abelian subtraction satisfies (T).
+
+\subsubsection{The limit of two variables}
+Add an identity $e$ to the points of $V=\F_3^n$, keeping $e$ distinct from the vector zero. Define
+\[
+         x*x=e,\qquad x*y=-x-y\quad(x,y\in V,\ x\ne y).
+\]
+Products involving $e$ use the identity law. This is the Steiner loop of the affine space \cite[Remark~3]{2-b2}, \cite[Proposition~3.1]{2-b3}. Two distinct points and the third point on their line, together with $e$, form the four-element group $\F_2^2$. Inside it, subtraction equals addition. Every pair lies in such a group or a smaller one, so \emph{every} identity in at most two variables valid for abelian subtraction holds, no matter how long the identity.
+
+\illustration{steiner}{The three points on the solid line in $\F_3^2$ generate a four-element group after adjoining $e$. The point $z$ is outside that group. The square on the right records the two generators of the group.}
+
+For noncollinear points, $(x*y)*z=x+y-z$ whereas $x*(y*z)=-x+y+z$. These differ since $x\ne z$. All other triples belong to an associative subloop. With $v=3^n$, the exact fraction of failures among ordered triples is
+\[
+                       \frac{v(v-1)(v-3)}{(v+1)^3}\longrightarrow 1.
+\]
+There are $v$ choices for the first point, $v-1$ for the second and $v-3$ off their line for the third. In a Steiner loop $x*(x*y)=y$, so (T) on $(x,y,z)$ is equivalent to associativity on $(y,x,z)$ and fails just as often.
+
+The minimum is therefore three if cost means the largest number of distinct variables in any equation and the language contains only $*$. Even infinitely many two-variable identities cannot replace that third input.
+
+\subsection{Recovering an origin}\label{p2-sec2}
+Use the symbol $-$ for an unknown binary operation. Assume just
+\begin{equation}\label{ring:subtractionlaw}
+       x-(x-y)=y,\qquad (x-z)-(y-z)=x-y.
+\end{equation}
+The first says that $y\mapsto x-y$ undoes itself. The second says shifting both arguments leaves their difference unchanged. Ordinary subtraction in an abelian group has both properties.
+
+Setting $x=y$ in the second identity makes $a-a$ constant, since $z\mapsto x-z$ is onto. Call this constant $0$. Then $x-0=x$. Put $I(x)=0-x$ and $x+y=x-I(y)$. The identities give $I^2=1$ as maps, $I(y-x)=x-y$ and $(x-y)+y=x$. Consequently $0$ is a two-sided identity and $I$ gives two-sided inverses. Shifting $x$ and $I(z)-y$ by $I(y)$ gives
+\[
+           (x+y)+z=x-(I(z)-y)=x-I(y-I(z))=x+(y+z).
+\]
+In this group the first identity reads $x+y+I(x)=y$, which proves commutativity.
+
+\subsubsection{Dependence on the chosen primitive}
+For $[x,y,z]=x-y+z$ on $\Z$ every translation is a symmetry. Thus no parameter-free formula names zero. Choosing $o$ restores the group law $[x,o,z]$ with origin $o$. All choices are isomorphic.
+
+\subsection{The square-zero product law and the dimension bound}\label{p2-sec3}
+Take all nonzero commutative unital algebras $A$ of dimension at most $D$ over a field $k$. A rule assigns a set map $T_A:A\to A$ to each algebra. It must commute with every unital $k$-algebra map $g:A\to B$, so $gT_A=T_Bg$. The maps $T_A$ need not be additive.
+
+Set $E=k[t]/(t^2)$ and require $T_E(t)\ne T_E(0)$. This says the rule can distinguish one nonzero infinitesimal from zero. The only product law we require is
+\[
+                  T_A(xy)=T_A(x)T_A(y)\qquad\text{if }y^2=0. \tag{W}
+\]
+
+\begin{theorem}[Propagation]\label{p2-1}
+For $D\ge4$, among natural set maps, the two conditions above are equivalent to being the identity on every algebra of dimension at most $\lfloor D/2\rfloor$.
+\end{theorem}
+
+\begin{proof} Suppose first that (W) holds and $T_E(t)\ne T_E(0)$. Naturality gives $T_A(0)=c\cdot1$ where $c=T_k(0)$. Putting $y=0$ gives $c=cT_A(x)$ for every $x$. A nonzero $c$ would force every function to be constant one. Thus $c=0$. Reduction $E\to k$ then gives $T_E(t)=bt$ with $b\ne0$. Sending $t$ to any square-zero $y$ shows $T(y)=by$.
+
+For $2\dim A\le D$, test $B=A[\epsilon]/(\epsilon^2)$. Naturality along the inclusion of $A$ and (W) give
+\[
+                   bx\epsilon = T_B(x\epsilon)=T_A(x)b\epsilon.
+\]
+Comparing coefficients proves $T_A(x)=x$. In particular $b=1$ for $D\ge4$.
+
+\emph{Converse.} Suppose the identity holds through $\lfloor D/2\rfloor$. Then $E$ is fixed, hence all square-zero elements are fixed. For $y\ne0$, $y^2=0$, multiplication by $y$ has image $Ay$ contained in its kernel $\operatorname{Ann}(y)$. Thus
+\[
+        \dim A/\operatorname{Ann}(y)=\dim Ay\le\tfrac12\dim A.
+\]
+The quotient is fixed. Naturality yields $T_A(x)y=xy$. Both $y$ and $xy$ are fixed, proving (W). The case $y=0$ is immediate.
+\end{proof}
+
+The only part of $x$ that multiplication by $y$ detects is its class modulo $\ker m_y$, where $m_y(x)=xy$.
+
+\illustration{rankbound}{Each arrow sends a basis vector to a different vector killed by $m_y$. The unpaired vectors in the kernel cost dimension without increasing the rank. For $A[\epsilon]/(\epsilon^2)$ with $y=\epsilon$ there are no unpaired vectors.}
+
+\subsection{Counting the remaining choices}\label{p2-sec4}
+Let $k=\F_q$. Define $L_b(X)$ and $N_b$ by
+\[
+ L_b(X)=\prod_{i=1}^b(X^{q^i}-X),\qquad
+ N_b=\deg L_b=\sum_{i=1}^b q^i .
+\]
+A profile through dimension $d$ records the restriction of the rule to \emph{all} algebras up to that dimension. Two profiles differ if they differ on a single element of one algebra.
+
+\subsubsection{Reduction to finitely many polynomial identities}
+A natural rule through dimension $D$ is evaluation of a polynomial $P$ modulo $L_D$. Indeed its values on $X$ in $k[X]/(g)$ for monic $g$ of degree $1$ through $D$ agree under divisibility. The Chinese remainder theorem gives $P$ modulo their lcm. This is $L_D$, since a degree-$f$ irreducible occurs $\lfloor D/f\rfloor$ times, once in $X^{q^i}-X$ whenever $f\mid i$ \cite{2-b4}. The minimal polynomial of any input has degree at most $D$, so these evaluations suffice. Conversely every polynomial is natural.
+
+\begin{theorem}[Profiles]\label{p2-2}
+For $D\ge4$, $2\le d\le D$ and $b=\min(d,\lfloor D/2\rfloor)$, the number permitted by (W) and $T_E(t)\ne T_E(0)$ is
+\[
+                             {q^{N_d-N_b}}.
+\]
+\end{theorem}
+By Theorem~\ref{p2-1} the only requirement on $P$ is $P\equiv X\pmod{L_{\lfloor D/2\rfloor}}$. Reducing modulo $L_d$ proves the count and realizes every profile.
+
+\subsubsection{Sharpness for additivity} At $D=2d-1$, use
+\[
+                     P(X)=X+X L_{d-1}(X).
+\]
+It fixes every algebra through $d-1$ and fixes $t$ in $E$. The reverse argument in Theorem~\ref{p2-1} applies even when $d=2$. It uses only that all square-zero elements are fixed and the quotient by the annihilator is fixed. Here $P(t)=t$ ensures the former by naturality. For $d=2$ the entire algebra $E$ need not be fixed. In $k[t]/(t^d)$ this rule fixes $1,t$, but $P(1+t)=1+t+(-1)^{d-1}t^{d-1}$. Thus the least cutoff forcing even additivity on the target is exactly $2d$.
+
+For $q=2,d=5$, $N_5=62$ and $N_4=30$. At $D=9$ there are $2^{32}$ profiles. At $D=10$ there is one. The drop by a factor of $2^{32}$ comes from the new congruence modulo $X^{32}-X$.
+
+\subsection{The cost of a selected family}\label{p2-sec5}
+Fix $d\ge3$. Require naturality on all finite-dimensional commutative $\F_q$-algebras and fix $T_E(t)=t$. This normalization forces $T(y)=y$ whenever $y^2=0$. Choose finitely many test algebras and require (W) only there, on every eligible pair. Charge the sum of their dimensions. We seek the identity on every algebra through dimension $d$. There is no size cap on a test, and compatibility with maps is assumed throughout.
+
+\subsubsection{Detection by a family of tests}
+For a finite family $\mathcal A$ let $J$ be the least common multiple of $X^2$ and the minimal polynomials of $x$ in $A/\operatorname{Ann}(y)$ for $A\in\mathcal A$, $x\in A$ and $y\ne0$ with $y^2=0$. The number of possible restrictions through dimension $d$ is exactly
+\[
+                       q^{N_d-\deg\gcd(J,L_d)}.
+\]
+Indeed (W) says precisely that $(P(x)-x)y=0$, and evaluation in the quotient turns this into the stated divisibility condition. Normalization contributes $X^2$. The images of the multiples of $J$ modulo $L_d$ form the ideal generated by $\gcd(J,L_d)$ by B\'ezout's identity. Every admissible residue lifts to a polynomial rule on all algebras. Put $G=\gcd(J,L_d)$. A second family with modulus $J'$ imposes no further constraint on the possible restrictions exactly when $\gcd(J',L_d)\mid G$. Necessity is witnessed by the residue $P=X+G$ modulo $L_d$, lifted by B\'ezout to satisfy the first family. Thus the same gcd computes both the number of possibilities and every inclusion of the sets of possible restrictions.
+
+\subsubsection{A limit on the number of tests}
+Suppose instead that we can choose at most $m\ge1$ tests from a finite list, each at the same price. Measure the information gained by $F(\mathcal A)=\deg\gcd(J,L_d)-2$, the drop in the base-$q$ logarithm of the count. Each irreducible contributes its degree times the largest exponent seen, capped at its exponent in $L_d$, with the initial contribution of $X^2$ subtracted. A new test can therefore only lose value as the family grows. This is submodularity.
+
+Choose a test of largest gain at each step. If the optimum is $B$ and the current score is $b$, adjoining an optimal family gains at least $B-b$. Its members' separate gains sum to at least that much. Hence one step closes at least $1/m$ of the gap. Iteration gives the classical guarantee $(1-(1-1/m)^m)B$ \cite{2-greedy}. Section~\ref{app3} gives the same argument for tests of several laws. Charging by dimension leads to a different problem.
+
+Prescribe positive heights $h_f$ on a finite set of degrees.
+Say a factor reaches $(f,h_f)$ if one nonzero centre of degree $f$
+has its irreducible polynomial to exponent at least $h_f$ in the
+test modulus, before normalization.
+
+\begin{theorem}[Total cost]\label{p2-3}
+The least cost to reach every prescribed pair is
+\[
+       2\min_{\mathcal B}\sum_{B\in\mathcal B}
+               \operatorname{lcm}(B)\max_{f\in B}h_f
+\]
+over partitions of the degrees. For identity through dimension $d$
+take $h_f=r_f=\lfloor d/f\rfloor$, $1\le f\le d$. The minimum cost is
+$2\sum_{f=1}^d f r_f$. Exactly the partitions into blocks
+\[
+      B=\{g/j:1\le j\le m\},\qquad
+      j\mid g\ \ (1\le j\le m),\qquad m(d\bmod g)<g
+\]
+minimize in this case.
+\end{theorem}
+\begin{proof}
+Split into local factors \cite{1-b2}. A factor with coefficient field
+$K$ of degree $g$ has capacity
+\[
+       r=\max\bigl(\{0\}\cup
+       \{i\ge1:z^{i-1}y\ne0,\ z\text{ nilpotent},\ y^2=0\}\bigr).
+\]
+It reaches exactly $f\mid g$, $h_f\le r$. Indeed for a witnessing
+$x,y$ and irreducible $H$, the residue of $x$ is a root and
+$z=H(x)$ works by evaluation modulo $\operatorname{Ann}(y)$.
+Conversely take any root $u$ in $K$ and $x=u+z$.
+Separability makes $H(x)$ a unit times $z$. This covers all centres of
+that degree, including zero for $f=1$. Hence for identity the criterion
+$L_d\mid J$ is exactly the prescribed list, since normalization misses
+every nonzero centre.
+
+The $r$ successive powers times $y$ are independent over $K$ by
+nilpotence. The rank bound of Theorem~\ref{p2-1} charges at least
+$2gr$, attained by $K[t]/(t^{2r})$ with $z=t$, $y=t^r$ for $r>0$.
+Assign each degree to one witnessing factor. Its block costs least
+at $g=\operatorname{lcm}(B)$ and $r=\max_{f\in B}h_f$.
+
+For the dimension cutoff set $m=\max_{f\in B}g/f$. By the floor
+inequality \cite[Corollary 3.2]{2-b6},
+\[
+ \sum_{f\in B} f r_f
+ \le g\sum_{j=1}^m\frac{\lfloor dj/g\rfloor}{j}
+ \le g\lfloor dm/g\rfloor=gr .
+\]
+Equality on the right holds exactly when $m(d\bmod g)<g$.
+Then $r=m\lfloor d/g\rfloor>0$, so no summand can be omitted on the
+left. This gives exactly the stated blocks and singletons always work.
+\end{proof}
+
+\subsubsection{When a factor has the least possible size}
+The rank argument also describes equality. Suppose a local test with residue field $K$ of degree $g$ witnesses an exponent $r$ and has dimension $2gr$. Then for some polynomial $b$ of degree below $r$ it has the form
+\[
+                  K[z,y]/(y^2,\ z^r-b(z)y).
+\]
+Indeed equality forces $\operatorname{Ann}(y)=Ay$ and the quotient has dimension $r$ over the coefficient field $K$. Choose $z=h(x)$ for the witnessing irreducible. Its first $r$ powers, starting at $1$, form a basis in the quotient. Multiplying these powers by $y$ gives a basis of $Ay$. Hence $z^r=b(z)y$, and division by the monic relation proves the presentation. Conversely each such algebra has the two bases just described and witnesses exponent $r$ for every degree dividing $g$, by using a root plus $z$. The examples $b=0,1$ give the split extension and $K[z]/(z^{2r})$.
+
+\subsection{Affine compatibility and one power identity}\label{p2-power}
+The two sharp bounds $2d$ and $2Q$ in this section and Section~\ref{app1} can differ. We can recover the second bound while dispensing with additivity and with most products. Two issues are separate. A power identity controls nilpotents, and compatibility with affine maps controls translation away from zero.
+
+\begin{proposition}\label{p2-onepower}
+Fix $k=\F_q$ of characteristic $p$ and $d\ge2$. Let $Q$ be the largest prime power at most $d$. In addition to (W) and $T_E(t)\ne T_E(0)$, require
+\[
+                  T_A(ax+1)=T_A(a)T_A(x)+1
+\]
+only for $\dim_k A\le d$, $x\in A$ and $a$ in a unital subfield of degree one or prime-power degree over $k$. Impose one more equality,
+\[
+ T_{R_D}(t^m)=T_{R_D}(t)^m,\qquad R_D=k[t]/(t^D),
+ \qquad m=\begin{cases}2,&p\ne2,\\3,&p=2.\end{cases}
+\]
+Among natural set maps on the commutative algebras through dimension $D$, the least $D\ge d$ forcing identity through dimension $d$ is $2Q$.
+\end{proposition}
+\begin{proof}
+Take $D=2Q$. Theorem~\ref{p2-1} fixes every field of degree at most $Q$ and the dual numbers. Also $2Q\ge d+2$. For even $d$ use $Q>d/2$, and for $d=2n+1$ apply Bertrand's postulate between $n+1$ and $2(n+1)$ \cite{1-b3}. A first deviation $ct^i$ with $i<d$ would contribute $mc\ne0$ on the right at degree $i+m-1<2Q$, while substitution gives zero there. This fixes every nilpotent through dimension $d$.
+
+Consider a local target with coefficient field $k_f$. Each allowed subfield has degree at most $Q$, so naturality fixes its elements. Taking $a=1$ gives translation by one. Removing this translation from the displayed affine equality gives $T_A(ax)=aT_A(x)$ for the allowed scalars. Thus $T_A$ commutes with multiplication by products of their nonzero elements. Conjugating translation by one gives translation by every such product. These products span $k_f$ additively. Indeed their additive span is a finite subring containing the subfields of degrees the maximal prime powers dividing $f$. Its degree is divisible by their least common multiple $f$, so it is all of $k_f$. This proves $T_A(u+n)=u+T_A(n)=u+n$ for $u\in k_f$ and nilpotent $n$. Projections treat products.
+
+For every smaller admissible $D$, the twist in Theorem~\ref{p1-2} is a rule by algebra endomorphisms, fixes the dual numbers and changes $k_Q$. It satisfies all the stated requirements.
+\end{proof}
+
+\subsubsection{Redundancy of the power test}
+Keep $D=2Q$ and omit the power identity. Put
+\[
+         B=\{i: Q\le i<d,\ i\equiv1\pmod{q-1}\}.
+\]
+The possible profiles through $d$ are exactly the $q^{|B|}$ rules given on local factors by
+\[
+              T(u+n)=u+n+\sum_{i\in B}c_i n^i,\qquad c_i\in k.
+\]
+Indeed (W) fixes the expansion through degree $Q-1$. Scaling by $k^\times$ on $R_d$ leaves only exponents congruent to one modulo $q-1$. Substitution and the translation argument above give the formula. Conversely, use this same formula through dimension $2Q$. It is natural by the canonical splitting and satisfies (W) by Theorem~\ref{p2-1}. Wherever a correction survives the residue degree satisfies $f(Q+1)\le2Q$, hence $f=1$, so scaling by $k$ suffices for the affine condition. Evaluation at $t$ in $R_d$ distinguishes all the coefficients.
+
+Thus the power identity is redundant precisely when $B$ is empty. Otherwise, with $e=\max B$, testing the same equality on $R_{e+m}$ suffices and this length is sharp. Indeed $e+m\le d+2\le2Q$ and the coefficient argument in the proof still applies. At every shorter length the single correction $n^e$ escapes that test, since both $me$ and $e+m-1$ are at least the length.
+
+By contrast, if $Q<d$, the polynomial $X+X^d L_Q$ shows why the affine condition matters. It fixes all nilpotents through dimension $2Q$ and is the identity through $Q$, so it satisfies the power identity and (W). Yet it changes every element of degree $d$.
+
+\subsection{Independence of the hypotheses}\label{p2-sec6}
+We return to the three assumptions of Theorem~\ref{p2-1}. Without the distinction at $t$, the multiplicative power $X^{2q-1}$ fixes $k$ but sends $t$ to zero and $1+t$ to $1-t$. Without (W), $X+X^2(X-1)$ fixes $0,1,t$ but sends $1+t$ to $1+2t$. Without naturality, use the identity except on the quadratic field, where every nonzero element goes to one. There (W) only tests $y=0$.
+
+This also separates the two extra tests in Section~\ref{app1}. For multiplicative rules fixing $0,1$, naturality fixes the idempotents and hence $E_{12}=E_{11}(E_{22}+E_{12})$. In contrast, the power example for $q=p$ works on the commutative mixed-characteristic test as well.
+
+\needspace{7\baselineskip}\subsection{Checking subtraction and the square-zero tests}\label{p2-sec7}
+The program \texttt{test\_axioms.py} checks all triples for orders $4,10,28,82$, the binary polynomial lcm through degree ten, generators paired with square-zero elements in binary monogenic quotients through dimension ten, and the reduced cost problem for $3\le d\le14$. The local factors attaining the minimum are described after Theorem~\ref{p2-3}. For simultaneous tests of addition and multiplication see Proposition~\ref{p3-mixed}.
+
+\par\endgroup
+
+\begingroup
+
+\section{Implications among three polynomial laws}\label{app3}
+\subsection{The order of implications}\label{p3-sec1}
+The derivative of $t^n$ vanishes precisely when the characteristic divides $n$. In the tests below each such exponent breaks an implication. Their positions in the order recover the characteristic even when we erase the labels. A third law recovers the field size. At finite precision the same parameters occur in
+Theorem~\ref{p4-dec}, although there the second input may be any
+nilpotent. The unlabelled orders can even tell us where we stopped.
+For the first system adding the last sum test can destroy that
+information (Theorem~\ref{p3-single}).
+
+Fix $k=\F_q$ of characteristic $p$. On every nonzero finite-dimensional commutative unital $k$-algebra $A$, take a function $T_A:A\to A$. Require $gT_A=T_Bg$ for each unital $k$-algebra homomorphism $g:A\to B$. We call such a family \emph{natural}. Require also
+\[
+                     T_{k[t]/(t^2)}(t)=t .
+\]
+Sending $t$ to $y$ gives $T_A(y)=y$ whenever $y^2=0$. We assume neither additivity nor multiplicativity of $T_A$.
+
+On any chosen $A$, we may impose one or more of the following laws.
+\[
+\begin{array}{lll}
+ M(A) & T(xy)=T(x)T(y)  & x,y\in A,\quad y^2=0,\\[3pt]
+ S(A) & T(x+y)=T(x)+T(y)& x,y\in A,\quad y^2=0,\\[3pt]
+ C(A) & T(au)=aT(u)       & a\in k,\quad u\in A\text{ nilpotent}.
+\end{array}
+\]
+The last test uses every scalar of the base field.
+
+\subsubsection{Conjunctions ordered by implication}
+An element of the order is a finite conjunction of tests, including the empty one. Identify two conjunctions if precisely the same normalized natural families satisfy them. Write $U\le V$ when $V$ implies $U$, so stronger assumptions sit higher. Keep just this partial order. Write $\mathcal P_q$ for the order with $M,S$ available and $\mathcal Q_q$ when $C$ is also available.
+
+\begin{theorem}\label{p3-1}\label{p3-order}
+For finite fields of sizes $q,q'$ and characteristics $p,p'$ we have
+\[
+{\ \mathcal P_q\cong\mathcal P_{q'}\iff p=p'
+       \qquad\quad\mathcal Q_q\cong\mathcal Q_{q'}\iff q=q'\ }
+\]
+\end{theorem}
+The coefficient table in \S\ref{p3-sec3} decides each finite implication. The proof in \S\ref{p3-sec4} gives a polynomial witness for every failure. For finite lists there are two different cutoffs. Theorem~\ref{p3-single} bounds the indices of the tests, while Proposition~\ref{p3-dimensional} bounds the dimensions of the algebras. Only the latter allows two fields to become indistinguishable again when the cutoff increases.
+
+\subsection{Dependence on the characteristic}\label{p3-sec2}
+Write $M_r,S_r$ for the tests on $k[t]/(t^{2r})$. At a scalar $a$, put
+$E_a(t)=T(a+t)-a-t$. The square-zero elements form $(t^r)$. Since $T$ fixes them, the two tests ask that $E_a(t)t^r$ and $E'_a(t)t^r$ vanish, respectively. Indeed translation by $y$ with $y^2=0$ changes the error by $E'_a(t)y$, and we may substitute any nilpotent for $t$.
+
+Thus $M_r$ kills every error coefficient below order $r$, and $S_r$ kills the next one precisely when $p\nmid r$. In particular
+\[
+           M_r\land S_r\ \Longrightarrow\ M_{r+1}
+             \quad\text{holds exactly when }p\nmid r.
+\]
+For $p\mid r$ the error $(X^q-X)^r$ has zero derivative and exact order $r$ at every scalar. Multiplying its value at $t$ by $t^{r+1}$ gives a nonzero term of order $2r+1$ at the next level.
+
+\illustration{orders}{Coefficients forced to vanish at a nonzero centre in characteristic two. Both tests miss order four at $r=4$. At $r=5$ the sum test supplies order five.}
+
+\subsection{A list of coefficient conditions}\label{p3-sec3}
+Every test becomes a finite list of coefficients required to vanish. A coordinate $(f,n)$ means order $n$ at all \emph{nonzero} field elements of degree $f$ over $k$. Use $(0,n)$ for the centre zero alone. Delete $(0,0)$ and $(0,1)$ throughout because normalization already fixes them.
+
+\subsubsection{Reduction of an arbitrary algebra}
+Split $A$ into its local factors \cite{1-b2}. Projections and naturality reduce a test to all its factors. For a local factor with residue field $K=\F_{q^g}$ and maximal ideal $\m$, define
+\[
+ \begin{aligned}
+ h&=\max\{j+1:u^j\ne0,\ u\in\m,\ j\ge0\},\\
+ r&=\max\big(\{j+1:u^jy\ne0,\ u\in\m,\ y^2=0,\ j\ge0\}\cup\{0\}\big).
+ \end{aligned}
+\]
+Here $u^0=1$. By the canonical splitting of \S\ref{p1-sec3}, every input is uniquely $a+u$ with $a\in K$ and $u\in\m$.
+
+The values of $T$ at $a+t$ in $K[t]/(t^N)$ give compatible error coefficients $c_n(a)$ for every $N$. Substitution $t\mapsto u$ for large $N$ gives $T(a+u)-(a+u)=\sum_n c_n(a)u^n$. Inclusions of fields and Frobenius preserve the expansions. A nonzero centre of degree $f$ occurs in $K$ exactly when $f\mid g$ \cite{1-b1}.
+
+\subsubsection{The complete list of constraints}
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Centres & Orders $n$ required to vanish\\
+\midrule
+$M(A)$ & $f=0$ or $f\mid g$ & $0\le n<r$\\
+$S(A)$ & $f=0$ or $f\mid g$ & $1\le n\le r$ with $p\nmid n$\\
+$C(A)$ & $f=0$ & $2\le n<h$ with $(q-1)\nmid(n-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $M$ the error times $y$ must vanish. For $S$ its formal derivative times $y$ must vanish by the binomial formula. A first surviving term of order $j<r$ in either series gives $u^jy$ times a unit, nonzero for a pair attaining $r$. This proves both rows in both directions.
+
+For $C$, the difference has coefficients $(a^n-a)c_n(0)$ for $a\in k$. Since $k^\times$ is cyclic of order $q-1$ \cite{1-b1}, some scalar detects order $n\ge2$ exactly as stated. Use $u$ attaining $h$ and the same first-term argument.
+
+\subsection{Independence and counting}\label{p3-sec4}
+Write $D(U)$ for the union of the coordinates required by $U$. Then
+\[
+                   U\le V\iff D(U)\subseteq D(V).
+\]
+Suppose a coordinate lies in $D(U)\setminus D(V)$. Give it value one at a centre and its conjugates, and set all other tested error coefficients to zero. Impose normalization at zero. Over a splitting field the Chinese remainder theorem for the ideals $(X-a)^{h_a}$ realizes these expansions to the required precisions. The unique representative of degree below $\sum h_a$ is fixed by Frobenius, so lies in $k[X]$. The same reasoning realizes arbitrary conjugate-compatible data. This proves independence as well as separation.
+
+\subsubsection{The number of independent rules}
+The same argument counts distinct restrictions to all algebras of dimension at most $d$. Let $w_0=1$ and let $w_f$ count the nonzero elements of degree $f$ in $\overline k$. Among the coordinates
+\[
+ (0,n),\quad 2\le n<d,\qquad
+ (f,n),\quad 1\le f\le d,\quad 0\le n<\lfloor d/f\rfloor,
+\]
+delete $D(U)$. The number of restrictions of rules satisfying $U$ is
+$q^{\sum_{(f,n)\ {\rm remaining}} w_f}$. In fact each orbit of length $f$ contributes one free value in $\F_{q^f}$. Every listed order can be read on $\F_{q^f}[t]/(t^{n+1})$, using $k$ at zero. Conversely a nilpotent of index $h$ at a centre of degree $f>0$ needs dimension at least $fh$ by independence of its first $h$ powers over the lifted field. This is the dimension bound of Section~\ref{app2}. Unseen coefficients required by $U$ may all be set to zero.
+
+Two consequences distinguish counting from implication. First, each test covers a set of coordinates with weights $w_f$. A coefficient already covered contributes nothing the second time. Thus the equal-cost selection bound in Section~\ref{app2} applies even when the laws are mixed.
+
+Second, a single count recovers the field size. With no tests and $d=2$ the exponent is
+\[
+            2(q-1)+(q^2-q)=q^2+q-2.
+\]
+There are two coefficients at each nonzero scalar and one at each centre of degree two, counted with its conjugates. The number $q^{q^2+q-2}$ increases strictly with $q$. The order of the first two families alone will remember only the characteristic.
+
+\subsubsection{Realizing the coordinate sets}
+Write $M_{g,r}$ and $S_{g,r}$ for the first two rows on $\F_{q^g}[t]/(t^{2r})$ for $g,r\ge1$. Here the maximum defining $r$ is attained by $u=t,y=t^r$. Write $C_h$ for the scalar row on $k[t]/(t^h)$. Every nonempty row in Section~\ref{p3-sec3} has one of these forms. Thus the entire order consists of finite unions of these sets of coordinates.
+
+In this description the first two rows depend on $q$ only through $p$. In particular they give identical implication orders over $\F_2,\F_4$ and $\F_8$. The scalar row introduces the additional integer $q-1$.
+
+\subsection{Recovery of the characteristic}\label{p3-sec5}
+The join of two nodes is their least common upper bound, here the union of their constraints. Let $J$ be the nonempty nodes that cannot be written as the join of two strictly smaller nodes. These \emph{join-irreducibles} are detectable from the order alone.
+
+\subsubsection{Join-irreducible elements}
+With $g\ge1$, the full list of possibilities is
+\[
+\begin{array}{lll}
+ Z_{g,i}=M_{g,ip+1} & i\ge0 &\text{last order }ip,\\
+ B_{g,n}=S_{g,n} & n\ge1,\ p\nmid n &\text{last order }n,\\
+ H_j=C_{j+1} & j\ge2,\ (q-1)\nmid(j-1) &\text{last order }j.
+\end{array}
+\]
+Omit the last line in $\mathcal P_q$. Every irreducible must be a single row since all unions are finite. An $M$ row ending at $n$ with $p\nmid n$ is the union of $Z_{g,\lfloor n/p\rfloor}$ and $B_{g,n}$. Repeated $S,C$ rows add nothing.
+
+For each $Z$ or $B$, its last coordinate at a nonzero centre of degree $g$ occurs in no strictly smaller row. Indeed, any row covering that coordinate must use a multiple of $g$ and reach at least that order. An $S$ row cannot cover a multiple of $p$. For $H_j$, only scalar rows can lie below it, and a smaller one misses $(0,j)$. This proves the list.
+
+\subsubsection{The two original families}
+Inside $J$, say $v$ covers $u$ if $v>u$ with no intervening element of $J$. Each $Z$ or $B$ has infinitely many covers, obtained by multiplying its degree $g$ by a prime while keeping its last order. Indeed, within each family comparison requires both degree divisibility and order comparison. A $Z$ never lies below a $B$ since it contains order zero at nonzero centres.
+
+Each $H_j$ has at most three covers. Among larger scalar rows only the next can cover it. Among $Z$ rows only the first qualifying one of degree one can cover it, and likewise among $B$ rows. Thus the set $K$ of elements of $J$ with at least four covers is exactly the $Z,B$ families.
+
+\subsubsection{Predecessor counts}
+The minimal elements of $K$ are $Z_{1,0}$ and $B_{1,1}$. Those above both are exactly $Z_{g,i}$ for $i\ge1$. Their least element $Z_{1,1}$ has precisely $p$ strict predecessors in $K$, namely $Z_{1,0}$ and the $p-1$ rows $B_{1,n}$ with $1\le n<p$. This recovers $p$ and proves the first classification in Theorem~\ref{p3-1}.
+
+\emph{Example.} In characteristic three the least such row requires orders $0,1,2,3$. Its three strict predecessors in $K$ require respectively $\{0\}$, $\{1\}$ and $\{1,2\}$ at nonzero base-field centres. The count uses only their positions in the order.
+
+\subsection{Recovery of the field size}\label{p3-sec6}
+Now include the scalar tests. For $Z_{g,i}$ with $i\ge1$, count the strict predecessors in $K$ above exactly one of its two minimal elements, separately for each minimum. In some order the two counts are
+\[
+                    \tau(g),\qquad \tau(g)i(p-1),
+\]
+where $\tau(g)$ counts positive divisors. The first counts $Z_{d,0}$ for $d\mid g$. The second counts $B_{d,n}$ with $d\mid g$, $1\le n\le ip$ and $p\nmid n$. Thus the smaller count is one exactly when $g=1$. We can recognize all $Z_{1,i}$ without labels.
+
+\subsubsection{The first missing scalar condition}
+Let $d$ be the number of strict predecessors of $Z_{1,i}$ in $K$, and let $c$ count its predecessors in $J\setminus K$. Then
+\[
+          d=ip,\qquad c=\#\{2\le j\le d:(q-1)\nmid(j-1)\}
+             =d-1-\left\lfloor\frac{d-1}{q-1}\right\rfloor.
+\]
+Indeed, $H_j$ is below this row precisely for $j\le d$. The first multiple of $p$ with $c<d-1$ is $q$, since $q$ itself is a multiple of $p$. This proves the second classification. For $q=2$ the scalar family is vacuous, and the same count gives $q=2$.
+
+\subsection{Equivalent families of tests}\label{p3-sec7}
+A join-irreducible condition cannot be built as a union of strictly weaker conditions. It is called \emph{join-prime} if, whenever two conditions together imply it, at least one alone does. These notions distinguish the two orders even before we count the predecessors.
+
+\begin{proposition}\label{p3-2}
+The order $\mathcal P_q$ is a distributive lattice. The order $\mathcal Q_q$ is distributive exactly when $q=2$.
+\end{proposition}
+\begin{proof}
+The last nonzero-centre coordinate of every $Z$ or $B$ row has a stronger property than was needed above. Every row containing that coordinate contains the entire row it identifies. Thus these elements are join-prime. In $\mathcal P_q$ it follows that a node is determined by the finite set of irreducibles below it, and every finite downward closed set occurs by taking its join. Union and intersection give distributivity.
+
+For $\mathcal Q_q$ every principal lower set is finite, since the coordinate sets are finite. Greatest lower bounds therefore exist by taking joins of common lower bounds. Suppose $q>2$. Choose $m=p$, $j=p+1$ if $q>p$, and $m=2p$, $j=2p+2$ if $q=p$. In each case $p\mid m$, $p\nmid j$, $m<j<m+p$, and both $m$ and $j$ occur in the scalar row $H_j$. Then
+\[
+               H_j\le Z_{1,m/p}\vee B_{1,j}.
+\]
+The first row misses order $j$ and the second misses order $m$. Thus $H_j$ is irreducible but not prime. In a distributive lattice this is impossible, by meeting the displayed join with $H_j$. For $q=2$ there are no scalar conditions.
+\end{proof}
+\subsection{Multiplicative tests in the presence of addition}\label{p3-cost}
+Section~\ref{app2} charges the dimension of each algebra on which we test multiplication. Here we allow tests of addition and scaling on that algebra at no further cost. Write
+\[
+       r_f=\lfloor d/f\rfloor,\qquad
+       b_f=r_f-1+\mathbf 1_{p\mid(r_f-1)}
+       \qquad(1\le f\le d).
+\]
+For instance, a nonzero centre of degree $f$ with $r_f=2$ requires two error coefficients to vanish. The product test kills the constant term and the sum test kills the linear term on the same dual numbers.
+
+\begin{proposition}[Minimum cost of the joint tests]\label{p3-mixed}
+For $d\ge3$, the least total dimension forcing identity through dimension $d$ with both $M$ and $S$ is
+\[
+             2\min_{\mathcal B}\sum_{B\in\mathcal B}
+                       \operatorname{lcm}(B)\max_{f\in B} b_f ,
+\]
+where $\mathcal B$ ranges over partitions of $\{1,\ldots,d\}$. Allowing $C$ as well does not change the minimum.
+\end{proposition}
+\begin{proof}
+On a local factor of residue degree $g$ with parameter $r\ge1$ from \S\ref{p3-sec3}, the joint condition is exactly
+\[
+              M_{g,r}\land S_{g,r}
+                  \quad\Longleftrightarrow\quad
+              M_{g,r+\mathbf 1_{p\nmid r}} .
+\]
+The union of their rows contains all orders below $r$, and order $r$ precisely when $p\nmid r$. Thus the least $r$ reaching order $r_f-1$ is $b_f$. The parameter $r$ is precisely the capacity of Theorem~\ref{p2-3}. Every nonzero centre requires its full order by coefficient independence, and scaling cannot help there. The block containing $1$ also covers zero. Thus the same partition theorem applies.
+\end{proof}
+
+At $d=4$ in characteristic two the product tests alone cost $30$ by Theorem~\ref{p2-3}. The joint tests cost $20$. The blocks $\{1\},\{2,4\},\{3\}$ cost $6,8,6$ respectively. Degrees $3,4$ must be separate at a cost below $24$, and joining $1$ to either would already cost at least $18$ for that block alone.
+
+\subsubsection{All local factors at the minimum}
+The following classification applies to any minimizing partition in Theorem~\ref{p2-3}, here with heights $b_f$. Up to taking products of the tests, every optimal family arises from a minimizing partition. For each block $B$, take $g=\operatorname{lcm}(B)$, $r=\max_{f\in B}b_f$, $K=\F_{q^g}$. The possible factors, up to $k$-algebra isomorphism, are
+\[
+           A_i=K[z,y]/(y^2,\ z^r-z^i y)\quad(0\le i<r),
+           \qquad A_r=K[z,y]/(y^2,z^r).
+\]
+There are $r$ distinct types if $p\nmid r$, and $r+1$ if $p\mid r$.
+
+Indeed equality in the lower bound of Proposition~\ref{p3-mixed} leaves no unused factor. Each assigned factor has exactly the displayed $g,r$ and dimension $2gr$. The equality argument following Theorem~\ref{p2-3} gives $z^r=b(z)y$ for a polynomial $b$ of degree below $r$. If $b\ne0$, absorb its unit factor into $y$ to obtain $A_i$ with $i$ the order of $b$ at zero. Conversely each displayed algebra realizes $r$, since $z^{r-1}y\ne0$, and the rank bound precludes a larger value. Hence every choice attains the minimum.
+
+For $i<r$ the maximal ideal has nilpotence index $2r-i$. Indeed $z^{2r-i-1}=z^{r-1}y\ne0$, whereas $z^{2r-i}=z^r y=0$. For $A_r$ the index is $r+1$. Only $A_{r-1}$ and $A_r$ could coincide. When $p\nmid r$, the elements $z-y/r$ and $y$ generate $A_{r-1}$ and satisfy the defining relations of $A_r$. Equality of dimensions gives an isomorphism. When $p\mid r$, every element $az+by$ of the maximal ideal of $A_r$ has $r$th power zero by the binomial formula, whereas $z^r\ne0$ in $A_{r-1}$.
+
+\subsection{Finite orders over the base field alone}\label{p3-sec8}
+The infinite order used all extension degrees to recognize two families of irreducibles. At finite precision one can omit every proper extension. Take $D\ge2$ and use only
+\[
+               M_{1,r}\ (1\le r\le D),\quad
+               S_{1,r}\ (1\le r<D),\quad
+               C_h\ (1\le h\le D).
+\]
+As before allow finite conjunctions and forget the labels.
+
+\begin{theorem}[A cutoff on test indices]\label{p3-single}
+This finite order determines and is determined by
+\[
+                    \big(D,\min(p,D),\min(q,D)\big).
+\]
+If $S_{1,D}$ is also available, assume $D$ given and replace the characteristic entry by $\min(p,D+1)$.
+\end{theorem}
+\begin{proof}
+The join-irreducibles are the rows $Z_{1,i}$ with $ip<D$, $B_{1,n}$ with $n<D$ and $p\nmid n$, and the $H_j$ with $j<D$ in \S\ref{p3-sec5}. Indeed, the decomposition of each reducible row uses only these rows. With the extra test include $B_{1,D}$ if $p\nmid D$. Write $J$ for this finite set. The first two families together have $D$ members before the extra test, one per order $0,\ldots,D-1$.
+
+First suppose $D$ is given. For $D=2$ there are no scalar rows and the extra test adds an irreducible exactly for $p>2$. Suppose $D\ge3$. The minimal elements of $J$ are $Z_{1,0},B_{1,1}$ and, precisely when $q>2$, $H_2$. Thus two minima already identify $q=2$.
+
+For three minima, a common upper bound in $J$ exists exactly when $p<D$. The least one is then $Z_{1,1}$. Its strict predecessors consist of $Z_{1,0}$, the $p-1$ sum rows through order $p-1$ and the scalar rows through order $p$. Their total number is
+\[
+                   \begin{cases}2p-2,&q=p,\\2p-1,&q>p.\end{cases}
+\]
+Either number determines $p$. If there is no common upper bound, then $q\ge p\ge D$. All $D-2$ scalar rows occur, so with the extra test $|J|$ distinguishes $p=D$ from $p>D$.
+
+When $p<D$ subtract the number of product and sum irreducibles from $|J|$, allowing for the extra row if present. The remainder is
+\[
+                     D-2-\left\lfloor\frac{D-2}{q-1}\right\rfloor .
+\]
+The floor is zero exactly when $q\ge D$. While positive it strictly decreases on successive powers of $p$, since $pq-1>2(q-1)$. This recovers the second entry. Conversely the two truncated parameters determine all divisibility tests on the displayed range, hence all rows and every implication.
+\end{proof}
+
+\subsubsection{Recovering the cutoff}
+Without the optional $S_{1,D}$ the order also determines $D$. If $J$ has two minima, then $D=2$ or $q=2$, and in either case $D=|J|$. Otherwise $D\ge3$ and $q>2$. Among the irreducibles above exactly one minimum of $J$, let $h$ be the largest number of elements in a chain. Then
+\[
+                       D=|J|-h .
+\]
+Indeed the scalar rows form such a chain, of size $D-2-\lfloor(D-2)/(q-1)\rfloor$. Every $Z_{1,i}$ with $i>0$ lies above all three minima. For odd $p$, every $B_{1,n}$ with $n>1$ lies above both $B_{1,1}$ and $H_2$. For $p=2$ the entire sum chain lies above just $B_{1,1}$, since every sum row misses order two. But then $q\ge4$, so the scalar chain has at least $\lceil 2(D-2)/3\rceil\ge\lfloor D/2\rfloor$ elements, at least as many as the sum chain. Thus $h$ counts the scalar rows, leaving one irreducible per order from $0$ through $D-1$.
+
+With the optional test, $D$ can be lost. Over $\F_2$ the cutoffs three and four give the same order. Indeed $S_{1,4}=S_{1,3}$, $M_{1,4}=M_{1,3}\vee S_{1,3}$ and all scalar tests are vacuous.
+
+Theorem~\ref{p4-dec} gives the same classification of fields for two laws with an arbitrary nilpotent input. Proposition~\ref{p4-collision} shows that the two orders themselves differ for every $D\ge3$. The parameter $D$ counts test indices here, so the largest ring used has dimension $2D$.
+
+\subsubsection{Dependence on the dimension cutoff}
+The order can behave differently if we take the individual tests of all three kinds on every algebra of dimension at most $D$, close under finite conjunctions and then erase the labels, including the dimensions. Put $F=\lfloor D/2\rfloor$.
+
+\begin{proposition}[A cutoff on dimension]\label{p3-dimensional}
+Put $F=\lfloor D/2\rfloor$ and
+$h=D-2-\lfloor(D-2)/(q-1)\rfloor$. Even when $D\ge2$ is unknown, the order determines and is determined by
+\[
+            \big(F,\ \min(p,F+1),\ \min(q,F),\ h\big).
+\]
+For fixed $D$ the pair $\big(\min(p,F+1),h\big)$ suffices.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{p3-mixed} the available nonscalar rows have $gr\le F$. They all occur on truncated polynomial rings, as do the scalar tests $C_j$ for $j\le D$. Thus the irreducibles are the $Z_{g,i}$ with $g(ip+1)\le F$, the $B_{g,n}$ with $gn\le F$, $p\nmid n$, and the $h$ scalar rows $H_j$ with $j<D$. Decomposing a product row never increases its cost.
+
+For each minimal irreducible, look at all irreducibles lying above that minimum alone, including the minimum itself. For $Z_{1,0}$ these are the $F$ elements $Z_{g,0}$. For $B_{1,1}$ they include all $F$ elements $B_{g,1}$. For $H_2$, when present, they form the scalar chain. Thus for $F\ge3$ the first two sets are not chains, since degrees two and three are incomparable. The smaller size of a nonchain set gives $F$. The scalar chain gives $h$, zero if absent. For $F\le2$ all sets are chains and the first two have exactly $F$ elements. Indeed $B_{1,2}$, when present, also dominates $H_2$. The median size gives $F$, taking either size when there are only two. Subtracting $2F$ from the sum of sizes gives $h$.
+
+For $F=1$ both truncated field entries are fixed. Now assume $F\ge2$. Two minima force $q=2$. Otherwise a common upper bound of all three minima among irreducibles exists exactly when $p<F$. In this case the least one, $Z_{1,1}$, has the strict predecessor count of Theorem~\ref{p3-single}, giving $p$. If $p\ge F$, count irreducibles dominating at least two minima. Only $B_{g,n}$ with $n\ge2$ do so. Their number
+\[
+               \sum_{n=2}^F\lfloor F/n\rfloor-\mathbf 1_{p=F}
+\]
+determines $\min(p,F+1)$.
+
+It remains to recover $\min(q,F)$ when $p<F$ and $q>2$. Use the rows above all three minima, exactly the $Z_{g,i}$ with $i>0$. The numbers of scalar predecessors of these rows are
+\[
+               ip-1-\lfloor(ip-1)/(q-1)\rfloor.
+\]
+For fixed $p,F$ their sum is nondecreasing in $q$. If $q<F$, increasing $q$ strictly increases the summand at $Z_{1,q/p}$, which is present since $q+1\le F$. Thus the sum detects the truncated field size.
+
+Conversely, the tuple determines the product and sum rows. It also determines the scalar coordinates of orders strictly below $F$. If $q\ge F$ all these scalar coordinates occur. A scalar coordinate at $F$ can overlap a nonscalar row only if $p\nmid F$, in which case $q\ne F$ and the coordinate occurs whenever $D>F$ and $F\ge2$. All higher scalar coordinates form a tail appearing only in the scalar rows. Its length follows from $h$. Matching these coordinates in increasing order preserves all unions.
+
+Finally, for given $D$ and $p<F$, the floor in the definition of $h$ strictly decreases on successive powers of $p$ until it reaches zero, since $pq-1>2(q-1)$. Hence $h$ gives $\min(q,F)$. For $p\ge F$ the latter is already $F$.
+\end{proof}
+
+For example $D=2,3$ over $\F_2$ give the same order. Both scalar chains are empty. A less immediate coincidence occurs at $(q,D)=(4,4)$ and $(4,5)$. The fifth dimension buys only a scalar row already present.
+
+For example, the fields of orders $7$ and $11$ give isomorphic orders through $D=7$, distinct orders for $8\le D\le11$, isomorphic orders again at $D=12,13$ and distinct orders thereafter. The isomorphisms at the larger cutoff need not identify the tests available at the smaller one.
+
+\subsubsection{The earlier finite experiment}
+The computation below also uses degrees $2,3,5,7$ and includes $S_{g,D}$. In this larger list the irreducibles with at least four covers are precisely the product and sum rows of degree one. They have four covers at the four prime degrees, whereas at a prime degree each row has at most two covers. Scalar rows have at most three. The predecessor counts of \S\ref{p3-sec6} therefore still recover $p$ for $D\ge p+1$ and $q$ for $D\ge q+1$.
+
+\subsubsection{Fields of orders four and eight} Take $T(X)=X+X^4$ on $k[t]/(t^5)$. The scaling error at $u=t$ is $(a^4-a)t^4$. This is zero for every $a\in\F_4$ and nonzero for some $a\in\F_8$. At $t^4=0$ the distinction disappears.
+
+\subsubsection{Recovering field sizes from the coefficient orders}
+The scripts enumerate normalized restrictions on $\F_2[t]/(t^n)$ for $2\le n\le6$, evaluate 208 witnesses on ten rings and recover 20 field sizes from unlabelled coefficient orders. The first derivative argument relies on $y^2=0$. Section~\ref{app4} treats arbitrary nilpotent second inputs.
+
+\par\endgroup
+
+\begingroup
+
+\section{Recovering a field from two laws}\label{app4}
+\subsection{One family of rings}\label{p4-sec1}
+In Section~\ref{app3} multiplication by square-zero elements required a separate scaling test to recover the field size. Here we allow every nilpotent as the second input. Multiplication then tests scaling by itself. Theorems~\ref{p3-single} and~\ref{p4-dec} distinguish exactly the same fields at each cutoff, although their orders of implications differ by Proposition~\ref{p4-collision}.
+
+Fix a finite field $k=\FK$ and write $R_n=k[t]/(t^n)$ for $n\ge2$. Its nilpotents are exactly the multiples of $t$.
+
+Take one polynomial $P\in k[X]$ of arbitrary degree with $P(0)=0$ and $P'(0)=1$. Use the same polynomial at every level. On any finite list of levels this gives the same implications as the normalized natural operations in Section~\ref{app3}. Indeed \S\ref{p2-sec4} represents each such operation by a polynomial through the largest dimension used, and every normalized polynomial gives a natural operation.
+
+Test the following two laws for all $x\in R_n$ and all $y\in tR_n$.
+\[
+ \begin{array}{ll}
+ S_n & P(x+y)=P(x)+P(y),\\[3pt]
+ M_n & P(xy)=P(x)P(y).
+ \end{array}
+\]
+For example, $M_n$ applied to $(a,t)$ already compares the expansions of $P$ at $0$ and at the scalar $a$. This observation gives the following threshold.
+
+\begin{theorem}[When the next product test follows]\label{p4-1}\label{p4-first}
+The implication $M_n\land S_n\Rightarrow M_{n+1}$ holds exactly at
+\[
+ \begin{cases}
+  n\equiv1\pmod{q-1},& q>2,\\
+  n=2\ \text{or } n\text{ odd},&q=2 .
+ \end{cases}
+\]
+At every successful level the implication is an equivalence. The first such level is $q$.
+\end{theorem}
+\subsubsection{The order of the tests}
+Fix $D\ge2$. A node is a conjunction of any of the tests at levels $2$ through $D$, including the empty conjunction. Identify equivalent nodes. Order them by $U\le V$ if every allowed $P$ satisfying $V$ also satisfies $U$. Thus stronger conditions are higher. Write $\ord_D(k)$ for the resulting partial order.
+
+\begin{theorem}[Field recovery without labels]\label{p4-2}\label{p4-dec}
+Write $p=\operatorname{char}k$. The abstract order determines and is determined by
+\[
+                     \big(D,\min(p,D),\min(q,D)\big).
+\]
+Thus fields of different characteristics first separate one level after the smaller characteristic. Fields of unequal sizes in the same characteristic first separate one level after the smaller field size.
+\end{theorem}
+
+\subsection{The product law in Taylor coefficients}\label{p4-sec2}
+Set $F_a(t)=P(a+t)$ and $H=F_0$. We can prescribe these expansions independently to any finite order, subject to $H(t)\equiv t\bmod t^2$, by the Chinese remainder theorem for the powers of the distinct ideals $(X-a)$.
+
+\subsubsection{Automorphisms of the multiplicative law}
+In $M_n$ put $x=a$, $y=t$. Comparing coefficients in $H(at)=P(a)H(t)$ gives $P(a)=a$ and permits only exponents $i\equiv1\bmod(q-1)$ in $H$. Two further substitutions suffice. If $ct^i$ is the first correction to $t$, comparison in
+\[
+                 H(t^3)=H(t^2)H(t)
+\]
+at degree $i+2$ gives $c=0$ whenever $i+2<n$. Comparison in $H(t^2)=H(t)^2$ at degree $i+1<n$ gives $2c=0$. In characteristic two the cubic test still detects $c$ at degree $i+2$, as in Proposition~\ref{p2-onepower}.
+
+Here is the resulting full criterion for $n\ge4$. Put $j=n-2$. Subject to the exponent restriction just proved,
+\begin{align*}
+ H(t)&=t+ct^j+bt^{j+1}\pmod {t^n},\qquad 2c=0,\\
+ F_a(t)&=a+t+c(ja^{j-1}-1)t^j\pmod {t^{n-1}}\quad(a\in k).
+\end{align*}
+The second line follows by comparing $H((a+t)t)=F_a(t)H(t)$. Conversely substitute $x=a+u$ and $y$ with $u,y\in(t)$. The only possible difference is
+$c(ja^{j-1}-1)(uy^j-u^jy)$. This vanishes modulo $t^{j+2}$, since whenever $c\ne0$ the $j$th power fixes the leading scalars. For $n=2$ only the constants are prescribed. At $n=3$ the linear terms are fixed too, and $H$ may have a quadratic term only over $\F_2$.
+
+\begin{proof}[Proof of Theorem~\ref{p4-first}]
+If $q-1\nmid n-1$, use identity expansions except for $H(t)=t+t^n$. Both laws pass at $n$. At $n+1$ an $a$ with $a^n\ne a$ witnesses failure.
+
+Now let $q>2$ and $q-1\mid n-1$. At level $n$ the coefficient $b$ is forbidden, as is $c$ by $2c=0$ or, in even characteristic, by $q-1\nmid 2$. Thus $H=t$. Adding $S_n$ gives $F_a(t)=a+t\bmod t^n$ for every $a$. These are exactly the conditions for $M_{n+1}$, where the coefficient of $t^n$ in $H$ is free.
+
+Over $\F_2$ the assertion at $n=2$ follows from the small cases above. At even $n\ge4$ take $F_a=a+H$ with $H=t+t^{n-2}$. The product criterion holds. Addition holds too, since $u^{n-2}$ modulo $t^n$ depends linearly on the coefficient of $t$ in $u\in(t)$, by evenness. The cubic substitution rules out $M_{n+1}$.
+
+For odd $n\ge3$, $S_n$ forces the correction of degree $n-2$ to vanish. For $n>3$ compare $F_1=1+H$ with the criterion, and for $n=3$ use normalization. What remains is
+$F_a=a+t+bt^{n-1}\bmod t^n$ for every $a$. The last power is additive on $(t)$ at this precision over $\F_2$. The criterion at $n+1$ gives exactly these expansions.
+\end{proof}
+
+\subsection{The join-irreducible tests}\label{p4-sec3}
+The join of two nodes is their least upper bound, given by taking both conditions together. Let $J$ consist of those nodes strictly above the bottom which cannot be obtained as a join of two strictly weaker nodes. These are the join-irreducibles. Each must be a single test, since every node is a finite join of tests.
+
+\subsubsection{Two chains and two minimal tests}
+Both families grow strictly stronger with $n$. To separate $S_{j+1}$ from $S_j$, use the identity expansions except for the term $t^j$ added at the centre $1$, where $j\ge2$. In general, adding just $t^j$ there, for $j\ge1$, passes $M_{j+1}$ and fails both $S_{j+1}$ and $M_{j+2}$. Evaluate at $(1,t)$ for addition and $(1+t,t)$ for multiplication.
+
+No sum law forces $M_2$. Add a nonzero constant to the identity expansion at $1$ alone through any required cutoff. Such a shift cancels in every sum test, since $x+y$ and $x$ have the same residue. Thus every $S_n$ is irreducible. The minimal elements of $J$ are $M_2$ and $S_2$. In particular the change of the linear term at $1$ passes $M_2$ and fails $S_2$.
+
+\subsubsection{Redundant tests}
+Compare the order here with that of Theorem~\ref{p3-single} at the same $D$, without the optional last sum test. Keep the notations $M_n,S_n$ for the present laws.
+
+\begin{proposition}[Redundant tests in the two orders]\label{p4-collision}
+For $2\le n<D$, the product test $M_{n+1}$ is reducible exactly at the levels of Theorem~\ref{p4-first}. For $q>2$ these are precisely the indices $n$ at which the scalar test $C_{n+1}$ of Section~\ref{app3} adds no condition to $C_n$. Both finite orders then have
+\[
+                 2D-2-\left\lfloor\frac{D-2}{q-1}\right\rfloor
+\]
+join-irreducibles. For every $q$ and $D\ge3$, the two orders are nonisomorphic.
+\end{proposition}
+\begin{proof}
+No sum test at level $n+1$ or higher lies below $M_{n+1}$, by the single-centre perturbation above. Thus any decomposition of $M_{n+1}$ would give $M_n\land S_n\Rightarrow M_{n+1}$. Conversely, when that implication holds, Theorem~\ref{p4-first} gives equality with the join of two strictly weaker tests.
+
+For $q>2$ the missing indices satisfy $(q-1)\mid(n-1)$ in both descriptions. Subtract their number from the $2D-2$ single tests here and compare the count in Theorem~\ref{p3-single}. The two orders have respectively two and three minimal nonempty elements.
+
+For $q=2$ and $D\ge3$ all scalar tests are vacuous, so the earlier order has $D$ irreducibles. In the present order the reducible indices are $2$ and the odd integers from $3$ through $D-1$. Thus there are $2D-2-\lfloor D/2\rfloor$ irreducibles, more than $D$ for $D\ge5$. At $D=3,4$ the earlier order has an irreducible $Z_{1,1}$ above both minima. Here no irreducible lies above both.
+\end{proof}
+
+\subsubsection{Additive consequences of the product law}
+For all $n\ge2$ we have
+\[
+  M_{n+1}\ \Longrightarrow\ S_n
+  \quad\text{unless}\quad
+  p=2,\qquad n=2+2l(q-1)\quad(l\ge1).
+\]
+The exceptional levels are exact. For $n=2$ use the small cases. Otherwise take $j=n-1$ in \S\ref{p4-sec2}. A nonzero $c$ requires $p=2$ and $(q-1)\mid(j-1)$. For even $j$ all expansions modulo $t^n$ then have the form $a+t+ct^j$. On $(t)$ the last power depends additively on the leading scalar since $a^j=a$ for $a\in k$. For odd $j$ the expansion at $1$ instead has zero coefficient of $t^j$. Taking $c=1$ in the product criterion violates addition at $(1,t)$. These are precisely the stated exceptions.
+
+In particular $M_{n+1}$ implies $S_n$ for $2\le n\le q+1$. The product $M_{q+1}$ is the first reducible one. These two facts suffice to read the field size from the unlabelled order.
+
+\subsection{Recovering the size without labels}\label{p4-sec4}
+Call a member of $J$ mixed if it lies above both minima. For each mixed member count its predecessors in $J$ that lie above exactly one minimum, including the minima themselves. The least integer $\ge 2$ absent from these counts will be $\min(q,D)$.
+
+\illustration{posets}{The join-irreducibles through level five, with stronger laws above weaker ones. On the left the join of $M_4$ and $S_4$ equals $M_5$, so $M_5$ is absent. On the right it is a separate join-irreducible.}
+
+\subsubsection{Proof of the counting rule}
+The members of $J$ above exactly one minimum are $M_2$ and the sum tests. Indeed, $M_3$ implies $S_2$ and every later product test implies $M_3$. Thus $D$ itself is the number of irreducibles above exactly one minimum of $J$, counting $M_2$ and the $D-1$ sum tests. This also holds at $D=2$, when these are the two minima. For $2\le n<q$, whenever $n+1\le D$, the count for $M_{n+1}$ is precisely $n$, coming from $M_2,S_2,\ldots,S_n$. No irreducible contributes $q$. The candidate $M_{q+1}$ is reducible and all later candidates imply $S_{q+1}$. If $D\le q$ the observed counts stop at $D-1$. This proves the formula $\min(q,D)$, including $D=2$ and $q=2$.
+
+\subsubsection{The characteristic can be visible earlier}
+If the first missing count is below $D$, it gives $q$ itself and hence $p$. Otherwise $D\le q$. For $D=2$ both field entries are two. For $D\ge3$ the irreducibles above exactly one minimum consist of a chain $S_2,\ldots,S_D$ and a single isolated element $M_2$. The isolated element $M_2$ and the top $S_D$ of the chain are therefore recognizable without labels. The remaining irreducibles, in increasing order, are $M_3,\ldots,M_D$.
+
+Count how many of these remaining elements lie below $M_2\vee S_D$. The answer is
+\[
+                              \min(p,D)-2 .
+\]
+Indeed $M_2$ fixes every constant and $S_D$ makes all the expansions translates of the same $H$. The only exponents allowed by additivity below degree $D$ are powers of $p$, as proved below. Hence $H(t)=t\bmod t^{\min(p,D)}$, giving the required product tests. If $p<D$, take $H(t)=t+t^p$ and $F_a(t)=a+H(t)$ at every centre. The data pass both premises and fail $M_{p+1}$, since $p<q$ and some $a\in k$ has $a^p\ne a$.
+
+\illustration{characteristic}{At $D=3$ the single tests have the same order over both fields. The dashed edges show why the \emph{join} matters. On the left $M_2$ and $S_3$ have a common upper bound below the top. On the right their join is the top.}
+
+\subsubsection{Completeness of the invariants}
+Fix a characteristic $p$. Suppose $D\le q$. Section~\ref{p4-sec2} characterizes all the product tests by vanishing of coefficients of $F_a(z)-(a+z)$, with a separate condition at zero. A sum test $S_n$ requires
+\[
+ F_a(t)=P(a)+H(t)\pmod{t^n}\quad\text{for every }a,
+ \qquad H(u+v)=H(u)+H(v)\quad (u,v\in tR_n).
+\]
+These conditions are sufficient by substitution. The second says that below degree $n$ only powers $p^j$ can occur in $H$. To see necessity put $u=at,v=bt$. For each nonzero coefficient of order $s<n$, the polynomial $(a+b)^s-a^s-b^s$ vanishes on $k^2$. Its individual degrees are less than $q$, so it is identically zero. Writing $s=p^j m$ with $p\nmid m$, the coefficient of $a^{p^j}b^{s-p^j}$ is $m$ if $m>1$. Hence $m=1$. Frobenius gives sufficiency.
+
+All constraints are now vanishing or equality of error coefficients, with identical constraints for each nonzero centre. Any failed implication has a witness using just the centre zero and one nonzero centre. Keep the failing centre if nonzero, copy its coefficients to all nonzero centres, and replace distinct coefficient values by zero or one to preserve the failure. The Chinese remainder theorem realizes the data. For $D\le q$ the list of admissible exponents below $D$ depends only on $\min(p,D)$. In particular if $D\le p$ the only such exponent is one. Thus equal triples give the same implication order. If $D>q$ the triple already gives $q$ itself. This proves Theorem~\ref{p4-dec}. \qed
+
+\subsection{Counting and verification}\label{p4-sec5}
+In the $qD-2$ free Taylor coefficients of $P-X$ all tests are linear by Section~\ref{p4-sec2} and direct substitution for $S_n$. A system of rank $r$ therefore leaves $q^{qD-2-r}$ jets. Another law follows exactly when its rows do not raise the rank. Section~\ref{app2}'s equal-cost bound applies.
+
+The following counts use the direct tests in \texttt{checks/04}. The script \texttt{revision.py} checks both cutoffs after shuffling thirteen orders. The file \texttt{04/jumps.py} tests both implications in Theorem~\ref{p4-first} for $q=2$, $2\le n\le8$.
+For $(q,D)=(2,6),(3,5),(4,5)$ the orders have $16,13,15$ nodes. The observed counts are $\{3\},\{2,4\},\{2,3\}$, respectively. Their first missing values are $2,3,4$.
+For polynomial functions on rings with nilpotents see \cite{4-b1,4-b2}. Related orders classify monomial clones \cite{4-b3} and binary identities \cite{4-b4}.
+\par\endgroup
+
+\par\needspace{14\baselineskip}
+\begingroup
+\newcommand{\Same}{\mathsf E}
+\newcommand{\zmod}{\Z/p^n\Z}
+\newcommand{\trunc}{\F_p[t]/(t^n)}
+
+\section{Equality of commutators and the scalar ring}\label{app5}
+\subsection{The comparison relation}\label{p5-sec1}
+The planes over $\Z/4\Z$ and $\F_2[t]/(t^2)$ admit a bijection preserving the vanishing of every determinant (\S\ref{p5-sec4}). Their additive groups differ, since only the first contains an element of order four. To recover the ring it suffices to compare two determinants with a common first column.
+
+Let $R$ be a commutative ring with identity and $V_R=R^2$. Put
+\[
+ h(a,b,c)=\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix},\qquad
+ [g,h]=ghg^{-1}h^{-1}.
+\]
+For $x=(a,b)$ and $y=(d,e)$ write $w(x,y)=ae-bd$. Then
+$[h(a,b,c),h(d,e,f)]=h(0,0,w(x,y))$. Comparing commutators gives the ternary relation
+\[
+                  \Same(x,y,z)\quad\Longleftrightarrow\quad w(x,y)=w(x,z).
+\]
+For reconstruction from the full group see \cite{5-b5,alvir}. Here only $\Same$ is given. Even on the bare set of matrices the relation recovers the plane as a quotient. Two matrices $y,z$ have equal images precisely when $\Same(x,y,z)$ holds for every $x$, by testing the two coordinate vectors.
+
+Take $x=(1,1)$, $y=(1,0)$ and $z=(0,1)$. The determinants $-1$ and $1$ agree only in the second ring. Theorem~\ref{p5-plain} recovers the ring without marking these points. Theorem~\ref{p5-two} retains only the inclusion order of solution sets.
+
+\subsection{The plane with its comparisons}\label{p5-sec2}
+Over a field the class of $z$ for a fixed $x\ne0$ is the affine line $z+Rx$. Thus for a single field the next theorem is the origin-preserving case of the fundamental theorem of affine geometry with parallelism \cite{scherk}. Over $\Z/4\Z$ the class of zero for $x=(2,0)$ contains $(1,0)$, which lies outside $Rx$. We first recover addition from three partitions and then use the remaining partitions to recover the scalars.
+
+\begin{theorem}[Unmarked comparisons]\label{p5-1}\label{p5-plain}
+Any bijection $f:V_R\to V_S$ preserving $\Same$ in both directions is of the form
+\[
+           f(v)=A\sigma(v),\qquad A\in\GL_2(S),\quad \sigma:R\xrightarrow{\sim} S,
+\]
+where $\sigma$ acts on each coordinate. Conversely every such map preserves the comparisons.
+\end{theorem}
+\begin{proof}
+The origin is characterized by $\Same(0,y,z)$ for all $y,z$. For fixed $x$ the comparison classes are cosets of $K_x=\{y:\Same(x,y,0)\}$. Take the partitions for $(1,0),(0,1),(1,1)$. Each class of any one meets each class of another once. This property survives transport by $f$.
+
+In either plane the three zero classes $H,V,D$ therefore complement one another in pairs. Write $[a,b]$ for the intersection of $a+V$ and $b+H$ for $a\in H,b\in V$. This is $a+b$. The diagonal $D$ is the graph of an additive isomorphism $\rho:H\to V$, read off by $[a,\rho(a)]\in D$. Now
+\[
+             z=x+y\iff [z,\rho(y)]\in x+D\qquad(x,y,z\in H).
+\]
+This recovers addition on $H$, then on $V$ by $\rho$ and on the plane by the grid. Hence $f$ is additive.
+
+\illustration{grid}{Addition from three partitions. Lift $y$ onto the diagonal $D$ and follow its horizontal class to the translate $x+D$. The vertical class through the intersection meets $H$ at $z=x+y$. Only incidences enter this construction.}
+
+Now take the ring of additive endomorphisms $T$ of the plane satisfying
+\[
+                   y\in K_x\ \Longrightarrow\ Ty\in K_x\quad\text{for every }x.
+\]
+Any scalar multiplication works. Conversely the two axes force $T(a,b)=(\alpha(a),\beta(b))$. The diagonal gives $\alpha=\beta$. Preserving $K_{(1,a)}$ sends $(1,a)$ to a point with second coordinate $a\alpha(1)$. Thus $\alpha(a)=a\alpha(1)$. These endomorphisms are exactly the scalars, with pointwise addition and composition.
+
+Conjugating them by $f$ gives the ring isomorphism $\sigma$ and $f(rv)=\sigma(r)f(v)$. After undoing $\sigma$ the map is linear and invertible. Conversely a change of basis multiplies both determinants in a comparison by the same unit.
+\end{proof}
+
+In particular
+\[
+ \operatorname{Aut}(V_R,\Same)\simeq
+ \GL_2(R)\rtimes\operatorname{Aut}(R).
+\]
+Conjugation on the recovered scalars gives the quotient map. Applying a ring automorphism to both coordinates splits it. The stabilizer of the ordered basis is precisely this copy of $\operatorname{Aut}(R)$, whereas the origin is fixed by the whole group.
+
+\begin{theorem}[Maps preserving a frame]\label{p5-2}\label{p5-maps}
+Let $f$ preserve true comparisons in the forward direction and suppose $f(e_1),f(e_2)$ form a basis of $S^2$. Then $f=A\sigma$ uniquely for $A\in\GL_2(S)$ and a unital ring homomorphism $\sigma:R\to S$. Conversely all these maps work.
+\end{theorem}
+\begin{proof}
+Use the two images as columns of $A$. Applying $A^{-1}$ preserves comparisons and fixes the frame of the resulting map. Comparisons with $e_1,e_2$ detect equality of the second and first coordinates respectively. Thus $f(a,b)=(\alpha(a),\beta(b))$, and both functions fix $0,1$. Comparing $(a,a)$ with $0$ using $(1,1)$ gives $\alpha(a)=\beta(a)$. The following two true comparisons force the common function to preserve addition and multiplication respectively.
+\[
+  \Same((1,1),(a,a+b),(0,b)),\qquad
+  \Same((1,a),(b,ab),0).
+\]
+Applying a ring homomorphism to a determinant equality proves the converse. Evaluating on $(a,0)$ proves uniqueness.
+\end{proof}
+
+\subsection{The order of solution sets}\label{p5-sec3}
+Allow $s$ free points, auxiliary points and equations $\Same(a,U,V)$ with $a$ fixed and $U,V$ variables or zero. Project each finite system onto the free points, allowing the empty system. Write $\LL_s(R)$ for the abstract inclusion order of these solution sets. The formulas, parameters and points have all been forgotten.
+
+\begin{theorem}[Two free points suffice]\label{p5-3}\label{p5-two}
+For commutative rings with identity and each fixed $s\ge2$,
+\[
+                  \LL_s(R)\simeq\LL_s(S)\quad\Longleftrightarrow\quad R\simeq S.
+\]
+There are nonisomorphic rings with isomorphic $\LL_1$. Two is therefore the least sufficient number of free points. The definition allows arbitrarily many auxiliary points.
+\end{theorem}
+
+Systems with auxiliary variables give the positive primitive formulas of module theory \cite{5-b1}. For full submodule lattices and their endomorphism rings see Stephenson \cite{step}. The classical method of coordinatization by graphs \cite{5-b2} already works in a sublattice with a suitable frame \cite[Theorem~7.1]{5-b6}. Here we must show that the comparison formulas supply the requisite graphs and that the order singles out frames with rank-one axes.
+
+\begin{lemma}\label{p5-4}\label{p5-pp}
+The elements of $\LL_s(R)$ are precisely the projections of solution sets of finite homogeneous linear systems over $R$ onto $2s$ coordinates. They are submodules of $R^{2s}$, closed under finite intersections and sums. Every finitely generated submodule occurs.
+\end{lemma}
+\begin{proof}
+Each comparison is linear in $U,V$. For the converse, represent a scalar $x$ by a point $(x,0)$, imposing the zero coordinate by a comparison with $e_1$. We can copy either coordinate by using $e_1,e_2$, and transfer a first coordinate to a second by assembling $(x,y)$ and imposing $\Same((1,1),(x,y),0)$. Thus we can assemble a point with any two previously represented coordinates. To impose $z=x+y$ or $z=ax$ use, respectively,
+\[
+             \Same((1,1),(x,z),(0,y)),\qquad
+             \Same((1,a),(x,z),0).
+\]
+Introducing one auxiliary scalar for each intermediate value expresses any finite linear system. Unused coordinates can be set to zero.
+
+For intersections use both lists with disjoint auxiliary variables. For sums ask that the input be a sum of two solutions. Finally membership in the span of $v_1,\ldots,v_m$ is the linear condition $v=\sum_i t_i v_i$ for some $t_i\in R$.
+\end{proof}
+
+\subsubsection{Choosing axes from the order}
+By Lemma~\ref{p5-pp} the meet $\wedge$ is intersection and the join $\vee$ is sum. The least and greatest elements are $0$ and $R^n$, where $n=2s$. Choose $n$ elements $A_1,\ldots,A_n$ whose join is the top, each meeting the join of the remaining axes in zero. Require that for $i>1$ there is a common complement $D_{1i}$ of $A_1$ and $A_i$ inside $A_1\vee A_i$. This means
+\[
+ D_{1i}\wedge A_1=D_{1i}\wedge A_i=0,\qquad
+ D_{1i}\vee A_1=D_{1i}\vee A_i=A_1\vee A_i .
+\]
+The $n$ coordinate axes and the lines spanned by $e_1-e_i$ in $R^n$ work. All these choices can be specified by the order.
+
+For any such choice the ambient module is a direct sum. Projection of $D_{1i}$ to either axis is an isomorphism. Using the negative of the resulting map from $A_1$ to $A_i$ to identify the copies, we have
+\[
+                  R^n\simeq A^{\oplus n},\qquad A=A_1.
+\]
+The common complements now consist of pairs $(x,-x)$. The module $A$ is a finitely generated projective module, since it is a direct summand of a finite free module. At every maximal ideal it becomes free over the local ring \cite{5-b3}. Its rank there is one, since the ranks of the $n$ copies add to $n$. It follows that
+\[
+                        R\xrightarrow{\sim}\End_R(A),\qquad a\mapsto (x\mapsto ax).
+\]
+Indeed the scalar map becomes an isomorphism at every maximal ideal. Endomorphisms commute with this localization because $A$ is a summand of $R^n$, and a module vanishing at every maximal ideal is zero. Apply this to the kernel and cokernel. For the zero ring the whole order is a singleton and the assertion is immediate.
+
+Only the first three axes will enter the formulas.  Three isomorphic summands of a larger module might each have rank greater than one. The full decomposition forces rank one. It still need not give a basis. Section~\ref{app6} computes exactly when this distinction matters.
+
+\subsubsection{Recovery of the ring operations}
+Write $G_{ij}(f)$ for the copy of $\{(x,-f(x)):x\in A\}$ on axes $i,j$, in that order. The complements of $A_j$ in $A_i\vee A_j$ are exactly these graphs. Projection to $A_i$ proves one direction. The other uses that every graph is finitely generated, so is present in the order. Our elements of the reconstructed ring will be the graphs on axes $1,2$.
+
+For three distinct indices, direct elimination of the middle coordinate gives
+\begin{equation}\label{ring:graphcomposition}
+ (G_{ij}(f)\vee G_{jk}(g))\wedge(A_i\vee A_k)=G_{ik}(g\circ f).
+\end{equation}
+Indeed the middle coordinate is $-f(x)+y$, forcing $y=f(x)$. We already have the graphs of the identity from axis 1 to every other axis. These work in reverse too. Formula \eqref{ring:graphcomposition} therefore supplies every identity graph, and using it with one identity moves an endpoint of any graph to a spare axis. For example one can move $12$ to $13$, then to $23$. This realizes composition back on $12$.
+
+For addition, put $F=G_{12}(f)$ and move the second graph to $G=G_{13}(g)$. Set
+\begin{equation}\label{ring:graphsum}
+ \begin{aligned}
+ B&=(F\vee A_3)\wedge(G\vee A_2),\\
+ G_{12}(f+g)&=(B\vee G_{23}(\id))\wedge(A_1\vee A_2).
+ \end{aligned}
+\end{equation}
+In the first three coordinates $B$ consists of $(x,-f(x),-g(x))$. Adding $(0,t,-t)$ to kill the last coordinate forces $t=-g(x)$. This proves \eqref{ring:graphsum}. The zero graph is $A_1$ and the unit graph is $D_{12}$.
+
+We have constructed $\End_R(A)$ by the order alone. Every valid choice gives a ring isomorphic to $R$, so an isomorphism of orders gives an isomorphism of rings. A ring isomorphism transports all tests, proving the reverse direction of the first assertion of Theorem~\ref{p5-two}.
+
+\subsubsection{Classifying the isomorphisms for a fixed number of points}
+Suppose $R,S$ are reduced rings with finitely many minimal primes. This includes all domains. Every order isomorphism for $s\ge2$ has the form
+\[
+      N\longmapsto f\big(A\otimes_S\sigma(N)\big),
+      \qquad f:A^{\oplus n}\xrightarrow{\sim} S^n,
+\]
+where $\sigma:R\to S$ is a ring isomorphism applied coordinatewise and $A$ is an invertible $S$-module. Conversely every such choice works. In the tensor product the ambient module has coordinates in $A$. Tensoring with $A$ preserves equations, images and projections by exactness. To see directly that the results are still in the order, realize $A$ by an idempotent matrix on a finite free module. Its image is defined by the equation $Ex=x$. The same applies to the dual module, giving the inverse.
+
+For Noetherian domains the orders are full submodule lattices. In this case the description also follows from Mikishanov's criterion for induction by a category equivalence \cite[Theorem~1 and Proposition~1]{mikishanov}. The image of a coordinate axis is invertible, hence a finitely generated projective generator. We give a direct argument that also applies when the orders omit some submodules.
+
+For necessity transport the standard axes and the complements $D_{1i}$. They give $A,f$, and the graph formulas give $\sigma$. Undo these identifications. The remaining order automorphism fixes all axes and scalar graphs. We show that it fixes every cyclic submodule.
+
+For a domain and $v_j\ne0$, one has
+\[
+       x\in Rv \iff x_j\in v_j R\quad\text{and}\quad
+                         v_j x_i=v_i x_j\quad(i\ne j).
+\]
+Indeed write $x_j=v_j t$ and cancel $v_j$. The condition on $x_j$ is the projection of a scalar graph. For each equality use a third axis to record the common value of two products. Intersect the two extended graphs on these three axes, project away the third and restore all unused axes by taking sums. Projection here means adding the discarded axes and intersecting with their coordinate complement. All these operations are order operations.
+
+In the reduced case we can choose coordinates in which $v_1$ is nonzero modulo each minimal prime where $v$ is nonzero. To do so replace $v_1$ by $v_1+\sum_{i>1} a_i v_i$. For each minimal prime $\mathfrak p$ requiring a correction choose $i>1$ with $v_i\notin\mathfrak p$. Add to $a_i$ an element belonging to every other minimal prime but outside $\mathfrak p$. Such an element is the product of one element from each other prime outside $\mathfrak p$, by incomparability and finiteness. This changes only the component that needs correction. In the new frame every axis and every scalar graph is still fixed. Its generator has a unit coordinate in the original frame, since the new basis consists of $e_1$ and $e_i-a_i e_1$ for $i>1$. The preceding construction works for a unit pivot over any ring.
+
+Now impose $x_i\in v_iR$ for all $i$, together with $v_1x_i=v_i x_1$. Write $x_1=v_1t$. Modulo each minimal prime either $v_1$ can be cancelled or all $v_i$ and $x_i$ vanish. In either case $x=tv$ there. Since the intersection of the minimal primes is zero, this proves equality over $R$. Thus $Rv$ is fixed, and every submodule is determined by the cyclic submodules below it. For automorphisms over a single ring, Proposition~\ref{p6-onestep} dispenses with the hypotheses on minimal primes and nilpotents when the automorphism extends compatibly to one more point.
+
+\subsection{One free point}\label{p5-sec4}
+Fix a prime $p$. For each $n\ge1$ compare
+\[
+                R_n=\zmod,\qquad S_n=\trunc .
+\]
+Write $\pi=p$ or $t$ in the respective rings. Their characteristics are $p^n$ and $p$, respectively. We will exhibit bijections of their planes which carry submodules to submodules in both directions, respect reduction in $n$, and preserve the binary test $w(x,y)=0$.
+
+\subsubsection{A bijection preserving zero determinants}
+A nonzero vector has a highest common power $\pi^i$ dividing its coordinates. With the remaining entries taken at length $n-i$, write it uniquely in one of the forms
+\[
+            \pi^i u(1,z),\qquad \pi^i u(z,1)\quad(z\in(\pi)\text{ in the second form}),
+\]
+where $u$ is a unit. Use the first form whenever possible. Copy the base-$p$ digits of $u,z$ to the coefficients of two polynomials of the same length. Reassemble the vector in the target ring. Send zero to zero. This is reversible and commutes with truncation, including when the entire vector vanishes on reduction.
+
+If $x,y$ have orders $i,j$ and $i+j\ge n$, they commute. Otherwise the condition is that their forms agree and their slopes agree modulo $\pi^{n-i-j}$. Indeed the determinant of the two primitive directions is a unit in the mixed case, and up to sign a difference of slopes in the other case. The digit map preserves precisely these tests.
+
+\subsubsection{Transport of submodules}
+Every nonzero submodule $N$ of the plane has the form
+\[
+                      N=R_n\pi^i v+\pi^j R_n^2,\qquad i\le j\le n ,
+\]
+or the corresponding form over $S_n$, where $v$ has a unit coordinate. Choose an element of least order $i$, write it as $\pi^i v$ and complete $v$ to a basis. Subtract multiples of the chosen element to eliminate the first coordinate of every member. The possible second coordinates form the ideal $(\pi^j)$.
+
+Membership of a vector of order $d$ is automatic for $d\ge j$ and impossible for $d<i$. Otherwise its primitive direction must agree with that of $v$ modulo $\pi^{j-d}$, by taking determinants. The digit map thus transports $N$ in both directions with its two indices unchanged. Every submodule is finitely generated by finiteness, so Lemma~\ref{p5-pp} identifies the one-point orders. This completes Theorem~\ref{p5-two}. \qed
+
+At $p=n=2$ both orders have 15 elements. With two free points one can compare the graphs in \eqref{ring:graphcomposition} and \eqref{ring:graphsum} inside a single order.
+\subsection{The effect of an existential quantifier}\label{p5-onepointcost}
+Write $\LL_2^{(j)}(R)$ for the order in Theorem~\ref{p5-two} restricted to systems with at most $j$ auxiliary points in total. Each system is a conjunction of comparisons with fixed first inputs. One quantified point has two coordinates. The restriction need not give a lattice.
+
+\begin{theorem}\label{p5-onequantifier}
+For nonzero commutative Artinian chain rings $R,S$ one has
+\[
+        \LL_2^{(1)}(R)\simeq\LL_2^{(1)}(S)
+                      \quad\Longleftrightarrow\quad R\simeq S.
+\]
+The conclusion fails with no auxiliary points, even for finite rings of length two. Thus the minimum number of free points and the minimum number of auxiliary points at that arity can be attained together.
+\end{theorem}
+
+\begin{proof}
+Write $n$ for the length of $R$. Every submodule of $R^2$ is an intersection of kernels of linear forms, by reducing its generators to Smith form. Each form is $w(a,-)$ for some $a$. With no auxiliary point, a system on $X,Y$ therefore says exactly
+\[
+              X\in A,\qquad Y\in B,\qquad X-Y\in C
+\]
+for three submodules of the plane. Replace each bound by the actual range of the expression it bounds. The ranges are
+\[
+          A\cap(B+C),\qquad B\cap(A+C),\qquad C\cap(A+B).
+\]
+The solutions are unchanged, and inclusion is now coordinatewise. Thus the one-point lattice determines the entire order with no auxiliaries. The two rings in \S\ref{p5-sec4} at $n=2$ give the counterexample.
+
+With one auxiliary point every cyclic submodule of $R^4$ occurs. To obtain $R(v_1,v_2)$, write $v_i=a_i u_i$ with $u_i\in R^2$ primitive, allowing $a_i=0$. Choose $w$ whose reduction lies in neither of the two directions of $u_i$. Even the binary plane has three directions. Require
+\[
+   W\in Rw,\qquad X_i\in Ru_i,\qquad X_i-W\in R(w-v_i)
+                       \qquad(i=1,2).
+\]
+For $W=tw$ the unique solution is $X_i=tv_i$, by comparison in the basis $w,u_i$.
+
+Two consequences will allow us to work inside the restricted order. First, a zero intersection is recognizable because every nonzero intersection contains a nonzero cyclic module. In fact every intersection that occurs in the order is its meet, and conversely every existing meet is the actual intersection. Second, the maximum length of a chain from bottom to top is $4n$. The module length gives the upper bound, attained by varying one coordinate ideal at a time. Thus $n$ is intrinsic. Every element lying on a chain of this length has the same module length as its image under any order isomorphism.
+
+Use the three axes in $Y=(z,0)$, $X=(x,y)$ in the order $z,x,y$. All coordinate subspaces lie on chains of length $4n$. So does every plane
+\[
+               \alpha x+\beta y+\gamma z=0,\qquad
+                           (\alpha,\beta)\text{ primitive}
+\]
+in this three-coordinate space. Indeed choose $m$ with $m(Y)=z$ there, independent modulo the maximal ideal of $l=(\alpha,\beta)$. The second coefficient of $m$ is free. Impose $l(W)=l(X)$, $m(W)=m(Y)$, and $(l+\gamma m)(W)=0$. The first two determine $W$. To obtain a full chain, vary the ideal allowed for $(l+\gamma m)(W)$, then reduce each of the two free coordinates of the plane through all ideals. These two coordinates may be taken to be $z$ and the coordinate of $X$ left after pivoting on a unit. All the extra conditions use only the original two points.
+
+An order isomorphism therefore takes the three axes to independent free lines. Indeed each lower interval is a chain of length $n$, so its image is cyclic of length $n$ since all cyclic submodules occur. Their coordinate pair sums and triple sum are preserved by zero intersections and lengths. Identify the three image lines using the images of the two negative diagonals from axis one. These images complement either axis in the corresponding coordinate plane, again by lengths and intersections. The graphs $G_{12}(a)$ now correspond bijectively to the graphs over $S$ since these are all complements of the second axis, and all are cyclic.
+
+It remains to justify the operations in \eqref{ring:graphcomposition} and \eqref{ring:graphsum}. Every sum of two disjoint free lines used below is a plane of the displayed kind, hence is carried to the actual sum by length. To transfer $G_{12}(a)$ to $G_{13}(a)$ use $G_{23}(1)$, itself obtained from $G_{21}(1)$ and $G_{13}(1)$. To transfer $G_{13}(b)$ to $G_{23}(b)$ use $G_{21}(1)$. These steps use planes $y+x+az=0$ and $y+b(z+x)=0$. The composition plane is $y+bx+abz=0$. For addition intersect $x+az=0$ with $y+bz=0$, obtaining the cyclic line of triples $(z,-az,-bz)$. Its sum with $G_{23}(1)$ is $x+y+(a+b)z=0$. Thus the operations survive the order isomorphism, which induces a ring isomorphism. Transporting systems gives the converse.
+\end{proof}
+
+The same one-point bound holds for any finite product of commutative Artinian chain rings, in particular for every $\Z/m\Z$. The restricted order is the product of the orders for the factors. Indeed any comparison on one factor extends by taking its first argument zero elsewhere. The components of a single auxiliary point can be chosen independently.
+
+This product decomposition is intrinsic. Each atom is a simple submodule, supported in one factor since all cyclic submodules occur. Two distinct atoms belong to the same factor exactly when some third atom lies below every common upper bound of the pair. Within a factor take a third line in their two-dimensional span over the residue field. Across factors the sum of the two atoms is cyclic and contains only those two atoms. For each resulting class take the greatest element with no atoms outside the class. It exists and is precisely the full module on that factor, since every nonzero component contains a simple submodule. The interval below it is the corresponding restricted order. The theorem recovers the ring of each factor.
+
+% frame10
+\subsection{Defining addition before choosing a frame}
+
+We seek a formula for addition uniform in $R$, without naming a frame. Here a point is a variable in the plane. Only equality, $\Same$ and the origin are named.
+
+\begin{theorem}\label{rawlogic}
+On the planes $R^2$ of commutative rings, vector addition has a definition with an existential block followed by a universal block. Neither an existential formula nor a universal formula suffices uniformly, even allowing all Boolean connectives and restricting to finite rings. With two basis vectors named, existential conjunctions suffice for vector addition and for ring arithmetic on the first axis.
+\end{theorem}
+\begin{proof}
+Choose $e,f$ subject to the single universal test
+\[
+       \forall v\quad
+      \big(\Same(e,v,0)\wedge\Same(f,v,0)\ \Longrightarrow\ v=0\big).
+\]
+Write $a(v)=w(e,v)$ and $b(v)=w(f,v)$. The test says that the pair separates points. Choose $d$ with $\Same(e,d,f)$ and $\Same(f,d,e)$. Then $d=e+f$. To require $a(z)=a(x)+a(y)$, choose $u,v$ with
+\[
+         a(u)=a(z),\quad b(u)=0,\qquad
+         a(v)=a(y),\quad b(v)=a(x),\qquad \Same(d,u,v).
+\]
+The last comparison says $a(u)+b(u)=a(v)+b(v)$. To impose the cross equality $b(v)=a(x)$, choose $t$ with $a(t)=a(x)$, $b(t)=0$, and $t'$ with $a(t')=0$, $b(t')=b(v)$, then ask $\Same(d,t,t')$. Repeat with $e,f$ interchanged to impose the other sum. Every equality in one coordinate is a comparison. The equations force $z=x+y$ by separation. If $z=x+y$ take the standard basis, for which all required coordinate pairs exist. The witnesses can precede the universal test. With a basis named that test is unnecessary. The two formulas in the proof of Theorem~\ref{p5-maps} now give addition and multiplication on the first axis by assembling their coordinates.
+
+For the lower bounds an embedding means an injection preserving and reflecting all comparisons. An existential formula persists along an embedding, and a universal formula persists in the reverse direction. One embedding will disprove both possibilities.
+Let $H$ have basis $h_0,\ldots,h_3$ over $\F_5$ and put
+\[
+              m(a,b)=\sum_{i=0}^3 a^{3-i}b^i h_i .
+\]
+On $H$ take the bilinear pairing $\beta$ with $\beta(h_i,h_{3-i})=(-1)^i\binom3i$ and all other entries zero. Thus $\beta(m(v),m(w))=\det(v,w)^3$.
+
+Form the finite commutative algebra $S=\F_5\oplus H_1\oplus H_2\oplus\F_5 s$ with two copies of $H$. On its last three summands the only nonzero products allowed are
+\[
+             u_1 v_2=v_2 u_1=\tfrac12\beta(u,v)s .
+\]
+All triple products there vanish, proving associativity. Map $v$ to $(m(v)_1,m(v)_2)$ in $S^2$. Its determinant on two inputs is $\det(v,w)^3s$ by alternation. Cubing permutes $\F_5$, so this is an embedding, injective already by the two outer coefficients. Yet $m(2e_1)=3m(e_1)$ and $m(3e_1)=2m(e_1)$. The embedding destroys the true sum $e_1+e_1=2e_1$ and makes the false sum $e_1+e_1=3e_1$ true.
+\end{proof}
+
+Over an infinite field the existential witnesses for arithmetic on the marked axis cannot all be removed. With just the three axis inputs $x,y,z$ and fixed parameters, every atomic formula sees at most two inputs or is constant, since determinants between axis points vanish. More precisely each nonconstant test is the vanishing of an affine form in at most two of the scalars. No such hyperplane contains the graph of $z=x+y$ or $z=xy$. A finite list of them misses some point on each graph and some point outside it. Hence even arbitrary quantifier-free Boolean combinations fail.
+
+\par\endgroup

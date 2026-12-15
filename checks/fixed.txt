@@ -1,0 +1,7 @@
+p=2, e=1, H=1: 6 of 27 triples within the cap occur
+p=2, e=2, H=2: 21 of 216 triples within the cap occur
+p=2, e=3, H=3: 56 of 1000 triples within the cap occur
+p=3, e=4, H=2: 21 of 216 triples within the cap occur
+p=3, e=6, H=3: 56 of 1000 triples within the cap occur
+Five vertices at p=2: lattices at e=3, common F first at e=4
+Five vertices at p=3: lattices at e=6, common F first at e=7

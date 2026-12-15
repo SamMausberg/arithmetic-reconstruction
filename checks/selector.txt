@@ -1,0 +1,5 @@
+m=1, t=2: 256 exact matching counts agree
+m=2, t=1: 256 exact matching counts agree
+m=2, t=2: 52 exact matching counts agree
+m=3, t=2: 12 exact matching counts agree
+m=1, t=3: 12 exact matching counts agree

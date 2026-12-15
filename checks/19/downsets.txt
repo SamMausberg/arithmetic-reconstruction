@@ -1,0 +1,4 @@
+1 original labels, 9 families, 90 comparisons
+2 original labels, 9 families, 2700 comparisons
+3 original labels, 9 families, 69750 comparisons
+Verified 72540 comparisons across 27 cases, including 4 with the added set absent

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (2,2.7);
+\draw (A)--(B)--(C)--cycle;
+\foreach \x/\y in {A/B,B/C,C/A}{
+  \foreach \d in {0,.33333,.66667} \node[markpoint] at ($(\x)!\d!(\y)$){};
+}
+\node[below] at (A){$[1:0:0]$};
+\node[below] at (B){$[0:1:0]$};
+\node[above] at (C){$[0:0:1]$};
+\node at (2,1){$uvw=0$};
+\draw[->] (4.7,1.23)--node[above]{$9\cdot 4$ kernels} (7.7,1.23);
+\node[markpoint] at (8.35,1.23){};
+\node[above] at (8.35,1.36){$K_0$};
+\node[below] at (8.35,.98){length $36$};
+\end{tikzpicture}

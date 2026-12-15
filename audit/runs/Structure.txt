@@ -1,0 +1,14 @@
+checking Arithmetic-reconstruction.pdf
+PDF Version: 1.7
+File is not encrypted
+File is not linearized
+No syntax or stream encoding errors found; the file may still contain
+errors that qpdf cannot detect
+19 fonts, 0 unembedded, 0 missing Unicode maps.
+checking Finite-witnesses.pdf
+PDF Version: 1.7
+File is not encrypted
+File is not linearized
+No syntax or stream encoding errors found; the file may still contain
+errors that qpdf cannot detect
+17 fonts, 0 unembedded, 0 missing Unicode maps.

@@ -1,0 +1,126 @@
+Chapter,Title,Part,Book page,Extract page
+1,Distributive triples of submodules and the cost of repair,I,8,
+2,Storage bounds for exact quotient queries,I,12,2
+3,The dimension of a coordinate factorization,I,21,
+4,The order of an obstruction to simultaneous coordinates,I,35,
+5,Storage and coordinate cost for a minimally dependent family,I,45,
+6,Coordinate factorizations and Boolean circuits,I,49,
+7,Subspace optimization by sums and intersections,II,54,
+8,Channel diversity for vector space interference alignment,II,63,
+9,Submodule arrangements and complexes up to homotopy,II,70,
+10,Minimum distance to a common coordinate system,II,79,
+11,Common bases for tensor powers of subspace arrangements,II,85,
+12,Reconstruction of subspace arrangements from tensor ranks,II,89,6
+13,Tensor products and the cost of a common basis,II,99,
+14,Matroid union and a tensor rank identity,II,104,
+15,Powers of differences and the sparsity conjecture,II,108,
+16,Discrepancy of greedy matroid base packings,II,113,
+17,Comparison of finite cost structures,III,126,
+18,Simultaneous optimization of binary bases,III,129,
+19,Optimal bases for arrangements with isomorphic deletions,III,134,
+20,Consistent selections of optimal bases on the Boolean cube,III,150,
+21,Minimum proof costs with private lemmas,III,158,
+22,Relative position of two families of subspaces,III,171,
+23,Rank distance to permutation matrices,III,175,
+24,Tournament inversion under arc reversals,III,184,
+25,Which spaces of interleavings occur?,III,199,
+26,The Smith polynomial and its weights,IV,205,
+27,"Products, kernels and indices",IV,220,
+28,Which lists can occur together?,IV,238,9
+29,Families of integral models,IV,254,
+30,Composition and simultaneous realization,IV,273,
+31,Finite determination of diagrams of finite flat group schemes,IV,289,
+32,Smith weights and Fourier duality,IV,297,
+33,Subgroups and finite precision,V,306,
+34,Specialization and simultaneous lifting,V,321,
+35,The algebra of the closure,V,340,
+36,Integral Heisenberg systems and lattices,V,350,
+37,Sums of self-adjoint cubes in finite rings,V,359,
+38,Operations determined by observations,VI,363,
+39,Reconstruction of finite rings from orbits on triples,VI,377,
+40,Quantified vectors in uniform definitions on finite modules,VI,385,
+41,Which laws determine the ring?,VI,391,
+42,Operations and axioms,VI,417,
+43,Distributivity and the choice of addition,VI,427,
+44,Repeated variables in arithmetic circuits,VI,432,
+45,Locally isomorphic finite group schemes over function fields,VII,440,
+46,Ideal classes and compatible reductions,VII,449,
+47,Recognizing a field by its characters,VII,455,
+48,The minimum index in the pure octic case,VII,485,
+49,Large minimum indices without local obstructions,VII,487,
+50,Completion and linear tests,VIII,494,
+51,Subspace distances and rank inequalities,VIII,505,
+52,Joint distributions of observations,VIII,513,
+53,Sharp finiteness bounds for Gaussian factor analysis,VIII,527,
+54,The diagonal in factor analysis,VIII,552,
+55,Monodromy and reality of diagonal completions,VIII,556,
+56,Arbitrarily many typical ranks in matrix completion,VIII,569,
+57,Static feedback with even numbers of inputs and outputs,VIII,574,
+58,The dimension of rigidity of a random graph,IX,579,
+59,Connectivity and the rank of a matrix completion problem,IX,592,
+60,Vertex deletion and unique matrix completion,IX,600,
+61,The last deficient slice in tensor completion,IX,604,
+62,The three-core and typical completion rank,IX,611,
+63,Tropical rank and the rigidity of every lift,IX,613,
+64,Kapranov rank of finite projective spaces,IX,620,
+65,The largest rigidity at minimum border rigidity,X,627,
+66,The degree of an equation for matrix rigidity,X,636,
+67,Rigidity of group circulants and repeated matrix blocks,X,645,
+68,Matrix rigidity and the order of independence,X,660,
+69,How many minors certify matrix rigidity?,X,669,
+70,Choosing the coefficients of a test for matrix rigidity,X,681,
+71,Equations for matrices of bounded rank in arbitrary coordinates,X,690,
+72,A fixed pattern of changes,X,699,
+73,Repeated entries in a determinant testing matrix rigidity,X,701,
+74,Rank and support in a decomposition of a character table,XI,713,
+75,Multiplication by a character table,XI,721,
+76,When puncturing produces a Gabidulin code,XI,727,
+77,Frobenius conjugates of a rank-metric code,XI,730,
+78,Lifts of character tables and sums modulo four,XI,738,
+79,The second bit of a tensor power,XI,742,
+80,Index coding at logarithmic broadcast rate,XI,744,
+81,The equation of a rank-two completion problem,XII,747,
+82,Finding a completion of rank two,XII,754,
+83,Recognizing a root and computing the equation,XII,756,
+84,How much of a polynomial can be read on the Boolean cube?,XII,758,
+85,The cost of deriving a square root,XII,762,
+86,Radical proofs for toric ideals,XII,767,
+87,Cut enumerators and Boolean restrictions,XII,771,
+88,Weighted model counts without division,XII,777,
+89,"Matchings, restrictions and negations",XIII,785,
+90,Negation bounds for clique and three-dimensional matching,XIII,807,
+91,Rank and size of certificates for affine intersection,XIII,810,
+92,Deterministic lifting with dependent table entries,XIII,813,
+93,Sparse probabilistic polynomials for symmetric functions,XIII,818,
+94,Biased parities of local Boolean maps,XIII,824,
+95,The weight of satisfied tests under limited independence,XIII,835,
+96,Robust sunflowers under limited independence,XIII,837,
+97,Recognizing a regular language on a random word,XIII,850,
+98,Reused gates and changes to a table,XIII,861,
+99,Noisy observations and common decisions,XIV,872,
+100,Low-rank moment matrices on the Boolean cube,XIV,893,
+101,Quadratic inequalities and rank in the sum-of-squares hierarchy,XIV,899,
+102,A symmetric shift in the exact Rosenthal bound,XIV,901,
+103,When does small degree force a simplicial cocycle?,XIV,906,
+104,Random rotations in even dimension,XIV,908,
+105,What a limiting rank forgets,XV,911,11
+106,A graph with one extra dimension at every size,XV,913,13
+107,Partial matrices and coordinate factorizations,XV,918,18
+108,Rank three and matrix equations,XV,924,24
+109,The possible costs of repetition,XV,930,30
+110,Irrational limits of matrix ranks,XV,935,35
+111,Decision problems for finite witnesses,XV,939,39
+112,Projective rank and contractions,XVI,949,49
+113,Amplification and correction of linear maps,XVI,955,55
+114,Rank inequalities and exact sequences,XVI,959,59
+115,A sum of points on a cubic,XVI,962,62
+116,Pairs of operators and subspace arrangements,XVI,967,67
+117,A partial rainbow condition,XVII,971,71
+118,Bases with few distinct parallel classes,XVII,975,75
+119,Choosing disjoint exchanges,XVII,979,79
+120,Repeated points in the input bases,XVII,983,83
+121,Girth bounds for a square array,XVII,986,86
+122,Several copies of each basis,XVIII,990,90
+123,Three exceptional rows,XVIII,996,96
+124,An unknown final basis,XVIII,1000,100
+125,Completions in matroids,XVIII,1007,107

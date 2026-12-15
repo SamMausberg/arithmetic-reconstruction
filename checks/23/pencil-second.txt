@@ -1,0 +1,3 @@
+integer endpoint checks | 310050
+interpolation over GF(4096) | {'direct interpolations': 24, 'pair surjections': 480, 'kernel-to-cokernel surjections': 42, 'inseparable monomial avoided': 14}
+principal-minor equivalence | {'invariant': 70372, 'tests': 983040, 'require discarding off-block entries': 26856}

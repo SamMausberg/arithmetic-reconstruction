@@ -1,0 +1,15 @@
+order=4: failed triples=0/64 (0.0000%)
+order=10: failed triples=432/1000 (43.2000%)
+order=28: failed triples=16848/21952 (76.7493%)
+order=82: failed triples=505440/551368 (91.6702%)
+LCM matched every binary monic polynomial through degree 10.
+All nine boundary examples fix the dual generator and fail at 1+t.
+D=4: 22 nonzero square-zero pairs with first input X, lcm degree 6
+D=5: 54 nonzero square-zero pairs with first input X, lcm degree 6
+D=6: 150 nonzero square-zero pairs with first input X, lcm degree 14
+D=7: 342 nonzero square-zero pairs with first input X, lcm degree 14
+D=8: 854 nonzero square-zero pairs with first input X, lcm degree 30
+D=9: 1878 nonzero square-zero pairs with first input X, lcm degree 30
+D=10: 4438 nonzero square-zero pairs with first input X, lcm degree 62
+Uncapped minimum total dimensions for d=3..14: [16, 30, 42, 66, 82, 112, 138, 174, 198, 254, 282, 330]
+The triangular pair distinguishes ordinary from commuting products over F2.

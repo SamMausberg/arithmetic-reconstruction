@@ -1,0 +1,437 @@
+\section{Complementary contractions and three exceptional rows}\label{fw:sec:omit}
+
+Suppose $n-k$ input rows are copies of a basis $E$ in rank $n$
+and $k$ rows are arbitrary. Throughout this section $n\ge k\ge1$.
+Copies may independently change representatives within parallel
+classes. Label all the occurrences, replacing actual coincidences
+by parallel copies. Even in an infinite ambient matroid the calculation
+then takes place on a finite set. We write $M/S$ for contraction,
+retaining the contracted elements as loops when convenient.
+
+\begin{theorem}\label{fw:thm:mat-exception}
+For $k=3$ the rows admit an arrangement into $n$ rainbow bases.
+In rank five we can prescribe the two ordinary entries in each
+column up to the following choice. There is a split $E=U\sqcup D$,
+with $|U|=3$, for which the pairs used are
+\[
+                  D,\ D,\ U-u\quad (u\in U).
+\]
+Thus the multigraph of ordinary pairs can be taken to be a double edge and a triangle.
+\end{theorem}
+
+For existence alone one can combine Schubr's result
+\cite[Theorems~2 and~4(b)]{Schubr} for $n\ne5$ with Uyar's
+rank-five theorem \cite[Theorem~1.1]{Uyar}. The proof below
+also gives the prescribed shape in rank five. The finite
+calculation there concerns nine entries in three rank-three
+matroids. Lin \cite[Theorem~1.1]{LinThree} allows three
+distinct row types with arbitrary multiplicities. Three
+exceptional rows and a repeated basis can give four types.
+In \S\ref{fw:sec:normals} we shall see that over a
+field one can sometimes leave the last basis unspecified
+until all the earlier rows have been ordered.
+
+\subsection{Keeping only the missing points}
+
+Call $C_k(n)$ the assertion for $k$ exceptional rows and arbitrary
+matroids of rank $n$. A witness can consist of orders $x_{aj}$
+for the exceptional rows, together with sets $D_j\subseteq E$
+such that
+\begin{equation}\label{fw:eq:omission}
+ |D_j|=k,\quad |\{j:e\in D_j\}|=k\ (e\in E),\qquad
+ r\big((E\setminus D_j)\cup\{x_{aj}:1\le a\le k\}\big)=n .
+\end{equation}
+These conditions are necessary since an independent column cannot
+repeat a parallel class. They suffice by decomposing the $(n-k)$-regular
+bipartite graph of incidences $e\notin D_j$ into perfect matchings.
+Use each matching as the order of a copy of $E$.
+
+\begin{proposition}[The block reduction in omission form]\label{fw:prop:add}
+$C_k(m)$ and $C_k(n)$ imply $C_k(m+n)$. In particular $C_k$ holds
+in every rank at least $k$ if and only if it holds in ranks $k,\ldots,2k-1$.
+\end{proposition}
+\begin{proof}
+Split the reference basis as $U\sqcup V$, of sizes $m,n$. Split
+each exceptional basis $X$ as $P\sqcup Q$, where $P,Q$ are bases
+modulo $V,U$ respectively. To see that this is possible, submodularity
+gives
+\[
+   r_{M/V}(A)+r_{M/U}(A)\ge r_M(A)=|A|\qquad(A\subseteq X).
+\]
+Apply Lemma~\ref{fw:lem:poly-partition} and count sizes. In $M/V$
+now use $U$ as reference basis and take the $P$ parts as exceptional
+rows. Do the same in $M/U$ with $V$ and the $Q$ parts. Concatenate
+the two lists of columns, retaining their omission sets unchanged.
+The degrees in \eqref{fw:eq:omission} are correct because $U,V$
+are disjoint. Each column regains the entire contracted set, so
+the last equality holds. For the final assertion keep subtracting
+$k$ while the rank is at least $2k$.
+\end{proof}
+
+The use of \eqref{fw:eq:omission} will also let us join witnesses
+for which an exceptional row is still unknown. We first supply
+the three finite ranks needed in the matroid case.
+
+\subsection{Three lines in rank three}
+
+Chan \cite{Chan} settled rank three. Here is a direct proof.
+Write the first basis as $a,b,c$. Order the second as $x,y,z$
+so that
+\[
+                    abx,\quad bcy,\quad caz
+\]
+are bases. Indeed each of $ab,bc,ca$ spans a line, any two lines
+meet in just one direction and all three have no nonloop in common.
+Hall's condition for matching the lines to points of the second
+basis outside them follows. We use concatenation for sets of displayed
+points.
+
+The lines $ax,by,cz$ are distinct since, for example, $b$ lies
+off $ax$. If we cannot match the last basis to points off the
+respective lines, Hall's condition forces a point of that basis
+common to all three. Call this a blocker. It forces $cax$ to be
+a basis. Otherwise $c$ is on $ax$ and the blocker on $ax,cz$ is
+parallel to $c$, contrary to $bcy$ being a basis. Rotating the
+indices gives bases $aby,bcz$ as well. Applying the same reasoning
+to the order $y,z,x$ gives $cay,abz,bcx$.
+
+Under failure, then, all nine triples consisting of two of $a,b,c$
+and one of $x,y,z$ are bases. Every order of the second row has
+a blocker. Two different orders cannot have the same one. At every
+letter $x$ that moves, a common blocker lies on two distinct lines
+through $x$ and must be parallel to $x$. At least two independent
+letters move. Even four orders now require more than three blockers,
+a contradiction.
+
+\subsection{Four slots and two pairs of quotients}\label{fw:sec:fourSlots}
+
+For rank four see Cheung's announcement \cite[\S3]{Cheung}
+and the resolution certificate of Kirchweger, Scheucher and
+Szeider \cite{KSS}. We need a statement in which two of the
+bases are left unspecified. On a fixed ground set we call
+$Q$ a quotient of $M$ if each single-element rank increase
+in $Q$ implies the corresponding increase in $M$.
+
+\begin{lemma}\label{fw:lem:four-slots}
+Let $r(M)=4$. Suppose four quotients $Q_j$ have ranks at most
+two and satisfy the pointwise inequalities
+\[
+               r_{Q_0}+r_{Q_1}\ge r_M,\qquad
+               r_{Q_2}+r_{Q_3}\ge r_M .
+\]
+For any bases $X,Y$ of $M$ there are bijections $j\mapsto x_j,y_j$
+onto the two bases such that $r_{Q_j}(x_j y_j)=2$ for every $j$.
+\end{lemma}
+\begin{proof}
+We detail the reduction to four propositional calculations. For
+either row use Lemma~\ref{fw:lem:poly-partition} twice. This gives
+two splits into pairs independent in $Q_0,Q_1$ and $Q_2,Q_3$ respectively.
+Number the four occurrences so the first split is $01\mid23$.
+Up to permutations within this split the second has the three
+forms
+\[
+              S=01\mid23,\qquad O=23\mid01,\qquad C=02\mid13.
+\]
+By interchanging the rows and interchanging slots 2 and 3 we need
+just $SS,SO,SC,CC$. In a row of type $C$ we can restore the displayed
+form by reordering within the first split.
+
+Use literals $L_j(u)$ for nonloops and $P_j(u,v)$ for independent
+pairs among the eight labelled entries in $Q_j$. To express $r_{Q_j}(A)>h$
+take the disjunction of the singleton literals in $A$ for $h=0$,
+of the pair literals for $h=1$, and the empty disjunction for
+$h=2$. The following are the input facts.
+\begin{enumerate}
+\item An independent pair has two live endpoints. If $P_j(u,v)$
+and $L_j(w)$ then $P_j(u,w)$ or $P_j(v,w)$. We read $P_j(u,u)$
+as false.
+\item For a subset $A$ of one row of size 1, 2 or 3, and $y$ from
+the other row, put $B=A+y$. For either complementary pair $(l,m)$
+and every $j$ impose
+\[
+ r_{Q_j}(B)>r_{Q_j}(A)\ \Longrightarrow\
+ r_{Q_l}(B)+r_{Q_m}(B)>|A|.
+\]
+Indeed a rise implies $r_M(B)=|A|+1$. More explicitly use $t=0$
+and witness $w=L_j(y)$, or $t=1$ and $w=P_j(x,y)$ for $x\in A$.
+For every $h$ with $h,|A|-h\in\{0,1,2\}$ the clause is
+\[
+ \neg w \ \vee\ (r_{Q_j}(A)>t)\ \vee\
+ (r_{Q_l}(B)>h)\ \vee\ (r_{Q_m}(B)>|A|-h).
+\]
+\item The eight pairs in the marked splits are independent in their assigned slots.
+\item For each of the $24^2$ pairs of orders forbid the four required
+pair literals from all holding. This is precisely the assumption
+of failure.
+\end{enumerate}
+The four refutations are recorded in Table~\ref{fw:tab:ressmall}.
+In each case start with the stated input facts and repeatedly
+replace $C\vee p$, $D\vee\neg p$ by $C\vee D$. The last clause
+is empty. The Lean checker proves the input facts from the rank
+hypotheses and checks the resolution derivations. No correctness
+assumption on the search program is used.
+\end{proof}
+
+To get rank four, split the first basis into two pairs and the
+second into complementary pairs by the same argument as Proposition~\ref{fw:prop:add}.
+In each of the resulting two bases, split again into two pairs
+each using both rows. This gives four column starts $P_0,\ldots,P_3$.
+Contract each start for the corresponding quotient. The two pointwise
+inequalities follow from submodularity since $P_0\cup P_1$ and
+$P_2\cup P_3$ are bases. The lemma now places the last two rows.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Calculation & Trace stem & Input facts used & Resolutions \\
+\midrule
+Four slots, $SS$ & \file{MFourSS} & 1,310 & 50,212 \\
+Four slots, $SO$ & \file{MFourSO} & 942 & 13,119 \\
+Four slots, $SC$ & \file{MFourSC} & 1,142 & 26,402 \\
+Four slots, $CC$ & \file{MFourCC} & 1,384 & 52,725 \\
+\midrule
+Three lifts, distinct directions & \file{juno_good} & 3,453 & 56,281 \\
+Three lifts, common classes & \file{juno_align} & 3,775 & 80,038 \\
+Three lifts, second choice & \file{juno_two} & 1,000 & 5,198 \\
+\bottomrule
+\end{tabular}
+\caption{The seven binary resolution proofs used for the three-exceptional-row theorem. Each trace is a list of input lemma applications and pairs of parent indices with a pivot. The counts refer to retained proof lines.}\label{fw:tab:ressmall}
+\end{table}
+
+\subsection{Three lifts of the same line}
+
+We isolate the other finite calculation. View an elementary quotient
+$R=N/u$ as a rank drop by one on a common ground set. We call
+$N$ a lift of $R$.
+
+\begin{lemma}\label{fw:lem:three-lifts}
+Let $N_0,N_1,N_2$ have rank three and let $R$ be a common elementary
+quotient of rank two. Give row $i$ a basis $S_i$ of $N_i$. Suppose
+there is no array in which the three rows are orders of these
+triples and column $j$ is a basis of $N_j$. Then in $R$ each row
+meets exactly the same three nonloop directions, once apiece.
+Also each row is a basis in at least two of the lifts.
+\end{lemma}
+\begin{proof}
+We give the details of the small obstruction test. Use nine occurrence
+labels. Write $l(a)$ for a nonloop of $R$, $q(a,b)$ for independence
+of the pair in $R$, and $p_i(a,b),h_i(a,b,c)$ for independence
+of a pair or triple in $N_i$. Repeated indices in an independence
+test of two or three places make the test false. The following
+implications suffice, with all permutations of the arguments allowed.
+\begin{align*}
+ q(a,b)&\ \Longrightarrow\ l(a),\ p_i(a,b),\\
+ q(a,b)\wedge l(c)&\ \Longrightarrow\ q(a,c)\vee q(b,c),\\
+ h_i(a,b,c)&\ \Longrightarrow\ p_i(a,b),\quad q(a,b)\vee q(a,c)\vee q(b,c),\\
+ p_i(a,b)\wedge q(a,c)&\ \Longrightarrow\ q(a,b)\vee h_i(a,b,c),\\
+ p_i(a,b)\wedge h_i(a,c,d)&\ \Longrightarrow\ h_i(a,b,c)\vee h_i(a,b,d).
+\end{align*}
+For the third implication a rank-three set loses at most one in
+the quotient. For the fourth, if $c$ is spanned by $ab$ in the
+lift it is still spanned in the quotient. The last says that the
+line through $a,b$ cannot contain a basis $a,c,d$. Include the
+three given basis tests, and for each of $6^3$ triples of row
+orders forbid the three corresponding column tests from holding
+together.
+
+Here is the normalization for the last three traces in Table~\ref{fw:tab:ressmall}.
+Each row spans $R$. Begin it with an independent pair in $R$.
+If the row does not use three distinct nonloop directions, put
+a loop or a repeat of the first direction last. In a row with
+three directions, align any directions it shares with the first
+two positions of row zero. If row zero itself has three directions,
+align any shared third direction too. These alignments specify
+only a partial matching and so extend to orders. The first test
+refutes failure of the three-direction property for row zero.
+Use it after simultaneous renumbering of rows and lifts to get
+the property for all three. The second refutes failure of alignment
+in corresponding positions. The third refutes row zero being a
+basis in just its own lift. Again we may choose any row first.
+The proofs of the normalization, the rank implications, and the
+resolutions are included in the formalization.
+\end{proof}
+
+\subsection{Two outer columns in rank five}
+
+We now work with $E,E,B_1,B_2,B_3$ in rank five. Write $E=U\sqcup D$,
+where $U=\{u,v,w\}$ and $|D|=2$, and put
+\[
+    Q=M/D,\qquad R=M/U,\qquad N_s=M/(U-s)\quad(s\in U).
+\]
+The $N_s$ have common quotient $R$. A plan takes two entries from
+each $B_i$, forming two rainbow bases of $Q$ which we call the
+outer columns. It assigns the three remaining triples $S_i$ bijectively
+to the three lifts, each a basis in its assigned lift. A successful
+rearrangement of those triples in the lifts finishes the array.
+Use $D$ for both outer columns in opposite orders and the three
+pairs of $U$ in cyclic order in the remaining columns.
+
+\begin{lemma}\label{fw:lem:plan}
+Prescribe a symmetric exchange of $\{a,b\}\subset B_1$ with $\{v,w\}\subset E$.
+For every choice of $u\in E\setminus\{v,w\}$ there is a plan with
+$a,b$ the outer entries from row one and $S_1$ assigned to $N_u$.
+\end{lemma}
+\begin{proof}
+The exchange says exactly that $abu$ is a basis in $Q$ and $S_1$
+is a basis in $N_u$. For an ordinary pair $L$ and an exceptional
+basis $B$ use the rank-two matroid $P(B,L)$ dual to $(M/L)|B$.
+A pair is a basis in $P(B,L)$ if replacing it in $B$ by $L$ gives
+a basis. For $A\subseteq B$ its rank is
+\[
+             r_P(A)=r_M((B\setminus A)\cup L)-|B\setminus A|.
+\]
+The nonloop set $X$ of $P$ spans $L$ in $M$, by applying this
+formula to $B\setminus X$. It is the union of the fundamental
+supports of the elements of $L$ in $B$, by the singleton tests.
+For each parallel class $C$ of $P$,
+\begin{equation}\label{fw:eq:dualclass}
+             r_M((X\setminus C)\cup L)=|X\setminus C|+1.
+\end{equation}
+Indeed apply the formula to $C$ and remove $B\setminus X$, which
+is independent over $X\cup L$.
+
+First try the two matroids
+\[
+     P_2=P(B_2,uw),\qquad P_3=P(B_3,uv),
+\]
+with nonloop sets $X,Y$. Write $L_2,L_3,H$ for the $Q$-lines spanned
+by $uw,uv,ab$ respectively. In particular $u\notin H$. These lines
+include the loops of $Q$.
+
+\paragraph{An outer entry lies on one of the prescribed lines.}
+By interchanging names suppose $a\in L_3$. Then $b\notin L_3$
+and $a$ is independent of $u$ in $Q$. In the fundamental support
+of $u$ in $B_2$ take $y$ outside $H$. Replace $y$ by $u$ and take
+$x$ in the resulting support of $w$ outside $L_3$. Both choices
+exist since a support spans the inserted point even after contraction
+by $D$. As $x\ne u$, the pair $x,y$ is a basis of $P_2$.
+
+Consider $A=\operatorname{cl}_Q(ax)$ and $A'=\operatorname{cl}_Q(by)$.
+Both are lines different from $L_3$. They are distinct from one
+another since $a\notin A'$, and $A\cap A'$ meets $L_3$ only in
+loops. We can take $z,t$ in different $P_3$-classes outside $A,A'$
+respectively. Otherwise both nonempty sets of choices in $Y$ belong
+to one class $C$. But $Y\setminus C$ then lies in $A\cap A'$,
+of rank at most one with its nonloops outside $L_3$. Adjoining
+$u,v$ raises its rank by two in $Q$ and hence also in $M$, contradicting
+\eqref{fw:eq:dualclass}. This gives outer columns $axz,byt$.
+
+\paragraph{Both outer entries avoid both lines.}
+Make a bipartite graph on the classes of $P_2$ and $P_3$, joining
+two classes if some representatives $x,y$ give a $Q$-basis $axy$.
+Make a second graph with $b$. Two disjoint edges of different
+graphs complete the plan. Each graph uses at least two vertices
+on each side. In fact for a class $C$ of $P_2$ some $x\in X\setminus C$
+avoids $\operatorname{cl}_Q(a)$, since otherwise adjoining $u,w$
+contradicts \eqref{fw:eq:dualclass}. Then some $y\in Y$ avoids
+the line $ax$, since $Y$ spans $L_3$ and $a\notin L_3$. The same
+argument works on the other side and for $b$.
+
+If the two graphs fail, they are opposite perfect matchings on
+a common two-by-two vertex set. Indeed the first has two disjoint
+edges, since it is not a star. Each edge of the second must meet
+both, forcing both cross edges and in turn forcing the first graph.
+
+In this obstruction every $P_2$-class has $Q$-rank at most one.
+An unused class contains only $Q$-loops since a nonloop is independent
+of at least one of $a,b$, and $Y$ spans $L_3$. If a used class
+$C$ has rank at least two, its rank modulo $a$ is exactly one.
+Otherwise every $y\in Y$ independent of $a$ has a partner in $C$,
+giving at least two neighbours. The same applies modulo $b$. Thus
+$C$ spans $H$. Taking $y\in Y$ outside $H$, possible since $Y$
+spans $u$, gives an edge in both graphs. This is impossible. The
+same conclusions hold on the $P_3$ side.
+
+It follows that $X$ lies in $L_2$ and $Y$ in $L_3$ upon projection
+to $Q$, since each spans its prescribed line with at most two
+used classes. Further, $X$ has no nonloop parallel in $Q$ to $u$.
+Such a point together with a $y\in Y$ independent of $u$ would
+again give an edge in both graphs. Now try the other assignment
+by interchanging $v,w$. If it too failed, the fundamental support
+of $u$ in $B_2$ would lie in $L_2\cap L_3$ with no nonloop parallel
+to $u$. This contradicts its spanning $u$.
+\end{proof}
+
+\subsection{When every symmetric exchange works too well}
+
+\begin{lemma}\label{fw:lem:two-base}
+For two rank-five bases $E,B$ write $F(P,D)$ for $(E\setminus D)\cup P$
+being a basis, for pairs $P\subset B,D\subset E$. Let $H(P,D)$
+require the reverse exchange as well. Suppose
+\[
+ H(L,T)\ \Longrightarrow\ F(P,D)
+ \quad\text{whenever }P\cap L=D\cap T=\varnothing .
+\]
+Then every $F(P,D)$ holds.
+\end{lemma}
+\begin{proof}
+First assume $H(P,T)$ and $D\cap T\ne\varnothing$. Choose a pair
+$Q$ of $E$ outside $T\cup D$. The four entries $P\cup Q$ are independent
+by $F(P,T)$. Extend them to a basis with $i\in B\setminus P$ and
+set $L=B\setminus(P+i)$. Applying the hypothesis to $H(P,T)$ gives
+$F(L,Q)$. The chosen basis supplies its reverse. Applying the
+hypothesis to $H(L,Q)$ gives $F(P,D)$.
+
+If $F(P,D)$ fails, then $D\subseteq\operatorname{cl}(B\setminus P)$.
+Indeed choose $T$ with $H(P,T)$ by symmetric multiple exchange.
+This follows by splitting $E$ against $P,B\setminus P$ as in Proposition~\ref{fw:prop:add}.
+If $d\in D$ lies outside that closure, a $t\in T$ completes $(B\setminus P)+d$
+to a basis. Since $dt$ meets $T$, the preceding paragraph gives
+$F(P,dt)$, hence $H(P,dt)$. Now $dt$ meets $D$, contradicting
+failure.
+
+Put $U=B\setminus P$, $V=E\setminus D$ in a supposed failure.
+For any pairs $L\subset U$ and $Q\subset V$, $F(L,Q)$ fails as
+well. Indeed $D\cup L$ has rank at most three and $V\setminus Q$
+adds at most one. The previous paragraph gives $Q\subseteq\operatorname{cl}(B\setminus L)$.
+Varying $Q$ shows that $V$ and $B\setminus L$ span the same rank-three
+flat. Varying $L$ puts all of $B$ in this flat, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:mat-exception}]
+It remains to prove the double-edge and triangle assertion in
+rank five. Suppose it fails. Fix any exceptional row $B$ and a
+symmetric exchange $H(L,T)$ with $E$. For any pair $D\subseteq E\setminus T$,
+use $U=E\setminus D$ in Lemma~\ref{fw:lem:plan}, placing $B$ first.
+The three residual triples must exhibit the obstruction in Lemma~\ref{fw:lem:three-lifts}.
+In particular every pair $P$ of $B\setminus L$ is independent
+modulo $U$. This is $F(P,D)$. Lemma~\ref{fw:lem:two-base} now
+gives every $F$ on every exceptional row.
+
+Thus each exceptional row projects to five distinct nonloop directions
+modulo \emph{any} triple of $E$. Every pair in it also remains
+independent modulo any pair of $E$ by extending that contraction
+to a triple.
+
+Take a plan, which exists by symmetric exchange and Lemma~\ref{fw:lem:plan}.
+Each residual triple is eligible for at least two lifts and the
+three eligibility lists have a matching. Call row $i$ flexible
+if the other two triples can be assigned to any two lifts. At
+least two rows are flexible. Indeed a pair of lists can fail only
+if both equal the same two-element set. Two such failures would
+prevent a matching of all three lists.
+
+For a flexible $i$, try exchanging its entry in one outer column
+with any member of $S_i$. If the outer column remains a $Q$-basis,
+the changed triple in row $i$ is still independent in $M$ and
+spans $R$. It can therefore be extended to a basis by two elements
+of $U$ and works in at least one lift. By flexibility assign the
+other triples to the remaining lifts. The changed triple now meets
+a new direction in $R$, since all five directions of row $i$ are
+different. Lemma~\ref{fw:lem:three-lifts} yields a rearrangement,
+a contradiction.
+
+Consequently in both outer columns the $Q$-line obtained by deleting
+row $i$ contains $S_i$. Those lines coincide since $S_i$ has rank
+at least two in $Q$. Apply this conclusion to two different flexible
+rows. The resulting two lines each contain both outer entries
+of the third row. These are independent in $Q$, so the two lines
+coincide. Deleting different members of one $Q$-basis cannot give
+the same line.
+
+This proves the asserted shape. The relative permutation of the
+two ordinary rows can be taken to be $(0\ 1)(2\ 3\ 4)$. The rank-three
+and rank-four arguments and Proposition~\ref{fw:prop:add} finish
+the proof for all $n$.
+\end{proof}

@@ -1,0 +1,24 @@
+The complex character table $F$ of a finite abelian group of order $N$ has rank $N$. If we may change
+every entry, subject only to keeping it nonzero, rank one suffices.
+There is an intermediate question. How much can entrywise
+multiplication by $F$ lower the rank of a matrix $A$?
+
+Suppose that $A$ has no zero entry. By \eqref{area},
+\[
+                 \operatorname{rank}(A)\,
+                 \operatorname{rank}(F\circ A)\ge N.
+\]
+Both ranks can be $\sqrt N$. Take $F=H\otimes H$ with $H$ a
+character table of order $s$ and put $A=H^{\circ(-1)}\otimes J$,
+where the inverse is entrywise and $J$ is all ones. The inverse
+just permutes the columns of $H$, and $F\circ A=J\otimes H$.
+
+If there are zeros, the argument has to count them. It will matter
+whether we know their total, their positions on a permutation,
+or the ranks of the blocks occupying those positions.
+The block argument leads back to Lemma~\ref{largest:fixed}.
+Changing the group action in that calculation gives a bound on
+the number of independent conjugates of a code. Each such conjugate puts
+a polynomial constraint on its own block of variables. This gives
+the zero bound in \eqref{fp:prob} for random puncturings.
+\par

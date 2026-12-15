@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\node (a) at (0,0) {$zt$};
+\node (b) at (3.6,0.62) {$(zt)^4$};
+\node (c) at (3.6,-.62) {$T(z)T(t)$};
+\node (d) at (7,0.62) {$z^4t^4$};
+\node (e) at (7,-.62) {$z^{16}t^4$};
+\draw[->] (a) -- node[above,sloped] {nilpotent rule} (b);
+\draw[->] (a) -- node[below,sloped] {product rule} (c);
+\draw[->] (b) -- node[above] {expand} (d);
+\draw[->] (c) -- node[below] {substitute} (e);
+\draw[densely dotted] (d) -- (e);
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,5.4}{
+\begin{scope}[shift={(\x,0)}]
+\draw[thin] (-1.03,-1.03) rectangle (1.03,1.03);
+\foreach \a in {-1.03,1.03}{\foreach \b in {-1.03,1.03}{\node[markpoint] at (\a,\b){};}}
+\end{scope}}
+\draw[very thick] (-1.62,0)--(1.62,0)node[right]{$e_1$} (0,-1.52)--(0,1.52)node[above]{$e_2$};
+\begin{scope}[shift={(5.4,0)}]
+\draw[very thick] (-1.32,-1.32)--(1.32,1.32)node[above]{$e_1+e_2$};
+\draw[very thick] (1.32,-1.32)--(-1.32,1.32)node[above]{$e_1-e_2$};
+\end{scope}
+\node at (0,-1.98) {$J_P(e_1)/2=\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$};
+\node at (5.4,-1.98) {$J_Q((e_1+e_2)/\sqrt2)/2=\frac12\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$};
+\end{tikzpicture}

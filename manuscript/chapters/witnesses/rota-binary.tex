@@ -1,0 +1,356 @@
+\section{Synchronizing binary choices}\label{fw:sec:binary}
+The last two rows of an array have to be placed together.
+We shall reduce one case of this problem to the following
+question. At each of $m$ positions choose a bit. Two rank
+functions specify which choices they allow. If both allow
+the offers to be divided into two independent sets, when
+can they agree on one bit at every position? Under the
+spanning hypothesis below the only obstruction is parity.
+
+\subsection{Ranks on the offers}
+For a finite set $D$ call a map $R:2^D\to\mathbb N$ a polymatroid
+rank if it vanishes at $\varnothing$, is monotone, and satisfies
+\[
+ R(A)+R(B)\ge R(A\cap B)+R(A\cup B).
+\]
+A set $U$ is independent for $R$ when $|A|\le R(A)$ for every
+$A\subseteq U$. Say that $A$ spans $B$ when $R(A\cup B)=R(A)$,
+and that they have the same span when each spans the other. We
+use diminishing returns, which follows by submodularity. In particular,
+a spanning relation persists on enlarging the spanning set.
+
+Here is a partition principle used several times. It is the unit-demand
+form of integral polymatroid intersection.
+\begin{lemma}\label{fw:lem:poly-partition}
+For polymatroid ranks $R_1,\ldots,R_q$ on $D$, the set $D$ can
+be partitioned into sets independent in the respective ranks if
+and only if
+\[
+ |A|\le\sum_j R_j(A)\qquad(A\subseteq D).
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows by taking the parts of $A$. For sufficiency
+use induction on $|D|$, with the empty case immediate. If some
+nonempty proper $A$ gives equality, first partition $A$. Its part
+at $j$ necessarily has size $R_j(A)$. Partition $D\setminus A$
+by the ranks $X\mapsto R_j(A\cup X)-R_j(A)$, using the inequalities
+on $A\cup X$. Combine the two partitions. The rank contributed
+by any subset of the second part can only increase when the first
+part uses a subset of $A$, by diminishing returns.
+
+Otherwise choose $x\in D$ and $j$ with $R_j(\{x\})>0$. Assign
+$x$ to $j$. For $R=R_j$ use on the remaining elements the rank
+\begin{equation}\label{fw:eq:pin}
+ R^{x}(A)=\min\{R(A),\,R(A\cup\{x\})-1\}.
+\end{equation}
+It is normalized and monotone. For submodularity, take the two
+minimizing sets, adjoining $x$ to either, both, or neither as
+appropriate. Apply submodularity to them and take the corresponding
+candidates at the intersection and union. The total number of
+subtracted units is preserved. Independence under $R^{x}$ is precisely
+independence after adjoining $x$ under $R$. Every nonempty set
+still to test was a proper set with at least one unit of slack.
+Induction thus completes the partition.
+\end{proof}
+
+Fix $m$ positions $I$ and offers $D=I\times\{0,1\}$. For a word
+$w$ write $U_w(J)=\{(i,w_i):i\in J\}$ and abbreviate $U_w=U_w(I)$.
+We require
+\begin{equation}\label{fw:eq:binary}
+ R(D)=R(\{(i,0),(i,1)\})=m\quad(i\in I),
+ \qquad |A|\le2R(A)\quad(A\subseteq D).
+\end{equation}
+Call the first condition spanning and the second balance. A word
+is feasible if $U_w$ is independent. A split at $u$ means that
+$m=2h$ and
+\[
+ R(U_u)=R(U_{\bar u})=h ,
+\]
+where the bar complements every bit. Each individual offer of
+$U_u$ then has rank $h$ and the same span as $U_u$, by the rank
+of its pair. The same holds for $U_{\bar u}$. A set containing
+offers of both types has rank $2h$. Consequently the feasible
+words have exactly $h$ agreements with $u$.
+
+\begin{theorem}[Binary synchronization]\label{fw:thm:binary}
+Two spanning, balanced polymatroid ranks on the same offers have
+a common feasible word if and only if there are no splits of the
+two ranks at words of odd Hamming distance from one another.
+\end{theorem}
+
+The matroid form allows a set $A_i^b$ of possible representatives
+for offer $(i,b)$ in a rank-$m$ matroid. Use $R(A)$ equal to the
+rank of the union of the sets indicated by $A$. These sets may
+overlap. We require that the two sets at each position span jointly
+and that the number of offers contained in any flat be at most
+twice its rank. These are precisely \eqref{fw:eq:binary}, by taking
+closure. Feasibility is then equivalent to the existence of distinct
+representatives forming a basis, by Rado's theorem. In the
+absence of the parity obstruction, Theorem~\ref{fw:thm:binary}
+therefore gives two bases with the same bit choices, even in
+different matroids.
+
+\subsection{Obstructions to changing a bit}
+In a spanning system one can complete any independent partial
+word. For example, pin the chosen offers in succession by \eqref{fw:eq:pin}.
+Each remaining pair spans at the new rank, one less than the preceding
+rank, so some choice is possible until all positions are filled.
+Pinning also preserves the exact set of extensions on the unpinned
+positions. These facts use no balance hypothesis.
+
+Fix a feasible $w$ and write $U_i$ for the offer chosen at $i$,
+$V_i$ for its alternate, and $U(J)=U_w(J)$. Call a set of positions
+$J$ tight at $w$ if $R(U(J))=|J|$. Such sets are closed under
+union and intersection by submodularity and feasibility. If the
+flip of $i$ alone fails, there is a least tight set $L_i$ avoiding
+$i$ that spans $V_i$. Indeed failure of independence gives such
+a set, and any two of them intersect in another. For the latter
+assertion add $V_i$ to both sets of offers before applying submodularity.
+The ranks of the union and intersection without $V_i$ already
+account for the whole sum.
+
+Call two distinct positions linked at $w$ when flipping both yields
+a feasible word. When $i$ cannot be flipped alone, its links are
+precisely the members of $L_i$. If $j\notin L_i$, the obstruction
+survives. If $j\in L_i$, change $i$ and leave $j$ vacant. The
+resulting partial word is independent, since any obstruction would
+yield a tight blocking set for $i$ missing $j$. Complete the vacant
+position. Only the alternate at $j$ can work. In particular any
+two feasible words can be joined by flips of one or two of their
+differing positions at a time. For a blocked flip, the destination
+must differ in some member of the blocking set as well.
+
+\begin{lemma}[Missing middle]\label{fw:lem:middle}
+In a spanning, balanced system of rank $2h$, absence of a feasible
+word of weight $h$ forces a split. The same holds after any specified
+bit reversals.
+\end{lemma}
+\begin{proof}
+Partition all zero offers into two independent sets using Lemma~\ref{fw:lem:poly-partition}
+and balance. Complete the larger set to get a feasible word with
+at least $h$ zeros. Do the same with ones. If the middle weight
+is missing, a path between the two words crosses from weight $h-1$
+to weight $h+1$ by flipping two zeros. Use $w$ for this lower
+word. Every zero has a blocker $L_i$.
+
+Draw the link graph on the zeros. For an edge $ab$ the tight set
+$L_a\cup L_b$ spans both offers at $a$, so
+\begin{equation}\label{fw:eq:block-cover}
+ L_a\cup L_b=I .
+\end{equation}
+In particular a third zero is linked to at least one endpoint.
+The key is that any old one is linked to \emph{at most} one endpoint.
+
+\paragraph{Restriction to four positions.}
+Suppose a one $k$ is linked to both $a,b$. Then $h\ge2$. Choose
+a third zero $c$, linked to $b$ after interchanging $a,b$ if needed.
+Pin every other position to its choice in $w$. There remain four
+spanning pairs with no feasible word of weight two. The stated
+links persist. In this paragraph all ranks and blockers are in
+this four-position system. Denote the choices at $a,b,c,k$ by
+$A,B,C,K$, their alternates by $A',B',C',K'$. The word $A'B'CK$
+is feasible. Its three ones are pairwise linked, since a double
+flip of those ones gives the lower word or one of the two prescribed
+links to $k$. Each is individually blocked. Thus the chosen offer
+$A'$ belongs to the intersection of the tight blockers of $b,k$,
+which lies in $\{a,c\}$. It has rank at most two, and at equality
+spans $C$. The same bound holds for $B'$. Consequently $R(A),R(B)\ge2$,
+with singleton braces suppressed.
+
+In the lower word $k$ must belong to $L_c$. Otherwise $L_c\subseteq\{a,b\}$.
+If it contains $a$, intersect it with $L_b$ to obtain the tight
+singleton $\{a\}$, contrary to $R(A)\ge2$. If it omits $a$, it
+is $\{b\}$, also impossible. Now $L_a\cap L_b\cap L_c=\{k\}$ is
+tight, so $R(K)=1$. Apply the preceding upper-word argument using
+$c,b$ in place of $a,b$. It gives $R(C')\le2$, with equality implying
+that $C'$ spans $A$.
+
+If $c$ links to $a$, the set $L_a\cap L_b=\{c,k\}$ is tight. Since
+$R(C)\ge2$, the offer $C$ spans $K$. If $c$ does not link to $a$,
+then $L_c=\{b,k\}$ spans $C'$ and cannot span $A$ by feasibility.
+Thus $R(C')<2$ and $R(C)\ge3$. The tight set $L_b=\{a,c,k\}$ again
+shows that $C$ spans $K$. But $R(K')\ge3$. Its blocker in the
+word $A'B'CK$ would have to contain all three other positions
+and have rank three. Those three span $K$ already, contrary to
+feasibility. This proves the key assertion.
+
+\paragraph{The two complementary spans.}
+By \eqref{fw:eq:block-cover} each old one belongs to exactly one
+blocker of every adjacent pair of zeros. There can be no triangle
+of zeros, since membership of a one would have to alternate around
+it. When there are no ones there are just two zeros. Thus $L_a,L_b$
+are disjoint and exhaust the positions for every adjacent pair.
+Their chosen offers have ranks adding to $2h$. The two offers
+at $a$ lie in the respective spans of these complementary blocks,
+and so must span them by the pair rank. Every zero links to $a$
+or $b$, and the blockers of linked zeros are complements, so all
+zeros give the same unordered pair of spans.
+
+Apply the argument with reversed bits to the upper word obtained
+by flipping $a,b$. It aligns all old ones with the same unordered
+pair of spans, since the two offers at $a$ determine that pair
+already. Each span now contains at least $2h$ offers. Balance
+forces both ranks to be at least $h$, hence exactly $h$. This
+is a split.
+\end{proof}
+
+\subsection{A common choice or a change of pin}
+\begin{proof}[Proof of Theorem~\ref{fw:thm:binary}]
+For two split systems the two middle spheres meet exactly when
+the distance of their centres is even. One must agree with the
+first centre on half the positions of agreement and half the positions
+of disagreement. This proves necessity. If either system splits
+and no common feasible word exists, Lemma~\ref{fw:lem:middle}
+with that centre as origin shows that the other splits as well.
+We may therefore assume neither splits and argue by induction
+on $m>0$, the empty case being immediate.
+
+Call $A\subseteq D$ a barrier when $|A|=2R(A)$ and $R(A)<m$. There
+is a greatest barrier. Indeed equality sets are closed under union
+and intersection by balance and submodularity. No barrier contains
+a whole pair. A union of two barriers of rank less than $m$ could
+span only if it were $D$, which would make the two sets complementary,
+with one offer per position and rank $m/2$ each. This would give
+a split. The empty set is a barrier, so the assertion follows.
+
+Pinning any offer $x$ outside the greatest barrier leaves a balanced
+spanning system on the other $m-1$ positions. Every pair there
+still spans under \eqref{fw:eq:pin}. For $A$ on these positions
+only $R(A\cup\{x\})-1$ needs checking for balance. If $R(A\cup\{x\})=m$,
+use $|A|\le 2m-2$. Otherwise $A\cup\{x\}$ is strictly below equality
+in the balance inequality, giving the desired extra unit.
+
+\paragraph{Disjoint sets of permissible pins.}
+The two greatest barriers must then cover $D$. They are complementary
+selectors of one offer in each pair. Each has rank $h=m/2$ in
+its own system. Call its offers inside for that system. Pull each
+rank back to the positions using its inside offers. Each pulled-back
+rank on $J$ is at least $|J|/2$. Lemma~\ref{fw:lem:poly-partition}
+partitions the positions into two sets independent in these ranks.
+Each part has size $h$. At each position choose the inside offer
+of the system that received that position. This works for both
+systems. In either system an outside offer together with all inside
+offers spans, by the pair condition. Thus the outside offer adds
+$h$ units of rank even over the complete inside set, enough for
+all outside choices.
+
+\paragraph{A common pin.}
+Pin $x$ in both systems and apply induction. The only obstruction
+is that $m=2h+1$, $h\ge1$, and the two smaller ranks have splits
+at centres an odd distance apart. We now pin the other offer $y$
+at the same position in both systems.
+
+Consider one system. Write $X,Y$ for the two types of offers in
+its split under $R^x$, each a set of size $2h$. In the original
+rank every nonempty subset of a single type has rank $h$ or $h+1$.
+Call a singleton of rank $h+1$ full. At least one offer in every
+pair is full, by the original pair rank. A full offer spans $x$
+by \eqref{fw:eq:pin}. Every mixed set has original rank at least
+$2h$, and exactly $2h+1$ if it contains a full offer.
+
+Neither $X$ nor $Y$ spans $y$. For $X$ of rank $h$ this follows
+from balance applied to $X\cup\{y\}$. At rank $h+1$, $X$ spans
+$x$ and therefore cannot also span $y$. The same argument applies
+to $Y$. Thus pinning $y$ leaves the original ranks on pure subsets
+unchanged. Mixed sets under $R^y$ have rank at least $2h-1$, and
+at least $2h$ in the presence of a full offer.
+
+Measure a word by its number of choices from $X$. Every word of
+score $h$ with a full offer is feasible after the switch. So is
+any word with score $h+1$ or $h-1$ having a full offer in its
+majority type. For a pure subset of size $h+1$ this uses the full
+offer in that subset, while a mixed subset of size $2h$ uses a
+full offer anywhere in the word. All smaller subsets pass directly.
+At least one type has $h$ or more full offers, so at least one
+of the two adjacent scores is entirely feasible. If any middle
+word fails, all of its choices are nonfull. The complementary
+word then succeeds, and both types have at least $h$ full offers.
+In this case both adjacent scores are entirely feasible.
+
+On returning to the two systems, choose complementary words on
+the $2h$ positions, both middle for the first centre, with scores
+$h-1,h+1$ for the second. This is possible by halving the agreeing
+and disagreeing positions with opposite roundings, since both
+counts are odd. If some switched system permits every middle word,
+take it as the first and use an allowed adjacent score for the
+second. Otherwise the second permits both adjacent scores and
+the first accepts at least one member of the complementary pair.
+In all cases we can restore the pinned position with choice $y$
+and complete the induction.
+\end{proof}
+
+\subsection{Two rows left to place}
+Consider $n$ columns with prescribed independent sets $F_i$ of
+size $n-2$ in a matroid of rank $n$. Write $r$ for its rank function
+and
+\[
+ q_i(A)=r(F_i\cup A)-r(F_i)
+\]
+for the projected ranks. The last two rows are bases $B,C$. Put
+$E=B\cup C$. We allow $B$ and $C$ to overlap.
+
+In rank five Uyar \cite[Lemma~2.1]{Uyar} proves the following
+conclusion without the nonloop hypothesis, using separate labels
+for the two bases.
+
+\begin{theorem}[Two-row completion]\label{fw:thm:two-rows}
+Suppose each $x\in E$ has $q_i(\{x\})=1$ in every column, and
+\begin{equation}\label{fw:eq:rank-sum}
+ \sum_{i=1}^n q_i(A)\ \ge\ 2r(A)\qquad(A\subseteq E).
+\end{equation}
+Then $B,C$ can be ordered as $x_i,y_i$ so that every $F_i\cup\{x_i,y_i\}$ is a basis.
+\end{theorem}
+\begin{proof}
+Give each element of $B$ two distinct labels. Apply Lemma~\ref{fw:lem:poly-partition}
+with one rank per column, projecting a set of labels to its underlying
+elements before applying $q_i$. For labels above $A\subseteq B$
+the demand is at most $2|A|=2r(A)$. Each column gets at most two
+labels, hence exactly two. Its two marked elements are independent
+in $q_i$. Do the same separately for $C$.
+
+In column $i$, colour the parallel classes of $q_i$ on $E$ with
+two colours so that the two marks of $B$ and the two marks of
+$C$ are each separated. This just colours a graph of two edges
+without loops. At that column let offer $b$ for $B$ consist of
+the elements of colour $b$. For $C$ let offer $b$ consist of the
+elements of colour $1-b$. In each system use the cardinality of
+the union of offered sets as the rank. The spanning condition
+is immediate and balance follows by counting marked labels. Each
+offer has a mark, and the underlying elements occur as marks at
+most twice. By Hall's theorem a feasible word is precisely a choice
+of offers admitting a permutation of the basis. A common feasible
+word works, since opposite colours are independent.
+
+Suppose instead the two ranks split at centres $u,v$ of odd distance.
+Write $n=2h$. Within each system the offers along its centre are
+all one fixed half of its basis. Indeed each is of size $h$ and
+so is their union. Write $L$ for that half of $B$, $P$ for that
+half of $C$, and $P'=C\setminus P$.
+
+If some column admits an independent pair of the same physical
+colour from the two rows, prescribe that pair there. Its two effective
+bits are opposite. Flip the second centre in that column. The
+new centres are an even distance apart, so there is a common middle
+word. Complement it if necessary to use the prescribed first bit.
+Flipping its bit at this column for the second row gives a middle
+word for the original second centre. Each prescribed element can
+be used in its required column, since equal offers within a half
+are interchangeable. Every other column gets opposite physical
+colours as before.
+
+If no such pair exists, $q_i(L\cup P)\le1$ wherever the centres
+differ. Indeed all cross pairs from these nonempty sets are then
+parallel, so the union has rank one. The analogous bound holds
+for $L\cup P'$ wherever the centres agree. Elsewhere use two.
+With $d$ the odd distance, \eqref{fw:eq:rank-sum} gives
+\[
+ 2r(L\cup P)\le 2n-d,\qquad
+ 2r(L\cup P')\le n+d .
+\]
+Both inequalities are strict by parity. But submodularity gives
+\[
+ r(L\cup P)+r(L\cup P')\ge r(L)+r(C)=3n/2,
+\]
+a contradiction.
+\end{proof}

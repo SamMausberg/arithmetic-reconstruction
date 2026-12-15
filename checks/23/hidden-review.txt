@@ -1,0 +1,10 @@
+GF(3) shape (1, 1, 1, 1) all 44,521 nonzero subspace pairs, all 24 matchings. Equality pairs for area 340, matching 528
+GF(3) shape (1, 3) all 44,521 nonzero subspace pairs, all 2 matchings. Equality pairs for area 118, matching 52
+GF(3) shape (2, 2) all 44,521 nonzero subspace pairs, all 2 matchings. Equality pairs for area 136, matching 160
+GF(4) shape (2, 1, 1) all 278,784 nonzero subspace pairs, all 6 matchings. Equality pairs for area 568, matching 90
+GF(2) extension degree 1, n=4, 24 systems of corrections annihilated.
+GF(3) extension degree 1, n=5, 24 systems of corrections annihilated.
+GF(4) extension degree 1, n=6, 24 systems of corrections annihilated.
+GF(2) extension degree 2, n=12, 24 systems of corrections annihilated.
+GF(3) extension degree 2, n=24, 24 systems of corrections annihilated.
+GF(2) extension degree 3, n=38, 24 systems of corrections annihilated.

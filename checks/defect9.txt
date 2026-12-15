@@ -1,0 +1,7 @@
+F3^2 nonzero error fraction 8/27
+F5^2 nonzero error fraction 64/125
+F4 x F2 nonzero error fraction 3/16
+F3^3 distinct error values 9
+F2[s,t]/(s,t)^2 additions 16, with nonzero triple product 6
+F2^3 cyclic products fixing one 8 fields, 112 other laws
+prime and precision pairs 80

@@ -1,0 +1,95 @@
+Arithmetic reconstruction
+Samuel Mausberg
+15 December 2026
+
+Documents
+
+The book has 125 chapters and 1,031 pages. Finite witnesses and limiting
+rank has 112 pages. The two documents share their TeX sources and agree on
+all 325 common labels. A clean build reproduced both PDFs byte for byte.
+The 127 entries in the proof index resolve to the indicated pages in both
+documents.
+
+The final typesetting logs reported no overfull or underfull boxes, missing
+characters, unresolved references or duplicate destinations. The epstopdf
+notice records that shell escape was disabled. Neither document requires
+EPS conversion. Every page was rendered. The visual review used contact
+sheets and larger views of changed or flagged passages and diagrams. Of 118
+TikZ environments, 113 appear in the book. The other five were compiled
+separately.
+
+The page registers record ink bounds, link counts and checksums. All 1,143
+page rasters matched the records using PyMuPDF 1.26.6 at 1.4 times the page
+dimensions in greyscale. A separate RGB rendering at 72 dpi with ICC
+disabled gave identical channels on each page.
+
+All fonts are embedded and have Unicode maps. QPDF found no structural
+errors in either PDF. The book has 5,975 internal links and 658 cited
+works. The extracts have 561 internal links and 58 cited works. The PDF
+checks compare destinations, printed citation numbers, contents entries and
+source labels. The citation register records the basis of each
+identification. Many older entries were checked against catalogue titles
+only. The comparison of recent preprints and formal statements is described
+in Recent-references.md. The external formal projects were not rebuilt.
+
+Sources
+
+The three supplied archives in history/ match the original files byte for
+byte. The two source collections in history/Source-history.zip contain
+3,700 statement and proof environments. All identifiers in
+history/Origins.csv resolve. The 2,153 environments in this edition match
+Results.csv. All 263 mathematical labels of the separate note have
+counterparts. The section on sources is covered by history/Note-sources.md
+and the proof guides.
+
+Lean
+
+Lean 4.24.0, Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. The joint
+import covers 171 modules from the book, 1,508 from LeanProofs, one from
+the note and 52 additional modules. Counting the joint import itself gives
+1,733 modules. The 1,744 input digests include the toolchain, package
+files, declaration collector and seven resolution traces.
+
+An ordinary Lake build and a separate build from an empty local object
+directory reproduced the 94- and 922-vertex graphs. The latter build
+treated warnings as errors. After an interruption it resumed from 1,198
+completed prerequisites, recompiling every leaf. A final whitespace edit
+led to a second check of the eight affected modules and the joint import.
+All four inventories agree on the names and types of the theorem constants.
+
+The transitive dependency check covered 63,682 local declarations. The
+50,832 theorem constants include auxiliary and compiler-generated proofs.
+Only Classical.choice, Quot.sound and propext occurred as axioms. No local
+axioms, sorry, admit or native proof shortcuts were found.
+
+The proof index links all 127 numbered statements in the added sections to
+formal material. The scope varies by entry. For example, Lean proves the
+exact all-field rank formula in Theorem 108.3. For Theorem 112.2 it checks
+the signed obstruction and the test projections. The construction of the
+full graph from the tests is given in the text. The earlier chapters have a
+separate guide in ../lean/Original-chapters.md. The book as a whole has no
+end-to-end formalization. These checks do not constitute independent peer
+review or establish priority.
+
+Finite calculations
+
+The chapter checks and all the examples in the extracts passed with
+assertions enabled. For the 94-vertex construction the tests verify all
+prescribed blocks and a minor of determinant -1 over the integers at each
+tested size. The binary three-subspace calculation covered all 50,116
+unordered triples of intervals, with repetitions allowed.
+
+The elementary steps on a cubic were checked at 11,208 choices of curve,
+points and degree. The extended run checked 443,124 short exact sequences
+on smooth Weierstrass equations over the fields of orders 2, 3, 5 and 7.
+The sequence calculation samples the last field. The ideal-product check
+uses every smooth equation over all four fields. These are finite checks of
+the constructions.
+
+Reproduction
+
+Run make integrity before editing, then make setup and make verify. Use
+make all for both documents, the greyscale check, the examples and the
+fresh Lean audit. Run make rasters and make extended for the page hashes
+and larger finite-field tests. See ../tools/README.md for prerequisites,
+runs/ for transcripts and ../lean/audit/ for the inventory.

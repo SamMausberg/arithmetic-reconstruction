@@ -1,0 +1,10 @@
+q=2 m=2 d=3 p=1   x=15   by zero count=[(0, 6), (1, 9)]   individual pairs=225
+q=2 m=3 d=5 p=1   x=63   by zero count=[(0, 35), (1, 28)]   individual pairs=3969
+q=3 m=2 d=3 p=1   x=40   by zero count=[(0, 28), (1, 12)]   individual pairs=1600
+q=2 m=4 d=8 p=2   x=511   by zero count=[(0, 315), (1, 175), (2, 21)]   individual pairs=261121
+q=2 m=4 d=9 p=2   x=1023   by zero count=[(0, 603), (1, 336), (2, 84)]   individual pairs=0
+q=2 m=5 d=14 p=2   x=32767   by zero count=[(0, 22537), (1, 8184), (2, 2046)]   individual pairs=0
+q=2 m=5 d=10 p=3   x=2047   by zero count=[(0, 1516), (1, 495), (2, 36)]   individual pairs=0
+q=2 m=6 d=18 p=3   x=524287   by zero count=[(0, 407911), (1, 102256), (2, 13560), (3, 560)]   individual pairs=0
+q=3 m=4 d=10 p=2   x=88573   by zero count=[(0, 79204), (1, 8901), (2, 468)]   individual pairs=0
+q=5 m=3 d=7 p=2   x=97656   by zero count=[(0, 92315), (1, 5215), (2, 126)]   individual pairs=0

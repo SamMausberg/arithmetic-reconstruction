@@ -1,0 +1,2 @@
+three-cup quarter-grid D=0 states 190 transitions 128964
+three-line examples verified through k=160

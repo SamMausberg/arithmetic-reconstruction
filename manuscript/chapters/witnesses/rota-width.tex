@@ -1,0 +1,211 @@
+\section{How many rows suffice?}\label{fw:sec:rota}
+
+Let $M$ have rank $r$. Give each of $m$ input bases its own
+colour. Treat different occurrences of a point as distinct
+parallel elements, and restrict the matroid to the $mr$
+labels obtained in this way. Can we repartition these labels
+into $m$ bases each using every colour at most once? We call
+such a basis \emph{rainbow}, and call $m$ the width.
+
+At $m=r$ this is Rota's basis conjecture. See Huang and Rota
+\cite{HR} for the vector question and Wild \cite[\S1]{Wild}
+for the matroid version. In the notation of
+\S\ref{fw:subsec:discrepancy} the question is whether $D_1=0$.
+A decomposition after repeating each label does not answer
+it. Nor does a packing of almost all the labels, as in
+\cite{FM,MS} under the respective hypotheses there.
+We leave the general square case open.
+
+Write $B_i$ for the input rows and $C_j$ for the output
+columns. They are two partitions of the same labels.
+The closure operator is denoted by $\operatorname{cl}$.
+
+\subsection{A designated set of low rank}
+Choose a set $T$ of labels. Require only that labels
+belonging to $T$ have different colours within each column.
+We call such a column \emph{rainbow on $T$}.
+
+\begin{theorem}[Partial rainbow packing by rank]\label{fw:thm:partial}
+Suppose $r_M(T)\le h$ and $4h\le m+3$. The input labels can be
+partitioned into $m$ bases rainbow on $T$.
+\end{theorem}
+
+\begin{corollary}[Width]\label{fw:thm:width}
+If $4r\le m+3$, the partition into rainbow bases exists.
+\end{corollary}
+\begin{proof}
+Take $T$ to consist of all labels in Theorem~\ref{fw:thm:partial}.
+\end{proof}
+
+The difficulty is that a succession of exchanges may visit
+the same column more than once. We need only prevent two
+arrivals of the same colour there.
+
+\begin{proof}[Proof of Theorem~\ref{fw:thm:partial}]
+Give each label of $T$ its row colour and every other
+label a private colour. Among partitions into bases maximize
+the sum of the numbers of distinct colours in the columns.
+Suppose one colour is repeated in a column. Remove one label
+$f$ of that colour there. The sum has not changed. Keep the
+remaining columns $C_j$ fixed during the search. One has
+size $r-1$ and all others have size $r$.
+
+The first marked label is the root $f$. Each further mark records
+its parent. For a marked $x$ of colour $a$, a step to $C_j$ has
+type $(a,j)$. Require that $a$ be absent from $C_j$ and that the
+path from the root to $x$ has never used that type. Write $R$
+for the current set of marks, $R_j=C_j\cap R$. Seek such a step
+with
+\begin{equation}\label{fw:eq:admissible}
+ x\notin\operatorname{cl}(R_j).
+\end{equation}
+If $x\notin\operatorname{cl}(C_j)$, the destination must be the
+short column and the search succeeds. Otherwise the fundamental
+circuit of $x$ on $C_j$ contains an unmarked member of $C_j$.
+Mark all such members at once as children of $x$, recording the
+step on each edge.
+
+\emph{Why the search continues.}
+Let $t_i$ count all marks in the input row $i$, including the
+private ones, and put $s_j=|R_j|$. Only $f$ is outside the columns,
+so $\sum_i t_i=1+\sum_j s_j$. Sum the level counts to obtain some
+$1\le k\le r$ with
+\[
+ I=\{i:t_i\ge k\},\qquad J=\{j:s_j<k\},\qquad |I|+|J|>m .
+\]
+Suppose the search stops without succeeding. For
+$(i,j)\in I\times J$, the marked labels of $B_i$ are
+independent and more numerous than $R_j$. Thus some such
+label $x$ satisfies \eqref{fw:eq:admissible}. It cannot have a
+private colour, since then $x\notin C_j$ and its colour
+was never sent earlier on its path. Hence $x\in T$.
+Either colour $i$ is present in $C_j$ or a step of type
+$(i,j)$ occurred on the path to a mark of that colour.
+
+Fix $i\in I$. At most $h$ columns contain colour $i$, since the
+designated labels of a row are independent. For every additional
+blocked $j$ take a witnessing path. After its $(i,j)$ edge follow
+the path to the first subsequent mark of colour $i$. Its nearest
+strict ancestor of colour $i$ is the parent of that edge, so this
+subsequent mark determines $j$. It cannot be the earliest mark
+of that colour. Hence
+\begin{equation}\label{fw:eq:rowcharge}
+ |J|\le h+|B_i\cap R\cap T|-1\le2h-1 .
+\end{equation}
+
+Fix $j\in J$. Every earlier step sending a designated label $z$ into $j$ strictly increased
+\[
+ r_M\big(T\cap\operatorname{cl}(R_j)\big).
+\]
+Indeed $z$ was outside the earlier closure, and marking all remaining
+members of its fundamental circuit in $C_j$ puts $z$ in the new
+closure. This quantity never decreases. Its final value at a stall
+is at most $h-1$, since some designated witness is still outside.
+At most $h$ colours from $I$ occur in $C_j$. Thus $|I|\le2h-1$.
+
+The hypothesis $m\ge4h-3$ forces equality in both bounds. By \eqref{fw:eq:rowcharge}
+every designated label from every row of $I$ is marked. But each
+$C_j$ with $j\in J$ must contain $h$ distinct such colours, so
+$T\cap\operatorname{cl}(R_j)$ contains an independent $h$-set.
+This is a contradiction. The search terminates because each nonterminal
+step increases the number of marks.
+
+\emph{Executing the path.}
+Let its labels be $x_0=f,x_1,\ldots,x_p$. Send $x_a$ to the old
+place of $x_{a+1}$ for $a<p$, then add $x_p$ to the short column.
+Every label is used once. In a fixed column list its departing
+labels $y_1,\ldots,y_h$ and incoming labels $z_1,\ldots,z_h$ in
+path order, omitting the terminal addition. Let $K$ be the unchanged
+part. The fundamental circuit of $z_a$ on this column contained
+$y_a$ and none of $y_{a+1},\ldots,y_h$. All its members in the
+column had been marked when $y_a$ was marked, and each later departure
+is a strict descendant. Consequently
+\[
+ y_a\in\operatorname{cl}\bigl(K\cup\{y_1,\ldots,y_{a-1}\}\cup\{z_a\}\bigr).
+\]
+Induction recovers the original span. The size is unchanged, so
+independence persists. The last addition extends the short column
+because it was outside that span.
+
+All incoming colours at each column are distinct and originally
+absent there. Each arrival adds a colour and each departure costs
+at most one. There is one more arrival than departure, contradicting
+maximality.
+\end{proof}
+
+\subsection{A designated set sparse in each row}
+When $T$ has small intersection with each row, a single
+symmetric exchange gives a bound independent of $r$.
+
+\begin{theorem}[Partial rainbow packing by row size]\label{fw:thm:rowsize}
+Let $t\ge0$ be an integer with $4t^2\le m+1$. Suppose at most
+$t+1$ labels are designated in each input row. There is a partition
+into $m$ bases, rainbow on the designated labels, with at most
+$2t+1$ of them in each output basis.
+\end{theorem}
+\begin{proof}
+Use the same colours as in Theorem~\ref{fw:thm:partial}. Set $K=2t+1$
+and maximize the distinct-colour sum among partitions with at
+most $K$ designated labels in each column. The original rows supply
+one feasible partition. Suppose a column $C$ has a duplicate colour.
+Let $I$ be the set of its designated colours, $s=|I|$. Thus $1\le s\le K-1=2t$.
+
+Let $V$ consist of the columns containing some colour of $I$.
+There are at most $s(t+1)$ labels of those colours and $C$ alone
+uses at least $s+1$. Hence $|V|\le st$. If every column outside
+$V$ were at capacity, we would have
+\[
+ (m-st)K\le(m-s)(t+1),
+ \qquad
+ mt\le s(2t^2-1)\le2t(2t^2-1).
+\]
+Since $t\ge1$ this gives $m\le4t^2-2$, a contradiction. Choose
+a column $D$ outside $V$ below capacity.
+
+Let $x$ be one occurrence of the duplicate colour in $C$. A symmetric
+exchange sends $x$ to $D$ and some $y$ of $D$ to $C$. To see this
+directly, the fundamental circuit of $x$ on $D$ must contain a
+$y\in D$ outside $\operatorname{cl}(C-x)$, since otherwise it
+would span $x$ there. This choice gives both required bases.
+
+The capacities are respected. Each receiving column gains a previously
+absent colour. Only the departure of $y$ can lose a colour, so
+the sum increases. This contradiction proves the theorem.
+\end{proof}
+
+The proof uses only the existence of a partition meeting
+the capacity bound and the fact that every designated colour
+occurs at most $t+1$ times in all.
+
+\subsection{Transfer to a quotient}
+\begin{corollary}[A common contraction]\label{fw:cor:contraction}
+Consider $n$ input bases of rank $n$. Suppose $P$ is contained
+in the closure of every dependent rainbow transversal of size
+$n$, and $q=r(M/P)$ satisfies $4q\le n+3$. Then the square has
+a solution. It suffices that $P$ lie in the closure of every rainbow
+circuit.
+\end{corollary}
+\begin{proof}
+Choose from each row a basis of $M/P$, apply Corollary~\ref{fw:thm:width}
+and place these bases in distinct columns, one basis per column.
+Each row can be completed by an arbitrary bijection between its
+remaining labels and its vacant positions. Every column $C$ now
+spans together with $P$. If it were dependent it would span $P$
+already, hence span $M$, which is impossible for a dependent $n$-set.
+Every dependent transversal contains a rainbow circuit.
+\end{proof}
+
+More generally, suppose each row contains a basis of an
+auxiliary rank-$q$ matroid on the labels, and every rainbow
+transversal containing such a basis is a basis of $M$.
+The same proof applies.
+
+For vector bases Ercan \cite[Theorem~B]{ErcanP} gives an
+incidence graph chosen in advance which works online at width
+$m\ge q-1$, where $q$ is the least prime greater than $r$
+and the characteristic is zero or $q$. Lin
+\cite[Theorems~1.1--1.2]{LinSplit} obtains all widths
+$m\ge r$ for disjoint bases of split matroids, and allows
+repetitions when the simplification of the used elements
+or its dual is paving. Our columns are chosen after the
+inputs are given, and the width bound applies to all matroids.

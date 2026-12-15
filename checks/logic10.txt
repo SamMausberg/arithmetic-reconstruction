@@ -1,0 +1,5 @@
+Cubic embedding over F5 verified on 15625 comparisons and both sums
+three-part n=2, 256 instances, 4 marking sets, 183 parity-feasible, 175 with a perfect matching
+bipartite n=1, 2 instances, 2 marking sets, 1 parity-feasible, 1 with a perfect matching
+bipartite n=2, 16 instances, 4 marking sets, 7 parity-feasible, 7 with a perfect matching
+bipartite n=3, 512 instances, 8 marking sets, 256 parity-feasible, 247 with a perfect matching

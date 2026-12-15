@@ -1,0 +1,3 @@
+Seven flags. The sole exceptional pairing is A against D+H.
+Cases [('backward', 8), ('exceptional', 1), ('forward', 5), ('opposite', 7)]
+21 segments, 35 cuts, 105 Horn tests and all 256 exceptional exponents checked.

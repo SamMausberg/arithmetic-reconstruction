@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}[xshift=-39mm]
+ \coordinate (a) at (-1.35,-.86); \coordinate (b) at (1.35,-.86); \coordinate (c) at (0,1.42);
+ \draw[black,line width=.82pt] (a)--(b)--(c)--cycle;
+ \foreach \k/\t/\p in {a/1/below left,b/2/below right,c/3/above}{
+  \fill[black] (\k) circle (2.2pt) node[black,\p=2pt] {$\t$};}
+ \node[black,align=center,font=\footnotesize] at (0,-.18) {no common\\basis};
+ \node[below] at (0,-1.38) {pairwise compatibility};
+\end{scope}
+\begin{scope}[xshift=29mm,yshift=4mm]
+\draw[gray!55] (-.4,0)--(5,0);
+\foreach \k in {0,1,2,3} {
+   \draw[gray!25] (1.52*\k,0)--(1.52*\k,-1.95);
+   \node[above=1.5pt] at (1.52*\k,0) {$\k$};
+}
+\node[anchor=east] at (-.46,.25) {$|S|$};
+\draw[black,line width=.82pt] (0,0)--(1.52,-.49)--(3.04,-.98)--(4.56,-.98);
+\draw[black,line width=.72pt,dashed] (0,0)--(1.52,-.98)--(3.04,-1.96)--(4.56,-.98);
+\foreach \x/\y in {0/0,1.52/-.49,3.04/-.98,4.56/-.98}
+  \fill[black] (\x,\y) circle (2.1pt);
+\foreach \x/\y in {0/0,1.52/-.98,3.04/-1.96,4.56/-.98}
+  \draw[black,thick] (\x-.095,\y-.095) rectangle (\x+.095,\y+.095);
+\node[left=4pt] at (-.15,-.98) {$-2$};
+\node[left=4pt] at (-.15,-1.96) {$-4$};
+\draw[black,line width=.82pt] (-.55,1.05)--(-.05,1.05);
+\node[right] at (0,1.05) {inversions};
+\draw[black,line width=.72pt,dashed] (2.55,1.05)--(3.05,1.05);
+\node[right] at (3.1,1.05) {repair};
+\end{scope}
+\end{tikzpicture}

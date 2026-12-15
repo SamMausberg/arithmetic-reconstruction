@@ -1,0 +1,8 @@
+Quadratic five-bit map. Maximum fibre 5   unordered equal-output triples 14
+Cycle (selectors and flags, wires, kernel weight, input weight) (7, 166, 100, 4)   singular 1   nonsingular checked 127
+Cycle (selectors and flags, wires, kernel weight, input weight) (8, 188, 116, 5)   singular 0   nonsingular checked 256
+Cycle (selectors and flags, wires, kernel weight, input weight) (64, 1432, 864, 31)   singular 8   nonsingular checked 616
+Cycle (selectors and flags, wires, kernel weight, input weight) (64, 1432, 864, 31)   singular 24   nonsingular checked 1592
+Adaptive optima checked 396   distinct posteriors 33
+Marked-component searches compared with full Walsh tables 599
+Rational evaluation points checked 7

@@ -1,0 +1,4 @@
+diagonal-compatible degree-five variables 75
+ranks 111 112
+ranks 86 86
+ranks 98 98

@@ -1,0 +1,3 @@
+Ideals over Z/4, Z/8 and Z/9: 5
+Tame interpolation grids: 10
+Successive v-layer lengths checked by p-primary Smith reduction: 459

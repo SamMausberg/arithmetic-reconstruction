@@ -1,0 +1,724 @@
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\excess}{\mathcal E}
+\newcommand{\dc}{\mathsf d}
+\newcommand{\iso}{\simeq}
+
+\noindent
+The four labelled lines spanned by
+\[
+             (1,0),\quad(0,1),\quad(1,1),\quad(1,\lambda)
+                       \qquad(\lambda\ne0,1)
+\]
+have the same subset ranks for all $\lambda$. A linear map preserving
+the first three is scalar. Can we recover $\lambda$ by tensoring
+the lines with four test spaces before taking the sum? How much
+independence can we demand of those spaces?
+
+\section{Tensor tests and deletion of labels}
+
+Let $A=(V;A_1,\ldots,A_m)$ be a spanning list of subspaces of a
+finite-dimensional space over a field $k$. We keep the labels fixed.
+A map of arrangements is a linear map taking each subspace into its
+counterpart. Put
+\[
+ AB=(V\otimes W; A_i\otimes B_i),\qquad
+ \dc(A)=\dim\sum_i A_i,\qquad
+ \nu(A)=\sum_i\dim A_i-\dc(A)
+\]
+for $B=(W;B_i)$, allowing unused ambient dimensions in products and
+tests. Thus $\nu$ is the dimension of the space of relations.
+
+Over $\F_q$ apply Theorem~\ref{adaptive18} to $N$ functionals
+on $\sum A_i$, with $N\dim A_i$ probes for their restrictions
+to $A_i$. Write $\excess_N(A)$ for the least storage in excess
+of $N\dc(A)$.
+
+If $A_i\cap A_j=0$ for $i\ne j$, then
+\begin{equation}\label{storage-nullity}
+                         \excess_N(A)=N\nu(A).
+\end{equation}
+Every pair of answers is possible, so \S\ref{pairrule19} forces storage
+for every tuple. Even the address sets must be disjoint.
+A shared address could demand conflicting symbols, since all
+branches occur. Separate storage suffices.
+
+Write $I$ for the labels and $\mathcal J$ for a family of subsets
+of $I$ closed under taking subsets and containing $\varnothing$.
+A list \emph{survives} $\mathcal J$ if deleting any $J\in\mathcal J$
+leaves a spanning list. There is a largest subarrangement
+$R_{\mathcal J}(A)$ that survives $\mathcal J$. Start at $U=V$ and iterate
+\begin{equation}\label{radical19}
+          U\longmapsto\bigcap_{J\in\mathcal J}\ \sum_{i\notin J}(A_i\cap U).
+\end{equation}
+Each strict step decreases dimension, and by induction every
+surviving subarrangement lies in every iterate. At the fixed point
+the induced list $(U;A_i\cap U)$ itself survives. Write $R_j$ when
+$\mathcal J$ consists of all sets of size at most $j$. Thus $R_0(A)=A$.
+
+Adjoin $s$ copies of $V$ on new labels $P$ to form $A^{+s}$,
+abbreviated to $A^+$ when $s=2$. Require the $B_i$ to be in direct
+sum on each member of a family $\mathcal F$ of subsets of $I\cup P$.
+Adjoin every singleton and the empty set to $\mathcal F$ and close it
+under subsets. This leaves the permitted tests unchanged.
+
+\begin{theorem}[Reconstruction after deletions]\label{growdet}
+Put $\mathcal J=\{\varnothing\}\cup\{J\subseteq I:J\cup P\in\mathcal F\}$. For two spanning
+lists on $I$,
+\[
+ \nu(A^{+s}B)=\nu((A')^{+s}B)\text{ for all permitted }B
+ \quad\Longleftrightarrow\quad R_{\mathcal J}(A)\simeq R_{\mathcal J}(A').
+\]
+Equivalence persists after tensoring both lists with any further list
+on $I$. Over $\F_q$, if $\mathcal F$ includes all pairs, one may replace
+$\nu$ by $\excess_N$ for any fixed $N\ge1$, with adaptive or fixed addresses.
+\end{theorem}
+
+In particular, requiring independence on at most $t$ labels with $t\ge1$ and
+$0\le s\le t$ gives $R_{t-s}$. For pairwise independence, zero,
+one and two added labels give $R_2,R_1$ and $A$, respectively.
+More generally one can read off $\mathcal J$ from the equivalence
+relation itself. Compare the zero arrangement with a line carried
+precisely on a nonempty set $H\subseteq I$. They are indistinguishable
+exactly when $H\in\mathcal J$. Thus two systems of restrictions
+give the same equivalence precisely when their families $\mathcal J$
+coincide.
+
+\begin{proof}
+Write $K=\ker(\bigoplus B_i\to W)$, $E=K^*$ and
+$F_i=\operatorname{im}(B_i^*\to E)$. A functional on $E$ vanishing
+on all $F_i$ outside $H$ is a relation supported on $H$.
+Hence $F=(E;F_i)$ survives $\mathcal F$. Moreover
+\[
+ \ker\left(\bigoplus_i A_i^{+s}\otimes B_i\longrightarrow V\otimes W\right)
+     =\Hom(F,A^{+s})\ \subseteq\ V\otimes K.
+\]
+Indeed a map $E\to V$ has component $B_i^*\to V$ taking values in
+$A_i^{+s}$ exactly when it sends $F_i$ into that space. The conditions
+at $P$ are vacuous. If $P\in\mathcal F$, the restriction $D$
+of $F$ to $I$ survives $\mathcal J$ by definition.
+
+Conversely suppose $D$ survives $\mathcal J$. Then $F=D^{+s}$
+survives $\mathcal F$, since retaining even one label of $P$ suffices
+to span. Form
+\[
+       W=(\bigoplus_i F_i^*)/E^*,\qquad
+       B_i=\operatorname{im}(F_i^*\to W),
+\]
+using the dual of the sum map. The same support criterion shows that
+each $F_i^*$ embeds and the images satisfy every required independence.
+The preceding construction recovers $F$. Thus for $P\in\mathcal F$ the measurements
+are precisely the numbers
+\begin{equation}\label{growidentity}
+  \nu(A^{+s}B)=\dim\Hom(D,A)=\dim\Hom(D,R_{\mathcal J}(A)).
+\end{equation}
+For the last equality, the image of a map from $D$ survives the
+same deletions. If $P\notin\mathcal F$, this converse construction
+still supplies every spanning $D$, since no allowed deletion removes
+all of $P$. In this case $R_{\mathcal J}(A)=A$ and isomorphic lists
+give identical measurements. When $\mathcal F$ includes all pairs, the products
+have zero pairwise intersections, so \eqref{storage-nullity} applies.
+
+It remains to separate two surviving targets $T,T'$. Over a finite
+field we know $|\Hom(D,T)|$ by exponentiation. Sorting maps by their
+ambient kernels gives
+\[
+       |\Hom(D,T)|=\sum_{L\le E}\#\{\text{injective maps }D/L\to T\},
+\]
+with image labels on the quotient. Every quotient survives, so
+induction on dimension recovers the injection counts. Taking $D=T,T'$
+gives injections both ways, hence an isomorphism by dimension at each
+label. If the two surviving parts have dimension at most $d$, we used only $\dim E\le d$,
+hence $\dim W\le\max(0,m+s-1)d$.
+
+Over any field the same conclusion follows from the multiplicity
+argument for Auslander's criterion. We give it since the restriction
+on test objects matters. Decompose $X=T\oplus T'$ into indecomposables.
+For a summand $D$ its endomorphism ring is local by Fitting's lemma
+(the stable image and kernel split every label). The maps $D\to X$
+without a left inverse form a subspace, since all their composites
+back to $D$ lie in the radical. Stack a basis of this subspace to
+obtain $j:D\to Y=X^{\oplus a}$ and set $Z=Y/\operatorname{im}j$.
+For either target $T$ the image of precomposition by $j$ consists
+exactly of the maps $D\to T$ without left inverse. One inclusion uses
+the radical again, the other the inclusion and projection of $T$ in $X$.
+Thus
+\[
+ \dim\Hom(D,T)-\dim\Hom(Y,T)+\dim\Hom(Z,T)
+\]
+is the multiplicity of $D$ in $T$ times the dimension of the residue
+division algebra of $\End(D)$. Indeed a split injection between
+indecomposables is an isomorphism. Summands, sums and quotients all
+survive, so these three tests are available.
+
+Finally $R_{\mathcal J}(AC)=R_{\mathcal J}(R_{\mathcal J}(A)C)$.
+Every contraction on the second factor maps the left side into
+$R_{\mathcal J}(A)$. Thus it lies in the smaller ambient tensor
+product, with labels obtained by intersection. Maximality gives
+the reverse inclusion. Here products use their spans as ambient.
+\end{proof}
+
+\subsection{Relation to homomorphism tests}
+
+The restriction map $E^*\to\bigoplus D_i^*$ realizes a spanning
+list as a linear code. Survival after $j$ deletions means that puncturing
+any $j$ or fewer blocks is injective, equivalently that every nonzero
+word has block weight greater than $j$. For the finite-alphabet
+form see \cite[eq.~(1)]{block19}, embedding all blocks in a common
+alphabet. The kernel calculation works over any field.
+For representations of an inward star, surjectivity of each of the
+specified sums of incoming maps is closed under quotients and
+extensions. For an extension, lift a decomposition in the quotient
+and decompose the error in the subobject. Hence these conditions
+define a torsion class and \eqref{radical19} computes the usual
+torsion part \cite[\S2]{enotorsion} on arrangements. The separation
+argument is the Hom-dimension criterion of Auslander, recalled with
+the refinement of Forbregd, Nornes and Smal\o{} in
+\cite[Theorem~3.1 and Proposition~3.2]{growpencil}. Over a finite field
+it is the homomorphism-count argument of Lov\'asz \cite{contextcount}.
+The additional step in Theorem~\ref{growdet} identifies the entire
+class of tests allowed by the independence constraint.
+
+Without deletion conditions the same quotient construction for
+$F=D$ gives
+\begin{equation}\label{growkernel}
+           \dim\Hom(D,A)=\sum_i\dim A_i\dim D_i-\dc(AB).
+\end{equation}
+Indeed the kernel on $\bigoplus_i A_i\otimes D_i^*$ is the indicated
+space of maps even when $D_i^*\to W$ fails to embed. Taking $B$
+supported on one label gives $\dim A_i$. Thus the numbers $\dc(AB)$
+for arbitrary $B$ determine every spanning arrangement over every field.
+Compare the separation of simultaneous similarity orbits by ranks of
+linear pencils in \cite[Theorem~1.1]{growpencil}. Over $\F_q$ two
+extra labels thus suffice to separate by $\excess_N(A^+ B)$ for
+any fixed $N$ and either reading rule. Pairwise disjoint tests
+already suffice by Theorem~\ref{growdet}. One extra label can
+fail. With one original label every product then has a common basis.
+
+\subsection{Successive deletions and circuits}
+
+The iteration in \eqref{radical19} matters. In $k^5$ take the six
+edge lines $k(e_u-e_v)$ of $K_{2,3}$, with their span as ambient space.
+After any two edge deletions a path still joins the vertices $a,b$
+of degree three. Conversely each other vertex can be isolated.
+The first iterate is therefore $k(e_a-e_b)$. It contains none of
+the six lines, so the second iterate is zero.
+
+\illustration{paths19}{Each path gives the same difference
+$e_a-e_b$. Deleting two edges leaves at least one of the three
+expressions intact. No edge alone spans the surviving line.}
+
+Three distinct lines in a plane have $R_2=0$. With no added labels,
+pairwise independent tests see no relations. Dropping that restriction
+and taking every $B_i=k$ gives one relation, whereas
+the zero arrangement has none. For the four lines spanned by $(1,0),(0,1),(1,1),(1,\lambda)$, any two span. A map from the list at $\mu$ to the list at $\lambda$
+is scalar and is zero unless $\mu=\lambda$. Thus an unpadded test
+has nullity one exactly at $\mu=\lambda$.
+
+For $|J|\ge3$ take $D_i=k$ on $J$ and zero elsewhere in $E=k$.
+The dual construction gives a circuit on $J$. Writing
+$A_J=\bigcap_{i\in J} A_i$ we obtain for $n\ge1$
+\begin{equation}\label{growcircuit}
+                \excess_N(A^n B)=N(\dim A_J)^n,
+\end{equation}
+where $A^n$ is the labelwise tensor power.
+
+\subsection{Minimum distance to a common basis}
+
+For a list $Y$ over any field let $\rho(Y)$ be the minimum
+total dimension removed and added to make its members coordinate
+in a common basis. The distance from $Y_i$ to $J_i$ is
+$\dim Y_i+\dim J_i-2\dim(Y_i\cap J_i)$.
+
+\begin{theorem}\label{growrepair}
+For the test $B$ dual to the sum map of $D^+$, with $D$ spanning,
+\begin{equation}\label{oneprice18}
+ \boxed{\displaystyle
+   \rho(A^+B)=\dim\Hom(D,A)
+        \ \ =\ \ \excess_N(A^+B)/N\quad\text{over }\F_q .}
+\end{equation}
+The first equality holds over every field. An optimal repair
+uses removals alone, in just one of the last two spaces.
+Thus two spanning arrangements are isomorphic exactly when
+the unit repair prices of their enlarged lists agree after every
+product. The displayed tests suffice. Two extra labels are again
+necessary in general.
+\end{theorem}
+\begin{proof}
+Group the original members of $A^+B$ into their sum $U$, and
+write $P,Q$ for the last two. Deleting either $P$ or $Q$
+leaves a direct sum of all the other members. Indeed a relation
+among the test spaces comes from a functional on $E$, and a
+zero restriction at one full label makes that functional zero.
+Moreover $P\cap Q=0$ because $D$ spans. The three spaces are
+therefore pairwise disjoint. Their relation space has dimension
+$\dim\Hom(D,A)$ by \eqref{growkernel}.
+
+For disjoint triples this dimension is the defect of \eqref{inc19},
+a lower bound on repairs. Taking a sum cannot increase edit cost,
+since a one-dimensional edit induces at most such an edit on
+the sum. Thus the same lower bound applies to the ungrouped list.
+Replace $P$ by a complement in $P$ to $P\cap(U+Q)$, leaving
+a direct sum. This attains the bound. The isomorphism and
+necessity assertions follow as for storage.
+\end{proof}
+
+The complement is found by elimination. Pairwise disjointness
+alone does not imply \eqref{oneprice18}. On the six edges of a
+tetrahedron take, at each vertex, the plane of vectors supported
+on its incident edges and summing to zero. The planes intersect
+pairwise in zero. Their sum is the augmentation space, since
+differences of incident edges span it. Thus the redundancy per
+copy is $4\cdot2-5=3$.
+
+For a larger example
+use the edges of a complete graph on $s$ vertices. The excess is
+$s(s-2)-\binom s2+1$. Adding one dimension at each vertex suffices
+for a repair, strictly cheaper for $s\ge5$.
+
+\subsection{Identification by adaptive rank queries}
+
+A separating experiment for two candidates may be inexpensive
+even when identification in a finite family requires many such
+experiments. Here we charge only the dimension of the fourth test
+space. The other three spaces and all intermediate calculations are free.
+
+\begin{theorem}\label{growfind}
+Fix $n\ge2$ and let $h$ be the number of monic irreducible
+polynomials of degree $n$ over $\F_q$. There are $h$ four-label
+arrangements in dimension $2n$ with the following property.
+At each step choose any $B$ and learn the joint dimension
+$\dc(AB)$ or the exact storage excess $\excess_N(AB)$ for any
+$N\ge1$. Charge $\dim B_4$ for the experiment. The minimum worst-case
+total charge for deterministic identification is exactly
+\[
+                             n(h-1).
+\]
+This remains true allowing also the measurements
+\eqref{oneprice18} with the specified probes, charging for their
+fourth member as before. Each pair can be distinguished at cost
+$n$. For prior probabilities $p_1\ge\cdots\ge p_h$ and worst-case budget
+$b$, the maximum success probability, even with private randomness, is
+\[
+    \sum_{j\le \min(h,1+\lfloor b/n\rfloor)}p_j.
+\]
+The minimum expected cost of always identifying correctly is
+$n\sum_j p_j\min(j,h-1)$.
+\end{theorem}
+\begin{proof}
+For an irreducible $g$ take $K=\F_q[t]/(g)$ and $\alpha=t\bmod g$.
+In $K^2$ use the two axes, the diagonal and the graph of multiplication
+by $\alpha$, viewed as $\F_q$-spaces. Denote the list by $A_g$.
+Any two members are complementary. A map $A_f\to A_g$ acts by
+the same map on both axes and must intertwine multiplication by
+$t$. It is thus a module homomorphism between the two residue
+fields. Its dimension is $n$ for $f=g$ and zero otherwise.
+Use the probe from $D=A_f$ in \eqref{growkernel}. The fourth test
+space has dimension $n$ since the other three span the source.
+This tests one candidate, so $h-1$ such probes suffice.
+
+For arbitrary $B$ the four products are pairwise disjoint. Thus
+storage measures only the joint dimension, since the sum of
+the four individual dimensions is known. Extend the columns of
+bases for the $B_i$ to $K$. The joint dimension is $n$ times
+the rank over $K$ of
+\[
+             \begin{pmatrix} B_1&0&B_3&B_4\\
+                         0&B_2&B_3&\alpha B_4\end{pmatrix},
+\]
+where now $B_i$ denotes its basis matrix. The identity follows
+by expanding each $K$-line over $\F_q$. Extra full labels merely
+append constant columns in both rows of blocks. For the specified
+enlarged probes, \eqref{oneprice18} is also determined by this rank.
+
+Replace $\alpha$ by $t$ and choose a nonzero minor of order the generic rank over
+$\F_q(t)$. At rank zero use the empty minor. Its degree is at most $\dim B_4$. A specialization
+can differ from the generic rank only at an irreducible divisor
+of that minor. Thus at most $\lfloor\dim B_4/n\rfloor$ candidates
+can give a nongeneric response. Follow the generic replies.
+Until at most one candidate remains, this is an actual transcript
+on every remaining candidate. Eliminating $h-1$ possibilities
+costs at least $n(h-1)$, even with adaptive tests. At budget $b$, at most $\lfloor b/n\rfloor$ inputs can leave this path
+and at most one further candidate can be guessed. Test the likeliest
+candidates in order, guessing the next when the budget runs out.
+This attains the bound. For an always correct procedure the same count
+bounds the probability of having stopped by each budget $b$.
+Testing in that order and inferring the last candidate attains every
+bound at once, giving the expectation. Conditioning on the coins
+proves the randomized lower bounds.
+\end{proof}
+
+For fixed $q$, $nh=q^n+O(q^{n/2})$ by removing the proper
+subfields, of degrees at most $n/2$. With the four spaces in
+hand one reads $g$ directly. Use the diagonal to identify the
+axes. The fourth space is then the graph of an endomorphism,
+determined up to similarity. Its characteristic polynomial is $g$,
+since $1,\alpha,\ldots,\alpha^{n-1}$ form a cyclic basis.
+
+\section{Asymptotic redundancy of tensor powers}
+
+A sublist is \emph{coordinate} if a single basis spans its spaces
+by subsets. Call the other sublists bad. Put
+\[
+             r=\max_{J\ {\rm bad}}\dim A_J,\qquad
+             \max\varnothing=0 .
+\]
+The first distinction in Theorem~\ref{tensor18-representation}
+was whether $r$ vanished. Theorem~\ref{adaptive18} now allows us to
+measure the cost when $r>0$.
+
+\begin{theorem}\label{growrate}
+If $r=0$, the redundancy is zero for every $n\ge\max(1,m-1)$.
+Otherwise there is a computable integer $1\le t\le m-2$ such that
+\[
+          c\,N n^t r^n \ \le\ \excess_N(A^n)\
+                         \le\ C\,N n^t r^n
+\]
+for all sufficiently large $n$ and all $N\ge1$. The positive constants
+depend only on $A$ and the field. The upper bound uses fixed addresses
+and linear storage. The lower bound allows arbitrary adaptive schemes.
+\end{theorem}
+
+Independent repetitions $N$ and tensor positions $n$ play very
+different roles. For example enlarge each of three lines in a plane
+by a common space of dimension $r\ge1$. In the tensor expansion
+the only noncoordinate terms have one position in the plane.
+There are $n r^{n-1}$ copies of the original triple.
+Proposition~\ref{storage19} gives exactly
+$N n r^{n-1}$ redundant cells.
+
+\subsection{Counting full-support summands in the tensor expansion}
+A summand on $J$ has \emph{full support} when none of its spaces
+with labels in $J$ is zero. In $A|J$ split off the common space
+$A_J$ using any ambient complement. Denote the remaining arrangement
+by $C_J$, equivalently the quotient by $A_J$.
+Let $\nu_J$ be the largest $a\ge1$ such that $C_J^a$ has an
+indecomposable summand of full support, or zero if none exists.
+Use nonempty $J$ throughout. These summands cannot be coordinate,
+since their total intersection is zero and a coordinate indecomposable
+is a single axis. Then
+\begin{equation}\label{growdegree}
+              t=\max_{\dim A_J=r}\nu_J \qquad (r>0).
+\end{equation}
+
+For the maximum in \eqref{growdegree} only powers through $m-2$
+need be tested. Indeed whenever $\dim A_J=r$ and $(C_J)_H\ne0$
+for $H\subseteq J$, one has $\dim A_H>r$. Thus $A|H$ is coordinate
+and so is its direct summand $C_J|H$. The sharp stopping theorem
+gives a common basis for $C_J^n$ at $n\ge\max(1,|J|-1)$.
+Its total intersection is zero, so no indecomposable can have full
+support. In particular $\nu_J\le\max(0,|J|-2)$.
+
+In general finiteness follows from Kinser's nilpotence and
+splitting theorems \cite[Example 14 and Theorems 39--40]{growkinser}.
+Lu and Zhang \cite[Theorem A]{growlu} study all summands over
+algebraically closed fields. Here only noncoordinate types cost
+extra. For a direct proof with $C_J$ of zero total intersection,
+choose a maximal nonempty $S$ with nonzero intersection $U$.
+For each $i\notin S$ project onto $U$ killing $(C_J)_i$.
+Tensor these projections. This splits off the entire intersection
+on $S$ in power $|J|-|S|$, with zero spaces outside $S$.
+The complement has strictly fewer nonzero intersections.
+Iterate. Terms already missing a label keep missing it, so
+eventually no full-support indecomposable remains.
+The local-ring proof above still gives uniqueness of multiplicities
+without spanning. Over finite fields one may enumerate decompositions
+until the first zero.
+
+\begin{proof}[Proof of Theorem~\ref{growrate}]
+The case $r=0$ is Theorem~\ref{tensor18-main} applied to the unit.
+Let $r>0$. Put $d_J=\dim A_J$.
+In the restriction of $A^n$ to $J$ the noncoordinate indecomposables
+of full support are precisely those from the powers $C_J^a$,
+$1\le a\le\min(\nu_J,n)$, repeated
+\begin{equation}\label{growmult}
+                        \binom na d_J^{\,n-a}
+\end{equation}
+times each, with $0^0=1$. Indeed this is the expansion by the
+positions outside the common subspace. Every noncoordinate
+indecomposable of $A^n$ appears on this list for its own support
+$J$, since dropping zero labels preserves indecomposability.
+Only finitely many types can therefore occur.
+For a bad $J$ attaining $r$, a noncoordinate summand of $A|J$
+has support $H\subseteq J$ with $d_H\ge r$. It survives removal
+of the common axes on $H$, so $d_H=r$ and $\nu_H\ge1$.
+
+For an upper bound store each summand separately, using a common
+basis on coordinate summands and storing the requested values
+separately on all others. Summing \eqref{growmult} over the finitely
+many lists overcounts harmlessly. Terms with $d_J<r$ are lower order.
+No term with $d_J>r$ occurs because $A|J$ is then coordinate.
+This gives the asserted upper bound.
+
+Choose $J$ realizing \eqref{growdegree}. A full-support summand
+at $a=t$ fails some distributive identity
+\[
+       U\cap\sum_j Y_j=\sum_j(U\cap Y_j)
+\]
+where $U,Y_j$ are members restricted by a common intersection,
+as in Lemma~\ref{tensor18-criterion}. Its dimension
+defect is at least one. The same test on $A^n$ has defect at least
+$\binom nt r^{n-t}$ by direct sums. The adaptive theorem bounds
+the redundancy below by this defect times $N$ and a positive
+constant depending only on $q,m$. This proves the matching order.
+\end{proof}
+
+The polynomial degree can be arbitrarily high. Add $r$ common
+directions to $m\ge3$ distinct lines of a plane over a sufficiently
+large field. The lines at power $m-2$ have one dependence with
+every coefficient nonzero, by the Vandermonde determinant on
+any $m-1$ of them. They form a full-support indecomposable in
+their span, since a direct splitting would partition the circuit.
+At power $m-1$ they are independent. The same argument on smaller
+sublists gives $t=m-2$.
+
+\subsection{What the pairwise count misses}
+
+Let $h(Y)=\dim H_1(Y)$ count relations modulo pairwise
+relations as in \S\ref{cf:higher}.
+Write $Y(i)$ for the list of $Y_i\cap Y_j$, $j\ne i$, inside $Y_i$.
+By Theorem~\ref{adaptive18}, $\excess_N(Y)\ge Nh(Y)$ with equality
+precisely when every $Y(i)$ is coordinate. This holds separately
+for adaptive and fixed addresses. The difference has its own
+growth rate.
+
+\begin{corollary}\label{localgrowth24}
+Apply Theorem~\ref{growrate} to the $A(i)$. If all have zero base,
+then for $n\ge\max(1,m-2)$ both reading rules give
+\[
+   \excess_N(A^n)/N=h(A^n)=
+   \sum_{\varnothing\ne T\subseteq I}(-1)^{|T|-1}d_T^n-\dc(A^n).
+\]
+Otherwise let $(s,u)$ be the lexicographically largest positive
+base and degree of the $A(i)$. Then for either rule
+\[
+     \excess_N(A^n)/N-h(A^n)=\Theta_A(n^u s^n)
+\]
+uniformly in $N$. In particular the pairwise count gives the leading
+term whenever $(s,u)<(r,t)$.
+\end{corollary}
+\begin{proof}
+Intersections commute with tensor powers. Thus the zero case follows by
+stopping on $m-1$ labels and inclusion-exclusion within each reader,
+as in \S\ref{dist18:kernel}. In the other case $\Delta_{\rm loc}$ is the largest
+of the $\Delta$ on the powered lists $A(i)^n$. The preceding proof
+gives this maximum order $n^u s^n$ by the same witness and separate
+storage estimates. Theorem~\ref{adaptive18} gives the lower bound. For the upper bound
+decompose $A^n$ into its finitely many types. Store all types of zero
+local defect at their pairwise count. Every other summand contributes
+at least one to some local test. Summing over the finitely many tests
+bounds the number of these summands by $O_A(\Delta_{\rm loc})$.
+Each costs boundedly many cells per input and $h$ is additive.
+\end{proof}
+
+For instance, take $m-1$ distinct lines in a plane and adjoin the
+whole plane as one more reader. The local test there first passes at
+$n=m-2$, so even the stopping time for the pairwise count is sharp.
+
+\subsection{One block length for every tensor power}
+
+Write $\excess_N^{\rm fix}$ for the redundancy with fixed probe
+addresses. Theorem~\ref{fixed18} gives a block length for each power. We show that one length works for all of them.
+
+\begin{theorem}\label{growfixed}
+There are an integer $L\ge1$ and numbers $P(n)$ such that
+\[
+      0\le \excess_N^{\rm fix}(A^n)-N P(n)\le O_A(1)
+                    \qquad(n,N\ge1),
+\]
+with equality on the left whenever $L\mid N$.
+For all sufficiently large $n$,
+\[
+          P(n)=\sum_{b}p_b(n)b^n,
+\]
+where $b$ runs over the distinct positive intersection dimensions
+$d_J$ and $p_b\in\mathbb Q[x]$. All these data are computable.
+If $r>0$ the largest base with nonzero coefficient is $r$ and
+$p_r$ has degree $t$ with positive leading coefficient. In particular
+$\excess_N^{\rm fix}(A^n)/(N n^t r^n)$ converges to that coefficient
+uniformly in $N$.
+\end{theorem}
+
+\begin{proof}
+Keep the finite list of indecomposable types above, including
+one axis for each nonempty support and ignoring unused directions.
+Write $x(n)$ for their multiplicities in $A^n$.
+Each entry is eventually a sum of the displayed form.
+Indeed on restriction to $J$, the full-support counts are given by
+\eqref{growmult} and $d_J^n$ common axes. Terms with $d_J=0$
+eventually vanish. To get counts of summands with support exactly
+$J$ in the original arrangement, subtract the contributions from
+strictly larger supports, working in decreasing order of size.
+Each subtraction uses a fixed integer matrix obtained by restricting
+and decomposing the corresponding types.
+
+For a multiplicity vector $x$, minimize $\sum_S z_S$ in the
+linear program of Theorem~\ref{fixed18} and subtract the joint
+dimension. Denote the result by $F(x)$ and put $P(n)=F(x(n))$.
+Every dimension in the program is additive on direct sums, so all
+right sides are linear in $x$. The constraints on $(x,z)$, including
+nonnegativity, define a rational polyhedral cone. It is feasible
+over every $x\ge0$ by separate storage, and the objective is bounded
+below for fixed $x$. Linear programming duality gives $F$ as the
+maximum of finitely many rational linear forms in $x$.
+On $x(n)$ their order eventually stabilizes. For any difference,
+combine equal bases and inspect the leading coefficient at the
+largest remaining base. Thus $P(n)$ has the claimed form.
+
+Choose finitely many rational generators of the cone. Scale each to
+integral coordinates and then by a field extension degree $f$ with
+$q^f>m$. Each resulting generator is realizable by linear storage,
+by the determinant argument in the fixed-address theorem.
+Expand an optimal point over $Nx(n)$ in these generators and round
+its coefficients down. The residual multiplicity vector is
+nonnegative and integral, bounded by the sum of the generator
+multiplicities. Store this bounded remainder separately. This proves
+the uniform error estimate, since $F(Nx(n))=NP(n)$ is a lower bound.
+
+Finally minimize the same cost directly over nonnegative generator
+coefficients subject to their multiplicity vectors summing with
+those coefficients to $x(n)$. This is the same optimization.
+At a basic optimum the vectors used are independent. By Cramer's
+rule a common multiple $L$ of the absolute nonzero minors of their
+fixed matrix, taken over all choices, clears every coefficient.
+This gives exact attainment at multiples of $L$.
+Theorem~\ref{growrate} now determines the leading base and degree.
+\end{proof}
+
+\subsection{The leading coefficient at the largest possible exponent}
+
+There is a case in which adaptivity leaves even the leading
+coefficient unchanged.
+
+\begin{proposition}\label{growmaximal}
+Suppose $r>0$ and $t=m-2$. Write $I$ for all labels and
+$X=C_I^t$. Put
+\[
+    h=\sum_{\varnothing\ne T\subseteq I}
+              (-1)^{|T|-1}\dim X_T-\dc(X).
+\]
+Then $h>0$ and, uniformly for $N\ge1$,
+\[
+   \excess_N(A^n)=N\binom nt r^{n-t}h+O_A(N n^{t-1}r^n).
+\]
+The same formula holds for fixed addresses.
+\end{proposition}
+
+\begin{proof}
+Since $\nu_J\le\max(0,|J|-2)$ at $d_J=r$, we have $d_I=r$.
+The lists inside $(C_I)_i$ satisfy the criterion for eventual
+coordinates, by restriction at $i$. Hence
+Corollary~\ref{localgrowth24} applied to $C_I$ gives the exact excess
+$Nh$ on $X$. This is positive since $X$ has a noncoordinate summand.
+In the expansion outside $A_I$, terms with more than $t$ such positions
+are coordinate and those with exactly $t$ give $\binom nt r^{n-t}$ copies
+of $X$. Here $h=h(X)$, so additivity of the relation quotient
+gives the lower bound. Separate storage on
+the remaining terms costs $O_A(N n^{t-1}r^n)$ extra.
+\end{proof}
+
+\subsection{A graph bound for adaptive probes}
+
+Order the readers of any arrangement $Y$. By Lemma~\ref{skipping}, with equal weights and earlier readers as $J_i$,
+the storage per copy is at least
+\[
+       \sum_i\left(\dim Y_i-\dim\sum_{j<i}(Y_i\cap Y_j)\right).
+\]
+Its excess over $\dc(Y)$ is additive and nonnegative by
+comparison with successive dimension increments. The lemma
+applies since the tight budget fixes a path for each answer.
+
+This gives another proof of Proposition~\ref{growmaximal}.
+On $X$ each reader's intersections with the others are coordinate.
+Inclusion-exclusion therefore gives $\dc(X)+h$ in the order bound.
+For attainment take in each $X_T$, $T\ne\varnothing$, a complement
+of the deeper intersections and store its basis values once.
+Those with $i\in T$ form a basis of $X_i$ by the equality test
+following \eqref{inc19}. Each value is counted at its earliest reader.
+Applying the additive order bound on the whole expansion gives
+the same leading term.
+
+Write $P_Y$ for the optimum excess per copy in the fixed-address
+program. Partition and order the readers, taking $R$ first and $E$ last. Put
+$Y_{ij}=Y_i\cap Y_j$ and $H_i=\sum_{j\in R,\ j<i}Y_{ij}$. Define
+\[
+ e_T=\dim Y_T-\dim\sum_{j\notin T}Y_{T\cup\{j\}},\quad
+ \delta_i=\sum_{\min T=i} e_T-\dim Y_i+\dim H_i,\quad
+ f_i(D)=\dim\Big(H_i+\sum_{j\in D}Y_{ij}\Big)-\dim H_i.
+\]
+Take a triangle-free graph on $E$. Orient its missing pairs,
+writing $L_i$ for the resulting out-neighbours. Then
+\begin{equation}\label{growgraph}
+ P_Y-\excess_N(Y)/N\le
+ \sum_{i\in R}\delta_i+\sum_{i\in E}f_i(L_i).
+\end{equation}
+
+\begin{proof}
+For each $T$ meeting $R$ store a basis of a complement of the deeper
+intersections in $Y_T$, of dimension $e_T$.
+Each $i\in R$ can select a basis of $Y_i$ by descending induction.
+Charge each vector to the first reader in its index set.
+For $i\in R$, vectors indexed by sets containing $i$ and an earlier reader
+span $H_i$. Hence the charge at $i$ exceeds its order bound
+by exactly $\delta_i\ge0$.
+The order bound applies to the expected union of the adaptive
+$R$ paths, counting per copy throughout.
+
+Each $i\in E$ can already select a basis of $H_i$. Write
+$u_i=\dim Y_i-\dim H_i$. Outside the union of the $R$ paths,
+reader $i$ makes $u_i+s_i$ adaptive probes in expectation, with
+$s_i\ge0$ by skipping. At each used address outside this union
+let $S$ be the readers probing it.
+Those $i\in S$ with $L_i\cap S=\varnothing$ form a clique $U$,
+so $|U|\le2$. Charge the edge on $U$ if $|U|=2$.
+From each $i\in S\setminus U$ charge one outgoing missing pair
+inside $S$, omitting one charge if $U$ is empty.
+This accounts for $|S|-1$ savings.
+
+Let $z_{ij}$ be expected edge charges and $w_i$ the expected
+outgoing charges at $i$. Incident edges and outgoing charges use distinct probes of $i$.
+Skipping against $R\cup D\cup L_i$ gives, for any neighbour set $D$,
+\[
+ \sum_{j\in D}z_{ij}+w_i\le s_i+f_i(D\cup L_i)
+ \le s_i+f_i(D)+f_i(L_i).
+\]
+Reduce incident counts at each vertex in turn to a coordinatewise maximal
+nonnegative vector satisfying the bounds $f_i(D)$. Each reduced entry lies
+in a tight set. Their union is tight by submodularity, so the loss
+is at most $s_i+f_i(L_i)-w_i$. Later reductions preserve the bounds.
+
+Use the reduced pair counts and fill each $u_i$ with these pairs
+and singletons. Together with the selected basis cells, counted by
+their actual users, this satisfies the program. The selected cells
+at $i\in E$ are independent in $H_i$, the pair bounds hold modulo
+$H_i$, and a singleton allows all of $Y_i$.
+Outside the initial storage the program thus costs $\sum u_i$
+less the reduced edge sum. The adaptive union outside $R$ costs
+$\sum(u_i+s_i-w_i)$ less the original edge sum. This proves
+\eqref{growgraph}.
+\end{proof}
+
+Take $Y=A^n$, $r>0$. The two normalized costs have the same
+limit uniformly in $N$ if the right side is $o(n^t r^n)$.
+In particular take $R=\varnothing$ if the graph with edges
+$d_{\{i,j\}}>r$ is triangle-free, since each missing pair costs
+at most $r^n$. One may first remove to $R$ every $i$ for which
+$(A_i; A_i\cap A_j,\ j\ne i)$ has eventually zero excess or a lexicographically
+smaller pair than $(r,t)$. Indeed for $i\in R$ the term $\delta_i$ is additive on
+its powered list, zero on coordinate lists and bounded by a constant
+times its ambient dimension, so \eqref{growmult} applies.
+More generally the right side can be checked directly by the
+multiplicity calculation in Theorem~\ref{growfixed}.
+
+\smallskip\noindent\emph{Open question.}
+For $r>0$, must $\excess_N(A^n)/(N n^t r^n)$ converge as $n\to\infty$
+in general? If so, must the limit agree with the fixed-address
+constant? The preceding comparison answers both questions when
+the error in \eqref{growgraph} is $o(n^t r^n)$.
+
+For four readers both answers are affirmative. Apply
+Theorem~\ref{fw:thm:storage} to the four spaces at exponent
+$n$. The adaptive and linear fixed-address costs both equal
+$\lceil N\lambda(A^n)\rceil$. Subtracting the same ambient
+dimension gives equality of the two redundancies for all
+$n,N$, so Theorem~\ref{growfixed} applies. The same conclusion
+holds with fewer readers by adjoining zero spaces.

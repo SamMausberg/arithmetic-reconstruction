@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\node (a) at (0,0) {$K\times L$};
+\node (b) at (5.1,0) {$K\times L$};
+\node (c) at (0,-1.3) {$G\times G$};
+\node (d) at (5.1,-1.3) {$G\times G$};
+\draw[->] (a)--node[above]{$(g,h)\mapsto(g,gh)$}(b);
+\draw[->] (c)--node[above]{$\mathsf s$}(d);
+\draw[->] (a)--node[left]{inclusion}(c);
+\draw[->] (b)--node[right]{inclusion}(d);
+\end{tikzpicture}

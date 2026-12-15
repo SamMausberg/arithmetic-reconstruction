@@ -1,0 +1,7 @@
+a=2 b=2 final expected deficit = 19/48
+a=2 b=3 final expected deficit = 117/512
+Coin, rectangle and delay estimates for 240 dimension pairs
+Signed nullity bounds 144 with 12 cut formula checks
+Rectangular nullity bounds 108
+Nullities with 0 through 8 matching edges 8 7 6 5 4 4 4 4 4
+The two inverse-test roots are simple.

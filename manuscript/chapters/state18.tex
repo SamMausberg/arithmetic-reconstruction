@@ -1,0 +1,538 @@
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\TV}{\mathrm{TV}}
+
+\noindent
+With four readers even the full set of pairwise compatible answers
+can underestimate the storage cost. Ask for
+$(x,y),(y,z),(z,x),(x+y,y+z)$ over $\F_2$.
+For any three readers, store the three forms shared in pairs,
+one per cell. Each reader then obtains its answer from two cells.
+The four together need $4N$ cells on $N$ inputs
+by \eqref{fourier18}. Indeed no three of the four planes of linear
+forms share a nonzero form, so each gets weight $1/2$.
+Yet every pairwise compatible tuple
+comes from an input. The first three fix $x,y,z$, and agreement
+with them forces the last.
+
+\begin{figure}[htb]\centering
+\input{figures/storage19}
+\caption{The edge labels are stored bits. Each vertex reads its incident
+edges. At the fourth vertex, adding $x+y$ and $x+z$ gives $y+z$.}
+\label{fig:storage18}
+\end{figure}
+
+\section{Redundancy and distributivity}
+
+The pair count of \S\ref{pairrule19} was sharp for three quotients.
+The extra question is whether the answers shared with one reader
+can all be stored without redundancy \emph{inside that reader}.
+
+As in \S\ref{triples:quotients}, let $L$ have finite length
+$n$ over a discrete valuation ring with residue field of order $q$.
+An observation $U$ gives a coset modulo $K_U$. Write
+$d(U)=\ell(L/K_U)$ for its size in symbols.
+The kernels of $U\vee V$ and $U\wedge V$ are
+$K_U\cap K_V$ and $K_U+K_V$, so
+\begin{equation}\label{modular18}
+ d(U)+d(V)=d(U\vee V)+d(U\wedge V).
+\end{equation}
+For uniform input the two answers are independent given their
+common observation. Indeed each pair agreeing there is attained
+on one coset of $K_U\cap K_V$.
+
+Fix finitely many observations generating the whole information
+jointly, by first factoring out their common kernel if necessary.
+Store $N$ inputs in $b_N$ cells of $q$ symbols each. For each
+specified $U$, a deterministic decision tree must recover
+the $N$ answers on every input in at most $Nd(U)$ probes.
+There is no bound on computation. The trees are full by the
+leaf bound, with no repeated probe on a path.
+
+For the $m$ observations $U_i$ put $X_T=\bigwedge_{i\in T}U_i$,
+with $X_\varnothing$ the whole information. In a vector space
+these are intersections of the corresponding spaces of linear
+forms. Measure the failure of distributivity by
+\[
+ \Delta=\max_{T,i,J}\left[
+ d\left(X_{T\cup\{i\}}\wedge\bigvee_{j\in J}X_{T\cup\{j\}}\right)
+ -d\left(\bigvee_{j\in J}X_{T\cup\{i,j\}}\right)\right],
+\]
+where $T,J\subseteq[m]$, $J$ is nonempty and $i\in[m]$.
+
+Let $R$ be the joint answer set on one input and put
+$n_2=\log_q|R^{(2)}|$. Write $\Delta_{\rm loc}$ for the same maximum
+restricted to nonempty $T$. It tests distributivity separately
+inside each $U_i$, on the list of its meets with the others.
+
+\begin{theorem}\label{adaptive18}
+There is a constant $c=c(q,m)>0$ such that even adaptive storage satisfies
+\[
+ b_N\ \ge\ N\max\{n+c\Delta,\ n_2+c\Delta_{\rm loc}\}.
+\]
+The bound $Nn$ is attainable exactly when the kernels generate a
+distributive lattice, equivalently $\Delta=0$. The bound $Nn_2$ is
+attainable exactly when $\Delta_{\rm loc}=0$. Both attainments use
+fixed addresses for every $N$.
+\end{theorem}
+
+Even a subsequence attaining either rate in the limit suffices.
+If $b_N/N$ tends to $n$ along any subsequence then $\Delta=0$,
+so $n$ cells already suffice for one input. The same implication
+holds for $n_2$ and $\Delta_{\rm loc}$.
+
+The common coordinate description of distributive partitions
+is classical in the theory of poset block structures
+\cite[\S2]{poset18}. We recall the construction to include nonsplit modules.
+Adjoin $0,L$ to the kernel lattice. For each join-irreducible
+$J$ choose representatives in $J$ of $J/J^-$, where $J^-$ is
+its unique lower cover. Add one representative from each list.
+In a linear extension, each $J$ meets the sum of its predecessors
+in $J^-$ by distributivity. Thus the choices describe $L$ bijectively.
+For a kernel $K$, start the ordering with the $J\subseteq K$.
+Exactly the remaining choices describe the coset modulo $K$.
+Encode each list by $\ell(J/J^-)$ symbols.
+
+\subsection{Prediction of a common quotient}
+
+Use independent uniform inputs, and put $r=b_N-nN$.
+All $O$-constants in this section depend only on $q,m$.
+Write $M$ for the stored array and also let $U$ denote the random
+block of answers to observation $U$. Entropies have base $q$.
+Thus $H(M\mid U)=N(n-d(U))$ since storage determines the input.
+
+For each address $c$ let $h_c(U)$ denote the entropy of the
+conditional law of $M_c$ given the particular answer $U$.
+Say that $U$ predicts an address set $A=A(U)$ if
+\[
+ \E|A|=Nd(U)+O(r),\qquad
+ \sum_c\E[1_{c\in A}h_c(U)]=O(r).
+\]
+Each prescribed observation predicts its own probe set exactly.
+Subadditivity of conditional entropy gives
+\begin{equation}\label{fresh18}
+ \sum_c\E[1_{c\notin A}(1-h_c(U))]=O(r).
+\end{equation}
+Indeed the sum of all marginal entropies is at least
+$N(n-d(U))$. We use the elementary estimates
+\[
+ \|\mu-\unif\|_2^2\le 2\ln q\,(1-H(\mu)),\qquad
+ 1-\|\mu\|_2^2\le(\ln q)H(\mu)
+\]
+for a probability vector on $q$ symbols. For the first expand
+$-x\ln x$ about $1/q$, using its second derivative at most $-1$.
+The second follows from $-\ln x\ge1-x$.
+
+\begin{lemma}\label{intersection18}
+Suppose $U$ predicts $A$, and $V$ is a prescribed observation
+with probe set $B$. Then $U\wedge V$ predicts a set differing
+from $A\cap B$ in $O(r)$ expected positions.
+\end{lemma}
+\begin{proof}
+Given $U$, first disclose the true contents of $A$, at entropy
+cost $O(r)$. Supply the remaining replies of the $V$-tree in
+order, skipping addresses in $A$. The resulting strings for
+fixed disclosed data are prefix-free since the tree determines
+when to stop. Thus
+\[
+ N(d(U\vee V)-d(U))=H(V\mid U)\le\E|B\setminus A|+O(r).
+\]
+Conversely the sum of conditional marginal entropies on $A\cup B$
+given $U\vee V$ is $O(r)$, by conditioning further on $V$
+for $A$, and exact prediction on $B$. Hence
+$N(n-d(U\vee V))\le b_N-\E|A\cup B|+O(r)$.
+The two inequalities show that $U\vee V$ predicts $A\cup B$ and
+$\E|A\cap B|=Nd(U\wedge V)+O(r)$ by \eqref{modular18}.
+
+Identify a symbol with its unit vector minus the uniform vector.
+Write $Z$ for the resulting cell vector, of squared norm $d=1-1/q$,
+and $a,b$ for the indicators of membership in $A,B$ at this cell.
+Write $X\simeq Y$ when $\sum_c\E\|X-Y\|^2=O(r)$.
+The two entropy estimates and \eqref{fresh18} give
+\[
+    aZ\simeq a\E[Z\mid U]\simeq\E[Z\mid U],
+\]
+since conditional squared error on $A$ is one minus the squared
+norm of the probability vector. Likewise for $b,V$ and $a\vee b,U\vee V$.
+
+Condition on $W=U\wedge V$, write $p,t$ for the means of $a,b$
+and $\beta=\E[Z\mid W,b=1]$, arbitrary when $t=0$.
+Use $\sum^*$ for averaging over $W$ and summing over cells.
+Put $P=\E[Z\mid U]$, $Q=\E[Z\mid V]$. Conditional independence gives
+\[
+ (1-a)t\beta=\E[(1-a)bQ\mid U]\simeq\E[(1-a)bZ\mid U]
+      \simeq(1-a)P\simeq0.
+\]
+For the middle step replace $b$ off $A$ by $a\vee b$ and use contraction
+of conditional expectation. On the overlap $P,Q$ are independent given
+$W$ and $ab=1$. Hence
+\[
+ \sum{}^*pt\operatorname{Var}(Q\mid W,b=1)
+ \le\sum_c\E[ab\|P-Q\|^2]=O(r).
+\]
+Replacing $Q$ by $Z$ in the variance adds at most
+$\sum_c\E[b\|Z-Q\|^2]=O(r)$ by total variance.
+Thus $\sum^*pt(d-\|\beta\|^2)=O(r)$.
+For $p\le t$, $pt(1-pt)\le 2(1-p)t^2$. Split $d$ as
+$\|\beta\|^2+(d-\|\beta\|^2)$ and apply the last two displays.
+Interchanging the roles when $p>t$ gives $\sum^*pt(1-pt)=O(r)$.
+
+Select a cell when $pt>1/2$. This makes $O(r)$ membership errors
+in expectation. Given $W$, $b$ is independent of $U$ and so is $Z$
+on $b=1$. Hence $I(Z;U\mid W=w)\le1-t$ at each $w$.
+The conditional entropy of $Z$ at $w$ is at most
+$\E[a h_c(U)\mid W=w]+(1-p)+(1-t)$.
+On selected cells both deficits are at most $2pt(1-pt)$.
+This proves prediction.
+\end{proof}
+
+\smallskip\noindent\emph{A check using only conditional laws.}
+One can get the crucial estimate on $pt(1-pt)$ without centring.
+Still conditional on $W$, let $s=1-t$ and let $B_0,G,D_0$ denote
+the probability vectors of the symbol on $B$, on $A\setminus B$,
+and off both sets. Use arbitrary laws on null events. Write $u$
+for the uniform vector. The laws off $A$ and off $B$ are respectively
+$tB_0+sD_0$ and $pG+(1-p)D_0$. Subtracting the contributions of
+$D_0-u$ and using \eqref{fresh18} for $U,V,U\vee V$ gives
+\begin{equation}\label{off18}
+ \sum{}^*\big((1-p)t^2\|B_0-u\|^2+sp^2\|G-u\|^2\big)=O(r).
+\end{equation}
+On $A$, given $U$, the law is $tB_0+sG_U$, where $G_U$ is the
+conditional law off $B$. Expanding one minus the squared norm
+and averaging $G_U$ to $G$ gives
+\begin{equation}\label{overlap18}
+ \sum{}^*\big(pt(1-\|B_0\|^2)+pts\|B_0-G\|^2\big)=O(r).
+\end{equation}
+Indeed the discarded terms are nonnegative and the entropy on
+$A$ bounds the left side up to a constant. Now split $1-1/q$
+as $1-\|B_0\|^2+\|B_0-u\|^2$. For $p\le t$ the second
+term is covered by \eqref{off18}, since $pt(1-pt)\le2(1-p)t^2$.
+The first is covered by \eqref{overlap18} in both cases.
+For $p>t$ use $pt(1-pt)\le2pts\le2sp^2$ and split $B_0-u$ at $G$.
+This proves the same estimate.
+
+\subsection{Distributivity of the kernel lattice}\label{dist18:kernel}
+
+Write $P_i$ for the original probe sets. By successive applications
+of the lemma, $X_T$ predicts a set within $O(r)$ expected positions
+of $\bigcap_{i\in T}P_i$ for $T\ne\varnothing$.
+For any join $D$ of such meets, let $P(D)$ be the same expression
+with unions and intersections of probe sets. Then
+\begin{equation}\label{flatten18}
+                  \E|P(D)|=Nd(D)+O(r).
+\end{equation}
+Indeed the union of the predicted sets has conditional marginal
+entropy sum $O(r)$ given $D$, by conditioning further. This
+gives the upper bound by counting the remaining cells. For the
+lower bound induct on the number of distinct terms. On adding
+a meet $X$ to $D'$, the overlap of the two probe expressions is
+the union of intersections with $P(X)$. Its expected size is
+bounded above by $N d(D'\wedge X)+O(r)$ by the upper bound
+just proved and monotonicity. Use \eqref{modular18}.
+
+For two such expressions $D,E$, the difference in dimension
+between $D\wedge E$ and the join of all pairwise meets of
+their terms is $O(r/N)$ by \eqref{modular18} and
+\eqref{flatten18}. This includes all tests defining $\Delta$.
+
+To see that $\Delta=0$ suffices for distributivity, put
+\[
+ e_T=d(X_T)-d\Big(\bigvee_{j\notin T}X_{T\cup\{j\}}\Big),
+ \qquad \varnothing\ne T\subseteq[m],
+\]
+with empty join trivial. If $\Delta=0$, successive use of
+\eqref{modular18} gives inclusion-exclusion for the join
+in this formula. Indeed on adjoining $i$ to an index set $J$
+the intersection term is the same join over $J$ with $T$
+replaced by $T\cup\{i\}$. This also applies to $T=\varnothing$.
+Consequently $e_T$ is the alternating sum of $d(X_S)$ over
+$S\supseteq T$, and $\sum e_T=n$.
+
+The equality test following \eqref{inc19} now gives distributivity,
+applied to the observations in the character dual. This proves the
+assertions about $n$.
+
+\subsection{Applying the bound to all compatible answers}
+The set $R^{(2)}$ is itself a module, cut out by agreement on the
+pairwise meets. Use it as input and the projections as queries.
+Its optimum is unchanged by extension by pairs. Inside $U_i$ all
+meets $U_i\wedge U_j$ and their generated lattice are unchanged.
+The available pairs determine the common quotient, and the projection
+onto $U_i$ is still surjective. Thus the preceding bound gives
+$b_N\ge N(n_2+c\Delta_{\rm loc})$.
+
+Suppose $\Delta_{\rm loc}=0$. For each nonempty $T$, having fixed the
+answers on the strictly deeper intersections, choose the answer on
+$X_T$. There are $q^{e_T}$ choices. Indeed the prescribed deeper
+answers agree in pairs on their meets. To extend them, work in a
+single $U_i$, $i\in T$, where the intersections form a distributive
+lattice by the argument just given. In its coordinate description
+the prescriptions agree on shared coordinates, hence determine
+exactly the answer on their join. Every fibre above it has size $q^{e_T}$.
+Descending in $|T|$ therefore gives all compatible tuples once, so
+$n_2=\sum_{T\ne\varnothing}e_T$. Store the successive fibre indices.
+Reader $i$ needs only those with $i\in T$, of total length $d(U_i)$
+by the same dimension calculation in $U_i$. The union sizes above
+therefore force exactly $Ne_T$ cells with reader set $T$ on every
+input in every scheme attaining $Nn_2$.
+
+There is also a formula for the difference of the two rates,
+valid for arbitrary $\Delta_{\rm loc}$. Identify the observations
+with submodules of the character dual of $L$. Then
+\[
+ n_2-n=\ell\left(
+ \ker(\textstyle\bigoplus_i U_i\to\sum_i U_i)
+ \big/\langle\text{relations supported on two labels}\rangle\right).
+\]
+Indeed a character of the direct sum comes from $R^{(2)}$ precisely
+when it kills the two-label relations. This finishes the proof.
+
+\Needspace{14\baselineskip}
+\section{Storage bounds from common observations}
+
+\subsection{A lower bound by additive characters}
+
+Give reader $i$ a nonnegative weight $w_i$. Suppose
+$\sum_{i\in S}w_i\le1$ whenever $X_S$ is nontrivial and
+$S\ne\varnothing$. Then even adaptive schemes satisfy
+\begin{equation}\label{fourier18}
+                         b_N\ge N\sum_i w_i d(U_i).
+\end{equation}
+To see this, fix a cell $c$, identify its symbols with the
+$q$th roots of unity. Write $M_c$ for the resulting random root
+and put $g_i=M_c 1_{c\in P_i}$.
+This is a function of $U_i$ of mean zero. Indeed each node
+reading $c$ receives a uniform next symbol under uniform
+input, because every leaf is equally likely.
+
+Expand these functions in the orthonormal basis of additive
+characters of $L^N$ (take the ordinary roots of unity on
+cyclic factors). The support of $g_i$ omits the trivial
+character and consists of characters trivial on $K_{U_i}^N$,
+by translation invariance. Thus at each frequency the active
+readers have total weight at most one, since any common
+nontrivial character factors through their common observation.
+Writing $K=\sum_i w_i 1_{c\in P_i}$, weighted Cauchy--Schwarz
+at each frequency and Parseval give
+\[
+ (\E K)^2\le\E K^2
+   =\Big\|\sum_i w_i g_i\Big\|_2^2
+   \le\sum_i w_i\|g_i\|_2^2=\E K.
+\]
+Summing $\E K\le1$ over all cells proves \eqref{fourier18}.
+
+For the four questions in Figure~\ref{fig:storage18} no three planes contain a common
+nonzero form. Take all weights $1/2$. The exact answer is
+$4N$ bits, attained by Figure~\ref{fig:storage18}.
+
+This also explains the exceptional simplicity of three quotients.
+Each local list has at most two members, hence $\Delta_{\rm loc}=0$.
+Summing $e_T$ and using \eqref{modular18} recovers the alternating
+sum in Proposition~\ref{storage19}.
+
+\subsection{The linear program for fixed addresses}
+
+Let the inputs now lie in a vector space over $\F_q$, and
+identify each observation $U_i$ with its subspace of linear
+forms. We use one variable $z_S\ge0$ per nonempty subset
+$S\subseteq[m]$. A cell of type $S$ is read by precisely
+those readers. Put $\mathcal S_i=\{S:i\in S\}$.
+
+\begin{theorem}\label{fixed18}
+With fixed addresses, arbitrary encoders and arbitrary decoders,
+the minimum storage is $N\lambda+O(1)$, where $\lambda$
+is the minimum of $\sum_S z_S$ subject to
+\begin{equation}\label{cost18}
+ \sum_{S\in\mathcal S_i}z_S=d(U_i),\qquad
+ \sum_{S\in\mathcal T}z_S\le
+          d\Big(\sum_{S\in\mathcal T} X_S\Big)
+ \quad(\mathcal T\subseteq\mathcal S_i)
+\end{equation}
+for every $i$. Linear storage attains $N\lambda$ on all
+multiples of some block length. For $q>m$, the exact cost
+on $N$ copies is the minimum of $\sum_S Nz_S$ with $Nz_S$
+integral in \eqref{cost18}.
+\end{theorem}
+\begin{proof}
+Each fixed set of cells read by $i$ is in bijection with the
+answers, by saturation. A cell shared by $S$ is a function
+of every $U_i$ for $i\in S$, hence of $X_S$, since invariance
+under translations by the separate kernels implies invariance
+under their sum. Any subset of cells read by $i$ ranges over
+all strings. Counting with $Nz_S$ cells of each type gives
+\eqref{cost18}.
+
+Conversely take integral cell counts. Give every cell a linear
+form to be chosen in $X_S^{\oplus N}$. For each reader separately
+these forms can be chosen independent by Rado's theorem
+\cite[Cor.~41.1c]{rado18}, since the inequalities check even
+all copies of every type represented in a sublist. Use independent
+indeterminates for coordinates of the form at each cell.
+The determinant at each reader is thus a nonzero polynomial.
+Their product has degree at most $m$ in each variable, so can
+be made nonzero over any field with more than $m$ elements,
+by successive univariate interpolation. This chooses the same
+forms for all readers.
+
+Take a rational optimum, clear its denominators by $N$, and
+if necessary use an extension field of degree $f$ with $q^f>m$.
+Expanding each symbol into $f$ base symbols gives the asserted
+linear scheme on $fN$ copies. Store a bounded remainder separately.
+\end{proof}
+
+The program is finite and may be large in $m$.
+For four readers it has a closed form. In
+\S\ref{fw:sec:storage} we show that rounding $N\lambda$
+up gives even the adaptive minimum over every finite field. The passage
+to a field extension has content even for a prescribed access
+pattern. Take all lines in the dual binary plane as readers,
+each reading one cell. Add a full-plane reader for each line,
+reading its cell and one common extra cell. The inequalities hold.
+A binary extra cell would have to separate any two distinct
+inputs, since some line agrees on the pair. It cannot.
+
+Adaptive addresses invalidate the type argument even on one
+input. To answer each of $(x,y),(y,z),(z,x)$ over $\F_2$,
+first read the corresponding parity. On equality read the
+majority of all three bits. Otherwise read the first bit of
+the pair. Store these parities, bits and majority separately.
+On the zero input all three readers share a cell although
+their greatest common observation is trivial.
+
+\section{Minimal realizations on trees}
+
+On a finite tree put a visible letter at each vertex, with $R$
+the allowed words. A realization uses finite state sets on edges
+and predicates at vertices on the letter and incident states. Accept
+exactly $R$ by existence of a run, a state assignment satisfying
+all predicates. Trim unused states and local tuples. A map acts
+on edge states, preserving permitted local tuples and fixing letters.
+
+At an edge cut regard $R$ as a bipartite graph of the two
+partial words. A state contributes a rectangle by splicing runs.
+Call the cut \emph{rectangular} if each nontrivial component is
+complete bipartite, equivalently three corners force the fourth.
+Linear codes admit minimal tree realizations \cite[Thm.~3.4]{tree18}.
+For arbitrary finite alphabets and predicates there is a converse.
+
+\begin{theorem}\label{terminal18}
+There is a trimmed realization receiving a unique map from
+every trimmed realization if and only if every edge cut is
+rectangular. In that case label each edge by the component
+containing the word at its cut. These labels give such a
+realization, minimizing all state counts and all local tuple
+counts simultaneously, even among ambiguous realizations.
+\end{theorem}
+\begin{proof}
+Use the local projections of the labelled words as predicates.
+To see exactness, splice two words at a common edge label.
+The two crossed words belong to $R$ by rectangularity.
+Every internal label on a retained side survives, since it is
+already determined by the part of that side beyond the internal
+edge. Starting at a root and grafting one vertex at a time now
+joins local witnesses to a global word with the prescribed labels.
+In any trimmed realization the rectangle of each state lies in
+a unique component. This forces a map to the displayed realization,
+since the latter has a unique run on each word. It is onto states
+and local tuples by exactness and trimming.
+
+Conversely, a universal recipient has a unique run on each word.
+Indeed one can send the entire word as state on every edge,
+enforcing agreement at vertices. A map out of this realization
+amounts to choosing a run independently for each word. For a
+specified edge one can instead send just the entire left side
+there, while keeping whole words on the other edges and taking
+local projections. This is exact, since two words with the same
+left side may be spliced. Thus the recipient's state is constant
+on each row. By symmetry it is constant on each column, hence
+on each component. Splicing in the recipient completes every
+component.
+\end{proof}
+
+For conjunctions of a finite language on a finite alphabet, allowing
+identified variables and hidden witnesses, this gives the strong
+rectangularity criterion of Dyer and Richerby \cite[Lemma~5]{malt18}.
+Universal realizations exist for every tree and grouping exactly
+when a ternary operation $m$ preserves all primitives coordinatewise
+and satisfies $m(x,y,y)=x$, $m(x,x,y)=y$. Indeed $m$ supplies
+the fourth corner, even on witnesses. Conversely use variables
+for the entries of an operation table. For each triple of tuples
+of each primitive require their coordinatewise result to satisfy
+that primitive. Project to the two bundles of entries $(x,y,y)$
+and $(x,x,y)$, copying shared entries by equality. The coordinate
+projections give three corners. The fourth supplies $m$.
+
+\subsection{Smith exponents at a cut}\label{states:smith}
+
+For module observations use $x-y+z$. A cut with observations $U,V$
+has canonical state $U\wedge V$, since compatibility is agreement
+modulo $K_U+K_V$. Theorems~\ref{adaptive18} and~\ref{fixed18}
+therefore price storage of the states. Every list occurs on a star
+with the whole input at the centre and one query per leaf.
+
+For a map $u:F\to E$ of finite free modules observe
+$x\bmod\pi^s F$ and $ux\bmod\pi^t E$ on opposite sides,
+for $s,t\ge0$ and uniformizer $\pi$.
+Let $h(s,t)$ be the base-$q$ logarithm of the least number of
+edge states. Writing $a_i$ for the finite Smith exponents gives
+\[
+ h(s,t)=\ell\big(F/(\pi^s F+u^{-1}\pi^t E)\big)
+       =\sum_i\min\{s,(t-a_i)_+\}.
+\]
+Indeed one can first factor through a finite quotient of $F$
+and then use Smith bases. In each source coordinate the needed
+digits are those at positions $0\le j<s$ with $a_i+j<t$.
+Hence all precisions use the same digits, and for $s,t\ge1$
+\[
+ h(s,t)-h(s-1,t)-h(s,t-1)+h(s-1,t-1)
+                         =\#\{i:a_i=t-s\}.
+\]
+At $s=t$ the same formula counts the rank of $u$ modulo
+$\pi^t$ in units of length. Its second difference along that
+diagonal is the multiplicity of order $t$, exactly the calculation
+in \eqref{ramps} for the pencil.
+In particular $h(1,t)$ is also the minimum number of output coordinates
+determining the image at precision $t$ (Proposition~\ref{coordinatecount}).
+For pullbacks on functions of finite flat group homomorphisms,
+the mixed differences at $s=1$, placed in degrees $t-1$, must
+therefore form the coefficients of
+$r\prod_j(1+T^{d_j}+\cdots+T^{(p-1)d_j})$, with $r$ the
+special rank, $p$ the residue characteristic and $d_j$ the unique
+positive weights of Theorem~\ref{weights}. This restriction
+comes from the group law. Arbitrary diagonal maps exhibit
+every finite list of nonnegative exponents.
+
+\section{Linear and arbitrary realizations on a triangle}
+
+On a triangle require three visible letters in $\F_q^d$ to be
+equal. Each edge carries $r$ symbols. Every cut allows $d\le2r$.
+For linear predicates the exact answer is $d\le\lfloor3r/2\rfloor$.
+Choose a linear section giving edge states for each common letter.
+On three independent candidate letters impose equality of the
+two proposed states at each edge. These $3r$ scalar equations
+must cut out the diagonal of codimension $2d$. Conversely send
+each coordinate on a two-edge path, balancing the omitted edges.
+
+Arbitrary predicates give a different answer. Choose one run
+per common letter, recording its three edge states as a triangle
+in a tripartite graph with parts of size $q^r$. No edge of this
+graph is repeated. Otherwise the visible letter at one vertex
+could be changed alone. Nor is there any extra triangle, since
+it would splice three local permissions to accept unequal letters.
+Conversely such a family gives predicates by permitting just
+these labelled pairs. This is the Ruzsa--Szemer\'edi triangle problem in the
+zero-out subrank formulation for matrix multiplication \cite[Thms.~25--26]{alman18}. In particular
+the number of letters is $o(q^{2r})$, so $2r-d$ must diverge for fixed $q$.
+
+A uniform polynomial-time construction attains $d=2r-O_q(r/\log r)$.
+Take $B=r$, $k=\lfloor r\log q/\log(3B)\rfloor$ and triples
+$(x,x+a,x+2a)$ with $x,a\in\{0,\ldots,B-1\}^k$.
+Fix $\|a\|^2$ at its most frequent value, retaining at least
+$B^{2k}/(1+kB^2)$ triples. Each pair determines the third vertex.
+An extra triangle would make one step the midpoint of two others of the
+same norm, forcing all three equal. Keep a power of $q$ many triples
+in lexicographic order. Tabulate counts by length and squared norm,
+summing over the next digit. Ranking, unranking and local tests
+then take polynomial time. This is Behrend's sphere construction
+\cite[p.~2]{sphere18} with polynomial digit range.

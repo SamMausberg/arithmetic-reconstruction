@@ -1,0 +1,238 @@
+\section{Ring equations expressed by group relations}\label{fw:sec:transfer}
+
+There is a second way to read a rank in a graph. It gives twice
+the desired rank, but it uses just four axes of three slots each
+to test a system of equations, whatever the number of variables.
+The same group relations will allow us to impose unitarity in
+\S\ref{fw:sec:orth}.
+
+We keep the notation $X\simeq Y$ of \S\ref{fw:sec:oriented}.
+In particular a matrix with $\rk(P^2-P)\le t$ differs from a
+projection by rank at most $t$. Keep its restriction to the
+invariant space $\ker(P^2-P)$ and set it equal to zero on
+a complement.
+
+\subsection{Ring operations inside group relations}
+Consider a finite system of addition and multiplication gates
+$x+y=z$, $xy=z$, with a named unit $1$. All arithmetic on the
+symbols is noncommutative except for addition. Constants, equality
+and subtraction can be expressed by gates. For example $0+1=1$
+defines zero. Allow additional symbols for intermediate operations.
+
+Take at least three slots of dimension $N$ on each axis.
+Introduce adjacent interchanges of slots on $01$, fixing all
+other slots pointwise. Require their squares to be the identity.
+We impose the slot restrictions of \S\ref{fw:subsec:graph}.
+For each symbol $x$, including $1$, let $G_{12}(x)$ act on slots
+$1,2$ and fix the rest pointwise. Here the subscripts on $G$ refer
+to slots. Conjugate by a fixed word in the interchanges taking
+$(1,2)$ to $(i,j)$ to get $G_{ij}(x)$. The product tests of
+\S\ref{fw:subsec:grouptests} evaluate all these words.
+
+Impose four sets of relations.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all $x,y$, require $G_{12}(x)$ to commute with both $G_{13}(y)$ and $G_{32}(y)$.
+\item For every multiplication $xy=z$ require
+\begin{equation}\label{fw:eq:stein}
+ G_{12}(x)G_{23}(y)=G_{13}(z)G_{23}(y)G_{12}(x).
+\end{equation}
+Include both unit multiplications for every symbol.
+\item For every addition $x+y=z$ require $G_{12}(x)G_{12}(y)=G_{12}(z)$.
+\item Require $G_{12}(1)G_{21}(1)^{-1}G_{12}(1)$ to exchange slots
+1 and 2, fixing every other slot pointwise. This is equality to
+one more structurally restricted letter. The internal maps of
+this exchange can have signs.
+\end{enumerate}
+A matrix assignment gives elementary transvections
+\[
+ G_{ij}(x)=I+e_{ij}\otimes x ,
+\]
+where $e_{ij}$ is a matrix unit. The identities are the elementary matrix relations. In particular the exchange is $\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$ on the indicated slots. Each failed gate in the original assignment gives a group error of exactly the same rank, as follows by multiplying out \eqref{fw:eq:stein} or the addition law.
+
+\begin{lemma}[Recovering the ring]\label{fw:lem:ring}
+Suppose the preceding group equations hold up to $\simeq$ and
+the slot requirements hold exactly. There are matrices $Z_x$ of
+size $N$, with $Z_1=I$, satisfying all ring gates up to $\simeq$.
+For the word
+\[
+ M(x)=G_{12}(x)G_{21}(x)^{-1}
+\]
+one has
+\begin{equation}\label{fw:eq:readout}
+ \rk(M(x)-I)=2\rk Z_x+O(d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Change bases successively along the path of slots so the forward
+map of each adjacent swap is identity. Its reverse map then equals
+identity up to $\simeq$ by its square. Hence in all bounded words
+we may use standard permutations with errors of the same order.
+On the indicated ordered pair the common block of the placements
+of $x$ is written
+\[
+ \begin{pmatrix}a_x&b_x\\c_x&d_x\end{pmatrix}.
+\]
+It is invertible. The commutations in (a) give
+\begin{equation}\label{fw:eq:commute}
+ a_x b_y\simeq b_y,\qquad d_x c_y\simeq c_y,\qquad c_x b_y\simeq0,\qquad b_x c_y\simeq0 .
+\end{equation}
+Compare blocks $11$ and $33$ of \eqref{fw:eq:stein} for $x1=x$. This gives
+\[
+ a_x\simeq a_x^2+b_x c_1c_x\simeq a_x^2,\qquad d_1\simeq d_xd_1 .
+\]
+The first block row $(a_x,b_x)$ is onto. Multiplying it on the
+left by $a_x-I$ gives rank $O(d)$ by these identities, proving
+$a_x\simeq I$. Setting $x=1$ in the second identity and applying
+$(d_1-I)$ to the onto row $(c_1,d_1)$ gives $d_1\simeq I$. Hence
+$d_x\simeq I$ too.
+
+The $13$ and $31$ blocks of \eqref{fw:eq:stein} now say
+\begin{equation}\label{fw:eq:two}
+ b_z\simeq b_x b_y,\qquad c_z\simeq -c_y c_x .
+\end{equation}
+The off-diagonal blocks in (c) give the ordinary sums. By \eqref{fw:eq:commute},
+the inverse in (d) is obtained up to $\simeq$ by negating its
+off-diagonal part and keeping identity diagonal. The $11$ block
+of the exchange must vanish. It gives
+\[
+ 0\simeq I-b_1^2+b_1c_1-c_1^2\simeq I-b_1+c_1 .
+\]
+Correct $b_1$ to a projection $p$ and put $q=I-p$. Then $q\simeq-c_1$.
+Applying the unit laws on both sides in \eqref{fw:eq:two} yields
+$b_x\simeq pb_xp$ and $c_x\simeq qc_xq$.
+
+Choose bases of the images of $p,q$ and use the matrices
+\[
+ Z_x=(pb_xp)|_{\im p}\ \oplus\ \big(- (qc_xq)|_{\im q}\big)^{\mathsf T},
+ \qquad Z_1=I .
+\]
+The transpose reverses the second product, and the sign
+compensates for the minus sign in \eqref{fw:eq:two}. The correction
+at $1$ is of rank $O(d)$, as are all the gate errors. Both
+summands can occur.
+
+Finally the rank in \eqref{fw:eq:readout} is the rank of $G_{12}(x)-G_{21}(x)$.
+After removing errors in diagonal blocks its two off-diagonal
+blocks are $b_x-c_x$ and $c_x-b_x$. By the complementary supports
+just proved, $|b_x-c_x|=|Z_x|+O(d)$. This proves the claim.
+\end{proof}
+
+\subsubsection{Evaluating the word at a projection}
+In the forward transvection assignment, if $x$ is a coordinate
+projection then $M(x)-I$ has complementary kernel and image. It
+vanishes on the unused slots and the two copies of $\ker x$. On
+the two copies of $\im x$ it is
+$\left(\begin{smallmatrix}-I&I\\-I&0\end{smallmatrix}\right)$, invertible in every characteristic. We will use this to realize the exact cost of a final test.
+
+\subsection{Two dimensions per unit of rank}\label{fw:subsec:charge}
+
+\begin{proposition}\label{fw:prop:double}
+For any $s\times t$ matrix $F$ of noncommutative polynomials
+over $\Z$ there are a graph and a positive integer $K$ with
+\[
+           r_N=12sKN+2m_N(F;k)
+\]
+for all fields and all $N\ge1$.
+\end{proposition}
+Use the factorization \eqref{fw:eq:directfactor}, now expressed
+by the group relations. Thus $A,B$ have block shapes $s\times s$
+and $s\times t$ and
+\begin{equation}\label{fw:eq:factor}
+ E_i^2=E_i,\qquad F(X)=A\diag(E_1,\ldots,E_s)B .
+\end{equation}
+For a substitution $X$ we may take coordinate projections of
+total rank $\rk F(X)$ by padding a rank factorization. Conversely,
+if the gates hold up to $\simeq$, then
+\begin{equation}\label{fw:eq:factorlower}
+                \sum_i |E_i|\ge m_N(F;k)-O(d).
+\end{equation}
+Indeed evaluate every intermediate polynomial at the assigned
+inputs. Errors add under sums and products. Summing over the
+$st$ output blocks bounds the error in the factorization, and
+its right side has rank at most $\sum_i |E_i|$.
+
+Use $3s$ slots per axis and write $h=12s$. In a private graph
+$H$ encode the group system of Lemma \ref{fw:lem:ring} for \eqref{fw:eq:factor}.
+Move $M(E_i)$ by a slot permutation to act on the first two slots
+of triple $i$, for $i=1,\ldots,s$. Name their product $M$ and
+include all its defining product and copy tests. At private rank
+$hN+d$ Lemmas \ref{fw:lem:approx} and \ref{fw:lem:ring} give
+\begin{equation}\label{fw:eq:bigM}
+ \rk(M-I)=2\sum_i |Z_{E_i}|+O(d)\ \ge\ 2m_N(F;k)-O(d).
+\end{equation}
+Here each moved word differs up to rank $O(d)$ from its standard
+placement. Those standard placements act on disjoint triples,
+so their ranks above identity add. The variables in \eqref{fw:eq:factorlower}
+are the recovered $Z$ matrices. In the exact forward model, $M-I$
+has complementary kernel and image and can have rank precisely
+$2m_N(F;k)$.
+
+Add one more test $(1,1,M)$ to obtain $H^+$. Its $3s$ new vertices
+are the \emph{objective test}. We do not impose $M=1$ anywhere
+in the private graph.
+
+\begin{lemma}\label{fw:lem:objective}
+In a minimal factor space of a fit of $H$ of rank $r=hN+d$,
+the common kernel of the rows forbidden to the objective test
+has dimension at most $3sN-2m_N(F;k)+Cd$, with $C$ effective.
+Consequently every extension to $H^+$ has rank
+\begin{equation}\label{fw:eq:objective}
+                       R\ge r+2m_N(F;k)-Cd .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Z$ parametrize the common kernel injectively. Its auxiliary
+component is zero. Its spare component has rank at most $d$.
+By \eqref{fw:eq:wireerr} and the copy tests,
+\[
+              Z_1\simeq Z_0,\qquad Z_2\simeq Z_1,\qquad
+              Z_2\simeq MZ_0.
+\]
+Intersect the kernels of the three discrepancies and the spare
+component, at codimension $O(d)$. There $Z_0$ is injective and
+takes values in $\ker(M-I)$. Apply \eqref{fw:eq:bigM}. The first
+paragraph of the proof of Lemma~\ref{fw:lem:share} gives
+\eqref{fw:eq:objective}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{fw:prop:double}]
+Choose a minimizing substitution. Use the transvection model
+with $E_i$ coordinate projections and put $a=2m_N(F;k)$.
+Then $M-I$ has rank $a$ and complementary kernel and image.
+In each private space take the columns $(u,u,u,0)^{\mathsf T}$
+for $u\in\ker(M-I)$ and the rows $(\ell,-\ell,\ell,0)$
+for $\ell$ annihilating $\im(M-I)$. These satisfy the selector
+conditions and pair perfectly by Proposition~\ref{fw:prop:selectorcost}.
+Thus we have $3sN-a$ pairs. Apply Lemma~\ref{fw:lem:share} with
+$m=a$ and $K\ge\max(1,C)$.
+\end{proof}
+
+\illustration{shared-rank}{The objective test in copy $i$ uses
+$3sN-a$ dimensions of its own $hN$-space $V_i$ and the entire
+$a$-space $U$, where $a=2m_N(F;k)$. The entries record dimensions.
+Only the last column is shared.}
+
+\subsubsection{Choosing $K$}
+For each group of slots start with $189d$ in \eqref{fw:eq:wireerr}.
+Use Lemma~\ref{fw:lem:approx} for each tested product. At each
+substitution add the bounds of the subexpressions, counting
+multiplicities. In the two uses of surjectivity, add the block
+row errors, since composition on the right by a surjection
+preserves rank. Correcting $p$ costs at most the error in
+$p^2=p$. Every other operation adds errors, takes a submatrix,
+or factors through at most $d$ spare dimensions. This computes
+$C$ without any decision problem over $k$.
+
+\subsubsection{A single observable}
+One can instead take a system for which every assignment obeys
+$|\rk E-\alpha N|\le C_0\delta$, where $\delta$ is the sum of
+ranks of the equation errors. Suppose there are growing sizes
+with $\delta=o(N)$ and $E$ an exact coordinate projection. Use
+just three slots, the given equations and $M(E)$. The lower argument
+gives $R\ge r+2\alpha N-O(d)$. For the upper bound evaluate all
+words exactly, leaving failures only at the defining gate comparisons.
+The objective test is realized as above, and zeroing the erroneous
+private blocks costs $O(\delta)$ by \eqref{fw:eq:testmodel}. For
+sufficiently many fixed copies $K$ the resulting limit is $12K+2\alpha$.
+This version is used for the explicit estimate in Section \ref{fw:sec:golden}.

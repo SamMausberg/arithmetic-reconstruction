@@ -1,0 +1,8 @@
+Q cases passed 1624
+R rank check 2 2
+R rank check 2 3
+R rank check 2 4
+R rank check 2 5
+R rank check 3 3
+R rank check 3 4
+R rank check 5 3

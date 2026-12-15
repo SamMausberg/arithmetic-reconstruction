@@ -1,0 +1,33 @@
+Both $A=\Z/4\Z$ and $(2A)^2$ have four elements. Read each
+coordinate to any precision and order the observations by
+refinement. In the first case one can
+learn the parity of $x$ before learning $x$. In the second case
+the parity of either coordinate is known in advance.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.68cm,dot/.style={circle,fill=black,inner sep=1.8pt}]
+  \node at (0,2.86) {$A$};
+  \node at (6,2.86) {$(2A)^2$};
+  \draw[black] (0,0)--(0,2);
+  \node[dot,label=right:{nothing}] at (0,0) {};
+  \node[dot,label=right:{$x\bmod 2$}] at (0,1) {};
+  \node[dot,label=right:{$x$}] at (0,2) {};
+  \draw[black] (6,0)--(5,1)--(6,2)--(7,1)--cycle;
+  \node[dot,label=right:{nothing}] at (6,0) {};
+  \node[dot,label=left:{$x$}] at (5,1) {};
+  \node[dot,label=right:{$y$}] at (7,1) {};
+  \node[dot,label=right:{$(x,y)$}] at (6,2) {};
+\end{tikzpicture}
+\end{center}
+Erase all the labels. From the top of either diagram go down to
+the meet of its immediate predecessors, then repeat until we reach
+the bottom. The successive drops in height are $1,1$ on the left
+and $2$ on the right. These count the cyclic summands of length at
+least one, at least two, and so on. The rule works in every interval
+(Theorem~\ref{obsrecovery}).
+
+To recover an operation we need to compare inputs and outputs.
+For example, in Theorem~\ref{naturalring} we keep the functions
+induced by all morphisms of diagrams. This already singles out
+addition. How much of the same information can we obtain from the
+orbits of triples, or from a few identities?
+\par

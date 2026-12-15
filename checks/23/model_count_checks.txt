@@ -1,0 +1,5 @@
+WM swap matrix, all 64 tensor eigenvectors and support passed
+WM finite differences on repeated positions passed 1000
+WM row means and inclusion-exclusion passed, row tests 280
+CM F4 star, chain moments k=0..30, branch and length arithmetic passed
+CM F9 one-step eliminations passed 131072

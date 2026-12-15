@@ -1,0 +1,10 @@
+bash tools/build.sh
+Arithmetic-reconstruction, pdfLaTeX pass 1
+Arithmetic-reconstruction, pdfLaTeX pass 2
+Arithmetic-reconstruction, pdfLaTeX pass 3
+Arithmetic-reconstruction.pdf, 7262729 bytes
+Finite-witnesses, pdfLaTeX pass 1
+Finite-witnesses, pdfLaTeX pass 2
+Finite-witnesses, pdfLaTeX pass 3
+Finite-witnesses.pdf, 981243 bytes
+All 325 common labels agree, including the chapter and result numbers.

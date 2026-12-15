@@ -1,0 +1,4 @@
+Tour and word on three vertices: 262144 Boolean pairs, 128 acceptances
+The diagonal specialization agrees over fields of orders 2, 3 and 5
+Four forced-path graphs give exactly the required projected monomials
+Interpolation rectangles: 13685 dimension checks

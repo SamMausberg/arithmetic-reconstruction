@@ -1,0 +1,3 @@
+1 bits, 49 charge tables, 108 feasible marked-pair and support combinations, 147 intersection tests
+2 bits, 2401 charge tables, 11500 feasible marked-pair and support combinations, 36015 intersection tests
+3 bits, 65536 charge tables, 683712 feasible marked-pair and support combinations, 16711680 intersection tests

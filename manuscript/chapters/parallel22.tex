@@ -1,0 +1,797 @@
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\br}{\underline{\mathrm R}}
+\newcommand{\Rbor}{\underline R}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+
+\noindent
+Take $n$ copies of the same square matrix $B$ of order $n$ and put them along the diagonal. To lower the rank, one may change entries anywhere, including the zeroes between blocks. Even if $B$ itself is difficult to simplify, why should one have to pay for more than one copy?
+
+Write $R_M(r)$ for the least number of entries of $M$ one must change to obtain rank at most $r$. We work over $\CC$. Write $\omega$ for the exponent of matrix multiplication and $x_+=\max(x,0)$. For a finite group $G$ and a function $f:G\to\CC$ put
+\[
+                      M_G(f)_{xy}=f(xy^{-1}).
+\]
+Here and below \emph{general} means outside a proper algebraic subset of the indicated parameter space.
+
+\begin{theorem}
+For a general $B$ of order $n$ and $N=n^2$ one has
+\[
+               R_{I_n\otimes B}(r)\ \ge\ (\sqrt N-\sqrt{2r})_+^\omega .
+\]
+For a group of order $N$ with $h$ conjugacy classes and a general $f$ one has
+\[
+               R_{M_G(f)}(r)\ \ge\ h^{1-\omega/2}
+                      (\sqrt N-\sqrt{2r})_+^\omega .
+\]
+Both inequalities hold simultaneously for all $r$, even after taking the Zariski closure of the set of matrices admitting the indicated changes.
+
+For exact changes, fix $0\le\rho<1$ and take $r=\lfloor\rho N\rfloor$. As $N$ tends to infinity, the first cost is $\gg_\rho N^{\omega/2}$ and the second is $\gg_\rho h^{1-\omega/2}N^{\omega/2}$ whenever $h=o(N)$.
+\end{theorem}
+
+Dvir and Liu \cite[Theorem~6.2 and \S9]{par-dl} rule out every abelian group over $\CC$ and ask whether some nonabelian groups give rigid circulants. Yang \cite[Theorem~1.1]{par-yang} rules out families with an abelian normal subgroup of index $(\log N)^{O(1)}$. Our bound gives a superlinear power of $N$ whenever $N/h$ grows as a positive power of $N$ and $\omega>2$. For instance, the symmetric group on $k$ letters has at most $2^{k-1}$ conjugacy classes, since its cycle types are partitions of $k$. Here $N=k!$, so at rank $N/4$ the lower bound is $N^{\omega/2-o(1)}$. All numerical specializations below are conditional on the value $\omega=9/4$ claimed in \cite[Theorem~1.1 and Corollary~1.2]{par-mm}. The inequalities in terms of $\omega$ are independent of that assumption. In \S\ref{par:criterion} we use the degrees of the individual representations to obtain a converse.
+
+More precisely, let $b$ be the largest irreducible degree of $G$. For exact changes at half rank our lower bound is $\gg N b^{(\omega-2)/(\omega+4)}$. At any fixed smaller fraction it is $\gg_\rho N b^{\omega/2-1}$. These two exponents of $b$ become $1/25$ and $1/8$ at $\omega=9/4$. The corresponding statement for limits of repairs has a different threshold. There the latter bound holds at every fixed fraction below $1/4$ and can fail at $1/4$ itself.
+
+The functions $f$ have only $N$ independent values. The matrix has $N^2$ entries. The usual dimension count for a general matrix has no force in this family. Nor does the conclusion for general $f$ give a deterministic polynomial-time construction. A proper algebraic subset can contain every binary function on $G$.
+
+\section{Differentiating a repair}
+
+Let $\mu:X\times Y\to Z$ be bilinear, with $\dim X=\dim Y=N$. Fix bases $e_i,f_j$ of its two inputs. For $a\in Z^*$ form the matrix
+\begin{equation}\label{par-slice}
+                    M(a)_{ij}=a\bigl(\mu(e_i,f_j)\bigr).
+\end{equation}
+The tensor rank of $\mu$ is the least number of terms $\ell(x)m(y)z$ in a sum for $\mu$, with $\ell,m$ linear and $z\in Z$. Write $\br(\mu)$ for its border rank, defined by taking the Zariski closure at each rank. Linear substitutions on the inputs and a linear map on the output cannot increase either rank.
+
+For a set $S$ of positions put
+\[
+   \mathcal D_{r,S}=\overline{\{PQ+E:P\in\Mat_{N\times r},     Q\in\Mat_{r\times N},\ \supp E\subseteq S\}}.
+\]
+Bars denote Zariski closure. The least $|S|$ for which $M\in\mathcal D_{r,S}$ is denoted by $\Rbor_M(r)$, so $R_M(r)\ge\Rbor_M(r)$.
+
+\begin{lemma}\label{par-derivative}
+If $M(a)\in\mathcal D_{r,S}$ for general $a$, there are subspaces $U\subset X$, $V\subset Y$ of codimension at most $r$ with
+\[
+                        \br(\mu|_{U\times V})\le |S|.
+\]
+One may take $U,V$ over an algebraically closed extension of $\CC$.
+\end{lemma}
+
+\begin{proof}
+First suppose the equality $M(a)=PQ+E$ holds with the coordinates $a_l$ independent indeterminates. Work over an algebraic closure $F$ of $\CC(a_l:l)$. The partial derivatives extend uniquely to $F$ by separability. For $x\in\ker P^\top$ and $y\in\ker Q$ we have
+\[
+ x^\top\partial_l M(a)y
+ =x^\top\bigl((\partial_l P)Q+P(\partial_l Q)+\partial_l E\bigr)y
+ =\sum_{(i,j)\in S}x_i y_j\,\partial_l E_{ij}.
+\]
+Taking all $l$ gives the whole vector $\mu(x,y)$. We differentiate the matrix before inserting $x,y$. No basis of either kernel is being held constant in a family of solutions.
+
+For the closure, the hypothesis puts the generic matrix $M(a)$ in $\mathcal D_{r,S}(F)$. Take the graph of $(P,Q,E)\mapsto PQ+E$ over $F$ and close it in the product of the affine matrix space with a projective compactification of the parameter space. Its projection is closed, so there is a point above $M(a)$. We may approach that point on a curve with generic point in the graph. Indeed, in an affine neighbourhood take a finite Noether normalization onto affine space. The complement of the graph has image of smaller dimension. Take a line through the image of our point which is not contained in this exceptional image. Every component of the inverse image through the point has dimension at least one by the height theorem, and at most one by finiteness. Normalizing such a curve and completing at a point over ours gives $F[[t]]$. A point already in the graph needs only a constant arc.
+
+Thus for $P,Q,E$ over $F((t))$ the sum $M_t=PQ+E$ is integral and has constant term $M(a)$. Extend $\partial_l$ coefficientwise, fixing $t$. The matrix $\partial_l M_t$ is integral and has constant term $\partial_l M(a)$, even when the separate summands have poles.
+
+Choose $N-r$ independent vectors in each kernel over $F((t))$. In either list, intersect the span with $F[[t]]^N$. The resulting submodule is saturated, hence a direct summand over the discrete valuation ring. Its basis remains independent after reduction. Insert these two bases in the differentiated identity. The resulting tensor has integral coefficients and rank at most $|S|$ over $F((t))$. Its reduction has border rank at most $|S|$, since each polynomial vanishing on sums of $|S|$ simple tensors still vanishes after reduction. The two reduced bases give the assertion.
+\end{proof}
+
+The finiteness of the set of patterns is important here. If every $M(a)$ belongs to the union of the $\mathcal D_{r,S}$ with $|S|\le s$, one of these closed sets contains the whole linear family, by irreducibility. Conversely, excluding the generic point for each such $S$ excludes them all on a single nonempty open set. The entries changed and their new values can therefore depend on the matrix.
+
+More generally, let $W\subset Z^*$ be irreducible and suppose $M(a)\in\mathcal D_{r,S}$ throughout $W$. In the argument above take $F$ to be an algebraic closure of the function field of $W$ and differentiate in a transcendence basis. At the generic point the resulting vectors $\partial_l a$ form a basis of the tangent space $T_a W$. Indeed, the remaining coordinates are separably algebraic over the transcendence basis, so any derivation is determined by its values on that basis and every choice extends. We obtain the same bound on the restriction of the trilinear form $a'(\mu(x,y))$ to $U\times V\times T_aW$.
+
+The saturation just used controls finite places only. For example,
+the kernel of $(-z^6,1)$ has basis $(1,z^6)^\top$ at every finite
+point, but a multiple with entries of degree at most $h$ has just
+$(h-5)_+$ free coefficients. With separate bounds $h_i$ on the
+entries, Lemma~\ref{sf:bases} gives the general count
+$\sum_j(1-\kappa_j)_+$, where $\kappa_j$ are the relative degrees
+of a basis with independent leading vectors. Each multiplier can
+have degree at most $-\kappa_j$. This is the extra count one needs
+in static feedback.
+
+\subsection{Linear circuits}\label{rg:wires}
+The same proof allows a linear circuit in place of the changed entries. To include feedback, take a block matrix of coefficients
+\[
+        F_0=\begin{pmatrix}D&C\\B&A_0\end{pmatrix},\qquad
+        H=D+C(I-A_0)^{-1}B
+\]
+with $I-A_0$ invertible. The internal vector $v$ satisfies $v=Bx+A_0v$ and the output is $Dx+Cv$. Charge one wire for each nonzero entry of $F_0$. If a general $M(a)$ is in the closure of the matrices $PQ+H$ of a fixed pattern with at most $s$ wires, the conclusion of Lemma~\ref{par-derivative} holds with $s$ in place of $|S|$. Indeed, writing $J=(I-A_0)^{-1}$ gives
+\[
+                 dH=\begin{pmatrix}I&CJ\end{pmatrix}
+                           (dF_0)\binom{I}{JB}.
+\]
+Each wire contributes just one simple tensor after restriction. The graph argument applies on the open set of invertibility. With a bounded wire count there are only finitely many patterns after deleting isolated internal coordinates. A sparse matrix can be included in $D$ at one wire per entry.
+
+\section{Recovering products from two subspaces}
+
+Take
+\[
+           X=Y=Z=A=\bigoplus_{b=1}^h\Mat_{d_b}(\CC),
+           \qquad N=\sum_b d_b^2,
+\]
+with $\mu$ multiplication. The two bases in \eqref{par-slice} can be arbitrary, fixed before $a$ varies. Write $\MM_d$ for the product of two square matrices of order $d$.
+
+\begin{lemma}\label{par-coordinate}
+For any two subspaces $U,V$ of $A$ there are integers $0\le m_b\le d_b$ with
+\begin{equation}\label{par-sides}
+  \sum_b(d_b-m_b)^2\le \codim U+\codim V,\qquad
+  \br\Bigl(\bigoplus_b\MM_{m_b}\Bigr)\le\br(\mu|_{U\times V}).
+\end{equation}
+A summand of order zero is omitted.
+\end{lemma}
+
+\begin{proof}
+First replace both spaces by coordinate spaces in the usual matrix units, without increasing the border rank. In each block give the first input entry $ij$, the second input entry $jk$ and the output entry $ik$ the respective integer weights
+\[
+                       u_i+v_j,\qquad w_k-v_j,\qquad u_i+w_k .
+\]
+Choose the integers independently in different blocks and outside the finitely many hyperplanes of ties within either input, including ties across blocks. Multiplying entries by $t$ to these powers respects multiplication. For $t\ne0$ the product on the moved spaces is therefore isomorphic to the original restricted product.
+
+Order each input by increasing weight and use row echelon bases for the subspaces in these orders. After scaling the entries divide each basis vector by the power of $t$ at its pivot. The resulting vectors have their distinct pivot units as constant terms. Taking $t=0$ now gives the product on two coordinate subspaces of the original dimensions. This step uses closedness of the border rank bound.
+
+Fix a block of order $d$. Let $I_j$ be the allowed row indices of column $j$ in the first input and $K_j$ the allowed column indices of row $j$ in the second. Put
+\[
+              m=\max\{a:\#\{j:|I_j|,|K_j|\ge a\}\ge a\}.
+\]
+If $m<d$, at least $d-m$ middle indices have $|I_j|\le m$ or $|K_j|\le m$. Each costs at least $d-m$ missing coordinates. This proves the first inequality after summing over blocks.
+
+Choose $m$ good indices. There is a single matrix $P$ of size $m$ by $d$ carrying each coordinate space on $I_j$ onto $\CC^m$. For example take $P$ Vandermonde with distinct nodes. Choose $Q$ in the same way for the $K_j$. For desired columns $x_j$ and rows $y_j^\top$ lift them separately to vectors $a_j,b_j$ supported on $I_j,K_j$ with $Pa_j=x_j$ and $Qb_j=y_j$. Use linear sections and set all other columns and rows to zero. Then
+\[
+                   P\Bigl(\sum_j a_jb_j^\top\Bigr)Q^\top
+                         =\sum_j x_jy_j^\top .
+\]
+The right side is an unrestricted matrix product of order $m$. The two maps on the outside are common to all $j$, even if the allowed positions have empty intersection. Applying these substitutions independently in every block proves the second inequality.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.37cm,y=-.37cm]
+\foreach \i/\j in {1/0,2/0,4/0,0/2,2/2,3/2,0/4,1/4,4/4}
+   {\fill[black!42] (\j,\i) rectangle ++(1,1);}
+\foreach \i/\j in {0/0,2/0,3/0,1/2,3/2,4/2,0/4,1/4,2/4}
+   {\fill[black!42] (7+\i,\j) rectangle ++(1,1);}
+\foreach \x in {0,7}{
+    \draw[step=.37cm,black!48,line width=.25pt] (\x,0) grid (\x+5,5);
+    \draw (\x,0) rectangle ++(5,5);}
+\foreach \i/\k in {0/1,2/2,4/3}{
+    \node at (\i+.5,-.62) {$j_{\k}$};
+    \node at (6.28,\i+.5) {$j_{\k}$};}
+\node at (-1.12,2.5) {$P$};
+\node at (13.53,2.5) {$Q^\top$};
+\draw[->] (15,2.5)--(17,2.5);
+\fill[black!15] (18,1) rectangle (21,4);
+\draw[step=.37cm,black!48,line width=.25pt] (18,1) grid (21,4);
+\draw (18,1) rectangle (21,4);
+\end{tikzpicture}
+\caption{Three permitted entries in each selected column and row suffice for a product of order three. The two sets of three supports each have empty intersection.}
+\label{par-fig}
+\end{figure}
+
+\begin{lemma}[Sch\"onhage's asymptotic sum inequality, square case \cite{par-sch}]\label{par-sum}
+For any positive integers $m_b$,
+\[
+                  \br\Bigl(\bigoplus_b\MM_{m_b}\Bigr)
+                         \ge \sum_b m_b^\omega .
+\]
+\end{lemma}
+
+\begin{proof}
+Here is a proof to make explicit the use of border rank. Write $R(T)$ for tensor rank. We may use $\omega=\inf_{d\ge2}\log_d R(\MM_d)$, so $R(\MM_d)\ge d^\omega$ and for each $\eta>0$ we have $R(\MM_d)\le C_\eta d^{\omega+\eta}$ by taking powers of one fixed product and padding. Extension between algebraically closed fields does not affect these ranks, by the Nullstellensatz.
+
+Put $T=\bigoplus_b\MM_{m_b}$ and $s=\br(T)$. The $k$th tensor power of $T$ has rank at most $s^k$ times a polynomial in $k$. Indeed, it lies in the span of $k$th powers of tensors of rank at most $s$, by closedness of membership in that span. The span has dimension at most the number of degree $k$ monomials in the fixed tensor coordinates.
+
+In $T^{\otimes k}$ group the products by the number of times each block occurs. There are polynomially many groups. In a group of $D$ equal products of order $a$, choose $l\ge c_\eta D^{1/(\omega+\eta)}$ with $R(\MM_l)\le D$, using $l=1$ for bounded $D$ if necessary. The $D$ products implement a product of order $al$ by substituting a rank decomposition of $\MM_l$ in $\MM_a\otimes\MM_l$. Thus
+\[
+      (al)^\omega\le R(T^{\otimes k})\le \operatorname{poly}(k)s^k .
+\]
+Since $D\le h^k$, this gives $Da^\omega\le C'_\eta\operatorname{poly}(k)s^k h^{k\eta/(\omega+\eta)}$. Sum over the groups. The left side becomes $(\sum_bm_b^\omega)^k$. Take $k$th roots, let $k$ tend to infinity and then let $\eta$ decrease to zero.
+\end{proof}
+
+\begin{theorem}\label{par-main}
+For multiplication on $A$ and a general $a\in A^*$,
+\begin{equation}\label{par-min}
+ \Rbor_{M(a)}(r)\ge
+ \min\left\{\sum_b m_b^\omega:
+   m_b\in\{0,\ldots,d_b\},\quad \sum_b(d_b-m_b)^2\le 2r\right\}.
+\end{equation}
+The same lower bound holds for the number of wires in the circuit version, including closure.
+\end{theorem}
+\begin{proof}
+Combine Lemmas~\ref{par-derivative}, \ref{par-coordinate} and~\ref{par-sum}. There are only finitely many $r$ and relevant integral wire counts. Thus a single open set suffices.
+\end{proof}
+
+For any nonempty sublist $J$ of blocks, put $N_J=\sum_{b\in J}d_b^2$. The triangle inequality in Euclidean space gives $\|(m_b)_{b\in J}\|_2\ge(\sqrt{N_J}-\sqrt{2r})_+$. H\"older's inequality therefore gives the useful form
+\begin{equation}\label{par-sublist}
+                 \Rbor_{M(a)}(r)\ge
+           |J|^{1-\omega/2}(\sqrt{N_J}-\sqrt{2r})_+^\omega .
+\end{equation}
+
+\section{Repeated blocks and group circulants}
+
+For one block, write $a(Z)=\sum_{i,k}B_{ik}Z_{ik}$. The matrix of $a(XY)$ pairs each column of $X$ with the corresponding row of $Y$ by $B$. In these orders it is $I_n\otimes B$. This proves the first assertion of the opening theorem.
+
+For linear circuits on these repeated blocks the exponent is exact. For each fixed $0\le\rho<1$, even allowing a free summand of rank $\lfloor\rho N\rfloor$, the number of wires to compute a general $I_n\otimes B$ exactly is $N^{\omega/2+o(1)}$. The lower bound follows from Theorem~\ref{par-main} for $\rho<1/2$, even in the closure, and from Theorem~\ref{par-exact} below for exact circuits in the remaining range. For the upper bound simply multiply a variable matrix by $B$. More explicitly, choose a bilinear algorithm for order $d$ with $u\le d^{\omega+\eta}$ products. Apply it recursively to blocks, fixing the first input in each call. All the remaining operations are linear, and the wire count at order $n$ is at most $u$ times that at order $n/d$ plus $O_d(n^2)$. Use powers of $d$ and padding, then let $\eta$ decrease to zero.
+
+For a finite group take $A=\CC[G]$ with bases $e_x=x$, $f_y=y^{-1}$ and let $a$ extend $f$ linearly. Then \eqref{par-slice} is $M_G(f)$. The decomposition of the complex group algebra gives matrix blocks of orders the irreducible degrees $d_b$, one for each irreducible representation. Their number is the number of conjugacy classes. To recall why, the regular representation splits by averaging a Hermitian metric. An irreducible of dimension $d$ occurs $d$ times since a module map out of the regular representation is determined freely by the image of $1$. Schur's lemma now identifies the endomorphism algebra of the regular representation with the direct sum of matrix algebras of the stated orders. It is the opposite group algebra by right multiplication. Its center has the class sums as a basis. This proves the assertions and the second part of the opening theorem by \eqref{par-sublist}.
+
+We used the change of basis on the multiplication tensor after differentiating. A sparse error in group coordinates can be dense in the irreducible bases. Its contribution to tensor rank has already been bounded before changing coordinates.
+
+\begin{corollary}\label{par-groups}
+Fix $0<\rho<1/2$ and put $r=\lfloor\rho N\rfloor$. For a general function on each of the following groups, the border rigidity at $r$ is bounded below as follows.
+\[
+\begin{array}{lll}
+ G&N&\Rbor_{M_G(f)}(r)\\[2pt]\hline
+ \mathrm{AGL}_1(\F_q)&q(q-1)&\Omega_\rho(N^{\omega/2})\\
+ \mathrm{SL}_2(\F_p)&p(p^2-1)&\Omega_\rho(N^{(1+\omega)/3})
+\end{array}
+\]
+Here $q$ ranges over prime powers and $p$ over odd primes.
+\end{corollary}
+
+\begin{proof}
+The affine group is doubly transitive on the field. Its permutation module has endomorphism algebra of dimension two, since the entries are constant on each of the two orbits of ordered pairs. The constants therefore have an irreducible complement of dimension $q-1$. Use that one block in \eqref{par-sublist}.
+
+For $\mathrm{SL}_2(\F_p)$ there are at most $2p+2$ classes. Indeed a nonscalar matrix has a cyclic vector, so its trace and determinant determine its $\GL_2$-class by the companion matrix. Each such class splits into at most two under $\mathrm{SL}_2$ because scalar matrices centralize it and their determinants contain all squares. Add the two scalar matrices. Now apply the opening theorem with $h=O(N^{1/3})$.
+\end{proof}
+
+The bound for the affine group also has a direct explanation in the language of repeated blocks. Almost the entire regular representation belongs to one matrix algebra. The many products in the second example must instead be retained together. Applying a rank estimate to the largest block alone would give no lower bound at the stated rank.
+
+% height22
+\section{Changing the coefficients as well}\label{par-height}
+
+Suppose we give the adversary two choices. In a group circulant one may first replace a proportion $\tau$ of the values of $f$ by arbitrary complex numbers. Each replacement changes $N$ entries of the matrix. After seeing the result one may change individual entries anywhere. For the repeated matrix, the first choice replaces entries of $B$ in all copies at once.
+
+\begin{theorem}\label{par-finite}
+Fix $\rho,\tau\ge0$ with $2\rho+\tau<1$. Put $r=\lfloor\rho N\rfloor$ and set
+\[
+  \lambda=\begin{cases}
+     \omega/2 & \text{for the repeated matrix and the affine group},\\
+     (1+\omega)/3 & \text{for }\mathrm{SL}_2(\F_p).
+  \end{cases}
+\]
+For some $c,C>0$ depending only on $\rho,\tau$, take
+\[
+        s=\lfloor cN^\lambda\rfloor,\qquad
+        b=\lceil C N^{\lambda-1}\log_2(2N)\rceil .
+\]
+Choose the $N$ coefficients independently and uniformly from $\{0,\ldots,2^b-1\}$. With probability at least $1-2^{-N}$, for all sufficiently large $N$, every replacement of at most $\lfloor\tau N\rfloor$ coefficients leaves border rigidity greater than $s$ at rank $r$. The assertion holds even with a linear circuit of $s$ wires in place of the individual changes, in the sense of \S\ref{rg:wires}.
+
+The same conclusions hold deterministically for the positive real numbers $p_i^{1/2^b}$, where $p_1,\ldots,p_N$ are distinct odd primes.
+\end{theorem}
+
+Thus a constant fraction of the coefficients can be lost. The number of bits per integer in the first assertion is $O(N^{1/8}\log N)$ or $O(N^{1/12}\log N)$ with the exponent of \cite{par-mm}. The second assertion specifies algebraic numbers of growing degree. Neither assertion constructs a rigid integer matrix deterministically in polynomial time.
+
+\subsection{Restricting all three factors of the trace form}
+
+To bound the dimension of the exceptional set we shall need to restrict the third space as well. Pair the output with a matrix in each block, so the form to be restricted is
+\[
+                T(X,Y,Z)=\sum_b\operatorname{tr}(X_bY_bZ_b).
+\]
+For coordinate restrictions in the three spaces let $m_b'$ count the missing entries in block $b$, summed over all three matrices.
+
+\begin{lemma}\label{par-triple}
+Write $T'$ for the restricted form. Then
+\[
+             \br(T')\ \ge\ \frac1e\sum_b d_b^{\omega-2}(d_b^2-m_b')_+ .
+\]
+For arbitrary subspaces the same conclusion holds for some $m_b'$ with sum equal to the sum of their codimensions.
+\end{lemma}
+
+\begin{proof}
+The last assertion reduces to the first by the echelon argument of Lemma~\ref{par-coordinate}. Give entries $ij,jk,ki$ weights $u_i-v_j,v_j-w_k,w_k-u_i$, independently in each block. The three weights sum to zero in every term, and all ties within any one space can be avoided.
+
+Discard the blocks with $m_b'\ge d_b^2$. If none remain there is nothing to prove. Use $T,T'$ for the remaining forms and put
+\[
+  D=\sum_b d_b^\omega,\quad p_b=d_b^\omega/D,\quad
+  \kappa=1-\sum_b p_b m_b'/d_b^2,\quad R=\br(T').
+\]
+In fact we shall prove
+\begin{equation}\label{par:opt}
+ \frac RD\ge \kappa(1-\kappa)^{(1-\kappa)/\kappa}
+             \ge\kappa/e,
+\end{equation}
+with value one at $\kappa=1$. Thus a missing fraction
+$\gamma=1-\kappa$ loses at most $O(\gamma\log(1/\gamma))$ of
+the bound $D$ as $\gamma\to0$. The point of taking powers is that each of the three restrictions can now be made separately by counting failures among the factors.
+
+Fix $0<\eta<\kappa$. In $T^{\otimes l}$ a term is a list of $l$ triangles $(ij,jk,ki)$ with a block label at each position. Retain the block words $(b_1,\ldots,b_l)$ with
+\[
+         \frac1l\sum_{a=1}^l \frac{m_{b_a}'}{d_{b_a}^2}
+                  \le 1-\kappa+\eta/2.
+\]
+Each space records the entire block word. The retained tensor is a direct sum of products of orders $\prod_a d_{b_a}$. By Lemma~\ref{par-sum} its border rank is at least $(1-o(1))D^l$, since the retained words have probability tending to one under the independent law $p$.
+
+At every position and in every block independently permute the three index sets for $i,j,k$. For a given term, in each one of the three spaces count the positions at which the permuted entry is missing. The expectation is the sum of the corresponding missing fractions along its block word. In each space allow words with count at most this expectation plus $\eta l/6$. This is a coordinate restriction on that space alone. For any fixed retained term the probability of failing one of the tests is at most $3\exp(-\eta^2 l/18)$ by the bounded independent summand inequality.
+
+A bounded number of such choices covers all retained terms. Indeed there are at most $(\sum_b d_b^3)^l$ terms. Take sufficiently many independent choices depending on $T,\eta$, then let $l$ grow. By inclusion and exclusion it suffices to bound the rank of one of these restrictions, since every intersection is a further restriction. The number of summands here is independent of $l$.
+
+In one choice, each surviving term has at least $m=\lceil(\kappa-\eta)l\rceil$ positions where all three entries are allowed. For every subset of $h\ge m$ positions require success in all three spaces at these positions and multiply the resulting restriction by
+\[
+                     (-1)^{h-m}\binom{h-1}{m-1}.
+\]
+Summing gives back the tensor for this choice. Indeed a term with $g\ge m$ successful positions has total coefficient one by binomial inversion on the subsets of those $g$ positions. Each summand is a restriction of $(T')^{\otimes h}\otimes T^{\otimes(l-h)}$, up to the index permutations.
+
+For $\delta>0$ the proof of Lemma~\ref{par-sum} gives
+$\br(T^{\otimes j})\le C_\delta (\sum_b d_b^{\omega+\delta})^j$
+by computing the products separately. Put $D_\delta=\sum_b d_b^{\omega+\delta}$. Subadditivity and submultiplicativity of border rank now give, for $z\ge1$,
+\[
+ (1-o(1))D^l\le C'_{\delta,\eta,T}
+       \sum_{h=m}^l\binom lh R^h D_\delta^{l-h}
+    \le C'_{\delta,\eta,T}\,z^{-m}(D_\delta+zR)^l.
+\]
+Take $l$th roots, let $l\to\infty$ and then let $\delta,\eta$ decrease to zero. We obtain $1\le z^{-\kappa}(1+zR/D)$. Maximize $(z^\kappa-1)/z$ at $z=(1-\kappa)^{-1/\kappa}$,
+or let $z\to\infty$ if $\kappa=1$. This gives \eqref{par:opt},
+since $z=e$ alone gives $R/D\ge(e^\kappa-1)/e\ge\kappa/e$.
+\end{proof}
+
+\subsection{The dimension of the exceptional set}
+
+Fix a pattern of at most $s$ wires. Let $W$ be any irreducible component of the locus of $a$ for which $M(a)$ lies in the closure of the sums of a matrix of rank at most $r$ and a circuit of this pattern. Put $u=\dim W$. At its generic point the differential argument of Lemma~\ref{par-derivative} restricts the third space to the tangent space of $W$, of codimension $N-u$. Thus Lemma~\ref{par-triple} applies with $\sum_b m_b'\le 2r+N-u$. For every nonempty sublist $J$, H\"older's inequality gives
+\begin{equation}\label{par-dim}
+   es\ \ge\ \sum_{b\in J} d_b^{\omega-2}(d_b^2-m_b')_+
+     \ \ge\ |J|^{1-\omega/2}
+             (N_J-2r-N+u)_+^{\omega/2}.
+\end{equation}
+Indeed each term dominates $(d_b^2-m_b')_+^{\omega/2}$.
+
+Put $\epsilon=(1-2\rho-\tau)/3$. If $u\ge(1-\tau-\epsilon)N$, use the single block of order $n$ or $q-1$ in the first two examples. Its dimension is $N-o(N)$. In the last example use all the blocks, whose number is $O(N^{1/3})$ by Corollary~\ref{par-groups}. In each case \eqref{par-dim} contradicts $s\le cN^\lambda$ for sufficiently small $c$. This proves the required dimension bound for every pattern.
+
+\subsection{The degree needed for specialization}
+
+We bound the sum of the degrees of all components, including those of smaller dimension. The entries of a circuit approaching a limit may have poles. To retain these limits, record the graph of its linear transformation as an $N$-plane in $\CC^{2N}$. Write $\Gamma$ for the closure of the resulting planes in the Grassmannian.
+
+\begin{lemma}\label{par-graph}
+A matrix $M$ belongs to the closure for this pattern if and only if
+\[
+       \dim(\operatorname{graph}M\cap L)\ge N-r
+                   \quad\text{for some }L\in\Gamma .
+\]
+The sum of the degrees of the components of the exceptional parameter set for one pattern is at most
+\[
+                      4^N (N+2s)^s (2N)^{N+s}.
+\]
+\end{lemma}
+
+\begin{proof}
+The incidence condition is closed and $\Gamma$ is projective, proving necessity. Conversely, approach $L$ by graphs of circuit matrices $H_j$. This is possible in the ordinary complex topology since the image is constructible and dense. Take $N-r$ independent vectors $(x_i,Mx_i)$ of the intersection and approximate them by $(x_{ij},H_j x_{ij})$ on these graphs. The $x_i$ are independent. Complete them to a basis and replace the first $N-r$ vectors by the $x_{ij}$. Sending the latter to $H_jx_{ij}$ and keeping $M$ on the remaining basis vectors gives matrices $M_j\to M$ with $\rk(M_j-H_j)\le r$.
+
+With at most $2s$ internal coordinates, the Pl\"ucker coordinates of the graph are, up to signs, minors of $H=D+C(I-A_0)^{-1}B$ including the empty minor. Multiplication by $\det(I-A_0)$ makes each a polynomial of degree at most $N+2s$ in the wire weights, by the block determinant formula. Hence $\dim\Gamma\le s$ and $\deg\Gamma\le(N+2s)^s$. For the latter bound, intersect the image with general hyperplanes down to points, pull these equations back and cut the general fibres to points by general affine linear equations. B\'ezout gives the bound, omitting components in the indeterminacy locus.
+
+Use the at most $\binom{2N}N$ affine Pl\"ucker charts. On each chart an $N$-column frame is linear in the normalized coordinates, by using the pivot rows as the identity. Adjoin the frame of $\operatorname{graph}M(a)$ and impose rank at most $N+r$ by minors of degree at most $2N$. We start with a cylinder over the chart of $\Gamma$, of the same degree and dimension at most $N+s$. Cutting by these equations multiplies the sum of component degrees by at most $(2N)^{N+s}$. Indeed each cut that does not contain a component drops its dimension and costs a factor at most $2N$ by B\'ezout. The degree of the closure of a linear projection cannot increase, by lifting general linear sections and cutting the fibres as above. Sum over the charts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{par-finite}]
+There are at most $(N+2s)^{2s}$ patterns, allowing unused wires and padding to $2s$ internal coordinates. Choose also the positions of the replaced coefficients, in at most $2^N$ ways. Project the exceptional set onto the remaining $v\ge(1-\tau)N$ coordinates and take the closure. This preserves the degree bound and leaves dimension at most $v-\epsilon N$.
+
+A variety of dimension at most $u$ and total degree $D_0$ meets a product of sets of size $Q$ in at most $D_0 Q^u$ points. For an irreducible component of positive dimension slice on a nonconstant coordinate, using the $Q$ possible values. Each slice has smaller dimension and total degree at most that of the component. Induction and summation prove the bound.
+
+With $Q=2^b$ the failure probability is therefore at most
+\[
+                    8^N (N+2s)^{3s}(2N)^{N+s}Q^{-\epsilon N}.
+\]
+Choosing $C$ sufficiently large makes this at most $2^{-N}$.
+
+For the algebraic choice use the conjugate grid as in
+\cite[\S3]{eq:klps}. All exceptional loci and the closures
+of their projections are defined over $\mathbb Q$. Adjoining
+the radicals in turn gives relative degree $Q$ each time by
+Eisenstein, since the discriminants so far omit the next odd
+prime. Thus all $Q^N$ choices of conjugates would be exceptional
+together, contradicting the same count.
+\end{proof}
+
+% jordan22
+\Needspace{12\baselineskip}
+\section{Every fixed rank fraction for exact changes}\label{par-jordan}
+
+The block example at the start of Chapter~\unitref{gap22}
+applies even when all the blocks agree. Compare also
+\cite[\S5.1]{eq:klps}. Suppose $n$ is even and put $D=I_{n/2}\otimes B$. For $t\ne0$ the matrix
+\begin{equation}\label{par-pole}
+ \begin{pmatrix}D&-t^{-1}I\\-tD^2&D\end{pmatrix}
+       =\binom{I}{-tD}\begin{pmatrix}D&-t^{-1}I\end{pmatrix}
+\end{equation}
+has rank $N/2$. Cancel the upper right block by changing $N/2$ entries and let $t$ tend to zero. Thus $\Rbor_{I_n\otimes B}(N/2)=N/2$ for every invertible $B$. The reverse inequality follows because rank at most $r+s$ is closed. For a general $B$ the exact cost at this same rank is at least a constant times $N^{\omega/2}$.
+
+Every group of even order likewise satisfies $\Rbor_{M_G(f)}(N/2)\le 2N$. Choose an involution $g$, which exists by pairing elements with their inverses. The matrix commutes with right translation by $g$. In the sums and differences of basis vectors on each pair $\{x,xg\}$ it therefore has the form $\operatorname{diag}(D_1,D_2)$ with blocks of equal size. In \eqref{par-pole} use $D_1$ in the row factor and $D_2$ in the column factor. The correction in the new basis has $N/2$ entries. Returning to the original basis spreads each one over at most four positions.
+
+\begin{theorem}\label{par-exact}
+Let $0\le\rho<1$. Consider a sequence of the algebras in Theorem~\ref{par-main} with $N$ tending to infinity. Suppose $J$ is a set of $h_0=o(N)$ blocks with $N_J=N-o(N)$. For general $a$,
+\begin{equation}\label{par-exact-bound}
+       R_{M(a)}(\lfloor\rho N\rfloor)
+          \ \gg_\rho\ h_0^{1-\omega/2}N^{\omega/2}.
+\end{equation}
+The estimate holds for the wire count with a free summand of the indicated rank, provided the circuit realizes the matrix exactly.
+
+In Theorem~\ref{par-finite}, with exact changes or exact circuits, one may likewise take any $\rho<1$ and $0\le\tau\le\tau_0(\rho)$ for some $\tau_0(\rho)>0$.
+\end{theorem}
+
+For the repeated matrix and the affine group take one block. For $\mathrm{SL}_2(\F_p)$ take all blocks. In each case the exponent in Theorem~\ref{par-finite} is unchanged. In particular, the separation between the two costs at rank $N/2$ holds also for the stated algebraic choices of $B$.
+
+The difficulty with using just the two kernels in Lemma~\ref{par-derivative} is that at rank $N/2$ they can occupy disjoint sets of middle indices. On these spaces multiplication vanishes. Instead of using only eigenvectors we shall use entire Jordan chains. The calculation will supply a bilinear pairing of large rank. We first show how to recover matrix products from this pairing.
+
+\subsection{A restriction with a large pairing}
+
+For a fixed positive integer $k$ put
+\[
+          E=\bigoplus_b\Mat_{kd_b\times d_b},\qquad
+          \nu(X,Y)=(X_b^\top Y_b)_b .
+\]
+Work over an algebraically closed field of characteristic zero. Take subspaces $U,V\subset E$ and $W_0\subset A^*$, and let $D_0$ be the rank on $U\times V$ of
+\[
+                     \sum_b\operatorname{tr}(X_b^\top Y_b).
+\]
+
+\begin{lemma}\label{par-pair}
+If $D_0\gg N$, $\codim W_0=o(N)$ and $J$ is as in Theorem~\ref{par-exact}, the restriction of $z(\nu(X,Y))$ to $U\times V\times W_0$ has border rank
+\[
+                          \gg h_0^{1-\omega/2}N^{\omega/2}.
+\]
+The implied constant may depend on $k$ and the lower bound for $D_0/N$.
+\end{lemma}
+
+\begin{proof}
+Fix a small constant $\theta>0$ and put $l_b=\lfloor\theta d_b\rfloor$ on $J$, zero elsewhere. In each block we shall retain the first $l_b$ columns after a suitable change of basis. Use the following elementary observation.
+
+Let $U'$ be any current subspace, and consider the evaluation $X\mapsto X_b\alpha$ on $U'$. If $\alpha$ gives maximal rank, the image contains every column of every $X_b$ with $X\in U'$ and $X_b\alpha=0$. Indeed for any $\beta$ the rank of evaluation at $\alpha+t\beta$ cannot increase. In bases displaying an identity pivot at $t=0$, the coefficient of $t$ in each minor bordering the pivot says that evaluation at $\beta$ carries the kernel into the original image. Take $\beta$ successively along the coordinate axes.
+
+Order the selected column positions across all blocks. At each position choose $\alpha$ of maximal rank on the subspace where all earlier evaluations vanish, independent of the earlier choices in that block. Both are nonempty open conditions. Record the image and pass to the kernel. Denote the final kernel by $U_0$. For each block let $P_b$ be the span of all columns of its matrices from $U_0$. Each recorded image in that block contains $P_b$, by the observation. Repeat independently for $V$, obtaining $V_0$ and $Q_b$.
+
+Complete the chosen columns to changes of basis in their respective blocks. These changes on $X_b,Y_b$ merely make invertible left and right changes on $X_b^\top Y_b$. Scale the selected column positions by strictly increasing powers of $t$ in the order used, followed by the remaining columns. In each input take bases by lifting bases of the successive images and completing in the final kernel. Divide each lift by the power at its first nonzero column. At $t=0$ the resulting input spaces contain, independently at every selected position, all columns in $P_b$ and $Q_b$, respectively. The remaining basis vectors may be treated by ordinary echelon reduction. Apply the inverse dual changes to the third space throughout and take its limit by the same echelon procedure. This keeps its codimension unchanged and cannot increase border rank.
+
+Write $q_b$ for the rank of the standard pairing of $P_b$ with $Q_b$. The original pairing on $U_0\times V_0$ has rank at most $\sum_b d_b q_b$, since it is the sum of $d_b$ such pairings in each block. On the other hand each kernel cost at most $\sum_b kd_b l_b\le k\theta N$ dimensions. Hence
+\[
+                 \sum_b d_b q_b\ge D_0-2k\theta N.
+\]
+Here we have measured the pairing before changing bases. In particular the two changes of basis need not preserve it.
+
+We have $q_b\le kd_b$. The blocks outside $J$ contribute $o(N)$, as do those in $J$ with $d_b<2/\theta$ since $h_0=o(N)$. Blocks with $q_b<\theta d_b$ contribute at most $\theta N$. Thus for $\theta$ sufficiently small the remaining blocks have $\sum_b d_b^2\gg N$. In each such block take $l_b$ vectors on each side pairing to the identity, and use these same two lists at every retained column. This gives a full product of order $l_b$, since $q_b\ge l_b$. The sum of $l_b^2$ over these blocks is $\gg N$. The output restriction still has codimension $o(N)$ on their direct sum, since projection of the full dual space onto the retained output coordinates is surjective. Lemma~\ref{par-triple} and the H\"older estimate in \eqref{par-dim} now give the assertion.
+\end{proof}
+
+\subsection{Differentiating Jordan chains}
+
+\begin{proof}[Proof of Theorem~\ref{par-exact}]
+We show that for some $c,\epsilon>0$ depending only on $\rho$, each exact circuit pattern with at most $c h_0^{1-\omega/2}N^{\omega/2}$ wires succeeds, even with the free rank summand, on a locus whose closure has dimension at most $(1-\epsilon)N$. Otherwise, passing to a sequence, we have patterns with $s=o(h_0^{1-\omega/2}N^{\omega/2})$ wires and an irreducible component $W$ of the closure of each successful locus of codimension $o(N)$. These loci are constructible, so at the generic point $a$ of $W$ there is an exact circuit with transfer matrix $H$ over an algebraic closure of the function field. It satisfies
+\[
+                         \rk(M(a)-H)\le \rho N .
+\]
+
+Write $M=M(a)$. It has rank $N-o(N)$. Indeed in the matrix unit bases it is, up to permutations, the sum in separate blocks of $I_{d_b}\otimes B_b$, where the $B_b$ are the matrices of coefficients. If their generic coranks on $W$ are $e_b$, then $\sum_b e_b^2\le\codim W$ by the dimensions of the rank loci, obtained by taking a Schur complement at a pivot. The corank of $M$ is $\sum_b d_b e_b=o(N)$ by Cauchy--Schwarz.
+
+Choose a constant matrix $C_0$ of rank $o(N)$ making $M_0=M+C_0$ invertible. This can be done with that corank many entries by filling a complementary minor. Set $T=M_0^{-1}H$. The eigenspace of $1$ has dimension at least $(1-\rho)N-o(N)$. Thus for some bounded $k$ there are $D\gg_\rho N$ Jordan blocks of length $k$ at $1$. Indeed fewer than $N/K$ blocks can have length greater than $K$. Take $K>4/(1-\rho)$ and choose the most frequent remaining length. Pass to a subsequence with $k$ fixed.
+
+In a Jordan basis let $Y_i$ collect column $i$ of these $D$ chains, and let $Z_i^\top$ collect the corresponding dual rows. Thus
+\[
+ TY_i=Y_i+Y_{i-1},\qquad Z_i^\top T=Z_i^\top+Z_{i+1}^\top,\qquad
+ Z_i^\top Y_j=\delta_{ij}I_D,
+\]
+where $Y_0=Z_{k+1}=0$. Differentiate $HY_i=M_0(Y_i+Y_{i-1})$ as in Lemma~\ref{par-derivative}. Multiply by $Z_i^\top M_0^{-1}$ on the left and sum over $1\le i\le k$. The terms $Z_i^\top dY_{i-1}-Z_{i+1}^\top dY_i$ cancel, giving
+\begin{equation}\label{par-chains}
+ \sum_i Z_i^\top M_0^{-1}(dH)Y_i
+      =\sum_i Z_i^\top M_0^{-1}(dM)(Y_i+Y_{i-1}).
+\end{equation}
+As a tensor with the differential direction as third input the left side has rank at most $ks$ by the wire identity in \S\ref{rg:wires}.
+
+The right side is the restriction in Lemma~\ref{par-pair}. Indeed $dM$ runs over the slices for $T_aW\subset A^*$. On the first two inputs take the images of the maps stacking the $k$ matrices $M_0^{-\top} Z_i$ and the $k$ matrices $Y_i+Y_{i-1}$ respectively, after changing to matrix unit bases and transposing the first matrix input in each product. Both maps are injective. Stacking concatenates the middle indices, giving $kd_b$ rows per block.
+
+To measure the pairing, first substitute $M_0$ for $dM$. The result is $kI_D$. Substitution of $M$ instead loses at most $k\rk C_0=o(N)$ in rank. In the matrix unit bases this is the pairing by the coefficient matrices $B_b$. Complete each $B_b$ to an invertible matrix by a change of rank $e_b$. This costs at most $k\sum_b d_b e_b=o(N)$ further rank in the stacked form. Absorb the resulting invertible coefficients in an outside change of basis in each block, adjusting the third space by the dual map. We have obtained the standard pairing of rank $\gg_\rho N$ required in Lemma~\ref{par-pair}. Its conclusion contradicts \eqref{par-chains}. This proves the dimension assertion and hence the generic lower bound.
+
+For the finite choices we need the degree of the closure of the exact successful locus. Use the $N$ parameters and the at most $s$ wire weights, retaining the open condition $\det(I-A_0)\ne0$. The rank requirement on $M-H$ is given by minors of the block matrix
+\[
+                    \begin{pmatrix}M-D'&-C'\\-B'&I-A_0\end{pmatrix}
+\]
+of order one more than the permitted rank plus the number of internal coordinates, where $H=D'+C'(I-A_0)^{-1}B'$. By the same degree argument as in Lemma~\ref{par-graph}, the sum of the component degrees after taking closure and projecting is at most $(N+2s)^{N+s}$. Dropping components contained in the excluded closed set cannot increase the sum. Take $\tau_0=\epsilon/2$ and apply the grid and conjugate arguments of Theorem~\ref{par-finite}, with the residual dimension gap at least $\epsilon N/2$. The constants in the bit bound may be enlarged.
+\end{proof}
+
+% groups22
+\section{Which groups admit rigid circulants?}\label{par:criterion}
+
+Write $b(G)$ for the largest irreducible degree of a finite group $G$ over $\CC$, and $a(G)$ for the least index of an abelian subgroup. We use
+\begin{equation}\label{par:index}
+                  b(G)\le a(G)\le b(G)^8 .
+\end{equation}
+The first inequality follows by inducing a linear constituent of the restriction to the abelian subgroup. The second is Theorem~8 of Cossey, Halasi, Mar\'oti and Nguyen \cite{chmn}, following the polynomial bound of Gluck \cite{gluck}.
+
+\begin{theorem}\label{par:class}
+Let $G$ vary through any sequence of groups with $N=|G|$ tending to infinity. Put $b=b(G)$. For a general complex $G$-circulant $M$ one has
+\begin{align}
+ R_M(\lfloor\rho N\rfloor)&\gg_\rho N b^{\omega/2-1}
+                         &&(0\le\rho<1/2),\label{par:exc}\\
+ \Rbor_M(\lfloor\rho N\rfloor)&\gg_\rho N b^{\omega/2-1}
+                         &&(0\le\rho<1/4).\label{par:bor}
+\end{align}
+Assume $\omega>2$. Then the following conditions are equivalent.
+\begin{enumerate}
+\item For some fixed $\rho,\delta>0$, at every sufficiently large order in the sequence some complex $G$-circulant has rigidity at least $N^{1+\delta}$ at rank $\lfloor\rho N\rfloor$.
+\item For some $\delta>0$ the bound in (1) holds at rank $\lfloor N/\log\log N\rfloor$, even for border rigidity.
+\item For some $\delta>0$, at every sufficiently large order some complex $G$-circulant $M$ has $R_M(\lfloor N/2\rfloor)\ge N^{1+\delta}$.
+\item $a(G)\ge N^\eta$ eventually, for some fixed $\eta>0$.
+\end{enumerate}
+\end{theorem}
+
+At $\omega=9/4$ the right hand sides in \eqref{par:exc} and \eqref{par:bor} are at least a constant times $N a(G)^{1/64}$. Thus a single large representation suffices, even if the group also has many linear characters.
+
+\begin{lemma}\label{par:pl}
+The blocks of degree at least $\sqrt b$ account for at least half the dimension of the group algebra.
+\end{lemma}
+\begin{proof}
+Fix an irreducible $U$ of degree $b$. For irreducibles $V,W$ of degrees $v,w$ give $(V,W)$ probability
+\[
+                       \frac{vw}{bN}\,[U\otimes V:W].
+\]
+Summing over $W$ gives $v^2/N$. Summing over $V$ gives $w^2/N$ by reciprocity, since the multiplicity equals $[U^*\otimes W:V]$. On the support $U$ occurs in $W\otimes V^*$, so $vw\ge b$. At least one of the two degrees is at least $\sqrt b$. The two marginal laws agree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{par:class}]
+Let $J$ consist of these blocks. Then $N_J\ge N/2$ and $|J|\le N/b$. Apply \eqref{par-sublist} to obtain \eqref{par:bor}.
+
+For exact changes we explain why one can keep just these blocks in the Jordan argument. It suffices to consider $b\to\infty$, since a general $M$ is invertible and $R_M(r)\ge N-r$. Compress both inputs to the direct sum on $J$. In the original bases this replaces $M,H$ by $PMQ,PHQ$ with fixed $P,Q$. The difference still has rank at most $r\le 2\rho N_J$. The entries of a single correction may spread throughout the compressed matrix. Its derivative, however, still has tensor rank at most one, and $d(PHQ)=P(dH)Q$ still has tensor rank at most the wire count.
+
+More explicitly, suppose that along a subsequence a pattern of $o(N b^{\omega/2-1})$ wires succeeds on a set whose closure has a component of codimension $o(N)$. At its generic point the projection onto the retained coefficient blocks has transcendence degree $N_J-o(N_J)$ at least, since the omitted coordinates number only $N-N_J$. The tangent image has the same dimension in characteristic zero. The compressed matrix has corank $o(N_J)$ by the same Schur count as in Theorem~\ref{par-exact}. Equations \eqref{par-chains} and Lemma~\ref{par-pair} now apply with $N_J$ in place of $N$, $|J|=o(N_J)$ and rank fraction $2\rho<1$. They give a wire count
+\[
+                  \gg_\rho |J|^{1-\omega/2}N_J^{\omega/2}
+                     \gg_\rho N b^{\omega/2-1},
+\]
+a contradiction. This also explains why it would be incorrect simply to count nonzero entries after a Fourier change of basis.
+
+Thus (4) implies both (1) and (2) by \eqref{par:index}. Theorem~\ref{par:half} below gives (4) $\Rightarrow$ (3), and (3) implies (1). For the converse, suppose (4) fails. Pass to a subsequence with $a=a(G)=N^{o(1)}$. Here is the argument of Wittcop \cite[Theorem~3.1]{witt}, using the Fourier bound of Dvir and Liu \cite[Theorem~6.1]{par-dl}. Write $x=g_i u$, $y=g_j v$ in left cosets of an abelian subgroup $H$ of order $m=N/a$. Each block has entries $f(g_i u v^{-1}g_j^{-1})$ and all the blocks are diagonalized by the same Fourier matrix $F_H$. Consequently
+\[
+                      M=(I_a\otimes F_H)^*D(I_a\otimes F_H)
+\]
+with at most $a$ nonzero entries per row and column of $D$, absorbing the normalization in $D$. For each fixed $0<\epsilon<0.01$ one may write $F_H=L+E$ with
+\[
+    \rk L\le m/\exp(\epsilon^8(\log m)^{0.32}),
+         \qquad E\text{ having at most }m^{19\epsilon}
+                       \text{ nonzero entries per line}.
+\]
+Replacing both occurrences of $F_H$ by $E$ gives support at most $Na m^{38\epsilon}$. The difference has rank at most $2a\rk L=o(N/\log\log N)$, by replacing one factor at a time. Since $\epsilon$ is arbitrary, (1) and (2) both fail on this subsequence.
+\end{proof}
+
+The estimates also give finite choices. For $b\to\infty$ replace $N^\lambda$ in Theorem~\ref{par-finite} by $N b^{\omega/2-1}$, and $N^{\lambda-1}$ in the bit count by $b^{\omega/2-1}$. For border rigidity require $2\rho+\tau<1/2$. Indeed in \eqref{par-dim} take $J$ as in Lemma~\ref{par:pl} and $\epsilon=(1/2-2\rho-\tau)/3$. For exact rigidity take $\rho<1/2$ and sufficiently small $\tau$ in terms of $\rho$. The compression argument just proved the required uniform positive codimension fraction for sufficiently small wire constant, by contradiction along subsequences. The degree calculation in the original coordinates is unchanged.
+
+\subsection{Sharp rank fractions for group circulants}
+
+Neither strict range in the theorem extends past its endpoint for all groups. Take triples $(x,y,z)$ with $x,y\in\F_2^m$ and $z\in\F_2$, with product
+\[
+        (x,y,z)(x',y',z')=(x+x',y+y',z+z'+x\cdot y').
+\]
+Here $N=2^{2m+1}$. The commutator is given by the nondegenerate form $x\cdot y'+x'\cdot y$ on the quotient by the centre. Hence the noncentral classes are pairs differing by the central involution. There are $N/2+1$ classes and $N/2$ linear characters. The last irreducible degree is $\sqrt{N/2}$.
+
+In the sum and difference basis for the central involution the first half is a circulant on the abelian quotient. For any fixed $\delta>0$ this half can be brought down to rank $o(N)$ at cost $O_\delta(N^{1+\delta})$. Keeping the other half gives exact rank at most $N/2+o(N)$. On the second half right translation by $(e_1,0,0)$ permutes the difference vectors in pairs. A second sum and difference basis splits it into two blocks of equal order. By \eqref{par-pole} their combined border cost to reach rank $N/4$ is $O(N)$. Both changes of basis spread each correction over at most a constant number of entries. Thus for every fixed $\rho>1/2$ in the exact case, and $\rho>1/4$ in the border case, no fixed superlinear power lower bound holds for this family. Sections~\ref{par:halfsection} and~\ref{par:quartersection} settle the endpoints.
+
+% half22
+\Needspace{10\baselineskip}
+\section{Exact changes at half rank}\label{par:halfsection}
+
+There is a loss in the exponent at the endpoint. The lower bound still gives a power saving whenever the largest degree grows as a power of the order.
+
+\begin{theorem}\label{par:half}
+Put $b=b(G)$, $u=1/(\omega+4)$ and $\alpha=u(\omega-2)$. For a general complex $G$-circulant of order $N$,
+\[
+                         R_M(\lfloor N/2\rfloor)\gg N b^\alpha .
+\]
+In particular $\alpha=1/25$ with the value of $\omega$ in \cite{par-mm}.
+\end{theorem}
+
+The proof uses sparsity in the group basis at one step. We first locate a quotient on which this sparsity is preserved.
+
+\begin{lemma}\label{par:centre}
+Give an irreducible representation $V$ of degree $d_V$ mass $\mu_V=d_V^2/N$. Fix $0<u\le 1/3$. Put $a=b^u$ and let $\lambda$ be the mass of $\mathcal L=\{V:d_V<a\}$. If $\lambda>0.49$, there is a central involution $t$ such that every irreducible on which $t$ acts as $-1$ has degree greater than $b^{1-2u}$.
+\end{lemma}
+\begin{proof}
+In the joint law of Lemma~\ref{par:pl}, $d_V<a$ forces $d_W>b/a\ge a^2$. Thus $\lambda\le1/2$ and the mass of degrees in $[a,a^2)$ is at most $1-2\lambda<0.02$.
+
+Write $\chi_V$ for the characters and put
+\[
+              p(g)=\frac1N\sum_{V\in\mathcal L}d_V\chi_V(g),
+         \qquad p(g)^2=\frac1N\sum_W d_W c_W\chi_W(g).
+\]
+The function $p$ is real since $\mathcal L$ is closed under duality. We have $p(1)=\lambda$, $|p(g)|\le\lambda$ and $\sum_g p(g)^2=\lambda$ by character orthogonality. In the square, $c_W=0$ for $d_W\ge a^2$ by the dimensions of tensor products. Also $0\le c_W\le\lambda$. Indeed the representation with character $Np$ has dimension $N\lambda$ and lies in the regular representation. Tensoring it with the regular representation gives $N\lambda$ copies of the latter.
+
+Evaluating the square at $1$ gives $\sum_W\mu_W c_W=\lambda^2$. Orthogonality gives
+\[
+            \sum_g p(g)^3=\sum_{W\in\mathcal L}\mu_W c_W
+                          \ge\lambda^2-0.02\lambda .
+\]
+Hence $\sum_g p(g)^2(\lambda-p(g))\le0.02\lambda$. Outside $1$ the weights $p(g)^2$ sum to $\lambda(1-\lambda)$, so some $t\ne1$ satisfies $p(t)\ge\lambda-0.04$. There is only one such element outside $1$, as two such squares would exceed $1/4$ in sum. The condition is invariant under conjugation and inversion. Thus $t$ is a central involution. Call an irreducible positive or negative according to the sign by which $t$ acts. Each sign has mass $1/2$, by the regular character. The negative members of $\mathcal L$ have mass $(\lambda-p(t))/2\le0.02$, so its positive members have mass greater than $0.47$.
+
+Suppose some negative irreducible $U'$ has degree at most $b^{1-2u}$. Repeat the joint law of Lemma~\ref{par:pl} with $U'$ and its degree in place of $U$ and $b$. The marginals are unchanged. For every positive $V\in\mathcal L$ the resulting $W$ is negative of degree less than $b^{1-2u}a=b/a$. Thus the mass of degrees $<b/a$ is greater than $0.94$, counting also the positive members of $\mathcal L$. Yet our first joint law gave mass at least $\lambda$ to degrees $>b/a$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{par:half}]
+A general $M$ is invertible, so $s=R_M(\lfloor N/2\rfloor)\ge N/2$. We may assume $\omega>2$ and argue by contradiction along a sequence with $b\to\infty$ and
+\[
+                   x=s/N=o(b^\alpha).
+\]
+Work at the generic point over the algebraic closure $F$ of the function field of the coefficients. Exact success for a fixed pattern is constructible, so one of the finitely many patterns gives a correction $H$ over $F$ on at most $s$ entries.
+
+If $\lambda\le0.49$, the blocks of degree at least $b^u$ have total dimension at least $0.51N$ and number at most $N/b^{2u}$. The compression argument of Theorem~\ref{par:class} applies with rank fraction at most $50/51$ on these blocks. It gives $s\gg N b^{u(\omega-2)}$, a contradiction.
+
+\subsection*{A pencil with a rank increase}
+Otherwise take the central involution of Lemma~\ref{par:centre}. In the sum and difference basis on pairs $\{g,gt\}$ write $M$ as $\diag(A,B)$. The first block $A$ is a circulant on $G/\langle t\rangle$ with independent coefficients $f(g)+f(gt)$. The second block $B$ comprises the matrix algebras of the negative irreducibles, all of degrees at least $d_0=b^{1-2u}$. Change to matrix unit bases on this second part only. The transformed correction $H'$ has at most $4s$ nonzero entries in its first diagonal block $H'_{AA}$.
+
+Put $m=N/2$ and $\delta=b^{-\alpha}\log b$. We claim that
+\begin{equation}\label{par:jump}
+ L(z)=\diag(A,(1+z)B)-H',\qquad
+ \rk_{F(z)}L(z)-\rk_F L(0)\ \ge\ \delta N .
+\end{equation}
+Indeed $\rk L(0)\le N/2$. If $H'_{AA}$ denotes the first diagonal block, then
+\[
+                  \rk_{F(z)} L(z)\ge m+\rk(A-H'_{AA}).
+\]
+Adjoin the entire second block to a nonsingular minor of the first. The coefficient of $z^m$ in the resulting determinant is the product of this minor and $\det B\ne0$.
+
+Every square minor of a general group circulant is nonzero. To see this, order the coefficient labels. In a square subarray take all occurrences of the first label as a partial matching, which is possible because a label occurs at most once in each row and column. Remove their rows and columns and continue. Each partial matching extends to a full one since the remaining array is complete. These choices are forced in a determinant term with lexicographically largest exponent vector. Its coefficient is therefore $\pm1$.
+
+At least $N/4$ columns of $H'_{AA}$ have at most $16x$ nonzero entries. Select $l=\lceil\delta N\rceil$ rows uniformly without replacement. For each of these columns the probability of remaining untouched is at least
+\[
+                   (1-64x/N)^l\ge\exp(-128xl/N)=b^{-o(1)},
+\]
+since $l=o(N)$ and $x=o(b^\alpha)$. Thus the expected number of untouched columns exceeds $l$ eventually. A square of order $l$ is left untouched for some selection. Its nonsingularity proves \eqref{par:jump}.
+
+\subsection*{Differentiating several Smith blocks at once}
+Take a Smith form of $L(z)$ over $F[[z]]$, with nonzero diagonal entries powers of $z$. At least $\delta N$ exponents are positive and finite by \eqref{par:jump}. Their sum is at most $m$, since it is the least order of a nonzero minor of size $\rk_{F(z)}L(z)$ and these minors have degree at most $m$. Put $k=\lfloor 2/\delta\rfloor$. Retain all exponents between $1$ and $k$. There are $D\ge\delta N/2$ of them.
+For each such exponent $a$ let $U_a(z),V_a(z)$ collect the corresponding rows and columns of the two Smith transformations. Then
+\[
+ U_a L V_c=\begin{cases} z^a I & a=c,\\ 0 & a\ne c,\end{cases}
+ \qquad U_a L\equiv0\pmod {z^a},\qquad L V_c\equiv0\pmod {z^c}.
+\]
+Differentiate the coefficients in the independent parameters of $B$, keeping all other blocks and $z$ fixed. As in Lemma~\ref{par-derivative} the derivations extend to $F$ and act coefficientwise. Form the tensor of $D$ by $D$ matrices with blocks
+\[
+                 T_{ac}=[z^{a-1}]\,U_a(dH')V_c .
+\]
+Its rank is at most $ks$. Indeed stack the row matrices $z^{k-a}U_a$ and concatenate the column matrices $V_c$. We then take the single coefficient of order $k-1$. Each original changed entry contributes a fixed outer product times one differential to $dH'$, and extraction of this coefficient uses $k$ pairs of coefficients.
+
+If $a\le c$, the terms involving $dU_a$ and $dV_c$ vanish modulo $z^a$ in the derivative of $U_a L V_c$. Writing $U_{a,B},V_{c,B}$ for the parts corresponding to $B$ gives
+\begin{equation}\label{par:smith}
+             T_{ac}=[z^{a-1}]\,(1+z) U_{a,B}(dB)V_{c,B}
+                         \qquad (a\le c).
+\end{equation}
+Differentiating $U_a L V_c$ instead in $z$, multiplying by $1+z$ and taking the coefficient of $z^{a-1}$ shows that the slice $dB=B$ in \eqref{par:smith} is $aI$ for $a=c$ and zero for $a<c$.
+
+The right side of \eqref{par:smith} has the form of Lemma~\ref{par-pair} with the full third space. Indeed stack the coefficients in orders $0,\ldots,k-1$ of $z^{k-a}(1+z)U_{a,B}$ on the first side, and the coefficients of $V_{c,B}$ in reverse order on the other, as in \eqref{par-chains}. Thus in matrix unit bases every block with $a\le c$ is given by the same bilinear map
+\[
+         (X,Y)\longmapsto (X_i^\top Y_i)_i,
+                 \qquad X_i,Y_i\in\Mat_{kd_i\times d_i},
+\]
+on linear images of the corresponding input spaces. The indices $i$ run over the matrix algebra blocks of $B$. We have no such formula for $a>c$.
+
+\subsection*{Separating the known rectangles}
+We show how to recover a tensor of this form on both entire inputs, of border rank at most $ks$, with a pairing of rank
+\begin{equation}\label{par:flagD}
+                      D'\gg D/\log(2k).
+\end{equation}
+Call $a$ the label of a row basis vector and $c$ the label of a column basis vector. Split the interval $[1,k]$ into two consecutive intervals of lengths differing by at most one. In the rectangle of earlier rows and later columns let $Q$ be the maximum rank of a slice over the third space. Record this rectangle. Choose a slice attaining $Q$, and restrict the earlier rows and later columns to its respective left and right kernels. The whole rectangle now vanishes, since every slice vanishes between these two kernels by the bordering minor argument of Lemma~\ref{par-pair}.
+
+In the restricted row space choose a basis adapted to the increasing filtration by labels $\le a$, giving each new vector the largest label it uses. In the column space use the reverse filtration by labels $\ge c$ and give each new vector its smallest label. Every pair with new labels $a\le c$ still satisfies the product formula by linearity. For the slice $dB=B$ all strict upper blocks remain zero. Within an equal-label block only the two components at that label contribute, since all other label pairs are strictly ordered. These components span subspaces whose codimensions sum to the dimension lost in the two filtrations, by taking successive quotients. Thus the sum of the ranks of the equal-label blocks of this slice drops by at most $2Q$.
+
+Continue the same splits in the two smaller intervals, leaving singletons alone. At any fixed depth the earlier rows of one recorded rectangle against the columns of any later rectangle give zero, by the cut at their common ancestor. Record all the final equal-label blocks together as one more level. The original sum of diagonal ranks was $D$. The loss estimate therefore gives a level at which the sum of the maximum slice ranks of the recorded rectangles is $\gg D/\log(2k)$, since there are at most $1+\lceil\log_2 k\rceil$ levels.
+
+Restrict the tensor to the rows and columns of the rectangles at this level. In their order, scale the rows of rectangle $v$ by $t^v$ and its columns by $t^{-v}$. The strict upper rectangles between different indices vanish already. Letting $t$ tend to zero removes the lower ones. We have obtained the recorded rectangles on the diagonal with a common third space. A single general slice simultaneously attains their maximum ranks, with invertible coefficient matrices on all output blocks. This proves \eqref{par:flagD} for the pairing of the resulting tensor.
+
+To put this tensor back in product form, fix an output block $i$. In rectangle $v$ take the two spans of the columns of $X_i,Y_i$ and write $q_{iv}$ for the rank of their pairing. Then
+\[
+                              \sum_v q_{iv}\le k d_i .
+\]
+Indeed the first span from an earlier rectangle pairs to zero with the second span from a later one. This follows from the product formula on those ordered labels, the vanishing at the ancestor cut and the full third space. Choosing $q_{iv}$ vectors on each side pairing to the identity in each rectangle gives a block triangular pairing matrix of full rank within the common space of dimension $k d_i$. Now in each rectangle quotient the two spans by their mutual radicals and use dual bases. This preserves every dot product within the rectangle. Concatenating the quotients along the middle index realizes the diagonal tensor with middle dimension $p_i=\sum_v q_{iv}$. The input maps may be replaced by their images, using linear sections. An outside change of basis using the invertible coefficient matrices of the general slice makes its pairing standard.
+
+\subsection*{The size of the recovered products}
+We use the rectangular version of Lemma~\ref{par-sum}. For a direct sum of products of formats $(a_i,b_i,c_i)$ the lower bound is $\sum_i(a_i b_i c_i)^{\omega/3}$. Indeed for $h$ copies of a single format $(a,b,c)$ take three copies of the direct sum, cyclically permuting the factors, and form their tensor product. It consists of $h^3$ square products of order $abc$, so the original border rank is at least $h(abc)^{\omega/3}$. For different formats take tensor powers and group the words by multiplicities as in Lemma~\ref{par-sum}. The bound for a single format applies to each group, since it is a restriction of the power. Sum over the polynomially many groups and take roots.
+
+We repeat the column selection of Lemma~\ref{par-pair}, keeping track of the available middle dimensions. At each stage the two matrices in block $i$ have $d_i$ columns of length $p_i\le k d_i$. Put
+\[
+            K=\sum_i d_i p_i,\qquad
+            \theta=\frac{c\delta^2}{\log(2k)}(kN/K)^{3/4},\qquad l_i=\lfloor\theta d_i\rfloor
+\]
+with $c>0$ a sufficiently small absolute constant. At the start of each stage the pairing will still have rank at least $D'/2$. Hence $D'/2\le K\le kN$, so $\theta=o(1)$ and $\theta d_0\ge c\delta^2 d_0/\log(2k)\to\infty$.
+
+Select $l_i$ columns per block by the maximal rank evaluations in that proof. Passing to the final kernels costs at most $\sum_i l_i p_i\le\theta K$ dimensions on either side. Let $q_i$ be the rank of the pairing of the two spans of columns of those kernels in block $i$, and put $K'=\sum_i d_i q_i$. If $K'<K/2$, pass to the kernels, quotient the column spans again by their mutual radicals and repeat with $p_i=q_i$.
+
+Over all repetitions the rank lost is at most
+\[
+           \sum_{\rm stages}2\theta K
+              \le \frac{2c\delta^2 kN}{(1-2^{-1/4})\log(2k)}\le D'/2
+\]
+by $k\le2/\delta$ and \eqref{par:flagD}. This proves the asserted invariant and ensures that we reach a stage with $K'\ge K/2$.
+
+At that stage use the degeneration of Lemma~\ref{par-pair} on the spaces \emph{before} passing to the kernels. The two spans are available independently at each selected column. Take $q_i$ paired vectors on each side, getting a product of format $(l_i,q_i,l_i)$ in every block with $q_i>0$. Since $l_i\ge\theta d_i/2$ and $q_i\le k d_i$, the rectangular bound gives
+\[
+ \begin{aligned}
+    ks&\ge\sum_i(l_i^2 q_i)^{\omega/3}
+          \gg \theta^{2\omega/3} k^{\omega/3-1} d_0^{\omega-2}\sum_i d_i q_i\\
+      &\gg \left(\frac{\delta^2}{\log(2k)}\right)^{2\omega/3} k^{\omega/3}N d_0^{\omega-2}.
+ \end{aligned}
+\]
+The first estimate uses $\omega\le3$. The second uses $(kN/K)^{\omega/2}K\ge kN$ since $\omega\ge2$. As $k\le2/\delta$ this implies
+\[
+             x\gg\frac{\delta^{\omega+1} b^{(1-2u)(\omega-2)}}{(\log b)^{2\omega/3}}=b^\alpha(\log b)^{1+\omega/3},
+\]
+contrary to the choice of sequence.
+\end{proof}
+
+% quarter22
+\section{Border changes at quarter rank}\label{par:quartersection}
+
+For border rigidity the example in \S\ref{par:criterion} already works at the endpoint. We use the poles in \eqref{par-pole} to carry a linear computation on the other half of the space.
+
+\begin{theorem}\label{par:quarter}
+Let $G$ be the group of binary triples in \S\ref{par:criterion}, of order $N=2^{2m+1}$. For every fixed $\epsilon>0$ and every complex $G$-circulant $M$,
+\[
+                         \Rbor_M(N/4)\ll_\epsilon N^{1+\epsilon}.
+\]
+\end{theorem}
+
+\begin{lemma}\label{par:interior}
+Let $A$ be any complex circulant on $\F_2^n$, of order $h=2^n$. For fixed $\epsilon>0$ and all sufficiently large $n$ one can write
+\[
+                          A=E+X D^{-1}Y
+\]
+where $D$ is invertible of order $h/2$ and $E,X,D,Y$ have $O_\epsilon(h^{1+\epsilon})$ nonzero entries in total.
+\end{lemma}
+\begin{proof}
+We build a linear circuit with $o(h)$ internal coordinates. Put $\eta=\min(\epsilon/3,1/4)$ and fix an integer $k>1/\eta$. Split the $n$ bits into $k$ parts as equally as possible. The Walsh matrix is $W=\bigotimes_{i=1}^k W_i$, where the orders $h_i$ of the factors tend to infinity and are at most $2h^{1/k}$. By Dvir and Liu \cite[Theorem~6.1]{par-dl}, using their parameter $\eta/38$, write
+\[
+                  W_i=S_i+P_i Q_i,\qquad
+             P_i\in\Mat_{h_i\times a_i},\quad
+             Q_i\in\Mat_{a_i\times h_i},
+\]
+where $a_i=o(h_i)$ and each row of $S_i$ has at most $h_i^\eta$ nonzero entries.
+
+Put $S=\bigotimes_i S_i$. This matrix has at most $h^\eta$ nonzero entries per row. By telescoping, $W-S$ is a sum of $k$ terms. Term $i$ has $S_j$ for $j<i$, $P_iQ_i$ at $i$ and $W_j$ for $j>i$. Apply $Q_i$ on the $i$th factor first. Next apply the other $k-1$ matrices one factor at a time, and finally apply $P_i$ on factor $i$. Every intermediate vector has length $h a_i/h_i=o(h)$. Each of the $k+1$ maps has at most $2h^{1/k}$ nonzero entries in each row, since it acts on one factor alone.
+
+Write $A=W\Lambda W$ with $\Lambda$ diagonal, including the normalizing scalar. Expand each $W$ into the $k+1$ terms just described, with $S$ viewed as a single map. For each ordered pair of terms multiply the last map on the input side, $\Lambda$ and the first map on the output side into one matrix. Its rows have $O(h^{2\eta})$ nonzero entries. This removes the intermediate vector of length $h$. The term $S\Lambda S$ goes directly from input to output. Compute all the other terms separately and sum them at the output coordinates. Altogether there are at most $2k(k+1)^2$ intermediate vectors of length $o(h)$, hence $o(h)$ internal coordinates. The number of wires is $O_\epsilon(h^{1+2\eta})$, by the row bounds and the fixed number of maps.
+
+Collect the internal coordinates in computation order into a vector $v$. For input $u$ the equations are $v=Yu+C v$ with $C$ strictly lower triangular and output $Eu+Xv$. Pad with isolated internal coordinates up to $h/2$, which is possible for large $h$. Taking $D=I-C$ proves the lemma, since the diagonal adds at most $h/2$ entries.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{par:quarter}]
+Put $r=N/4$. In the two successive sum and difference bases of \S\ref{par:criterion}, the matrix is $\diag(A,B_1,B_2)$ where $A$ is a circulant on $\F_2^{2m}$ of order $2r$ and $B_1,B_2$ have order $r$. Apply Lemma~\ref{par:interior} to $A$. For $z\ne0$ the matrix
+\[
+ \begin{pmatrix}z X D^{-1}\\ I\\ z^2 B_2D^{-1}\end{pmatrix}
+ (z^{-2}D)
+ \begin{pmatrix}z D^{-1}Y& z^2 D^{-1}B_1&I\end{pmatrix}
+ =
+ \begin{pmatrix}
+      A-E & z X D^{-1}B_1 & z^{-1}X\\
+      z^{-1}Y & B_1 & z^{-2}D\\
+      z B_2D^{-1}Y & z^2 B_2D^{-1}B_1 & B_2
+ \end{pmatrix}
+\]
+has rank $r$. Cancel the three blocks with poles and add $E$ to the first diagonal block. The correction has fixed support of size $O_\epsilon(N^{1+\epsilon})$, and the result tends to $\diag(A,B_1,B_2)$. Returning to the group basis spreads each corrected entry over at most sixteen positions, proving the assertion.
+\end{proof}
+
+% grate22
+\section{Paths surviving vertex deletions}\label{par-grate}
+
+Consider a program computing $XY$ for two matrices of order $n$. Put $N=n^2$. Choose the $N$ entries of either factor as sources and the $N$ output entries as sinks. After deleting $r$ vertices and their incident edges, let $s$ count the source--sink pairs still joined by directed paths. Inputs and outputs may themselves be deleted. A lower bound $s\ge f(r)$ for every such deletion makes the graph an $(f(r),N,N)$-grate in Valiant's terminology \cite[\S6]{val}.
+
+\begin{corollary}\label{par-path}
+For a bilinear program over any field, with $\omega$ taken over its algebraic closure, one has
+\[
+                          s\ge(\sqrt N-\sqrt r)^\omega
+                 \qquad (0\le r\le N).
+\]
+For any complex arithmetic circuit computing the same product, one has
+\[
+                     s\ge(\sqrt N-\sqrt{2r})_+^\omega,
+       \qquad s\gg_\rho N^{\omega/2}\quad (r\le\rho N,\ 0\le\rho<1).
+\]
+The implicit constant depends only on $\rho$.
+\end{corollary}
+
+\begin{proof}
+We can take the sources in $X$, by transposing the product and interchanging the factors. A bilinear program forms linear forms separately in $X$ and $Y$, multiplies pairs of forms from the two sides and takes linear combinations of the products. Ignore deletions in the $Y$-linear part, since no path from $X$ passes through it. Set the other deleted vertices to zero in turn. Each deletion in the $X$-linear part subtracts from the current output a term $l(X)A(Y)$, where $l$ is scalar and $A$ is linear. Each deletion at or after a product subtracts a scalar bilinear form times a fixed output vector.
+
+Pair the output with $Z$ by the trace. Restrict $X$ to kill the first list of forms and $Z$ to annihilate the second list of vectors. The sum of the codimensions is at most $r$. On these spaces the modified program still gives $\operatorname{tr}(XYZ)=\operatorname{tr}(ZXY)$. Before restriction its tensor has at most one term per surviving pair, since the coefficient of the input entry in that output is a linear form in $Y$. Apply Lemmas~\ref{par-coordinate} and~\ref{par-sum} to $Z,X$. Both proofs work over the algebraic closure in arbitrary characteristic.
+
+For a general arithmetic circuit take the Jacobian in $X$ at a general input. Even divisions are allowed provided the denominators are nonzero there. In row order the Jacobian is $I_n\otimes Y^\top$. By the chain rule each entry is a sum over paths of products of edge derivatives, all evaluated in the original circuit. Surviving paths contribute a matrix with at most $s$ nonzero entries. Group the other paths by their first deleted vertex. Each group contributes a matrix of rank at most one, by multiplying the sum over paths to that vertex avoiding earlier deletions by the sum over unrestricted paths from it. Thus $s\ge R_{I_n\otimes Y^\top}(r)$. Apply Theorems~\ref{par-main} and~\ref{par-exact}.
+\end{proof}
+
+The Jacobian argument also applies to complex group convolution. For the map $(f,g)\mapsto M_G(f)g$ its Jacobian in $g$ is $M_G(f)$. Inverting the group indices interchanges the factors and reverses the product. Thus at $r\le\rho N$ the affine group gives $s\gg_\rho N^{\omega/2}$, and $\mathrm{SL}_2(\F_p)$ gives $s\gg_\rho N^{(1+\omega)/3}$.
+
+Valiant's Problem~5 asks for bounds of the kind in his Problem~3. At half the vertices of one input, the estimate for matrix multiplication gives a superlinear power if $\omega>2$. The quadratic target there is stronger. In fact the usual separate dot products have just $n^3$ connected pairs for the designated sources and sinks even before any deletions.
+
+\section{What the generic bounds say about binary coefficients}
+
+The generic bounds in the group case and in the repeated block case hold at some integral points because the integer lattice is Zariski dense. Theorem~\ref{par-finite} gives an entry bound at the cost of a smaller constant in the rigidity estimate. Even the individual algebraic numbers there can have degree exponential in a power of $N$.
+
+The question about complex circulants in \cite[\S9, p.~45]{par-dl} and Conjecture~9.1 there have different quantifiers. In the conjecture the values on $\mathrm{SL}_2(\F_p)$ are independent uniform bits. The generic proof differentiates in every coefficient and cannot do this on the binary cube. For example, the equations $a_i^2-a_i=0$ already kill all first-order variations there. This leaves Conjecture~9.1 unanswered. To use the generic bound on the cube one would have to control how many vertices lie in the exceptional set.

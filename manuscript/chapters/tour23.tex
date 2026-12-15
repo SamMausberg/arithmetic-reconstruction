@@ -1,0 +1,321 @@
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Tours}{\mathcal T_n}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Nrm}{\mathcal N}
+
+\noindent
+Suppose a graph is supplied together with a proposed tour. It
+is easy to check the tour. But what if we are given only part of
+the proposal? We shall write the proposal in such a way that
+even a small part of it suffices to make a short list of possible
+tours. Which part we receive will be immaterial.
+
+The example addresses a difficulty in using arithmetic lower
+bounds for Boolean decision problems. Checking a proposed tour
+and finding one lead to the same arithmetic lower bound if we
+first pass to the multilinear polynomial. Indeed the degree-$n$
+part in \eqref{eq:low} is the same in both cases. We can
+give a polynomial-time algorithm considerably more work to do
+and the difficulty persists. It can return a polynomial, with
+almost all the variables of the proposal still free.
+
+\section{Encoding a tour by a balanced binary word}
+
+Put $m=n^2$ and $X=(X_{ij})_{i,j\in[n]}$, with the loop
+variables included. Write $\Tours$ for the directed tours of $[n]$,
+regarded as sets of edges. For each tour $T$ we shall give a
+binary word $c(T)$ of length $L=m+o(m)$. For a binary word $v$
+put
+\[
+    W_v(Y)=\prod_{v_j=1}Y_j\prod_{v_j=0}(1-Y_j),
+    \qquad
+    P(X,Y)=\sum_{T\in\Tours} X_T W_{c(T)}(Y),
+    \qquad X_T=\prod_{e\in T} X_e .
+\]
+On the cube $X$ specifies the edges present and $Y$ offers a
+tour. We use an injective code, so that at most one term survives.
+In particular $P$ is the unique multilinear polynomial of its
+Boolean predicate in every characteristic.
+
+\begin{theorem}
+There is a deterministic polynomial-time choice of the code
+with the following properties. All arithmetic assertions hold
+over every field.
+\begin{enumerate}
+\item Every circuit for $P$ gives a circuit for $\HC_n$ at
+polynomial cost. The Boolean predicate is in $\mathsf P$.
+\item Put $h=C n^{5/3}$ for a sufficiently large
+absolute integer $C$. Fix any $s$ of the $Y$ variables to bits,
+leaving all other variables free. If $s\ge h$ we can construct
+a polynomial-size circuit for the resulting polynomial in
+deterministic polynomial time. The same holds if we fix any
+$m+\lceil h\rceil$ of the $X,Y$ variables.
+\item More generally, replace the $s$ given bits by those bits
+plus indeterminates. We can retain all terms of total degree
+less than
+\begin{equation}\label{tc:limit}
+                  \frac{s-\sqrt{hs}}2
+\end{equation}
+in these indeterminates, at the same polynomial cost.
+\item With only the $m$ variables $X$ fixed to bits, deciding
+whether the resulting polynomial is nonzero is NP-complete.
+\end{enumerate}
+\end{theorem}
+
+The degree of $P$ is $n+L$, since the $X_T$ are distinct.
+Part 3 gives the Taylor polynomial at every Boolean point
+through degree $(1/2-o(1))L$, by also translating $X$ and
+truncating in all increments. Here and below a Taylor
+polynomial is given by a circuit. Writing out all its terms
+could take much longer.
+
+\begin{proof}[Proof apart from the construction of the code]
+We arrange that every word has weight $L/2$. Substituting the
+same indeterminate $u$ for every $Y_j$ gives
+\begin{equation}\label{tc:line}
+        P(X,u,\ldots,u)=(u(1-u))^{L/2}\HC_n(X).
+\end{equation}
+Take the coefficient of $u^{L/2}$, carrying the coefficients
+through that degree at every gate. This avoids choosing a
+scalar outside $\{0,1\}$. Any superpolynomial circuit lower
+bound for $\HC_n$ over the chosen field, as stated in
+\cite{cr:open,cr:anth}, therefore transfers to $P$.
+
+If we fix $X$ to a graph, the restriction is nonzero precisely
+when the graph contains a tour. Indeed one can substitute the
+word of that tour. This proves part 4 by Karp's theorem
+\cite{karpmatch} without any possibility of cancellation.
+
+On replacing the supplied $Y$ bits by those bits plus
+increments, the least degree in the increments in a term
+$X_T W_{c(T)}$ is the number of disagreements on the supplied
+positions. We need only list tours with fewer disagreements
+than \eqref{tc:limit} and truncate their terms. For part 2 take the constant $C$ twice as large as needed
+in part 3, so the constant term is retained even at the endpoint. With $s=L$ this also gives the Boolean test.
+Thus it remains to find the list.
+\end{proof}
+
+\section{Decoding tours from partial words}
+
+We give the details of the decoding estimate. We use polynomial
+interpolation with multiplicities as in Guruswami and Sudan,
+with the multiplicities chosen from the data as in Koetter
+and Vardy \cite{tc:kv}. The field in this calculation is only
+used for the code. It need have no relation to the field of $P$.
+
+Let $p$ be the least power of two at least $n^{1/3}$. Put
+$b=p^2$, $l=\lceil m/(2b)\rceil$, $L=2bl$ and $q=p^4$.
+For large $n$ we have $n\le l\le q$. Bounded $n$ can be
+handled separately with distinct balanced words and enumeration.
+Write the $n$ successors of a tour as the coefficients of a
+polynomial $f$ of degree less than $n$ over $\F_q$, using distinct
+elements for the vertices. Evaluate it at $l$ distinct points
+$\alpha_i$. We write each symbol as a block of $2b$ bits.
+
+\subsection{Balanced blocks with small correlations}
+
+Index the symbols by $(a,d,u,v)\in\F_p^4$ and fix a nonzero
+binary linear functional $\lambda$ on $\F_p$. Write down the $b$ signs
+\[
+       (-1)^{\lambda((ax+dx^2)y+ux+vy)},\qquad x,y\in\F_p,
+\]
+then append their negatives. Each block has sum zero. Two
+different blocks $v_z,v_{z'}$ satisfy
+\[
+       |\langle v_z,v_{z'}\rangle|\le 2b\theta,
+        \qquad \theta=2/p .
+\]
+Indeed, use the difference of the two parameter tuples. Summing
+over $y$ gives zero unless $ax+dx^2+v=0$. There are at most
+two such $x$, unless the polynomial vanishes identically.
+In that case $u\ne0$ and the sum over $x$ vanishes.
+Both fields can be constructed in polynomial time by testing
+binary polynomials for irreducibility.
+
+\subsection{Interpolation with prescribed multiplicities}
+
+In block $i$ write the received signs as $w_i$, using zero
+for the unknown positions. Set
+\[
+    s_i=\|w_i\|^2,\qquad r_{ia}=\langle w_i,v_a\rangle .
+\]
+Thus $\sum s_i=s$. Retain $r_{ia}$ as a multiplicity $m_{ia}$
+when it is positive and $r_{ia}^2>4b\theta s_i$. Otherwise
+put $m_{ia}=0$. Two bounds account for this choice.
+First,
+\begin{equation}\label{tc:energy}
+                      \sum_{i,a} m_{ia}^2\le 4bs .
+\end{equation}
+Indeed, with $k$ retained vectors in a block, their Gram
+matrix has largest eigenvalue at most $2b(1+k\theta)$ by the
+absolute row sums. The sum of the squared correlations is
+therefore at most $2b(1+k\theta)s_i$. The part $2bk\theta s_i$
+is less than half that sum when $k>0$. Second, for any
+polynomial $f$ encoding a tour with $e$ disagreements,
+\begin{equation}\label{tc:score}
+       \sum_i m_{i,f(\alpha_i)}
+       \ge s-2e-\sum_i\sqrt{4b\theta s_i}
+       \ge s-2e-\sqrt{2L\theta s}.
+\end{equation}
+
+Find a nonzero polynomial $H(U,V)$ of weighted degree at most
+$D=\lceil4\sqrt{nbs}\rceil+2n$ with weights $1,n$, vanishing
+to order at least $m_{ia}$ at each $(\alpha_i,a)$. We use
+$s\ge h$, since otherwise the requested list is empty.
+Order $j$ imposes $\binom{j+1}2$ linear conditions by translation,
+so \eqref{tc:energy} gives at most $4bs$ conditions.
+Even the rectangle of monomials with exponents at most
+$\lfloor D/2\rfloor,\lfloor D/(2n)\rfloor$ has more than
+$4bs$ elements. If the score in \eqref{tc:score} exceeds $D$,
+then $H(U,f(U))$ has more zeros with multiplicities than
+its degree. It vanishes identically. Our choice of $b$ gives
+\[
+            nb+L\theta=O(n^{5/3}).
+\]
+Thus for $C$ large enough every tour required by
+\eqref{tc:limit} has score greater than $D$.
+
+To list the possible $f$, divide out any common power of $U$
+and try the roots $a$ of $H(0,V)$ for the constant term.
+For each such root replace $V$ by $a+UV$ and divide out the
+largest common power of $U$ again. If the root had multiplicity
+$j$, this power is at most $j$, and the new polynomial at
+$U=0$ has degree at most $j$ in $V$. Thus the sum of degrees
+at a given level never exceeds the initial $V$-degree.
+Try all $q$ elements when finding roots. After $n$ levels
+keep just the tours with the required agreement. This proves
+the theorem.
+
+\subsection*{Choosing signs by conditional expectation}
+
+For interpolation we used only the correlation bound on the
+blocks. Balance was needed separately for \eqref{tc:line}. At the expense of a factor
+$(\log n)^{1/3}$ in $h$ we can choose them one sign at a time.
+Set $b=\lceil n^{2/3}(\log_2 n)^{1/3}\rceil$, use the same
+$l,L$ as functions of $b$, and take the least power of two
+$q\ge\max(l,n)$. Append to each new word of $b$ signs its
+negative. Against any previous word the inner product on the
+first half is a sum of $b$ independent signs before we make the
+choices. By the exponential moment bound the expected number
+of absolute sums exceeding
+$\lceil\sqrt{8b\lceil\log_2(2q)\rceil}\rceil$ is less than one.
+Choose each sign so the conditional expectation does not
+increase. It is a sum of binomial tails computable exactly in
+polynomial time. Thus $\theta=O(\sqrt{(\log q)/b})$ works,
+giving $nb+L\theta=O(n^{5/3}(\log n)^{1/3})$.
+
+% tourmatrix23
+\section{Hamiltonian cycles in the middle Taylor term}
+
+For $s=L$ there is little room to increase the order in part~3.
+At the point below all terms before the middle one vanish.
+The middle term itself contains the entire tour polynomial
+on a smaller graph.
+
+\begin{proposition}\label{tc:half}
+With a choice of words satisfying the theorem, that homogeneous
+term has $\HC_{\lfloor n^{5/6}\rfloor}$ as a projection.
+\end{proposition}
+\begin{proof}
+Put $r=\lfloor n^{5/6}\rfloor$. Replace the last vertex of
+the complete directed graph on $r$ vertices by a directed path
+on $n-r+1$ vertices, attaching entrances at its first vertex
+and exits at its last. Call the resulting graph $G$. It has
+$O(n^{5/3})$ arcs and its tours contract bijectively to tours of the
+smaller graph. For every arc $e$ of $G$ append to \emph{each}
+word the bit $\ind_{e\in T}$ and its complement. Use $L$ for
+the new length. The theorem is unchanged after an increase of
+$C$. Indeed ignoring these positions loses at most $O(n^{5/3})$ in
+the score $s-2e$ of \eqref{tc:score}, which is absorbed by
+$\sqrt{hs}$ when $s\ge h$.
+
+Expand about $(X,Y)=(\ind_G,0)$. Every term uses $L/2$
+positive bits of its word, and a tour leaving $G$ needs at
+least one increment in $X$ as well. Thus the term of order
+$L/2$ is
+\[
+                   \sum_{T\subseteq G,\ T\in\Tours}
+                          \prod_{j:\,c_j(T)=1}Y_j .
+\]
+Keep just the appended positive indicators of the arcs coming
+from the original complete graph, setting all other variables
+to one. This gives the asserted projection.
+\end{proof}
+
+\begin{center}
+\input{figures/tour23}
+\captionof{figure}{One tour before and after replacing $d$ by $k=n-r+1$
+vertices. In the projection only the two ends of the path carry
+the old incident variables. Its internal arcs have weight one.}
+\end{center}
+
+\section{Changing one entry of the partial matrix}
+
+The polynomial also occurs when the only question we ask
+about a partial matrix is whether it has a completion. Work
+over $\F_3$ and give the observer a further bit $a$. Use
+the circuit with witness $\eta$ a binary incidence matrix
+of order $n$, and value
+\[
+ B_\eta=\begin{cases}
+      X_T\big(a+(1-a)W_{c(T)}(Y)\big),
+          &\eta\text{ describes the tour }T,\\
+      0,&\text{otherwise}.
+ \end{cases}
+\]
+Checking the tour and writing the word take polynomial time.
+Use arithmetic NAND on the witness bits for this part.
+Select the factor $Y_j$ or $1-Y_j$ by the corresponding
+word bit, and the factor $X_e$ or $1$ by the edge bit.
+These are polynomial identities in $X,Y$ for each fixed
+witness. In particular there is no multilinearization step.
+
+Use the rank-two pattern of Theorem~\ref{cr:norm}, with its distinguishing
+parameters set to zero. Before the last test there is one
+completion per witness on Boolean inputs. Every arithmetic
+operation can be carried out on bits. For instance
+$a+(1-a)W=1-(1-a)(1-W)$. Thus the shifts by one in that
+construction work. Supply $a$ in a single column, which can be used as often
+as required. Set $t=z=1$ in \eqref{cr:main}.
+\begin{itemize}
+\item At $a=0$ this tests $P(X,Y)$. There is at most one
+accepting witness. At $a=1$ it tests whether $X$ contains a
+tour, irrespective of $Y$.
+\item The two partial matrices differ in just the one
+specified entry supplying $a$. The pattern is fixed at each
+length. Both assertions hold also for membership in the
+projected closure.
+\end{itemize}
+
+For the connection with the equation, normalize its specialization
+to be monic in the last entry $z$. We obtain
+\[
+   \Nrm(z,t)=\prod_{\eta\in\bits^m}(z-tB_\eta),
+   \qquad
+   -[t]\Nrm(1,t)=
+            \begin{cases}P(X,Y)&a=0,\\ \HC_n(X)&a=1.\end{cases}
+\]
+At rank two the normalization divides out a factor independent
+of $z,t$ and nonzero on the Boolean inputs. At rank three it
+divides out only a constant. At $a=0$ the same list used in
+part 3 even suffices to compute $\Nrm(1,t)$ through the stated
+order, with $t$ free. Each omitted factor is one to that order.
+
+By \eqref{tc:line} any superpolynomial lower bound for $\HC_n$
+transfers to the first coefficient on \emph{both} sides of the change. A Boolean algorithm
+for both sides exists exactly when $\mathsf P=\mathsf{NP}$.
+The point at which the arithmetic argument ceases to apply is
+already visible on the easy side. Even an algorithm producing
+the indicated local polynomials supplies no small circuit for
+their common multilinear extension.
+
+For comparison, in the weighted model count of
+Chapter~\unitref{weightedcounts} each witness has its own
+monomial $\prod_i w_{i,a_i}$. To fix $a_i=b$, set $w_{i,1-b}=0$.
+Giving every remaining weight the value one counts extensions.
+Over the integers, testing for a nonzero count then recovers a
+witness in at most one further test per bit after the initial
+decision. Even a division-free formula of size $2^{o(n)}$ for
+fixed-width CNFs leaves a difficulty on reduction modulo two.
+Two witnesses and none give the same parity.

@@ -1,0 +1,13 @@
+degree 1 new 6 rank 6
+degree 2 new 21 rank 21
+degree 3 new 56 rank 56
+degree 4 new 114 rank 115
+degree 5 new 183 rank 189
+degree 6 new 224 rank 245
+degree 7 new 196 rank 252
+degree 8 new 137 rank 252
+degree 9 new 63 rank 252
+degree 10 new 7 rank 252
+degree 11 new 0 rank 252
+imaginary coefficients 0 0
+nonintegral 0 homogeneous 13083 higher 0

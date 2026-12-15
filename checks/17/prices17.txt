@@ -1,0 +1,11 @@
+2048 fillings of two copies of the one-input verifier, one cost-d optimum
+3440 two-rectangle rank identities including inconsistent fillings
+12 full symmetric lifts with triple moves across 10 settings, including every tied minimizer
+n=1, 2 symmetric matrices recovered from shortest prefixes
+n=2, 8 symmetric matrices recovered from shortest prefixes
+n=3, 64 symmetric matrices recovered from shortest prefixes
+n=4, 1024 symmetric matrices recovered from shortest prefixes
+n=5, 32768 symmetric matrices recovered from shortest prefixes
+n=1, 7 Lipschitz tables with values 0,1,2
+n=2, 35 Lipschitz tables with values 0,1,2
+n=3, 743 Lipschitz tables with values 0,1,2

@@ -1,0 +1,5 @@
+n=1: 1 orders with spacer diagonals, 2 full diagonals, 1 attained equality.
+n=2: 12 orders with spacer diagonals, 48 full diagonals, 8 attained equality.
+n=3: 480 orders with spacer diagonals, 3840 full diagonals, 156 attained equality.
+n=4: 40320 orders with spacer diagonals, 645120 full diagonals, 5628 attained equality.
+All spacer rank and circuit checks passed.

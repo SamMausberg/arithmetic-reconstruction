@@ -1,0 +1,12 @@
+(2, 2) feasible
+(2, 3) infeasible
+(3, 3) feasible
+(3, 3, 3) feasible
+(2, 3, 6) infeasible
+(2, 4, 4) feasible
+(3, 4, 5) infeasible
+(3, 6, 6) feasible
+(4, 4, 4, 4) feasible
+5231 trees checked for interiority
+2178 positions checked in complete joint periods
+1425 schedule trees tested after removing repeats

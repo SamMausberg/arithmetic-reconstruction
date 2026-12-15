@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5.2pt},
+  arc/.style={->,line width=.59pt},every node/.style={font=\small}]
+\node[vertex,label=above:{$a$}] (a) at (0,1.5) {};
+\node[vertex,label=above:{$b$}] (b) at (2.9,1.5) {};
+\node[vertex,label=below:{$d$}] (d) at (0,0) {};
+\node[vertex,label=below:{$c$}] (c) at (2.9,0) {};
+\draw[arc] (a)--node[above]{$X_{ab}$}(b);
+\draw[arc] (b)--node[right]{$X_{bc}$}(c);
+\draw[arc] (c)--node[below]{$X_{cd}$}(d);
+\draw[arc] (d)--node[left]{$X_{da}$}(a);
+\draw[->] (4.18,.75)--(5.25,.75);
+\begin{scope}[xshift=6.55cm]
+\node[vertex,label=above:{$a$}] (aa) at (0,1.5) {};
+\node[vertex,label=above:{$b$}] (bb) at (6,1.5) {};
+\node[vertex,label=below:{$c$}] (cc) at (6,0) {};
+\node[vertex,label=below:{$d_1$}] (start) at (4.25,0) {};
+\node[vertex,label=below:{$d_2$}] (next) at (3.1,0) {};
+\node[vertex,label=below:{$d_{k-1}$}] (penult) at (1.15,0) {};
+\node[vertex,label=below:{$d_k$}] (last) at (0,0) {};
+\draw[arc] (aa)--node[above]{$X_{ab}$}(bb);
+\draw[arc] (bb)--node[right]{$X_{bc}$}(cc);
+\draw[arc] (cc)--node[above]{$X_{cd}$}(start);
+\draw[arc] (last)--node[left]{$X_{da}$}(aa);
+\draw[arc] (start)--node[above]{$1$}(next);
+\draw[arc,densely dashed] (next)--node[above]{$1$}(penult);
+\draw[arc] (penult)--node[above]{$1$}(last);
+\end{scope}
+\end{tikzpicture}

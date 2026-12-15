@@ -1,0 +1,2 @@
+Two Frobenius-compatible arrows and the comparison modulo 2EY checked.
+Orders after subtracting the persistent term are at least 2^r for 1 <= r <= 12 and 0 <= j <= 5.

@@ -1,0 +1,506 @@
+\input{notation}
+\section{Diagram completion}\label{sec:complexity}
+
+Fix $R=\Z_2[\sqrt2]$. A star consists of one central group, a set
+of arrows into it and a set of arrows out of it. Use commutative
+finite flat group schemes over $R$ of order eight killed by two,
+with all arrows isomorphisms on the generic fibre. Prescribe
+the padded weight list $(0,1,1)$ on every arrow. Thus the pullback
+on functions has Smith polynomial $2(1+T)^2$ by Theorem~\ref{weights}. Each pair through the centre is either left open or given one of the two lists
+\[
+                 (1,1,2)\quad\text{or}\quad (0,2,2).
+\]
+Call these marks \emph{on} and \emph{off}, respectively. The input specifies the two sets of arrow labels and the marks on selected pairs. The problem is whether any such diagram exists. We count labels and specified pairs in measuring input size. The number of labels can grow while the order of every group stays fixed.
+
+Proposition~\ref{pairingincidence} identifies these marks with incidence and nonincidence of points and lines in the Fano plane. Any drawing gives a diagram by taking $F=1$ in \eqref{operatorinterval}. For a pattern containing the coordinate frame, Theorem~\ref{counts} with $N=1$, $e=2$ gives one isomorphism class per solution of the encoded equations over $\F_2$.
+
+A drawing is a short certificate. Each label has only seven possible values. We allow distinct labels to carry the same point or line. If the table is complete, merge identical rows and identical columns. More than seven types on either side rule out a drawing. Otherwise a bounded search decides existence, since copies can be given the same value. We shall see why \emph{omitting} some entries can make this problem harder.
+
+\subsection{Replacing parity by exact coverage}
+
+Take three sets $I,J,K$ of size $n$ and a list of allowed triples. Attach a bit $x_{ijk}$ to every possible triple. Forbid a triple by imposing $x_{ijk}=0$. At each vertex require the sum of the incident bits to be one in $\F_2$. At some chosen vertices of $I$ strengthen the test by asking that the ordinary integer sum be one. We call these vertices marked. The other two sets use only parity.
+
+\begin{theorem}\label{triplecost}
+For each $n$ and choice of marked vertices there is a fixed star of size $O(n^3)$ with one optional incidence per triple. It has one isomorphism class of realizations per selection satisfying the tests. Only the optional incidences depend on which triples are allowed.
+\begin{enumerate}
+\item With no marked vertices, feasibility and the count are computable in polynomial time. A nonzero count is a power of two.
+\item With all vertices of $I$ marked, feasibility is $\mathrm{NP}$-complete. This holds for every fixed positive rational fraction of marked vertices, taking the ceiling.
+\item With $r$ marked vertices one can decide feasibility and count selections using at most $n^{2r}$ linear systems over $\F_2$.
+\end{enumerate}
+Consequently a polynomial-time algorithm for completion of the stars above exists if and only if $\mathrm P=\mathrm{NP}$.
+\end{theorem}
+
+\begin{proof}
+Compute parity with successive sums. At a marked vertex impose also $sx=0$ whenever the next bit is $x$ and the preceding partial sum is $s$. The first selected bit makes $s$ one. A second would violate this equation. Each step costs a bounded number of labels and comparisons by the coordinate constructions. Testing an input against zero takes one further incidence. One can give each such test its own line through the zero point meeting the value axis there by joining the same two frame points. All intermediate labels are determined.
+
+With parity alone apply Gaussian elimination. At $r$ marked vertices choose their unique triples and set all their other bits to zero. The remaining tests are linear. The choices give disjoint fibres,
+each empty or a translate of a kernel, so summing their sizes gives
+the count. When $r=n$ exactly $n$ triples are selected. Every vertex of $J$ has positive odd degree, and their degrees sum to $n$. Thus all degrees equal one. The same holds in $K$. We have exactly three-dimensional matching, problem 17 in Karp's list \cite{karpmatch}, see also \cite[Theorem~3]{kushagra}. For a fraction $0<\alpha\le1$ enlarge each part from size $m$ to $\lceil m/\alpha\rceil$. Put the $m$ original first vertices among the marked ones. Give each extra vertex just its own disjoint triple. These triples are forced by parity. This proves hardness and the certificate gives membership.
+\end{proof}
+
+For example, on two vertices per part allow only $111,112,121,211$. The last three triples are forced by the three vertices labelled $2$. Vertex $1$ of the first part then forces $111$ by parity. All four triples work, but no two of them are disjoint.
+Marking just vertex $1$ in the first part rules out this unique
+solution. Thus the two problems already differ at size two.
+
+\subsection{Positive implication systems}
+
+Give an allowed triple the input bit one. Changing a zero to a one erases a constraint. Feasibility is therefore monotone in the input, even though the underlying arithmetic uses cancellations. A monotone circuit here has fan-in two, uses AND, OR and constants, and may reuse any earlier result.
+
+\begin{theorem}\label{monotonecost}
+For every choice of the marked vertices in Theorem~\ref{triplecost}, even a choice depending on $n$, a monotone circuit deciding feasibility has size at least
+\[
+                       \exp\!\left(\Omega(n^{2/5})\right).
+\]
+The same lower bound, with a possible change of the implicit constant, holds for the total size of a fixed list of propositional implications deriving impossibility from the forbidden triples exactly on infeasible inputs. Size counts all occurrences of propositions. Auxiliary propositions are allowed. The rules have a conjunction of positive premises and a single positive conclusion, and are iterated to closure.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{oddNoise12} in three parts. Every perfect matching passes all tests. Give each vertex an independent uniform bit, and allow just the triples with sum zero. With probability $1/2$ the sum over all vertices is one. On that event every available column is orthogonal to the vertex bits and the target is not. Thus even the parity equations are inconsistent.
+
+For the rule formulation use the forbidden bits and output impossibility. This is the dual monotone function, of the same circuit complexity by interchanging AND and OR and swapping constants. For total rule size $s$, discard unused propositions and unroll the rules in parallel for at most $s+1$ rounds. Each round costs $O(s+1)$ gates. Before stabilization at least one new conclusion appears. The quadratic cost changes only the constant in the exponent.
+\end{proof}
+
+With no marked vertices the same lower bound holds, yet linear elimination takes polynomial time. The lower bound thus rules out a particular way of organizing the deductions. It gives no separation of $\mathrm P$ from $\mathrm{NP}$.
+
+\subsection{Expressibility under projection}
+
+Call a family of lists of tests uniform if the list at input length $n$ is produced in time polynomial in $n$. A bit may release a designated incidence, which is imposed when the bit is zero. All other tests are fixed.
+
+\begin{proposition}\label{monotoneprojection}
+The sets of accepted bit strings obtained from uniform stars in this way, with one release per input, are precisely the monotone languages in $\mathrm{NP}$. If the coordinate construction is restricted to affine equations over $\F_2$, the resulting functions are precisely the uniform polynomial-size binary span programs with one vector per input, allowing fixed vectors.
+\end{proposition}
+\begin{proof}
+Acceptance has a drawing as certificate and is monotone. Conversely let $V(y,w)$ verify a monotone language and use the equivalence
+\[
+      x\ \text{accepted}\quad\Longleftrightarrow\quad
+              \exists y,w\quad y\le x,\quad V(y,w)=1 .
+\]
+Build the polynomial-size verifier circuit by unrolling its polynomial-time computation. A tape cell with head and state information at the next time is a fixed Boolean function of three adjacent cells. Over $\F_2$ replace AND by multiplication and NOT by addition of one. Each input bit of $x$ releases just the test $y_i=0$. The frame then implements precisely the displayed formula.
+
+For the affine restriction write the system as $Cy+Dz=b$, with the same releases on $y_i$. It is solvable exactly when $b$ belongs to the span of the available columns of $C$ and the fixed columns of $D$. Conversely express any such span condition by the coefficients of a linear combination. An affine expression tested instead of a variable can be assigned to a new variable first.
+\end{proof}
+
+There is a useful distinction between existence and counting here. The guessed string $y\le x$ may give many certificates for the same $x$. If the input is fixed by actual zero and one tests instead of releases, the circuit gives exactly one normalized configuration per accepting witness string. Thus counting the realizations of these framed circuits is $\#\mathrm P$-complete under reductions preserving the count. Membership follows by guessing the input witnesses alone. Hardness follows by applying the construction to any polynomial-time witness predicate with a prescribed polynomial length.
+
+% local10
+\subsection{Local realizability}\label{sec:localhard}
+
+Leaving entries open made a star difficult to complete. For a chain we can specify every entry and still have the same difficulty. A restriction to selected vertices retains the full list of every product between two of them, with all intervening arrows composed.
+
+\begin{theorem}\label{localchainhard}
+Fix a prime $p$. It is $\mathrm{NP}$-hard to decide realization of a chain of length $l$ over $\F_p[[u]]$, with the Smith list of every consecutive product specified, even under the promise that every restriction to at most $\lfloor l/10\rfloor$ vertices is realizable. In the instances constructed here the list from $i$ to $j$ uses only
+\[
+                         j-i-1,\quad j-i,\quad j-i+1 .
+\]
+The lists are explicit, with repetitions. Realization on this family is in $\mathrm{NP}$. The same assertions hold for the padded weights of commutative groups killed by $p$ over a complete mixed-characteristic base with residue field $\F_p$, $e=(p-1)l$ and generic type $F=1$.
+\end{theorem}
+
+\begin{proof}
+Take a Boolean circuit. Encode its inputs by $x^2=x$, its AND gates by $xy$, its NOT gates by $1-x$ and require the output to be one. Over $\F_p$ the circuit has a satisfying assignment exactly when these equations have a solution. To keep the entire obstruction in one comparison, introduce a variable $z$ and replace each equation $f=0$ by $zf=0$. These equations always have a solution with $z=0$. In the point and line construction of Theorem~\ref{allsubchains} it remains to require the point $P_z$ to equal the frame point $I$ representing one.
+
+To require two points to coincide, put both on two fresh lines. Mark a fresh point on the first line and off the second. The lines are distinct and meet in one point. Conversely the construction is possible whenever the two points coincide. Even if either or both endpoints are deleted the remaining tests are consistent.
+
+Join $P_z$ to $I$ by $L$ such links, using $L-1$ fresh internal points. A complete path forces $z=1$. If even one internal point is missing, use the solution with $z=0$ and assign all copies before the break the value $P_0$ and those after it the value $I$. Every remaining comparison can be satisfied.
+
+\input{figures/wire10}
+
+Apply the full intersection table construction in Theorem~\ref{allsubchains} with $N=1$. A restriction keeping fewer than $L-1$ vertices misses at least one internal copy among the spaces $R_i$. Draw the corresponding points and all lines as just described. The deletion property of the construction therefore gives every retained pair. The lattices $u^{i-1}\Lambda_i$ give every required product, also when the initial vertex was deleted. The two endpoint summands $C,A_1$ are coordinate spaces. Thus the same argument with $F=1$ in Corollary~\ref{chainramification} works for these restricted lists over the stated mixed-characteristic base.
+
+Each link adds at most two points and two lines, hence at most eight arrows since $l=1+3m+s$ for $m$ points and $s$ lines. Choose $L$ equal to the length before adding the path plus twenty. Then $l/10<L-1$, and the entire table has polynomial length.
+A full realization gives back every point and line and hence a solution of the original instance. Conversely a solution gives the required chain. Subspace bases over $\F_p$ certify the intersection table in polynomial time. For the group assertion two endpoint spaces can always be made coordinate in a common basis.
+\end{proof}
+
+In particular every three-vertex Horn test can pass on a negative instance. The obstruction concerns using the same intermediate objects in many restrictions. The promise asserts separate existence on each restriction. Their realizations need not agree on overlaps.
+
+% gates10
+\subsection{Hardness for a single logical operation}\label{sec:gates}
+
+Fix a finitely presented $\F_p$-algebra $A$ and finitely many parameter-free first-order formulas defining total functions on every finite-dimensional $A$-module. An instance gives the matrices of the generators and identity explicitly in a basis. We count solutions of systems of equations using these functions as gates and arbitrary affine equations on the vector coordinates over $\F_p$.
+
+\begin{theorem}\label{gateboundary}
+If every specified function is affine over $\F_p$ on every module, feasibility and the number of solutions are computable in polynomial time. This includes all natural functions in the list.
+
+If one function fails to be affine on one finite module, feasibility is $\mathrm{NP}$-complete and counting is $\#\mathrm P$-complete, already on that fixed module. The reductions preserve the number of solutions. There is no algorithm to decide the affine condition from the presentation and formulas, even for a single binary function with a quantifier-free graph.
+\end{theorem}
+\begin{proof}
+A fixed formula can be tested in polynomial time. At each quantifier in Lemma~\ref{ppcollapse} the number of tests is bounded. For each intersection project out the auxiliary variables before computing the dimension of the fibre over zero, so that each vector is counted once. The nonempty fibres have sizes $p^d$ of polynomial bit length. Inclusion and exclusion compute the truth table on patterns. This proves membership in $\mathrm{NP}$ and $\#\mathrm P$, since each assignment determines all gate outputs.
+
+For given inputs find the output one coordinate at a time. Count extensions of each proposed prefix by the same method, adjoining the prefix equations to each intersection. In the affine case evaluation at zero and on a basis now determines each gate. Solve the resulting linear system. Naturality implies linearity by Theorem~\ref{naturalring}.
+
+On a fixed module with a nonaffine gate, isolate a nonaffine output coordinate $f:\F_p^m\to\F_p$. We prove the relevant case of maximality of the affine clone \cite[\S3.6]{pinsker} by extracting a biadditive error.
+
+Put $\Delta_u f(x)=f(x+u)-f(x)$. The coordinate differences commute and $\Delta_{e_i}^p=0$, since translation by $e_i$ has order $p$. A longest nonzero iterated coordinate difference therefore has length $d\le m(p-1)$. We have $d\ge2$, since constant first differences would make $f$ affine. Stop two steps early and call the resulting function $g$. Then
+\[
+       B(u,v)=g(u+v)-g(u)-g(v)+g(0)
+\]
+is nonzero and biadditive. Indeed every third difference vanishes, since each translation is a product of powers of the coordinate translations $1+\Delta_{e_i}$. Thus each second difference is constant, and $\Delta_{u+v}=\Delta_u+\Delta_v+\Delta_u\Delta_v$ gives additivity in each argument.
+
+Choose $i,j$ with $c=B(e_i,e_j)\ne0$. Then $c^{-1}B(se_i,te_j)=st$. If coordinate $i$ is differenced $a_i$ times in forming $g$, expand the
+translations together. This gives multiplication in at most
+$4\prod_i(a_i+1)\le\min(2^d,4p^m)$ calls, since $a_i<p$. The constraint $x^2=x$ selects bits. Multiplication and $1-x$ implement any Boolean verifier. All spare inputs are fixed and each gate has a unique output, so the reduction preserves counts.
+
+For $g(0)=0$, the form $B$ measures the failure of additivity. For $g(x)=ax$ it is precisely the distributivity error. Such an error, once nonzero and biadditive, supplies multiplication in coordinates.
+
+Finally for $f\in A$ take the gate
+\[
+             H(x,y)=\begin{cases}0 & fx=0,\\ y & fx\ne0.\end{cases}
+\]
+The least dimension of nonaffinity is exactly $m_A(f)$. Indeed the gate vanishes if $f$ kills the module. If $fc\ne0$, it is AND on $\{0,c\}$ and so nonaffine. Moreover $H(x,c)=x$ selects these two inputs and $c-x$ gives negation. Theorem~\ref{gapword} applies with $f=g-1$ for a group generator $g$.
+\end{proof}
+
+A computable bound on the first dimension witnessing nonaffinity would permit exhaustive search over generator matrices. Thus even this bound is impossible, independently of whether $\mathrm P=\mathrm{NP}$.
+
+% complexity11
+\section{Replacing exact tests by linear systems}\label{sec:markedspan}
+
+Write $F_{n,r}$ for Theorem~\ref{triplecost} with the first $r$ vertices of $I$ marked. We allow linear replacements over an arbitrary field. In a monotone span program each permission supplies a list of vectors over $K$. Acceptance means their span contains a fixed target. Quotient out any permanently supplied vectors. Let $s_K$ be the least total length of the lists.
+
+\begin{theorem}\label{markedspan}
+Uniformly over fields $K$, $n\ge2$ and $0\le r\le n$,
+\[
+ \log s_K(F_{n,r})=
+ \begin{cases}
+  \Theta\bigl(\log n+r\log(1+n/r)\bigr)&\operatorname{char}K=2,\\
+  \Theta(n)&\operatorname{char}K\ne 2,
+ \end{cases}
+\]
+where the term containing $r$ vanishes at zero. In particular the cost of perfect three-dimensional matching is $2^{\Theta(n)}$ over every field. For its lower bound we may fix all but $O(n)$ triples so that the possible triples have maximum degree three and the variable triples are pairwise disjoint.
+\end{theorem}
+
+At $r=0$, one vector over $\F_2$ per input suffices. On a family with only $O(n)$ free input bits, changing characteristic costs exponentially many vectors. The separation between fields by counting principles is due to Pitassi and Robere \cite[Theorem~7.3]{prspan}. We use their rank argument to keep track of the number of exact tests. We give the details because both the choice of field and the sparsity of the reduction matter.
+
+\subsection{Constructing span programs for marked vertices}
+Conjunction adds program sizes by direct sum. For disjunction identify the two target lines, sending target to target. If both programs reject, linear functionals zero on the available vectors and one on their targets agree on the common line and certify rejection. Constants can be handled separately.
+
+For a block of $h$ marked vertices record the sum of their choices modulo two on the second and third parts. It has at most
+\[
+              \left(\sum_{i\le h}\binom ni\right)^2\le(en/h)^{2h}
+\]
+possible values. To test a sum, bisect, enumerate the first half sum and test both complementary requirements. Singletons use one input or a constant. Including the final enumeration, the logarithmic cost along a branch is $O(\sum_{j\ge0}2^{-j}r\log(C2^jn/r))$, giving formula size $(Cn/r)^{O(r)}$. In characteristic two finish with at most $n^3$ unmarked incidence columns per sum, subtracting the marked contributions. Field extension preserves consistency.
+
+Over arbitrary fields use the same formula construction on $3n$ further choices of unmarked columns, allowing zero and repetitions. A basis suffices and repetitions cancel. Their $h$-term sums have support at most $3h$ among $3n$ positions, giving the same logarithmic estimate for $h<n$ and the trivial $2^{3n}$ possibilities above. Thus the whole formula has size $2^{O(n)}$.
+
+\subsection{A choice among binary vectors}
+We first show how to use one marked vertex for an entire list of alternatives. Given lists of binary vectors, we wish to select one vector from each list and attain a prescribed sum modulo two. Alternatively, we can require an odd number of selections in any specified lists. An input bit controls the availability of each option.
+
+\begin{lemma}\label{listtriple}
+This problem reduces to the triples of Theorem~\ref{triplecost}, with one mark per exact list and one variable triple per option. Each solution extends uniquely. The side length is linear in the number of lists, options, coordinates and nonzero entries combined.
+\end{lemma}
+\begin{proof}
+Use one first vertex per list and reserve two common vertices $J_0,K_0$. Use $K_t$ for coordinate $t$. For an option with support $t_1,\ldots,t_k$, introduce private vertices $J_1,\ldots,J_k$. Its variable triple at the list vertex uses $(J_k,K_0)$. For each $h=1,\ldots,k$ add an unmarked first vertex with alternatives
+\[
+                      (J_h,K_0),\qquad (J_{h-1},K_{t_h}).
+\]
+For the zero vector take $k=1$, $t_1=0$. Each new vertex must choose one alternative. If $y_h$ indicates the second and $x$ the original option, the odd degree at $J_k$ forces $y_k=x$. At the other private vertices it forces $y_h=y_{h+1}$. Thus the option contributes its vector to the parities at the $K_t$ with $t>0$. For each zero target coordinate add a first vertex with sole choice $(J_0,K_t)$.
+
+If the three sides have sizes $a,b,c$, take $n=1+\max(a,b,c)$. Of the $n-a$ new first vertices, give all but the last a single triple with $(J_0,K_0)$. At the last new first vertex pair every new second vertex with $K_0$ and every new third vertex with $J_0$. Also allow the pair $(J_0,K_0)$ there. The new vertices of the second and third parts force all their triples. The last first vertex takes the remaining triple precisely if needed for odd degree. All new first vertices are unmarked. The two omitted parity equations at $J_0,K_0$ now follow since the three sums of degrees agree and the parts have equal size.
+\end{proof}
+
+For counting, let $U$ be the matrix of available unmarked columns and work modulo its image. Subtract one baseline choice per marked row from both its options and the all-ones target, returning zero for an empty list. Denote the new target by $v$ and the dimension spanned by all option differences by $d$. In the integral group ring of the quotient the answer is
+\[
+            |\ker U|\ [v]\prod_{i=1}^r\sum_{a\text{ at }i} e_{a},
+            \qquad e_a e_b=e_{a+b},
+\]
+where $a$ ranges with multiplicity over differences and $[v]$ extracts a coefficient. Indeed each surviving choice leaves one fibre of $U$. Return zero outside the span.
+
+What can all target counts recover? Fix the difference span and the baselines, and let
+$c_i(a)$ count the copies of $a$ in list $i$. If one list is unknown,
+all counts divided by $|\ker U|$ determine it for every choice of its
+multiplicities precisely when no known list splits evenly across a
+linear cut. Indeed, for a character $\chi$ multiply each target count
+by $\chi(v)$ and sum. This gives $\prod_i\sum_a c_i(a)\chi(a)$.
+Divide and invert the character table. Conversely, a balanced known
+list kills a nonconstant character $\chi$. The two unknown lists
+$1+\chi$ and $1-\chi$ then give identical counts. One can add a
+common baseline to keep every option present. In particular, odd
+lengths of the known lists suffice.
+
+After any $i$ factors the table has at most
+\[
+             \min\left(2^d,\left(\sum_{j=0}^i\binom nj\right)^2\right)
+\]
+entries, by translation of the previous support bound. Thus successive multiplication is polynomial time for $d=O(\log n)$, with polynomial bit lengths. Or multiply two halves separately and match complementary sums by sorting. Even without combining equal terms, each half has at most $n^{2\lceil r/2\rceil}$ entries with polynomial work per entry.
+
+For instance take all triples on $n$ vertices per part and mark $n-1$ first vertices. Every option difference lies in the span of the triples at the last first vertex, by using the same two pairs there. Thus $d=0$. All $n^{2n-2}$ choices pass the quotient test, since a perfect matching passes it. The incidence matrix of the last vertex has rank $2n-1$, as is seen by taking all pairs in the first row or first column. The count is $n^{2n-2}2^{(n-1)^2}$. The file \texttt{checks/marked\_count.py} implements the two tables with multiplicities.
+
+\subsection{A lower bound for tables of local choices}
+Here is the special case of the counting principle and rank arguments that we need. Compare Buss, Grigoriev, Impagliazzo and Pitassi \cite{bgipspan} and Pitassi and Robere \cite[Theorems~1.1 and~1.2]{prspan}. The proof below works directly with local distributions.
+
+For each large $m$ take a connected graph with $m$ vertices, bounded degree and a component of size greater than $m/2$ after removal of any $\lfloor m/8\rfloor$ edges. To see existence, take the undirected edges of 24 independent uniform permutations and add a spanning path, discarding loops and duplicates. If a set $S$ of size between $m/4$ and $m/2$ has at most $m/8$ outgoing edges, a subset of at least $m/8$ of its vertices is sent into $S$ by every permutation. For each fixed pair of sets the probability is at most $2^{-3m}$, and there are at most $3^m$ pairs. If no giant component survived, combining components if necessary would give such a cut.
+
+Take $q=2$ or $3$. Orient the edges and prescribe net outflow in $\F_q$ at each vertex with total one. Encode each edge by one bit for $q=2$ and two bits for $q=3$, forbidding the unused code at both ends. Thus the $M=O(m)$ bits are subject to $m$ local constraints, each on a set $S_v$ of at most $w$ bits for an absolute constant $w$. They cannot all hold.
+
+Replace each bit by a symbol from $\{0,\ldots,b\}$, $b\ge2$. At vertex $v$ an input table permits an arbitrary set of symbol tuples on $S_v$. The question is whether one global choice of symbols fits all tables. We also consider a relaxation. At each table choose an odd number of permitted tuples. At both occurrences of each position the counts of each symbol must agree modulo two. We call this agreement of parities. A single choice at each table gives the original question.
+
+\begin{lemma}\label{tablelift}
+For $\operatorname{char}K\ne q$, a monotone span program for the table problem has at least $b^{\gamma m}/2^{M}$ vectors, for an absolute $\gamma>0$. When $q=2$ the same holds for the relaxation by agreement of parities.
+\end{lemma}
+\begin{proof}
+Put $t=\lfloor m/8\rfloor$. For any $S$ of at most $t$ bits delete the edges touching these bits. Subtract one unit of charge at a vertex of the surviving giant. On the \emph{original} graph the corrected demands admit a flow by solving along a spanning tree. Take its uniform solution law restricted to $S$. Weights exist in $K$ since the fibre size is a power of $q$. Moving the correction within the giant along a path bijects solutions without affecting $S$. The giant for more deletions lies in that for fewer, so all these marginals agree. Any fully specified forbidden local tuple has weight zero, since deleting all incident edges isolates its vertex away from the correction.
+
+There are signed weights $a_z\in K$ on the full Boolean cube having these marginals. Prescribe the average of each squarefree monomial on at most $t$ variables, then extend linearly to all functions using the squarefree monomial basis. Evaluating on point indicators gives the weights. In particular $\sum a_z=1$. Form the multilinear polynomial
+\[
+ P(Z)=\sum_{z\in\{0,1\}^M}a_z
+         \prod_{i:z_i=1} Z_i\prod_{i:z_i=0}(Z_i-1).
+\]
+The top coefficient is one. After fixing a forbidden local tuple, every remaining coefficient of degree $d\ge M-t$ vanishes. Up to sign it is exactly the mass fixing the tuple and setting all other positions outside the monomial to zero, a total of $M-d\le t$ bits.
+
+For global strings $x,y$ of symbols write $h(x_i,y_i)=1$ if $x_i=y_i\ne0$, and zero otherwise. The positive input for $x$ allows just $x|_{S_v}$ at each vertex. The negative input for $y$ allows a tuple $u$ at $v$ if applying $h$ to $u$ and $y|_{S_v}$ gives a valid local bit tuple. A global choice would solve the impossible outflow equations. When $q=2$, even agreement of parities is impossible. Sum the local equations modulo two over the odd number of chosen tuples. Their charges stay unchanged and the bit sums at the ends of each edge agree, a contradiction.
+
+The exact rank here is a count of patterns. Order symbols by placing $0$ below every other symbol, and strings coordinatewise. Write $L_{xz}=[z\le x]$, $S(z)=\{i:z_i\ne0\}$, and let $c_S$ be the monomial coefficients of $P$. Then
+\[
+ A_{xy}=P\big((h(x_i,y_i))_i\big),\qquad
+ A=L\diag(c_{S(z)})L^{\mathsf T},\qquad
+ \rk A=\sum_{c_S\ne0} b^{|S|}\ge b^M.
+\]
+Indeed each monomial counts common lower strings of its support, and $L$ is unit triangular. This is \cite[Theorem~1.2, Definition~4.1]{prspan} for this alphabet and the same incidence factorization used for joint readings in \eqref{congruence13}.
+
+A permission present for $x$ but absent for $y$ fixes the local string of $x$ and forces a violation. Group the columns by the local string of $y$. In the remaining positions all these blocks have the \emph{same} incidence factors. Removing them leaves adjacent diagonal matrices, so the rectangle rank counts the union of their nonzero diagonal supports. It is at most
+\[
+          \sum_{j<M-t}\binom{M-|S_v|}{j} b^j\le 2^M b^{M-t-1}.
+\]
+For each $x$ express the target in available vectors. For each $y$ apply a functional killing its vectors and taking value one at the target. Multiplying the resulting identity by $A_{xy}$ writes $A$ as a sum of row and column scalings of those rectangles, one per vector. Rank subadditivity gives at least $b^{t+1}/2^M$ vectors.
+\end{proof}
+
+\subsection{The number of exact tests}
+A tuple assigning symbol $a$ at position $i$ contributes one at $(i,a)$. Requiring sum zero enforces agreement of parities since each position occurs twice, hence exact agreement for single choices. Lemma~\ref{listtriple} takes side at most $Dmb^w$ with one variable triple per entry, $m$ marks in the exact case and none in the relaxation.
+
+Take $b_0$ so that Lemma~\ref{tablelift} gives $b^{\gamma m/2}$ for $b\ge b_0$. In characteristic two use $q=3$, $m=r$ and $b=\lfloor(n/(Dr))^{1/w}\rfloor$ for large $r\le\delta n$. Small fixed $\delta$ ensures $b\ge b_0$. Pad with forced triples to get $\log s_K=\Omega(r\log(1+n/r))$. Every bit matters since removing it from a perfect matching uncovers a vertex. This supplies the $\log n$ term and covers bounded $r$.
+
+In other characteristics use the relaxation with $q=2$, $b=b_0$ and $m$ a small fixed fraction of $n$, rounded down. It fits side $n/2$, leaving room for $r\le n/2$ marks on forced triples.
+
+\subsection{Perfect matching with disjoint variable triples}
+It remains to handle $r$ at least a fixed positive fraction of $n$. For a parsimonious reduction from exact one-in-three satisfiability to three-dimensional matching see \cite[Proposition~3]{exactsatspan}. Here we arrange for the variable triples to form a matching.
+
+Guess the global symbols and a bit for each table entry. Check that each tuple encountered has its bit set. A zero input forces the corresponding guessed bit to zero. All checks besides these optional restrictions have a Boolean circuit of size $O(m)$ since the alphabet and local arity are bounded. Use exact-one clauses of lengths at most three, allowing negated literals. For example $z=x\wedge y$ has the three clauses
+\[
+                 (\neg x,z,a),\qquad (\neg y,z,b),\qquad (a,b,c).
+\]
+The first two say $x=z+a$, $y=z+b$ in integers, and the last excludes $a=b=1$. All auxiliary values are unique. Negation and forcing the output take clauses of length two and one.
+
+For each guessed input bit add the tautological clause $(x,\neg x)$ so it occurs at least twice. For a variable with $d$ occurrences use first and second vertices $A_i,B_i$ indexed cyclically, and two third vertices per occurrence. At $A_i$ the false choice uses $B_i$, the true choice $B_{i+1}$. Each choice consumes one of the two third vertices so that the remaining one records the truth value of the literal, including its sign. Covering each $B_i$ once forces the same value at every occurrence. To force a guessed bit to zero delete the true choice at its first occurrence. The deleted triples are disjoint.
+
+For a clause of length $k$ add $k$ pairs of first and second vertices. Each pair takes one remaining third vertex. The first pair can take any true token of the clause. For $1\le i<k$ pair $i+1$ can take a false token from position $i$ or $i+1$. A matching exists exactly when there is a single true literal. Given its position, the other choices are forced from the two ends. This proves the conversion, including maximum degree three. The three parts have equal size, twice the number of occurrences.
+
+Use the two exact table families for $q=2,3$ in disjoint union, with $b=b_0$. In either characteristic at least one family gives an exponential lower bound, by fixing the other at a positive input. Mark all first vertices here. Taking $m$ a sufficiently small constant times $r$ leaves room to pad to $n$ with forced triples and mark exactly $r$ first vertices. This proves Theorem~\ref{markedspan}.
+
+The conversion from Boolean circuits preserves counts when the input bits themselves are supplied. Use the original verifier directly, with the input restrictions only on its named inputs. Thus counting perfect matchings is $\#\mathrm P$-complete even with maximum degree three. A fixed verifier for an $\mathrm{NP}$-complete language gives an $\mathrm{NP}$-complete family under optional deletions. Encode an input string by two guessed bits per position constrained to sum to one, and force the incorrect bit to zero by a deletion.
+
+% negatives11
+\subsection{The number of negative inputs}
+
+Suppose that a missing triple also releases vectors. A span program can then use cancellation and both values of a bit. After quotienting by the fixed vectors, let $L_e$ be the span of the vectors released by the absence of triple $e$. Write $k=\dim\sum_e L_e$. Duplicating a vector leaves $k$ unchanged.
+
+\begin{theorem}\label{negativecost}
+Let a span program of size $s$ over any field decide perfect three-dimensional matching on parts of size $n$, allowing both signs. Then
+\[
+        k\ \ge\ n^3-O\bigl(n^2\log(2s)\bigr).
+\]
+In particular if $k\le(1-\delta)n^3$ for a fixed $\delta>0$, then $\log s=\Omega_\delta(n)$.
+\end{theorem}
+
+\begin{proof}
+Let $d=n^3-k$. We may assume $d\ge 12 n^2$ since the claim otherwise follows at once. Reserve $h=\lfloor d/(6n^2)\rfloor$ indices, the same in all three parts. Let $E$ consist of all nondiagonal triples avoiding these indices. Pick $Z\subseteq E$ with $|Z|\le k$ and
+\[
+                         \sum_{f\in Z}L_f=\sum_{e\in E}L_e .
+\]
+Indeed take a minimal such set. Each of its members supplies a vector outside the sum of the others, so the selected vectors are independent. Forbid all of $Z$. From now on the negative test on any triple of $E$ contributes nothing further.
+
+There remain at least $d-3hn^2-n\ge d/3$ triples of $E\setminus Z$. Greedy selection gives a matching of size at least $d/(9n^2)$, since each selection discards at most $3n^2$ candidates. Use these triples for the variable triples of the sparse instance of Theorem~\ref{markedspan} on $n'=\lfloor h/16\rfloor$ vertices per part. We may assume $h$ sufficiently large, again at a cost of $O(n^2)$ in the bound.
+
+Place every other vertex of the instance on reserved indices, respecting the parts. No fixed triple lies wholly among the vertices assigned to variable triples. Indeed at the first vertex of an optional choice the only other triple uses a different second vertex of the same variable, since the variable occurs at least twice. This second vertex belongs to no optional choice. Consequently all fixed triples avoid $Z$.
+
+Let $B$ be the set of at most $3n'$ indices touched so far. Within $B$ the unused vertices in the three parts have equal cardinality. Group them arbitrarily into triples $(i,j,l)$. For each use two fresh reserved indices $a,b$ outside $B$ and add the three forced triples
+\[
+                    (i,a,b),\qquad(a,b,l),\qquad (b,j,a).
+\]
+They cover the three vertices and all six new vertices. At most $9n'$ reserved indices are needed, including those in $B$. Finish with diagonal triples on all untouched indices. Set the padding and the fixed allowed triples to one, keep the variable triples free, and set every other bit to zero. The padding is disjoint from the instance and is forced.
+
+Quotient by all vectors now unconditionally available. All remaining negative vectors die, by the choice of $Z$. We obtain a monotone program of size at most $s$. Hence $\log(2s)=\Omega(n')=\Omega(d/n^2)$, as claimed.
+\end{proof}
+
+Allow a circuit both signs on all but a fixed positive fraction of the inputs. The same placement would give a lower bound by using only a matching of the remaining positions. Proposition~\ref{dense12} uses their density to retain the full exponent $n^{2/3}$. Theorem~\ref{erased12} also allows internal negations.
+
+These arguments leave a specific obstruction to separating $\mathrm P$ and $\mathrm{NP}$. A circuit of polynomial size can read every triple negatively. With independent directions for all missing bits the set $E\setminus Z$ in the proof can be empty. Moreover span programs are themselves a restricted model. Neither conclusion bounds arbitrary polynomial-time computations.
+
+% spread11
+\subsection{A monotone circuit bound for three-dimensional matching}\label{sec:triple-approx}
+
+Keeping only $(i,i,j)$ gives a bound of $\exp(\Omega(\sqrt n))$ for the fully marked problem by Rao's theorem on bipartite perfect matching \cite[Corollary~2]{raospread}. We can do better by retaining all three coordinates. Here monotone circuits use binary AND and OR gates, with arbitrary fan-out.
+
+\begin{theorem}\label{triplespread}
+On three parts of size $n$, any monotone circuit accepting all perfect matchings and rejecting every triple system with a vertex cover of size at most $n/2$ has at least $\exp(\Omega(n^{2/3}))$ gates. In particular this holds for $F_{n,n}$.
+\end{theorem}
+
+We adapt Rao's encoding and circuit approximation \cite[Lemma~5 and \S3]{raospread}. We will use one comparison for covers, equations on vertex labels, binary rank and polynomial words. Call a random set $Z$ $R$-spread if $\Pr(D\subseteq Z)\le R^{-|D|}$ for every $D$.
+
+% comparison15
+\def\comparisonpresent{1}
+\subsubsection{A comparison between positive and negative input laws}
+A short explanation of acceptance is a set of input bits called a \emph{term}. A sample contains the term if all these bits are one. We shall replace many terms by a shorter common part. The point is to pay just once for all replacements of the same length.
+
+Let $x$ have independent coordinates. For each $x$ in an event $B$, designate a set $T(x)$ of at most $w$ coordinates. Retain a random subset $S$ of the coordinates, including each independently with probability $1/2$. Keep $x$ on $S$ and draw fresh independent letters elsewhere to obtain $y$.
+
+\begin{lemma}\label{noiselemma12}
+If for every $x\in B$ we have
+\[
+         \Pr(y\in B,\ T(x)\subseteq S\mid x)\le\epsilon,
+\]
+then $\Pr(B)\le 4^w\epsilon$.
+\end{lemma}
+\begin{proof}
+Put $E(x,S)=\{x\in B,\ T(x)\subseteq S\}$. Conditional on $S$ and $x|_S$, the two vectors $x,y$ are independent with the same law. Thus
+\[
+\begin{aligned}
+ 2^{-2w}\Pr(B)^2
+ &\le \Pr(E(x,S))^2\\
+ &\le \mathbb E\big[\Pr(E(x,S)\mid S,x|_S)^2\big]\\
+ &=\Pr(E(x,S)\cap E(y,S))\le \Pr(B)\epsilon.
+\end{aligned}
+\]
+This proves the assertion, including the case $\Pr(B)=0$.
+\end{proof}
+
+Let $X,Y$ be random sets of bits. Suppose $X$ belongs to a downward closed family of allowed terms (for instance matchings). Obtain $Y$ from independent coordinates $x$. Fix $d\ge1$ such that presence of an allowed $j$-term can be certified, whenever true, by fixing at most $dj$ coordinates. Write $Y'$ for the same construction after the resampling above.
+
+\begin{theorem}\label{comparison15}
+Fix an integer $t\ge1$, $R\ge1$ and an error $\epsilon>0$. Suppose the following hold for $1\le j\le2t$.
+\begin{enumerate}
+\item Each allowed $j$-term has probability at most $(\beta/R)^j$ in $X$, where $0<\beta\le1/16$.
+\item In any family of more than $R^j$ allowed $j$-terms one can select a nonempty subfamily with a common part $D$ of size less than $j$, such that for every $x$
+\[
+ \Pr(D\subseteq Y',\ \text{no selected term in }Y'\mid x)\le \epsilon.
+\]
+\end{enumerate}
+For any monotone circuit $C$ with $s$ binary gates there is a family $F$ with at most $R^j$ allowed terms of each size $j\le t$ and none larger, such that
+\[
+ \begin{aligned}
+ \Pr(C(X)=1)&\le\Pr(F(X)=1)+s\sum_{j=t+1}^{2t}\beta^j,\\
+ \Pr(F(Y)=1)&\le\Pr(C(Y)=1)+2ts\,4^{2dt}\epsilon.
+ \end{aligned}
+\]
+A family accepts if any term is present. If $F$ has no empty term, $\Pr(F(X)=1)\le1/15$. If each allowed $j$-term occurs in $Y$ with probability at least $p^j$ and $2\beta\le p^L$ for $L\ge1$, then
+\[
+                      \Pr(F(X)=1)\le\Pr(F(Y)=1)^L.
+\]
+\end{theorem}
+\begin{proof}
+At inputs use singletons, discarding forbidden ones. The empty family represents zero and the empty term represents one. At OR take the union. At AND form all unions of one term from each parent, discarding forbidden terms. Discarding is exact on $X$ and can only decrease acceptance elsewhere.
+
+At each gate process sizes $j=2t,\ldots,1$. While more than $R^j$ terms remain at this size replace a selected subfamily by its $D$. No term of size $j$ is created during this level. Drop the leftovers of that size if $j>t$. Only this deletion can lose acceptances on $X$, at most $\beta^j$ in probability.
+
+On the event $B$ of new acceptance on $Y$ at this level, remember one present new $D$ and its certificate. If the resampled input also lies in $B$ and retains the certificate, then $D$ is present. Each selected term fails since it belonged to the list at the start of the level. Lemma~\ref{noiselemma12} bounds $\Pr(B)$ by $4^{2dt}\epsilon$. Monotonicity lets us sum only losses on $X$ and gains on $Y$ over the circuit, even with reuse.
+
+For shortest term size $k\ge1$, the two family probabilities are respectively at most $\sum_{j\ge k}\beta^j\le\min(1/15,(2\beta)^k)$ and, under the extra hypothesis, at least $p^k$. The two constant cases are immediate.
+\end{proof}
+We normally take $\epsilon=2^{-12dt}$, so each level costs at most $2^{-8dt}$ on $Y$.
+
+Here is a useful way to check the second condition. From a uniform member $Z$ of the given family choose a largest $D$ with $\Pr(D\subseteq Z)\ge R^{-|D|}$. The strict count gives $|D|<j$. Among members containing $D$, the remainder $Z\setminus D$ is $R$-spread. Indeed divide the strict upper bound for $D\cup A$ by the lower bound for $D$ for every nonempty $A$ disjoint from it. Thus it suffices that $Y'$ contain some possible remainder except with the stated probability. For independent bits of density $p$ one may take $d=1$ and
+\[
+               R=C\log_2(2t/\epsilon)/p\qquad(0<\epsilon\le1/2)
+\]
+by \cite[Lemma~3]{raospread}. Indeed resampled bits are conditionally independent with densities at least $p/2$. For fixed $p$ and our usual error $R=C_p t$ suffices.
+
+\subsubsection{Covering a matching}
+For $d$ parts let $G(W)$ consist of the $d$-tuples meeting $W$.
+\begin{lemma}\label{spreadcover}
+Fix $d\ge2$ and let $t$ be a power of two. Suppose $Z$ is a random matching with $|Z|\le 2t$, $R$-spread for $R\ge C_d t^d$ for a sufficiently large constant $C_d$. If $W$ includes each vertex independently with probability $1/100$, then with probability at least $1-2^{-12dt}$ some matching in the support of $Z$ lies in $G(W)$.
+\end{lemma}
+\begin{proof}
+Maintain, for each original matching $z$, a remainder $P(z)\subseteq z$. Initially $P(z)=z$. Our invariant is that some original matching lies in the union of $P(z)$ and the edges hit so far. In particular an empty remainder proves success.
+
+A round has an integer parameter $h$ and an independent sample $U$ including each vertex with probability $p$. Leave remainders larger than $2h$ unchanged. For each $|P(z)|\le2h$, take a remainder $Y$ of size at most $2h$ with
+\[
+                 Y\subseteq P(z)\cup G(U)
+\]
+minimizing $|Y\setminus G(U)|$. Set $Q(z)=Y\setminus G(U)$. These simultaneous replacements preserve both inclusion $Q(z)\subseteq P(z)$ and the invariant. Break all ties in a fixed order.
+
+Condition on all previous samples. For $h\le a\le2h$ we claim
+\[
+ \Pr_{U,Z}\bigl(|P(Z)|\le2h,\ |Q(Z)|=a\bigr)
+                 \le \left(\frac{C_0 a^{d-1}}{R p^d}\right)^a
+\]
+with $C_0$ depending only on $d$. Write $D=Q(z)$ on this event. Mark every vertex independently with probability $1/2$ and give each a uniform independent colour from $a$ colours. We ask that within $Y$ exactly the vertices of $D$ are marked, and that the edges in $D$ are monochromatic with distinct colours. The conditional probability is at least
+\[
+                   2^{-2dh}a!/a^{da}\ \ge\ (c_0/a^{d-1})^a .
+\]
+
+Fix the marks and colours. Given $U'=U\cup V(D)$, where $V(D)$ is the vertex set of $D$, take the first old remainder of size at most $2h$ lying in $G(U')$ with the following property. Each edge is either wholly unmarked, or else it is wholly marked, monochromatic and contained in $U'$. Such a remainder exists by the choice of $Y$. Every one of its edges missing $U$ lies in $D$. Indeed it meets $V(D)$, so is wholly marked, lies in $U'$ and has a single colour. Inside $V(D)$ each colour identifies just one edge. Thus the recovered remainder lies in $G(U)\cup D$, and by minimality of $Y$ it contains all of $D$.
+
+For this $U'$ there are at most $2^{2h}$ possible subsets $D$ of the recovered remainder. Each determines $U=U'\setminus V(D)$. The probability of sampling $U$ is at most $p^{-da}$ times the probability of sampling $U'$. Also $D\subseteq z$, which costs at most $R^{-a}$ by spreadness. Sum over $U'$, average over marks and colours, then divide by the marking probability bound. This proves the claim.
+
+Run stages $h=t,t/2,\ldots,1$. At each stage use $t/h$ rounds with $p=\eta h^{1-1/d}/t$. For small enough fixed $\eta$ the sum of all sampling probabilities is at most $1/100$, since $\sum_h h^{-1/d}$ is bounded. We may enlarge the union of the samples to obtain $W$. With $C_d$ sufficiently large, summing the claim over $a$ bounds the probability of $|P(Z)|\le2h,\ |Q(Z)|\ge h$ by $2^{-32dh}$. By Markov's inequality the chance that more than a $2^{-16dh}$ fraction of the original mass has this property is at most $2^{-16dh}$. This estimate holds after every history. Hence the probability that all rounds of a stage exceed that fraction is at most $2^{-16dt}$.
+
+Except with probability at most $2^{-12dt}$, choose one good round at each stage. Remainders never increase. Outside a total mass at most $\sum_h2^{-16dh}<1$, the remainder shrinks below $h$ by the chosen round of each stage. At $h=1$ it is empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{triplespread}]
+More generally the exponent in $d$ fixed parts is $(d-1)/d$. Take $X$ a uniform perfect matching and $Y=G(W)$ with independent vertex density $1/(50d)$. Then $\Pr(|W|>n/2)\le 1/25$. Lemma~\ref{spreadcover} holds at density $1/(100d)$ too by decreasing $\eta$.
+
+Apply Theorem~\ref{comparison15} to matchings. With $R=C_dt^d$ the lemma gives the second condition since each resampled vertex has at least half its original density. A specified $j$-matching occurs in $X$ with probability
+\[
+                 (n(n-1)\cdots(n-j+1))^{1-d}\le (2/n)^{(d-1)j}
+                 \qquad(j\le2t\le n/2)
+\]
+by using $d-1$ independent permutations. Choose $t$ a power of two of order $n^{(d-1)/d}$ small enough for $\beta=R(2/n)^{d-1}\le1/16$. For $s<2^t$ both errors tend to zero. Acceptance of all perfect matchings forces an empty term, hence acceptance of $Y$ with probability tending to one, a contradiction.
+\end{proof}
+
+Padding by forced triples gives the same exponent with $r$ in place of $n$ for $F_{n,r}$. A small vertex cover alone need not rule out an odd selection, so this argument does not replace the odd-cut bound when $r=0$.
+
+% internalnot
+\subsection{Internal negation gates}\label{sec:internalnot}
+
+We now count NOT gates even when their arguments are computed by other gates. Write $H_n=F_{n,n}$ for perfect three-dimensional matching, or equivalently the fully marked case of Theorem~\ref{triplecost}. Its inputs are the $N=n^3$ permissions. All logarithms in this subsection have base two. A first bound comes from restricting the input to smaller instances of the same question. Theorem~\ref{transfernot} improves it by changing the question encoded in each block.
+
+\begin{theorem}\label{internalnot}
+Suppose a circuit for $H_n$ uses $q$ NOT gates and $s$ binary AND or OR gates. Then, whenever $n/2^{q/3}$ is sufficiently large,
+\[
+                  \log(s+q)\ \ge\ \Omega\!\left((n/2^{q/3})^{2/3}\right).
+\]
+Consequently any polynomial-size family for $H_n$ requires at least
+\[
+                    \log N-\tfrac92\log\log N-O(1)
+\]
+NOT gates. The last constant may depend on the polynomial size bound.
+\end{theorem}
+
+\begin{proof}
+Here is a selector we shall use twice. For any $a$ of the three parts, $H_{(at+1)m}$ contains the OR of $t^a$ independent copies of $H_m$ by restriction, preserving the sum of their counts. Compare the choice of blocks in \cite[Lemmas~3.1 and~3.2]{dellmarx}.
+
+In each selected part replace vertex $i$ by a centre $c_i$ and leaves $v_{i,1},\ldots,v_{i,t}$. For each label $j$ take fresh vertices $B_i,C_i$ in the other two parts. Allow only
+\[
+             (B_i,C_i,v_{i,j}),\qquad (B_i,C_{i+1},c_i)
+\]
+at $B_i$, reading indices cyclically. Covering the $C_i$ once forces agreement over $i$. Covering the centres forces exactly one label to use the second choice. Precisely its leaves remain free. Each selected part has thus added $tm$ vertices in every part. Use independent input bits on all triples of leaves and unchanged vertices, forbidding everything else. Choosing the free labels selects one table and forces the outside matching uniquely.
+
+Take $a=3$. This even fits side $(6t-2)m$ by forced padding. With $t=\lceil2^{q/3}\rceil$ and $m=\lfloor n/(3t+1)\rfloor$, Cruz's reduction \cite{cruznot} gives a monotone circuit for $H_m$ of size at most $s+\max(q-1,0)$. We recover the exact gate count for arbitrary disjuncts in Lemma~\ref{freeze12} below. By Theorem~\ref{triplespread} it needs at least $\exp(\Omega(m^{2/3}))$ gates. This proves the first assertion. For polynomial size we get $n/2^{q/3}=O((\log N)^{3/2})$, including the case when this ratio is bounded.
+Taking logarithms proves the second assertion.
+\end{proof}
+
+Karde\c{s} proves bounds within $O(\log\log N)$ of $\log N$ for explicit monotone families in $\mathrm P$ and in the $\mathrm{NP}$-complete class \cite[Theorems~1.1 and~1.2]{kardesnot}. Here the full input table of perfect three-dimensional matching supplies the independent copies. There is a precise reason to distinguish a loss of order $\log\log N$ from a constant loss. By \cite[Theorem~1.3]{kardesnot}, for every fixed $c\ge1$, every monotone family in $\mathrm P/\mathrm{poly}$ has polynomial-size circuits using at most $\lceil\log N\rceil-c$ negations for all sufficiently large $N$. Thus a superpolynomial lower bound for $H_n$ at that budget would give $\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$, implying $\mathrm P\ne\mathrm{NP}$. The restriction above has $m=O(1)$ at that budget, so it cannot give this conclusion.
+
+In fact there is a limit to \emph{any} use of independent copies by restriction in this last step. If $2^q$ copies of a monotone function each use $b$ essential bits then $b\le N/2^q$. Listing its minimal accepting sets gives a monotone circuit of size at most $O(b2^b)$. For $q\ge\log N-\log\log N-O(1)$ this is polynomial in $N$. Thus even an optimal monotone bound for the smaller function cannot yield a superpolynomial bound in that range by this reduction alone.
+
+% eth11
+\subsection{Time bounds under the exponential time hypothesis}
+
+Here we record the size of a reduction from sparse three-literal satisfiability. For the relation with unrestricted clause density see the sparsification lemma of Impagliazzo, Paturi and Zane \cite{ipz16}. The recent subexponential counting algorithm of Anthropic \cite[Theorem~1]{cr:ethc} precludes the earlier inference of optimality from the exponential time hypothesis.
+
+\begin{proposition}\label{ethpower}
+Fix a rational $0<\beta\le1$ and put $r=\lceil n^\beta\rceil$. A sparse three-literal formula on $m$ variables reduces in polynomial time to $F_{n,r}$ with
+\[
+                         r\log(1+n/r)=\Theta(m).
+\]
+Thus a time bound on decision transfers to sparse satisfiability at this scale, with a polynomial term for building the instance.
+\end{proposition}
+\begin{proof}
+For $\beta=1$, the conversion to disjoint variable triples above turns a formula with $m$ variables and $O(m)$ clauses into an instance of side $O(m)$, with every input available. We may pad to a fixed linear size.
+
+Let $\beta<1$. Partition the variables into blocks of at most $b$ variables, and separately partition the clauses into blocks of at most $b$ clauses. Give each block an exact list. A variable block offers all assignments, a clause block all assignments to its variables satisfying its clauses. Put one coordinate at each occurrence of a variable. Both incident blocks place the proposed value of the variable there. A total of zero modulo two says precisely that the proposals agree. Thus the resulting instance is feasible exactly for satisfiable formulas.
+
+Take $b=\max(1,\lfloor a\log_2 m\rfloor)$ with $0<3a<1/\beta-1$. There are $r_0=\Theta(m/\log m)$ lists. Including supports, their total size is $O(m2^{3b})$. Set $n=\lceil r_0^{1/\beta}\rceil$. The triples produced by Lemma~\ref{listtriple} fit in $o(n)$ vertices per part. Pad with disjoint forced triples and mark $r-r_0$ of the new first vertices. Now $r\log(1+n/r)=\Theta(m)$ and the entire reduction takes polynomial time. An algorithm taking time $T(n,r)$ would decide the original formula in time $T(n,r)+m^{O(1)}$.
+\end{proof}
+
+For $\beta<1$ the reduction uses just one exact test per block, however many assignments the block offers. Charging a separate exact test for each alternative would lose the logarithmic factor. The logarithm records the number of bits in a block. The reduction transfers any improvement, but establishes no unconditional time lower bound. An exponential lower bound for general algorithms on this family would separate $\mathrm P$ from $\mathrm{NP}$.
+
+% metric11

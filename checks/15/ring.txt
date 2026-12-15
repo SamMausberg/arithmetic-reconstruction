@@ -1,0 +1,8 @@
+9 orbits of 4 planes. Gaussian coefficients modulo 81
+Basis degrees in the four inertia weights
+0 4 4 4 4 4 4 4 4
+1 1 1 5 5 5 5 5 5
+2 2 2 2 2 2 6 6 6
+3 3 3 3 3 3 3 3 3
+All coefficients included. All 108 generator products integral.
+Five defining relations vanish mod 3. The seventh power is zero, the sixth is nonzero.

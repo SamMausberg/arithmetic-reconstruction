@@ -1,0 +1,320 @@
+\newcommand{\price}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\CC}{\mathbb C}
+
+\noindent
+Suppose we prescribe the parities of some entries of a rational matrix, requiring only these entries to have odd denominator. How small can its rank be? Reduction of a rank factorization can fail even when just one entry is left free. For example,
+\[
+                  \begin{pmatrix}2&1\\1&1/2\end{pmatrix}
+\]
+has rank one. Prescribe the parities of its three integral
+entries. Every binary completion then has determinant one and
+rank two. Over the rationals the free entry $1/2$ makes the
+determinant vanish. We ask
+what happens when the prescribed entries come from a character
+table.
+
+\section{Character tables specified modulo one prime}
+
+Let $K$ be a number field, $\mathfrak p$ a prime above $p$, and $k$ its residue field. Let $W$ be an $N$ by $N$ matrix over $\OO_{K,\mathfrak p}$ reducing to the full character table of a finite abelian group of order $N\ge2$. Thus $p\nmid N$ and the characters take values in $k$. Put $m=\log N$, with all logarithms binary. Fix any embedding of $K$ into $\CC$.
+
+\begin{theorem}\label{lift:main}
+Suppose $W=L+S$ over $\CC$, with $\rk L\le N^a$ and $|\supp S|\le N^{1+b}$, where $0\le a,b\le1$. Put $\alpha=\arccos a$ and $\beta=\arcsin b$. If $\beta<\alpha$, then
+\begin{equation}\label{lift:arc}
+ m\left(1-\cos\frac{\alpha-\beta}{2}\right)
+ \le \cos\frac{\alpha+\beta}{2}+\sin\frac{\alpha+\beta}{2}.
+\end{equation}
+The bound holds in the Zariski closure of these sums. For $W\otimes I_t$ the same assertion holds with $\rk L\le tN^a$ and at most $N^{1+b}$ nonzero blocks of order $t$ in $S$.
+\end{theorem}
+
+In particular, let a matrix of rank $r$ over $K$ be integral at $\mathfrak p$ off an exceptional set of entries and agree there with the character table after reduction. Fill the exceptional positions with integral lifts. The theorem applies with rank $r$ and the given exceptions. No bound on a pole is needed.
+
+The proof combines two results of OpenAI. The first prices a product of shared indices in the presence of an error divisible by an even integer \cite{atg}. We pass from this result to an arbitrary prime, including a ramified prime of a number field. The second recovers the price of a matrix from two successive operations on a pair of registers \cite[Lemma~2.3 and Proposition~2.4]{ff}. We explain the passage between these arguments, since the first gives a supremum over spectral planes.
+
+\section{Products of wires}
+
+Use ordinary complex spectral planes as in \cite{plane,atg}. At a fixed placement of the legs write $H(T)$ for the price in one plane and $\price(T)$ for its supremum over all planes. It suffices to take homogeneous planes. Indeed
+\cite[Lemma~5.1 and its proof]{plane} gives the homogeneous
+price $\lim_{s\to\infty}H(T;sx)/s$ for placements $x$.
+The quotient increases with $s$ by convexity, so this price
+dominates the original one. A wire of dimension $q$ between points at distance $d$ costs $d\log q$. Sharing one $q$-valued label at all points of a finite set $S$ costs $\Delta(S)\log q$, where $\Delta$ is half the perimeter of the convex hull, equal to the length for a segment. Prices add on tensor products in each plane and cannot increase under local linear maps. In particular
+\begin{equation}\label{lift:sum}
+ \price\left(\sum_{j=1}^s T_j\right)
+ \le \max_j \price(T_j)+\Delta(S)\log s
+\end{equation}
+on common output sites $S$. We omit zero summands. The supremum is unchanged under automorphisms of $\CC$, since transporting scalar coefficients by an automorphism permutes the spectral planes.
+
+\begin{lemma}\label{lift:wires}
+Let $Y$ be a product of wires whose segments all contain a common point $o$, and let $w$ be the sum of their prices. If $T$ is an integer tensor with $T\equiv Y\bmod p$ for any prime $p$, then $\price(T)=w$.
+\end{lemma}
+\begin{proof}
+Supplying all indices from $o$ costs $w$, for an arbitrary tensor of this format. In OpenAI's modular approximation theorem \cite[Theorem~8.1]{atg} the excess $\chi$ is therefore zero, also for every power of $Y$. We recall the resulting estimate. For an even $D$, write
+\[
+ Y^{\otimes n}=Z+L+G,\qquad
+ D^BZ,\ D^{-Q}G\ \text{integral},\qquad B\ge0,\ Q\ge1.
+\]
+Set $u=\log(1+3\|L\|_F/\|Y^{\otimes n}\|_F)$, $v=B/(B+Q)$ and $\theta=1-u-v$. If $\theta>0$, the cited theorem gives
+\[
+     \theta(nw-\price(Z))\le\Delta(S)\,\mathsf h(\theta,u,v),
+\]
+where $\mathsf h$ is Shannon entropy. The existence of the required modular plane is proved in the same paper. For $p=2$ take $n=1$, $Z=T$, $D=2$, $B=0$, $Q=1$ and $L=0$.
+
+For $p$ odd write $Y=T+pE$. In $(T+pE)^{\otimes n}$ keep
+the terms with at most three occurrences of $pE$, calling their sum
+$X$. Take $D=2p$, $B=Q=2$ and
+\[
+ \lambda=1-p^{-2},\qquad Z=\lambda X,\quad L=(1-\lambda)Y^{\otimes n},
+       \quad G=\lambda(Y^{\otimes n}-X).
+\]
+Indeed $p^4\mid Y^{\otimes n}-X$ entrywise and
+$4\mid p^2-1$. Thus $v=1/2$ and $u\le\log(4/3)<1/2$.
+The estimate gives $\price(Z)\ge nw-O(1)$, while \eqref{lift:sum}
+on $O(n^3)$ terms gives $\price(Z)\le n\price(T)+3w+O(\log n)$.
+Divide by $n$ and take the limit.
+\end{proof}
+
+\section{A swap after reduction}
+
+Let $u,v$ be unit vectors. At the four sites $(u,v,-v,-u)$ a weighted swap has entries
+\[
+          c_{xy}\,\mathbf1_{x'=y}\mathbf1_{y'=x},\qquad
+          1\le x,y,x',y'\le N,\quad c_{xy}\ne0.
+\]
+The equality of two labels need hold only after reduction.
+
+\begin{lemma}\label{lift:swap}
+If $T$ over $\OO_{K,\mathfrak p}$ reduces to a weighted swap, then $\price(T)=4m$ at these sites.
+\end{lemma}
+\begin{proof}
+The upper bound supplies all four indices from the origin. Clear denominators of $T$ by one element of $\OO_K\setminus\mathfrak p$, absorbing its residue into the weights. This does not change any complex price.
+
+Take $b$ copies. We copy the two words of labels to the origin by integer maps which succeed on consistent inputs. We detail the cost, following \emph{Copying on consistent inputs} in \cite{atg}. Encode a word by $\lceil bm\rceil$ bits and pad to blocks of $h$ bits. For one word let $i,j$ be the block readings at its two endpoints. Introduce fresh indices $a,d$ at the endpoints and $g$ at the origin, each ranging from $0$ to $2^h-1$. Test $g=i+d-a$ in each block and impose two more equalities across all blocks of that word,
+\[
+       \sum(g^2-i^2-2jd+2ia)=0,\qquad
+       \sum(d^2-a^2)=0.
+\]
+When $i=j$ the first sum is $\sum(g-i)^2$, so $g=i$ and $d=a$ in each block. Each common value $a$ remains free. Even on inconsistent inputs the tests give integer indicators.
+
+Each equality is the vanishing of a sum of local integers of magnitude $O(2^h)$ for a block test and $O_h(b)$ for either aggregate test. On $[-M,M]$ the zero indicator is a linear combination of $2M+1$ functions $r^s$ of the integer $s$, by a Vandermonde system with distinct positive bases $r$. Each exponential factors locally. Thus one block uses a shared label of $h+O(1)$ bits on its two endpoints and the origin. The aggregate tests cost $O_h(\log(b+1))$ bits. The returned wire has $h$ bits per block, with exactly the same price per bit as the shared label on the three collinear points.
+
+At the origin multiply by an integral lift of the inverse product of the $b$ weights, using the two copied words, and sum out the copies. Assign arbitrary integral multipliers to unused codes. Call the result $V$. Modulo $\mathfrak p$ it consists of the two original word wires and all returned wires. Denote their product by $Y_b$ and the total price of the returned wires by $R_b$. The construction gives
+\[
+ \price(V)\le b\price(T)+R_b+O(bm/h+1)+O_h(\log(b+1)).
+\]
+The interpolation only implements the zero tests. Their complete matrices have entries zero or one, so $V$ is integral.
+
+Choose a $\Z$-linear map $\ell:\OO_K\to\Z$ whose reduction modulo $p$ factors through $k$ by a linear functional $k\to\F_p$ sending $1$ to $1$. Such a map exists by lifting the values on an integral basis. Then $\ell(V)\equiv Y_b\bmod p$. The complexification of $\ell$ is a linear combination of the $[K:\mathbb Q]$ embeddings of $K$. Each embedding extends, relative to the chosen one, to an automorphism of $\CC$. Hence \eqref{lift:sum} bounds $\price(\ell(V))$ by $\price(V)+\Delta(S)\log[K:\mathbb Q]$. Lemma~\ref{lift:wires} gives $\price(\ell(V))=4bm+R_b$. Cancel $R_b$, divide by $b$, and let first $b$ and then $h$ tend to infinity.
+\end{proof}
+
+\section{The rectangle price of the lifted phase}
+
+The phase of $M$ acts by $e_x\otimes e_y\mapsto M_{xy}e_x\otimes e_y$. Write $P_M(w,h)$ for the supremum price of its tensor on a rectangle of width $w$ and height $h$, with the two copies of $x$ on the left and the two copies of $y$ on the right.
+
+\begin{proposition}\label{lift:rectangle}
+For the matrix $W$ of Theorem~\ref{lift:main},
+\[
+                P_W(w,h)=m\bigl(h+\sqrt{w^2+h^2}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+For the upper bound share each label on its two corners and the centre, and apply the matrix entries there. This works for every matrix.
+
+Over $k$, two character phases with separate changes of basis on the registers realize a weighted swap \cite[Lemma~2.3]{ff}. Indeed translations are diagonal in a character basis, so the first phase implements $(x,y)\mapsto(x,y+x)$ and the second subtracts the new second register from the first. Negating the first result gives $(y,x+y)$. Diagonalizing the translation by $y$ on the second output, with the inverse basis change on the first input, gives a weighted swap. Lift the separate maps and the second phase entry by entry to $\OO_{K,\mathfrak p}$, and take the first phase to be $W$. The composite $T$ satisfies Lemma~\ref{lift:swap}.
+
+We give the force argument of \cite[Proposition~2.4]{ff} to specify the use of the supremum. Choose planes in which $H(T)$ tends to $4m$ at $(u,v,-v,-u)$. In each plane the price is sublinear in the positions and is the support function of its compact set of forces. A force $(g_i)$ means that $\sum_i g_i\cdot x_i$ is a lower bound at every placement $(x_i)$. The forces sum to zero by translation invariance. Moving an index of dimension $q$ along a wire bounds its force by $\log q$.
+
+A force of the composite lifts to forces on the phases cancelling at each internal leg. Indeed, at arbitrary common positions of matched legs the sum of the two prices bounds the price of the contraction. The sum is the support function of the compact convex image obtained by adding forces at matched legs. Separation places the external force, extended by zeros, in that image. Separate maps can be absorbed on the phase legs by monotonicity.
+
+Divide forces by $m$. External forces attaining the chosen prices tend to $(u,v,-v,-u)$ since each has norm at most one. On a subsequence the phase forces tend to
+\[
+            (u,v,-a,-b),\qquad (a,b,-v,-u),\qquad a+b=u+v .
+\]
+After grouping the two legs of either one label, a phase has tensor rank at most $N$, by summing over the other label. Thus the partial sums of the three normalized forces in any cyclic order lie in a disk of radius $1/2$. Indeed the normalized price is bounded by half the triangle perimeter, the support function of triples $(z_i-z_{i-1})_{i\bmod 3}$ with $|z_i|\le1/2$. In the first phase use partial sums $0,u,u-a$, in the second $0,-u,b-u$. Both $a,b$ lie in the disk with diameter $[0,u]$. Their midpoint $(u+v)/2$ lies on its boundary, so $a=b=(u+v)/2$.
+
+Write $A,B,A',B'$ for the input and output sites in register order. At $(Ru,Rv,A',B')$ the limiting first force gives a normalized lower bound
+$2R-(u+v)\cdot(A'+B')/2$. To make this move from the original sites, copy a label at $X,X'$ to $Rz$ and erase it at $X$. The normalized cost is at most
+\[
+      \tfrac12\bigl(|Rz-X|+|Rz-X'|-|X-X'|\bigr)
+\]
+by the copying inequality \cite[(2.1)]{ff}. Subtract both costs and let $R$ tend to infinity. The supremum of the normalized first price is at least
+\[
+      \tfrac12\bigl(|A-A'|+|B-B'|+u\cdot(A-B')+v\cdot(B-A')\bigr).
+\]
+Take $u,v$ along the indicated diagonals, choosing any direction for a zero difference. This proves the formula. The contraction and the lift of forces were taken within each plane.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lift:main}]
+In the proof of \eqref{mid} the only use of the character table
+was to attain the upper bound for the price of a rectangle.
+Proposition~\ref{lift:rectangle} gives precisely this equality
+for $W$. In detail, take $\theta=(\alpha+\beta)/2$ and
+$(w,h)=(\cos\theta,\sin\theta)$. The two splits bound the price
+of either summand by $m(h+\cos((\alpha-\beta)/2))$, whereas
+$P_W=m(h+1)$. Forming the sum costs at most $w+h$ extra by
+\eqref{lift:sum}, giving \eqref{lift:arc}. The spectral sublevels
+are closed \cite[Lemma~2.1]{plane}.
+
+For blocks the same observation applies to the adjusted price
+of Theorem~\ref{arc:blocks}. Subtracting $w\log t$ removes
+exactly the extra wire in $W\otimes I_t$. The two axis readings,
+normalized rank and block support, hold for every matrix.
+\end{proof}
+
+\begin{corollary}\label{lift:linear}
+The lower bound of Theorem~\ref{arc:vector} holds for $W\otimes I_t$. With states of length $t_i$ and fan-in $b_i\ge1$ it requires
+$\sum_i t_i\lceil\log b_i\rceil=\Omega(tN\sqrt m)$, allowing unique-solution feedback and a linear image of one message at each output.
+\end{corollary}
+\begin{proof}
+Write $J$ for the sum. The time expansion in the proof of Theorem~\ref{arc:vector} works for every transfer matrix. It places the transfer tensored with $I_d$ in the closure of sums of rank at most $J$ and support at most $N2^d$ in blocks of order $td$. Take $d=\lfloor\sqrt m/2\rfloor$. If $J\le2^{-11}tdN$, the rank parameter is $a=1-11/m$. Inequality \eqref{lift:arc} requires
+\[
+        b\ge (\sqrt{22}-2\sqrt2-o(1))/\sqrt m ,
+\]
+by expanding the cosine at zero, whereas $b=d/m$ is available.
+\end{proof}
+
+\section{Common sums modulo four}
+
+A list of $r$ common sums has the form $\sum_i c_i x_i$ with $c_i\in G=(\Z/4\Z)^r$ and $x_i\in\{0,1\}$. For each output $j$ a decoder sees this vector and a fixed set $S_j$ of input bits. We place no restriction on its function of these data.
+
+\begin{proposition}\label{lift:character}
+Partition columns in an abelian group $H$ into three lists $U,V,W$.
+Suppose subset sums from $V$ cover $H/2H$, and subset sums of
+the doubled columns of each of $U,W$ cover $2H$. A parity of the
+input bits can be decoded from their sum $\sum_i c_ix_i$ if and only
+if its coefficients are $\chi(c_i)$ for a homomorphism
+$\chi:H\to\F_2$.
+\end{proposition}
+\begin{proof}
+A character suffices. Conversely write $q$ for taking a subset sum
+modulo $2H$ and $l$ for the required parity, both additive under
+symmetric difference. Suppose a subset contains all of $U$ and
+has $q=0$. Change signs on some columns of $U$ to make the sum
+zero in $H$. Its positive and negative parts have equal sums, so
+the decoder gives $l=0$. The same holds with $W$ in place of $U$.
+
+Choose $B\subseteq V$ with $q(B)=q(U)$. Comparing $U\cup B$
+with $U\cup(B\mathbin{\triangle}B')$ for any $B'\subseteq V$ with
+$q(B')=0$ shows that $l$ on $V$ factors through a character of
+$H/2H$. Subtract this character from the required parity.
+It now vanishes on $V$. For any subset of $W$, adjoin all of
+$U$ and enough of $V$ to make $q=0$. Comparing with the empty
+subset of $W$ proves vanishing on $W$. Interchange $U,W$.
+\end{proof}
+
+Two generating lists alone need not suffice. In $(\Z/4)^2$ take
+$e_1,e_2$ and $e_1+2e_2,e_2+2e_1$. Equal sums force the last
+two bits either both to change or both to stay fixed. Otherwise
+one of the first bits must change by two. So the last two bits'
+parity is recoverable, yet a character killing $e_1,e_2$ is zero.
+
+\begin{lemma}\label{lift:decoder}
+If the outputs are $Ax$ over $\F_2$, then for every $t>0$ the
+matrix $2A$ modulo four agrees with a matrix product of inner
+dimension at most $(5+4t)r$ outside at most $(1+1/t)|S_j|$
+entries of each row $j$.
+\end{lemma}
+\begin{proof}
+Put $f(K)=\log|K|+2\log|2K|$. Starting at $K=G$, whenever
+a proper subgroup $H<K$ leaves fewer than
+$(1+t)(f(K)-f(H))$ current columns outside it, discard those
+columns and replace $K$ by $H$. The discarded set $E$ has size
+at most $(1+t)f(G)=4(1+t)r$.
+
+For each row remove also $S_j$ and repeat with multiplier one.
+If this ends at $H\le K$, the second discard costs at most
+$\delta=f(K)-f(H)$. Together with $S_j$ it accounts for at least
+$(1+t)\delta$ columns by the first stopping rule.
+Thus $\delta\le |S_j|/t$.
+
+On the surviving columns take the binary matroids of residues
+in $H/2H$ and of doubles in $2H$, the latter twice.
+For any sublist generating $L\le H$, its three rank deficits
+in these spaces sum to
+\[
+     \log[H:L+2H]+2\log[2H:2L]\le f(H)-f(L).
+\]
+At least this many columns lie outside the sublist, by the second
+stopping rule. Matroid union \cite[Theorem~4]{union} therefore
+gives three disjoint bases. Allocate unused columns arbitrarily.
+Proposition~\ref{lift:character} applies with every deleted bit
+set to zero.
+
+Extend $2\chi:H\to\Z/4$ to $G$. To adjoin an element $g$ of
+order $d$ modulo the current subgroup, its value $z$ must solve
+$dz=(2\chi)'(dg)$ for the current extension. This is possible
+since the right side is killed by $4/d$. Each extension supplies
+a row of $r$ coefficients on the original sums. Correct $E$ with
+one extra coordinate per column.
+\end{proof}
+
+\paragraph{Six generating sets.}
+There is a second way of finding the character. It costs $25r$
+coordinates and allows $2|S_j|$ exceptions per row. The advantage
+is that one sees additivity directly, by representing $h,h'$ and
+$h+h'$ on disjoint sets of columns.
+
+In the proof of Lemma~\ref{lift:decoder} take $t=1$ and replace
+$f(K)$ by $6\log|K|$. This discards at most $24r$ columns in
+common and at most $|S_j|$ more after removing $S_j$. In the
+residue matroid $M$ on the survivors $I$, every subspace of
+$H/2H$ of codimension $a$ misses at least $6a$ columns. Equivalently,
+\[
+ |J|\ge6\big(\rk M-\rk_M(I\setminus J)\big),
+ \qquad\text{or}\qquad 5|J|\le6\rk_{M^*}(J)\quad(J\subseteq I).
+\]
+By Edmonds' partition theorem \cite{lift:ed}, five parallel copies
+of each element of $M^*$ split into six independent sets. Each
+element is missing from exactly one. Hence their complements in $I$
+partition the columns into six lists spanning $H/2H$.
+
+Pair the lists. Each pair represents every $h\in H$ by a signed
+sum. Take the whole first list and enough of the second to match
+$h$ modulo $2H$, then change signs on the first to correct the
+difference. Its doubles span $2H$. Every signed relation gives
+zero parity, since the positive and negative parts give identical
+decoder inputs. Comparing representations on distinct pairs thus
+defines a function $\chi(h)$ independently of the pair and the
+representation. Use the three pairs as above to get additivity,
+and compare each column with a pair avoiding it. This gives
+$\chi(c_i)=A_{ji}$, so the same extension and correction finish the proof.
+
+\begin{theorem}\label{lift:helpers}
+Let $N=3^d$, $m=\log N$, and $D_a(u,v)=\mathbf1_{u\cdot v=a}$
+on $\F_3^d$. For $D_1x$ over $\F_2$, if the average of $|S_j|$
+is at most $2^{C\sqrt m}$ for fixed $C\ge0$, then
+\[
+                \liminf_{d\to\infty}\frac rN
+                    \ge \frac15\,2^{-(C+2\sqrt2)^2/2}.
+\]
+In particular $\diag(D_0,D_1)$ requires $\Omega(N)$ sums when
+every $|S_j|\le2^{\sqrt m/4}$, by setting the first input block to zero.
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{lift:decoder} take $t=1/m$. Lift the factors to
+integers, multiply and divide by two. Correct the exceptional
+entries to obtain a rational matrix $M$ integral at two and
+reducing to $D_1$. Let $P$ negate the row index and $\omega$
+be a primitive cube root. Since $PD_1=D_2$,
+\[
+        \mathbf J+\big((\omega-1)I+(\omega^2-1)P\big)M
+\]
+reduces to the ternary character table above two. Here $\mathbf J$
+is all ones. The rank budget is $(5+4/m)r+1$ and the support
+budget at most $2(1+m)N2^{C\sqrt m}$.
+
+If the rank budget were at most $N2^{-s}$ infinitely often for a
+fixed $s>(C+2\sqrt2)^2/2$, take $a=1-s/m$ and
+$b=C/\sqrt m+\log(2(1+m))/m$ in Theorem~\ref{lift:main}.
+Then $\sqrt m(\alpha-\beta)\to\sqrt{2s}-C>2\sqrt2$.
+Inequality~\eqref{lift:arc} gives $(\sqrt{2s}-C)^2/8\le1$,
+a contradiction.
+\end{proof}
+
+One can also work directly with the two diagonal blocks. Apply
+the six-list argument, lift and correct the two blocks separately,
+obtaining $W_0,W_1$. Then
+$\omega^2\mathbf J+(1-\omega^2)W_0+(\omega-\omega^2)W_1$
+has the required reduction, with budgets $50r+1$ and
+$4N2^{\sqrt m/4}$. As in Corollary~\ref{lift:linear},
+$50r+1\le 2^{-11}N$ is impossible for large $N$.
+Both arguments use fixed local sets and additive shared information.

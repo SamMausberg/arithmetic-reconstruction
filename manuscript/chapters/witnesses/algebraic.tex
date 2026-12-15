@@ -1,0 +1,172 @@
+\section{Several algebraic proportions}\label{fw:sec:alg}
+
+The Fibonacci recurrence singles out one proportion. We can
+prescribe finitely many at once by changing the recurrence.
+The algebraic numbers enter only in choosing a positive integer
+matrix. They need not lie in the field of the substitutions.
+
+\begin{theorem}\label{fw:thm:algebraic}
+Let $0<\alpha_1<\cdots<\alpha_b<1$ be real algebraic numbers.
+There is a single finite system of integer noncommutative polynomial
+equations, with output polynomials $P_h$ and effective integers
+$C_h$, such that over every field
+\[
+ \big|\rk P_h-\alpha_h N\big|\le C_h\delta\quad (1\le h\le b).
+\]
+Here $\delta$ is the sum of all equation error ranks. There are
+substitutions in growing dimensions with $\delta$ bounded, every
+variable a partial permutation and the outputs nested coordinate
+projections.
+\end{theorem}
+
+\subsection{A positive integer recurrence}
+Start with a strictly positive integer matrix $M=(m_{ij})$ of
+size $r$, diagonalizable over $\C$, with simple Perron eigenvalue
+$\lambda>1$ and every other eigenvalue of modulus less than one.
+Normalize its positive right eigenvector $v$ by $\sum v_i=1$.
+
+Take variables $T,E_1,\ldots,E_r$ subject to
+\[
+ \sum_i E_i=I,\qquad E_i E_j=\mathbf1_{i=j}E_i,\qquad TE_i=E_iT.
+\]
+For each row $i$ prepare $m_{ij}$ slots of type $j$. Let $Q_i$
+be block diagonal with $TE_j$ in each slot of type $j$, and $T_i$
+block diagonal with $T$ in every slot. Use block rows $U_i,A_i$
+and columns $J_i,B_i$ with separate size-$N$ variables per slot.
+Require
+\begin{equation}\label{fw:eq:general}
+ E_iU_i=U_i,\quad U_iJ_i=E_i,\quad U_i=A_iQ_i,\quad
+ B_iU_i=Q_i,\quad TU_i=U_i T_i .
+\end{equation}
+Each block equation stands for the equations on its individual
+blocks. The sum $\delta$ of their error ranks bounds the error
+of the whole block matrix.
+
+Let $x_{\ell,i}=\rk(T^\ell E_i)$ and $L=\max m_{ij}$. Compare
+\[
+ T^\ell E_i,\quad T^\ell U_i,\quad U_iT_i^\ell,\quad Q_i T_i^\ell .
+\]
+The argument for \eqref{fw:eq:gold} gives
+\begin{equation}\label{fw:eq:rec}
+ \|x_\ell-M x_{\ell+1}\|_\infty\le(1+L\ell)\delta .
+\end{equation}
+The final blocks $TE_jT^\ell$ cost at most $\ell$ times the respective
+commutator error per copy. The other comparisons use the errors
+in \eqref{fw:eq:general} with coefficients at most $\max(1,\ell)$.
+
+For a subset $H$ of types put $P_H=\sum_{i\in H}E_i$, $\alpha=\sum_{i\in H} v_i$
+and $u^{\mathsf T}=\mathbf1_H^{\mathsf T}-\alpha\mathbf1^{\mathsf T}$.
+Since $u^{\mathsf T}v=0$, the rows $u^{\mathsf T}M^\ell$ decay
+exponentially. Iterating \eqref{fw:eq:rec}, with $\|x_\ell\|_\infty\le N$,
+bounds $|u^{\mathsf T}x_0|$ by
+\[
+ \delta\sum_{\ell\ge0}(1+L\ell)\|u^{\mathsf T}M^\ell\|_1 .
+\]
+For the selected $E_i$ let $R$ be their block row and $C$ their
+block column. The product $CR$ differs from their block diagonal
+by rank at most $\delta$, and $CP_H$ differs from $C$ by rank
+at most $\delta$. Hence
+\[
+ 0\le \sum_{i\in H}x_{0,i}-\rk P_H\le2\delta .
+\]
+For all types $CR$ has rank at most $N$ and $\sum E_i$ differs
+from $I$ by rank at most $\delta$. Thus $|\sum_i x_{0,i}-N|\le\delta$.
+For $C_H$ we may use any integer exceeding
+\[
+ 3+\sum_{\theta\ne\lambda}\|u^{\mathsf T}\Pi_\theta\|_1
+ \left(\frac1{1-|\theta|}+\frac{L|\theta|}{(1-|\theta|)^2}\right)
+\]
+where the sum is over distinct other eigenvalues and $\Pi_\theta$
+are their spectral projectors. This is effective by arithmetic
+with algebraic numbers.
+
+\subsubsection{Realizing the recurrence by chains}
+Use $r$ coordinate summands $X_i$ with projections $E_i$. Take
+the chain counts of length at least $\ell+1$ on these summands
+to be
+\[
+ c_\ell=M^{k-\ell}\mathbf1\quad(0\le\ell\le k),\qquad c_\ell=0\quad(\ell>k).
+\]
+They are nonincreasing coordinatewise since $M\mathbf1\ge\mathbf1$.
+On $\im Q_i$ the induced action of $T_i$ has counts $\sum_j m_{ij}(c_{\ell+1})_j$.
+They equal $(c_\ell)_i$ except for one missing vector in the last
+layer. Embed equivariantly in $X_i$ with codimension one, extending
+the embedding by zero to $A_i$. Put $U_i=A_iQ_i$, let $B_i$ be
+the inverse of the embedding on its image and zero on a coordinate
+complement and $J_i$ a partial right inverse of $U_i$. Only $U_iJ_i=E_i$
+misses one coordinate per type. Thus $\delta=r$ and $N=\sum_\ell\mathbf1^{\mathsf T}c_\ell$
+tends to infinity.
+
+\subsection{Choosing the integer matrix}
+Let $K=\Q(\alpha_1,\ldots,\alpha_b)$ have degree $d$. Write its real algebra as
+\[
+ K\otimes_\Q\R=\R\times W,
+\]
+with the specified real embedding first and the other real and
+complex factors collected in $W$. Write $1=(1,u_*)$ and $e_*=(1,0)$.
+
+We need a $\Q$-basis $c_i$ of $K$ with positive first coordinates
+summing to one, $\sum_i c_i=1$, and positive real coefficients
+for $e_*$ in that basis. In addition the rational coefficients
+in $\alpha_h=\sum_i t_{hi}c_i$ must satisfy $0<t_{1i}<\cdots<t_{bi}<1$
+for each $i$.
+
+For $d>1$ choose affinely independent $q_i\in W$ with $\sum q_i=0$.
+Start with the real basis $(1/d,u_*/d+R q_i)$ for large $R$. The
+coefficients of any fixed $(a,w)$ converge to $(a,\ldots,a)$ since
+they sum to $da$ and the corresponding combination of the $q_i$
+is $(w-au_*)/R$. All the required strict inequalities hold for
+sufficiently large $R$. Approximate the first $d-1$ elements by
+elements of $K$, dense in the real algebra by rational coordinates.
+Choose the last to make the sum one. Independence and the inequalities
+persist. For $d=1$ use the unit.
+
+Put $t_{0i}=0,t_{b+1,i}=1$ and let $q$ clear denominators of the
+differences $t_{hi}-t_{h-1,i}$. If $\Lambda=\sum\Z c_i$, choose
+$a>0$ integral with $a\Lambda\Lambda\subseteq\Lambda$, by clearing
+the product coefficients. Then $\beta\in qa\Lambda$ implies $\beta\Lambda\subseteq q\Lambda$.
+
+There are $\beta\in qa\Lambda$ arbitrarily close to $m e_*$ for
+arbitrarily large positive integers $m$. Indeed take a convergent
+subsequence of the classes of $j e_*$ in the compact quotient
+by this lattice, then subtract terms far apart along the subsequence.
+The positive index differences tend to infinity while their classes
+tend to zero.
+
+Define $M_0$ by $\beta c_i=\sum_j (M_0)_{ij}c_j$. Its entries
+are divisible by $q$. Its eigenvalues are the embeddings of $\beta$,
+since multiplication splits over $\C$. The chosen eigenvalue tends
+to infinity and all the others tend to zero. Moreover $M_0/m$
+tends to the matrix for multiplication by $e_*$ in the row convention,
+namely $v_0w^{\mathsf T}$ with $(v_0)_i=c_i^{(0)}$ the first coordinate
+and $w$ the coefficient vector of $e_*$. Both are strictly positive.
+Thus we can choose $M_0$ positive with the required spectrum and
+normalized right eigenvector $v_0$.
+
+Finally split each type into $b+1$ parts. Let $R_*$ send $y$ to
+the coordinates $(t_{hi}-t_{h-1,i})y_i$ indexed by $(i,h)$, and
+$S_*$ sum the parts of each type. We have $S_* R_*=I$. The matrix
+\[
+ M=R_* M_0 S_*
+\]
+has positive integer entries, acts on $\im R_*$ as a conjugate
+of $M_0$, and vanishes on the complementary kernel of $S_*$. Its
+normalized Perron vector is $R_*v_0$. The sum over parts with
+second index at most $h$ is exactly $\alpha_h$. These nested subsets
+prove Theorem \ref{fw:thm:algebraic}. The strict choices can be
+found by enumerating rational bases and lattice elements with
+algebraic sign tests.
+
+\subsection{A cubic example}
+For $\eta=\sqrt[3]{2}$, take
+\[
+ M=\begin{pmatrix}1&1&1\\2&1&1\\2&2&1\end{pmatrix}.
+\]
+Its Perron vector is proportional to $(1,\eta,\eta^2)^{\mathsf T}$
+with eigenvalue $1/(\eta-1)$, and the other eigenvalues have modulus
+less than one. The first component after normalization is $\eta-1$
+and the first two sum to $\eta^2-1$. One set of partial permutations
+approximates both proportions. Taking the block diagonal of any
+one $P_h$ and $C_h$ copies of each error polynomial gives the
+algebraic assertion of Theorem \ref{fw:thm:conseq} by Theorem
+\ref{fw:thm:trans}.

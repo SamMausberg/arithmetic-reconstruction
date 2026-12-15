@@ -1,0 +1,989 @@
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Kcat}{\mathsf K}
+\newcommand{\Acat}{\mathsf A}
+\newcommand{\Pcat}{\mathsf P}
+\newcommand{\Mod}{\mathsf{Mod}}
+
+\noindent
+Take two short exact sequences. Identify the last nonzero term
+of one with the first nonzero term of the other to make an exact
+complex. Vary just that identification. In comparing two such
+complexes, an isomorphism on the common term may extend across
+only one of the sequences. We arrange that a joint isomorphism
+exists precisely when two given pairs of matrices are
+simultaneously similar.
+
+\section{Two fixed short exact sequences}\label{splice}
+
+Let $F$ be any field and $R=F[x,y]/(x,y)^2$. Write $V=F^n$,
+$W=V^3$ and $T=V^4$. The two pairs of overlapping windows are
+\[
+\begin{array}{ll}
+ l_x(a,b,c)=(a,b,c,0), & l_y(a,b,c)=(0,a,b,c),\\
+ r_x(a,b,c,d)=(a,b,c), & r_y(a,b,c,d)=(b,c,d).
+\end{array}
+\]
+These give two $R$-modules. On $L=W\oplus T$ let $z=x,y$ act
+from the first summand to the second by $l_z$, killing the
+second. On $D=T\oplus W$ do the same with $r_z$. We also use
+$W,T$ alone as modules killed by $x,y$.
+
+A map of vector spaces $P:V\to V'$ gives the same map on
+each coordinate, denoted by $P^{[j]}$ on $j$ copies.
+\begin{lemma}\label{windows}
+Every module map $D\to D'$ acts on the submodule $W$ by
+$P^{[3]}$ and on the quotient $T$ by $P^{[4]}$ for one $P$.
+For $L\to L'$ the same conclusion holds with submodule and
+quotient interchanged. In both cases any map of vector spaces
+from the first summand to the second may be added.
+\end{lemma}
+\begin{proof}
+The second summand is both $xD+yD$ and the common kernel of $x,y$,
+and likewise for $L$. For $D$ let $B=(B_{ij})$ act on $W$.
+The first three block rows of the map on $T$ are $(B\ \ 0)$
+and the last three are $(0\ \ B)$. Equality on the overlap
+forces $B_{21}=B_{31}=B_{32}=B_{12}=B_{13}=B_{23}=0$
+and $B_{11}=B_{22}=B_{33}$. Transposition proves the other
+assertion. The extra maps compose to zero with both actions
+on either side.
+\end{proof}
+
+For $X,Y\in\End_F(V)$ put
+\[
+ g=g_{X,Y}=\begin{pmatrix}1&X&Y\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+Write $\pi:L\to W$ and $q:D\to T$ for projection on the first
+summand, $j:T\to L$ and $i:W\to D$ for the second inclusions.
+Form the exact complex in degrees $1$ to $4$
+\begin{equation}\label{complex}
+ A(g)\colon\qquad T\xrightarrow{j}L
+       \xrightarrow{d_g=i g\pi}D\xrightarrow{q} T .
+\end{equation}
+The two short exact sequences are fixed, down to their maps.
+
+\begin{proposition}\label{ff}
+Chain maps $A(g_{X,Y})\to A(g_{X',Y'})$ up to homotopy are
+naturally the linear maps $P:V\to V'$ satisfying
+\[
+                    PX=X'P,\qquad PY=Y'P.
+\]
+This identification respects composition.
+\end{proposition}
+\begin{proof}
+On the two copies of $W$ the maps are $Q^{[3]}$ and $P^{[3]}$
+by Lemma~\ref{windows}. The middle square says
+\begin{equation}\label{middle}
+                 P^{[3]} g=g' Q^{[3]}.
+\end{equation}
+The diagonal gives $P=Q$, and the first row gives the two
+equations. Conversely such a $P$ acts coordinate by coordinate
+throughout. A homotopy changes neither map on $W$. In fact
+at $L$ the correction is $j'h^2+h^3d_g$
+and at $D$ it is $d_{g'}h^3+h^4q$. Both induce zero since maps
+$D\to L'$ take $W$ into $j'T'$. The two remaining maps
+$W\to T'$ and $T\to W'$ from Lemma~\ref{windows} can be
+removed by taking $h^2$ through $\pi$ and $h^4$ through $i'$.
+\end{proof}
+
+\subsection{A pair with fixed sum and intersection}
+Already in $L\oplus D$ take
+\[
+                  L\oplus0,\qquad \{(a,d_g a): a\in L\}.
+\]
+Each member is carried to the other by a shear.
+Their sum is $L\oplus iW$ and their intersection is $jT\oplus0$
+for every $g$. The two labelled pairs are isomorphic precisely
+under simultaneous similarity of $X,Y$.
+Indeed a map preserving the first member has blocks
+$\left(\begin{smallmatrix}a&b\\0&c\end{smallmatrix}\right)$.
+The second member imposes $cd_g=d_{g'}(a+bd_g)$.
+The term $d_{g'}bd_g$ vanishes by the common kernel calculation.
+For an isomorphism $a,c$ are invertible, so
+\eqref{middle} gives the assertion in both directions.
+
+\subsection{Invariants of module tests}\label{X:probes}
+For a complex $A$, test its cohomology after applying
+$\Hom_R(N,-)$ or $\Hom_R(-,N)$, keeping the induced maps as
+$N$ varies. In the second case use homology with arrows reversed.
+For \eqref{complex} \emph{all} these functors are independent
+of $g$.
+
+Indeed for $\Hom_R(N,-)$ the first two groups vanish by left
+exactness. At $D$ the group is
+\[
+ \Hom_R(N,W)\big/g\pi\Hom_R(N,L).
+\]
+Apply $g^{-1}$ to identify it with the answer for $g=1$.
+At the last term only $q$ enters. In the reverse test the same
+argument applies to the reversed short exact sequences.
+At $L$, for instance, one gets
+$\Hom_R(W,N)/(\Hom_R(D,N)i g)$ and precomposes by $g^{-1}$.
+All identifications commute with maps of $N$.
+
+A test by a complex can use more information. Even maps from
+$A(1)$ up to homotopy ask for vectors annihilated by both $X$
+and $Y$, by Proposition~\ref{ff}. In general, retaining all
+complexes as tests and the maps between tests recovers the
+object up to homotopy. Evaluate a natural isomorphism and its
+inverse on the two identity maps. Naturality makes the resulting
+maps inverse to one another.
+
+\section{Compatibility on a common quotient}\label{edge}
+
+We now make four submodules out of the same data. Give each of
+the four vertices of a tetrahedron a copy of $T$, each of its
+six edges a copy of $W$ and each of its four faces a copy of $T$.
+Let $M_g$ be the direct sum of these vector spaces. On oriented
+cells use the alternating boundary $\partial$ and let $z=x,y$
+act by
+\begin{equation}\label{action}
+ \underbrace{F^4\otimes T}_{\text{faces}}
+ \xrightarrow{\ \partial_2\otimes r_z\ }
+ \underbrace{F^6\otimes W}_{\text{edges}}
+ \xrightarrow{\ \partial_1\otimes l_z g^{-1}\ }
+ \underbrace{F^4\otimes T}_{\text{vertices}}
+ \longrightarrow0 .
+\end{equation}
+All four products of two actions vanish since
+$\partial_1\partial_2=0$. Let $K_i$ contain precisely the
+cells avoiding vertex $i$, with their full coefficient spaces.
+These are submodules. For fixed $n$ the ambient dimension
+is $50n$ and each member has dimension $25n$.
+
+\begin{theorem}\label{tetra}
+Changing $X,Y$ preserves the isomorphism type of each deletion
+of one member, including its ambient module. Each deletion
+admits a decomposition of the module into summands of which
+the three members are sums. The lattice generated by all
+four is distributive.
+
+For every chain in the labelled lattice there is an ambient
+module isomorphism taking the whole chain to its counterpart.
+Two fixed chains taken together, or the four members taken
+together, determine exactly the simultaneous similarity
+class of $X,Y$.
+\end{theorem}
+
+\begin{proof}
+Sums and intersections amount to unions and intersections of
+sets of cells closed under taking subfaces. Conversely the
+subfaces of the cell $S$ form $\bigcap_{i\notin S}K_i$,
+so every such set occurs.
+
+Delete the member at $e$. For each nonempty subset $S$ of the
+other three vertices use the pair $eS,\partial(eS)$, where $eS$
+now denotes an oriented cell. For the full tetrahedron keep just
+its boundary, and also keep $e$ alone. These vectors are a basis
+in the cell spaces, since $\partial(eS)=S-e\partial S$,
+with the empty face as boundary of a vertex.
+Members $K_i$, $i\ne e$, keep just the blocks avoiding $i$.
+The singleton and the final boundary carry $T$. The pairs
+carry $L$ for $|S|=1$ (change edge coordinates by $g^{-1}$)
+and $D$ for $|S|=2$. Hence the whole deletion is fixed.
+
+For a chain the edge coordinates form a flag in $F^6$.
+Choose a complement $B$ to $\ker\partial_1$ splitting this
+flag. One can lift a basis adapted to the image flag,
+lifting each vector at its first occurrence. Act by
+$1\otimes g'g^{-1}$ on $B\otimes W$ and use the identity
+elsewhere, including on $(\ker\partial_1)\otimes W$.
+This intertwines \eqref{action}, since
+$\im\partial_2\subseteq\ker\partial_1$. It preserves the flag.
+
+For the two chains use the following notation. A digit denotes
+a vertex. A string denotes a cell \emph{with} its subfaces.
+Addition of cells means sum of the associated submodules.
+Take
+\begin{equation}\label{X:flags}
+ \begin{split}
+    2 &\subset 1+2 \subset 12,\\
+    13+23 &\subset 13+23+12 \subset 123 .
+ \end{split}
+\end{equation}
+The first flag, modulo its first step, gives the maps
+$l_zg^{-1}$ from edge $12$ to vertex $1$, up to a common sign.
+The second, modulo its first step, gives the maps $r_z$ from
+face $123$ to edge $12$. The two copies of this edge
+are identified by inclusion, since $12\cap(13+23)=1+2$.
+A simultaneous comparison has to give the same map $B$
+on both. The second flag forces $B=P^{[3]}$ and the first
+forces $g'^{-1} B g=Q^{[3]}$ by Lemma~\ref{windows}.
+This is \eqref{middle}. Conversely an invertible intertwiner
+gives an isomorphism on every cell. 
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\s in {0/1,2.15/2,4.30/3,7.50/4,9.65/5,11.80/6}{
+ \begin{scope}[shift={(\x,0)}]
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (1.48,0);
+ \coordinate (c) at (.74,1.24);
+ \ifnum\s=6\fill[black!13] (a)--(b)--(c)--cycle;\fi
+ \draw[black!50,densely dotted] (a)--(b)--(c)--cycle;
+ \ifnum\s>3\draw[semithick] (a)--(c)--(b);\fi
+ \ifnum\s=3\draw[very thick] (a)--(b);\fi
+ \ifnum\s>4\draw[very thick] (a)--(b);\fi
+ \ifnum\s>1\fill (a) circle (1.7pt);\fi
+ \fill (b) circle (1.7pt);
+ \ifnum\s>3\fill (c) circle (1.7pt);\fi
+ \ifnum\s=3\node[below] at (a) {$1$};\node[below] at (b) {$2$};\fi
+ \ifnum\s=5\node[below] at (a) {$1$};\node[below] at (b) {$2$};
+ \node[above] at (c) {$3$};\fi
+ \ifnum\s=1\node at (1.815,.36) {$\subset$};\fi
+ \ifnum\s=2\node at (1.815,.36) {$\subset$};\fi
+ \ifnum\s=4\node at (1.815,.36) {$\subset$};\fi
+ \ifnum\s=5\node at (1.815,.36) {$\subset$};\fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{The two flags in \eqref{X:flags}. Dotted sides are absent. On the left the last step adds the
+edge $12$. On the right the second step adds the same edge.
+The two induced maps on its coefficient space have to agree.}
+\label{fig:commonedge}
+\end{figure}
+
+\subsection{Integral realizations with fixed linear maps}\label{integral}
+Take $F=\F_p$ and $n\ge1$. On modules killed by $p$ the
+Dieudonn\'e operators are linear, with
+$\mathsf F\mathsf V=\mathsf V\mathsf F=0$. Imposing
+$\mathsf F^2=\mathsf V^2=0$ gives just the ring $R$ of Section~\ref{splice}
+\cite[Definition~2.13]{gou}. Use the covariant equivalence,
+namely the contravariant Dieudonn\'e functor composed with
+Cartier duality \cite[Ch.~III, \S1.4, Theorem~1, Proposition~5.1,
+\S5.2, Corollary~2 to Proposition~5.3 and \S6.1]{font14}. Both group and dual are connected
+since the operators are nilpotent and duality exchanges them.
+The equivalence preserves sums, intersections and exact sequences.
+
+Write $G$ for the resulting commutative group scheme and $H_A$
+for the subgroup corresponding to a lower ideal $A$ of nonempty
+proper cells. Thus $|G|=p^{50n}$, and each $K_i$, now regarded
+as a subgroup, has order $p^{25n}$. Put $O=\F_p[[\pi]]$.
+
+\begin{theorem}\label{hopf}
+There is a labelled diagram of finite flat commutative group
+schemes over $O$, one node per lower ideal, starting at the
+constant lift of $G$. All arrows become isomorphisms after
+inverting $\pi$. The special kernel from the initial node to
+node $A$ is $H_A$. As $X,Y$ vary the following data are fixed.
+\begin{enumerate}
+\item The entire diagram of finite free modules of functions,
+including the linear maps.
+\item The isomorphism type as a group scheme diagram on any
+chain of ideals, with the initial node included.
+\item The same type on the sublattice generated by any three
+of the $K_i$, with the initial node included.
+\end{enumerate}
+The full diagram, or just the two chains \eqref{X:flags} together
+with their initial node, determines precisely the simultaneous
+similarity class of the matrix pair.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal D(H)=\OO(H)^*$ be the algebra of distributions
+with its convolution product, $J(H)$ the augmentation ideal.
+For a cell $S$ of size $s$ set
+\[
+ B_S=H_{\downarrow S}/H_{(\downarrow S)\setminus\{S\}},
+ \qquad h_S=\max\{d:J(B_S)^d\ne0\}.
+\]
+Each $B_S$ is fixed up to isomorphism, since its module is
+the single cell with zero operators. Its distribution algebra
+is local since the dual is connected. Choose positive integers
+$c_1,c_2,c_3$ with $c_t>2c_s h_S$ for $t<s$, independent
+of the matrices.
+
+Write $A_{\le s}$ for the cells in $A$ of size at most $s$.
+Inside $\mathcal D(G)\otimes\F_p((\pi))$ take the algebra
+\begin{equation}\label{integralorder}
+     \mathcal D_A=
+     (\mathcal D(G)\otimes O)
+         [\,\pi^{-c_s}J(H_{A_{\le s}}):1\le s\le3\,].
+\end{equation}
+It is finite over $O$ by nilpotence of $J(G)$, free by
+torsion freeness and stable under the Hopf operations. In fact
+the reduced coproduct of an augmentation element of a subgroup
+lands in the tensor square of its own augmentation ideal.
+Use the dual orders as functions. For $A\subseteq A'$ the
+inclusion $\mathcal D_A\subseteq\mathcal D_{A'}$ gives the
+arrow from $A$ to $A'$.
+
+To read all linear maps simultaneously, use the product basis
+of the proof of Theorem~\ref{unify13}, (\ref{scale15}). At $S$ take
+the unit and an augmentation basis adapted to the powers of
+$J(B_S)$. Lift a vector of degree $d$ to
+$J(H_{\downarrow S})^d$, possible by surjectivity. Products
+of one lift per cell give a basis of $\mathcal D(G)$. Add cells in any order extending inclusion. At each step the
+Cartier dual of the inclusion is a finite flat quotient with kernel
+$B_S^\vee$. On functions the enlarged distribution algebra is
+therefore finite flat over the preceding one. The latter is local
+since the dual is connected. The module is thus free and its fibre
+at the augmentation is $\mathcal D(B_S)$. The chosen lifts form
+a basis by Nakayama's lemma. The same proof applies to every lower
+ideal.
+
+A product of degrees $d_S$ is scaled in $\mathcal D_A$ by
+\[
+                       \pi^{-\sum_{S\in A} c_{|S|}d_S}.
+\]
+These scaled products belong to \eqref{integralorder} by the
+choice of lifts. They span an algebra. On multiplying two
+factors at $S$, the expansion on $\downarrow S$ either retains
+at least the sum of their degrees at $S$ or involves a nonunit
+at some proper subcell. For $S\in A$ the latter contributes
+at least $c_t>2c_s h_S$ at a smaller size $t$. For $S\notin A$
+the inputs at $S$ carry no weight. Reduce repeated factors in
+decreasing order of size. Finally every augmentation basis
+product for $H_{A_{\le s}}$ has weight at least $c_s$,
+so this span contains all the generators. This gives the
+same simultaneous matrices of inclusions for all $g$.
+
+Under reduction from the constant distribution algebra precisely
+the products of positive weight die. Those are also precisely
+the basis products killed by projection to
+$\mathcal D(G/H_A)$, by the basis on $A$ and counting dimensions.
+Dualizing proves the kernel assertion.
+
+The chain and deletion comparisons in Theorem~\ref{tetra}
+preserve the grading by cell size. For a deletion, change
+coordinates on the $eS$ edges, keeping the boundary spaces
+fixed. They therefore carry each required $H_{A_{\le s}}$ to
+its counterpart. Formula \eqref{integralorder} gives the desired
+integral isomorphisms. A simultaneous conjugacy acts on every
+cell, hence lifts on the full diagram. Conversely reduction at
+the initial node of a joint comparison identifies the special
+kernels. Apply the two flags in Theorem~\ref{tetra}.
+\end{proof}
+
+More than $p^{n^2}$ nonisomorphic diagrams have
+the same listed data. There are $p^{2n^2}$ pairs and an orbit
+has size at most $|\GL_n(\F_p)|<p^{n^2}$. The quadratic order
+of the logarithm in $\ell=\log_p|G|$ is best possible for
+the underlying four subgroups. In a fixed group over $\F_p$
+killed by $p$ there are at most $p^{4\ell^2}$ quadruples,
+since every subspace of the module is the image of a linear
+endomorphism. This upper bound concerns subgroup data only.
+
+At the special fibre the subspaces $\OO(G/K_i)$ even agree
+by one linear map, hence by its tensor powers at every
+positive exponent. Indeed these subspaces are the images
+on functions after reduction. The linear diagram keeps
+these images but forgets the Hopf operations.
+
+\section{A complex for any number of submodules}\label{equivsec}
+
+The boundary calculation is part of an equivalence of categories.
+It explains how a whole complex can be present in a list of
+submodules whose proper sublists are easy to describe.
+
+Let $R$ now be any ring with identity. A tuple $X$ consists of
+a left module $M$ and $k\ge2$ labelled submodules $K_i$, $i\in I$.
+A morphism is a module map carrying members into their counterparts.
+For $T\subseteq I$ and a module $U$ let $P_T(U)$ have ambient
+module $U$, with $K_i=0$ for $i\in T$ and $K_i=U$ otherwise.
+Call a direct sum of such tuples \emph{split}. Require of $X$
+that deleting any single member gives a split tuple.
+Over a field, a split tuple is exactly a coordinate list. Group the
+basis vectors by the labels at which they are absent. Over rings
+the direct summand requirement is stronger than distributivity of
+the lattice generated by a deletion. Even $p\Z/p^2\Z$ alone in
+$\Z/p^2\Z$ generates a distributive lattice and has no complement.
+
+Write $\Acat_k$ for this category and $[\Pcat_k]$ for the
+ideal of maps factoring through sums of $P_T(U)$ with
+$\varnothing\ne T\subsetneq I$. These two exclusions matter.
+For nonempty $S$ put $F_X(S)=\bigcap_{i\notin S}K_i$, including
+$F_X(I)=M$. Use the complexes in degrees $1,\ldots,k$
+\begin{equation}\label{complexes}
+ C^r(X)=\bigoplus_{|S|=r}F_X(S),\qquad
+ Q^r(X)=\bigoplus_{|S|=r-1} M\Big/\sum_{i\in S} K_i .
+\end{equation}
+Differentials are inclusions and projections, respectively, with
+the sign of deleting the new index from the ordered target.
+Thus $C$ omits the empty subset, and $Q$ omits the full subset.
+These conventions retain the common intersection in degree one
+and the common quotient in degree $k$ as cohomology.
+
+\begin{theorem}\label{equiv}
+Both $C$ and $Q$ induce naturally isomorphic equivalences of
+additive categories
+\[
+          \Acat_k/[\Pcat_k]\ \simeq\
+           \Kcat^{[1,k]}(R\text{-}\Mod).
+\]
+The right side consists of all complexes of left modules in the
+indicated degrees, with chain maps modulo homotopy.
+The result restricts to finite length modules.
+\end{theorem}
+
+Two qualifications help interpret the statement.
+The quotient identifies maps whose difference factors as indicated.
+It need not distinguish tuples differing by coordinate summands.
+Conversely the right side retains nonsplit exact complexes.
+Replacing homotopy equivalences by quasi-isomorphisms would
+send every complex \eqref{complex} to zero.
+
+\subsection{The simplex complex}
+
+Let $A$ be a complex as on the right, with differential $d$.
+For $\varnothing\ne S\subseteq I$ use generators and relations
+\begin{equation}\label{presentation}
+ [B,a],\quad \varnothing\ne B\subseteq S,\quad a\in A^{|B|},
+       \qquad [B,db]=[\partial B,b]\quad
+          (|B|\ge2,\ b\in A^{|B|-1}).
+\end{equation}
+The symbol is linear in the coefficient and alternating in the
+ordering of $B$. Extend it by addition to formal boundaries.
+Denote this module by $E(A)(S)$.
+
+For each $e\in S$ there is a direct sum description
+\begin{equation}\label{X:normal}
+ E(A)(S)=\bigoplus_{e\in B\subseteq S}[B,A^{|B|}].
+\end{equation}
+Use the augmented boundary, so the boundary of a vertex is the
+empty face. Writing $e$ first, eliminate any $B$ avoiding $e$ by
+\[
+                  [B,a]=[eB,da]+[e\partial B,a].
+\]
+For a singleton $B$ the last term is $[e,a]$.
+No symbol with empty index is needed. This reduction respects the
+relations containing $e$ by construction. For the other relations
+the two reductions coincide since $d^2=\partial^2=0$.
+Inclusions of nonempty subsets give split inclusions of modules
+by using the same $e$.
+
+Use $E(A)(I)$ as ambient module and
+$E(A)(I\setminus\{i\})$ as member $i$.
+The corresponding intersections are exactly $E(A)(S)$ for
+nonempty $S$, by fixing $e\in S$ in \eqref{X:normal}.
+That description also splits the deletion of member $e$. It uses
+only the terms of $A$. No differential remains in this deletion.
+Permuting vertices acts on the construction with the signs
+of the reordered subsets. Hence a comparison of two such tuples
+permitting a permutation can always be made label preserving.
+
+For \eqref{complex} identify the terms as $Z_r\oplus Z_{r+1}$,
+where $(Z_1,\ldots,Z_5)=(0,T,W,T,0)$ and
+$d(a,b)=(b,0)$. This is a vector space description. At $L$
+use $(t,w)\mapsto(g^{-1}w,t)$ and at $D$ use $(w,t)\mapsto(t,w)$.
+The symbols $[B,(0,b)]$ are then independent cell coordinates
+with coefficients $Z_{|B|+1}$. Indeed
+$[B,(a,0)]=[\partial B,(0,a)]$ and this substitution respects
+all relations. The two module actions become exactly
+\eqref{action}. Thus the example of Section~\ref{edge} is
+$E(A(g))$.
+
+\subsection{Comparing the intersection and quotient complexes}
+
+There is a natural bijection
+\begin{equation}\label{adjunction}
+    \Hom(E(A),X)=\{\text{chain maps } A\longrightarrow C(X)\}.
+\end{equation}
+A tuple map sends $[B,a]$ into $F_X(B)$, and the relation in
+\eqref{presentation} is the chain map equation in component $B$.
+Write $\eta_A:A\to CE(A)$ for the map whose $B$ component is
+$a\mapsto[B,a]$, using the fixed ordering of $I$.
+
+For $Q$ choose one full ordering $i_1,\ldots,i_k$ of $I$.
+Use it as the sign order as well. In degree $r$ send $a$ to
+the single slot $S=\{i_1,\ldots,i_{r-1}\}$ by
+\begin{equation}\label{quotmap}
+   \theta_A(a)_S=[i_r,S;a]\pmod{\sum_{i\in S}K_i},
+\end{equation}
+where $[i_r,S;a]$ means $[i_r i_1\cdots i_{r-1},a]$.
+Only the next prefix survives under the differential.
+In that slot $[i_{r+1},S\cup\{i_r\};da]$ reduces to
+$[i_1\cdots i_r,a]$, as every other face misses a required
+index. This is the image of \eqref{quotmap} with sign
+$(-1)^{r-1}$. Thus $\theta_A:A\to QE(A)$ is a chain map.
+
+\begin{lemma}\label{unit}
+Both $\eta_A$ and $\theta_A$ are homotopy equivalences.
+\end{lemma}
+\begin{proof}
+For a proper nonempty $T$, $C(P_T(U))$ is supported on the
+supersets of $T$ and $Q(P_T(U))$ on its subsets.
+Each is a cube of identity maps with a free direction,
+respectively an index outside $T$ and one inside $T$.
+Removing that index with its incidence sign when present,
+and giving zero otherwise, is a contraction.
+
+It suffices to check the two comparisons for complexes with one
+term. Indeed cut a complex into its successive degree truncations
+using a subcomplex supported in the highest remaining degree.
+The sequences are split in each degree after $CE$ and $QE$ by
+\eqref{X:normal}. For $Q$ at $S$ choose $e\notin S$.
+Each $K_i$ with $i\in S$ occupies just the slots avoiding $i$,
+so the quotient retains the $B$ containing $S\cup\{e\}$.
+The maps in either description act term by term on the
+retained coefficients. For such split sequences
+the usual long exact sequence can be used to test homotopy
+equivalences. Apply the complex of maps from any bounded complex
+$H$ before taking cohomology. Exactness is preserved, and
+degree zero gives chain maps modulo homotopy. A bijection for
+every $H$ gives an inverse by testing identities.
+
+Write $E_r(U)$ for $E$ on one term $U$ in degree $r$.
+For $1\le r<k$ use
+\begin{equation}\label{simplexsequence}
+  0\longrightarrow E_{r+1}(U)
+   \longrightarrow\bigoplus_{|B|=r}P_B(U)
+   \longrightarrow E_r(U)\longrightarrow0 .
+\end{equation}
+The first map sends a symbol to its boundary, the second
+sends a cell to its symbol. This is the sequence obtained from
+the two-term identity $U\xrightarrow{1}U$ in degrees $r,r+1$.
+Indeed the degree $r+1$ symbols can be eliminated by
+\eqref{presentation}. Hence both $C$ and $Q$ give sequences split
+in each degree, with contractible middle complex.
+
+For $C$ the connecting map sends $\eta$ in degree $r$ to $\eta$
+in degree $r+1$. Lift each symbol to its cell and the differential
+at a new slot is exactly its boundary. For $Q$ it sends $\theta$
+to $\theta$ up to sign. The next prefix contains the single lifted
+cell, which is the sole surviving face of the next boundary.
+These calculations also hold in the map complexes just described,
+by precomposition. Equivalently, given a degreewise splitting, the
+off-diagonal differential is the connecting map to the shifted
+first complex. It is a homotopy equivalence when the middle
+complex contracts, by the same test. Start at $r=k$ for $C$ and
+at $r=1$ for $Q$, and induct in opposite directions.
+In the first case only the full subset contributes.
+In the second, all the vertex symbols agree, all members
+are $U$, and only the empty subset contributes. Both
+initial comparisons are identities.
+\end{proof}
+
+\subsection{Recovering the tuple from its complex}
+
+We record why contractibility is enough here over a general ring.
+For a diagram $U(S)$ on nonempty subsets let $C_J(U)$ be the
+alternating complex restricted to nonempty subsets of $J$.
+We allow $U$ to have module maps in place of inclusions.
+
+\begin{lemma}\label{kernel}
+Suppose that for each $e$ the part of $U$ on $S\ni e$ is
+a direct summand of a split diagram, meaning a sum of diagrams
+constant on $S\supseteq T$ and zero elsewhere.
+If $C_I(U)$ contracts, $U$ is a sum of $P_T$ with
+$\varnothing\ne T\subsetneq I$, viewed on nonempty subsets.
+\end{lemma}
+\begin{proof}
+For every module $N$ we have
+\[
+        H_j\Hom_R(C_J(U),N)=0\qquad(j<|J|).
+\]
+To descend from $J$ to $J\setminus\{e\}$, the restriction
+has kernel the complex on subsets containing $e$.
+After applying $\Hom_R(-,N)$ this kernel complex has homology
+only possibly at $|J|$, by the same free-direction contraction
+on each summand. The restriction is degreewise split. The long
+exact sequence now proves the descent.
+
+Build the decomposition by increasing $|J|$. Suppose we have
+chosen modules $U_T$ at all nonempty proper $T\subset J$
+decomposing the diagram below $J$. The map
+\[
+                 b:\bigoplus_{\varnothing\ne T\subsetneq J}
+                          U_T\longrightarrow U(J)
+\]
+given by the structure maps is a split injection. Indeed, in the
+alternating complex on $J$ replace the last term by this direct
+sum, using its natural differential $\delta$ from the previous
+degree. This gives a sum of contractible cubes and $\delta$ is
+onto. In the original complex the last differential is $b\delta$.
+Vanishing in degree $|J|-1$ after mapping to the direct sum says
+that $\delta$ factors through $b\delta$. Hence $b$ has a left
+inverse. Take a complement for $U_J$. This includes the singleton
+case with empty source. At $J=I$ the complement is zero by
+contractibility.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+The functors $C,Q$ kill the specified maps up to homotopy by
+the contraction in Lemma~\ref{unit}. In the other direction
+a null-homotopic map is a sum of maps through two-term identities
+in consecutive degrees. A homotopy component $h^r:A^r\to B^{r-1}$
+uses the identity on $A^r$ in degrees $r-1,r$, entering by
+$(d,1)$ and leaving by $(h^r,dh^r)$. Under $E$ these identities
+give only the allowed coordinate tuples by \eqref{simplexsequence}.
+Thus $E$ descends to the two quotients.
+
+It remains to compare $EC(X)$ with $X$.
+Use the map $\epsilon:EC(X)\to X$ corresponding to
+$\id_{C(X)}$ in \eqref{adjunction}. It is split onto at every
+nonempty $S$, since $a\in F_X(S)$ can be lifted in the symbol
+for $S$ using just component $S$ of $C^{|S|}(X)$.
+On the sets containing any fixed $e$ it has a simultaneous
+section. Split the deletion of $e$ in $X$, lift each summand
+at its first set and use the same lift at all larger sets.
+
+The kernel diagram $U$ therefore satisfies the local assumption
+of Lemma~\ref{kernel}. Its complex contracts, since
+$C(\epsilon)\eta_{C(X)}=1$ and $\eta_{C(X)}$ is a homotopy
+equivalence. Indeed $C(\epsilon)$ is degreewise split onto,
+so its kernel is contractible by the map-complex test.
+Consequently $U$ is a sum of proper nonempty coordinates.
+
+Finally $U$ splits off globally. For its projection to
+$P_T(B)$ choose $e\notin T$. Use the local section above to
+retract onto $U$ on the sets containing $e$, then project to
+$B$ at $I$. This map kills the members at every $i\in T$,
+since $I\setminus\{i\}$ still contains $e$. It is therefore a
+tuple map into $P_T(B)$ extending the given projection.
+There are only finitely many $T$, with equal supports grouped.
+Adding these maps gives the retraction. Thus $\epsilon$ is
+invertible in the quotient, while both $\eta$ and $\theta$
+are invertible up to homotopy. This proves the theorem.
+\end{proof}
+
+\section{The information missing from a deletion}\label{X:recover}
+
+For modules of finite length, the ambiguity in the quotient of
+Theorem~\ref{equiv} is exactly removed by retaining the deletions.
+Here and below a deletion is an isomorphism class of labelled
+tuples in the ambient module. Different deletions may use
+different isomorphisms.
+
+\begin{proposition}\label{X:cancel}
+Suppose $X,Y\in\Acat_k$ have finite length ambient modules.
+They are isomorphic if and only if $C(X),C(Y)$ are homotopy
+equivalent and their corresponding deletions agree at any prescribed
+$k-1$ labels. With $1\le d\le k-2$ prescribed deletions the least
+ambient length permitting ambiguity is $2^{d-1}$ over any nonzero ring.
+\end{proposition}
+\begin{proof}
+We recall the finite length cancellation argument.
+Work in the category of all finite length tuples,
+where images of idempotents split off by restriction to
+each member. Split into indecomposables. An endomorphism
+of an indecomposable
+is invertible or nilpotent, by taking the kernel and image of a
+high power, also on each member. Thus a sum of two nonunits
+cannot be a unit. Otherwise left multiplication by the inverse
+would give a nilpotent and its invertible complement.
+When the identity of one indecomposable factors through a
+direct sum, one component of the composite is invertible.
+In particular comparing two decompositions matches this
+summand to an isomorphic one. Splitting off the matched
+component by elementary block operations proves uniqueness
+by induction. In particular any summand of a split deletion
+is split, since the indecomposable summands of a split tuple
+are coordinates on indecomposable modules.
+
+If $X,Y$ are isomorphic in the quotient, the identity of $X$
+factors through $Y$ plus allowed coordinates. Indeed
+$1_X-gf$ factors through them for representatives $f,g$ of
+inverse maps. Similarly in the other direction. All
+indecomposables except the allowed coordinates therefore
+match with multiplicities. Cancel them in each deletion.
+
+For each indecomposable module $B$, let $c_T$ be the difference
+of the remaining multiplicities of $P_T(B)$, putting
+$c_\varnothing=c_I=0$. For each tested deletion $e\in D$, uniqueness
+gives $c_T+c_{T\cup\{e\}}=0$ when $e\notin T$. Equivalently,
+\[
+ c_{T\cup S}=(-1)^{|S|}c_T\qquad(T\subseteq I\setminus D,\ S\subseteq D).
+\]
+The two endpoint zeros kill the choices $T=\varnothing,I\setminus D$,
+which exhaust the possibilities if $|D|=k-1$.
+Otherwise every nonzero difference forces at least $2^{|D|-1}$
+summands of each sign. For equality choose a simple $B$ and a nonempty
+proper $T\subset I\setminus D$. Use the $P_{T\cup S}(B)$ with $|S|$
+even on one side and odd on the other. Their complexes contract.
+Deleting a tested label pairs the summands by toggling that label.
+\end{proof}
+
+\subsection{Classification over a field}
+Write $W_S^0=\ker(F^S\xrightarrow{\sum}F)$.
+In finite dimension one recovers Klyachko's classification
+\cite[Theorem~6.4.1, (6.9)--(6.10)]{kly}. The decomposition
+consists of the proper nonempty coordinate terms and
+\[
+      E_r(F)\otimes H^r(C(X)),\qquad
+      E_r(F)(S)=\bigwedge^{r-1}W_S^0\quad(1\le r\le k).
+\]
+Indeed \eqref{presentation} identifies a generator with the
+exterior boundary of its cell. Contraction by summation has
+this image by splitting off one vertex. Every complex of vector
+spaces splits into its cohomology and two-term identities.
+Apply $E$, use the splitting of $\epsilon$ and cancel. For
+clarity, $E_r(F)$ is indecomposable. On each $r$-set a map
+to itself is a scalar, and on every $(r+1)$-set the single
+boundary relation forces the scalars of the faces to agree.
+These scalars determine the map.
+
+The remaining multiplicities $m_T$ follow by increasing $|S|$
+from
+\[
+ \dim F_X(S)=
+  \sum_{\varnothing\ne T\subseteq S,\ T\ne I}m_T
+      +\sum_{r=1}^k\binom{|S|-1}{r-1}\dim H^r(C(X)).
+\]
+In particular the interior cohomology of the quotient complex
+in \eqref{complexes} recovers all noncoordinate summands.
+The usual augmented quotient complex has the same interior
+groups, in degrees one lower.
+
+\subsection{Four submodules with identical cohomology tests}
+
+\begin{theorem}\label{X:four}
+Require finite length, split deletions and exactness of the
+complex $C$. Keep all deletion types and the graded functors
+\[
+       N\longmapsto H^*\Hom_R(N,C),\qquad
+       N\longmapsto H_*\Hom_R(C,N).
+\]
+For $k\le3$ these data determine the tuple up to isomorphism.
+For $k=4$ they can be fixed while the isomorphism problem
+contains simultaneous similarity of two arbitrary matrices.
+The same conclusions hold for $Q$.
+\end{theorem}
+\begin{proof}
+Two terms give only a contractible complex.
+For three terms $U\to B\to D$ the last group of the first
+test is the functor
+\[
+       G(N)=\coker\big(\Hom_R(N,B)\to\Hom_R(N,D)\big).
+\]
+An isomorphism to a second such functor lifts to a map of
+exact complexes. Evaluate it on the class of $1_D$, giving
+a representative $D\to D'$. Its composite from $B$ lifts to
+$B'$ by naturality, and restriction gives the map on kernels.
+Two lifts differ by a homotopy. Their difference on $D$ lifts
+to $B'$. After subtracting this homotopy the difference on $B$
+factors through $U'$, giving the remaining homotopy.
+Lifting the inverse therefore gives an inverse up to homotopy.
+Apply Proposition~\ref{X:cancel}.
+
+For four members take $E(A(g))$. Both complexes are homotopy
+equivalent to $A(g)$ by Lemma~\ref{unit}, and both module tests
+preserve homotopies. Apply Section~\ref{X:probes} and
+Theorem~\ref{tetra}.
+\end{proof}
+
+In this example the generated lattice is distributive even
+though the tuple does not split into module coordinates when
+$n>0$. If it did, exactness would leave only proper nonempty
+coordinates and the complex would contract, contradicting
+Proposition~\ref{ff}. For the corresponding subgroups the function spaces
+do admit simultaneous coordinates by Theorem~\ref{hopf}.
+
+\section{Compatibility of the module tests}\label{post}
+
+One extra class for each pair of consecutive degrees suffices,
+regardless of the length of the complex. We give the calculation
+with maps. It is an instance of the familiar description of
+complexes in homological dimension two, applied to Auslander's
+coherent functors \cite[Theorem~2.2]{aus}.
+
+For a bounded complex $A$ put
+\[
+ Z^r=\ker d^r,\qquad i_r:Z^r\hookrightarrow A^r,\qquad
+ a_r:A^{r-1}\longrightarrow Z^r,\qquad i_ra_r=d^{r-1}.
+\]
+Write $Y(U)=\Hom_R(-,U)$ and $F_r=H^rY(A)$.
+We have a projective resolution in additive functors
+\begin{equation}\label{resolution}
+ 0\to Y(Z^{r-1})\xrightarrow{i_{r-1}}Y(A^{r-1})
+    \xrightarrow{a_r}Y(Z^r)\to F_r\to0 .
+\end{equation}
+Indeed a map out of $Y(U)$ is evaluation at $1_U$.
+One may take all modules in a fixed universe, or just finite
+length modules when working with those. The resolution for
+$F_{r+1}$ gives
+\begin{equation}\label{ext}
+ \operatorname{Ext}^2(F_{r+1},F'_r)
+ =
+ \frac{\Hom_R(Z^r,Z'^r)}
+ {a'_r\Hom_R(Z^r,A'^{r-1})+\Hom_R(A^r,Z'^r)i_r}.
+\end{equation}
+Here primes refer to a second complex. With $A'=A$ retain
+the class $\xi_r$ of $1_{Z^r}$ in \eqref{ext}.
+
+\begin{theorem}\label{glue}
+Maps of the graded functors $f_r:F_r\to F'_r$ come from one
+chain map if and only if
+\begin{equation}\label{compat}
+       (f_r)_*\xi_r=(f_{r+1})^*\xi'_r\qquad\text{for every }r.
+\end{equation}
+An isomorphism satisfying \eqref{compat} lifts to a homotopy
+equivalence. Consequently the $F_r,\xi_r$ of either complex in
+Theorem~\ref{equiv}, together with the deletion types,
+determine the original finite length tuple.
+\end{theorem}
+\begin{proof}
+Lift $f_r$ on \eqref{resolution}. This amounts to maps on the
+three displayed modules, say $u_{r-1},m_{r-1},z_r$ in that order.
+Choose a representative for the image of $1_{Z^r}$, then lift
+its composite with $a_r$ and restrict to kernels.
+In \eqref{ext} the two sides of \eqref{compat} are represented
+by $z_r$ and $u_r$. A chain map gives equal representatives.
+
+Conversely, write $z_r-u_r=a'_r b_r+c_ri_r$. Subtract $a'_rb_r$
+from $z_r$ and $b_ra_r$ from $m_{r-1}$. Add $c_ri_r$ to $u_r$
+and $i'_rc_r$ to $m_r$. These changes preserve the lifted
+squares and leave the opposite endpoints untouched, since
+$a_ri_{r-1}=0$ and $a'_{r+1}i'_r=0$. They do not change the
+functor maps. All endpoints can therefore be made equal
+simultaneously. The resulting $m_r$ form a chain map.
+
+For an isomorphism, the cone of a lift becomes exact under
+every $\Hom_R(N,-)$. Take $N$ equal to each cycle of the cone.
+Its identity then lifts to the preceding term. These sections
+split the cone into two-term identities, so the map is a
+homotopy equivalence. Apply Proposition~\ref{X:cancel}.
+\end{proof}
+
+In \eqref{complex} the only possible class is
+$\xi_3\in\operatorname{Ext}^2(F_4,F_3)$. With $F_3$ identified as
+in Section~\ref{X:probes}, \eqref{ext} reduces to
+\[
+    \frac{\End_R W}{\pi\Hom_R(W,L)+\Hom_R(D,W)i}=\End_F W .
+\]
+Both subgroups in the denominator vanish by the common kernel and image
+calculation in Lemma~\ref{windows}. The class is exactly
+$g^{-1}$. Each of the two functors has automorphism group
+$\GL(V)$ acting diagonally on $W$. Indeed lift its maps on
+\eqref{resolution} and apply Lemma~\ref{windows}. At $F_3$
+the induced map on $W$ is determined because the first
+subgroup above is zero, and at $F_4$ the restriction to $W$
+is determined because the second one is zero. Conversely every
+diagonal map lifts. Thus \eqref{compat} recovers precisely
+\eqref{middle}.
+
+\subsection{Kernel on morphisms}
+Call a chain map invisible if it induces zero on every $F_r$.
+A composite of three invisible maps is null-homotopic.
+This is the case $k=3$ of the result of Kelly proved in
+\cite[Theorem~8.5]{ghost}, applied to complexes of representables.
+Indeed the homology has projective dimension at most two by
+\eqref{resolution}, and the boundaries at most one. We give
+a direct proof and show that two need not suffice.
+
+Indeed, for such a map $f:A\to B$, lift its restriction on
+cycles through the previous term of $B$. This gives
+\[
+ f^r=i_r^B v_r^f+u_{r+1}^f a^A_{r+1},\qquad
+ v_r^f i_r^A=a_r^B u_r^f .
+\]
+Here $u_r^f:Z_A^r\to B^{r-1}$ is the chosen lift, and the
+difference after subtracting the second term lands in $Z_B^r$.
+For another invisible map $g:B\to C$, subtract the homotopy
+$u_r^g v_r^f$ from $gf$. Expanding gives just
+$i_r^C v_r^g u_{r+1}^f a^A_{r+1}$ in degree $r$.
+After composition with an invisible $h:C\to D$ this is the
+boundary of the homotopy $u_r^h v_r^g u_{r+1}^f a^A_{r+1}$,
+since $a^A_{r+2}d_A^r=0$.
+
+For sharpness take a nonsplit short exact sequence
+$U\hookrightarrow P\twoheadrightarrow Q$. Project first to
+the complex on $U,P$ and then to $U$, keeping the original
+degrees. Both maps are invisible. A null-homotopy of the
+composite would retract $P$ onto $U$.
+
+\subsection{A test for short summands}\label{X:width}
+
+Pirozhkov \cite{pir} asked how to detect a sum of two-term
+complexes in homological dimension two without first choosing
+decompositions of the cohomology objects. Rickard's answer
+there gives a criterion with decompositions. Under a finiteness
+hypothesis one can use linear equations.
+
+Let $\mathcal B$ be a linear abelian category over a field,
+with $\operatorname{Ext}^j=0$ for $j>2$. For a bounded derived
+object $B$ write $H^r=H^r(B)$, with consecutive classes
+$\xi_r\in\operatorname{Ext}^2(H^{r+1},H^r)$.
+Recall why this description suffices. To adjoin $H^{r+1}$,
+the connecting map of the truncation triangle goes from
+$H^{r+1}[-r-1]$ to $(\tau_{\le r}B)[1]$. Projection to
+$H^r[1-r]$ gives exactly $\xi_r$ and loses nothing. The
+groups of maps into $(\tau_{\le r-1}B)[j]$ for $j=1,2$
+vanish by filtering the target and using the Ext bound.
+Induction and cones therefore recover the object, and a
+direct sum of such data gives a direct sum of objects.
+
+\begin{proposition}\label{short}
+Suppose each $\End H^r$ is finite dimensional.
+Fix an integer $m\ge1$. Then $B$ is a direct sum of objects
+each representable on at most $m$ consecutive degrees if and
+only if, for every $i<j$ with $j-i\ge m$, one can solve
+\begin{equation}\label{X:linear}
+ e_i=1,\qquad e_j=0,\qquad
+ (e_r)_*\xi_r=(e_{r+1})^*\xi_r
+ \quad\text{for all }r,\qquad e_r\in\End H^r .
+\end{equation}
+Different pairs may use different solutions.
+\end{proposition}
+\begin{proof}
+Project onto those summands meeting degree $i$.
+Conversely choose any such pair of nonzero degrees. Each $e_r$
+splits its object into an invertible and a nilpotent part.
+Indeed a polynomial annihilates $e_r$, so separate the power of
+the variable from the relatively prime remaining factor.
+All mixed components of the classes vanish, by iterating
+\eqref{X:linear} until one action is zero and the other still
+invertible. This splits the data into two parts, one missing
+$j$ and one missing $i$. The equations for all pairs restrict
+to both parts by inclusion and projection. Induct on the
+number of occupied degrees. Each resulting piece can be
+truncated to the interval from its first to its last degree.
+\end{proof}
+
+The finiteness assumption cannot simply be dropped. Let
+$R=F[t,x]$, and in degrees $0,1,2$ take
+\[
+ H^0=R/(x,t),\qquad H^1=R/(x^2,xt),\qquad H^2=R/(x,t-1).
+\]
+Modules over this ring have projective dimension at most two.
+For completeness, tensor a module $U$ over $F$ with $R$.
+The commuting differences of the two actions of $x,t$ on
+$R\otimes_F U$ are successively injective by leading degree,
+with successive quotients $F[t]\otimes_F U$ and $U$ by
+evaluation. Their two-variable Koszul complex resolves $U$.
+Both consecutive Ext groups are one-dimensional. For the
+first use the single relation $(-t,x)$ on $(x^2,xt)$, and for
+the second use the relation $(-(t-1),x)$ on $(x,t-1)$.
+Choose both classes nonzero. Then $(1,1-t,0)$ solves
+\eqref{X:linear} for $m=2$. Yet $H^1$ is indecomposable, since
+its endomorphism ring modulo the square-zero ideal $(x)$ is
+$F[t]$. The two classes force both neighbours into its
+summand. No such splitting exists.
+
+\subsection{Koszul complexes and representations of subspace arrangements}
+The alternating complex of intersections, viewed on the nonempty
+Boolean lattice and read in reverse degrees, is a local Koszul
+complex. For finite posets the corresponding homology dimensions
+compute Betti numbers under the meet hypothesis in
+\cite[Theorem~3.8]{poset}. The classification over a field above
+is classical. Klyachko uses bundles on projective space
+\cite[\S6.4]{kly}. Theorem~\ref{equiv} retains the complex over
+the coefficient ring, including maps modulo homotopy.
+
+The symbols in \eqref{presentation} give a model for
+cosimplicial denormalization, shifting the degrees down by one
+and extending $A$ by zeros. Allow maps of finite ordered sets
+on the cells, giving zero to degenerate cells. In degree $s-1$
+the quotient by the first $s-1$ cofaces keeps precisely the
+generator on all $s$ vertices, using the last vertex in
+\eqref{X:normal}. The remaining signed coface gives the
+differential by the boundary relation. This is the
+Dold--Kan calculation \cite[Lemma~14.25.1]{stacks-dk}.
+Here the input to $C$ has only inclusions of subsets of one
+fixed set. Its different faces of the same size need not
+even be isomorphic. The quotient in Theorem~\ref{equiv}
+accounts for that freedom.
+
+For a comparison with geometric stable categories,
+Coand\u{a} and Trautmann \cite[\S2.2]{ct} use complexes over
+an exterior algebra for vector bundles on projective space.
+For a comparison with classification of inclusions,
+Ringel and Schmidmeier \cite[Theorem~2]{rs} prove controlled
+wildness for submodule categories over commutative local
+uniserial rings of length at least seven. Our ring has length
+three and is not uniserial. The extra restrictions here fix
+the two sequences, every deletion and every individual flag.
+Encoding matrix pairs concerns classification. It gives no
+lower bound for the time needed to decide isomorphism.

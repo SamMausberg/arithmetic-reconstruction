@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\tikzset{answer/.style={inner sep=3pt},
+         track/.style={->,line width=.85pt,shorten <=2pt,shorten >=2pt}}
+\node[answer] (p) at (0,1.05) {$(00,a\,;\,10,b)$};
+\node[answer] (q) at (6,1.05) {$(01,a'\,;\,10,b)$};
+\node[answer] (r) at (0,-1.05) {$(00,a\,;\,11,b')$};
+\node[answer] (s) at (6,-1.05) {$(01,a'\,;\,11,b')$};
+\draw[track,black] (p)--node[above=2pt]{first address} (q);
+\draw[track,dashed] (r)--node[below=2pt]{first address} (s);
+\draw[track,black] (p)--node[left=4pt,align=right]{second\\address} (r);
+\draw[track,dashed] (q)--node[right=4pt,align=left]{second\\address} (s);
+\node[align=center] at (3,0){forced corner $\searrow$};
+\end{tikzpicture}

@@ -1,0 +1,710 @@
+\newcommand{\given}{\,\vert\,}
+\newcommand{\prc}{\mathcal P}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cost}{\operatorname{cost}}
+
+\noindent
+A weighted rule $A\to B$ adds the facts in $B$ to those already
+proved as soon as all of $A$ are available. We charge a positive
+real cost for each application. The sets of facts and rules are
+finite, $A\cap B=\varnothing$, and $B\ne\varnothing$. Only the
+visible facts $V$ may be supplied or requested by another system.
+We call the remaining facts private.
+
+For single conclusions, the distinction between charging once for
+a reusable derivation and charging for each occurrence in a tree is
+classical in weighted logic programming \cite[\S2]{marek19}.
+We ask which costs determine the effect of adjoining arbitrary rules
+on the visible facts. Even the table of costs for all pairs of
+premise and conclusion sets is insufficient.
+
+\begin{figure}[htb]\centering
+\input{figures/derivation19}
+\caption{The left system uses a private fact $t$. The dot denotes
+the joint premise $\{t,z\}$ and each number is the cost of a rule.
+The crossing of the two lines carries no premise.}\label{firstscripts}
+\end{figure}
+
+Take $V=\{u,v,z\}$ in the two systems of Figure~\ref{firstscripts}.
+Given $z$, the minimum costs of $u$, $v$ and $\{u,v\}$ are
+$1,2,3$ in each. Without $z$ only $u$ can be derived, at cost $2$.
+Supplying $u$ or $v$ does not help derive the other. Now adjoin
+$u\to z$ at cost one. From the empty set, deriving $v$ costs four
+on the left, since the derivation of $u$ supplies $t$, and five on
+the right. This example suggests recording the order in which the
+premises become available.
+
+\section{Equivalence under adjoining rules}
+
+Write a \emph{transcript} on $V$ as
+\[
+             t={!A_1}\,{?B_1}\,\cdots\,{!A_s}\,{?B_s}.
+\]
+At stage $i$ give $A_i$ freely, then require all of $B_i$ before proceeding. The price $C_R(t)$ is the least total cost of rules from library $R$, starting empty. We may prepare for later stages at any time. Impossibility costs $+\infty$. Every finite minimum is attained since a useful step adds a fact. The empty transcript costs zero. Write $J_R(B\given A)$ for the price of a single stage
+$!A\,?B$. In Figure~\ref{firstscripts} these prices agree,
+whereas the two-stage request $?\{u\}\,! \{z\}\,?\{v\}$
+costs three on the left and four on the right.
+
+Keep each fact only at its first occurrence. Later demands are already met, later gifts already available. Drop trailing gifts and merge neighbouring blocks of the same kind. Thus all the displayed sets are pairwise disjoint and nonempty except possibly $A_1$. We omit an empty initial gift. Write $O(t)$ for all the demanded facts, and $P_t(b)$ for the gifts preceding the demand for $b$. These data determine the normalized transcript since the different gift sets form a strictly increasing chain.
+
+Read the same word as a \emph{script} for a supplier. It waits for $A_1$, supplies $B_1$, waits for $A_2$, and so on. Buying it once pays for the whole performance, even if we use just a prefix. We may start the scripts in any order and pause them between releases. A family of scripts \emph{serves} $t$ if we can meet its demands by running the scripts together, using only its gifts as outside help. Each script may use everything already supplied by the others. We can decide service greedily, advancing every enabled script to exhaustion before each deadline. Earlier releases only help. In particular, one script $u$ serves $t$ exactly when
+\begin{equation}\label{one18}
+   O(u)\supseteq O(t),\qquad P_u(b)\subseteq P_t(b)\quad(b\in O(t)).
+\end{equation}
+Only the outside gifts can advance a lone script. This is a partial order. We call $u$ stronger than $t$ when it serves $t$.
+
+\begin{theorem}[Replacement]\label{context18}
+For libraries with disjoint private facts and common visible set $V$,
+\begin{equation}\label{combine18}
+ C_{R\cup S}(t)=\min_{u,v\ {\rm serve}\ t}\big(C_R(u)+C_S(v)\big).
+\end{equation}
+Making facts private simply restricts the transcript table. For any finite $\delta\ge0$, the inequalities $C_R(t)\le C_S(t)+\delta$ for all $t$ hold exactly when replacing $S$ by $R$ in \emph{every} larger library increases the cost of any single external goal from nothing by at most $\delta$. The larger library may add fresh facts and arbitrary positive rules, meeting the original only in $V$.
+\end{theorem}
+\begin{proof}
+Record each visible fact at its first arrival in a successful proof. For $R$, mark that arrival as a demand if $R$ supplied it, and as a gift otherwise, including arrivals from the outside. Group consecutive like marks into blocks, dropping final gifts. This gives $u$. The $R$ steps alone meet $u$ at their original cost or less. Do likewise for $S$. These scripts serve $t$ in the recorded order. Indeed, at the first release in each group all the gifts preceding that group have arrived. The whole group can therefore be released then. This may supply facts earlier, which is harmless. Conversely buy optimal proofs for $u,v$ and replay them one stage at a time as their gifts become available. After each release we have at least the facts promised up to that point. A prefix costs at most the whole.
+
+For replacement record the same word for $S$ alone in an optimal larger proof and replay with $R$. All other steps remain available. Conversely any nonempty $t$ can be tested with fresh facts $p_1,\ldots,p_s,h$ and unit rules
+\[
+ \varnothing\to A_1\cup\{p_1\},\qquad
+ B_i\cup\{p_i\}\to A_{i+1}\cup\{p_{i+1}\}\ (i<s),\qquad
+ B_s\cup\{p_s\}\to h .
+\]
+Each of these steps is compulsory for $h$. Their order is forced. The price is exactly $s+1$ plus the transcript price. This proves the converse, including impossibility.
+\end{proof}
+
+Even attachments with one conclusion and at most two premises per rule suffice if prices may be arbitrarily small. Introduce $p_1$ from nothing. Produce the gifts of $A_i$ individually from $p_i$ and form $p_{i+1}$, or finally $h$, by a binary conjunction of $p_i$ and $B_i$ with fresh intermediate labels. Give every controller step price $\varepsilon$. Every success still meets the deadlines, since unused or delayed gifts can be supplied at once when $p_i$ appears. Conversely using every controller step costs at most $(1+|V|)\varepsilon$ beyond the transcript price. Take $\varepsilon$ to zero. The same argument works for the bound $C_R\le\alpha C_S+\delta$ with $\alpha\ge1$, since the unchanged part of the proof costs a nonnegative amount.
+
+With unrestricted attachments a positive worst additive discrepancy is attained by one single-goal test. The test uses no clock. Each deadline records only which hypotheses had arrived. There is a close precedent in concurrent logic. De Boer and Palamidessi use input and output sequences to obtain full abstraction for monotone communication \cite[\S\S3,6]{ccp18}. Timed reactive sequences also occur in soft constraint programming \cite[Definition~3]{timed18}. Hennessy and Gaur compare costs through bisimulation on labelled transitions \cite[Definition~4.3 and Theorem~4.4]{cost18}. Our observable is a minimum payment, with no termination mode or elapsed time. The question of which numerical tables can come from positive rules needs a further argument.
+
+\subsection{Computing transcript prices on a tree decomposition}
+
+Suppose that each rule is stored at a node of a given rooted tree, and each node has a bag of at most $w$ facts containing all facts of the rules stored there. Require the bags containing any given fact to form a connected subtree. The root bag contains the requested interface. This is a tree decomposition of the graph joining facts mentioned in the same rule.
+
+\begin{corollary}\label{width18}
+The entire table at the requested interface can be computed with
+\[
+               (m+r)\,2^{O(w\log(w+1))}
+\]
+additions and comparisons for $m$ bags and $r$ rules. In particular a single proof price with prescribed starting facts has this bound for any such decomposition rooted at a bag containing the goal.
+\end{corollary}
+\begin{proof}
+Pass up the table at each bag, forgetting all facts outside its intersection with the parent. Connectivity ensures that no forgotten fact is needed outside the subtree. Enlarge to the parent bag by adjoining isolated facts. Demands for them are impossible and gifts of them can be deleted. Combine the resulting tables and the individual rules one at a time by \eqref{combine18}. An empty library and a single rule have immediate tables. There are at most $\sum_{j=0}^w\binom wj j!\,2^j$ words, by ordering and marking the facts used. Testing every triple costs the stated bound. For a prescribed start, delete given facts from premises and conclusions throughout, dropping empty conclusions. A given goal costs zero.
+\end{proof}
+
+For binary integer prices the sums have polynomial bit length, since a useful proof never pays twice for a rule. The bound concerns a supplied decomposition. It allows arbitrarily many private facts spread across different bags.
+
+\section{Recovering the irredundant scripts}
+
+Let $C$ be a table on the normalized transcripts, zero on the empty word and in $(0,\infty]$ elsewhere. Consider just one kind of inequality,
+\begin{equation}\label{binary18}
+          C(t)\le C(u)+C(v)\qquad\text{whenever $u,v$ serve $t$.}
+\end{equation}
+The empty script is allowed. Call a nonempty finite entry $t$ \emph{primitive} if no different stronger script has its price and no two strictly cheaper scripts serve it at that total price.
+
+\begin{theorem}[Representation]\label{scripts18}
+Condition \eqref{binary18} holds exactly for tables realized by buying scripts at positive prices. The primitive scripts at their table prices form the unique irredundant list, ignoring duplicates. Every positive rule system, including one with private facts, satisfies \eqref{binary18}. It has an equivalent system on the visible facts alone if and only if every primitive has one deadline.
+\end{theorem}
+\begin{proof}
+Optimal performances can be replayed together. Shared facts and extra releases never hurt. This proves necessity for both scripts and rules.
+
+The binary inequalities imply the corresponding inequalities for any finite number of scripts. In a successful interleaving group two suppliers as one. As in Theorem~\ref{context18}, write their word $w$ of first arrivals. The two serve $w$, and $w$ can replace them in the original performance. In particular, when a supplier outside the pair originally contributed a fact first, we record a gift even if one of the pair later supplies that fact too. Apply \eqref{binary18} and continue contracting. The empty family can only serve the empty word.
+
+Hence buying all nonempty finite scripts at table prices realizes $C$. Replace a nonprimitive purchase by a stronger one of equal price or by two cheaper ones. An interleaving meeting its demands can supply each release by the time it is needed, including when only a prefix is used. These replacements terminate by induction on price and then from stronger to weaker within each price.
+
+Finally any script offered in any presentation costs at least its table entry. If an optimum for a primitive buys two or more scripts, contract all but one. This gives a split into two strictly cheaper words at equal total price, by \eqref{binary18} and positivity. One purchase must therefore suffice and it must be the primitive itself. A visible rule is precisely a one-deadline script.
+\end{proof}
+
+\subsection{Which transcript tables come from positive rules?}
+
+A script may make its last release free once bought. A positive rule must charge for the last inference. This difference imposes an exact test. In a transcript $t$, deleting a demand or changing it into a gift always includes normalizing the resulting word.
+
+\begin{theorem}[Positive realization]\label{positive18}
+Fix an integer $k\ge1$ and assume \eqref{binary18}. To realize $C$ by positive rules with arbitrary private facts and at most $k$ conclusions per rule, the following test on every primitive $t$ of price $c$ is necessary and sufficient.
+\begin{itemize}
+\item If $k\ge2$, deleting some nonempty subset $L$ of the final demand block with $|L|\le k$ must lower the price.
+\item If $k=1$, it must be possible to order the demands within each block so that changing \emph{any one} demand into a gift at that position lowers the price.
+\end{itemize}
+All the tests, including \eqref{binary18} and finding the primitives, take polynomial time in the size of an explicitly listed rational table.
+\end{theorem}
+\begin{proof}
+In an optimal proof of a primitive, no demand can have been met by an earlier deadline. Moving it to that deadline would give a different stronger transcript, since it would need strictly fewer preceding gifts. Its price would be at most $c$, hence exactly $c$ by \eqref{binary18} with the empty script. This contradicts primitivity. The last step therefore produces some final demands whose deletion saves that step. For single conclusions, order each block by actual first production. When any such fact is given at that position we can skip its production step. This proves necessity.
+
+For sufficiency use disjoint private facts for different primitives. Suppose $k\ge2$. Order the releases of $t$ as singletons followed by the bundle $L$, respecting the blocks. Each step needs all gifts preceding its release and the private fact from the preceding step, if any. Each nonfinal step produces one visible fact and a fresh private fact. Give the first step a price above $C(t\setminus L)$, where $t\setminus L$ deletes the demands in $L$, and divide the rest of $c$ positively among later steps. For just one step charge $c$.
+
+A full chain can be replaced by script $t$. Any nonempty proper prefix can be replaced by $t\setminus L$ at a saving. Both replacements supply all the visible facts of the steps used by the times needed. Conversely the full chain can execute the script for $c$.
+
+For $k=1$ let the ordered demands be $y_1,\ldots,y_m$. Buy a private fact $a$ from $A_1$ at price $c-m\varepsilon$. Use rules
+\[
+ \{a,y_1,\ldots,y_{i-1}\}\cup P_t(y_i)\ \longrightarrow\ y_i
+                        \qquad\text{at price }\varepsilon .
+\]
+Take $\varepsilon>0$ so small that the private fact alone costs more than every one of the $m$ discounted words. Again the full system performs the script for $c$.
+
+Consider any proof without idle steps. If all releases of this purchase are paid for, replace it by $t$. Otherwise choose an unpaid release $y_i$ and substitute the discounted script changing $y_i$ to a gift. For each paid release before $i$ the substitute asks only for gifts already present when its step was taken. Every paid release after $i$ also needs $y_i$ itself, so the gift has arrived in time. More formally, follow the original proof in order. At each visible production by this purchase, all the gifts required by its substitute are already available, so it can reach at least that release. This induction applies to all purchases simultaneously. Neither construction can therefore undercut the script table.
+
+For the algorithm enumerate triples and test service greedily. All subsets of the last block can be tried, since the full table already has at least $2^{|V|}$ entries. In the single-conclusion test order each block backwards. Among the remaining demands put last any whose conversion succeeds there, immediately before the fixed suffix. If a feasible order existed, moving this demand to the chosen place preserves feasibility. For each demand it passes, the corresponding converted gift now comes earlier relative to one other demand, making the test weakly easier. Conversions outside this block are unaffected. Thus failure of the greedy procedure certifies impossibility.
+\end{proof}
+
+\subsection{Allowing an error in transcript prices}
+
+For two tables take the maximum absolute difference, assigning distance zero to two infinite entries and infinity to just one. On positive rule systems, after identifying equivalent ones, this is exactly the worst single-goal error under attachment by Theorem~\ref{context18}.
+
+\begin{corollary}\label{completion18}
+For fixed $V$ the completion of the positive single-conclusion systems with private facts consists of \emph{all} nonnegative tables satisfying \eqref{binary18} and $C(\varnothing)=0$. Here completion is taken separately for each pattern of impossible entries.
+\end{corollary}
+\begin{proof}
+Fix the infinite entries. There are only finitely many other coordinates. In the maximum norm their nonnegativity, the binary inequalities and the value at the empty word define a closed, hence complete, set.
+
+For density, give each nonempty finite script $t$ its own private fact at price $C(t)+\varepsilon$ from nothing. For each $b\in O(t)$ give a rule costing $\varepsilon$ from this fact and $P_t(b)$ to $b$. Replace each private purchase in a successful proof by its script at price $C(t)$. When the proof uses the associated rule for $b$, the script has received every gift through that release. It can supply all preceding releases as well, even those the proof skipped. Induction along the proof therefore gives service. Contraction in Theorem~\ref{scripts18} uses no strict price decreases, so it still bounds the total from below by the entry of $C$, including when that entry is infinite.
+
+For each finite word $t$ its own purchase and at most $|V|$ output steps suffice, with the empty word costing zero. This preserves all impossible entries and bounds the distance by $(|V|+1)\varepsilon$.
+\end{proof}
+
+Thus the obstruction in Theorem~\ref{positive18} can disappear at arbitrarily small error. The need for many private facts is more stable, as we shall see.
+
+\subsection{How many deadlines are necessary?}
+
+On $n$ visible facts, $\lceil n/2\rceil$ deadlines suffice since
+$s$ deadlines need at least $s$ demands and $s-1$ intervening gifts.
+The bound is exact even for acyclic proofs with one conclusion
+per rule, at most two premises and all prices one.
+
+\begin{proposition}\label{deadlines18}
+For $k\ge2$ two such systems on $2k-1$ visible facts agree through
+$k-1$ deadlines and disagree at $k$.
+\end{proposition}
+\begin{proof}
+Use visible facts $b_1,\ldots,b_k,a_2,\ldots,a_k$. The first
+system builds a private chain
+\[
+ \varnothing\to t_1,\qquad \{t_{i-1},a_i\}\to t_i\ (2\le i\le k),
+ \qquad t_i\to b_i\ (1\le i\le k).
+\]
+The second has a copy stopping at $t_{k-1}$, and for each $j<k$
+a separate copy of the full chain in which producing $b_j$
+also requires $a_{j+1}$. All copies have disjoint private facts.
+Identifying them and dropping added premises shows that the
+first system is never dearer.
+
+A demand for any $a_i$ is impossible in both systems. If $b_k$
+is not demanded, the truncated copy suffices. If some $b_j$ with
+$j<k$ is not demanded, use copy $j$. Otherwise all $k$ outputs
+are demanded. With fewer than $k$ deadlines some $b_{j+1}$ is
+due no later than $b_j$. Whenever the demands are feasible,
+$a_{j+1}$ has then already arrived by the deadline for $b_j$.
+Producing each $b_i$ just when due, copy $j$ pays exactly $2k$,
+the original cost.
+
+Now demand $b_1$ and successively give $a_i$ and demand $b_i$
+for $2\le i\le k$. Every full copy misses its modified deadline.
+Producing $b_k$ still takes one whole private chain, so at least
+one further private step must be paid for. One suffices. Use
+the truncated copy for $b_1$ and copy 1 thereafter.
+\end{proof}
+
+The added premise above is on the output rule. This allows the
+private chain to proceed even when the corresponding output is
+unwanted. Extra isolated facts cover even $n$. For one or two facts a single axiom already distinguishes its library from the empty one.
+
+\subsection{Lower bounds on private facts}
+
+Suppose that giving all facts in $X\subseteq V$ cannot produce
+any visible fact outside $X$. Concatenate a prefix $p$ that
+supplies or demands exactly the facts of $X$ with a suffix $q$
+on the other facts. Empty blocks can be dropped and neighbouring
+blocks of the same kind merged. With private set $H$ of size $h$, the matrix
+of costs has a factorization
+\begin{equation}\label{cutmatrix18}
+ C_R(pq)=\min_{U\subseteq H}\{L(p,U)+D(U,q)\}.
+\end{equation}
+Keep the cut in the original word, including any final gifts of $p$.
+Let $L(p,U)$ be the least cost of finishing $p$ holding precisely
+$U$ privately. Let $D(U,q)$ be the least cost of finishing $q$
+from $X\cup U$. Cutting a proof and concatenating two proofs
+give the two inequalities. No other visible information can cross
+the cut. For finite matrices the least number of terms of this
+form, allowing real entries, is the Barvinok rank
+\cite[\S2]{develin-santos-sturmfels}. In \eqref{cutmatrix18} we allow infinity.
+For finite output entries, infinite factors can simply be
+replaced by sufficiently large numbers.
+
+\begin{theorem}\label{memory18}
+For every $m\ge1$, some acyclic system of $3m$ unit rules with
+one conclusion and at most two premises needs $m$ private facts
+in \emph{every} equivalent presentation, even with several
+conclusions and arbitrary positive prices. Two deadlines suffice
+to enforce this lower bound.
+\end{theorem}
+\begin{proof}
+Use private facts $t_i$, visible facts $b_i,c_i,z$, and rules
+\[
+ \varnothing\to t_i,\qquad t_i\to b_i,\qquad
+             \{t_i,z\}\to c_i\qquad(1\le i\le m).
+\]
+Take $X=\{b_i:1\le i\le m\}$. The cut condition is visible in the static
+table and therefore holds in every replacement. For $S,T\subseteq[m]$,
+give the $b_i$ outside $S$, demand the $b_i$ in $S$, then give $z$
+and demand the $c_i$ in $T$. The cost is
+\[
+ M_{S,T}=|S|+|T|+|S\cup T|,\qquad
+ M_{S,T}+M_{T,S}-M_{S,S}-M_{T,T}=|S\triangle T|.
+\]
+One term of \eqref{cutmatrix18} cannot attain two different
+diagonal entries, since its crossed sum would be the same as
+its diagonal sum, too small to majorize both crossed entries.
+There are $2^m$ diagonal entries. Thus $2^h\ge 2^m$.
+\end{proof}
+
+With absolute error at most $\epsilon$ on these entries and
+the same cut condition, put $d=\min(m,\lfloor4\epsilon\rfloor)$.
+The diagonal indices where one term attains the minimum have
+pairwise distances at most $d$, by the same subtraction. Hence
+\[
+ 2^h\min\left\{\sum_{i=0}^d\binom mi,\quad
+           2\sum_{i=0}^{\lfloor d/2\rfloor}\binom mi\right\}\ge2^m .
+\]
+The first bound uses a ball around one index. For the second
+separate the two parities. For each index take a polynomial in
+distance to it with roots $2,4,\dots,2\lfloor d/2\rfloor$.
+On indices of its parity in the family this isolates that one
+index. The polynomials are independent there and distance is
+affine in the input bits. Count multilinear monomials.
+
+For $h=0$ the exact minimum error is $m/3$, even over
+\emph{all} transcripts. Indeed \eqref{cutmatrix18} has one term
+and the empty request costs zero. Putting $S=[m]$ forces
+$M'_{S,S}=M'_{S,\varnothing}+M'_{\varnothing,S}$ in any replacement,
+against $3m$ and $4m$ originally. Conversely give each $b_i$
+from nothing and each $c_i$ from $z$ for $5/3$. For each index
+the price changes by at most $1/3$ whether neither, one or both
+are demanded. Impossible words stay impossible.
+
+\section{Reconstruction with visible premises}
+
+For rules with one conclusion, offer $S\subseteq V$ freely and measure
+$d(h\given S)=J(\{h\}\given S)$. This is an additive cost on the used edges
+of a directed hypergraph, as in Naumov and Tao \cite[\S8]{nt14}. Without private facts the primitive scripts have only one deadline. In fact this small part of the static table already determines all of them.
+
+Three conditions on the table are immediate, for $S\subseteq T$ and any $g,h$.
+\begin{align}
+ d(h\given S)&=0\quad\Longleftrightarrow\quad h\in S,\label{d0}\\
+ d(h\given T)&\le d(h\given S),\label{d1}\\
+ d(h\given S)&\le d(g\given S)+d(h\given S\cup\{g\}).\label{d2}
+\end{align}
+The last inequality pays for $g$ first. It may overcharge because the proof of $g$ may have supplied other useful facts as well.
+
+\begin{theorem}\label{th:shared}
+Every table with entries in $[0,\infty]$ satisfying \eqref{d0}--\eqref{d2} is realizable. Its unique irredundant presentation, ignoring duplicate rules, consists of the rules $S\to h$ of cost $d(h\given S)$ at the finite positive entries satisfying
+\begin{align}
+       d(h\given S)&<d(h\given S\setminus\{s\})
+                                    &&\text{for all }s\in S,\label{direct1}\\
+       d(h\given S)&<d(g\given S)+d(h\given S\cup\{g\})
+                                    &&\text{for all }g\notin S\cup\{h\}.\label{direct2}
+\end{align}
+Every presentation contains these rules. The single-conclusion table determines the least cost of obtaining any prescribed set of conclusions jointly.
+\end{theorem}
+We prove this together with the general case. Allow normalized rules $A\to B$ with $A\cap B=\varnothing$, $1\le |B|\le k$. Write $J(B\given A)$ for the least price of obtaining all of $B$ from $A$, ignoring goals already present.
+
+\begin{theorem}\label{th:many}
+A table with values in $[0,\infty]$ on goals of size at most $k$ is realizable by these rules if and only if the following conditions hold.
+\begin{itemize}
+\item The price is zero exactly for $B\subseteq A$, decreases weakly on enlarging $A$ or shrinking $B$, and ignores $B\cap A$.
+\item For all $B,C$ of size at most $k$,
+\[
+             J(B\given A)\le J(C\given A)+J(B\given A\cup C).
+\]
+\end{itemize}
+For a disjoint pair of finite positive cost, retain its rule at that cost
+unless one can preserve the cost by deleting a premise, adding a goal
+outside $A\cup B$ within the size bound, or attaining equality in
+the displayed inequality for some $\varnothing\ne C\subseteq V\setminus A$
+with $|C|\le k$ and $B\not\subseteq C$. This is the unique irredundant presentation. The table determines joint costs for arbitrarily many goals. The observation bound $k$ is sharp for $1\le k\le|V|$.
+\end{theorem}
+\begin{proof}
+The inequalities hold by concatenation. Conversely take all disjoint finite positive entries as rules. None undercuts the table, even in combination. Iterate the split inequality on the new facts at each step, using monotonicity since more premises may be available. Direct rules attain the entries.
+
+At a retained entry the first useful step of any optimum must finish the proof, since otherwise its new facts give an equal split. Its rule cannot omit a premise or give any extra new fact. Normalization therefore forces exactly this rule. Conversely every omitted entry reduces to earlier ones in order of increasing price, then increasing $|A|$, then decreasing $|B|$. For a split both prices are strictly smaller. Thus the forced rules suffice. At $k=1$ this gives exactly Theorem~\ref{th:shared}.
+
+Indeed for any unsatisfied goal set of any size,
+\[
+ J(B\given A)=
+ \min_{\substack{\varnothing\ne C\subseteq V\setminus A\\ |C|\le k}}
+ \big(J(C\given A)+J(B\given A\cup C)\big).
+\]
+Take the new facts of the first useful step, or concatenate to obtain the reverse inequality. This computes the missing values downwards in $|A|$. On $k\ge2$ facts give each nonempty proper subset a unit rule from nothing. A unit rule for the whole set changes its price from two to one and no smaller experiment detects it. Other facts can be left isolated. For $k=1$ the empty goal reveals nothing.
+\end{proof}
+
+For single-premise rules without axioms and with all distances finite, this includes the strict triangle test of Goldman \cite[Theorem~1]{gold14}. More generally one can draw a graph on subsets, with free proper deletions and arrows $S\to S\cup\{h\}$ at finite positive prices $d(h\given S)$. Its distances are the joint costs by Theorem~\ref{th:shared}. Every cycle has positive length, so the weighted reduction of Sou \cite[Theorem~1]{sou14} applies to the graph. A rule, however, acts at all supersets of its premises. The deletion test \eqref{direct1} identifies when that same step is available in a smaller context.
+
+For a numerical example take facts $x,a,b,h$ and rules
+\[
+             x\to a,\qquad x\to b,\qquad \{a,b\}\to h,
+\]
+each costing one. Then $d(h\given\{x\})=3$. Removing $x$ makes the cost infinite, but splitting at $a$ gives $1+2$. We must not insert a primitive rule of cost three. If a direct rule of cost $5/2$ becomes available, the same entry is strict in both tests. One can now tell from costs alone that this particular inference is available.
+
+\subsection{Unweighted derivability}
+
+Suppose we post finite nonnegative prices $p_i$ for obtaining each fact $i$ externally. A purchase, like a proof, can be reused. Let $D_h(p)$ be the cheapest price of $h$ allowing purchases and proofs. Move purchases to the start to get
+\begin{equation}\label{purchase14}
+             D_h(p)=\min_{S\subseteq V}\left(d(h\given S)+\sum_{i\in S}p_i\right).
+\end{equation}
+We need not read $D$ itself. Ask only whether \emph{any} posted price can be improved.
+
+\begin{corollary}\label{cor:onebit}
+The set $\prc$ of prices at which nothing becomes cheaper determines the entire table. In fact
+\[
+ d(h\given S)=\sup\{p_h:p\in\prc,\ p_s=0\ (s\in S)\}.
+\]
+The same formula recovers $J(B\given S)$ with $p_B$ in place of $p_h$ when every bundle of up to $k$ facts has its own purchase price and can be tested for improvement.
+\end{corollary}
+\begin{proof}
+Buying $S$ one fact at a time for free gives the upper bound. Conversely post $p_B=\min(M,J(B\given S))$ for each bundle. Buying at the cap precludes improvement. Otherwise every purchase expands to a proof from $S$ at the same cost, which also precludes improvement. Let $M$ increase.
+\end{proof}
+
+One bit here means one bit \emph{per experiment}, with the whole set of possible experiments available. No finite precision for arbitrary real costs is implied.
+
+\subsection{Single conclusions, positive costs and visible facts}
+
+With several conclusions per rule, one rule producing $a,b$ at cost one and two separate rules producing them at cost one each have identical single-goal tables, even if one starts with $a$ or $b$. Their joint costs differ. With zero costs allowed, two opposite directed cycles on three statements give the same table and neither can lose an edge. If an intermediate statement is hidden, a two-step path through it and a direct rule of the same total cost can agree in every visible experiment.
+
+Even with all our hypotheses, the number of experiments can matter. Give the conclusion $h$ a proof from nothing costing three, and a proof costing one from each $(k+1)$-subset of $n$ other facts, where $1\le k<n$. There are no other rules. Introducing a proof of cost two from a single $k$-set changes exactly one single-goal entry. Consequently a deterministic algorithm using queries to entries must sometimes inspect at least $\binom nk$ of them. This is an observation bound. It says nothing about the time to read a supplied rule list.
+
+For static questions alone, the full table on visible facts always allows elimination of hidden intermediates. All finite positive visible entries give valid rules, since each expands to a proof. Conversely each visible request can be met at its old price in one step. Thus the largest head forced by Theorem~\ref{th:many} on this full table is the least head bound after elimination, taking zero for the empty system.
+
+\subsection{Savings from a private fact}
+
+One might suspect that any rule with several conclusions can be replaced by first proving a hidden lemma, then drawing its conclusions separately. With free inferences at the end this would be immediate. Positive prices give an exact obstruction.
+
+\begin{theorem}\label{th:hidden}
+Let $J$ be the joint costs of a finite positive system, allowing several conclusions. They can be reproduced on the visible facts by a finite positive system with one conclusion per rule and additional hidden facts if and only if the following hold for every disjoint $A,B$ with $0<c=J(B\given A)<\infty$.
+\begin{align}
+ J(B\given A\cup\{g\})&< c &&\text{for every }g\in B,\label{th:free}\\
+ J(B\setminus\{g\}\given A)&<c &&\text{for at least one }g\in B.\label{th:last}
+\end{align}
+\end{theorem}
+\begin{proof}
+In a proof with single conclusions, giving $g$ at the start saves its production step. Dropping the last goal produced saves at least its last step. These prove necessity even when intermediates are hidden.
+
+For sufficiency it is enough to test the forced rules of the full visible table. Keep single conclusions as they stand. For each forced $A\to B$ with $|B|>1$ choose $g$ by \eqref{th:last}, introduce one private $t$ and use
+\[
+ \begin{array}{ll}
+      A\to t                                      & c-|B|\varepsilon,\\
+      \{t\}\to b\quad(b\in B\setminus\{g\})        & \varepsilon,\\
+      \{t\}\cup(B\setminus\{g\})\to g               & \varepsilon .
+ \end{array}
+\]
+At $\varepsilon=0$ this exactly implements the original rule. In any proof we can move all outputs to the purchase of $t$ and pay $c$. Consider only proofs without idle steps, of which there are finitely many.
+
+In a proof optimal at zero the resulting visible output sets cannot overlap each other or the starting facts. Otherwise \eqref{th:free} saves money at the later step. Hence each purchased $t$ must supply \emph{all} its outputs. Indeed any incomplete use must omit $g$, which requires all the others, and no other step supplies it. It is therefore unnecessary and \eqref{th:last} saves money. Every optimum at zero thus has constant price as $\varepsilon$ varies. By finiteness all optima persist for sufficiently small positive $\varepsilon$. Explicitly, if the sum of the $|B|$ over replaced rules is $L$, it suffices to take $L\varepsilon$ below the replaced prices and the stated strict gaps. A partial use saves at most $L\varepsilon$ in total and admits one of those larger savings at zero.
+\end{proof}
+
+For instance give $a$ and $b$ separate proofs from nothing costing two each and a joint proof costing three. No system of visible single-conclusion rules gives these costs. From either fact the other costs two, so a visible proof with single conclusions would cost four. The theorem permits a hidden lemma. Lowering just the joint price to two makes even that explanation impossible.
+
+The two strict tests are independent. Give $\{a,b\}$ a joint rule from nothing of cost two. Add just the two rules $a\to b$ and $b\to a$ of cost one. Giving either goal saves money, but dropping either goal saves none. Instead add just a rule producing $a$ from nothing for one. Dropping $b$ now saves money, while giving $a$ saves none.
+
+There is a simpler test when a step may have up to $k\ge2$ conclusions. It again suffices to test forced entries. The necessary and sufficient condition is
+\[
+ \text{some }L\subseteq B,\quad 1\le |L|\le k,\qquad J(B\setminus L\given A)<c.
+\]
+Necessity follows by looking at the new goals in the last useful step. For sufficiency, if $L=B$ use a direct rule. Otherwise make a private chain starting at $A$ which emits the elements of $B\setminus L$ one at a time. Each such step also emits a fresh hidden fact required by the next step. The final step emits $L$. Give the first step a price strictly between $J(B\setminus L\given A)$ and $c$ and divide the remaining price equally among the other steps. In any proof a used chain is a prefix. At its start replace a full prefix by the original inference of price $c$ and a proper nonempty prefix by an inference obtaining all of $B\setminus L$. This cannot increase the price or delay a visible conclusion. The construction uses the second output for the continuation of the proof, which is precisely the facility missing at $k=1$.
+
+\subsection{Initial and delayed premises}
+
+A static unary implementation need not survive attachment. On $a,b,c$ provide each singleton from nothing for two, $\{a,b\}$ for three and all three for four. Also give
+\[
+                     a\to\{b,c\},\qquad b\to\{a,c\}
+\]
+at price three each. The two tests of Theorem~\ref{th:hidden} pass. Each missing singleton costs two. A pair costs three or four, and the triple costs four, falling to three when any one is given or when $c$ is dropped.
+
+The word $?\{a,b,c\}$ is primitive. It admits no stronger word and two purchases totalling four could only supply two singletons. In Theorem~\ref{positive18} the last output must be $c$, since both other deletions leave a pair costing four. Whichever of $a,b$ comes second, giving it then saves nothing. For instance $ {?a}\,{!b}\,{?c}$ costs four. This rules out \emph{every} positive unary implementation under attachment.
+
+\section{Derivation trees}
+
+In a proof tree a node labelled $h$ either pays $p_h$ or pays the cost of a rule and attaches one subtree for each premise. We now allow a premise to occur several times in the same rule. Write the rule as $(m,h,c)$ with $m_i$ the multiplicity of premise $i$ and $m_h=0$. Take $c>0$. This is additive weighted inference \cite{tree14}. Let $T_h(p)$ be the minimum tree cost. An optimal tree cannot repeat a label on one branch, since one could replace the upper subtree by the lower one. There are only finitely many trees of the resulting bounded height.
+
+The set of prices at which no price falls is now just
+\begin{equation}\label{region14}
+       \prc_T=\{p\ge0:p_h\le c+\textstyle\sum_i m_i p_i
+                                  \text{ for every rule }(m,h,c)\}.
+\end{equation}
+The forward inclusion uses the one-step trees. The reverse follows by induction on each tree. The inequalities are a special case of the unit-positive Horn systems of Kimura and Makino \cite[\S1]{horn14}.
+
+\begin{proposition}\label{prop:tree}
+The response $T(p)$ is the greatest member of $\prc_T$ below $p$ in the coordinate order. There is a unique irredundant tree presentation of the response. It is given by the facet inequalities of $\prc_T$ other than $p_i\ge0$, normalized to coefficient one on the conclusion.
+\end{proposition}
+\begin{proof}
+Grafting optimal subtrees gives every rule inequality for $T(p)$. Buying gives $T(p)\le p$. If $q\in\prc_T$ and $q\le p$, induction up any tree priced at $p$ bounds its root cost below by the corresponding component of $q$.
+
+Small strictly positive prices give strict inequalities in \eqref{region14}, so this is a full-dimensional polyhedron. Every irredundant inequality defines a facet. Indeed a segment from a strict interior point to a point violating just the indicated inequality meets its hyperplane with all the others strict. Conversely a relatively open piece of a facet cannot be covered by finitely many other hyperplanes unless one contains it. Thus every presentation supplies the facet, with its orientation fixed by the interior. Its unique positive coefficient fixes the head, and normalization gives precisely the multiplicities and price. This is the usual facet argument \cite[Theorem~14]{kaibel14}.
+\end{proof}
+
+Return to the three rules on $x,a,b,h$. When buying only $x$ is economical the tree for $h$ costs $2p_x+3$, whereas with reuse it costs $p_x+3$. A direct rule from $x$ costing four is redundant with reuse. In the tree it improves the answer whenever $p_x>1$ and the other prices are sufficiently high. The change in the role of the same rule can be detected by varying just one price.
+
+\subsection{Eliminating repeated premises}
+
+Suppose a visible tree rule uses a fact $m$ times. We allow new facts that cannot be purchased and require set-valued premises.
+
+\begin{proposition}\label{th:treespace}
+A system using only sets of premises and $k$ hidden facts has a visible tree presentation with every multiplicity at most $2^k$. For a single rule with maximum multiplicity $m\ge1$, the least possible number of hidden facts is $\lceil\log_2 m\rceil$.
+\end{proposition}
+\begin{proof}
+Count paths in an optimal tree. Choose one optimal rule at each obtainable label, breaking ties consistently. Along any branch, costs strictly decrease at each actual inference. For a visible root obtained by a rule, cut as soon as another visible label occurs below the root. Leave root purchases as purchase options. Each path to a fixed such label is determined by its subset of hidden labels, since their order is fixed by decreasing cost and a parent uses a given child at most once. There are at most $2^k$ paths. Take as visible rules the finite collection of all such cut trees from optimal choices as prices vary, with internal costs added. Each expands to an original tree, and cutting optimal trees recursively shows equality at every price.
+
+A single rule with multiplicity $m$ gives a facet by \eqref{region14}, so the bound is necessary. For sufficiency take $k=\lceil\log_2m\rceil$ hidden facts in order. Give each one rule requiring all earlier hidden facts, and the visible head a rule requiring all $k$. There are $2^{k-i}$ paths to hidden fact $i$ for $1\le i\le k$, and one direct occurrence of the head. The weights $2^{k-1},\ldots,1,1$ have subset sums from zero to $2^k$ (use just the head for $k=0$). For each visible premise independently include it at the nodes giving its required multiplicity. The expanded tree has $2^k$ rule applications, so price each rule at $c/2^k$.
+\end{proof}
+
+\subsection{The cost of concealing reuse}
+
+Let $P$ be the forced rules of a shared table $d$ and $M$ all its finite positive entries, each using its premises once. A tree rule from $M$ or a purchase attains \eqref{purchase14}. Conversely every such tree expands into a shared proof, so $T_M=D$. 
+
+\begin{theorem}\label{th:blowup}
+Every response with reuse has a unique irredundant tree presentation on the same facts. Keep the entries satisfying \eqref{direct1} and replace \eqref{direct2} by
+\begin{equation}\label{split15}
+ d(h\given A)<d(g\given B)+d(h\given C\cup\{g\})
+        \quad(A=B\sqcup C,\quad g\notin A\cup\{h\}).
+\end{equation}
+Thus the only change in the strict split test is whether the two proofs may share premises. Systems of $O(n)$ rules with at most two premises can require at least $2^n$ tree rules, even to reproduce only the unchanged-price region.
+\end{theorem}
+\begin{proof}
+Premise deletion and equality in \eqref{split15} expand an omitted rule into earlier ones in the order used in Theorem~\ref{th:many}. In a split the two purchased lists are disjoint, so the expansion works at all prices. This proves sufficiency.
+
+Let $c=d(h\given A)$ satisfy \eqref{direct1}. Price every premise at $\varepsilon>0$ and everything else above $c+|A|\varepsilon$. Choose this last bound below every single-deletion price. Then $D_h=c+|A|\varepsilon$. In any tree presentation of $D$ the optimal tree must buy every premise. Otherwise setting its purchases free would contradict the deletion gap. Its internal cost is at least $c$ by setting $A$ free. Hence it buys each premise exactly once at internal cost $c$.
+
+If a proper subtree uses a rule with head $g$, the head lies outside $A\cup\{h\}$, since buying that premise or removing a repetition along a branch would lower internal cost with $A$ free. Cut there. The two trees partition the purchases and their internal costs bound from above the respective terms on the right of \eqref{split15} by setting the purchases, including the cut label in the second tree, free. This forces equality. Thus strictness requires the one-step rule. Proposition~\ref{prop:tree} also gives the assertion about the unchanged-price region.
+
+For the lower bound take $n\ge2$ independent groups of four facts. Either source in a group can supply either leaf, with each of the four rules costing one.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm,inner sep=2pt]
+ \foreach \i/\l in {0/a,2/b}{
+   \node (a\i) at (\i,0) {$\l_i$};
+   \node (b\i) at (4+\i,0) {$\l_i$};
+   \node (c\i) at (8+\i,0) {$\l_i$};
+   \node (d\i) at (8+\i,1) {$x_i$};
+   \draw[->] (d\i)--(c\i);}
+ \node (x) at (1,1) {$x_i$};
+ \node (y) at (1,-1) {$y_i$};
+ \node (s) at (5,1) {$x_i$};
+ \foreach \i in {0,2}{
+   \draw[->] (x)--(a\i);\draw[->] (y)--(a\i);
+   \draw[->] (s)--(b\i);}
+ \node at (5,-.88) {$p_{x_i}+2$};
+ \node at (9,-.88) {$2p_{x_i}+2$};
+\end{tikzpicture}
+\end{center}
+With reuse, buying $x_i$ once suffices for both leaves. Separate
+trees using $x_i$ pay for it twice.
+Use a binary tree of rules to combine all $a_i$ into a left root and another to combine all $b_i$ into a right root. Each parent needs its two children. One final rule needs both roots and produces $h$. These $2n-1$ combining rules each cost one. All internal labels are distinct. There are no other rules.
+
+For each $S\subseteq[n]$ consider the valid inequality for prices fixed under reuse
+\begin{equation}\label{forkfinal14}
+       p_h\le 4n-1+\sum_{i\in S}p_{x_i}+\sum_{i\notin S}p_{y_i}.
+\end{equation}
+Call the chosen sources $A$. From $A$ every proof needs all $2n$ leaf steps and $2n-1$ combining steps. Deleting a source makes the goal impossible. A split at any proper intermediate $g$ cannot partition $A$. That intermediate belongs to one side and requires some source, while the opposite side still requires every source. Thus \eqref{forkfinal14} gives a distinct forced tree rule for every $S$, hence a facet by Proposition~\ref{prop:tree}.
+\end{proof}
+
+\subsection{Comparison with reusable proofs}
+
+Switch a tree system $R$ to reuse by forgetting multiplicities. Write $D_R$ for its new response.
+
+\begin{theorem}\label{th:interval}
+$D_R$ is the greatest response with reuse below $T_R$ pointwise, even with repeated premises. For rules without repetitions, switching gives the prescribed table $d$ exactly when
+\[
+                      T_M\le T_R\le T_P .
+\]
+The endpoints coincide exactly when every finite positive entry satisfying \eqref{direct1} has a tree in $P$ of the stated internal cost buying precisely those premises once each.
+\end{theorem}
+\begin{proof}
+Clearly $D_R\le T_R$. Any reusable response below $T_R$ can simulate each rule of $R$ at no greater cost. Just make its premises free and other purchases too expensive. Hence it lies below $D_R$. This argument needs only tree prices with a free set and outside purchases forbidden. Indeed taking those finite positive costs as rules gives the same shared system up to equivalence, since each such tree can in turn be run with reuse.
+
+If switching gives $d$ and no premise repeats, $R$ contains $P$, giving the upper bound. The lower bound is automatic. Conversely taking greatest reusable responses preserves both inequalities, and both endpoints give $D$. For equality of endpoints, the small-price argument in Theorem~\ref{th:blowup} forces the stated trees. Conversely these trees simulate all the forced rules in that theorem.
+\end{proof}
+
+\subsection{Reading bounds from the affine pieces of a tree cost}
+
+For each $h$ list the affine pieces $c_i+m_i\cdot p$ of $T_{R,h}$ on open regions. Each comes from a tree and their minimum gives the response everywhere by continuity. Let $d_R$ be the shared table of $R$. The largest possible saving at $h$ is
+\[
+ \sup_{p\ge0}(T_{R,h}(p)-D_{R,h}(p))
+   =\max_{A:\,d_R(h\given A)<\infty}
+       \left(\min_{\substack{\lambda\ge0,\ \sum\lambda_i=1\\
+                      \sum\lambda_i m_i\le {\bf1}_A}}
+                   \sum_i\lambda_i c_i-d_R(h\given A)\right).
+\]
+An empty minimum means unbounded savings. Indeed expand \eqref{purchase14} and interchange the supremum and finite maximum. At fixed $A$, maximizing $t$ under $p\ge0$, $t\le c_i+(m_i-{\bf1}_A)\cdot p$ gives exactly the inner minimum by linear programming duality.
+
+In particular $T_R$ admits reuse exactly when all slopes are binary. Necessity follows from \eqref{purchase14}. For sufficiency let $e(h\given S)$ be the tree cost with $S$ free and no other purchases allowed. It is the least intercept supported in $S$, by sending outside prices to infinity. It satisfies \eqref{d0} and \eqref{d1}. For \eqref{d2} substitute the first tree at the at most one purchased occurrence of $g$ in a minimizing piece for the second. Thus $e$ is realizable, and \eqref{purchase14} for $e$ is the minimum of the original pieces.
+
+\subsection{Testing an additional axiom}
+
+Take the rules themselves as input, with positive integer costs written in binary. Two systems on the same facts are equivalent if their responses agree at all prices. A rule is redundant if deleting it leaves the response unchanged.
+
+\begin{theorem}\label{th:equiv14}
+For trees, equivalence and irredundancy are decidable in polynomial time. With reuse and single conclusions, equivalence is $\mathrm{NP}$-complete and irredundancy is $\mathrm{coNP}$-complete. The hardness holds for acyclic systems with at most two premises per rule, even when adding just one nullary rule. With unit rules, deciding whether any posted binary integer price falls is already $\mathrm{NP}$-complete.
+\end{theorem}
+\begin{proof}
+For trees test mutual implication in \eqref{region14} by rational linear programming \cite{lp14}, using Proposition~\ref{prop:tree}. Repeat with each rule removed. With reuse, equivalence means each rule can be simulated in the other system from its premises at no larger cost, by Corollary~\ref{cor:onebit} and step replacement. A certificate needs at most $|V|$ steps per simulation. One simulation after deletion certifies redundancy. Purchases and a proof certify improvement.
+
+Take a three-literal satisfiability instance with $n\ge1$ variables and at least one clause. Give each signed literal a nullary rule. Make one requirement per variable, derivable from either sign, and one per clause, derivable from any of its literals. Use separate rules, omitting duplicates. Combine these $m$ requirements by a binary tree with fresh labels and root $h$, variables on one side and clauses on the other. Every rule costs one.
+
+A subtree with $r$ requirements costs $2r-1$ structural steps from nothing, plus the fewest literals covering the requirements. At the root at least $n$ literals are needed, with equality precisely for satisfying assignments. Hence a nullary rule for $h$ costing $n+2m-1$ is redundant exactly for satisfiable instances. No other rule can be redundant. Literals and internal combining nodes below $h$ have unique producers. Replacing a literal-to-requirement step from its premise requires another literal. From the two children of $h$ the shortcut costs more than one.
+
+Instead omit the shortcut and post one per literal, $n+2m$ for $h$, and $2r-1$ plus $r$ for each variable subtree or plus one for each clause subtree, including single requirements. In any proof we can take purchased subtrees disjoint. Their prices pay for the omitted structural steps and charge one extra per omitted variable or purchased clause subtree. Every remaining variable needs its own literal, and an unpruned clause tree needs at least one literal. Thus nothing below $h$ improves. Improvement at $h$ leaves no room for a clause purchase or any extra literal. The chosen literals are consistent and hit every clause, hence extend to a satisfying assignment. Conversely such an assignment saves one.
+\end{proof}
+
+The elementary reconstruction in Theorem~\ref{th:shared} uses an entire table of answers, possibly exponentially longer than a rule list.
+
+\section{The complexity of comparing proof systems}
+
+The comparison changes when some labels are unavailable for testing. Here are the four equivalence problems for input libraries with one conclusion per rule and positive integer costs written in binary. Attachments may still use arbitrary positive prices. In the tree case quantify over all posted prices on the visible facts, with no private purchases. With reuse quantify over attachments as in Theorem~\ref{context18}. Without private facts the latter test reduces to the ordinary response by Theorem~\ref{th:shared} and Corollary~\ref{cor:onebit}.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & All facts visible & Private facts allowed\\
+\midrule
+Charge per occurrence & polynomial time & $\mathrm{coNP}$-complete\\
+Reuse proved facts & $\mathrm{NP}$-complete & $\Pi_2^{\mathrm P}$-complete\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For logical consequences alone, Fl\"ogel, Kleine B\"uning and Lettmann prove $\mathrm{coNP}$-completeness of restricted implication and equivalence even for acyclic definite Horn formulae \cite[Theorem~3.1]{fkl18}. Liberatore proves $\mathrm{coNP}$-completeness of common equivalence for Horn formulae, including hardness for definite Horn formulae \cite[Theorems~5--6]{horn18}. The two equivalence reductions below preserve even the costs of all goals from all sets of free hypotheses in the libraries being compared.
+
+\subsection{Comparison of trees with private labels}
+
+\begin{theorem}\label{treectx18}
+In the tree model equality at all visible prices is equivalent to equal single-goal costs after arbitrary tree attachments. Private facts can always be eliminated, allowing repeated premises. Testing equivalence with private facts is $\mathrm{coNP}$-complete, even for acyclic unit rules with at most two premises and just one producible visible fact. The hardness persists when both libraries give exactly the same costs from every set of free visible hypotheses with all other purchases forbidden.
+\end{theorem}
+\begin{proof}
+Cut a tree at successive visible labels. Each piece rooted at a library inference on a visible label is a visible rule. Its premises are the next visible labels encountered below the root, counted with multiplicity. Nullary inferences in the piece contribute their costs. Purchases at visible labels remain purchase options. In an optimum no branch repeats a label, so finitely many pieces suffice. Because the private labels occur nowhere else, the same cutting works inside every attachment. Each piece expands back at its price.
+
+For visible tree systems, equality of responses is equality of the polyhedra \eqref{region14} by Proposition~\ref{prop:tree}. Adding rules intersects these conditions, adding coordinates as necessary. Thus equality persists under attachment. To forbid purchases send all prices to infinity. Conversely any strict discrepancy at finite prices persists at nearby strictly positive prices by continuity and can be tested by adding nullary rules at those prices.
+
+Arbitrarily small prices matter here. Compare a nullary rule for $h$ costing two with the same rule supplemented by $x\to h$ costing one. With only positive integer attachments and no purchases, each proof of $x$ costs at least one, so the extra rule can always be dispensed with. A nullary rule for $x$ costing half a unit separates the two systems.
+
+A discrepancy has a polynomial certificate. Every response is the minimum of finitely many affine tree costs with integer coefficients of polynomial bit length. Indeed a branch has bounded length, at most the number of labels, and multiplying the maximum total premise multiplicity along that many levels still takes polynomially many bits. If two responses differ, one tree on one side is strictly cheaper than every tree for that label on the other. There are prices of polynomial bit length witnessing this. Require a common gap $\eta\in[0,1]$ against all the competing trees and maximize it with nonnegative prices. The feasible polyhedron contains no line, the maximum is positive and a maximizing vertex has polynomial bit length by Cramer's rule, regardless of the number of inequalities. At the guessed prices, iteration by tree height evaluates both responses in polynomial time.
+
+For hardness take a conjunctive normal form $F$ with $n\ge2$ variables and at least one clause, all clauses nonempty and nontautological. Make the two signs of each variable visible and purchasable only. For each variable derive a private fact from either sign by a unit step. Combine these $n$ facts in a binary tree of unit inferences ending at a private root $r$. Use one further unit rule $r\to h$ for the sole visible output. Apart from buying $h$, the first library thus charges
+\[
+       2n + M,\qquad M=\sum_i\min(p_i^0,p_i^1).
+\]
+In the second library make a separate copy for each clause, sharing only visible facts. Restrict the choices for variables in that clause to the signs falsifying it. These copies minimize the sum of sign prices over assignments falsifying some clause. Write $M_F$ for that minimum.
+
+Include one more unrestricted copy in the second library. Replace its final rule by two alternatives, each requiring $r$ and one of the signs of the first variable. Even if the same sign occurs below $r$, the final rule incurs a separate charge for it. The second price, apart from buying $h$, is therefore
+\[
+       2n + \min\{M_F,\ M+\min(p_1^0,p_1^1)\}.
+\]
+If $h$ is given it costs zero. Otherwise, with only free hypotheses, deriving it requires a sign of every variable in both libraries. When these are available the extra premise in the last copy is free, so both charge $2n$. All other visible facts are inputs. Thus the static costs agree, also for lists of goals charged separately.
+
+If the formula is unsatisfiable then $M_F=M$ at all prices. Otherwise price the signs of a satisfying assignment at one, their opposites at two and $h$ above $3n+1$. The first library charges $3n$. Every falsifying assignment costs at least one more in signs, and the unrestricted copy pays exactly the extra unit. This proves hardness.
+\end{proof}
+
+\subsection{Comparison of reusable proofs with private labels}
+
+\begin{theorem}\label{comp18}
+With reuse, contextual equivalence and the one-sided comparison are $\Pi_2^{\mathrm P}$-complete. This holds even for pairs with identical static joint tables. Deciding whether an equivalent library can dispense with private facts is also $\Pi_2^{\mathrm P}$-complete, even allowing arbitrarily many visible rules with arbitrary positive prices and any number of conclusions. All three hardness statements hold for acyclic input libraries with unit prices, one conclusion, at most two premises per rule and only two producible visible facts.
+\end{theorem}
+\begin{proof}
+For comparison universally choose a transcript and a useful proof in one library. Existentially supply a proof at no greater cost in the other. The word and each proof have polynomial length, as each fact occurs once in the word at most and each useful inference adds a fact. For equivalence also choose the direction universally.
+
+To test elimination, form in principle the visible library $K$ of all finite positive disjoint static entries $A\to B$ priced $J_R(B\given A)$. Each rule expands into $R$, hence $C_R\le C_K$. Any equivalent visible system has this same static table and can itself be simulated by $K$ step by step. Thus elimination is possible exactly when $C_K\le C_R$. A certificate of a cheap $K$ proof need only guess at most $|V|$ useful visible steps and justify each by an $R$ proof beginning afresh with its indicated visible premises. This avoids computing the exact prices or writing down $K$.
+
+For hardness start from
+\[
+                        \forall x\ \exists y\quad F(x,y)
+\]
+with $F$ in three-literal conjunctive normal form. This problem is complete by the predicate definition of the class. Encode the polynomial-time predicate by a circuit, existentially quantify its gate values, enforce each binary gate by clauses of width at most three and require the output. We may take both variable lists nonempty.
+
+For each $x_i$ make two visible input signs. Add a visible input $z$ and visible outputs $u,v$, never used as premises. Write $G$ for the condition that at least one sign per $x_i$ is present. A private token $a$ costs two from nothing. From $a$ obtain $u$ for one, or from $z$ obtain $u$ for two. Only the following branches produce $v$. Each has its own private facts except for $a$. The costs exclude obtaining $a$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Branch & Inputs needed & Cost\\
+\midrule
+Ordinary & $z,G$ & $N$\\
+Verified & $a,z,G$ & at least $N-1$\\
+Shortcut & $a,z,G$ & $N-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When exactly one sign per $x_i$ is present, the verified branch costs $N-1$ precisely if those signs extend to a satisfying assignment. With extra signs the same price is attained whenever \emph{some} such choice extends.
+
+Here is a unit implementation. For the verified branch give each sign of $y$ a private nullary rule. Use one requirement for each variable, obtainable from either sign, and one per clause, obtainable from any of its literals. Combine them with $z$ and $a$ by binary conjunction. All structural steps are compulsory in number, with exactly one step per requirement in a cheapest proof. At least $|y|$ signs must be bought. Equality forces a consistent $y$ and, with a single supplied sign per $x_i$, exactly checks $F$. For the other branches use only requirements for the $x_i$ and the stated inputs. For example, with $d$ universal variables, $e$ existential variables and $l$ clauses, put $s=d+e+l$. The verified branch uses $s$ requirement steps and $s+1$ conjunctions in addition to at least $e$ sign purchases. Choose $N=2s+e+2$. The ordinary and shortcut branches use $2d$ and $2d+1$ steps respectively before padding. Extend their final outputs by unit chains to reach the displayed costs. Implement the two costs of two similarly. This gives the stated acyclic systems.
+
+Compare ordinary plus verified with all three branches. Their static tables coincide. Without $z$ only $u$ can be produced, for three. With $z$, $u$ costs two and $v$ costs $N$ when $G$ holds, and is impossible otherwise. Both together cost $N+2$ when possible, since using $a$ for both costs at least $2+1+N-1$. Supplied outputs give no help.
+
+If the sentence is true, at any use of the shortcut choose one available sign per $x_i$ and a satisfying extension. All its private steps can be replaced at completion by the verified branch for no more. This works throughout any transcript. Otherwise supply exactly the signs of a bad $x$, demand $u$, then give $z$ and demand $v$. The price with the shortcut is $N+2$, against $N+3$ without. This proves both comparison claims.
+
+For elimination, keep all branches but remove the token requirement from the verified branch. Add one unit step in its place to keep the same lower bound. If the sentence is true, $v$ now costs $N-1$ as soon as $z,G$ hold, independently of $u$. Use one visible rule for each choice of signs together with $z$, and the two visible options for $u$ at prices three and two. Indeed any proof of a required $u$ pays at least the applicable price, including the token when needed, and any required $v$ pays at least $N-1$ in separate steps. Conversely these prices can be attained independently.
+
+For a bad $x$ the same delayed gift gives price $N+2$. In $K$, $u$ must cost at least three before $z$ arrives, and the static cost of $v$ even with $u$ already supplied is $N$. The signs and $z$ cannot be produced. A joint step producing $v$ before $z$ is therefore impossible, and once $z$ arrives the earlier payment for $u$ cannot be recovered. Hence $K$ costs at least $N+3$ and elimination fails.
+\end{proof}
+
+Here a polynomial algorithm for either complete problem in the right column would imply $\mathrm P=\mathrm{NP}$. Conversely that equality would collapse the two quantifiers by deciding the inner existential test and then its universally quantified outer test. The cost of deciding whether a replacement exists is distinct from the size of a replacement. Theorem~\ref{memory18} constrains all implementations by positive reusable rules, regardless of their number or the ingenuity of their design. An arbitrary algorithm for computing the price is under no obligation to use those rules.
+
+\section{Recovering consequence from prices tending to infinity}
+
+In either model let $C_h$ denote the response. Give facts in $S$ for free and all others price $M$. For every $M>0$,
+\[
+ C_h(M{\bf1}_{V\setminus S})=\min\{M,\text{cost of a proof from }S\}.
+\]
+Indeed buying any outside fact costs at least $M$, and buying $h$ itself always suffices. Thus
+\begin{equation}\label{limitprice}
+   \lim_{M\to\infty} M^{-1} C_h(M{\bf1}_{V\setminus S})
+       =\begin{cases}0& h\text{ follows from }S,\\
+                      1& \text{otherwise}.\end{cases}
+\end{equation}
+The facts derivable from $S$ form the least closed set containing
+$S$, by induction on derivations. Thus the limit recovers consequence.
+The complements of models give precisely the binary directions
+along which the cost stays unchanged indefinitely.
+
+Making an established theorem an axiom preserves the limiting slope.
+If its proof costs $b$, reusing that proof bounds the saving by $b$.
+In a tree with unit citation costs, expanding every citation increases
+the cost by a factor at most $\max(1,b)$. Both bounds assume the proof
+is supplied. Finding it is a separate problem, as is verifying the
+lower certificates of Corollary~\ref{cor:onebit}.
+
+\section{Uniform definitions and elementary divisors}
+
+A finite proof system with integer costs gives, for each conclusion
+$h$, a decreasing table $S\mapsto d(h\given S)$. For finite values
+Theorem~\ref{th:menu}
+encodes all these tables in one rational matrix. Multiplying by a
+polynomial selects the conclusion and naming inverses makes $S$ free.
+The least total pole order is the sum over $S$ of the distinct positive
+prices there that decrease under every proper enlargement of $S$.
+The same construction realizes decreasing tables violating \eqref{d2}.
+The extra condition on costs comes from composition of proofs.
+
+For a single allowed irreducible $q$ and a partition $\lambda$ put
+$M=\diag(q^{-\lambda_i})$. The number of vectors required to define
+$q^jM$ uniformly is
+\[
+                      a_j=\#\{i:\lambda_i>j\}.
+\]
+These are also the widths recovered from the observation order in
+Chapter~\unitref{series-19}. In Chapter~\unitref{defects14}, set $F=0$ and take $V$ nilpotent of type $\lambda$ over
+$\F_p$. The base-$p$ logarithms of the dimensions of successive power
+algebras on the Cartier dual are $\sum_{r\ge j}a_r$. Taking first
+differences recovers $a_j$, and a second difference counts the
+parts of size $j+1$. For general $F$ over a finite field one also
+needs the degrees of the irreducible factors.
+
+\subsection{How the available operations affect the cost}
+
+Giving more operations can lower the cost of a definition. For
+example, an invertible $D$ permits the test $Dw=x$ for $w=D^{-1}x$,
+but testing $w=yD^{-1}x$ uniformly can require a quantified vector.
+At fixed dimension no such vector is necessary. In Chapter~\unitref{changes14}, adding a coordinate projection to the
+linear permutations forces every compatible operation to be linear.
+
+A related qualification applies to computational lower bounds.
+The distributional tests of Chapter~\unitref{frontier14}
+can require exponentially many samples where the explicit quadratic
+map permits one evaluation and linear algebra. In Chapter~\unitref{repetitions14}
+the predicates that a graph is a Hamiltonian cycle and that it contains
+one have the same lowest nonzero multilinear component. The former is
+decidable by following successors after checking the degrees. Even
+through degree $n+O(\log n)$, Proposition~\ref{prop:ends} gives polynomial-time
+agreement of the coefficients. A reduction based only on these
+coefficients would apply to the easy predicate as well.

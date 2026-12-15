@@ -1,0 +1,3 @@
+Opening pair and static/contextual unary distinction verified.
+4096 unary unit systems, two visible facts + one private, 34 tables and 1156 ordered compositions verified.
+403 three-fact tables, 26 words each including empty, all primitive presentations tested. Positive realizations checked by bound 1,2,3 = 102,275,300. Also 100 disjoint-private compositions.

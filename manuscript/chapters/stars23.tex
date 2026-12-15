@@ -1,0 +1,1405 @@
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\binom n2}
+
+\noindent
+Fix $d$ vertices of the complete graph on $n$ vertices and keep
+just the edges incident to them. There are
+\[
+                      F(d)=dn-\binom{d+1}2
+\]
+such edges. They suffice for rigidity in $\RR^d$. Indeed the
+chosen vertices span a simplex, and each remaining vertex has
+known distances to all its vertices. There are two choices for
+each of the remaining points in general position, but no freedom
+to move continuously. On the other hand fewer than $F(d)$ edges
+never suffice.
+
+What if we take the edges at random? Write $G(n,p)$ for the graph
+in which the edges are present independently with probability $p$.
+All rigidity statements refer to generic placements. In particular
+$d$-rigidity means that a continuous motion preserving the edge
+lengths preserves all the distances. Write $D(G)$ for the greatest
+such $d$ in $1,\ldots,n-1$, or zero if there is none.
+
+\begin{theorem}
+If $np/\log n\to\infty$, then with probability tending to one
+\begin{equation}\label{st:main}
+                  D(G(n,p))=(1+o(1))n(1-\sqrt{1-p}).
+\end{equation}
+The same holds for global rigidity, where all placements with
+the given edge lengths must be congruent.
+\end{theorem}
+
+The first assertion is Conjecture~1.11 of Krivelevich, Lew and
+Michaeli \cite{st:klm}. Peled and Peleg \cite[Theorem~2]{st:pp}
+proved it for $p=o(n^{-1/2})$ and identified the transition from
+minimum degree to edge count in that range. Krivelevich, Lew and
+Michaeli \cite[Theorem~1.1]{st:klm2} obtained a lower bound $cnp$
+for $p\ge2\log n/n$. For $p=1/2$, Jord\'an, Liu and Vill\'anyi
+\cite[Theorem~1.8]{st:jlv} obtained $(7/32-o(1))n$.
+The constant asked for in \cite[\S4(2)]{st:pp} is $1-1/\sqrt2$.
+
+\section{Replacing independent edges by random stars}
+
+Let $r$ be a matroid rank on the edges of $K_n$.
+For $B\subseteq[n]$ let $S(B)$ be the set of edges with at
+least one endpoint in $B$. Write $S(v)=S(\{v\})$.
+What do we lose by choosing a whole star at once?
+We use the correlated erasure argument of Pfister, Sprumont and
+Z\'emor \cite[Lemma~6 and Theorem~7]{gh:psz}.
+
+\begin{lemma}\label{st:compare}
+Choose the vertices of $B$ independently with probability $u$.
+If $p=1-(1-u)^2$, then
+\[
+                  \EE\,r(G(n,p))\ \ge\ \EE\,r(S(B)).
+\]
+For $0<u<1$ equality holds precisely when every circuit is
+a matching. The same criterion holds on any fixed host graph.
+\end{lemma}
+\begin{proof}
+Toss an independent coin of mean $u$ at each end of each edge.
+Keep the edge if either toss succeeds. This gives $G(n,p)$.
+At a vertex merge two coins, already controlling sets $A,C$
+of incident edges, into one. Fix the set $T$ selected by all
+other coins. Writing $TA=T\cup A$, the loss in expectation is
+\begin{equation}\label{st:loss24}
+ u(1-u)\big(r(TA)+r(TC)-r(T)-r(TAC)\big)\ge0.
+\end{equation}
+This follows by writing the four outcomes. Merging at each vertex
+gives $S(B)$.
+
+For single edges $e,f$ the bracket is one precisely when
+$f$ makes $e$ dependent over $T$ although $T$ alone does not.
+Equivalently there is then a circuit through both in $Tef$
+and none through $e$ in $Te$. For blocks, telescope in $A$
+and $C$ to sum such single-edge brackets. Thus a strict loss
+requires a circuit with adjacent edges. Conversely merge the
+two adjacent ends of such a circuit first. With positive probability
+the other coins select just the rest of the circuit.
+\end{proof}
+
+There is a shorter proof of the inequality alone. Keep the other
+coins fixed and number the undecided edges. With $h(I)$ the rank
+after adding $I$, submodularity gives
+\[
+ h(I)-h(\varnothing)\ge
+       \sum_{i\in I}\bigl(h([i])-h([i-1])\bigr).
+\]
+If every edge has marginal $u$, the right side averages to
+$u(h([m])-h(\varnothing))$ for $m$ edges. This is exactly the
+gain from a single coin. No independence within the list was used.
+The same decrease of the marginal rank will occur in
+Chapter~\unitref{connectivity23} when we change the chance that
+a neighbour precedes a given vertex.
+
+On a triangle the cycle matroid loses $3u^2-2u^3-p^3$,
+the difference of the probabilities of seeing the whole circuit.
+More generally the minimal edge sets on which the loss is positive
+are exactly the circuits that are not matchings.
+
+\emph{Recovering the data from the losses.}
+For a loopless matroid even the yes or no answers to the
+single-pair tests \eqref{st:loss24}, now allowing any two edges
+and any fixed $T$, recover the rank. Indeed $r(Te)-r(T)$ starts
+at one and drops by the bracket each time a new edge $f$ enters
+$T$. For a code over a chain ring take $r(T)$ to be the length
+of the span of the coordinate forms in $T$. The bracket is now
+the length of the intersection of the two spans modulo the forms
+in $T$. Keep its value. Testing a form against a second copy at
+$T=\varnothing$ gives its initial length. The same subtraction
+recovers every projection length, hence every mixed-precision
+implication by Theorem~\ref{erasureequivalence}. Testing only positivity
+would confuse a repeated form of length one with one of length two.
+
+The error bound is sharp. If the initial values are exact and each
+bracket is known within $\eta$, the error on $k$ elements is at most
+$\binom k2\eta$, by summing the $0,1,\ldots,k-1$ subtractions.
+To attain equality at $\eta=1$, give each of $k$ blocks one basis
+vector per other block, then identify the two copies for each pair.
+The ranks on $j$ blocks are $j(k-1)$ before and
+$j(k-1)-\binom j2$ after identification. For scalar blocks the
+recovered ranks also give the distance in \S\ref{ia:rankinequality}.
+There three larger blocks show the limit of this conclusion.
+
+Suppose $1\le d<n$ and $r$ has rank $F(d)$, with every copy
+of $K_{d+2}$ a circuit. These properties hold for the generic
+$d$-rigidity matroid and for every abstract $d$-rigidity matroid
+\cite{st:ng}. For the former the rows representing the edges
+$ij$ are the linear forms
+\[
+             (x_i-x_j)\cdot(y_i-y_j)
+\]
+in the velocities $y_i$, for generic points $x_i$ of $\RR^d$.
+The rank criterion for rigidity is $r(G)=F(d)$
+\cite[\S2.1]{st:pp}. For the comparison we need just
+\begin{equation}\label{st:star}
+                r(S(B))=F(\min\{|B|,d\}).
+\end{equation}
+Indeed $d$ stars span. Every remaining edge completes a
+$K_{d+2}$ on its endpoints and the $d$ centres. Since there
+are exactly $F(d)$ edges in the stars, they form a basis.
+Fewer stars are therefore independent.
+
+\begin{theorem}\label{st:finite}
+Let $X\sim\Bin(n,1-\sqrt{1-p})$ and $G\sim G(n,p)$. Then
+\begin{align}
+ \Pr(r(G)<F(d))&\le \EE[F(d)-F(\min(X,d))],
+                         \label{st:span}\\
+ \Pr(r(G)<|E(G)|)&\le \EE[F(X)-F(\min(X,d))].
+                         \label{st:ind}
+\end{align}
+In particular the right sides are at most $\NN\Pr(X<d)$ and
+$\NN\Pr(X>d)$, respectively.
+\end{theorem}
+\begin{proof}
+Let $Z$ denote either deficit, $F(d)-r$ or $|E|-r$.
+In fact for every $t\ge0$,
+\[
+ \EE(Z(G)-t)_+\le\EE(Z(S(B))-t)_+ .
+\]
+Both deficits are supermodular. One decreases under inclusion
+and the other increases, so taking the positive part after
+translation preserves supermodularity. Indeed the two extreme
+sets give the smallest and largest values, and their sum is at
+least the middle sum. Apply \eqref{st:loss24} with the sign
+reversed. Take $t=0$, use \eqref{st:star} and observe that a
+positive deficit is at least one.
+\end{proof}
+
+\begin{proof}[Proof of the opening theorem]
+Write $u=1-\sqrt{1-p}$. As $nu\ge np/2\gg\log n$, binomial
+concentration and \eqref{st:span} give rigidity for
+$d=\lfloor(1-\epsilon)nu\rfloor$ for each fixed $0<\epsilon<1$.
+The upper bound follows by counting edges. Indeed
+$\EE|E(G)|=F(nu)-nu(1-u)/2$. If $(1+\epsilon)nu\le n$, then
+$F((1+\epsilon)nu)-F(nu)\gg_\epsilon n^2u$ for all large $n$,
+whereas the standard deviation is at most $n\sqrt u$.
+Finally $(d+1)$-rigidity implies generic global $d$-rigidity
+\cite[remark after Corollary~1.9]{st:exp}. This costs one dimension.
+\end{proof}
+
+For a fixed $p$ the two bounds in Theorem~\ref{st:finite} leave
+a window of order $\sqrt{n\log n}$ in $d$. In general one can
+use $O(\sqrt{nu(1-u)\log n}+\log n)$ by the binomial tail bound.
+The estimates apply to any prescribed choice of one such matroid
+for each $n,d$. A union bound over $d$ changes only the constant.
+
+% startime23
+\section{When minimum degree suffices}\label{st:time}
+
+Give the edges independent uniform labels in $[0,1]$, and include
+an edge at time $p$ if its label is at most $p$. Write $\tau_d$
+for the first time the minimum degree reaches $d$, and $\sigma_d$
+for the first time the graph spans in the chosen matroid.
+Always $\sigma_d\ge\tau_d$. In fact the edges avoiding one vertex
+have rank $F(d)-d$, by taking $d$ stars with centres elsewhere
+and using the circuit property on the remaining vertices.
+
+Lew, Nevo, Peled and Raz \cite{st:lnpr} obtained equality of the
+two times with high probability for fixed $d$. Krivelevich, Lew
+and Michaeli \cite[Theorem~1.9]{st:klm} gave a stronger partition
+property for $d\le c\log n/\log\log n$. Peled and Peleg
+\cite[Theorem~1]{st:pp} found the constant $2/(1-\log2)$ for the
+corresponding transition in $np$ at a prescribed time $p$.
+We use natural logarithms.
+
+\begin{theorem}\label{st:hit}
+Put $L=\log n$, $\lambda=1-\log2$ and
+\[
+                d_0=\frac{L-\tfrac12\log L}{\lambda}.
+\]
+There is an absolute $C$ such that for any $w=w(n)\to\infty$,
+with probability tending to one we have simultaneously
+\begin{align*}
+ \sigma_d&=\tau_d &&(1\le d\le d_0-C\sqrt{L\log L}),\\
+ \sigma_d&>\tau_d &&(d_0+w\le d\le n-2).
+\end{align*}
+One may prescribe any abstract $d$-rigidity matroid for each $n,d$.
+At $d=n-1$ both events require the complete graph.
+\end{theorem}
+
+The difficulty at small $d$ is that the exceptional probability
+in \eqref{st:span} is multiplied by $\binom n2$. We can afford a
+much larger exceptional set if we first ask how many \emph{more}
+edges would still increase the rank.
+
+\begin{lemma}\label{st:almost}
+Suppose $1\le d\le4L$, $\tfrac12 L\le np\le 40L$ and
+\[
+                       np\ge 2d+100\sqrt{L\log L}.
+\]
+Except with probability $O(L^{-4})$, the closure of $G(n,p)$
+contains a clique on at least $n(1-O(L^{-2}))$ vertices.
+\end{lemma}
+\begin{proof}
+Let $M(x)$ be the expected number of edges outside the closure of
+$G(n,x)$, where $\cl G=\{e:r(G+e)=r(G)\}$. It decreases with $x$,
+and
+\[
+                 \frac{d}{dx}\EE r(G(n,x))=\frac{M(x)}{1-x}.
+\]
+Indeed, differentiate in one edge probability at a time. The
+derivative is the probability that this edge increases rank when
+added to the others. For it to lie outside the closure it must in
+addition be absent.
+
+Put $x=p-20\sqrt{L\log L}/n$. At time $x$ the binomial variable
+of Theorem~\ref{st:finite} has mean at least $d+40\sqrt{L\log L}$
+and at most $40L$. The probability of fewer than $d$ successes is
+at most $L^{-20}$ by the binomial lower tail estimate. By the
+proof of \eqref{st:span} the expected rank still missing at $x$ is
+at most $nd L^{-20}$. Integrating to $p$ gives
+\[
+                    M(p)\le ndL^{-20}/(p-x).
+\]
+By Markov's inequality at most $n^2 L^{-10}$ edges are missing
+from the closure except with probability $O(L^{-4})$.
+
+Discard vertices missing more than $nL^{-4}$ neighbours, at most
+$2nL^{-6}$ of them. Among the rest choose a clique of size
+$\lceil L^2\rceil$ greedily. All but $O(nL^{-2})$ vertices are
+adjacent in the closure to every vertex of the clique.
+Any vertex with at least $d$ neighbours on a clique in the closure
+can be added to it, by the $K_{d+2}$ circuits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:hit}]
+First take $d$ in the lower range. Choose $p_d$ by
+\begin{equation}\label{st:degree}
+           \Pr(\Bin(n-1,p_d)<d)=L^4/n,\qquad p_+=40L/n.
+\end{equation}
+We check that $p_d\le p_+$ and that $p_d$ satisfies the hypotheses
+of Lemma~\ref{st:almost}. At $p_+$ the binomial lower tail suffices,
+and at $L/(2n)$ the probability of zero suffices. At $p=2d/n$
+the probability of $d-1$ is at least
+$c d^{-1/2} e^{-\lambda d}$ by Stirling's formula, uniformly for
+$1\le d\le4L$. Raising $np$ by $100\sqrt{L\log L}$ decreases
+this bound by a factor at most $\exp(200\sqrt{L\log L})$, by
+retaining just the change in the factors $1-p$. This still leaves
+more than $L^4/n$ if $C$ is sufficiently large.
+
+At time $p_d$ the expected number of vertices of degree below $d$
+is $L^4$. For two vertices the joint probability is at most
+$(L^4/n)^2/(1-p_d)^2$ by omitting their common edge. Hence
+$\tau_d>p_d$ except with probability $O(L^{-4}+p_d)$ by the
+second moment bound. Also $\tau_d\le p_+$ with high probability
+for all these $d$ at once.
+
+We now exclude one event uniformly over the interval of possible
+times. Let $U$ have size $2\le k\le n/1000$. Suppose each of its
+vertices has fewer than $d$ neighbours outside $U$ at time $p_d$
+and at least one inside $U$ at time $p_+$. For each vertex the
+first probability is at most
+\[
+                  (L^4/n)(1-p_d)^{-k}\le n^{-2/3}
+\]
+by \eqref{st:degree}. These external tests are independent, and
+the internal one needs at least $\lceil k/2\rceil$ edges on $U$,
+independent of all the external tests. Thus the probability for
+some such $U$ is at most
+\[
+       \sum_{k=2}^{\lfloor n/1000\rfloor}
+       \left(\frac{\mathrm e n}{k}\,n^{-2/3}
+                         \sqrt{\mathrm e k p_+}\right)^k=o(1/L).
+\]
+Here the internal bound is trivial when $\mathrm e k p_+\ge1$.
+Starting with the clique of Lemma~\ref{st:almost}, enlarge it
+in the closure at time $\tau_d$ until no further vertex can be
+added. The remaining vertices would form just such a $U$. A single
+remaining vertex is impossible by minimum degree. Summing the
+failure probabilities over $d$ proves the first assertion.
+
+For the other direction it suffices to find a time with minimum
+degree at least $d$ and fewer than $F(d)$ edges.
+For $d_0+w\le d\le K L$, with $K$ a sufficiently large absolute
+constant, take $p=(2d-1)/n$. Stirling's formula and the geometric
+decrease of the probabilities below $d$ give
+\[
+               \Pr(\Bin(n-1,p)<d)\le C_K d^{-1/2}e^{-\lambda d}.
+\]
+After multiplication by $n$ the sum over $d$ is $O_K(e^{-\lambda w})$.
+The expected edge count falls short by $n/2-O_K(L^2)$, so the
+probability of having enough edges is $o(1/L)$ by Chebyshev's
+inequality.
+
+Put $q=n-1-d$. If $d,q\ge K L$ take $p$ halfway between $d/(n-1)$
+and $F(d)/\binom n2$. The excess of expected degree over $d$ is
+$dq/(2n)$ and the shortfall in expected edge count is $dq/4$.
+The variances are $O(\min(d,q))$ and $O(n\min(d,q))$, respectively.
+The binomial tail bounds give a total failure probability $o(1)$
+even after summing over vertices and dimensions. Finally, the
+last $\lfloor n^{1/4}\rfloor$ edges form a matching with high
+probability. Just before these edges appear the minimum degree
+is $n-2$, but more than $\binom{q+1}2$ edges are missing for every
+$q\le KL$. This proves the second assertion.
+\end{proof}
+
+In the Euclidean case the first hitting time of global $d$-rigidity
+therefore equals $\tau_{d+1}$ in the lower range with $d+1$ in
+place of $d$. Sufficiency follows from $(d+1)$-rigidity by Jord\'an's
+theorem, building on Tanigawa's work \cite[\S1.1]{st:lnpr}. For
+necessity one can move a vertex of degree at most $d$ by reflecting
+it in a hyperplane containing its neighbours and fixing the other
+vertices.
+
+% stardense23
+\section{An exact count for dense graphs}\label{st:dense}
+
+Peled and Peleg \cite[\S4(3)]{st:pp} ask whether in the range
+governed by the edge count one can remove the relative error
+altogether. Here is an exact answer at every fixed positive density.
+We return to Euclidean rigidity.
+
+\begin{theorem}\label{st:exactmore}\label{st:exact}\label{st:globalexact}
+Expose the edges of $K_n$ in uniformly random order.
+For each fixed $\epsilon>0$, with probability tending to one,
+simultaneously for every $\epsilon n\le d\le n-2$, the first
+$d$-rigid graph occurs at edge $F(d)$, and the first globally
+$d$-rigid graph at edge $F(d)+1$.
+\end{theorem}
+
+The first $F(d)$ edges therefore form a basis. For $d=n-1$
+both properties require the complete graph. For any $p$ bounded
+away from zero, with high probability $D(G(n,p))$ is the
+largest $d<n$ with $F(d)\le |E(G)|$, by concentration.
+
+Put $q=n-1-d$. At the two counts the number of missing edges is
+$\binom{q+1}2$ and $\binom{q+1}2-1$ respectively. We give the
+two arguments together. The same pair of matrices witnesses either
+failure, with just one rank changing by one.
+
+\subsection{Symmetric tensors on the missing edges}
+
+Let $H$ be the graph of missing edges. Take a general $q$ by $n$
+matrix $A$ with columns $a_i$. For rigidity it suffices that
+\begin{equation}\label{st:dual}
+                  a_i a_j^\top+a_j a_i^\top,\qquad ij\in H,
+\end{equation}
+be linearly independent. This is the symmetric tensor description
+of the dual of the rigidity matroid, up to rescaling
+\cite{st:bdggl}. Here is the argument. We can rescale the columns
+by nonzero factors so that $A\mathbf1=0$, since any $q$ columns
+span. Choose $d$ columns of coordinates of a placement which,
+together with $\mathbf1$, form a basis of $\ker A$. A dependence
+of the full rigidity matrix is given by symmetric edge weights
+$w_{ij}$ with
+\[
+                 \sum_{j\ne i}w_{ij}(x_i-x_j)=0\qquad(1\le i\le n).
+\]
+Put $-w_{ij}$ off the diagonal of a symmetric matrix and make its
+row sums zero. It must annihilate $\ker A$, so is of the form
+$A^\top Z A$ for $Z$ symmetric. Vanishing of the weights on $H$
+imposes independent conditions on $Z$ by \eqref{st:dual}.
+Thus the surviving edges have rank $F(d)$ at this placement,
+hence also at a generic placement.
+
+We use a dimension estimate. For $1\le t\le n$ write $h_t$
+for the greatest number of edges of $H$ incident to a set of
+$t$ vertices, an edge inside the set counted once.
+
+\begin{lemma}\label{st:skeleton}
+Suppose $|E(H)|\le\binom{q+1}2$. If \eqref{st:dual} is dependent
+for general $A$, then for some $1\le t<2q$,
+\begin{equation}\label{st:sparse}
+                       h_t> ql-\binom l2\ge qt/2-t^2/8,\qquad l=\lceil t/2\rceil .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work over the complex numbers. A dependence gives a nonzero
+symmetric matrix $B$ with zero diagonal supported on $H$ such that
+\[
+                              ABA^\top=0.
+\]
+Let $t=\rk B$. Up to a common scalar $B$ takes at most $h_t-1$
+parameters. Indeed, choose $t$ independent rows. The principal
+submatrix on these indices is invertible by symmetry, and the
+remaining entries are determined by the chosen rows and their
+transposes.
+
+Now fix $B$, changing basis to put it in the form $I_t\oplus0$.
+If the first $t$ columns of the transformed $A$ have rank $u$, their
+row space is totally isotropic in dimension $t$. Thus $u\le t/2$.
+The cost in parameters of $A$ is at least
+\begin{equation}\label{st:codim}
+                 (q-u)(t-u)+\binom{u+1}2 .
+\end{equation}
+To see this choose $u$ independent rows in those columns.
+After choosing $j$ we must take the next in their orthogonal
+complement and of square zero. The quadratic form on that
+complement has rank $t-2j>0$, so this costs $j+1$ conditions.
+The remaining $q-u$ rows have to lie in the span of the first $u$.
+
+Successive differences in $u$ are $3u+2-q-t$, so the
+minimum occurs at $u=\min(q,\lfloor t/2\rfloor)$.
+For $t\ge2q$ this costs $\binom{q+1}2$ parameters, more than
+available for $B$. Otherwise the cost is $ql-\binom l2$,
+which cannot exceed $h_t-1$.
+\end{proof}
+
+% starglobal
+\section{Global rigidity after one more edge}\label{st:global}
+
+Let $A$ be general. In either missing graph $H$, a stress is
+given by a nonzero symmetric matrix $Z$ with
+\begin{equation}\label{st:orthogonal}
+                a_i^\top Za_j=0\qquad (ij\in H).
+\end{equation}
+At the first count, a dependence of the tensors
+\eqref{st:dual} gives both such a $Z$ and a nonzero symmetric
+$B$ supported on $H$ with $ABA^\top=0$.
+
+If instead the tensors form a basis, at the second count we
+have a unique $Z$ up to scale. We need it nonsingular.
+Then $A^\top ZA$ has rank $q$, unchanged by rescaling, and
+the same holds at a generic placement by the rational dependence
+of the unique stress on the placement. Connelly's criterion gives
+global rigidity. The converse of Gortler, Healy and Thurston
+excludes it at the first count, where there was no stress
+\cite[Theorems~1.13 and~1.14]{st:ght}.
+
+If $Z$ is singular, take $0\ne w\in\ker Z$. The tensors span
+the hyperplane perpendicular to $Z$ under the trace pairing.
+Thus for some symmetric $B$ supported on $H$ we have
+\begin{equation}\label{st:rankone}
+                     ABA^\top=ww^\top .
+\end{equation}
+In the first case use $w=0$ in this equation. In both cases
+\begin{equation}\label{st:extra}
+                               ZAB=0 .
+\end{equation}
+Here the entries of $A$ before rescaling are independent
+indeterminates. Over their rational function field we can choose
+$Z,w,B$ by solving linear systems, fixing the nonzero pivot minors
+on an open set. Differentiate \eqref{st:rankone} in an arbitrary
+direction $C$, then pair the result with $Z$. The derivative on
+the right pairs to zero since $Zw=0$. The term involving the
+derivative of $B$ also disappears by \eqref{st:orthogonal}.
+This leaves $2\operatorname{tr}(ZAB C^\top)=0$, as required.
+
+Write $t=\rk B$, $u=\rk(AB)$ and $k=\rk Z$. Then
+\[
+             t\ge2,\qquad u\le q-k,\qquad 2u\le t+1.
+\]
+The first inequality follows from any nonzero off-diagonal entry.
+For the last, put $B$ in the form $I_t\oplus0$ as before.
+The row space on the first $t$ columns has dimension $u$ and
+the form on it has rank at most one. Its radical has dimension at least $u-1$.
+
+In the rank-one case, for fixed $B$ the cost in parameters of $A$ is now at least
+\begin{equation}\label{st:costone}
+                     (q-u)(t-u)+\binom u2 .
+\end{equation}
+Indeed choose a row of nonzero square first. Project the other
+$u-1$ independent rows to its orthogonal complement. They must
+span a totally isotropic space there, so the argument for
+\eqref{st:codim} gives the stated count.
+
+For $t\ge2q$, putting $b=q-u$, expression \eqref{st:costone}
+is
+\[
+               \binom q2+b(t-2q)+(3b^2+b)/2 .
+\]
+It exceeds $|E(H)|$ if $k\ge 2\sqrt q$, by \eqref{st:extra}.
+For $2\le t<2q$ it is least at $u=\lceil t/2\rceil$, giving,
+with $l=\lfloor t/2\rfloor$,
+\begin{equation}\label{st:costsmall}
+               ql-\binom{l+1}2\ \ge\ qt/2-t^2/8-q/2 .
+\end{equation}
+Thus we need a lower bound on the rank of the stress and, when
+$t$ is bounded, a better count of the parameters of $B$.
+
+\subsection{Matchings and small maximum degree}
+
+For $q\le n^{1/8}$ all the missing graphs are matchings with
+high probability, since the last $O(n^{1/4})$ edges are disjoint.
+Their tensors can be specialized independently to a symmetric
+basis at the first count. At the second use
+\[
+       (e_i,e_j)\ (i<j),\qquad
+       (e_i+e_q,e_i-e_q)\ (i<q).
+\]
+The symmetric products span the trace-zero hyperplane, so
+$Z$ is generically nonsingular.
+
+For $n^{1/8}<q<n/128$, with high probability both missing graphs
+have maximum degree $\Delta\le q/64$, simultaneously. The mean
+is at most $q(q+1)/n$ and the hypergeometric tail is
+$\exp(-\Omega(q))$. As $h_t\le tq/64$,
+Lemma~\ref{st:skeleton} proves the first assertion.
+For the second this contradicts \eqref{st:costsmall} when $t<2q$,
+since its left side is at least $qt/6$. For $t\ge2q$ it remains
+to exclude $k\le2\sqrt q$.
+
+Fix $Z$ of rank $k\ge1$. By a change of coordinates,
+\eqref{st:orthogonal} prescribes orthogonality of vectors of
+length $k$, one at each vertex. On any bipartite subgraph of
+maximum degree at most $D=\lceil k/2\rceil$ these conditions
+cost at least one parameter per edge. To see this, choose
+the vectors on the left first. At a right vertex $j$ with
+$m_j$ neighbours suppose the neighbouring vectors have rank
+$r_j$. They cost at least
+\[
+              (m_j-r_j)(k-r_j)\ge D(m_j-r_j)
+\]
+parameters if $r_j<m_j$, by the dimension formula for matrices
+of bounded rank. In summing, each lost parameter is counted at
+most $D$ times. More explicitly, choose a transcendence basis
+among all the left coordinates over the field of the fixed
+data. Each neighbourhood must omit from the basis at least the
+indicated number of its coordinates, and each coordinate belongs
+to at most $D$ neighbourhoods. Thus the cost on the left is
+at least $\sum_j(m_j-r_j)$. On the right the cost is at least
+$\sum_j r_j$, as asserted.
+
+A cut retains at least half the edges of $H$. Colour its edges
+greedily with at most $2\Delta$ colours, each a matching.
+Taking up to $D$ largest classes gives at least
+\[
+               \frac{q^2}{4}\min\{1,D/(2\Delta)\}
+\]
+edges. For $k\le2\sqrt q$ this is greater than $2qk$ for all
+large $q$, more than the parameters for $Z$ itself. Such a $Z$
+cannot occur for general $A$.
+
+% stargeneral
+\section{Counting the stresses}\label{st:general}
+
+We now count the parameters of both matrices in \eqref{st:extra}.
+The missing edges support $B$. They are zeros of $A^\top ZA$.
+
+\subsection{The cost of orthogonality}
+
+Suppose that a graph $H$ on $n$ vertices has density
+$\beta+o(1)$ and satisfies
+\begin{equation}\label{st:cuts}
+ e_H(S,T)=\beta |S|\,|T|+o(n^2)
+                   \qquad (S\cap T=\varnothing)
+\end{equation}
+uniformly in the sets $S,T$. This implies the analogous estimate
+$e_H(S)=\beta |S|^2/2+o(n^2)$ for induced subgraphs, by averaging
+over cuts of $S$.
+
+\begin{lemma}\label{st:orthcost}
+For $k=zn$, the dimension of the family of complex symmetric
+matrices of rank $k$ vanishing on the edges of $H$ is at most
+\[
+ nk-\binom k2-n^2\int_0^1
+        \min\left\{\beta s,\frac{1+\beta}{2}z\right\}\,ds+o(n^2).
+\]
+\end{lemma}
+\begin{proof}
+Write the matrix as the Gram matrix of vectors $v_1,\ldots,v_n$
+spanning $\mathbb C^k$, for the symmetric bilinear form. Each
+edge requires orthogonality. The fibres of this parametrisation
+have dimension $\binom k2$, since two such systems with the same
+Gram matrix differ by an orthogonal transformation.
+
+We count the parameters of the vectors in a suitable order.
+More precisely, at each step let $h_i$ be the transcendence
+degree of the entries of $v_i$ over the field generated over
+$\mathbb Q$ by the preceding vectors, and put $c_i=k-h_i$.
+It suffices to bound $\sum_i c_i$ below, since the argument
+applies at a generic point of each component.
+
+Choose $k$ independent vectors first. At every subsequent step
+choose a remaining vector with the largest possible $h_i$.
+The costs $c_i$ are then nondecreasing after the first $k$
+steps, since extending the field cannot increase a transcendence
+degree. Write $r_j$ for the rank of the vectors at the earlier
+neighbours of $j$. Orthogonality gives $c_j\ge r_j$.
+
+For $i<j$ with $ij\in H$, say that $i$ is redundant at $j$ if
+\[
+            v_i\in W_{ij}:=\operatorname{span}
+                \{v_a:a<i,\ aj\in H\}.
+\]
+This never happens for $i\le k$. Fix $\delta>0$ and put
+\[
+                     C=\frac{1+\beta}2 k-\delta n.
+\]
+We claim that there are $o(n^2)$ redundant pairs with $c_j<C$.
+The point is that a vector which is redundant at many vertices
+lies in many of the spaces $W_{ij}$, but is also perpendicular
+to all its own earlier neighbours. We use both conditions.
+
+For $i>k$ let $D_i$ be the set of $j>i$ with $c_j<C$ at which
+$i$ is redundant. Put
+\[
+ U_i=\left(\operatorname{span}\{v_a:a<i,\ ai\in H\}\right)^\perp
+                         \cap\bigcap_{j\in D_i} W_{ij}.
+\]
+All these subspaces are defined over the field of the vectors
+preceding $i$. As $v_i\in U_i$, we have $\dim U_i\ge h_i$.
+When $D_i\ne\varnothing$, the ordering gives $c_i<C$, so
+$\dim U_i\ge k-C$.
+
+Here are two consequences of \eqref{st:cuts}. For any fixed
+subspace $T$ of dimension $b$, all but $o(n)$ indices $j>k$
+satisfy, with $P_j=\operatorname{span}\{v_a:a\le k,\ aj\in H\}$,
+\begin{align}
+ \dim(T+P_j)&\ge b+\beta(k-b)-o(n),\label{st:quot}\\
+ \dim(T\cap P_j^\perp)&\le (1-\beta)b+o(n).\label{st:perp}
+\end{align}
+For the first choose $k-b$ of the initial basis vectors giving
+a basis modulo $T$. For the second choose $b$ of them whose
+pairings give a basis of the dual of $T$. In either case all
+but $o(n)$ later vertices have the expected number of neighbours
+in the chosen set, up to $o(n)$, by \eqref{st:cuts}.
+The estimates are uniform in $T$, though the exceptional vertices
+can depend on $T$.
+
+If the claim fails, then for some constant $\gamma>0$ a set
+$J$ of at least $\gamma n$ targets $j$ belong to at least
+$\gamma n$ sets $D_i$ each. Starting with $T=0$, we shall
+successively enlarge $T$ by adjoining spaces $U_i$, each time
+restricting $J$ to $J\cap D_i$. Thus $T$ is contained in the
+span of the earlier neighbours of each $j\in J$. As long as
+$|J|$ is a positive fraction of $n$, \eqref{st:quot} gives
+\[
+         C>c_j\ge r_j\ge\dim(T+P_j)
+                     \ge\beta k+(1-\beta)b-o(n)
+\]
+for some such $j$. On the other hand we can choose $i>k$
+satisfying \eqref{st:perp} with $|J\cap D_i|\ge\gamma |J|/2$.
+Indeed there are at least $\gamma n|J|$ incidences, of which
+the exceptional $i$ account for only $o(n)|J|$. Since
+$U_i\subseteq P_i^\perp$, adjoining it increases the dimension
+by at least
+\[
+       k-C-(1-\beta)b-o(n)
+          \ \ge\ (1+\beta)k-2C-o(n)=2\delta n-o(n).
+\]
+After $\lceil 2/\delta\rceil$ steps this is impossible, while
+$|J|\ge\gamma(\gamma/2)^{\lceil 2/\delta\rceil}n$ still
+suffices. This proves the claim.
+
+Together with the first $k$ vertices, the later vertices with
+$c_j<C$ form a prefix, of length $m$ say. The sum of the $r_j$
+on this prefix counts all its edges except the redundant
+occurrences just estimated. Consequently
+\[
+        \sum_{i=1}^n c_i\ge\frac{\beta m^2}2+(n-m)C-o(n^2).
+\]
+Minimise over $0\le m\le n$ and let $\delta$ tend to zero.
+The resulting bound is the integral in the statement, multiplied
+by $n^2$.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\subsection{Ruling out both rank defects at positive density}
+
+\begin{proof}[Proof of Theorem~\ref{st:exactmore}]
+It remains to consider $1/128\le q/n\le 1-\epsilon$.
+Use the two missing graphs with $\binom{q+1}2$ and
+$\binom{q+1}2-1$ edges. With high probability, uniformly in
+this range, \eqref{st:cuts} holds with $\beta=(q/n)^2$,
+and $\Delta(H)\le\beta n+o(n)$. This follows from
+hypergeometric concentration and a union bound over the cuts
+and the vertices. For either graph the
+number of supports of matrices of rank at most $r$ is at most
+$\binom{2nr+2n^2}{2nr}$ \cite{st:rbg}. Indeed multiply the entries
+in each support in a rank factorization. These polynomials are
+independent by triangular evaluation on one witness per support,
+and have degree at most $2n^2$ in $2nr$ parameters. A matrix of rank $o(n)$
+has only $o(n^2)$ nonzero entries if it is symmetric and
+supported on $H$, or if it is symmetric and vanishes on $H$.
+Indeed each fixed positive fraction of pairs is contained
+in $H$ or avoided with probability $\exp(-\Omega(n^2))$,
+whereas the logarithm of the support count is
+$O(nr\log(2n/r))=o(n^2)$ for $r=o(n)$. Equivalently, for each
+fixed $\gamma>0$ we can exclude supports of size $\gamma n^2$
+or more up to rank $c_\gamma n$, with exponentially small
+failure probability. These estimates hold simultaneously
+with errors tending to zero by taking $\gamma$ to zero
+sufficiently slowly.
+
+Suppose along a subsequence that the conclusion fails. Pass to
+a further subsequence on which $q/n\to\alpha$ and put
+$\beta=\alpha^2$. In either failure we have \eqref{st:rankone}
+and \eqref{st:extra}, with $B,Z\ne0$ and possibly $w=0$ in
+\eqref{st:rankone}. Let $k=\rk Z$ and pass to a limit $k/n\to z$.
+The matrix $A^\top Z A$ has rank $k$ and vanishes on $H$.
+Since every $q$ columns of $A$ span, at most $q-1$ columns
+lie in $\ker Z$ and each nonzero row has at least $n-q+1$
+nonzeros. Thus at least $(n-q+1)(n-q)$ off-diagonal entries
+are nonzero, giving $z>0$ by the support estimate.
+
+We next exclude $z=\alpha$. Put $t=\rk B$, passing to a
+subsequence on which $t/n$ converges. If $t=o(n)$,
+the number of parameters for $B$ is at most
+\begin{equation}\label{st:few}
+              \lfloor t/2\rfloor\Delta(H)+o(nt).
+\end{equation}
+Indeed outside $o(n)$ exceptional indices $J$ every row has
+$o(n)$ nonzeros. On the rest $L$ write $r=\rk B_{LL}$ and
+$r+j=\rk B_{L,[n]}$. Eliminating a principal pivot of order $r$
+leaves a zero block on $L$ and a cross block of rank $j$,
+so $r+2j\le t$. Record $B_{LL}$ by $r$ short rows. Extend its
+column basis with $j$ columns of $B_{LJ}$ at cost $j\Delta(H)$.
+The remaining columns and the corner need only $O(t|J|)$
+parameters by rank factorization. By \eqref{st:costsmall} the
+cost for $A$ is at least
+$(\alpha-o(1))n\lfloor t/2\rfloor$, also when $ABA^\top=0$
+by \eqref{st:codim}. This is impossible since $\beta<\alpha$
+and $t\ge2$. If $t/n$ has a positive limit and $z=\alpha$,
+then $u=\rk(AB)\le q-k=o(n)$. Even the first term of
+\eqref{st:costone} costs $(\alpha-o(1))nt$ parameters, whereas
+$t$ independent rows of $B$ take at most $(\beta+o(1))nt$.
+
+We are left with $0<z<\alpha$. Since $A$ is general, the family
+of possible matrices $A^\top ZA$ has dimension at least
+$(n-q)k$. Indeed their kernels contain the general
+$(n-q)$-plane $\ker A$, and containment in a fixed subspace of
+codimension $k$ costs $(n-q)k$ parameters on the Grassmannian.
+Thus Lemma~\ref{st:orthcost}, after division by $n^2$, gives
+\[
+      \int_0^1\min\left\{\beta s,\frac{1+\beta}2 z\right\}ds
+                       \le \alpha z-z^2/2
+             =\int_0^1\min\{\beta s,\alpha z\}\,ds.
+\]
+But $(1+\beta)/2-\alpha=(1-\alpha)^2/2>0$,
+and $\alpha z<\beta$. Thus the left integrand is strictly
+larger near $s=1$ and nowhere smaller. This contradiction
+completes the proof.
+\end{proof}
+
+\subsection*{Why the row count stops at one half}
+
+There is a shorter route to both assertions for
+$1/128\le\alpha=q/n\le1/2-\epsilon$. With high probability,
+uniformly for both missing graphs and all $t$,
+\[
+             h_t\le\alpha^2(nt-t^2/2)+\eta nt .
+\]
+Indeed the mean for a specified set is
+$|E(H)|F(t)/\binom n2$, and the hypergeometric upper tail at
+this bound is $\exp(-\Omega_\eta(nt))$, summable over the
+at most $n^t$ sets and all $q$. For $t\le2q$ we have
+\[
+ \frac{qt/2-t^2/8-\alpha^2(nt-t^2/2)}{nt}
+   =\left(\frac12-\alpha\right)
+       \left(\alpha-\left(\frac12+\alpha\right)\frac{t}{2n}\right)
+   \ge\alpha\left(\frac12-\alpha\right)^2 .
+\]
+Take $0<\eta<\epsilon^2/256$. Lemma~\ref{st:skeleton} excludes
+dependence at the first count. At the second the support estimate
+above gives $k>2\sqrt q$, excluding $t\ge2q$. For $t<2q$
+the same margin absorbs the $q/2$ lost in \eqref{st:costsmall}
+except for bounded $t$. For these use \eqref{st:few}, since
+$\Delta(H)\le q/2+o(n)$. Thus the proof in this range needs
+no estimate on the dimension of orthogonal representations.
+At $\alpha=1/2$ the margin disappears.
+
+% starquant
+\subsection{Letting the dimension fraction tend to zero}
+
+One can let the lower bound on $d/n$ decrease with $n$.
+We give details to indicate the loss in the common neighbourhood
+argument.
+
+\begin{corollary}\label{st:decreasing}
+The conclusion of Theorem~\ref{st:exactmore} holds simultaneously
+for
+\[
+       1000n\frac{(\log\log n)^2}{\log n}\le d\le n-2 .
+\]
+\end{corollary}
+\begin{proof}
+It suffices to treat $a=(n-q)/n\to0$. Put
+$\alpha=1-a$, $\beta=\alpha^2$ and $p=1-\beta$.
+We may take the error in \eqref{st:cuts} to be $O(n^{3/2})$,
+by the union bound over all cuts with a sufficiently large
+absolute constant. Also $\Delta(H)\le\beta n+n^{2/3}$ with
+high probability. These estimates apply simultaneously in the
+process, for both missing graphs.
+
+First we keep the two ranks away from the ends of their ranges.
+The stress has at least $a^2n^2$ nonzero off-diagonal entries.
+The logarithm of the support count up to rank $a^3 n$ is
+$O(a^3\log(1/a)n^2)$. For a fixed symmetric pattern with that
+many nonzero entries, the probability that $H$ misses them all
+is at most $2^{-a^2n^2/2}$, since the observed density is less
+than $1/2$. Thus $k>a^3 n$. Similarly a symmetric $B$ of rank
+$t\le a^4n$ supported on $H$ with zero diagonal has at most
+$a^{5/2}n^2$ nonzero entries with high probability. Indeed the
+logarithm of the support count is $O(a^4\log(1/a)n^2)$,
+whereas the probability for any one larger support is
+$\exp(-\Omega(a^{7/2}n^2))$. Both bounds allow a union over $q$.
+
+In this last case take as exceptional the rows of $B$ with more
+than $a^{5/4}n$ nonzero entries. There are at most $a^{5/4}n$ of
+them. The count in \eqref{st:few} gives at most
+$\lfloor t/2\rfloor\Delta(H)+O(a^{5/4}nt)$ parameters.
+This contradicts \eqref{st:costsmall}, since
+$q-\Delta(H)\ge an/2$ and $t\ge2$. Hence $t>a^4n$. Comparing
+the first term of \eqref{st:costone} with $t\Delta(H)$ gives
+\[
+             q-k\ge u\ge\frac{(q-\Delta(H))t}{q+t}
+                            \ge a^5n/4.
+\]
+
+Repeat the proof of Lemma~\ref{st:orthcost} with
+$C=\alpha k+a^2k/4$. In \eqref{st:quot} and \eqref{st:perp}
+take the errors to be $\eta=a^6n$. The number of exceptional
+vertices is $O(n^{1/2}a^{-6})$ for either estimate.
+Suppose there are at least $a^{11}n^2$ redundant pairs with
+$c_j<C$, so we may start with $\gamma=a^{11}/2$.
+Write $b_l$ for the dimension after $l$ steps. As long as the
+target set is large enough the two estimates give
+\[
+          p b_l\le C-\beta k+\eta,
+          \qquad b_{l+1}\ge k-C+\beta b_l-\eta.
+\]
+Take $L=\lceil 4a^{-1}\log(1/a)\rceil$. The target set has
+size at least
+\[
+       \gamma(\gamma/2)^L n
+           \ge n\exp\{-70 a^{-1}\log^2(1/a)\}\ge n^{9/10}
+\]
+throughout, so the exceptional vertices cause no difficulty.
+But $\beta^L\le a^2/8$ and the recurrence gives
+\[
+      p b_L\ge(k-C-\eta)(1-\beta^L)>C-\beta k+\eta,
+\]
+as $(1+\beta)k-2C=a^2k/2$ and $a^2k>a^5n$.
+
+It follows that the integral inequality at the end of the proof
+of Theorem~\ref{st:exactmore} now reads
+\[
+ \int_0^1\big(\min\{\beta s,C/n\}
+      -\min\{\beta s,\alpha k/n\}\big)\,ds
+                      \le a^{11}+O(n^{-1/2}).
+\]
+On the last interval of length $a^5/16$ the integrand is at
+least $a^5/16$, since $q-k\ge a^5n/4$ and $k>a^3n$.
+This is impossible as $a\to0$.
+\end{proof}
+
+% cross23
+\section{Revealing a square matrix in random order}\label{st:cross}
+
+Take an $n$ by $n$ matrix of rank $d$ and reveal its entries in
+a uniformly random order. We now distinguish three assertions.
+The entries seen so far may be algebraically independent. They
+may determine the matrix up to finitely many choices. They may
+determine it uniquely. We consider a generic matrix over an
+algebraically closed field of any fixed characteristic, and allow
+completions of rank at most $d$.
+
+Kir\'aly, Theran and Tomioka \cite[\S4]{st:ktt} distinguish
+finite from unique completability and use stresses to obtain
+a sufficient condition for uniqueness. For the relation with
+rational recovery see Nicklasson and Tsakiris \cite[\S6]{st:nt}.
+We ask how far apart the two events occur in a random ordering
+when the rank is proportional to the side of the matrix.
+All parameter counts below use transcendence degree over the
+ground field, taking generic points in a larger field.
+
+\begin{theorem}\label{st:crossmain}
+Put $q=n-d$ and $M_d=2nd-d^2=n^2-q^2$. For each fixed
+$\epsilon>0$ the following hold with probability tending to one,
+simultaneously for $\epsilon n\le d<n$.
+\begin{enumerate}
+\item The first $M_d$ entries are algebraically independent on
+the rank-$d$ variety. At this time the generic set of completions
+is finite, and the differential of the observation map is
+injective.
+\item The first $M_d+1$ entries determine the matrix uniquely.
+\item For $n/2\le d\le n-2$, the first $M_d$ entries admit at
+least two completions. For $d=n-1$ they already suffice for
+uniqueness.
+\end{enumerate}
+\end{theorem}
+
+Fewer than $M_d$ entries leave a positive dimensional generic
+fibre. Thus the first assertion locates the transition to finite
+completion exactly. The third assertion concerns geometric
+completions, which can be more numerous than real completions.
+
+\subsection{Tangent vectors and differences}
+
+Write $H$ for the bipartite graph of missing positions. For a
+generic matrix $M$ take $q$ by $n$ matrices $A,B$ whose rows are
+bases of the left and right kernels of $M$. These two subspaces
+are independently general. The tangent space at $M$ consists of
+the $E$ satisfying
+\begin{equation}\label{st:crossdual}
+                         AEB^\top=0 .
+\end{equation}
+Indeed in bases putting $M$ in the form $I_d\oplus0$ the
+lower right block of $E$ must vanish. The Schur complement
+gives a smooth chart of dimension $M_d$ and shows that this is
+the only condition. Thus at $M_d$ observations the differential
+is invertible precisely when the $q^2$ tensors
+$a_i b_j^\top$, $ij\in H$, form a basis, where $a_i,b_j$
+are columns of $A,B$. This is the usual tensor description of
+the dual matroid \cite{st:bdggl}. An invertible differential
+implies dominance and generic finiteness, also in positive
+characteristic.
+
+For uniqueness we have to exclude a nonzero $E$ supported on
+$H$ such that $M'=M-E$ has rank at most $d$. The
+two conditions have the same parameter bound.
+
+\begin{lemma}\label{st:crosscost}
+Fix $E$ of rank $t$ and set $u=\rk(AE)$. For either
+\eqref{st:crossdual} or $\rk(M-E)\le d$, the cost in parameters
+of $M$ is at least
+\[
+                (q-u)(t-u)+qu=qt-u(t-u).
+\]
+In particular it is at least $qt-t^2/4$ for $t\le2q$, and
+at least $q^2$ for $t\ge2q$.
+\end{lemma}
+\begin{proof}
+Write $U=\operatorname{im}M$. Requiring that the image of $E$
+have dimension $u$ modulo $U$ costs $(q-u)(t-u)$, by the
+rank of the restriction of $A$ to $\operatorname{im}E$.
+For the tangent equation we then impose $qu$ conditions on $B$.
+
+For the second assertion $M$ varies freely among surjections
+onto $U$. The subspace $E^{-1}U$ has dimension $n-u$.
+The restriction of $M-E$ to it takes values in $U$ and is
+required to have rank at most $d-u$, since the image modulo
+$U$ has dimension $u$. This restriction varies in an open set
+of $d$ by $(n-u)$ matrices. The rank condition costs $qu$ again.
+\end{proof}
+
+There is a second common feature of the two arguments.
+At $M_d$ observations, failure of invertibility gives a nonzero
+$E$ as in \eqref{st:crossdual}, and a nonzero $q$ by $q$ matrix
+$Z$ with
+\begin{equation}\label{st:crossstress}
+             \Omega=A^\top Z B,\qquad \Omega_{ij}=0
+                               \quad(ij\in H).
+\end{equation}
+Choose $E$ rationally in $A,B$. Differentiate
+\eqref{st:crossdual} in $B$ and pair with $Z$.
+The derivative of $E$ is supported on $H$, so
+\begin{equation}\label{st:crossann}
+                             Z^\top A E=0 .
+\end{equation}
+
+Suppose next that the differential at $M_d$ observations is
+invertible. At $M_d+1$ there is a nonzero $Z$ satisfying
+\eqref{st:crossstress} by dimension. If another completion
+$M'=M-E$ exists, \eqref{st:crossann} holds once more.
+To see why, take a smooth generic point of the closure of the
+image of the observation map. The lower rank locus has smaller
+dimension and so its image can be excluded. The tangent space
+to the image has dimension $M_d$ and equals the image of the
+differential at $M$, by injectivity. Hence the weights $\Omega$
+on the observed entries annihilate this tangent space.
+The differential at $M'$ takes values in the very same tangent
+space. Applied to the variations $M' C$ with $C$ arbitrary this
+gives $\Omega^\top M'=0$, proving \eqref{st:crossann}.
+In particular, if $k=\rk Z$ then $u\le q-k$ in either argument.
+
+\subsection{Counting on the two sides}
+
+Here is the change needed in Lemma~\ref{st:orthcost}.
+Suppose the two vertex classes have size $n$ and
+\eqref{st:cuts} holds for subsets of opposite classes. For
+$k=zn$, the family of matrices $\Omega$ of rank $k$ vanishing
+on $H$ has dimension at most
+\begin{equation}\label{st:crossbound}
+ 2nk-k^2-2n^2\int_0^1\min\left\{\beta s,
+                            \frac{1+\beta}2 z\right\}\,ds+o(n^2).
+\end{equation}
+Write $\Omega_{ij}=v_i^\top w_j$ with both sets of vectors
+spanning the space of dimension $k$. The change of basis now
+takes $k^2$ parameters.
+
+Choose $k$ independent vectors on each side first. Thereafter
+choose one vector from each side alternately, maximising the
+conditional transcendence degree on the side being considered.
+The costs are nondecreasing after the initial basis on each
+side separately. Write $c_s,c'_s$ for the costs at the $s$th
+choices on the two sides. Take the longest pair of prefixes of
+equal length $m\ge k$ for which
+\[
+           c_s+c'_s<(1+\beta)k-2\delta n
+                            \qquad(k<s\le m).
+\]
+There are only $o(n^2)$ redundant pairs within them. Indeed
+when $m>k$ repeat the common target argument first with sources
+on the left and then on the right. With left sources, $\dim U_i$
+is at least $k-c_m$, and the cost at a right target is at most
+$c'_m$. In \eqref{st:quot} take a basis modulo $T$ from the
+first $k$ vectors on the left. In \eqref{st:perp} take a basis
+of pairings on $T$ from the first $k$ on the right. The gain at
+each step is at least $(1+\beta)k-c_m-c'_m-o(n)$. When $m=k$
+there are no redundant pairs. Thus the total cost is at least
+\[
+          \beta m^2+(n-m)((1+\beta)k-2\delta n)-o(n^2).
+\]
+Minimising and letting $\delta$ decrease to zero proves
+\eqref{st:crossbound}.
+
+\begin{proof}[Proof of Theorem~\ref{st:crossmain}, parts 1 and 2]
+For $q\le n^{1/8}$ the first $q^2$ missing positions in reverse
+order form a matching with high probability. For
+$n^{1/8}<q\le n/128$ their maximum degree is at most $q/64$
+with high probability, by concentration. If $t<2q$, choosing
+$t$ independent rows and columns of $E$ takes at most
+$2t\Delta(H)$ parameters. This is less than the cost in
+Lemma~\ref{st:crosscost} when $\Delta(H)\le q/64$.
+For a matching simply use $t$ parameters, which also suffices
+when $q\ge2$. For $t\ge2q$ the cost is $q^2$. We have only
+$q^2-1$ parameters, since in the tangent equation we may take
+$E$ up to scalar and in the uniqueness argument one more entry
+has been observed. When $q=1$ the last entry is obtained from
+the determinant, which is linear in it with nonzero generic
+coefficient.
+
+In the remaining range pass to a subsequence with
+$q/n\to\alpha\in[1/128,1-\epsilon]$ and $k/n\to z$ in a
+putative failure. The same cut, degree and zero pattern estimates
+as in Theorem~\ref{st:exactmore} hold for the two bipartite graphs
+with $\beta=\alpha^2$. In particular $z>0$, since $\Omega$ has
+at least $(n-q+1)^2$ nonzero entries.
+
+If $t=o(n)$ the number of parameters for $E$ is at most
+$t\Delta(H)+o(nt)$. Here are details for a nonsymmetric matrix.
+Put $b=\sqrt{|\operatorname{supp} E|}=o(n)$ by the zero
+pattern estimate. Delete the rows and columns with more than
+$b$ nonzero entries, at most $b$ of each. Record the remaining
+block of rank $r$ by independent rows and columns in $o(nt)$
+parameters. If adjoining the deleted columns and the deleted
+rows separately increases its rank by $j$ and $l$, respectively,
+then $r+j+l\le t$ by eliminating a nonsingular minor of order $r$.
+The two adjoining blocks thus take at most
+$(j+l)\Delta(H)+o(nt)$ parameters, by extending the column and
+row bases. The corner costs $o(nt)$ by rank factorisation.
+This proves the bound, which contradicts Lemma~\ref{st:crosscost}
+since $\alpha>\beta$.
+
+If $t/n$ has positive limit and $z=\alpha$, then $u=o(n)$
+by \eqref{st:crossann}. The cost in Lemma~\ref{st:crosscost}
+is at least $(\alpha-o(1))nt$. The number of parameters for
+$E$ is at most $2t\Delta(H)$, which by itself may be too large.
+Use also $v=\rk(EB^\top)\le q-k$, obtained by transposition.
+The two rank restrictions on $A,B$ alone cost
+$(q-u)(t-u)+(q-v)(t-v)=(2\alpha-o(1))nt$, which suffices.
+
+Finally, for $0<z<\alpha$, both kernels of $\Omega$ have to
+contain independently general subspaces of dimension $n-q$.
+This costs $2(n-q)k$. Comparison with \eqref{st:crossbound}
+gives exactly the impossible integral inequality at the end
+of the proof of Theorem~\ref{st:exactmore}.
+\end{proof}
+
+\subsection{How many completions at the count?}
+
+\begin{lemma}\label{st:twolifts}
+Suppose the differential is generically invertible at a pattern
+of $M_d$ observations. If the missing positions contain a matching
+of size $hq$, there are at least $h$ generic completions.
+\end{lemma}
+\begin{proof}
+Put $s=hq$ and permute the matching to the diagonal, so
+$E=I_s\oplus0$ is unobserved. For distinct $\lambda_i$ put
+\[
+ M_i=\diag(\lambda_1 I_q,\ldots,\lambda_h I_q,I_{n-s})
+                           -\lambda_i E .
+\]
+All have rank $d$ and agree on the observations. This persists
+on replacing them by $LM_iR$, where
+\[
+ L=\begin{pmatrix}P&C\\0&I\end{pmatrix},\qquad
+ R=\begin{pmatrix}P^{-1}&0\\D&I\end{pmatrix},
+                         \qquad LER=E .
+\]
+For each $i$ the left and right kernels are independently general.
+In the first $s$ coordinates $P$ gives every pair of $q$-planes
+with nondegenerate mutual pairing. The remaining coordinates
+are arbitrary graphs by choice of $C,D$. The $h$ open conditions
+of invertible differential thus hold together.
+
+Add independent formal variables to the observed values. At
+each completion the inverse Jacobian in a smooth chart solves
+successively in every degree. The resulting solutions over these
+algebraically independent data already differ in constant term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:crossmain}, part 3]
+For $2\le q\le n^{1/8}$ the missing matching has $q^2\ge2q$
+edges. Up to $q=n/128$ the maximum degree estimate gives a
+matching of size at least $q^2/(2\Delta(H))$ by greedy selection.
+For $n/128\le q\le n/2$ there is a perfect matching with high
+probability. Indeed a violation of Hall's condition requires
+an empty rectangle of sizes $s$ and $n-s+1$. The union bound
+over such rectangles is
+\[
+       \sum_{s=1}^n \binom ns\binom n{s-1}
+                       \exp(-c s(n-s+1))=o(1)
+\]
+for some absolute $c>0$, by splitting the sum at $n/2$.
+All the estimates allow a union over $q$.
+Apply Lemma~\ref{st:twolifts}. For example, with a perfect
+matching this gives at least $\lfloor n/q\rfloor$ choices.
+\end{proof}
+
+If the $q^2$ missing positions themselves form a matching, the
+generic number in characteristic zero is exactly
+\[
+                  (q^2)!\prod_{i=0}^{q-1}\frac{i!}{(q+i)!}
+                          = 1,2,42,24024,\ldots .
+\]
+Indeed Aluffi's sum \cite[Example~4.9]{st:aluffi} is the
+$q^2$th backward difference at $n$ of
+$\prod_{i=0}^{q-1}\binom{x+i}q/\binom{q+i}q$.
+Only the leading coefficient survives. Independence of $n$
+also follows directly, in every characteristic. Take the Schur
+complement of the fully observed principal block of order $n-q^2$
+after moving the matching to the diagonal. This translates the
+remaining observations and preserves corank. For the corresponding
+monodromy and real counts see Theorems~\ref{nm:tableaux}
+and~\ref{typical}. The finite difference by itself gives neither.
+
+% crossdouble
+\subsection{Denominators of a rational inverse below half rank}
+
+When $2d<n$ the matching of Lemma~\ref{st:twolifts} is too
+large. We use a different argument. A rational inverse would
+require denominators, and the degrees of those denominators
+can be tested on quite small parts of the graph.
+
+\begin{theorem}\label{st:completecount}
+The conclusion of part 3 of Theorem~\ref{st:crossmain} concerning
+nonuniqueness holds throughout $\epsilon n\le d\le n-2$.
+Consequently, except for $d=n-1$, in this range the first time
+of generic uniqueness is exactly $M_d+1$.
+\end{theorem}
+
+Let $G$ denote the observed graph with $M_d$ edges. Write
+$Y(U,V)$ for the observed entries of $UV^\top$, where $U,V$
+are $n$ by $d$. Call a pair regular if the differential of
+$Y$ is onto. This is the same condition as invertibility in
+Theorem~\ref{st:crossmain} when both matrices have rank $d$.
+
+\begin{lemma}\label{st:denom}
+Suppose $G$ contains a perfect matching. Suppose also that
+for each edge $ij$ of this matching there is a regular pair
+$(U,V)$ such that the product of their first columns
+$u v^\top$ vanishes on every observed entry outside row $i$
+and column $j$. If $2d<n$, a generic observation has at least
+two completions.
+\end{lemma}
+\begin{proof}
+Suppose there is only one. The map on the rank-$d$ variety
+is generically finite and separable, by regularity. Hence its
+function field is the rational function field in the observations.
+Write a missing entry as a reduced fraction $P(Y)/Q(Y)$.
+Here $Q$ is nonconstant. Otherwise, substituting the factors
+and comparing degrees, that entry would be a linear combination
+of observed entries, which is impossible.
+
+Every irreducible factor of $Q(Y(U,V))$ defines a hypersurface
+on which $Y$ has deficient differential rank. Indeed its image
+lies in $P=Q=0$, of codimension at least two, by the polynomial
+identity for the missing entry. A surjective differential at a
+general smooth point of the hypersurface would give rank at
+least $M_d-1$ on restriction to it.
+
+The locus of deficient rank is preserved by independent changes
+of basis on the $d$ columns of $U$ and of $V$. Indeed, before
+restriction to the observed entries the image of the differential
+is
+\[
+                   \{U C^\top+D V^\top:C,D\text{ arbitrary}\}.
+\]
+The locus is also preserved by rescaling the individual rows
+of $U$ and $V$. The groups in question are connected, so each
+hypersurface component is preserved separately. Its defining
+polynomial therefore changes only by a scalar.
+
+It follows that $Q(Y(U,V))$ is homogeneous in each row and
+each column of either factor. The degrees in the $d$ columns
+of $U$ are equal by permutation, and similarly for $V$. All
+these column degrees have a common value $r>0$, since each
+observed entry has bidegree $(1,1)$. By algebraic independence
+of the observations, $Q$ itself is homogeneous in each observed
+row and each observed column. Denote these degrees by $b_i,c_j$.
+Then
+\[
+                         \sum_i b_i=\sum_j c_j=dr .
+\]
+
+Use the regular pair for $ij$. Here $Q(Y(U,V))\ne0$. Multiplying
+the first column of $U$ by $s$ multiplies this value by $s^r$.
+Only observations in row $i$ or column $j$ can vary, and these
+are affine in $s$. Thus $b_i+c_j\ge r$. Summing over the
+matching gives $2dr\ge nr$, a contradiction.
+\end{proof}
+
+\subsection{Prescribing two columns}
+
+We show how to produce the regular pairs in Lemma~\ref{st:denom}.
+Choose row and column sets $I,J$ containing $i,j$ respectively,
+with the following properties.
+\begin{enumerate}
+\item The observations on $I\times J$ consist of all of row
+$i$ and all of column $j$ in this rectangle, and no others.
+\item Every row outside $I$ has an observation in $J$, and
+every column outside $J$ has one in $I$.
+\end{enumerate}
+Take $u,v$ supported precisely on $I,J$. Let $\pi,\theta$
+be the quotient maps by their spans, in bases obtained by
+omitting coordinates $i,j$ respectively. The space
+\[
+             \mathcal L=\{\pi E\theta^\top:
+                                  \operatorname{supp} E\subseteq H\}
+\]
+has dimension $q^2$. In fact, the kernel of the map on all
+matrices consists of $ux^\top+yv^\top$. Vanishing on $G$ first
+forces $x,y$ to be supported on $J,I$. On the rectangle the
+equations $x_b/v_b=-y_a/u_a$ propagate through the two stars,
+so the matrix is zero.
+
+Complete $u,v$ to $U,V$ by adjoining general columns. Their
+left kernels have bases $A\pi,B\theta$ for independently general
+$q$ by $(n-1)$ matrices $A,B$. Regularity is therefore equivalent
+to injectivity of
+\begin{equation}\label{st:contract}
+               E\longmapsto A E B^\top\qquad(E\in\mathcal L).
+\end{equation}
+
+We shall use sets $I,J$ of sizes tending to infinity and
+$O(\log n)$. Assume $q/n\to\alpha\in[1/2,1-\epsilon]$ and
+put $\beta=\alpha^2$. We work on the same events of high
+probability used in Theorem~\ref{st:crossmain}, with one
+additional elementary observation. Every set of rows of size
+tending to infinity has an observation in all but $o(n)$
+columns, and conversely. Indeed a specified rectangle of sizes
+$s$ and $t$ is entirely missing with probability at most
+$\exp(-cst)$, and there are at most $4^n$ rectangles.
+All estimates below are uniform in the choices of $I,J$.
+
+\begin{lemma}\label{st:contractrank}
+The map \eqref{st:contract} is injective for general $A,B$.
+\end{lemma}
+\begin{proof}
+Off the rows in $I$ and the columns in $J$ the missing
+coordinates are unchanged. In particular $\mathcal L$ contains
+all the individual missing coordinate directions there. If
+\eqref{st:contract} fails, choose a nonzero $E$ in its kernel
+rationally in $A,B$ and a nonzero matrix $Z$ perpendicular to
+its image. As in \eqref{st:crossann},
+\[
+            Z^\top A E=0,\qquad Z B E^\top=0 .
+\]
+The matrix $A^\top Z B$ vanishes at all unchanged missing positions.
+Consequently the cut estimates, the zero pattern bounds and
+\eqref{st:crossbound} still apply, with $n-1$ in place of $n$.
+Indeed one can simply remove the exceptional rows and columns
+for the zero pattern estimates, and discard their incident edges
+for the cut estimates. The lower bound on nonzero entries still
+holds up to $O(n\log n)$.
+
+If $t=\rk E$ is of order $n$, its independent rows and columns
+take at most $2t\Delta(H)+O(n\log n)$ parameters. Thus the proof
+of Theorem~\ref{st:crossmain} again excludes every possible
+limit of $\rk Z/n$. For $t=o(n)$ we need the more precise
+estimate
+\begin{equation}\label{st:contractshort}
+        \dim\{E\in\mathcal L:\rk E=t\}\le(\beta+o(1))nt .
+\end{equation}
+This contradicts Lemma~\ref{st:crosscost} applied to matrices of
+size $n-1$ and rank $d-1$.
+
+Here is the point in proving \eqref{st:contractshort}.
+For each column $b\notin J$ the allowed column space is
+\[
+                   D_b=\pi\operatorname{span}
+                             \{e_a:ab\in H\}.
+\]
+For every subspace $W$ of dimension $l>0$ of the row coordinate
+space we claim
+\begin{equation}\label{st:average}
+              \sum_{b\notin J}\dim(W\cap D_b)
+                                \le(\beta+o(1))nl .
+\end{equation}
+Lift $W$ to $\widetilde W=\pi^{-1}W$, of dimension $l+1$.
+For $b\notin J$, the summand equals $l+1$ minus the rank
+of the coordinate functionals on $\widetilde W$ at the observed
+neighbours of $b$. Indeed $u$ is nonzero at some such neighbour,
+so $\pi$ is injective on the missing coordinate space in this
+column.
+
+Group the nonzero coordinate functionals on $\widetilde W$
+according to their first nonzero coordinate in a basis of the
+dual chosen from these functionals. All $l+1$ groups are nonempty.
+Functionals taken from distinct groups are independent.
+Every group is met by the observed neighbours of at least
+$(1-\beta-o(1))n$ columns outside $J$, by taking one member
+of the group. When $l\to\infty$ this proves \eqref{st:average}.
+When $l$ stays bounded, one group has size tending to infinity,
+since $u\in\widetilde W$ is nonzero on $I$. This group is met
+by all but $o(n)$ columns. Counting it separately gives the
+same bound.
+
+To finish, use the block count in the proof of
+Theorem~\ref{st:crossmain}, including $I,J$ among the
+exceptional rows and columns. The ordinary block has rank $r$
+and takes $o(nt)$ parameters, since the whole matrix still has
+$o(n^2)$ nonzero entries. Suppose adjoining the exceptional
+rows increases the rank by $l$. Specify the extended column
+space by lifting a basis of the ordinary column space and
+adjoining $l$ vectors supported on the exceptional rows.
+This costs $o(nt)$ parameters. Let $W$ be the span of the
+$l$ added vectors. Given its ordinary entries, each column
+$b$ now varies in the intersection of a translate of $W$
+with $D_b$, at a total cost at most $(\beta+o(1))nl$ by
+\eqref{st:average}. The case $l=0$ costs nothing.
+Apply the transposed argument for the exceptional columns.
+The two rank increases sum to at most $t-r$, and the corner
+again takes $o(nt)$ parameters. This proves \eqref{st:contractshort}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:completecount}]
+It remains to treat $\epsilon n\le d<n/2$. Work first in the
+independent model with missing probability $\beta=q^2/n^2$.
+Both probabilities are bounded away from zero. The observed
+graph has a perfect matching with high probability by the
+same Hall estimate as before.
+
+Fix an observed centre $ij$ and expose its two stars. Except
+with exponentially small probability each has linearly many
+neighbours. Omitting the centres, split these two sets of
+neighbours into paired groups of size $N=\lfloor n^{3/4}\rfloor$,
+discarding any remainder. There are $\Omega(n^{1/4})$ pairs.
+Within each pair look for an entirely missing square of side
+\[
+                       L=\left\lfloor\frac54
+                                      \log_{1/\beta} n\right\rfloor.
+\]
+The chance of finding one tends to one. Indeed if $X$ counts
+such squares, classifying two choices by their row and column
+overlaps gives
+\[
+ \frac{\operatorname{Var} X}{(\mathbb E X)^2}
+ \le\sum_{s,t=1}^L
+          \left(\frac{L^2}{N-L}\right)^{s+t}\beta^{-st}=o(1),
+\]
+since $2st\le L(s+t)$.
+
+Choose one such square when possible and adjoin the centre
+row and column to form $I,J$. The only vertices still needing
+neighbours are those not adjacent to the respective centres.
+The edges used to test this are fresh, so the failure probability
+is at most $2n\beta^L=o(1)$. The trials for the different pairs
+of groups use disjoint sets of edges, even in this last test.
+Thus the failure probability for the given centre is
+$\exp(-\Omega(n^{1/4}))$. This allows conditioning on exactly
+$q^2$ missing edges, an event of probability $\Omega(1/n)$,
+and a union bound over all centres and all $d$.
+
+With high probability Lemma~\ref{st:contractrank} now gives
+the required regular pairs for every edge of a perfect matching.
+Lemma~\ref{st:denom} finishes the proof.
+\end{proof}

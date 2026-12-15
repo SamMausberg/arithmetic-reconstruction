@@ -1,0 +1,4 @@
+49 pairings modulo 4. Special log ranks 0, 1, 4 occur 20, 1, 28 times.
+Exceptional pullback on P^2. All 256 Smith exponents agree at 14 shifts.
+N = 4. All 105 segments have strict gaps after entries 3 and 9.
+All 455 cuts pass 1,365 Horn tests on the three blocks.

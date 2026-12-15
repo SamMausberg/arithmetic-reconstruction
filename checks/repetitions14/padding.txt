@@ -1,0 +1,2 @@
+4164 loopless digraphs of orders two through four
+Forced contractions preserve tour counts. Path and complete blocks have factors 1 and 2.

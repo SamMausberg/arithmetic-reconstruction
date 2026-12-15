@@ -1,0 +1,15 @@
+Binomial terms checked: 12704
+Collected tensor coefficients checked: 11588
+Units with invertible determinant in F_2: 0 of 1
+Units with invertible determinant in F_4: 0 of 3
+Units with invertible determinant in F_8: 6 of 7
+p=2, tau=(1,), extra=(), e=1: 1 lists, 1 sums
+p=2, tau=(1, 2), extra=(), e=4: 2 lists, 2 sums
+p=2, tau=(2, 3), extra=(), e=7: 3 lists, 3 sums
+p=3, tau=(1, 1), extra=(), e=8: 3 lists, 3 sums
+p=3, tau=(1, 2), extra=(), e=10: 3 lists, 3 sums
+p=2, tau=(1, 1, 1), extra=(), e=7: 6 lists, 5 sums
+p=2, tau=(1, 2, 3), extra=(), e=11: 8 lists, 6 sums
+p=2, tau=(2, 2, 4), extra=(), e=16: 15 lists, 9 sums
+p=2, tau=(1, 2, 3), extra=((0, 2, 2),), e=11: 4 lists, 3 sums
+Individual ramification tests: 664

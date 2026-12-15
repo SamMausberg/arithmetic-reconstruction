@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\node (a) at (0,0) {$E$};
+\node (b) at (3.8,0) {$E/K_1$};
+\node (c) at (7.6,0) {$E/K_2$};
+\draw[->] (a)--node[above]{$n_1$}(b);
+\draw[->] (b)--node[above]{$n_2$}(c);
+\draw[->] (a.south) to[out=-32,in=212]node[above]{$n_1 n_2$}(c.south);
+\node at (3.8,-1.94) {$[u_{K_1}], [u_{K_2}]\ \longmapsto\ [u_{K_2}]$};
+\end{tikzpicture}

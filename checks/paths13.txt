@@ -1,0 +1,4 @@
+6 slots, 20 events, 400 pairs, all path distances exact
+8 slots, 70 events, 4900 pairs, all path distances exact
+10 slots, 252 events, 63504 pairs, all path distances exact
+12 slots, 924 events, 853776 pairs, all path distances exact

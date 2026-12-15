@@ -1,0 +1,6 @@
+F2: private fillings 400, public/AND assignments 20, copied guard diagonals 128, Schur samples 40.
+F3: private fillings 8829, public/AND assignments 87, copied guard diagonals 2187, Schur samples 40.
+F4: private fillings 82176, public/AND assignments 264, copied guard diagonals 16384, Schur samples 40.
+F5: private fillings 625, public/AND assignments 635, copied guard diagonals 0, Schur samples 40.
+F7: private fillings 2401, public/AND assignments 2415, copied guard diagonals 0, Schur samples 40.
+All checks passed.

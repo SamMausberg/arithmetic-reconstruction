@@ -1,0 +1,7 @@
+r=2 m=24 levels=1 rounds=276 final total=12
+r=3 m=48 levels=1 rounds=552 final total=24
+r=2 m=96 levels=2 rounds=11424 final total=96
+r=2 m=192 levels=3 rounds=82656 final total=288
+r=3 m=192 levels=2 rounds=22848 final total=192
+r=4 m=192 levels=2 rounds=15168 final total=192
+r=7 m=192 levels=1 rounds=2976 final total=96

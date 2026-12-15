@@ -1,0 +1,6 @@
+Dual-number free module: all 64 outputs lie in the seven predicted orbits.
+Three-bit two-equation bound: 6560 nonzero signed masses, 56 equalities.
+Four parities: 11160 Fourier flats, all 256 and 65536 truth tables at r=3,4.
+Cubic four-query bias: 20/64 on every input.
+Optimal adaptive scores: all 20 h at r=1,2; fixed scores for the same 20 functions.
+Zero-probability identity: 65536 two-bit verifier tables.

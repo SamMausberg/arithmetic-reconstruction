@@ -1,0 +1,9 @@
+prime 2 degree 3 largest dimension 97 support 65
+prime 3 degree 2 largest dimension 65 support 65
+prime 3 degree 4 largest dimension 129 support 97
+prime 5 degree 2 largest dimension 65 support 65
+prime 5 degree 6 largest dimension 193 support 161
+prime 7 degree 2 largest dimension 65 support 65
+prime 7 degree 8 largest dimension 257 support 225
+Fano equality gadget, present or absent endpoints 64
+Odd two-colour cuts, sizes one to seven 10922

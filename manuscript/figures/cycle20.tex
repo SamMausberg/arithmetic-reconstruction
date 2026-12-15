@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),
+  every node/.style={font=\small,inner sep=1.2pt}, line cap=round]
+ \coordinate (a) at (0,.58);
+ \coordinate (b) at (1.26,.58);
+ \coordinate (c) at (1.94,0);
+ \coordinate (d) at (1.26,-.58);
+ \coordinate (e) at (0,-.58);
+ \coordinate (f) at (-.68,0);
+ \draw[line width=.88pt] (a)--(b) (d)--(c) (e)--(f);
+ \draw[dash pattern=on 2.4pt off 1.7pt,line width=.64pt] (b)--(c) (e)--(d) (f)--(a);
+ \foreach \p in {a,c,e}{\fill (\p) circle (1.7pt);}
+ \foreach \p in {b,d,f}{\filldraw[fill=white,line width=.6pt] (\p) circle (1.85pt);}
+ \node[above=1pt] at (a) {$C_1$};
+ \node[above=1pt] at (b) {$H_2$};
+ \node[right=2pt] at (c) {$C_3$};
+ \node[below=1pt] at (d) {$H_1$};
+ \node[below=1pt] at (e) {$C_2$};
+ \node[left=2pt] at (f) {$H_3$};
+ \node[above=0pt] at (.63,.58) {$t$};
+\end{tikzpicture}
